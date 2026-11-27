@@ -178,14 +178,14 @@ noncomputable def localR (δ : ℕ → ℝ) (col : Finset (Fin 6) → ℕ) : ℂ
 
 /-- The integer part of `localL` at `r = 3`. -/
 def mL (col : Finset (Fin 6) → ℕ) : ℤ :=
-  (-1) ^ col moveSig * (tetModel col 1 1 * tetModel col 0 1 * tetModel col 0 0) *
-    (cy3Eps (Jp col 0) (Ip col 0) * cy3Eps (Jp col 1) (Ip col 1) * cy3Eps (Jp col 2) (Ip col 2))
+  (-1) ^ col moveSig * (tetModel col 1 1 * (tetModel col 0 1 * tetModel col 0 0)) *
+    (cy3Eps (Jp col 0) (Ip col 0) * (cy3Eps (Jp col 1) (Ip col 1) * cy3Eps (Jp col 2) (Ip col 2)))
 
 /-- The exponent of `q^{1/2}` in `localL` at `r = 3`. -/
 def eL (col : Finset (Fin 6) → ℕ) : ℤ :=
-  (if relSign univ (univ.erase 0) = 1 then 1 else -1) * cy3Exp (Jp col 0) (Ip col 0) +
-    (if relSign univ (univ.erase 1) = 1 then 1 else -1) * cy3Exp (Jp col 1) (Ip col 1) +
-    (if relSign univ (univ.erase 2) = 1 then 1 else -1) * cy3Exp (Jp col 2) (Ip col 2)
+  (if relSign (univ : Finset (Fin 6)) (univ.erase 0) = 1 then 1 else -1) * cy3Exp (Jp col 0) (Ip col 0) +
+    ((if relSign (univ : Finset (Fin 6)) (univ.erase 1) = 1 then 1 else -1) * cy3Exp (Jp col 1) (Ip col 1) +
+      (if relSign (univ : Finset (Fin 6)) (univ.erase 2) = 1 then 1 else -1) * cy3Exp (Jp col 2) (Ip col 2))
 
 /-- The integer part of `localR` at `r = 3`. -/
 def mR (col : Finset (Fin 6) → ℕ) : ℤ :=
@@ -194,9 +194,9 @@ def mR (col : Finset (Fin 6) → ℕ) : ℤ :=
 
 /-- The exponent of `q^{1/2}` in `localR` at `r = 3`. -/
 def eR (col : Finset (Fin 6) → ℕ) : ℤ :=
-  (if -relSign univ (univ.erase 3) = 1 then 1 else -1) * cy3Exp (Jp col 3) (Ip col 3) +
-    (if -relSign univ (univ.erase 4) = 1 then 1 else -1) * cy3Exp (Jp col 4) (Ip col 4) +
-    (if -relSign univ (univ.erase 5) = 1 then 1 else -1) * cy3Exp (Jp col 5) (Ip col 5)
+  (if -relSign (univ : Finset (Fin 6)) (univ.erase 3) = 1 then 1 else -1) * cy3Exp (Jp col 3) (Ip col 3) +
+    (if -relSign (univ : Finset (Fin 6)) (univ.erase 4) = 1 then 1 else -1) * cy3Exp (Jp col 4) (Ip col 4) +
+    (if -relSign (univ : Finset (Fin 6)) (univ.erase 5) = 1 then 1 else -1) * cy3Exp (Jp col 5) (Ip col 5)
 
 lemma localL_three (col : Finset (Fin 6) → ℕ) (hc : ∀ f, col f ≤ 1) :
     localL (tlDelta 3) col = (mL col : ℂ) * qHalf 3 ^ eL col := by
@@ -212,11 +212,11 @@ lemma localL_three (col : Finset (Fin 6) → ℕ) (hc : ∀ f, col f ≤ 1) :
   have e3 : tetEps3 col {2, 3, 4, 5} = tetModel col 0 0 := by
     rw [show ({2, 3, 4, 5} : Finset (Fin 6)) = univ \ {0, (0 : Fin 6).succAbove 0} by decide]
     exact tetEps3_tet col 0 0
-  rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton, e1, e2, e3,
-    Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton,
-    Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton,
-    Finset.prod_singleton, vertexEps3_erase, vertexEps3_erase, vertexEps3_erase, vertexExp3_erase,
-    vertexExp3_erase, vertexExp3_erase]
+  rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+    Finset.prod_insert (by decide), Finset.sum_insert (by decide), Finset.sum_insert (by decide)]
+  simp only [Finset.prod_singleton, Finset.sum_singleton]
+  rw [e1, e2, e3, vertexEps3_erase, vertexEps3_erase, vertexEps3_erase, vertexExp3_erase, vertexExp3_erase,
+    vertexExp3_erase]
   rfl
 
 end Lightlike.TV.Test
