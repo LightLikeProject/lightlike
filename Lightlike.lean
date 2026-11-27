@@ -806,6 +806,7 @@ import Lightlike.Lorentz.SL2RPlancherel.DiscreteProfileReal
 import Lightlike.Lorentz.SL2RPlancherel.DiscreteBlock
 import Lightlike.Lorentz.SL2RPlancherel.OddDiscreteProfile
 import Lightlike.Lorentz.SL2RPlancherel.OddDiscreteOrth
+import Lightlike.Lorentz.SL2RPlancherel.OddDiscreteSpan
 import Lightlike.Lorentz.SL2RPlancherel.DiscreteProfileChain
 import Lightlike.Lorentz.SL2RPrincipal
 import Lightlike.Lorentz.SU2Average
