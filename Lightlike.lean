@@ -1141,6 +1141,7 @@ import Lightlike.PL.PachnerPL
 import Lightlike.PL.MoveDimension
 import Lightlike.PL.StellarBoundary
 import Lightlike.PL.VertexRelabel
+import Lightlike.PL.LickorishEquiv
 import Lightlike.PL.Polygon
 import Lightlike.PL.PolygonInside
 import Lightlike.PL.PolygonTriangle
@@ -1332,6 +1333,7 @@ import Lightlike.PL.TestsPachner
 import Lightlike.PL.TestsMoveDimension
 import Lightlike.PL.TestsStellarBoundary
 import Lightlike.PL.TestsVertexRelabel
+import Lightlike.PL.TestsLickorishEquiv
 import Lightlike.PL.TestsNewman
 import Lightlike.PL.TestsPolygon
 import Lightlike.PL.TestsK33
