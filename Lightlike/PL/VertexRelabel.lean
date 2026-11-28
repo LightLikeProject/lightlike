@@ -13,6 +13,10 @@ types; `IsRelabelling K C` says that `C` is such a relabelling of `K`.
 * `StellarEquiv.image`: relabellings carry stellar equivalent complexes to stellar equivalent
   complexes, across vertex types.
 * `IsClosedCombManifold.image`: a relabelling of a closed combinatorial `n`-manifold is one.
+* `IsBistellar.image`, `image_bistellar`: a relabelling along a map injective on the vertices of `K`
+  together with `B` carries the bistellar move `κ(A, B)` to the move `κ(f A, f B)` and commutes with
+  it (injectivity on `K.verts` alone does not suffice: the new vertex of a subdivision move lies
+  outside `K`).
 * `bistellarEquiv_iff_of_isRelabelling`: **transport of bistellar equivalence**: if `C`, `D` (on `W`)
   are relabellings of `A`, `B` (on `V`) and `A` is a closed combinatorial `n`-manifold, then `A` and
   `B` are bistellar equivalent exactly when `C` and `D` are.
@@ -183,6 +187,103 @@ theorem IsClosedCombManifold.image {n : ℕ} {K : SComplex V} (hK : IsClosedComb
   rcases isSB_of_image hg hsb with h | ⟨hb, -⟩
   · exact h
   · exact absurd hb (by decide)
+
+omit [DecidableEq V] in
+/-- Under a map injective on a set `U`, images of subsets of `U` reflect inclusion. -/
+lemma image_subset_image_iff_of_injOn {f : V → W} {U : Set V} (hf : Set.InjOn f U) {s t : Finset V}
+    (hs : (s : Set V) ⊆ U) (ht : (t : Set V) ⊆ U) : s.image f ⊆ t.image f ↔ s ⊆ t := by
+  rw [← coe_subset, coe_image, coe_image, hf.image_subset_image_iff hs ht, coe_subset]
+
+omit [DecidableEq V] in
+/-- Under a map injective on a set `U`, images of subsets of `U` reflect equality. -/
+lemma image_eq_image_iff_of_injOn {f : V → W} {U : Set V} (hf : Set.InjOn f U) {s t : Finset V}
+    (hs : (s : Set V) ⊆ U) (ht : (t : Set V) ⊆ U) : s.image f = t.image f ↔ s = t := by
+  rw [← coe_inj, coe_image, coe_image, hf.image_eq_image_iff hs ht, coe_inj]
+
+/-- **Links of faces commute with relabellings**: for a face `σ` of `K` and `f` injective on the
+vertices of `K`, the link of `f σ` in `K.image f` is the image of the link of `σ`. -/
+lemma image_link {K : SComplex V} {f : V → W} (hf : Set.InjOn f K.verts) {σ : Finset V} (hσ : σ ∈ K) :
+    (K.image f).link (σ.image f) = (K.link σ).image f := by
+  have sub : ∀ t ∈ K, (t : Set V) ⊆ K.verts := fun t ht x hx => subset_verts ht hx
+  refine ext_mem fun s => ?_
+  rw [mem_link']
+  constructor
+  · rintro ⟨hd, hs⟩
+    obtain ⟨t, ht, rfl⟩ := mem_image.1 (down_mem hs subset_union_right)
+    have hσt : Disjoint σ t := by
+      rw [Finset.disjoint_left]
+      intro x hxσ hxt
+      exact Finset.disjoint_left.1 hd (Finset.mem_image_of_mem f hxσ) (Finset.mem_image_of_mem f hxt)
+    have hsub : ((σ ∪ t : Finset V) : Set V) ⊆ K.verts := by
+      rw [coe_union]; exact Set.union_subset (sub σ hσ) (sub t ht)
+    rw [← image_union, image_mem_image_iff hf hsub] at hs
+    exact mem_image.2 ⟨t, mem_link'.2 ⟨hσt, hs⟩, rfl⟩
+  · intro hs
+    obtain ⟨t, ht, rfl⟩ := mem_image.1 hs
+    obtain ⟨hd, hσt⟩ := mem_link'.1 ht
+    refine ⟨?_, ?_⟩
+    · rw [Finset.disjoint_left]
+      intro y hyσ hyt
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hyσ
+      obtain ⟨b, hb, hab⟩ := Finset.mem_image.1 hyt
+      have hbK : b ∈ K.verts := subset_verts (down_mem hσt subset_union_right) hb
+      rw [hf (mem_coe.2 hbK) (sub σ hσ (mem_coe.2 ha)) hab] at hb
+      exact Finset.disjoint_left.1 hd ha hb
+    · rw [← image_union]
+      exact image_mem_image hσt
+
+/-- **Relabellings carry bistellar moves to bistellar moves**, for a map injective on the vertices of
+`K` together with `B` (the new vertex of a subdivision move lies outside `K`). -/
+lemma IsBistellar.image {K : SComplex V} {A B : Finset V} (h : IsBistellar K A B) {f : V → W}
+    (hf : Set.InjOn f (↑K.verts ∪ ↑B)) : IsBistellar (K.image f) (A.image f) (B.image f) where
+  nonempty_left := h.nonempty_left.image f
+  nonempty_right := h.nonempty_right.image f
+  disjoint := by
+    rw [Finset.disjoint_left]
+    intro y hyA hyB
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hyA
+    obtain ⟨b, hb, hab⟩ := Finset.mem_image.1 hyB
+    have haK : a ∈ K.verts := subset_verts h.mem ha
+    rw [hf (Or.inr (mem_coe.2 hb)) (Or.inl (mem_coe.2 haK)) hab] at hb
+    exact Finset.disjoint_left.1 h.disjoint ha hb
+  link_eq := by
+    rw [image_link (hf.mono Set.subset_union_left) h.mem, h.link_eq,
+      image_boundary B (hf.mono Set.subset_union_right)]
+  notMem := by
+    intro hB
+    obtain ⟨t, ht, he⟩ := mem_image.1 hB
+    have htK : (t : Set V) ⊆ ↑K.verts ∪ ↑B := fun x hx => Or.inl (subset_verts ht hx)
+    rw [image_eq_image_iff_of_injOn hf htK Set.subset_union_right] at he
+    exact h.notMem (he ▸ ht)
+
+/-- **Bistellar moves commute with relabellings**, for a map injective on the vertices of `K`
+together with `B`: `κ(A, B)K` relabelled is `κ(f A, f B)` of the relabelled complex. -/
+theorem image_bistellar {K : SComplex V} {A B : Finset V} (h : IsBistellar K A B) {f : V → W}
+    (hf : Set.InjOn f (↑K.verts ∪ ↑B)) :
+    (K.bistellar A B h).image f = (K.image f).bistellar (A.image f) (B.image f) (h.image hf) := by
+  set U : Set V := ↑K.verts ∪ ↑B
+  have hK : ∀ t ∈ K, (t : Set V) ⊆ U := fun t ht x hx => Or.inl (subset_verts ht hx)
+  have hAU : (A : Set V) ⊆ U := hK A h.mem
+  have hBU : (B : Set V) ⊆ U := Set.subset_union_right
+  have hAB : ∀ {t : Finset V}, t ⊆ A → ((t ∪ B : Finset V) : Set V) ⊆ U := fun ht => by
+    rw [coe_union]; exact Set.union_subset ((coe_subset.2 ht).trans hAU) hBU
+  refine ext_mem fun s => ?_
+  rw [mem_image, mem_bistellar]
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    rcases mem_bistellar.1 ht with ⟨htK, hAt⟩ | ⟨u, hu, rfl⟩
+    · exact .inl ⟨image_mem_image htK, fun hs => hAt ((image_subset_image_iff_of_injOn hf hAU (hK t htK)).1 hs)⟩
+    · refine .inr ⟨u.image f, ?_, by rw [image_union]⟩
+      refine Finset.ssubset_iff_subset_ne.2 ⟨image_subset_image hu.subset, fun he => ?_⟩
+      rw [image_eq_image_iff_of_injOn hf ((coe_subset.2 hu.subset).trans hAU) hAU] at he
+      exact hu.ne he
+  · rintro (⟨hs, hAs⟩ | ⟨u', hu', rfl⟩)
+    · obtain ⟨t, ht, rfl⟩ := mem_image.1 hs
+      exact ⟨t, mem_bistellar.2 (.inl ⟨ht, fun hA => hAs (image_subset_image hA)⟩), rfl⟩
+    · obtain ⟨u, hu, rfl⟩ := Finset.subset_image_iff.1 hu'.subset
+      have huA : u ⊂ A := by
+        refine Finset.ssubset_iff_subset_ne.2 ⟨hu, fun he => hu'.ne (by rw [he])⟩
+      exact ⟨u ∪ B, mem_bistellar.2 (.inr ⟨u, huA, rfl⟩), by rw [image_union]⟩
 
 /-- **Transport of bistellar equivalence along relabellings**: let `C` and `D` be relabellings of
 `A` and `B` (by maps injective on their vertices, into another vertex type). If `A` is a closed
