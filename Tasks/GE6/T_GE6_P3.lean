@@ -56,6 +56,29 @@ namespace Lightlike
 /-- **The locus `g_tt = 0` of the Kerr metric is `(r - M)² = M² - a² cos²θ` (Carroll, eq. (7.127)).** -/
 theorem kerr_ergosurface_iff (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
     kerrMetric M a y 0 0 = 0 ↔ (y 1 - M) ^ 2 = M ^ 2 - a ^ 2 * Real.cos (y 2) ^ 2 := by
-  sorry
+  have hS : kerrS a y ≠ 0 := (kerrS_pos a hr).ne'
+  have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2 := rfl
+  have hc : Real.cos (y 2) ^ 2 = 1 - Real.sin (y 2) ^ 2 := by
+    have := Real.sin_sq_add_cos_sq (y 2); linarith
+  have hgtt : kerrMetric M a y 0 0
+      = -((y 1 ^ 2 - 2 * M * y 1 + a ^ 2) - a ^ 2 * Real.sin (y 2) ^ 2) / kerrS a y := by
+    simp [kerrMetric]
+    field_simp
+    rw [hS2, hc]
+    ring
+  rw [hgtt]
+  constructor
+  · intro h
+    rw [div_eq_zero_iff hS, neg_eq_zero] at h
+    rcases h with h | h
+    · rw [show (y 1 - M) ^ 2 = y 1 ^ 2 - 2 * M * y 1 + M ^ 2 by ring, hc]
+      linarith [h]
+    · exact absurd h hS
+  · intro h
+    rw [show (y 1 - M) ^ 2 = y 1 ^ 2 - 2 * M * y 1 + M ^ 2 by ring] at h
+    rw [hc] at h
+    have h2 : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 = a ^ 2 * Real.sin (y 2) ^ 2 := by linarith [h]
+    rw [div_eq_zero_iff hS, neg_eq_zero, sub_eq_zero]
+    exact Or.inl h2
 
 end Lightlike
