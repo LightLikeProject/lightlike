@@ -29,11 +29,21 @@ namespace ParametrixAtlas
 variable (A : ParametrixAtlas hR N)
 variable [SecondCountableTopology M] [IsManifold 𝓘(ℝ, Fin n → ℝ) 2 M] [MeasurableSpace M] [BorelSpace M]
 
-/-- **Levi's correction is `C^ℓ` in `x`** for a parametrix of order `N ≥ n/2 + ℓ`. -/
-theorem contMDiff_levi_conv_kernel [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) / 2 + ℓ ≤ N) (y : M) {t : ℝ}
-    (ht : t ∈ Ioc (0 : ℝ) 1) :
+/-- **Levi's correction is `C^ℓ` in `x` with a `C^ℓ` bound uniform in `t` and `y`**, for a parametrix of order
+`N ≥ n/2 + ℓ`, and its chart derivatives are the time integrals of those of the parametrix operators. -/
+theorem levi_conv_kernel_isCBound [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) / 2 + ℓ ≤ N) :
+    ∃ C : ℝ, ∀ y : M, ∀ t ∈ Ioc (0 : ℝ) 1,
     ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ℓ (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
-      (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) := by
+      (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) ∧
+    A.IsCBound ℓ (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
+      (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) C ∧
+    ∀ i : A.ι, ∀ m ≤ ℓ, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
+      iteratedFDeriv ℝ m (fun a => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
+        (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t
+        ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a) y) a =
+      ∫ s in Ioo 0 t, iteratedFDeriv ℝ m (fun a => A.kernelOp (t - s)
+        (fun z => levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr s z y)
+        ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a := by
   set μ := (NondegMetric.ofRiemannian hR).volumeMeasure with hμ
   have := (NondegMetric.ofRiemannian hR).isFiniteMeasure_volumeMeasure
   set Φ := levi_series μ A.heatErr with hΦ
@@ -41,6 +51,7 @@ theorem contMDiff_levi_conv_kernel [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) 
   obtain ⟨hΦc, ⟨BΦ, hΦb⟩, -⟩ := A.levi_heatErr hN'
   obtain ⟨BC, hBC⟩ := A.levi_series_isCBound ℓ hN
   obtain ⟨Cop, hCop0, hCop⟩ := A.kernelOp_isCBound ℓ
+  refine ⟨max (Cop * BC) 0, fun y t ht => ?_⟩
   have ht0 : 0 < t := ht.1
   have hs1 : ∀ s ∈ Ioo 0 t, s ∈ Ioc (0 : ℝ) 1 := fun s hs => ⟨hs.1, by linarith [hs.2, ht.2]⟩
   have hts : ∀ s ∈ Ioo 0 t, t - s ∈ Ioc (0 : ℝ) 1 := fun s hs => ⟨by linarith [hs.2], by linarith [hs.1, ht.2]⟩
@@ -56,9 +67,14 @@ theorem contMDiff_levi_conv_kernel [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) 
       ContDiffOn ℝ ℓ (fun a => ∫ s in Ioo 0 t,
         A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a))
         (ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i)) ∧
-      ∀ m ≤ ℓ, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
+      (∀ m ≤ ℓ, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
         ‖iteratedFDeriv ℝ m (fun a => ∫ s in Ioo 0 t,
-          A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a‖ ≤ max (Cop * BC) 0 := by
+          A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a‖ ≤ max (Cop * BC) 0) ∧
+      ∀ m ≤ ℓ, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
+        iteratedFDeriv ℝ m (fun a => ∫ s in Ioo 0 t,
+          A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a =
+        ∫ s in Ioo 0 t, iteratedFDeriv ℝ m
+          (fun a => A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a := by
     intro i
     set κ := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) with hκ
     set V := ball (κ (A.z i)) (A.ρ i) with hV
@@ -99,7 +115,11 @@ theorem contMDiff_levi_conv_kernel [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) 
       Eventually.of_forall fun s a ha => hgb m hm s a ha
     have hF := contDiffOn_integral_of_dominated (ν := volume.restrict (Ioo (0 : ℝ) t)) hVo
       (Eventually.of_forall hgs) hgm hint hgb'
-    refine ⟨hfeq ▸ hF, fun m hm a ha => ?_⟩
+    refine ⟨hfeq ▸ hF, fun m hm a ha => ?_, fun m hm a ha => ?_⟩
+    swap
+    · rw [hfeq, ← iteratedFDerivWithin_of_isOpen m hVo ha,
+        iteratedFDerivWithin_integral_of_dominated hVo (Eventually.of_forall hgs) hgm hint hgb' hm ha]
+      exact setIntegral_congr_fun measurableSet_Ioo fun s hs => hgd s hs m a ha
     rw [hfeq, ← iteratedFDerivWithin_of_isOpen m hVo ha]
     refine (norm_iteratedFDerivWithin_integral_le hVo (Eventually.of_forall hgs) hgm hint hgb' hm ha).trans ?_
     rw [MeasureTheory.integral_const, smul_eq_mul, measureReal_restrict_apply_univ,
@@ -108,9 +128,22 @@ theorem contMDiff_levi_conv_kernel [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) 
       _ = _ := one_mul _
   have hWfun : (fun x => levi_conv μ A.kernel Φ t x y) = fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x :=
     funext hW
-  rw [hWfun]
-  exact (A.contMDiff_isCBound_of_ball (ℓ := ℓ) (f := fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x)
-    (C := max (Cop * BC) 0) (fun i => (hchart i).1) (fun i => (hchart i).2)).1
+  obtain ⟨hWs, hWb⟩ := A.contMDiff_isCBound_of_ball (ℓ := ℓ)
+    (f := fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x)
+    (C := max (Cop * BC) 0) (fun i => (hchart i).1) (fun i => (hchart i).2.1)
+  refine ⟨hWfun ▸ hWs, hWfun ▸ hWb, fun i m hm a ha => ?_⟩
+  rw [show (fun a => levi_conv μ A.kernel Φ t ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a) y) =
+      fun a => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a) from
+      funext fun a => hW _]
+  exact (hchart i).2.2 m hm a ha
+
+/-- **Levi's correction is `C^ℓ` in `x`** for a parametrix of order `N ≥ n/2 + ℓ`. -/
+theorem contMDiff_levi_conv_kernel [CompactSpace M] (ℓ : ℕ) (hN : (n : ℝ) / 2 + ℓ ≤ N) (y : M) {t : ℝ}
+    (ht : t ∈ Ioc (0 : ℝ) 1) :
+    ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ℓ (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
+      (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) := by
+  obtain ⟨C, hC⟩ := A.levi_conv_kernel_isCBound ℓ hN
+  exact (hC y t ht).1
 
 /-- **The Levi kernel is smooth in the first variable**: for `N ≥ n/2 + 2`, `t ∈ (0, 1)` and `y`,
 `x ↦ K(t, x, y)` is smooth. -/
