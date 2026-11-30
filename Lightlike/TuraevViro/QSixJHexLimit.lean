@@ -19,10 +19,11 @@ within the level (the generic identity near `π/r`, continuity of the right side
 and the vanishing of the summands above the level at the root). In real form (`hexTerm_eq_klK`) a generic summand is a
 gauge independent of the middle channel times `klK · klK` times the twist eigenvalue (the gauges of the middle channel
 cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`), and the real part of a summand above the level
-(`hexReal`) tends to `hexLimR` when both middle triads are above the level and to `0` when one is (`tendsto_hexReal`).
+(`hexReal`) tends to `hexLimR` when both middle triads are above the level and to `0` when one is (`tendsto_hexReal`). These limits cancel in pairs `X ↔ 2r - 2 - X` (`hexLimR_reflect`, from
+`SRgAt_reflect`, `E3_reflect` and `[2r - 1 - X] = -[X + 1]`).
 -/
 
-open Complex Finset Filter Topology
+open Complex Finset Filter Topology Lightlike.Pentagon
 
 namespace Lightlike.TV
 
@@ -393,5 +394,75 @@ theorem tendsto_hexReal {r : ℕ} (hr : 2 ≤ r) {x y c Y Z D X : ℕ}
     · simp only [if_pos (show r - 1 ≤ (x + y + X) / 2 ∨ r - 1 ≤ (c + D + X) / 2 by omega), if_neg (show ¬ r ≤ (x + y + X) / 2 + 1 by omega),
         if_pos (show r ≤ (X + c + D) / 2 + 1 by omega), if_pos (show r - 1 ≤ (c + D + X) / 2 ∨ r - 1 ≤ (y + x + X) / 2 by omega)] at hall'
       exact hall'.tendsto_zero hr (by norm_num)
+
+lemma delta2Reg_rot (r u v w : ℕ) : delta2Reg r u v w = delta2Reg r v w u := by
+  unfold delta2Reg
+  rw [show v + w + u = u + v + w by ring]
+  ring
+
+set_option maxHeartbeats 1000000 in
+/-- **The limits above the level cancel in pairs** `X ↔ 2r - 2 - X`. -/
+theorem hexLimR_reflect {r : ℕ} (hr : 2 ≤ r) {x y c Y Z D X : ℕ}
+    (qY : qAdm r y c Y) (qD : qAdm r x Y D) (q1 : qAdm r c x Z) (q2 : qAdm r Z y D)
+    (tX : Tri x y X) (tD : Tri X c D)
+    (h1 : r - 1 ≤ (x + y + X) / 2) (h2 : r - 1 ≤ (X + c + D) / 2) :
+    hexLimR r x y c Y Z D (2 * r - 2 - X) = -hexLimR r x y c Y Z D X := by
+  have hx := qAdm_left qD
+  have hy := qAdm_left qY
+  have hc := qAdm_mid qY
+  have hD := qAdm_right qD
+  have tD' : Tri c D X := by unfold Tri at tD ⊢; omega
+  have h2' : r - 1 ≤ (c + D + X) / 2 := by omega
+  have h1' : r - 1 ≤ (y + x + X) / 2 := by omega
+  have tY1 : Tri x D Y := by obtain ⟨⟨a1, a2, a3, a4⟩, -⟩ := qD; unfold Tri; omega
+  have tY2 : Tri c y Y := by obtain ⟨⟨a1, a2, a3, a4⟩, -⟩ := qY; unfold Tri; omega
+  have tZ1 : Tri c x Z := q1.1
+  have tZ2 : Tri y D Z := by obtain ⟨⟨a1, a2, a3, a4⟩, -⟩ := q2; unfold Tri; omega
+  have tX' : Tri y x X := tri_swap tX
+  have R1 := SRgAt_reflect hr tX tY1 tY2 tD' (by have := qAdm_half qD; omega) (by have := qAdm_half qY; omega) h1 h2'
+  have R2 := SRgAt_reflect hr tD' tZ1 tZ2 tX' (by have := qAdm_half q1; omega) (by have := qAdm_half q2; omega) h2' h1'
+  have D1 := delta2Reg_above hr h1
+  have D2 := delta2Reg_above hr h2'
+  have D1' := delta2Reg_above hr (tri_above_reflect tX hx hy)
+  have D2' := delta2Reg_above hr (tri_above_reflect tD' hc hD)
+  rw [E3_reflect hr hx hy tX h1] at D1'
+  rw [E3_reflect hr hc hD tD' h2'] at D2'
+  have hXr := tri_le_reflect tX hx hy
+  have hq : qnum r (2 * r - 2 - X + 1) = -qnum r (X + 1) := by
+    rw [show 2 * r - 2 - X + 1 = 2 * r - (X + 1) by omega]; exact qnum_two_mul_sub hr (by omega)
+  have E1 := E3_ne_zero hr hx hy tX (tri_half_le tX hx hy)
+  have E2 := E3_ne_zero hr hc hD tD' (tri_half_le tD' hc hD)
+  have hsw : E3 r y x X = E3 r x y X := E3_swap r x y X
+  unfold hexLimR
+  rw [delta2Reg_rot r (2 * r - 2 - X) c D, delta2Reg_rot r X c D, hq, D1', D2', R1, R2, D1, D2, hsw]
+  have hpar : (2 * r - 2 - X + (x + y + (2 * r - 2 - X)) / 2 + (2 * r - 2 - X + c + D) / 2 +
+      ((x + y + (2 * r - 2 - X)) / 2 + 1 - r + ((c + D + (2 * r - 2 - X)) / 2 + 1 - r))) % 2 =
+      (X + (x + y + X) / 2 + (X + c + D) / 2 + ((x + y + X) / 2 + 1 - r + ((c + D + X) / 2 + 1 - r))) % 2 := by
+    unfold Tri at tX tD'
+    have eX : 2 * r - 2 - X + X + 2 = 2 * r := by omega
+    generalize 2 * r - 2 - X = X' at *
+    omega
+  have hs : (-1 : ℝ) ^ (2 * r - 2 - X + (x + y + (2 * r - 2 - X)) / 2 + (2 * r - 2 - X + c + D) / 2) *
+      ((-1) ^ ((x + y + (2 * r - 2 - X)) / 2 + 1 - r) * (-1) ^ ((c + D + (2 * r - 2 - X)) / 2 + 1 - r)) =
+      (-1 : ℝ) ^ (X + (x + y + X) / 2 + (X + c + D) / 2) *
+      ((-1) ^ ((x + y + X) / 2 + 1 - r) * (-1) ^ ((c + D + X) / 2 + 1 - r)) := by
+    simp only [← pow_add]
+    exact neg_one_pow_of_mod hpar
+  set s1' := (-1 : ℝ) ^ (2 * r - 2 - X + (x + y + (2 * r - 2 - X)) / 2 + (2 * r - 2 - X + c + D) / 2)
+  set sa' := (-1 : ℝ) ^ ((x + y + (2 * r - 2 - X)) / 2 + 1 - r)
+  set sb' := (-1 : ℝ) ^ ((c + D + (2 * r - 2 - X)) / 2 + 1 - r)
+  set s1 := (-1 : ℝ) ^ (X + (x + y + X) / 2 + (X + c + D) / 2)
+  set sa := (-1 : ℝ) ^ ((x + y + X) / 2 + 1 - r)
+  set sb := (-1 : ℝ) ^ ((c + D + X) / 2 + 1 - r)
+  set G := gaugeJ (Real.pi / r) x y c Y D / gaugeI (Real.pi / r) c x y Z D
+  set e1 := E3 r x y X
+  set e2 := E3 r c D X
+  set Q := -(G * qnum r (Y + 1) * e1 * e2 * SRgAt r x y X c D Y *
+    ((-1) ^ (Z + (c + x + Z) / 2 + (Z + y + D) / 2) * qnum r (X + 1) * delta2Reg r c x Z * delta2Reg r Z y D *
+      SRgAt r c D X y x Z))
+  calc _ = s1' * (sa' * sb') * Q := by
+        simp only [Q]; field_simp
+    _ = s1 * (sa * sb) * Q := by rw [hs]
+    _ = _ := by simp only [Q]; ring
 
 end Lightlike.TV
