@@ -471,6 +471,8 @@ import Lightlike.Geometry.HeatKernel.LeviKernelSmooth
 import Lightlike.Geometry.HeatKernel.LeviKernelSmoothTests
 import Lightlike.Geometry.HeatKernel.LeviKernelSymm
 import Lightlike.Geometry.HeatKernel.LeviKernelSymmTests
+import Lightlike.Geometry.HeatKernel.LeviKernelSemigroup
+import Lightlike.Geometry.HeatKernel.LeviKernelSemigroupTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
