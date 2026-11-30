@@ -16,7 +16,9 @@ net, the tetrahedral net and the Kauffman–Lins coefficient are continuous at `
 `hexagon_root_of_pairs`: if the generic-angle summands (`hexTerm`) whose middle triads are not within the level
 (`InLevel`) sum to something tending to `0` as `θ → π/r`, the hexagon holds at `q = e^{iπ/r}` for the external triads
 within the level (the generic identity near `π/r`, continuity of the right side and of the summands within the level,
-and the vanishing of the summands above the level at the root).
+and the vanishing of the summands above the level at the root). In real form (`hexTerm_eq_klK`) a generic summand is a
+gauge independent of the middle channel times `klK · klK` times the twist eigenvalue (the gauges of the middle channel
+cancel), the input of the pair cancellation.
 -/
 
 open Complex Finset Filter Topology
@@ -260,5 +262,39 @@ theorem hexagon_root_of_pairs {r : ℕ} (hr : 2 ≤ r) {x y c f g h l : ℕ} (hx
       rw [h0, zero_mul, zero_mul]
     · rw [klCoef_eq_zero_of_not hA, zero_mul, zero_mul]
   rw [hroot, huniq, sub_zero]
+
+lemma triPi_swap12 (θ : ℝ) (a b c : ℕ) : triPi θ b a c = triPi θ a b c := by
+  unfold triPi
+  rw [show b + a + c = a + b + c by ring]
+  ring
+
+/-- **The generic hexagon summand in real form**: the gauges of the middle channel cancel. -/
+theorem hexTerm_eq_klK (θ : ℝ) {x y c f g h l e d : ℕ}
+    (hq : ∀ n, n ≤ x + y + c + 1 → qfG θ n ≠ 0)
+    (hA : KLAdm x y c e d f g) (hB : KLAdm c x y h l e d) :
+    hexTerm θ x y c f g h l e d =
+      ((gaugeJ θ x y c (y + c - 2 * f) (x + y - 2 * e + c - 2 * d) /
+          gaugeI θ c x y (c + x - 2 * h) (c + x - 2 * h + y - 2 * l) *
+        (klK θ x y c (x + y - 2 * e) (x + y - 2 * e + c - 2 * d) (y + c - 2 * f) *
+          klK θ c x y (c + x - 2 * h) (c + x - 2 * h + y - 2 * l) (x + y - 2 * e)) : ℝ) : ℂ) *
+        twistEig (qE (θ / 2)) (x + y - 2 * e) c d := by
+  have hA' := hA; have hB' := hB
+  simp only [KLAdm, le_min_iff] at hA' hB'
+  unfold hexTerm
+  rw [klCoef_qE θ hA hq, klCoef_qE θ hB (fun n hn => hq n (by omega))]
+  have hD : x + y - 2 * e + c - 2 * d = c + x - 2 * h + y - 2 * l := by omega
+  have hX : x + (y + c - 2 * f) - 2 * g = x + y - 2 * e + c - 2 * d := by omega
+  have hgI : gaugeI θ x y c (x + y - 2 * e) (x + y - 2 * e + c - 2 * d) ≠ 0 := by
+    unfold gaugeI
+    refine div_ne_zero (mul_ne_zero (triPi_ne_zero θ hq (by omega) (by omega) (by omega))
+      (triPi_ne_zero θ hq (by omega) (by omega) (by omega))) (hq _ (by omega))
+  have hcancel : gaugeJ θ c x y (x + y - 2 * e) (c + x - 2 * h + y - 2 * l) =
+      gaugeI θ x y c (x + y - 2 * e) (x + y - 2 * e + c - 2 * d) := by
+    unfold gaugeJ gaugeI
+    rw [← hD, triPi_swap12 θ (x + y - 2 * e) c]
+  rw [hcancel]
+  have hgI' : ((gaugeI θ x y c (x + y - 2 * e) (x + y - 2 * e + c - 2 * d) : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hgI
+  push_cast
+  field_simp
 
 end Lightlike.TV
