@@ -21,7 +21,7 @@ gauge independent of the middle channel times `klK · klK` times the twist eigen
 cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`), and the real part of a summand above the level
 (`hexReal`) tends to `hexLimR` when both middle triads are above the level and to `0` when one is (`tendsto_hexReal`). These limits cancel in pairs `X ↔ 2r - 2 - X` (`hexLimR_reflect`, from
 `SRgAt_reflect`, `E3_reflect` and `[2r - 1 - X] = -[X + 1]`), and the braiding eigenvalue is invariant under the
-reflection (`Rbr_reflect`).
+reflection (`Rbr_reflect`). A summand not within the level tends to `hexLimTerm` (`tendsto_hexTerm_above`).
 -/
 
 open Complex Finset Filter Topology Lightlike.Pentagon
@@ -490,5 +490,93 @@ theorem Rbr_reflect {r X c D : ℕ} (hr : 2 ≤ r) (hX : X ≤ 2 * r - 2) (hD1 :
   push_cast
   field_simp
   ring
+
+/-- The second factor of the real form, with the Racah sum in the symmetric form. -/
+lemma klK_symm (θ : ℝ) (c x y Z D X : ℕ) :
+    klK θ c x y Z D X = (-1) ^ (Z + (c + x + Z) / 2 + (Z + y + D) / 2) * qnG θ (X + 1) * delta2G θ c x Z *
+      delta2G θ Z y D * racahG θ c D X y x Z := by
+  unfold klK
+  rw [← racahG_symm₃ θ c x Z y D X]
+
+/-- `hexTerm` is `hexReal` times the twist eigenvalue near `π/r` (for admissible indices). -/
+theorem hexTerm_eventually {r : ℕ} (hr : 2 ≤ r) {x y c f g h l e d : ℕ}
+    (hA : KLAdm x y c e d f g) (hB : KLAdm c x y h l e d) :
+    ∀ᶠ θ in 𝓝[≠] (Real.pi / r), hexTerm θ x y c f g h l e d =
+      (hexReal θ x y c (y + c - 2 * f) (c + x - 2 * h) (x + y - 2 * e + c - 2 * d) (x + y - 2 * e) : ℂ) *
+        twistEig (qE (θ / 2)) (x + y - 2 * e) c d := by
+  have hs : ∀ᶠ θ in 𝓝[≠] (Real.pi / r), ∀ n ∈ Icc 1 (x + y + c + 1), Real.sin (n * θ) ≠ 0 :=
+    (Filter.eventually_all_finset _).mpr fun n hn => eventually_sin_ne _ (mem_Icc.mp hn).1
+  have hs1 : ∀ᶠ θ in 𝓝[≠] (Real.pi / r), Real.sin θ ≠ 0 := by simpa using eventually_sin_ne (Real.pi / r) le_rfl
+  filter_upwards [hs, hs1] with θ hθ h1
+  have hq : ∀ n, n ≤ x + y + c + 1 → qfG θ n ≠ 0 :=
+    qfG_ne_zero (fun n h1' h2 => hθ n (mem_Icc.mpr ⟨h1', h2⟩)) h1
+  have hB' := hB
+  simp only [KLAdm, le_min_iff] at hB'
+  rw [hexTerm_eq_klK θ hq hA hB, klK_symm θ c x y, show c + x - 2 * h + y - 2 * l = x + y - 2 * e + c - 2 * d by omega]
+  unfold hexReal
+  push_cast
+  ring
+
+/-- The limit of a summand above the level. -/
+noncomputable def hexLimTerm (r x y c f g h l e d : ℕ) : ℂ :=
+  if KLAdm x y c e d f g ∧ KLAdm c x y h l e d ∧ r - 1 ≤ (x + y + (x + y - 2 * e)) / 2 ∧
+      r - 1 ≤ ((x + y - 2 * e) + c + (x + y - 2 * e + c - 2 * d)) / 2 then
+    (hexLimR r x y c (y + c - 2 * f) (c + x - 2 * h) (x + y - 2 * e + c - 2 * d) (x + y - 2 * e) : ℂ) *
+      Rbr r (x + y - 2 * e) c (x + y - 2 * e + c - 2 * d)
+  else 0
+
+/-- **The limit of a summand whose middle triads are not within the level.** -/
+theorem tendsto_hexTerm_above {r : ℕ} (hr : 2 ≤ r) {x y c f g h l e d : ℕ}
+    (hY : qAdm r y c (y + c - 2 * f)) (hD1 : qAdm r x (y + c - 2 * f) (x + (y + c - 2 * f) - 2 * g))
+    (hZ : qAdm r x c (x + c - 2 * h)) (hD2 : qAdm r (x + c - 2 * h) y (x + (y + c - 2 * f) - 2 * g))
+    (hout : ¬ InLevel r x y c (x + (y + c - 2 * f) - 2 * g) e d) :
+    Tendsto (fun θ => hexTerm θ x y c f g h l e d) (𝓝[≠] (Real.pi / r)) (𝓝 (hexLimTerm r x y c f g h l e d)) := by
+  by_cases hA : KLAdm x y c e d f g
+  swap
+  · have h0 : ∀ θ, hexTerm θ x y c f g h l e d = 0 := fun θ => by
+      unfold hexTerm; rw [klCoef_eq_zero_of_not hA, zero_mul, zero_mul]
+    unfold hexLimTerm
+    rw [if_neg (fun h' => hA h'.1)]
+    simp only [h0]; exact tendsto_const_nhds
+  by_cases hB : KLAdm c x y h l e d
+  swap
+  · have h0 : ∀ θ, hexTerm θ x y c f g h l e d = 0 := fun θ => by
+      unfold hexTerm; rw [klCoef_eq_zero_of_not hB, mul_zero]
+    unfold hexLimTerm
+    rw [if_neg (fun h' => hB h'.2.1)]
+    simp only [h0]; exact tendsto_const_nhds
+  have hA' := hA; have hB' := hB
+  simp only [KLAdm, le_min_iff] at hA' hB'
+  have hD : x + (y + c - 2 * f) - 2 * g = x + y - 2 * e + c - 2 * d := by omega
+  have hZD : x + c - 2 * h = c + x - 2 * h := by omega
+  have q1 : qAdm r c x (c + x - 2 * h) := by rw [← hZD]; exact qAdm_symm12 hZ
+  have q2 : qAdm r (c + x - 2 * h) y (x + y - 2 * e + c - 2 * d) := by rw [← hZD, ← hD]; exact hD2
+  have hx := qAdm_left hD1; have hy := qAdm_left hY; have hc := qAdm_mid hY
+  have hYr := qAdm_right hY; have hDr := qAdm_right hD1; have hZr := qAdm_right hZ
+  rw [hD] at hDr
+  have habove : r - 1 ≤ (x + y + (x + y - 2 * e)) / 2 ∨
+      r - 1 ≤ ((x + y - 2 * e) + c + (x + y - 2 * e + c - 2 * d)) / 2 := by
+    by_contra hlt
+    push_neg at hlt
+    apply hout
+    refine ⟨⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩, ⟨⟨by omega, by omega, by omega, by omega⟩,
+      by rw [hD]; omega⟩, by omega⟩
+  have hT := tendsto_hexReal hr (x := x) (y := y) (c := c) (Y := y + c - 2 * f) (Z := c + x - 2 * h)
+    (D := x + y - 2 * e + c - 2 * d) (X := x + y - 2 * e) hx hy hc hYr hDr (by omega) (by omega) (by omega) q1 q2 habove
+  have hTw : Tendsto (fun θ => twistEig (qE (θ / 2)) (x + y - 2 * e) c d) (𝓝[≠] (Real.pi / r))
+      (𝓝 (Rbr r (x + y - 2 * e) c (x + y - 2 * e + c - 2 * d))) := by
+    have := ((continuous_twistEig_qE (x + y - 2 * e) c d).tendsto (Real.pi / r)).mono_left
+      (nhdsWithin_le_nhds (s := {Real.pi / r}ᶜ))
+    rwa [twistEig_root hr (by omega) (by omega)] at this
+  have hlim := ((continuous_ofReal.tendsto _).comp hT).mul hTw
+  refine (hlim.congr' ((hexTerm_eventually hr hA hB).mono fun θ hθ => hθ.symm)).trans (le_of_eq ?_)
+  unfold hexLimTerm
+  by_cases hb : r - 1 ≤ (x + y + (x + y - 2 * e)) / 2 ∧
+      r - 1 ≤ ((x + y - 2 * e) + c + (x + y - 2 * e + c - 2 * d)) / 2
+  · simp only [if_pos hb, if_pos (⟨hA, hB, hb⟩ : KLAdm x y c e d f g ∧ KLAdm c x y h l e d ∧ _)]
+  · simp only [if_neg hb, ofReal_zero, zero_mul]
+    rw [if_neg (fun h' : KLAdm x y c e d f g ∧ KLAdm c x y h l e d ∧
+      (r - 1 ≤ (x + y + (x + y - 2 * e)) / 2 ∧ r - 1 ≤ (x + y - 2 * e + c + (x + y - 2 * e + c - 2 * d)) / 2) =>
+      hb h'.2.2)]
 
 end Lightlike.TV
