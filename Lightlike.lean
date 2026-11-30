@@ -413,6 +413,8 @@ import Lightlike.Geometry.HeatKernel.ManifoldHeatError
 import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorTests
 import Lightlike.Geometry.HeatKernel.ManifoldParametrixBounds
 import Lightlike.Geometry.HeatKernel.ManifoldParametrixBoundsTests
+import Lightlike.Geometry.HeatKernel.ManifoldDelta
+import Lightlike.Geometry.HeatKernel.ManifoldDeltaTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
