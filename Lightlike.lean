@@ -409,6 +409,8 @@ import Lightlike.Geometry.HeatKernel.ParametrixAtlasTests
 import Lightlike.Geometry.FlatTorusRiemannian
 import Lightlike.Geometry.HeatKernel.ManifoldParametrix
 import Lightlike.Geometry.HeatKernel.ManifoldParametrixTests
+import Lightlike.Geometry.HeatKernel.ManifoldHeatError
+import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
