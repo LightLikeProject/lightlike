@@ -445,6 +445,8 @@ import Lightlike.Geometry.HeatKernel.ManifoldKernelChart
 import Lightlike.Geometry.HeatKernel.ManifoldKernelChartTests
 import Lightlike.Geometry.HeatKernel.KernelOpLaplacian
 import Lightlike.Geometry.HeatKernel.KernelOpLaplacianTests
+import Lightlike.Geometry.HeatKernel.LeviCBound
+import Lightlike.Geometry.HeatKernel.LeviCBoundTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
