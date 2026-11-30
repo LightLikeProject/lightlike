@@ -21,7 +21,9 @@ gauge independent of the middle channel times `klK · klK` times the twist eigen
 cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`), and the real part of a summand above the level
 (`hexReal`) tends to `hexLimR` when both middle triads are above the level and to `0` when one is (`tendsto_hexReal`). These limits cancel in pairs `X ↔ 2r - 2 - X` (`hexLimR_reflect`, from
 `SRgAt_reflect`, `E3_reflect` and `[2r - 1 - X] = -[X + 1]`), and the braiding eigenvalue is invariant under the
-reflection (`Rbr_reflect`). A summand not within the level tends to `hexLimTerm` (`tendsto_hexTerm_above`).
+reflection (`Rbr_reflect`). A summand not within the level tends to `hexLimTerm` (`tendsto_hexTerm_above`); these limits sum to zero
+(`sum_hexLimTerm`, by the involution `hexAbove_reflect`), which gives the **hexagon at the root of unity**
+(`hexagon_root`).
 -/
 
 open Complex Finset Filter Topology Lightlike.Pentagon
@@ -578,5 +580,158 @@ theorem tendsto_hexTerm_above {r : ℕ} (hr : 2 ≤ r) {x y c f g h l e d : ℕ}
     rw [if_neg (fun h' : KLAdm x y c e d f g ∧ KLAdm c x y h l e d ∧
       (r - 1 ≤ (x + y + (x + y - 2 * e)) / 2 ∧ r - 1 ≤ (x + y - 2 * e + c + (x + y - 2 * e + c - 2 * d)) / 2) =>
       hb h'.2.2)]
+
+/-- The condition of a summand with a nonzero limit above the level. -/
+def HexAbove (r x y c f g h l e d : ℕ) : Prop :=
+  KLAdm x y c e d f g ∧ KLAdm c x y h l e d ∧ r - 1 ≤ (x + y + (x + y - 2 * e)) / 2 ∧
+    r - 1 ≤ ((x + y - 2 * e) + c + (x + y - 2 * e + c - 2 * d)) / 2
+
+instance (r x y c f g h l e d : ℕ) : Decidable (HexAbove r x y c f g h l e d) := by
+  unfold HexAbove; infer_instance
+
+lemma half_sub {a e : ℕ} (h : 2 * e ≤ a) : (a + (a - 2 * e)) / 2 = a - e := by omega
+
+set_option maxHeartbeats 1000000 in
+lemma reflect_arith {r x y c e d : ℕ} (hr : 2 ≤ r) (he1 : e ≤ x) (he2 : e ≤ y) (hd1 : d ≤ x + y - 2 * e)
+    (hd2 : d ≤ c) (hx : x ≤ r - 2) (hy : y ≤ r - 2) (hc : c ≤ r - 2) (hD : x + y - 2 * e + c - 2 * d ≤ r - 2)
+    (l1 : r - 1 ≤ x + y - e) (l2 : r - 1 ≤ x + y - 2 * e + c - d) :
+    x + y - e + 1 - r ≤ x ∧ x + y - e + 1 - r ≤ y ∧
+      r - 1 + d + 2 * e - x - y ≤ x + y - 2 * (x + y - e + 1 - r) ∧ r - 1 + d + 2 * e - x - y ≤ c ∧
+      x + y - 2 * (x + y - e + 1 - r) = 2 * r - 2 - (x + y - 2 * e) ∧
+      x + y - 2 * (x + y - e + 1 - r) + c - 2 * (r - 1 + d + 2 * e - x - y) = x + y - 2 * e + c - 2 * d ∧
+      r - 1 ≤ x + y - (x + y - e + 1 - r) ∧
+      r - 1 ≤ x + y - 2 * (x + y - e + 1 - r) + c - (r - 1 + d + 2 * e - x - y) ∧
+      x + y - (x + y - e + 1 - r) + 1 - r = e ∧
+      r - 1 + (r - 1 + d + 2 * e - x - y) + 2 * (x + y - e + 1 - r) - x - y = d := by
+  obtain ⟨x1, rfl⟩ := Nat.exists_eq_add_of_le he1
+  obtain ⟨y1, rfl⟩ := Nat.exists_eq_add_of_le he2
+  obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le hr
+  have e1 : e + x1 + (e + y1) - 2 * e = x1 + y1 := by omega
+  have e2 : e + x1 + (e + y1) - e = e + x1 + y1 := by omega
+  simp only [e1, e2] at *
+  refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
+
+/-- **The reflected summand**: for a summand above the level, the summand of the reflected middle channel
+`2r - 2 - X` (at `e' = x + y - e + 1 - r`, `d' = r - 1 + d + 2e - x - y`, same total) is above the level, its limit is
+the opposite, and reflecting twice gives back the summand. -/
+theorem hexAbove_reflect {r : ℕ} (hr : 2 ≤ r) {x y c f g h l e d : ℕ}
+    (hY : qAdm r y c (y + c - 2 * f)) (hD1 : qAdm r x (y + c - 2 * f) (x + (y + c - 2 * f) - 2 * g))
+    (hZ : qAdm r x c (x + c - 2 * h)) (hD2 : qAdm r (x + c - 2 * h) y (x + (y + c - 2 * f) - 2 * g))
+    (hC : HexAbove r x y c f g h l e d) :
+    HexAbove r x y c f g h l (x + y - e + 1 - r) (r - 1 + d + 2 * e - x - y) ∧ x + y - e + 1 - r ≤ x ∧
+      r - 1 + d + 2 * e - x - y ≤ c ∧ x + y - (x + y - e + 1 - r) + 1 - r = e ∧
+      r - 1 + (r - 1 + d + 2 * e - x - y) + 2 * (x + y - e + 1 - r) - x - y = d ∧
+      hexLimTerm r x y c f g h l (x + y - e + 1 - r) (r - 1 + d + 2 * e - x - y) =
+        -hexLimTerm r x y c f g h l e d := by
+  have hC0 := hC
+  obtain ⟨hA, hB, h1, h2⟩ := hC
+  have h1o := h1; have h2o := h2
+  have hA' := hA; have hB' := hB
+  simp only [KLAdm, le_min_iff] at hA' hB'
+  obtain ⟨⟨he1, he2⟩, ⟨hd1, hd2⟩, hf, hg, hAe⟩ := hA'
+  obtain ⟨hh, hl, -, -, hBe⟩ := hB'
+  have hx := qAdm_left hD1; have hy := qAdm_left hY; have hc := qAdm_mid hY
+  have hDr := qAdm_right hD1
+  rw [← hAe] at hDr
+  rw [half_sub (by omega)] at h1
+  rw [half_sub (by omega)] at h2
+  obtain ⟨a1, a2, a3, a4, aX, aD, a7, a8, a9, a10⟩ :=
+    reflect_arith hr he1 he2 hd1 hd2 hx hy hc hDr h1 h2
+  set e' := x + y - e + 1 - r
+  set d' := r - 1 + d + 2 * e - x - y
+  have hA2 : KLAdm x y c e' d' f g := by
+    simp only [KLAdm, le_min_iff]; rw [aD]; exact ⟨⟨a1, a2⟩, ⟨a3, a4⟩, hf, hg, hAe⟩
+  have hB2 : KLAdm c x y h l e' d' := by
+    simp only [KLAdm, le_min_iff]
+    refine ⟨hh, hl, ⟨a1, a2⟩, ⟨a4, a3⟩, ?_⟩
+    rw [hBe, add_comm c (x + y - 2 * e'), aD, add_comm c]
+  have hC' : HexAbove r x y c f g h l e' d' := by
+    refine ⟨hA2, hB2, ?_, ?_⟩
+    · rw [half_sub (by omega)]; exact a7
+    · rw [half_sub (by omega)]; exact a8
+  refine ⟨hC', a1, a4, a9, a10, ?_⟩
+  have tX : Tri x y (x + y - 2 * e) := by clear * - he1 he2; unfold Tri; omega
+  have tD : Tri (x + y - 2 * e) c (x + y - 2 * e + c - 2 * d) := by clear * - hd1 hd2; unfold Tri; omega
+  have qD : qAdm r x (y + c - 2 * f) (x + y - 2 * e + c - 2 * d) := by rw [hAe]; exact hD1
+  have q1 : qAdm r c x (c + x - 2 * h) := by rw [add_comm c x]; exact qAdm_symm12 hZ
+  have q2 : qAdm r (c + x - 2 * h) y (x + y - 2 * e + c - 2 * d) := by rw [add_comm c x, hAe]; exact hD2
+  have hX2 : x + y - 2 * e ≤ 2 * r - 2 := by clear * - hx hy hr; omega
+  have hD2' : x + y - 2 * e + c - 2 * d ≤ 2 * r - 2 - (x + y - 2 * e) + c := by
+    clear * - hd2 h2 hDr; omega
+  unfold HexAbove at hC' hC0
+  unfold hexLimTerm
+  rw [if_pos hC', if_pos hC0, aD, aX, hexLimR_reflect hr hY qD q1 q2 tX tD h1o h2o,
+    Rbr_reflect hr hX2 tD.2.1 hD2' tD.1]
+  push_cast
+  ring
+
+/-- **The limits above the level sum to zero**: the reflection `X ↔ 2r - 2 - X` pairs them with opposite values. -/
+theorem sum_hexLimTerm {r : ℕ} (hr : 2 ≤ r) {x y c f g h l : ℕ}
+    (hY : qAdm r y c (y + c - 2 * f)) (hD1 : qAdm r x (y + c - 2 * f) (x + (y + c - 2 * f) - 2 * g))
+    (hZ : qAdm r x c (x + c - 2 * h)) (hD2 : qAdm r (x + c - 2 * h) y (x + (y + c - 2 * f) - 2 * g)) :
+    ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1), hexLimTerm r x y c f g h l e d = 0 := by
+  rw [← sum_product (range (x + 1)) (range (c + 1)) (fun p => hexLimTerm r x y c f g h l p.1 p.2)]
+  have hT0 : ∀ p : ℕ × ℕ, ¬ HexAbove r x y c f g h l p.1 p.2 → hexLimTerm r x y c f g h l p.1 p.2 = 0 :=
+    fun p hp => by unfold hexLimTerm; rw [if_neg (by unfold HexAbove at hp; exact hp)]
+  let σ : ℕ × ℕ → ℕ × ℕ := fun p => if HexAbove r x y c f g h l p.1 p.2 then
+    (x + y - p.1 + 1 - r, r - 1 + p.2 + 2 * p.1 - x - y) else p
+  have hσ : ∀ p, HexAbove r x y c f g h l p.1 p.2 → σ p = (x + y - p.1 + 1 - r, r - 1 + p.2 + 2 * p.1 - x - y) :=
+    fun p hp => if_pos hp
+  have hσ' : ∀ p, ¬ HexAbove r x y c f g h l p.1 p.2 → σ p = p := fun p hp => if_neg hp
+  refine sum_involution (fun p _ => σ p) (fun p _ => ?_) (fun p _ hne => ?_) (fun p hp => ?_) (fun p _ => ?_)
+  · by_cases ha : HexAbove r x y c f g h l p.1 p.2
+    · rw [hσ p ha, (hexAbove_reflect hr hY hD1 hZ hD2 ha).2.2.2.2.2, add_neg_cancel]
+    · rw [hσ' p ha, hT0 p ha, add_zero]
+  · by_cases ha : HexAbove r x y c f g h l p.1 p.2
+    · intro heq
+      have hR := (hexAbove_reflect hr hY hD1 hZ hD2 ha).2.2.2.2.2
+      rw [hσ p ha] at heq
+      rw [show x + y - p.1 + 1 - r = p.1 from congrArg Prod.fst heq,
+        show r - 1 + p.2 + 2 * p.1 - x - y = p.2 from congrArg Prod.snd heq] at hR
+      exact hne (by linear_combination (1 / 2 : ℂ) * hR)
+    · exact absurd (hT0 p ha) hne
+  · by_cases ha : HexAbove r x y c f g h l p.1 p.2
+    · obtain ⟨-, a1, a4, -⟩ := hexAbove_reflect hr hY hD1 hZ hD2 ha
+      rw [hσ p ha, mem_product, mem_range, mem_range]
+      exact ⟨by omega, by omega⟩
+    · rw [hσ' p ha]; exact hp
+  · by_cases ha : HexAbove r x y c f g h l p.1 p.2
+    · obtain ⟨ha', -, -, a9, a10, -⟩ := hexAbove_reflect hr hY hD1 hZ hD2 ha
+      show σ (σ p) = p
+      rw [hσ p ha, hσ _ ha', a9, a10]
+    · show σ (σ p) = p
+      rw [hσ' p ha, hσ' p ha]
+
+/-- **The hexagon at the root of unity** `q = e^{iπ/r}`, for spins within the level. -/
+theorem hexagon_root {r : ℕ} (hr : 2 ≤ r) {x y c f g h l : ℕ} (hxy : 1 ≤ x + y) (hxc : 1 ≤ x + c)
+    (hfy : f ≤ y) (hfc : f ≤ c) (hgx : g ≤ x) (hgY : g ≤ y + c - 2 * f)
+    (hhc : h ≤ c) (hhx : h ≤ x) (hlZ : l ≤ c + x - 2 * h) (hly : l ≤ y)
+    (hDl : x + c - 2 * h + y - 2 * l = x + (y + c - 2 * f) - 2 * g)
+    (hY : qAdm r y c (y + c - 2 * f)) (hD1 : qAdm r x (y + c - 2 * f) (x + (y + c - 2 * f) - 2 * g))
+    (hZ : qAdm r x c (x + c - 2 * h)) (hD2 : qAdm r (x + c - 2 * h) y (x + (y + c - 2 * f) - 2 * g)) :
+    ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1), hexTerm (Real.pi / r) x y c f g h l e d =
+      twistEig (qE (Real.pi / r / 2)) y c f * twistEig (qE (Real.pi / r / 2)) x c h *
+        klCoef (qE (Real.pi / r)) x c y h l f g := by
+  refine hexagon_root_of_pairs hr hxy hxc hfy hfc hgx hgY hhc hhx hlZ hly hDl hY hD1 hZ hD2 ?_
+  have hlim : Tendsto (fun θ => ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+      if InLevel r x y c (x + (y + c - 2 * f) - 2 * g) e d then 0 else hexTerm θ x y c f g h l e d)
+      (𝓝[≠] (Real.pi / r)) (𝓝 (∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c (x + (y + c - 2 * f) - 2 * g) e d then 0 else hexLimTerm r x y c f g h l e d)) := by
+    refine tendsto_finset_sum _ fun e _ => tendsto_finset_sum _ fun d _ => ?_
+    by_cases hin : InLevel r x y c (x + (y + c - 2 * f) - 2 * g) e d
+    · simp only [if_pos hin]; exact tendsto_const_nhds
+    · simp only [if_neg hin]; exact tendsto_hexTerm_above hr hY hD1 hZ hD2 hin
+  convert hlim using 2
+  refine (Eq.trans ?_ (sum_hexLimTerm (l := l) hr hY hD1 hZ hD2)).symm
+  refine sum_congr rfl fun e _ => sum_congr rfl fun d _ => ?_
+  by_cases hin : InLevel r x y c (x + (y + c - 2 * f) - 2 * g) e d
+  · rw [if_pos hin]
+    have hna : ¬ HexAbove r x y c f g h l e d := by
+      rintro ⟨-, -, h1, -⟩
+      have := hin.1.2
+      omega
+    unfold hexLimTerm
+    rw [if_neg (by unfold HexAbove at hna; exact hna)]
+  · rw [if_neg hin]
 
 end Lightlike.TV
