@@ -428,6 +428,9 @@ import Lightlike.Geometry.HeatKernel.LeviContinuity
 import Lightlike.Geometry.HeatKernel.LeviContinuityTests
 import Lightlike.Geometry.HeatKernel.LeviVolterra
 import Lightlike.Geometry.HeatKernel.LeviVolterraTests
+import Lightlike.Geometry.HeatKernel.ChartHeatErrorJoint
+import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorCont
+import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorContTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
