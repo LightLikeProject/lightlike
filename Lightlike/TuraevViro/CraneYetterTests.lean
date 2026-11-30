@@ -8,7 +8,13 @@ The state sum of `CraneYetter.lean` is invariant under the 4D Pachner moves beca
 contain the vertex set `σ` of a move (with the colours of the other faces fixed) is the local sum over the faces that
 contain `τ`. This file checks that identity on the 3-3 move `σ = {3, 4, 5}`, `τ = {0, 1, 2}` of the boundary of the
 5-simplex, at `r = 3`, on an explicit boundary colouring, and shows that the same local sums with the quantum dimensions
-taken at a wrong `q` (`q = e^{iπ/4}` instead of `e^{iπ/3}`), or with the classical dimensions `n + 1`, are different.
+taken at a wrong `q` (`q = e^{iπ/4}` instead of `e^{iπ/3}`) are different.
+
+## Main results
+
+* `move33_local_three`: on the boundary colouring `bdry` both local sums are `-1` (each has one nonzero interior
+  colouring: `σ` coloured `1` on the left, all `0` on the right).
+* `move33_wrong_q`: with the dimensions at `q = e^{iπ/4}` the left sum is `-√2` and the right one `-1`.
 -/
 
 open Finset Lightlike.Pentagon Lightlike.FourD Lightlike.FourD.Tests
@@ -218,5 +224,114 @@ lemma localL_three (col : Finset (Fin 6) → ℕ) (hc : ∀ f, col f ≤ 1) :
   rw [e1, e2, e3, vertexEps3_erase, vertexEps3_erase, vertexEps3_erase, vertexExp3_erase, vertexExp3_erase,
     vertexExp3_erase]
   rfl
+
+lemma localR_three (col : Finset (Fin 6) → ℕ) (hc : ∀ f, col f ≤ 1) :
+    localR (tlDelta 3) col = (mR col : ℂ) * qHalf 3 ^ eR col := by
+  unfold localR
+  rw [moveR_tris, moveR_tets, moveR_simps']
+  rw [cyLocal_three _ _ _ _ col hc (by decide +kernel) (by decide +kernel)]
+  have e1 : tetEps3 col {0, 1, 2, 3} = tetModel col 4 4 := by
+    rw [show ({0, 1, 2, 3} : Finset (Fin 6)) = univ \ {4, (4 : Fin 6).succAbove 4} by decide]
+    exact tetEps3_tet col 4 4
+  have e2 : tetEps3 col {0, 1, 2, 4} = tetModel col 3 4 := by
+    rw [show ({0, 1, 2, 4} : Finset (Fin 6)) = univ \ {3, (3 : Fin 6).succAbove 4} by decide]
+    exact tetEps3_tet col 3 4
+  have e3 : tetEps3 col {0, 1, 2, 5} = tetModel col 3 3 := by
+    rw [show ({0, 1, 2, 5} : Finset (Fin 6)) = univ \ {3, (3 : Fin 6).succAbove 3} by decide]
+    exact tetEps3_tet col 3 3
+  rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+    Finset.prod_insert (by decide), Finset.sum_insert (by decide), Finset.sum_insert (by decide)]
+  simp only [Finset.prod_singleton, Finset.sum_singleton]
+  rw [e1, e2, e3, vertexEps3_erase, vertexEps3_erase, vertexEps3_erase, vertexExp3_erase, vertexExp3_erase,
+    vertexExp3_erase]
+  unfold mR eR moveTau
+  push_cast
+  ring_nf
+
+/-! ## The local sums on a boundary colouring -/
+
+/-- The boundary colouring of the move: colour 1 on six faces that do not contain `σ` or `τ`. -/
+def bdry (F : Finset (Fin 6)) : ℕ :=
+  if F ∈ ({{0, 3, 5}, {1, 3, 5}, {2, 3, 5}, {0, 1, 3, 5}, {0, 2, 3, 5}, {1, 2, 3, 5}} : Finset (Finset (Fin 6))) then 1
+  else 0
+
+/-- The colouring of the left side with the interior colours `v` (on `σ` and the three tetrahedra containing it). -/
+def colL (v : Fin 4 → Fin 2) (F : Finset (Fin 6)) : ℕ :=
+  if F = moveSig then v 0 else if F = {0, 3, 4, 5} then v 1 else if F = {1, 3, 4, 5} then v 2
+  else if F = {2, 3, 4, 5} then v 3 else bdry F
+
+/-- The colouring of the right side with the interior colours `v` (on `τ` and the three tetrahedra containing it). -/
+def colR (v : Fin 4 → Fin 2) (F : Finset (Fin 6)) : ℕ :=
+  if F = moveTau then v 0 else if F = {0, 1, 2, 3} then v 1 else if F = {0, 1, 2, 4} then v 2
+  else if F = {0, 1, 2, 5} then v 3 else bdry F
+
+lemma colL_le (v : Fin 4 → Fin 2) (F : Finset (Fin 6)) : colL v F ≤ 1 := by
+  unfold colL bdry; split_ifs <;> omega
+
+lemma colR_le (v : Fin 4 → Fin 2) (F : Finset (Fin 6)) : colR v F ≤ 1 := by
+  unfold colR bdry; split_ifs <;> omega
+
+/-- The interior colouring `σ ↦ 1`, the rest `0`. -/
+def vL : Fin 4 → Fin 2 := ![1, 0, 0, 0]
+
+lemma mL_colL (v : Fin 4 → Fin 2) : mL (colL v) = if v = vL then -1 else 0 := by
+  revert v; decide +kernel
+
+lemma mR_colR (v : Fin 4 → Fin 2) : mR (colR v) = if v = 0 then -1 else 0 := by
+  revert v; decide +kernel
+
+lemma eL_vL : eL (colL vL) = 0 := by decide +kernel
+lemma eR_zero : eR (colR 0) = 0 := by decide +kernel
+
+/-- **The 3-3 local identity at `r = 3`** on the boundary colouring `bdry`: both local sums are `-1`. -/
+theorem move33_local_three :
+    ∑ v : Fin 4 → Fin 2, localL (tlDelta 3) (colL v) = -1 ∧ ∑ v : Fin 4 → Fin 2, localR (tlDelta 3) (colR v) = -1 := by
+  constructor
+  · rw [Finset.sum_eq_single vL (fun v _ hv => by rw [localL_three _ (colL_le v), mL_colL, if_neg hv]; simp)
+      (fun h => absurd (Finset.mem_univ _) h), localL_three _ (colL_le vL), mL_colL, if_pos rfl, eL_vL]
+    simp
+  · rw [Finset.sum_eq_single 0 (fun v _ hv => by rw [localR_three _ (colR_le v), mR_colR, if_neg hv]; simp)
+      (fun h => absurd (Finset.mem_univ _) h), localR_three _ (colR_le 0), mR_colR, if_pos rfl, eR_zero]
+    simp
+
+lemma localL_wrong (v : Fin 4 → Fin 2) :
+    localL (tlDelta 4) (colL v) = (√2 : ℂ) ^ (colL v moveSig + (colL v {0, 3, 4, 5} + (colL v {1, 3, 4, 5} +
+      colL v {2, 3, 4, 5}))) * localL (tlDelta 3) (colL v) := by
+  unfold localL
+  rw [cyLocal_scale (fun n hn => tlDelta_four_eq hn) _ _ _ _ _ (colL_le v) (by rw [moveL_tets]; decide +kernel),
+    moveL_tris, moveL_tets, Finset.sum_singleton, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton]
+
+lemma localR_wrong (v : Fin 4 → Fin 2) :
+    localR (tlDelta 4) (colR v) = (√2 : ℂ) ^ (colR v moveTau + (colR v {0, 1, 2, 3} + (colR v {0, 1, 2, 4} +
+      colR v {0, 1, 2, 5}))) * localR (tlDelta 3) (colR v) := by
+  unfold localR
+  rw [cyLocal_scale (fun n hn => tlDelta_four_eq hn) _ _ _ _ _ (colR_le v) (by rw [moveR_tets]; decide +kernel),
+    moveR_tris, moveR_tets, Finset.sum_singleton, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton]
+
+/-- **A wrong `q` breaks the 3-3 move**: with the quantum dimensions taken at `q = e^{iπ/4}` (and the rest of the weights
+at `q = e^{iπ/3}`), the two local sums of the 3-3 move on the boundary colouring `bdry` differ: `-√2 ≠ -1`. -/
+theorem move33_wrong_q :
+    ∑ v : Fin 4 → Fin 2, localL (tlDelta 4) (colL v) ≠ ∑ v : Fin 4 → Fin 2, localR (tlDelta 4) (colR v) := by
+  have hL : ∑ v : Fin 4 → Fin 2, localL (tlDelta 4) (colL v) = -(√2 : ℂ) := by
+    rw [Finset.sum_eq_single vL (fun v _ hv => by
+        rw [localL_wrong, localL_three _ (colL_le v), mL_colL, if_neg hv]; simp)
+      (fun h => absurd (Finset.mem_univ _) h), localL_wrong, localL_three _ (colL_le vL), mL_colL, if_pos rfl, eL_vL,
+      show colL vL moveSig + (colL vL {0, 3, 4, 5} + (colL vL {1, 3, 4, 5} + colL vL {2, 3, 4, 5})) = 1 by
+        decide +kernel]
+    simp
+  have hR : ∑ v : Fin 4 → Fin 2, localR (tlDelta 4) (colR v) = -1 := by
+    rw [Finset.sum_eq_single 0 (fun v _ hv => by
+        rw [localR_wrong, localR_three _ (colR_le v), mR_colR, if_neg hv]; simp)
+      (fun h => absurd (Finset.mem_univ _) h), localR_wrong, localR_three _ (colR_le 0), mR_colR, if_pos rfl, eR_zero,
+      show colR 0 moveTau + (colR 0 {0, 1, 2, 3} + (colR 0 {0, 1, 2, 4} + colR 0 {0, 1, 2, 5})) = 0 by decide +kernel]
+    simp
+  rw [hL, hR]
+  intro h
+  have h2 : (√2 : ℝ) = 1 := by exact_mod_cast neg_inj.mp h
+  have : (√2 : ℝ) ^ 2 = 1 := by rw [h2]; norm_num
+  rw [Real.sq_sqrt (by norm_num)] at this
+  norm_num at this
 
 end Lightlike.TV.Test
