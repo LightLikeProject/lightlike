@@ -139,7 +139,7 @@ theorem laplaceBeltrami_term (i : A.ι) {t : ℝ} (ht : 0 < t) {x y : M}
     have := (A.subordinate i hy).2
     rw [mem_preimage, mem_ball, dist_eq_norm] at this
     exact lt_trans this (A.ρ_lt_r i)
-  rw [(NondegMetric.ofRiemannian hR).laplaceBeltrami_eq_coord (A.contMDiff_term_left i ht y) (A.z i) hx,
+  rw [(NondegMetric.ofRiemannian hR).laplaceBeltrami_eq_coord ((A.contMDiff_term_left i ht y).of_le (by norm_num)) (A.z i) hx,
     NondegMetric.laplaceCoord_eq_coordLaplacian]
   have heq : (fun x' => A.term i t x' y) ∘ κ.symm =ᶠ[𝓝 (κ x)] fun w => A.φ i y * A.H i t (κ y) w := by
     filter_upwards [(isOpen_extChartAt_target (A.z i)).mem_nhds (κ.map_source hx)] with w hw
