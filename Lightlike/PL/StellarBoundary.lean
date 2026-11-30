@@ -18,6 +18,9 @@ measured after lifting to `V ⊕ ℕ`, as for `StellarEquiv`.
 * `IsCombManifold.stellarBoundary_eq_empty_iff`, `IsCombManifold.stellarBoundary'_eq_empty_iff`: for
   a stellar `n`-manifold `K` (`IsCombManifold n K`, Definition 3.1), each boundary is empty exactly
   when `K` is a closed combinatorial `n`-manifold.
+* `IsCombManifold.stellarBoundary_eq_stellarBoundary'`: for a stellar manifold the two boundaries
+  are equal, since the link of every nonempty face is a stellar ball or a stellar sphere
+  (`IsCombManifold.link_face`).
 -/
 
 open Finset
@@ -129,6 +132,28 @@ theorem IsCombManifold.stellarBoundary'_eq_empty_iff {n : ℕ} {K : SComplex V} 
   · intro h0
     rw [← hK.stellarBoundary_eq_empty_iff]
     exact subset_empty.1 (h0 ▸ stellarBoundary_subset K)
+
+/-- **The two boundaries of a stellar manifold agree**: for `IsCombManifold n K`,
+`stellarBoundary K = stellarBoundary' K`, i.e. the link of a nonempty face is a stellar ball
+exactly when it is not a stellar sphere. By `IsCombManifold.link_face` the link of a nonempty face
+`σ` is stellar equivalent to a simplex on `n + 1 − #σ` vertices or to the boundary of a simplex on
+`n + 2 − #σ` vertices (Lickorish, p. 305), and no complex is both a ball and a sphere. -/
+theorem IsCombManifold.stellarBoundary_eq_stellarBoundary' {n : ℕ} {K : SComplex V}
+    (hK : IsCombManifold n K) : K.stellarBoundary = K.stellarBoundary' := by
+  refine (stellarBoundary_subset K).antisymm fun σ hσ => ?_
+  rw [mem_stellarBoundary'] at hσ
+  obtain ⟨hσK, hne, hns⟩ := hσ
+  refine mem_stellarBoundary.2 ⟨hσK, hne, ?_⟩
+  rcases hK.link_face hσK hne with ⟨A, hA, hLA⟩ | ⟨A, hA, hLA⟩
+  · rcases A.eq_empty_or_nonempty with rfl | hA'
+    · have := hK.card_le hσK
+      rw [card_empty] at hA
+      omega
+    · exact absurd ⟨A, hA', hLA⟩ hns
+  · rcases A.eq_empty_or_nonempty with rfl | hA'
+    · refine absurd ⟨{Sum.inr 0}, singleton_nonempty _, ?_⟩ hns
+      rwa [boundary_singleton]
+    · exact ⟨A, hA', hLA⟩
 
 end SComplex
 
