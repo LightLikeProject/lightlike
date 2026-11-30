@@ -9,7 +9,8 @@ weights around `σ` (`craneYetterWeight_eq_outer`), and the outer weight is the 
 orientations that agree away from the star (`cyOuterW_move`). `sum_pi_union_gen` splits a sum over the colourings of
 `S ∪ A` (disjoint) into the colourings of `S` and of `A` (`glueCol`), for any value monoid. Hence the state sum is the sum
 over the outer colourings of `cyOuterW` times the local sum `cyLocal` of the star (`craneYetter_eq_outer_sum`), and a
-local identity for every outer colouring gives the invariance under the move (`craneYetter_move_of_local`).
+local identity for every outer colouring gives the invariance under the move (`craneYetter_move_of_local`); for the 3-3 move the vertices and edges are
+unchanged (`faces_move_of_lt`), so equal local sums suffice (`craneYetter_move33_of_local`).
 -/
 
 open Finset Lightlike.FourD Complex4
@@ -188,5 +189,26 @@ theorem craneYetter_move_of_local (r : ℕ) (h : IsMove K σ τ) {o o' : Finset 
     Lightlike.SpinFoam.colFaces_filter_move h, mul_sum, mul_sum]
   refine sum_congr rfl fun c _ => ?_
   rw [cyOuterW_move r h ho, mul_left_comm, hloc, mul_left_comm]
+
+/-- The `k`-faces with fewer vertices than `σ` and `τ` are unchanged by the move. -/
+lemma faces_move_of_lt (h : IsMove K σ τ) {k : ℕ} (hσ : k + 1 < #σ) (hτ : k + 1 < #τ) :
+    (move K h).faces k = K.faces k := by
+  have e := Lightlike.SpinFoam.faces_filter_move h k
+  have h1 : ((move K h).faces k).filter (¬ τ ⊆ ·) = (move K h).faces k :=
+    filter_true_of_mem fun f hf hτf => by have := card_le_card hτf; rw [card_of_mem_faces hf] at this; omega
+  have h2 : (K.faces k).filter (¬ σ ⊆ ·) = K.faces k :=
+    filter_true_of_mem fun f hf hσf => by have := card_le_card hσf; rw [card_of_mem_faces hf] at this; omega
+  rw [h1, h2] at e
+  exact e
+
+/-- **The 3-3 move from its local identity**: with `#σ = #τ = 3` the vertices and edges are unchanged, so the local sums
+must agree. -/
+theorem craneYetter_move33_of_local (r : ℕ) (h : IsMove K σ τ) (hσ : #σ = 3) {o o' : Finset V → ℤ}
+    (ho : ∀ s ∈ K.simps, ¬ σ ⊆ s → o' s = o s)
+    (hloc : ∀ c : Finset V → ℕ, cyLocal r (move K h) τ σ o' c = cyLocal r K σ τ o c) :
+    craneYetter r (move K h) o' = craneYetter r K o := by
+  have hτ : #τ = 3 := by have := h.card; omega
+  refine craneYetter_move_of_local r h ho fun c => ?_
+  rw [faces_move_of_lt h (k := 0) (by omega) (by omega), faces_move_of_lt h (k := 1) (by omega) (by omega), hloc]
 
 end Lightlike.TV
