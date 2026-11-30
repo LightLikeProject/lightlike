@@ -404,6 +404,11 @@ import Lightlike.Geometry.HeatKernel.ShiftedParametrix
 import Lightlike.Geometry.HeatKernel.ShiftedParametrixTests
 import Lightlike.Geometry.HeatKernel.ChartOperatorBound
 import Lightlike.Geometry.HeatKernel.ChartOperatorBoundTests
+import Lightlike.Geometry.HeatKernel.ParametrixAtlas
+import Lightlike.Geometry.HeatKernel.ParametrixAtlasTests
+import Lightlike.Geometry.FlatTorusRiemannian
+import Lightlike.Geometry.HeatKernel.ManifoldParametrix
+import Lightlike.Geometry.HeatKernel.ManifoldParametrixTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
