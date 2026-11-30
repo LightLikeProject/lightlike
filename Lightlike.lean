@@ -437,6 +437,8 @@ import Lightlike.Geometry.HeatKernel.DominatedIteratedDeriv
 import Lightlike.Geometry.HeatKernel.DominatedIteratedDerivTests
 import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorPartial
 import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorPartialTests
+import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorJoint
+import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorJointTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
