@@ -18,7 +18,8 @@ net, the tetrahedral net and the Kauffman–Lins coefficient are continuous at `
 within the level (the generic identity near `π/r`, continuity of the right side and of the summands within the level,
 and the vanishing of the summands above the level at the root). In real form (`hexTerm_eq_klK`) a generic summand is a
 gauge independent of the middle channel times `klK · klK` times the twist eigenvalue (the gauges of the middle channel
-cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`).
+cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`), and the real part of a summand above the level
+(`hexReal`) tends to `hexLimR` when both middle triads are above the level and to `0` when one is (`tendsto_hexReal`).
 -/
 
 open Complex Finset Filter Topology
@@ -315,5 +316,82 @@ theorem decomp_klK {r : ℕ} (hr : 2 ≤ r) {a b c i D j : ℕ} (hb : RacahBound
     (decomp_racahG hr hb (j₃ := i))
   have h2 := h.congr (G := fun θ => klK θ a b c i D j) (fun θ => by simp only [klK])
   simpa only [zero_add, add_zero] using h2
+
+theorem continuousAt_triPi {r : ℕ} (hr : 2 ≤ r) (x y z : ℕ) :
+    ContinuousAt (fun θ => triPi θ x y z) (Real.pi / r) := by
+  unfold triPi
+  exact ((continuousAt_qfG hr _).mul (continuousAt_qfG hr _)).mul (continuousAt_qfG hr _)
+
+theorem triPi_root_ne {r x y z : ℕ} (hr : 2 ≤ r) (h : qAdm r x y z) : triPi (Real.pi / r) x y z ≠ 0 := by
+  unfold qAdm Lightlike.Pentagon.Tri at h
+  unfold triPi
+  simp only [qfG_root]
+  exact mul_ne_zero (mul_ne_zero (qfact_pos hr (by omega)).ne' (qfact_pos hr (by omega)).ne')
+    (qfact_pos hr (by omega)).ne'
+
+/-- The gauge of the hexagon summand (independent of the middle channel) is continuous at the root. -/
+theorem continuousAt_hexGauge {r : ℕ} (hr : 2 ≤ r) {x y c Y Z D : ℕ} (hY : Y + 1 < r) (hZ : Z + 1 < r)
+    (h1 : qAdm r c x Z) (h2 : qAdm r Z y D) :
+    ContinuousAt (fun θ => gaugeJ θ x y c Y D / gaugeI θ c x y Z D) (Real.pi / r) := by
+  unfold gaugeJ gaugeI
+  refine ContinuousAt.div (((continuousAt_triPi hr _ _ _).mul (continuousAt_triPi hr _ _ _)).div
+    (continuousAt_qfG hr _) ?_) (((continuousAt_triPi hr _ _ _).mul (continuousAt_triPi hr _ _ _)).div
+    (continuousAt_qfG hr _) ?_) ?_
+  · rw [qfG_root]; exact (qfact_pos hr hY).ne'
+  · rw [qfG_root]; exact (qfact_pos hr hZ).ne'
+  · rw [qfG_root]
+    exact div_ne_zero (mul_ne_zero (triPi_root_ne hr h1) (triPi_root_ne hr h2)) (qfact_pos hr hZ).ne'
+
+/-- The real part of the hexagon summand (the gauge, `klK`, and `klK` with the Racah sum in the symmetric form). -/
+noncomputable def hexReal (θ : ℝ) (x y c Y Z D X : ℕ) : ℝ :=
+  gaugeJ θ x y c Y D / gaugeI θ c x y Z D * klK θ x y c X D Y *
+    ((-1) ^ (Z + (c + x + Z) / 2 + (Z + y + D) / 2) * qnG θ (X + 1) * delta2G θ c x Z * delta2G θ Z y D *
+      racahG θ c D X y x Z)
+
+/-- The limit at the root of `hexReal` when the two middle triads are above the level. -/
+noncomputable def hexLimR (r x y c Y Z D X : ℕ) : ℝ :=
+  gaugeJ (Real.pi / r) x y c Y D / gaugeI (Real.pi / r) c x y Z D *
+    ((-1) ^ (X + (x + y + X) / 2 + (X + c + D) / 2) * qnum r (Y + 1) * delta2Reg r x y X * delta2Reg r X c D *
+      SRgAt r x y X c D Y) *
+    ((-1) ^ (Z + (c + x + Z) / 2 + (Z + y + D) / 2) * qnum r (X + 1) * delta2Reg r c x Z * delta2Reg r Z y D *
+      SRgAt r c D X y x Z)
+
+/-- **The limit of the real part above the level**: `hexLimR` if both middle triads are above the level, `0` if one is. -/
+theorem tendsto_hexReal {r : ℕ} (hr : 2 ≤ r) {x y c Y Z D X : ℕ}
+    (hx : x ≤ r - 2) (hy : y ≤ r - 2) (hc : c ≤ r - 2) (hYr : Y ≤ r - 2) (hD : D ≤ r - 2) (hZr : Z ≤ r - 2)
+    (hXl : X ≤ x + y) (hXD : X ≤ c + D)
+    (q1 : qAdm r c x Z) (q2 : qAdm r Z y D)
+    (habove : r - 1 ≤ (x + y + X) / 2 ∨ r - 1 ≤ (X + c + D) / 2) :
+    Tendsto (fun θ => hexReal θ x y c Y Z D X) (𝓝[≠] (Real.pi / r))
+      (𝓝 (if r - 1 ≤ (x + y + X) / 2 ∧ r - 1 ≤ (X + c + D) / 2 then hexLimR r x y c Y Z D X else 0)) := by
+  have q1' := q1; have q2' := q2
+  unfold qAdm Lightlike.Pentagon.Tri at q1' q2'
+  have hG := Decomp.of_continuousAt (r := r)
+    (continuousAt_hexGauge hr (x := x) (y := y) (c := c) (Y := Y) (Z := Z) (D := D) (by omega) (by omega) q1 q2)
+  have h1 := decomp_klK hr (a := x) (b := y) (c := c) (i := X) (D := D) (j := Y) ⟨hx, hy, hc, hD, hYr⟩
+    (by omega) (by omega)
+  have hd1 := decomp_delta2G hr c x Z (by omega)
+  have hd2 := decomp_delta2G hr Z y D (by omega)
+  have hR := decomp_racahG hr (j₁ := c) (j₂ := D) (j₃ := X) (j₄ := y) (j₅ := x) (j₆ := Z) ⟨hc, hD, hy, hx, hZr⟩
+  have hall := ((hG.mul h1).mul (((((decomp_const (r := r)
+    ((-1 : ℝ) ^ (Z + (c + x + Z) / 2 + (Z + y + D) / 2))).mul (decomp_qnG hr (X + 1))).mul hd1).mul hd2).mul hR))
+  have hall' := hall.congr (G := fun θ => hexReal θ x y c Y Z D X) (fun θ => by simp only [hexReal])
+  simp only [if_neg (show ¬ r ≤ (c + x + Z) / 2 + 1 by omega), if_neg (show ¬ r ≤ (Z + y + D) / 2 + 1 by omega)] at hall'
+  by_cases hb : r - 1 ≤ (x + y + X) / 2 ∧ r - 1 ≤ (X + c + D) / 2
+  · rw [if_pos hb]
+    simp only [if_pos (show r - 1 ≤ (x + y + X) / 2 ∨ r - 1 ≤ (c + D + X) / 2 by omega), if_pos (show r ≤ (x + y + X) / 2 + 1 by omega),
+      if_pos (show r ≤ (X + c + D) / 2 + 1 by omega), if_pos (show r - 1 ≤ (c + D + X) / 2 ∨ r - 1 ≤ (y + x + X) / 2 by omega)] at hall'
+    have := hall'.tendsto_eq hr
+    convert this using 2
+    unfold hexLimR SRgAt
+    ring_nf
+  · rw [if_neg hb]
+    rcases habove with ha | ha
+    · simp only [if_pos (show r - 1 ≤ (x + y + X) / 2 ∨ r - 1 ≤ (c + D + X) / 2 by omega), if_pos (show r ≤ (x + y + X) / 2 + 1 by omega), if_pos (show r - 1 ≤ (c + D + X) / 2 ∨ r - 1 ≤ (y + x + X) / 2 by omega)] at hall'
+      simp only [if_neg (show ¬ r ≤ (X + c + D) / 2 + 1 by omega)] at hall'
+      exact hall'.tendsto_zero hr (by norm_num)
+    · simp only [if_pos (show r - 1 ≤ (x + y + X) / 2 ∨ r - 1 ≤ (c + D + X) / 2 by omega), if_neg (show ¬ r ≤ (x + y + X) / 2 + 1 by omega),
+        if_pos (show r ≤ (X + c + D) / 2 + 1 by omega), if_pos (show r - 1 ≤ (c + D + X) / 2 ∨ r - 1 ≤ (y + x + X) / 2 by omega)] at hall'
+      exact hall'.tendsto_zero hr (by norm_num)
 
 end Lightlike.TV
