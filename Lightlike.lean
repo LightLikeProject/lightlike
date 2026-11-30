@@ -2339,6 +2339,7 @@ import Lightlike.TuraevViro.CraneYetterSphere
 import Lightlike.TuraevViro.CraneYetterSphereCheck
 import Lightlike.TuraevViro.CraneYetterSphereSupport
 import Lightlike.TuraevViro.CraneYetterSphereSum
+import Lightlike.TuraevViro.CraneYetterDims
 import Lightlike.TuraevViro.CraneYetterTests
 import Lightlike.TuraevViro.LevelOne
 import Lightlike.TuraevViro.PLInvariance
