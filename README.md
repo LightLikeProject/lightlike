@@ -57,4 +57,4 @@ Lean and Mathlib `v4.35.0`, Physlib at `cdfa609`. A full build from source needs
 
 [Catalog](docs/RESULTS.md) · [Roadmap](ROADMAP.md) · [Conventions](docs/CONVENTIONS.md) · [Related projects](docs/related-work.md) · [Discord](https://discord.gg/Eyx3zTx9JW) · [Discussions](https://github.com/LightLikeProject/lightlike/discussions)
 
-Apache License 2.0, © The Lightlike contributors. Cite via [CITATION.cff](CITATION.cff). Contact: lightlike.project@gmail.com.
+Apache License 2.0, © The Lightlike contributors. Cite via [CITATION.cff](CITATION.cff). Contact: lightlike.project@gmail.com. Lightlike welcomes contributors and co-maintainers. Maintainer: [Rolandas Tumėnas](https://github.com/RolandasTMNS).
