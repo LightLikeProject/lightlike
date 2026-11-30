@@ -54,28 +54,29 @@ def NondegMetric.laplaceBeltrami (f : M → ℝ) (x : M) : ℝ :=
 theorem top_add_one_le_top : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by
   exact le_of_eq (by rfl)
 
-/-- The partial derivatives of a smooth function in a chart are smooth on the chart target. -/
-theorem contDiffOn_coordPartial {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M) (j : Fin n) :
-    ContDiffOn ℝ ∞ (fun y => coordPartial x₀ f y j) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
+/-- The partial derivatives of a `C²` function in a chart are `C¹` on the chart target. -/
+theorem contDiffOn_coordPartial {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M) (j : Fin n) :
+    ContDiffOn ℝ 1 (fun y => coordPartial x₀ f y j) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
   have h := ((contDiffOn_chart_comp hf x₀).fderiv_of_isOpen (isOpen_extChartAt_target x₀)
-    top_add_one_le_top)
+    (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2))
   exact h.clm_apply contDiffOn_const
 
-/-- The flux is smooth on the chart target. -/
-theorem NondegMetric.contDiffOn_lapFlux {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M)
+/-- The flux of a `C²` function is `C¹` on the chart target. -/
+theorem NondegMetric.contDiffOn_lapFlux {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M)
     (i : Fin n) :
-    ContDiffOn ℝ ∞ (g.lapFlux x₀ f i) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target :=
-  (g.contDiffOn_volDensity x₀).mul
-    (ContDiffOn.sum fun j _ => (g.contDiffOn_coordMetric_inv x₀ i j).mul (contDiffOn_coordPartial hf x₀ j))
+    ContDiffOn ℝ 1 (g.lapFlux x₀ f i) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target :=
+  ((g.contDiffOn_volDensity x₀).of_le (by exact_mod_cast le_top)).mul
+    (ContDiffOn.sum fun j _ => ((g.contDiffOn_coordMetric_inv x₀ i j).of_le (by exact_mod_cast le_top)).mul
+      (contDiffOn_coordPartial hf x₀ j))
 
-/-- The coordinate Laplacian is continuous (indeed smooth) on the chart target. -/
-theorem NondegMetric.contDiffOn_laplaceCoord {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M) :
-    ContDiffOn ℝ ∞ (g.laplaceCoord x₀ f) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
-  have hρ : ContDiffOn ℝ ∞ (fun y => (g.volDensity x₀ y)⁻¹) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target :=
-    (g.contDiffOn_volDensity x₀).inv fun y hy => (g.volDensity_pos x₀ hy).ne'
+/-- The coordinate Laplacian of a `C²` function is continuous on the chart target. -/
+theorem NondegMetric.contDiffOn_laplaceCoord {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M) :
+    ContDiffOn ℝ 0 (g.laplaceCoord x₀ f) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
+  have hρ : ContDiffOn ℝ 0 (fun y => (g.volDensity x₀ y)⁻¹) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target :=
+    (((g.contDiffOn_volDensity x₀).inv fun y hy => (g.volDensity_pos x₀ hy).ne').of_le (by exact_mod_cast le_top))
   refine hρ.neg.mul (ContDiffOn.sum fun i _ => ?_)
   exact ((g.contDiffOn_lapFlux hf x₀ i).fderiv_of_isOpen (isOpen_extChartAt_target x₀)
-    top_add_one_le_top).clm_apply contDiffOn_const
+    (by norm_num : (0 : WithTop ℕ∞) + 1 ≤ 1)).clm_apply contDiffOn_const
 
 /-- A continuous function times a function continuous on an open set containing its topological support is
 continuous. -/
@@ -88,8 +89,8 @@ theorem continuous_mul_of_tsupport_subset {E : Type*} [TopologicalSpace E] {U : 
 
 /-- **The weak form of the Laplacian in a chart**: for `Ψ` smooth with compact support in the chart target,
 `∫ Ψ ρ Δ₀F dy = ∫ ρ Σᵢⱼ g^{ij} ∂ᵢΨ ∂ⱼF dy`. -/
-theorem NondegMetric.integral_mul_laplaceCoord {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M)
-    {Ψ : (Fin n → ℝ) → ℝ} (hΨ : ContDiff ℝ ∞ Ψ) (hΨc : HasCompactSupport Ψ)
+theorem NondegMetric.integral_mul_laplaceCoord {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M)
+    {Ψ : (Fin n → ℝ) → ℝ} (hΨ : ContDiff ℝ 1 Ψ) (hΨc : HasCompactSupport Ψ)
     (hΨs : tsupport Ψ ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target) :
     ∫ y, Ψ y * (g.volDensity x₀ y * g.laplaceCoord x₀ f y) =
       ∫ y, g.volDensity x₀ y *
@@ -97,11 +98,11 @@ theorem NondegMetric.integral_mul_laplaceCoord {f : M → ℝ} (hf : ContMDiff �
   set U := (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target with hU
   have hUo : IsOpen U := isOpen_extChartAt_target x₀
   set V := fun i => g.lapFlux x₀ f i with hV
-  have hVc : ∀ i, ContDiffOn ℝ ∞ (V i) U := fun i => g.contDiffOn_lapFlux hf x₀ i
+  have hVc : ∀ i, ContDiffOn ℝ 1 (V i) U := fun i => g.contDiffOn_lapFlux hf x₀ i
   have hdΨ : ∀ i, Continuous fun y => fderiv ℝ Ψ y (Pi.single i 1) := fun i =>
-    (hΨ.continuous_fderiv (by simp)).clm_apply continuous_const
+    (hΨ.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hdV : ∀ i, ContinuousOn (fun y => fderiv ℝ (V i) y (Pi.single i 1)) U := fun i =>
-    ((hVc i).continuousOn_fderiv_of_isOpen hUo (by simp)).clm_apply continuousOn_const
+    ((hVc i).continuousOn_fderiv_of_isOpen hUo le_rfl).clm_apply continuousOn_const
   -- the integrand of the left side is `-Σᵢ Ψ ∂ᵢVᵢ`
   have hL : ∀ y, Ψ y * (g.volDensity x₀ y * g.laplaceCoord x₀ f y) =
       -∑ i, Ψ y * fderiv ℝ (V i) y (Pi.single i 1) := by
@@ -127,8 +128,8 @@ theorem NondegMetric.integral_mul_laplaceCoord {f : M → ℝ} (hf : ContMDiff �
   have hibp : ∀ i, ∫ y, Ψ y * fderiv ℝ (V i) y (Pi.single i 1) =
       -∫ y, fderiv ℝ Ψ y (Pi.single i 1) * V i y := fun i =>
     integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (hint2 i) (hint1 i) (hint3 i)
-      (fun y _ => (hΨ.differentiable (by simp)) y)
-      (fun y hy => ((hVc i).contDiffAt (hUo.mem_nhds (hΨs hy))).differentiableAt (by simp))
+      (fun y _ => (hΨ.differentiable one_ne_zero) y)
+      (fun y hy => ((hVc i).contDiffAt (hUo.mem_nhds (hΨs hy))).differentiableAt one_ne_zero)
   simp_rw [hL]
   rw [integral_neg, integral_finsetSum _ fun i _ => hint1 i]
   simp_rw [hibp]

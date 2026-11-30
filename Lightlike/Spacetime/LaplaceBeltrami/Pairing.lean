@@ -39,8 +39,8 @@ def coordPartial (x₀ : M) (f : M → ℝ) (y : Fin n → ℝ) (i : Fin n) : �
 /-- A smooth function is smooth in every chart, on the chart target. The same statement, with the arguments in the other
 order, is `Lightlike.contDiffOn_comp_extChartAt_symm` in `Lightlike/Spacetime/NullHypersurface.lean`; this file does not import
 it because that file pulls in the Raychaudhuri layer. -/
-theorem contDiffOn_chart_comp {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M) :
-    ContDiffOn ℝ ∞ (f ∘ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).symm) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
+theorem contDiffOn_chart_comp {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M) :
+    ContDiffOn ℝ 2 (f ∘ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).symm) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
   have := (contMDiff_iff.1 hf).2 x₀ (0 : ℝ)
   simpa [extChartAt_model_space_eq_id] using this
 
@@ -63,7 +63,7 @@ theorem differentiableAt_chartChange (x₀ x₁ p : M) (hp0 : p ∈ (extChartAt 
 
 /-- **The chain rule between two charts**: `∂ᵢ(f∘φ₀⁻¹)(φ₀ p) = Σ_μ ∂_μ(f∘φ₁⁻¹)(φ₁ p) · C_{μi}` with `C` the chart-change
 map at `p`. -/
-theorem coordPartial_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ x₁ p : M)
+theorem coordPartial_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ x₁ p : M)
     (hp0 : p ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) (hp1 : p ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₁).source)
     (i : Fin n) :
     coordPartial x₀ f (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ p) i =
@@ -82,7 +82,7 @@ theorem coordPartial_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin 
     rw [φ₁.left_inv hy.2]
   have hd1 : DifferentiableAt ℝ (f ∘ φ₁.symm) (φ₁ p) :=
     ((contDiffOn_chart_comp hf x₁).contDiffAt
-      ((isOpen_extChartAt_target x₁).mem_nhds (φ₁.map_source hp1))).differentiableAt (by simp)
+      ((isOpen_extChartAt_target x₁).mem_nhds (φ₁.map_source hp1))).differentiableAt (by norm_num)
   have hd2 := differentiableAt_chartChange x₀ x₁ p hp0 hp1
   have hτ : (φ₁ ∘ φ₀.symm) (φ₀ p) = φ₁ p := by simp only [Function.comp_apply]; rw [φ₀.left_inv hp0]
   unfold coordPartial
@@ -111,8 +111,8 @@ theorem NondegMetric.dualPairCoord_eq_dotProduct (x₀ : M) (f h : M → ℝ) (y
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
 /-- **The pairing `g⁻¹(df, dh)` is the same in any two charts** at a point of their overlap. -/
-theorem NondegMetric.dualPairCoord_chart_change {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ h) (x₀ x₁ p : M)
+theorem NondegMetric.dualPairCoord_chart_change {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 h) (x₀ x₁ p : M)
     (hp0 : p ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) (hp1 : p ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₁).source) :
     g.dualPairCoord x₀ f h (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ p) =
       g.dualPairCoord x₁ f h (extChartAt 𝓘(ℝ, Fin n → ℝ) x₁ p) := by
@@ -133,7 +133,7 @@ theorem NondegMetric.dualPairCoord_chart_change {f h : M → ℝ} (hf : ContMDif
   have hdetC : IsUnit C.det := by
     rw [hG, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose] at hdet0
     exact isUnit_of_mul_isUnit_right hdet0
-  have hvec : ∀ {u : M → ℝ}, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ u →
+  have hvec : ∀ {u : M → ℝ}, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 u →
       (fun i => coordPartial x₀ u (φ₀ p) i) = Cᵀ *ᵥ fun μ => coordPartial x₁ u (φ₁ p) μ := by
     intro u hu
     funext i
@@ -155,8 +155,8 @@ theorem NondegMetric.dualPairCoord_chart_change {f h : M → ℝ} (hf : ContMDif
   rw [h1, h2]
 
 /-- **`g⁻¹(df, dh)` at `p` in any chart containing `p`.** -/
-theorem NondegMetric.dualPair_eq_coord {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ h) (x₀ p : M)
+theorem NondegMetric.dualPair_eq_coord {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 h) (x₀ p : M)
     (hp0 : p ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) :
     g.dualPair f h p = g.dualPairCoord x₀ f h (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ p) :=
   (g.dualPairCoord_chart_change hf hh x₀ p p hp0 (mem_extChartAt_source p)).symm

@@ -5,7 +5,7 @@ import Lightlike.Spacetime.LaplaceBeltrami.Weak
 # Green's formula for the Laplace–Beltrami operator on a compact manifold
 
 For a smooth nondegenerate metric `g` on a compact Hausdorff manifold modelled on `ℝⁿ`, with its volume measure, and
-smooth functions `f, h`:
+`C²` functions `f, h`:
 
 * `NondegMetric.integral_mul_laplaceBeltrami` (**Green's first identity**): `∫_M h Δ_g f dvol_g = ∫_M g⁻¹(dh, df) dvol_g`;
 * `NondegMetric.integral_mul_laplaceBeltrami_symm` (**symmetry**): `∫_M h Δ_g f = ∫_M f Δ_g h`;
@@ -38,25 +38,25 @@ theorem continuous_of_continuousOn_extChartAt_source {F : M → ℝ}
   continuous_iff_continuousAt.2 fun x =>
     (hF x).continuousAt ((isOpen_extChartAt_source x).mem_nhds (mem_extChartAt_source x))
 
-/-- **The Laplace–Beltrami operator of a smooth function is continuous.** -/
-theorem NondegMetric.continuous_laplaceBeltrami {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) :
+/-- **The Laplace–Beltrami operator of a `C²` function is continuous.** -/
+theorem NondegMetric.continuous_laplaceBeltrami {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) :
     Continuous (g.laplaceBeltrami f) :=
   continuous_of_continuousOn_extChartAt_source fun x₀ =>
     (g.continuousOn_laplaceAt hf x₀).congr fun _ hx => g.laplaceBeltrami_eq_coord hf x₀ hx
 
 /-- **`g⁻¹(dψ, df)` is continuous.** -/
-theorem NondegMetric.continuous_dualPair {f ψ : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ ψ) : Continuous (g.dualPair ψ f) :=
+theorem NondegMetric.continuous_dualPair {f ψ : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 ψ) : Continuous (g.dualPair ψ f) :=
   continuous_of_continuousOn_extChartAt_source fun x₀ => g.continuousOn_dualPair hf hψ x₀
 
-/-- `g⁻¹(dψ, df)` is additive in `ψ` over a finite sum of smooth functions. -/
+/-- `g⁻¹(dψ, df)` is additive in `ψ` over a finite sum of `C²` functions. -/
 theorem NondegMetric.dualPair_sum {ι : Type*} (S : Finset ι) {ψ : ι → M → ℝ}
-    (hψ : ∀ i, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ (ψ i)) (f : M → ℝ) (x : M) :
+    (hψ : ∀ i, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (ψ i)) (f : M → ℝ) (x : M) :
     g.dualPair (fun y => ∑ i ∈ S, ψ i y) f x = ∑ i ∈ S, g.dualPair (ψ i) f x := by
   have hd : ∀ i, DifferentiableAt ℝ (ψ i ∘ (extChartAt 𝓘(ℝ, Fin n → ℝ) x).symm)
       (extChartAt 𝓘(ℝ, Fin n → ℝ) x x) := fun i =>
     ((contDiffOn_chart_comp (hψ i) x).contDiffAt
-      ((isOpen_extChartAt_target x).mem_nhds (mem_extChartAt_target x))).differentiableAt (by simp)
+      ((isOpen_extChartAt_target x).mem_nhds (mem_extChartAt_target x))).differentiableAt (by norm_num)
   have hcp : ∀ k, coordPartial x (fun y => ∑ i ∈ S, ψ i y) (extChartAt 𝓘(ℝ, Fin n → ℝ) x x) k =
       ∑ i ∈ S, coordPartial x (ψ i) (extChartAt 𝓘(ℝ, Fin n → ℝ) x x) k := by
     intro k
@@ -93,8 +93,8 @@ theorem NondegMetric.dualPair_const_left (c : ℝ) (f : M → ℝ) (x : M) : g.d
 variable [CompactSpace M]
 
 /-- **Green's first identity on a compact manifold**: `∫_M h Δ_g f dvol_g = ∫_M g⁻¹(dh, df) dvol_g`. -/
-theorem NondegMetric.integral_mul_laplaceBeltrami {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ h) :
+theorem NondegMetric.integral_mul_laplaceBeltrami {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 h) :
     ∫ x, h x * g.laplaceBeltrami f x ∂g.volumeMeasure = ∫ x, g.dualPair h f x ∂g.volumeMeasure := by
   haveI := g.isFiniteMeasure_volumeMeasure
   obtain ⟨χ, hχ⟩ := SmoothPartitionOfUnity.exists_isSubordinate_chartAt_source 𝓘(ℝ, Fin n → ℝ) M
@@ -104,10 +104,10 @@ theorem NondegMetric.integral_mul_laplaceBeltrami {f h : M → ℝ} (hf : ContMD
     intro x
     rw [← χ.sum_eq_one (mem_univ x), finsum_eq_sum_of_support_subset]
     intro i hi
-    simp only [hS, Set.Finite.coe_toFinset, mem_setOf_eq]
+    simp only [hS, Set.Finite.coe_toFinset, mem_ofPred_eq]
     exact ⟨x, hi⟩
   set ψ := fun i x => χ i x * h x with hψdef
-  have hψ : ∀ i, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ (ψ i) := fun i => (χ i).contMDiff.mul hh
+  have hψ : ∀ i, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (ψ i) := fun i => ((χ i).contMDiff.of_le (by norm_num)).mul hh
   have hψs : ∀ i, tsupport (ψ i) ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) i).source := fun i =>
     (tsupport_mul_subset_left).trans (by rw [extChartAt_source]; exact hχ i)
   have hψc : ∀ i, HasCompactSupport (ψ i) := fun i => isCompact_univ.of_isClosed_subset (isClosed_tsupport _)
@@ -134,14 +134,14 @@ theorem NondegMetric.integral_mul_laplaceBeltrami {f h : M → ℝ} (hf : ContMD
         rw [← g.dualPair_sum S hψ f x, ← hh_eq]
 
 /-- **The Laplace–Beltrami operator is symmetric**: `∫_M h Δ_g f = ∫_M f Δ_g h`. -/
-theorem NondegMetric.integral_mul_laplaceBeltrami_symm {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ h) :
+theorem NondegMetric.integral_mul_laplaceBeltrami_symm {f h : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hh : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 h) :
     ∫ x, h x * g.laplaceBeltrami f x ∂g.volumeMeasure = ∫ x, f x * g.laplaceBeltrami h x ∂g.volumeMeasure := by
   rw [g.integral_mul_laplaceBeltrami hf hh, g.integral_mul_laplaceBeltrami hh hf]
   exact integral_congr_ae (Eventually.of_forall fun x => g.dualPair_comm f h x)
 
 /-- **The integral of a Laplacian vanishes** on a compact manifold. -/
-theorem NondegMetric.integral_laplaceBeltrami_eq_zero {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) :
+theorem NondegMetric.integral_laplaceBeltrami_eq_zero {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) :
     ∫ x, g.laplaceBeltrami f x ∂g.volumeMeasure = 0 := by
   have := g.integral_mul_laplaceBeltrami hf (contMDiff_const (c := (1 : ℝ)))
   simp only [one_mul] at this
