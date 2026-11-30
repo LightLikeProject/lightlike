@@ -453,6 +453,8 @@ import Lightlike.Geometry.HeatKernel.DuhamelTime
 import Lightlike.Geometry.HeatKernel.DuhamelTimeTests
 import Lightlike.Geometry.HeatKernel.DuhamelFTC
 import Lightlike.Geometry.HeatKernel.DuhamelFTCTests
+import Lightlike.Geometry.HeatKernel.LeviHeatEquation
+import Lightlike.Geometry.HeatKernel.LeviHeatEquationTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
