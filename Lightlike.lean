@@ -2243,6 +2243,7 @@ import Lightlike.TuraevViro.QSixJGenericBE
 import Lightlike.TuraevViro.QSixJGenericPentagon
 import Lightlike.TuraevViro.QSixJGenericHex
 import Lightlike.TuraevViro.QSixJHexLimit
+import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
 import Lightlike.TuraevViro.QSixJRegular
