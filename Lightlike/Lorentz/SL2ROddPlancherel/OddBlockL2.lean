@@ -2,6 +2,7 @@ import Mathlib
 import Lightlike.Lorentz.SL2ROddPlancherel.OddBlockClaims
 import Lightlike.Lorentz.SL2RPlancherel.SphericalL2
 import Lightlike.Lorentz.SL2RPlancherel.PrincipalCoeff
+import Lightlike.Lorentz.SL2RPlancherel.LadderComplete
 
 /-!
 # The block maps of an odd block into `L²(0, ∞)`
@@ -189,9 +190,68 @@ theorem norm_blockL2 {P : (ℝ → ℂ) → ℝ → ℂ} {W : ℝ → ℝ} {a r 
     ‖blockL2 hP hWc hW0 hclaim hdense f‖ = ‖f‖ :=
   (blockL2 hP hWc hW0 hclaim hdense).norm_map f
 
+/-- **Density of the source images** from the surjectivity of the profile map onto the test functions of
+`(0, ∞)`: a vector orthogonal to the range is orthogonal to every test function, hence zero. -/
+theorem denseRange_blockE {P : (ℝ → ℂ) → ℝ → ℂ} {a r : ℝ} {p : ℕ} (hP : GoodProf P a r p)
+    (hsurj : ∀ H : ℝ → ℂ, ContDiff ℝ ∞ H → HasCompactSupport H → tsupport H ⊆ Ioi 0 →
+      ∃ G : ℝ → ℂ, IsGen G ∧ ∀ ξ : ℝ, 0 < ξ → P G ξ = H ξ) :
+    DenseRange (blockE hP) := by
+  set μ : Measure ℝ := volume.restrict (Ioi (0 : ℝ)) with hμ
+  have hinv : ContDiffOn ℝ ∞ (fun ξ => (((Real.pi * Real.sqrt (Real.sinh ξ))⁻¹ : ℝ) : ℂ)) (Ioi 0) := by
+    have hsq : ContDiffOn ℝ ∞ (fun ξ => Real.sqrt (Real.sinh ξ)) (Ioi 0) :=
+      Real.contDiff_sinh.contDiffOn.sqrt fun x hx => (Real.sinh_pos_iff.2 hx).ne'
+    refine Complex.ofRealCLM.contDiff.comp_contDiffOn ((contDiffOn_const.mul hsq).inv fun x hx => ?_)
+    exact mul_ne_zero Real.pi_ne_zero (Real.sqrt_pos.2 (Real.sinh_pos_iff.2 hx)).ne'
+  have hclos : (LinearMap.range (blockE hP)).topologicalClosure = ⊤ := by
+    rw [Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
+    intro f hf
+    have horth : ∀ g : ℝ → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Ioi 0 →
+        ∫ x, g x • (f : ℝ → ℂ) x = 0 := by
+      intro g hg hgc hgsub
+      set K : ℝ → ℂ := fun x => ((g x : ℝ) : ℂ) with hK
+      have hKs : ContDiff ℝ ∞ K := Complex.ofRealCLM.contDiff.comp hg
+      have hKsupp : tsupport K = tsupport g := by simp [hK, tsupport, Function.support]
+      set H : ℝ → ℂ := fun x => K x * (((Real.pi * Real.sqrt (Real.sinh x))⁻¹ : ℝ) : ℂ) with hH
+      have hHs : ContDiff ℝ ∞ H :=
+        contDiff_mul_of_tsupport_subset isOpen_Ioi hKs (hKsupp ▸ hgsub) hinv
+      have hHsupp : tsupport H ⊆ tsupport g := by
+        rw [← hKsupp]; exact closure_mono (Function.support_mul_subset_left _ _)
+      have hHc : HasCompactSupport H := hgc.mono' ((subset_tsupport _).trans hHsupp)
+      obtain ⟨G, hGgen, hG⟩ := hsurj H hHs hHc (hHsupp.trans hgsub)
+      have h0 : inner ℂ (blockE hP ⟨G, hGgen.1, hGgen.2⟩) f = 0 :=
+        (Submodule.mem_orthogonal _ _).1 hf _ (LinearMap.mem_range_self _ _)
+      rw [MeasureTheory.L2.inner_def] at h0
+      have hcoe : (blockE hP ⟨G, hGgen.1, hGgen.2⟩ : ℝ → ℂ) =ᵐ[μ] blockSrc P G :=
+        MemLp.coeFn_toLp (memLp_blockSrc hP hGgen)
+      have hsrc : ∀ᵐ x ∂μ, (blockE hP ⟨G, hGgen.1, hGgen.2⟩ : ℝ → ℂ) x = K x := by
+        filter_upwards [hcoe, ae_restrict_mem measurableSet_Ioi] with x hx hxpos
+        have hs : 0 < Real.sqrt (Real.sinh x) := Real.sqrt_pos.2 (Real.sinh_pos_iff.2 hxpos)
+        rw [hx, blockSrc, hG x hxpos, hH]
+        have hne : ((Real.pi * Real.sqrt (Real.sinh x) : ℝ) : ℂ) ≠ 0 := by
+          exact_mod_cast (mul_pos Real.pi_pos hs).ne'
+        have hs' : ((Real.sqrt (Real.sinh x) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hs.ne'
+        have hpi : ((Real.pi : ℝ) : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+        push_cast
+        field_simp
+      rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Ioi (0 : ℝ)) fun x hx => by
+        have : x ∉ tsupport g := fun h => hx (hgsub h)
+        simp [image_eq_zero_of_notMem_tsupport this]]
+      rw [← h0]
+      refine integral_congr_ae ?_
+      filter_upwards [hsrc] with x hx
+      rw [hx, hK, Complex.real_smul]
+      simp [mul_comm]
+    have hfloc : LocallyIntegrableOn (f : ℝ → ℂ) (Ioi 0) :=
+      locallyIntegrableOn_of_locallyIntegrable_restrict ((Lp.memLp f).locallyIntegrable (by norm_num))
+    have key := isOpen_Ioi.ae_eq_zero_of_integral_contDiff_smul_eq_zero (μ := volume) hfloc horth
+    refine Lp.eq_zero_iff_ae_eq_zero.2 ?_
+    exact (ae_restrict_iff' measurableSet_Ioi).2 key
+  have := Submodule.dense_iff_topologicalClosure_eq_top.2 hclos
+  rwa [LinearMap.coe_range] at this
+
 /-- The weights of the odd blocks are continuous and nonnegative on `ρ > 0`. -/
 lemma Wn_continuous (n : ℕ) : Continuous (Wn n) :=
-  continuous_finset_prod _ fun _ _ => (continuous_const.add (continuous_id.pow 2))
+  continuous_finsetProd _ fun _ _ => (continuous_const.add (continuous_id.pow 2))
 
 lemma continuous_oppWeight (s l : ℕ) : Continuous fun ρ : ℝ => Wn s ρ * Wn l ρ :=
   (Wn_continuous s).mul (Wn_continuous l)
