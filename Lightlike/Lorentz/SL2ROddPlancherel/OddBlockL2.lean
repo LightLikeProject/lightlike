@@ -266,4 +266,46 @@ def sameBlockL2 (j k : ℕ) (hdense : DenseRange (blockE (good_sameProf k j))) :
   blockL2 (good_sameProf k j) (continuous_sameWeight j k)
     (fun ρ _ => by have := Wn_pos j ρ; have := Wn_pos k ρ; positivity) (sameClaim_all j k) hdense
 
+/-- The source map with values in the closure of its range. -/
+def blockEcl {P : (ℝ → ℂ) → ℝ → ℂ} {a r : ℝ} {p : ℕ} (hP : GoodProf P a r p) :
+    smoothCS →ₗ[ℂ] ↥(LinearMap.range (blockE hP)).topologicalClosure :=
+  (blockE hP).codRestrict _ fun G => Submodule.le_topologicalClosure _ (LinearMap.mem_range_self _ G)
+
+theorem denseRange_blockEcl {P : (ℝ → ℂ) → ℝ → ℂ} {a r : ℝ} {p : ℕ} (hP : GoodProf P a r p) :
+    DenseRange (blockEcl hP) := by
+  intro x
+  rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image, mem_preimage]
+  have himg : Subtype.val '' range (blockEcl hP) = range (blockE hP) := by
+    ext y
+    constructor
+    · rintro ⟨_, ⟨G, rfl⟩, rfl⟩; exact ⟨G, rfl⟩
+    · rintro ⟨G, rfl⟩; exact ⟨_, ⟨G, rfl⟩, rfl⟩
+  have hx : (x : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ)))) ∈ closure (range (blockE hP)) := by
+    have h : (x : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ)))) ∈
+        (((LinearMap.range (blockE hP)).topologicalClosure : Submodule ℂ _) : Set _) := x.2
+    rwa [Submodule.topologicalClosure_coe] at h
+  convert hx using 2
+
+/-- **The Plancherel isometry of a block on the closure of the source images** (the images need not be dense, as
+for the opposite-sign blocks, whose orthogonal complement is the discrete part). -/
+def blockL2Cl {P : (ℝ → ℂ) → ℝ → ℂ} {W : ℝ → ℝ} {a r : ℝ} {p : ℕ} (hP : GoodProf P a r p)
+    (hWc : Continuous W) (hW0 : ∀ ρ : ℝ, 0 < ρ → 0 ≤ W ρ) (hclaim : ClaimGen P W) :
+    ↥(LinearMap.range (blockE hP)).topologicalClosure →ₗᵢ[ℂ] Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) :=
+  LinearMap.extendOfIsometry (blockF hWc hW0 hclaim) (denseRange_blockEcl hP) fun G => by
+    rw [norm_blockF hP hWc hW0 hclaim G]
+    rfl
+
+theorem blockL2Cl_apply {P : (ℝ → ℂ) → ℝ → ℂ} {W : ℝ → ℝ} {a r : ℝ} {p : ℕ} (hP : GoodProf P a r p)
+    (hWc : Continuous W) (hW0 : ∀ ρ : ℝ, 0 < ρ → 0 ≤ W ρ) (hclaim : ClaimGen P W) (G : smoothCS) :
+    blockL2Cl hP hWc hW0 hclaim (blockEcl hP G) = blockF hWc hW0 hclaim G :=
+  LinearMap.extendOfIsometry_eq (blockF hWc hW0 hclaim) (denseRange_blockEcl hP) _ G
+
+/-- **The Plancherel isometry of the opposite-sign odd block `(1/2 + s, -(1/2 + l))`** on the closure of its source
+images. -/
+def oppBlockIso (s l : ℕ) :
+    ↥(LinearMap.range (blockE (good_oppProf l s))).topologicalClosure →ₗᵢ[ℂ]
+      Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) :=
+  blockL2Cl (good_oppProf l s) (continuous_oppWeight s l)
+    (fun ρ _ => by have := Wn_pos s ρ; have := Wn_pos l ρ; positivity) (oppClaim_all s l)
+
 end Lightlike.Lorentz.SL2ROddPlancherel
