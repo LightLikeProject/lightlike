@@ -178,7 +178,8 @@ theorem levi_kernel_heat [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) (x y : 
     show ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ (fun x => ∑ i, A.term i t x y)
     exact contMDiff_finsetSum fun i _ => A.contMDiff_term_left i ht.1 y
   have hHs : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (fun x => A.kernel t x y) := hHs'.of_le (by norm_num)
-  obtain ⟨hWs, hWΔ⟩ := A.laplaceBeltrami_levi_conv_kernel hN y ht1
+  obtain ⟨CW, hCW⟩ := A.laplaceBeltrami_levi_conv_kernel hN
+  obtain ⟨hWs, -, hWΔ⟩ := hCW y t ht1
   rw [show (fun x => A.leviKernel t x y) = fun x' => A.kernel t x' y - levi_conv μ A.kernel Φ t x' y from rfl,
     laplaceBeltrami_sub_ofRiemannian hHs hWs, hWΔ x]
   -- `dK + Δ K f_s = ∫ R f_s` on `(0, t)`
@@ -240,6 +241,31 @@ theorem levi_kernel_heat [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) (x y : 
       (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x' => A.kernel t x' y) x := rfl
   linarith [hsum, hvol, hheat]
 
+
+/-- **Levi's correction solves the inhomogeneous heat equation** `(∂ₜ + Δ_x)(H # Φ) = R`: for `t ∈ (0, 1)`, with
+`∂ₜ (H # Φ) = Φ + ∫₀ᵗ dK` (`hasDerivAt_levi_conv_kernel`). -/
+theorem levi_conv_kernel_heat [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) (x y : M) {t : ℝ}
+    (ht : t ∈ Ioo (0 : ℝ) 1) :
+    (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr t x y +
+        ∫ s in Ioo 0 t, A.dK x y (t - s) s) +
+      (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure
+        A.kernel (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) x =
+      A.heatErr t x y := by
+  obtain ⟨D, hD, hDeq⟩ := A.levi_kernel_heat hN x y ht
+  have hHd := (A.hasDerivAt_kernel_time x).1 t ht.1 y
+  have hWd := A.hasDerivAt_levi_conv_kernel hN x y ht
+  have hDe := hD.unique (hHd.sub hWd)
+  have hHs' : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ (fun x => A.kernel t x y) := by
+    show ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ (fun x => ∑ i, A.term i t x y)
+    exact contMDiff_finsetSum fun i _ => A.contMDiff_term_left i ht.1 y
+  obtain ⟨CW, hCW⟩ := A.laplaceBeltrami_levi_conv_kernel hN
+  obtain ⟨hWs, -, -⟩ := hCW y t ⟨ht.1, ht.2.le⟩
+  have hΔ := laplaceBeltrami_sub_ofRiemannian (hR := hR) (hHs'.of_le (by norm_num)) hWs x
+  have hheat : A.heatErr t x y = deriv (fun s => A.kernel s x y) t +
+      (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x' => A.kernel t x' y) x := rfl
+  simp only [leviKernel] at hDeq
+  rw [hΔ, hDe] at hDeq
+  linarith
 
 end ParametrixAtlas
 
