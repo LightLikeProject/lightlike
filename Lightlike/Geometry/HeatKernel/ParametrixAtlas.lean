@@ -43,35 +43,51 @@ structure ParametrixAtlas
     (N : ℕ) where
   /-- The index set of the charts. -/
   ι : Type
+  /-- The index set is finite. -/
   [fintype : Fintype ι]
   /-- The chart centres. -/
   z : ι → M
+  /-- The cutoff radii of the chart parametrices. -/
   r : ι → ℝ
+  /-- The radii of the chart balls of the partition of unity. -/
   ρ : ι → ℝ
+  /-- The heat coefficients of the chart parametrices. -/
   u : ι → ℕ → (Fin n → ℝ) × (Fin n → ℝ) → ℝ
+  /-- The chart parametrices `H_i(t, p, y)`. -/
   H : ι → ℝ → (Fin n → ℝ) → (Fin n → ℝ) → ℝ
+  /-- The domains of the world functions. -/
   Ω : ι → Set ((Fin n → ℝ) × (Fin n → ℝ))
+  /-- The cutoffs. -/
   θ : ι → (Fin n → ℝ) → ℝ
+  /-- The world functions. -/
   σ : ι → (Fin n → ℝ) × (Fin n → ℝ) → ℝ
+  /-- The initial velocities of the short geodesics, `σ = g_p(V, V)`. -/
   V : ι → (Fin n → ℝ) × (Fin n → ℝ) → (Fin n → ℝ)
+  /-- Each chart carries a chart parametrix centred at the chart image of its centre. -/
   isChartParametrix : ∀ i, IsChartParametrix ((NondegMetric.ofRiemannian hR).coordMetric (z i))
     (extChartAt 𝓘(ℝ, Fin n → ℝ) (z i)).target (extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)) N (r i) (u i) (H i)
     (Ω i) (θ i) (σ i) (V i)
+  /-- The chart-ball radii are positive. -/
   ρ_pos : ∀ i, 0 < ρ i
+  /-- The cutoff is supported well inside the cutoff radius. -/
   θ_support : ∀ i, tsupport (θ i) ⊆ closedBall 0 (r i - 2 * ρ i)
   /-- The partition of unity, subordinate to the chart balls of radius `ρ i`. -/
   φ : SmoothPartitionOfUnity ι 𝓘(ℝ, Fin n → ℝ) M univ
+  /-- The partition of unity is subordinate to the chart balls of radius `ρ i`. -/
   subordinate : ∀ i, tsupport (φ i) ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) (z i)).source ∩
     extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) ⁻¹' ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)) (ρ i)
+  /-- The chart parametrix operators are bounded on `C^ℓ` uniformly in `t ∈ (0, 1]`. -/
   operator_bound : ∀ i (ℓ : ℕ), ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ F : (Fin n → ℝ) → ℝ,
     ContDiff ℝ ∞ F → (∀ p, ρ i ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)‖ → F p = 0) → ∀ B : ℝ,
       (∀ j ≤ ℓ, ∀ p, ‖iteratedFDeriv ℝ j F p‖ ≤ B) →
       ContDiff ℝ ∞ (fun w => ∫ p, H i t p w * F p) ∧
         ∀ w, ‖iteratedFDeriv ℝ ℓ (fun w => ∫ p, H i t p w * F p) w‖ ≤ C * B
+  /-- The delta property in the base-point slot. -/
   base_delta : ∀ i (F : (Fin n → ℝ) → ℝ), Continuous F →
     (∀ p, ρ i ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)‖ → F p = 0) →
     ∀ ε > 0, ∃ t₀ > 0, ∀ t ∈ Ioo (0 : ℝ) t₀, ∀ y, ‖y - extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)‖ < ρ i →
       |(∫ p, H i t p y * F p) - F y / √((NondegMetric.ofRiemannian hR).coordMetric (z i) y).det| ≤ ε
+  /-- The delta property in the second slot. -/
   delta : ∀ i (F : (Fin n → ℝ) → ℝ) (B : ℝ), (∀ y, |F y| ≤ B) → UniformContinuous F →
     ∀ ε > 0, ∃ t₀ > 0, ∀ t ∈ Ioo (0 : ℝ) t₀, ∀ p, ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)‖ < ρ i →
       |(∫ y, H i t p y * F y) - F p / √((NondegMetric.ofRiemannian hR).coordMetric (z i) p).det| ≤ ε
