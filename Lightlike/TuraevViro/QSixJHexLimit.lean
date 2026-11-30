@@ -20,7 +20,8 @@ and the vanishing of the summands above the level at the root). In real form (`h
 gauge independent of the middle channel times `klK · klK` times the twist eigenvalue (the gauges of the middle channel
 cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`), and the real part of a summand above the level
 (`hexReal`) tends to `hexLimR` when both middle triads are above the level and to `0` when one is (`tendsto_hexReal`). These limits cancel in pairs `X ↔ 2r - 2 - X` (`hexLimR_reflect`, from
-`SRgAt_reflect`, `E3_reflect` and `[2r - 1 - X] = -[X + 1]`).
+`SRgAt_reflect`, `E3_reflect` and `[2r - 1 - X] = -[X + 1]`), and the braiding eigenvalue is invariant under the
+reflection (`Rbr_reflect`).
 -/
 
 open Complex Finset Filter Topology Lightlike.Pentagon
@@ -464,5 +465,30 @@ theorem hexLimR_reflect {r : ℕ} (hr : 2 ≤ r) {x y c Y Z D X : ℕ}
         simp only [Q]; field_simp
     _ = s1 * (sa * sb) * Q := by rw [hs]
     _ = _ := by simp only [Q]; ring
+
+lemma neg_one_pow_eq_exp (k : ℕ) : (-1 : ℂ) ^ k = exp (k * (Real.pi * I)) := by
+  rw [exp_nat_mul, exp_pi_mul_I]
+
+/-- **The braiding eigenvalue is invariant under the reflection** `X ↦ 2r - 2 - X` of the colour of the first leg. -/
+theorem Rbr_reflect {r X c D : ℕ} (hr : 2 ≤ r) (hX : X ≤ 2 * r - 2) (hD1 : D ≤ X + c) (hD2 : D ≤ 2 * r - 2 - X + c)
+    (hpar : (X + c + D) % 2 = 0) :
+    Rbr r (2 * r - 2 - X) c D = Rbr r X c D := by
+  unfold Rbr
+  rw [neg_one_pow_eq_exp, neg_one_pow_eq_exp, ← exp_add, ← exp_add]
+  congr 1
+  have hk : (((2 * r - 2 - X + c - D) / 2 : ℕ) : ℂ) = (((X + c - D) / 2 : ℕ) : ℂ) + (r : ℂ) - 1 - (X : ℂ) := by
+    have h : ((((2 * r - 2 - X + c - D) / 2 : ℕ) : ℤ)) = (((X + c - D) / 2 : ℕ) : ℤ) + r - 1 - X := by omega
+    have e : (((2 * r - 2 - X + c - D) / 2 : ℕ) : ℂ) = ((((2 * r - 2 - X + c - D) / 2 : ℕ) : ℤ) : ℂ) := by norm_cast
+    rw [e, h]
+    simp only [Int.cast_add, Int.cast_sub, Int.cast_natCast, Int.cast_one]
+  have hX' : (((2 * r - 2 - X) * (2 * r - 2 - X + 2) : ℕ) : ℤ) = ((X * (X + 2) : ℕ) : ℤ) - 4 * r * (X + 1) + 4 * r ^ 2 := by
+    have h1 : ((2 * r - 2 - X : ℕ) : ℤ) = 2 * r - 2 - X := by omega
+    push_cast [h1]
+    ring
+  rw [hk, hX']
+  have hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast (show r ≠ 0 by omega)
+  push_cast
+  field_simp
+  ring
 
 end Lightlike.TV
