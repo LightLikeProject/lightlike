@@ -100,7 +100,7 @@ lemma IsCoordMetric.sum_lam_add_pd_inv (hg : IsCoordMetric g U) {y : Fin n → �
 theorem IsCoordMetric.coordLaplacian_eq_christoffel (hg : IsCoordMetric g U) {f : (Fin n → ℝ) → ℝ}
     (hf : ContDiffOn ℝ ∞ f U) {y : Fin n → ℝ} (hy : y ∈ U) :
     coordLaplacian g f y = -∑ i, ∑ j, (g y)⁻¹ i j * (pd i (pd j f) y - ∑ k, christoffel g k i j y * pd k f y) := by
-  rw [hg.coordLaplacian_eq_sum hf hy]
+  rw [hg.coordLaplacian_eq_sum (hf.of_le (by norm_num)) hy]
   have hρ0 : coordDensity g y ≠ 0 := (hg.coordDensity_pos hy).ne'
   have hlam : ∀ i, pd i (coordDensity g) y / coordDensity g y =
       (1 / 2) * ((g y)⁻¹ * Matrix.of fun k l => pd i (fun z => g z k l) y).trace := fun i => by

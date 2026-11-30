@@ -96,7 +96,7 @@ example (x : Fin 2 → ℝ) :
       (NondegMetric.ofLorentzian (minkowskiMetric 2)).laplaceCoord 0 (fun z : Fin 2 → ℝ => z 0 ^ 2)
         (extChartAt 𝓘(ℝ, Fin 2 → ℝ) (0 : Fin 2 → ℝ) x) :=
   NondegMetric.laplaceBeltrami_eq_coord _ (by
-    have : ContDiff ℝ ∞ (fun z : Fin 2 → ℝ => z 0 ^ 2) := by fun_prop
+    have : ContDiff ℝ 2 (fun z : Fin 2 → ℝ => z 0 ^ 2) := by fun_prop
     exact this.contMDiff) 0 (by simp)
 
 /-- The identity metric of the line. -/

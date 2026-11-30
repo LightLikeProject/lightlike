@@ -5,9 +5,9 @@ import Lightlike.Spacetime.LaplaceBeltrami.Coord
 # The weak form of the Laplace–Beltrami operator and its independence of the chart
 
 For a smooth nondegenerate metric `g` on a second countable Hausdorff manifold modelled on `ℝⁿ`, with its volume
-measure `vol_g`:
+measure `vol_g`, and `C²` functions `f`, `ψ`:
 
-* `NondegMetric.integral_mul_laplaceCoord_eq_dualPair` (**the weak form on the manifold**): for `ψ` smooth with compact
+* `NondegMetric.integral_mul_laplaceCoord_eq_dualPair` (**the weak form on the manifold**): for `ψ` of class `C²` with compact
   support in the domain of the chart at `x₀`,
   `∫_M ψ · (Δ₀ f ∘ φ₀) dvol_g = ∫_M g⁻¹(dψ, df) dvol_g`;
 * `NondegMetric.laplaceCoord_chart_change` (**chart independence**): the coordinate Laplacians of two charts agree at
@@ -83,8 +83,8 @@ theorem chartPush_eventuallyEq (x₀ : M) (ψ : M → ℝ) {y : Fin n → ℝ} (
   exact indicator_of_mem hz _
 
 /-- **The pushed test function is smooth with compact support in the chart target.** -/
-theorem contDiff_chartPush (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ ψ) (hψc : HasCompactSupport ψ)
-    (hψs : tsupport ψ ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) : ContDiff ℝ ∞ (chartPush (n := n) x₀ ψ) := by
+theorem contDiff_chartPush (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 ψ) (hψc : HasCompactSupport ψ)
+    (hψs : tsupport ψ ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) : ContDiff ℝ 2 (chartPush (n := n) x₀ ψ) := by
   rw [contDiff_iff_contDiffAt]
   intro y
   by_cases hyt : y ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target
@@ -113,13 +113,13 @@ section Weak
 def NondegMetric.laplaceAt (x₀ : M) (f : M → ℝ) (x : M) : ℝ :=
   g.laplaceCoord x₀ f (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ x)
 
-theorem NondegMetric.continuousOn_laplaceAt {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M) :
+theorem NondegMetric.continuousOn_laplaceAt {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M) :
     ContinuousOn (g.laplaceAt x₀ f) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source :=
   (g.contDiffOn_laplaceCoord hf x₀).continuousOn.comp (continuousOn_extChartAt x₀)
     fun _ hx => (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).map_source hx
 
-theorem NondegMetric.continuousOn_dualPair {f ψ : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ ψ) (x₀ : M) :
+theorem NondegMetric.continuousOn_dualPair {f ψ : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 ψ) (x₀ : M) :
     ContinuousOn (g.dualPair ψ f) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source := by
   have hc : ContinuousOn (g.dualPairCoord x₀ ψ f) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
     unfold NondegMetric.dualPairCoord
@@ -132,8 +132,8 @@ theorem NondegMetric.continuousOn_dualPair {f ψ : M → ℝ} (hf : ContMDiff �
 
 /-- **The weak form of the Laplacian on the manifold**: for `ψ` smooth with compact support in the domain of the chart
 at `x₀`, `∫_M ψ · Δ₀f dvol_g = ∫_M g⁻¹(dψ, df) dvol_g`. -/
-theorem NondegMetric.integral_mul_laplaceAt_eq_dualPair {f ψ : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f)
-    (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ ψ) (hψc : HasCompactSupport ψ) (x₀ : M)
+theorem NondegMetric.integral_mul_laplaceAt_eq_dualPair {f ψ : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f)
+    (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 ψ) (hψc : HasCompactSupport ψ) (x₀ : M)
     (hψs : tsupport ψ ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) :
     ∫ x, ψ x * g.laplaceAt x₀ f x ∂g.volumeMeasure = ∫ x, g.dualPair ψ f x ∂g.volumeMeasure := by
   set φ := extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ with hφ
@@ -182,11 +182,12 @@ theorem NondegMetric.integral_mul_laplaceAt_eq_dualPair {f ψ : M → ℝ} (hf :
       rw [hΨ]; exact fderiv_chartPush (n := n) x₀ ψ hy i
     simp only [NondegMetric.dualPairCoord, hd]
   rw [hl, hr]
-  exact g.integral_mul_laplaceCoord hf x₀ (contDiff_chartPush hψ hψc hψs) (hasCompactSupport_chartPush hψc hψs)
+  exact g.integral_mul_laplaceCoord hf x₀ ((contDiff_chartPush hψ hψc hψs).of_le (by norm_num))
+    (hasCompactSupport_chartPush hψc hψs)
     (tsupport_chartPush_subset_target hψc hψs)
 
 /-- **The coordinate Laplacians of two charts agree on the overlap.** -/
-theorem NondegMetric.laplaceAt_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ x₁ : M)
+theorem NondegMetric.laplaceAt_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ x₁ : M)
     {x : M} (hx0 : x ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source)
     (hx1 : x ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₁).source) :
     g.laplaceAt x₀ f x = g.laplaceAt x₁ f x := by
@@ -202,8 +203,9 @@ theorem NondegMetric.laplaceAt_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘
   have hae : ∀ᵐ y ∂g.volumeMeasure, y ∈ W → D y = 0 := by
     refine hWo.ae_eq_zero_of_integral_contMDiff_smul_eq_zero 𝓘(ℝ, Fin n → ℝ)
       (hDc.locallyIntegrableOn hWo.measurableSet) fun ψ hψ hψc hψs => ?_
-    have h0 := g.integral_mul_laplaceAt_eq_dualPair hf hψ hψc x₀ (hψs.trans inter_subset_left)
-    have h1 := g.integral_mul_laplaceAt_eq_dualPair hf hψ hψc x₁ (hψs.trans inter_subset_right)
+    have hψ2 : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 ψ := hψ.of_le (by norm_num)
+    have h0 := g.integral_mul_laplaceAt_eq_dualPair hf hψ2 hψc x₀ (hψs.trans inter_subset_left)
+    have h1 := g.integral_mul_laplaceAt_eq_dualPair hf hψ2 hψc x₁ (hψs.trans inter_subset_right)
     have hi : ∀ x₂ : M, tsupport ψ ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₂).source →
         Integrable (fun y => ψ y * g.laplaceAt x₂ f y) g.volumeMeasure := fun x₂ hs =>
       (continuous_mul_of_tsupport_subset (isOpen_extChartAt_source x₂) hψ.continuous
@@ -218,12 +220,12 @@ theorem NondegMetric.laplaceAt_chart_change {f : M → ℝ} (hf : ContMDiff 𝓘
   have hpos : 0 < g.volumeMeasure O := hOo.measure_pos _ ⟨x, ⟨hx0, hx1⟩, hxD⟩
   have hnull : g.volumeMeasure O = 0 := by
     refine measure_mono_null (fun y hy => ?_) (ae_iff.1 hae)
-    simp only [mem_setOf_eq, not_imp]
+    simp only [mem_ofPred_eq, not_imp]
     exact ⟨hy.1, hy.2⟩
   exact hpos.ne' hnull
 
 /-- **The Laplace–Beltrami operator may be computed in any chart** containing the point. -/
-theorem NondegMetric.laplaceBeltrami_eq_coord {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M)
+theorem NondegMetric.laplaceBeltrami_eq_coord {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (x₀ : M)
     {x : M} (hx0 : x ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) :
     g.laplaceBeltrami f x = g.laplaceCoord x₀ f (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ x) :=
   (g.laplaceAt_chart_change hf x₀ x hx0 (mem_extChartAt_source x)).symm
@@ -231,7 +233,7 @@ theorem NondegMetric.laplaceBeltrami_eq_coord {f : M → ℝ} (hf : ContMDiff �
 /-- **The weak form with the Laplace–Beltrami operator**: for `ψ` smooth with compact support in a chart domain,
 `∫_M ψ Δ_g f dvol_g = ∫_M g⁻¹(dψ, df) dvol_g`. -/
 theorem NondegMetric.integral_mul_laplaceBeltrami_chart {f ψ : M → ℝ}
-    (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ ψ)
+    (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 f) (hψ : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 ψ)
     (hψc : HasCompactSupport ψ) (x₀ : M) (hψs : tsupport ψ ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).source) :
     ∫ x, ψ x * g.laplaceBeltrami f x ∂g.volumeMeasure = ∫ x, g.dualPair ψ f x ∂g.volumeMeasure := by
   rw [← g.integral_mul_laplaceAt_eq_dualPair hf hψ hψc x₀ hψs]
