@@ -919,6 +919,7 @@ tasks:
     deps: ["T-GE1", "T-GE2", "T-GE5"]
     checks: ["the kernel of `Spin⁺(1,3) → SO⁺(1,3)` is `{+1, −1}` and the group is `SL(2,ℂ)`", "the free Dirac equation has exactly the positive and negative energy plane waves with `E² = |p|² + m²`"]
     release: "not-scheduled"
+    issue: 439
     labels: ["milestone", "area: geometry", "size: L", "advanced"]
   - id: "T-CO1"
     kind: "milestone"
@@ -2849,6 +2850,7 @@ tasks:
     deps: ["T-PL2", "T-PL4", "T-PL7a"]
     checks: ["an explicit common forward descendant of two different triangulations of S³", "the edge case of PL7a's p4 (an edge subdivision is not itself a forward descendant)"]
     release: "not-scheduled"
+    issue: 436
     labels: ["milestone", "area: pl-topology", "size: R", "research-level"]
   - id: "T-QU1"
     kind: "milestone"
@@ -4923,9 +4925,9 @@ tasks:
     ranking: 55
     labels: ["milestone", "area: spin-foams", "size: M", "intermediate"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "At the BF point (γ = 1) the EPRL state sum on a closed 4-complex equals the Ooguri amplitude on the same complex and cutoffs", "decls": ["Lightlike.SpinFoam.EPRLStateSum.amplitudeI", "Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_signed_ooguri", "Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_closed", "Lightlike.SpinFoam.EPRLStateSum.simpEI_eq_sum_simpE", "Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_sum_nodeT"], "hint": "Missing. Only Lightlike.SpinFoam.EPRL.amplitude_one_zero (cutoff 0, trivial: both sides 1) and Lightlike.SpinFoam.EPRL.amplitude_zero. Lightlike.SpinFoam.EPRLStateSum.weightE_one_eq_prod_vertexCombo (per vertex only) and Lightlike.SpinFoam.EPRLStateSum.eprlIntrinsicAmp_eq_signed_ooguri (a separately defined amplitude with a sign twist) are not the statement."}
+      - {"id": "m1", "kind": "main", "text": "At the BF point (γ = 1) the EPRL state sum on a closed 4-complex equals the Ooguri amplitude on the same complex and cutoffs", "decls": ["Lightlike.SpinFoam.EPRLStateSum.amplitudeI", "Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum", "Lightlike.SpinFoam.EPRLStateSum.linkSign_of_tetPar", "Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_signed_ooguri", "Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_closed", "Lightlike.SpinFoam.EPRLStateSum.simpEI_eq_sum_simpE", "Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_sum_nodeT"], "hint": "Missing. Only Lightlike.SpinFoam.EPRL.amplitude_one_zero (cutoff 0, trivial: both sides 1) and Lightlike.SpinFoam.EPRL.amplitude_zero. Lightlike.SpinFoam.EPRLStateSum.weightE_one_eq_prod_vertexCombo (per vertex only) and Lightlike.SpinFoam.EPRLStateSum.eprlIntrinsicAmp_eq_signed_ooguri (a separately defined amplitude with a sign twist) are not the statement."}
       - {"id": "p1", "kind": "piece", "text": "The EPRL state sum on a 4-complex is defined: vertex amplitude of SF6, face amplitude (n+1)(m+1), edge amplitude 1, edge weight and simplicity coefficient, gauge-fixed and plain", "decls": ["Lightlike.SpinFoam.EPRL.amplitudeGF", "Lightlike.SpinFoam.EPRL.amplitude", "Lightlike.SpinFoam.EPRL.weightE", "Lightlike.SpinFoam.EPRL.faceAmp", "Lightlike.SpinFoam.EPRL.edgeAmp", "Lightlike.SpinFoam.EPRL.simpE"]}
-      - {"id": "p2", "kind": "piece", "text": "The EPRL state sum is independent of the vertex order of the 4-simplices", "decls": [], "hint": "No statement found."}
+      - {"id": "p2", "kind": "piece", "text": "The EPRL state sum is independent of the vertex order of the 4-simplices", "decls": ["Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_relabel", "Lightlike.SpinFoam.EPRLStateSum.amplitudeIeps_relabel"], "hint": "No statement found."}
       - {"id": "p3", "kind": "piece", "text": "The EPRL state sum is independent of the orientation", "decls": ["Lightlike.SpinFoam.EPRLStateSum.eprlVertex_swap", "Lightlike.SpinFoam.EPRLStateSum.amplitudeI_neg"], "hint": "EPRL.lean says orientation independence is not claimed."}
       - {"id": "t1", "kind": "trust", "text": "On a small closed 4-complex at low spins, the EPRL state sum computed in Lean equals the Ooguri amplitude at the BF point", "decls": ["Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_sphere6_low_spin", "Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_sphere6_eq_weights", "Lightlike.SpinFoam.EPRLStateSum.Trust.signedSum_col0"], "hint": "Missing. Only the cutoff-0 case Lightlike.SpinFoam.EPRL.amplitude_one_zero and single-simplex checks Lightlike.SpinFoam.EPRL.Tests.simpE_colA, Lightlike.SpinFoam.EPRL.Tests.weightE_colA (γ = 1/3)."}
       - {"id": "t2", "kind": "trust", "text": "A wrong face amplitude is shown to break that equality", "decls": ["Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_wrong_face"], "hint": "Lightlike.SpinFoam.EPRL.faceAmp_one_ne_sq only shows (J+1)² ≠ J+1; it breaks nothing while the equality is not proven."}
@@ -5100,11 +5102,11 @@ tasks:
     ranking: 49
     labels: ["milestone", "area: spin-foams", "size: M", "intermediate"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "The Barrett–Crane intertwiner is unique (Reisenberger 1999): up to scale it is the only Spin(4)-invariant vector in the tensor product of four simple representations (j_i, j_i) satisfying the uniqueness hypotheses of Reisenberger's theorem", "decls": [], "hint": "Missing: no uniqueness or basis-independence theorem; Lightlike.SpinFoam.BC.bcNode is only defined (docstring in BarrettCrane.lean claims uniqueness). Closest: Lightlike.SpinFoam.BC.bcNode, Lightlike.SpinFoam.BC.bcVertex_eq_sum."}
+      - {"id": "m1", "kind": "main", "text": "The Barrett–Crane intertwiner is unique (Reisenberger 1999): up to scale it is the only Spin(4)-invariant vector in the tensor product of four simple representations (j_i, j_i) satisfying the uniqueness hypotheses of Reisenberger's theorem", "decls": ["Lightlike.SpinFoam.BC.bcNode_unique"], "hint": "Missing: no uniqueness or basis-independence theorem; Lightlike.SpinFoam.BC.bcNode is only defined (docstring in BarrettCrane.lean claims uniqueness). Closest: Lightlike.SpinFoam.BC.bcNode, Lightlike.SpinFoam.BC.bcVertex_eq_sum."}
       - {"id": "p1", "kind": "piece", "text": "The Barrett–Crane intertwiner and the Barrett–Crane vertex (contraction of five Barrett–Crane intertwiners along K5) are defined from the simple representations j₊ = j₋ of Spin(4)", "decls": ["Lightlike.SpinFoam.BC.bcNode", "Lightlike.SpinFoam.BC.bcVertex", "Lightlike.SpinFoam.BC.bcVertex_eq_sum"]}
       - {"id": "p2", "kind": "piece", "text": "A Spin(4) representation (n, m) with n + m > 0 satisfies the weak simplicity constraint exactly when n = m", "decls": ["Lightlike.SpinFoam.BC.simple_iff"]}
       - {"id": "p3", "kind": "piece", "text": "Basic properties of the Barrett–Crane vertex: it is real and nonnegative", "decls": ["Lightlike.SpinFoam.BC.bcVertex_im", "Lightlike.SpinFoam.BC.bcVertex_nonneg"]}
-      - {"id": "t1", "kind": "trust", "text": "The Barrett–Crane vertex reproduces published 10j values", "decls": [], "hint": "Only hand-computed values exist: Lightlike.SpinFoam.BC.Tests.bcVertex_zero, Lightlike.SpinFoam.BC.Tests.bcVertex_cyc, Lightlike.SpinFoam.BC.Tests.bcVertex_triangle, Lightlike.SpinFoam.BC.Tests.bcVertexBC_triangle_one. docs/results.yaml LL-0052 says no published table was found; the sign link of bcVertexBC to Baez–Christensen is not proven."}
+      - {"id": "t1", "kind": "trust", "text": "The Barrett–Crane vertex reproduces published 10j values", "decls": ["Lightlike.SpinFoam.BC.bcVertex_eq_vertexQ", "Lightlike.SpinFoam.BC.Tests.bcVertex_half", "Lightlike.SpinFoam.BC.Tests.bcVertex_one"], "hint": "Only hand-computed values exist: Lightlike.SpinFoam.BC.Tests.bcVertex_zero, Lightlike.SpinFoam.BC.Tests.bcVertex_cyc, Lightlike.SpinFoam.BC.Tests.bcVertex_triangle, Lightlike.SpinFoam.BC.Tests.bcVertexBC_triangle_one. docs/results.yaml LL-0052 says no published table was found; the sign link of bcVertexBC to Baez–Christensen is not proven."}
       - {"id": "t2", "kind": "trust", "text": "A non-simple representation is shown to violate the simplicity constraint", "decls": ["Lightlike.SpinFoam.BC.Tests.not_simple_half_zero", "Lightlike.SpinFoam.BC.Tests.simple_half_half"]}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-SF2"

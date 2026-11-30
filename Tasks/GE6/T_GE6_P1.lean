@@ -57,6 +57,13 @@ namespace Lightlike
 /-- **The Kerr metric component `g_tt = -(Δ - a² sin²θ)/ρ²` (Carroll, eq. (7.125)).** -/
 theorem kerr_gtt_eq (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
     kerrMetric M a y 0 0 = -(kerrD M a y - a ^ 2 * Real.sin (y 2) ^ 2) / kerrS a y := by
-  sorry
+  have hS : kerrS a y ≠ 0 := (kerrS_pos a hr).ne'
+  have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2 := rfl
+  have hD2 : kerrD M a y = y 1 ^ 2 - 2 * M * y 1 + a ^ 2 := rfl
+  have hc := Real.sin_sq_add_cos_sq (y 2)
+  simp [kerrMetric]
+  field_simp
+  rw [hS2, hD2, show Real.cos (y 2) ^ 2 = 1 - Real.sin (y 2) ^ 2 by linarith]
+  ring
 
 end Lightlike

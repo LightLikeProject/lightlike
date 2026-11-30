@@ -412,4 +412,22 @@ theorem IsChartParametrix.base_delta {x : Fin n → ℝ} {N : ℕ} {r : ℝ}
   rw [hint]
   exact ht t htt y hy
 
+/-- **The delta property of the chart parametrix in the second slot**, from the bundle: for bounded uniformly
+continuous `F`, `∫ H(t, p, y) F(y) dy → F(p)/√det g(p)` uniformly for `‖p − x‖ < r'`. -/
+theorem IsChartParametrix.delta {x : Fin n → ℝ} {N : ℕ} {r : ℝ}
+    {u : ℕ → (Fin n → ℝ) × (Fin n → ℝ) → ℝ} {H : ℝ → (Fin n → ℝ) → (Fin n → ℝ) → ℝ}
+    {Ω : Set ((Fin n → ℝ) × (Fin n → ℝ))} {θ : (Fin n → ℝ) → ℝ} {σ : (Fin n → ℝ) × (Fin n → ℝ) → ℝ}
+    {V : (Fin n → ℝ) × (Fin n → ℝ) → (Fin n → ℝ)} (h : IsChartParametrix g U x N r u H Ω θ σ V)
+    (hg : Upstream.GeodesicExpansion.IsRiemMetric g U) :
+    ∃ r' : ℝ, 0 < r' ∧ r' ≤ r ∧ ∀ (F : (Fin n → ℝ) → ℝ) (B : ℝ), (∀ y, |F y| ≤ B) → UniformContinuous F →
+      ∀ ε > 0, ∃ t₀ > 0, ∀ t ∈ Ioo (0 : ℝ) t₀, ∀ p, ‖p - x‖ < r' →
+        |(∫ y, H t p y * F y) - F p / √(g p).det| ≤ ε := by
+  obtain ⟨rb, K, c', l, hrb, hrbr, hK0, hc', hl, hpU, hlow, hcmp⟩ := h.exists_frozen_cmp hg
+  refine ⟨rb, hrb, hrbr, fun F B hB hF ε hε => ?_⟩
+  obtain ⟨t₀, ht₀, ht⟩ := delta_of_pointwise (S := {p : Fin n → ℝ | ‖p - x‖ < rb}) (G := g)
+    (fun p hp => hg.posDef p (hpU p hp)) hl (fun p hp => hlow p hp) hK0 hc'
+    (fun t ht p hp y => hcmp t ht p hp y)
+    (fun t ht p hp => h.H_cont t p (lt_of_lt_of_le hp hrbr)) hB hF ε hε
+  exact ⟨t₀, ht₀, fun t htt p hp => ht t htt p hp⟩
+
 end Lightlike
