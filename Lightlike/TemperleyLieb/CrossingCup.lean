@@ -8,7 +8,7 @@ import Lightlike.TemperleyLieb.Natural
 The model crossings `σ_m = a + a⁻¹ e_m` at `q = a²` (`crossA`) satisfy the Reidemeister moves with the cups of the
 model: a crossing on a cup is the kink factor `-a⁻³` (`crossA_cup_self`, Reidemeister I), a strand crossing over both
 legs of a cup slides it (`crossA_crossA_cup`, `crossA_crossA_cup'`, Reidemeister II), and a strand crossing a block
-passes every cup in its path (`strandT_cup`). Crossings away from a cup commute with it after the index shift
+passes every cup in its path (`strandT_cup`) and every nested cup (`strandT_nestCup`). Crossings away from a cup commute with it after the index shift
 (`crossA_cup_far`, `crossA_cup_near`, `strandT_cup_far`, `strandT_cup_near`). These are the steps of the twist
 eigenvalue of a vertex (the braiding of the Crane–Yetter vertex).
 -/
@@ -117,6 +117,18 @@ theorem strandT_cup (a : kˣ) (s : ℕ) {j n : ℕ} (hj : j ≤ n) :
     rw [show s + j + 0 = s + j by omega]
     exact crossA_crossA_cup a (s + j)
   rw [h2, ← mul_assoc, strandT_cup_near a j (by omega), mul_assoc]
+
+/-- **A strand crossing a block passes a nested cup in its path**: `T(s, n + 2i) N(s + j, i) = N(s + j + 1, i) T(s, n)`
+for `j ≤ n` (the `i` nested cups at the junction `s + j` move by one). -/
+theorem strandT_nestCup (a : kˣ) (s : ℕ) {j n : ℕ} (hj : j ≤ n) :
+    ∀ i, strandT (a : k) (eA a) s (n + 2 * i) * nestCup (a ^ 2) (s + j) i =
+      nestCup (a ^ 2) (s + j + 1) i * strandT (a : k) (eA a) s n
+  | 0 => by simp [nestCup]
+  | i + 1 => by
+    simp only [nestCup]
+    rw [show n + 2 * (i + 1) = n + 2 * i + 2 by ring, ← mul_assoc,
+      show s + j + i = s + (j + i) by omega, strandT_cup a s (show j + i ≤ n + 2 * i by omega), mul_assoc,
+      strandT_nestCup a s hj i, ← mul_assoc, show s + (j + i) + 1 = s + j + 1 + i by omega]
 
 end Lightlike.TemperleyLieb
 
