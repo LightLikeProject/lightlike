@@ -1,6 +1,7 @@
 import Mathlib
 import Lightlike.TemperleyLieb.BraidTrees
 import Lightlike.TuraevViro.QSixJGenericPentagon
+import Lightlike.TuraevViro.Hexagon
 
 /-!
 # The hexagon identity at a generic angle
@@ -9,7 +10,8 @@ At `q = e^{iθ}` (`qE θ`, with `a = e^{iθ/2}`, `qE_half_sq`) the recoupling co
 is the Kauffman–Lins coefficient on every index with the right indices in range (`Fc_eq_klCoef_qE`, from
 `TemperleyLieb.Fc_eq_klCoef`), so the hexagon identity `TemperleyLieb.hexagon_Fc` becomes the hexagon identity of the
 Kauffman–Lins coefficients with the twist eigenvalues (`hexagon_klCoef`), for every angle with `sin (nθ) ≠ 0` for
-`1 ≤ n ≤ 2(x + y + c) + 6`. This is the generic-angle form of the hexagon of the Crane–Yetter braiding; the root of
+`1 ≤ n ≤ 2(x + y + c) + 6`. The twist eigenvalue at `a = e^{iθ/2}` is `(-1)^i e^{iθE/2}` (`twistEig_qE`), and at the root of unity it is the
+braiding eigenvalue `Rbr r m b c` (`twistEig_root`). This is the generic-angle form of the hexagon of the Crane–Yetter braiding; the root of
 unity is reached by the limit `θ → π/r`.
 -/
 
@@ -63,5 +65,30 @@ theorem hexagon_klCoef (θ : ℝ) {x y c f g h l : ℕ}
   obtain ⟨he, hdd⟩ := Fc_guard hF
   simp only [le_min_iff] at he hdd
   rw [Fc_eq_klCoef_qE (by omega) (fun n h1' h2 => hθ n h1' (by omega)) he.1 he.2 hdd.2 (by omega)]
+
+/-- **The twist eigenvalue at `a = e^{iθ/2}`**: `(-1)^i exp(iθ E/2)` with `E = -i(m+2) + (b-i)(m-2i)`. -/
+theorem twistEig_qE (θ : ℝ) {m b i : ℕ} (him : i ≤ m) (hib : i ≤ b) :
+    twistEig (qE (θ / 2)) m b i =
+      (-1 : ℂ) ^ i * exp (I * θ / 2 * ((-(i : ℤ) * (m + 2) + (b - i : ℤ) * (m - 2 * i) : ℤ) : ℂ)) := by
+  unfold twistEig
+  have hq : ((qE (θ / 2) : ℂˣ) : ℂ) = exp (I * θ / 2) := by rw [coe_qE]; congr 1; push_cast; ring
+  have hqi : ((qE (θ / 2) : ℂˣ) : ℂ)⁻¹ = exp (-(I * θ / 2)) := by rw [hq, exp_neg]
+  rw [hqi, hq, neg_pow]
+  simp only [← exp_nat_mul, mul_pow, ← exp_add, mul_assoc]
+  congr 2
+  push_cast [Nat.cast_sub him, Nat.cast_sub hib]
+  ring
+
+/-- **At the root of unity the twist eigenvalue is the braiding eigenvalue** `R^{m b}_c` (`c = m + b - 2i`). -/
+theorem twistEig_root {r : ℕ} (hr : 2 ≤ r) {m b i : ℕ} (him : i ≤ m) (hib : i ≤ b) :
+    twistEig (qE (Real.pi / r / 2)) m b i = Rbr r m b (m + b - 2 * i) := by
+  rw [twistEig_qE _ him hib]
+  unfold Rbr
+  rw [show (m + b - (m + b - 2 * i)) / 2 = i by omega]
+  congr 2
+  have hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast (show r ≠ 0 by omega)
+  push_cast [Nat.cast_sub (show 2 * i ≤ m + b by omega)]
+  field_simp
+  ring
 
 end Lightlike.TV
