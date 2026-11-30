@@ -264,6 +264,6 @@ theorem vertex_norm_closed (q : kˣ) (i a b : ℕ) (hia : i ≤ a) (hib : i ≤ 
     intro j hj
     rw [chebD_eq_qb q hD]
     exact mul_ne_zero (pow_ne_zero _ (by simp)) (qb_ne q hD (j + 1) (hq2 (j + 1) (by omega) (by omega)))
-  rw [vertex_norm_value q i a b hia hib hd, kapRec_eq q i a b hia hib hq2]
+  rw [vertex_norm_value q i a b hia hib (fun j hj => hd j (by omega)), kapRec_eq q i a b hia hib hq2]
 
 end Lightlike.TemperleyLieb

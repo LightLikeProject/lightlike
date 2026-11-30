@@ -130,7 +130,7 @@ theorem wertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i �
     have hWQ : Wop q α β i' * Qab q α β = Wop q α β i' := by
       unfold Wop
       rw [mul_assoc, hQ2]
-    have hX := contraction_all q α β hd'
+    have hX := contraction_all q α β (fun j hj => hd' j (by omega))
     have key : Wop q α β i' * (capOp q α * Qab q (α + 1) (β + 1) * cupOp q α) =
         lamRec q (α + 1) (β + 1) (i' + 1) • Wop q α β i' := by
       rw [hX, mul_add, mul_smul_comm, mul_smul_comm, hWQ]
@@ -165,7 +165,7 @@ theorem channel_orth (q : kˣ) (a b i j : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) (hi
     (hja : j ≤ a) (hjb : j ≤ b) (hd : ∀ t, t ≤ a + b → chebD (loopVal q) t ≠ 0)
     (hij : lamRec q a b i ≠ lamRec q a b j) : Wop q a b i * Vop q a b j = 0 := by
   have h1 := wertex_eigen q i a b ha hb hia hib hd
-  have h2 := vertex_eigen q j a b ha hb hja hjb hd
+  have h2 := vertex_eigen q j a b ha hb hja hjb (fun j' hj' => hd j' (by omega))
   have h3 : lamRec q a b i • (Wop q a b i * Vop q a b j) = lamRec q a b j • (Wop q a b i * Vop q a b j) := by
     calc lamRec q a b i • (Wop q a b i * Vop q a b j)
         = (Wop q a b i * (Qab q a b * modelE q (a - 1) * Qab q a b)) * Vop q a b j := by
