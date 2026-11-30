@@ -38,8 +38,14 @@ checklist), and do not block individual contributions.
    result. Statements are checked against Lean's junk values (`a / 0 = 0`, the inverse of a
    singular matrix is `0`, `fderiv` of a non-differentiable function is `0`), so that a theorem
    cannot hold for a degenerate reason.
-4. **No silent weakening.** Each theorem proves what the milestone describes, or the weaker
-   version is stated explicitly in the module docstring and in the results entry.
+4. **No weaker results.** Each theorem proves what the milestone describes, at full strength. A
+   weaker version (an added hypothesis, a case left out, a smaller class) may be merged as
+   progress, stated explicitly as weaker in the module docstring and in the results entry, but it
+   never ticks a checklist item and never closes a milestone. Technical choices inside a proof are
+   the contributor's, as long as no stated result ends up weaker than its source; a change that
+   would weaken a stated result goes to the maintainers first. Nobody changes a milestone's
+   done-when, size or checklist items, in either direction, without the maintainers' decision:
+   propose the change with the reason.
 5. **Recorded.** Its results are entered in `docs/results.yaml`, from which
    [RESULTS.md](../RESULTS.md) is generated, and in the API map of its folder.
 
@@ -68,6 +74,7 @@ geodesics of Regge calculus.
 | GE13 | Hypersurfaces: induced metric, unit normal, second fundamental form (extrinsic curvature), the Gauss and Codazzi relations | for a non-null hypersurface of a pseudo-Riemannian manifold the extrinsic curvature is defined and proven symmetric, and the Gauss and Codazzi relations are proven; the two relations are lockable statements | the sphere of radius `r` in ℝ³ has `K = h/r` and scalar curvature `2/r²` from the Gauss relation; a constant-time slice of FLRW has `K = (ȧ/a) h` | M | GE1 |
 | GE14 | Stress-energy tensors and energy conditions: perfect fluids, scalar and electromagnetic fields; the null, weak, strong and dominant energy conditions | the four energy conditions are defined for a symmetric (0,2)-tensor on a Lorentzian manifold, with dominant ⇒ weak ⇒ null and strong ⇒ null proven; for a perfect fluid each condition is proven equivalent to its inequalities in `ρ` and `p` | dust with `ρ ≥ 0` satisfies all four; a positive cosmological constant violates the strong condition; a Klein–Gordon field with a negative potential shown to violate the weak condition | M | GE1 |
 | GE15 | The Einstein–Hilbert action and its first variation; Einstein's equations as Euler–Lagrange equations | for a compact domain `D` with smooth boundary and a variation `h` compactly supported in `D` or vanishing on `∂D`, `d/dε ∫_D √−g (R − 2Λ) = ∫_D √−g (G_{μν} + Λ g_{μν}) δg^{μν}` plus a boundary term on `∂D`, and the action is critical for all `h` vanishing on `∂D` iff `G + Λg = 0`; the variation formula is a lockable statement | the Palatini identity for `δR_{μν}`; in two dimensions the variation of `∫ √g R` vanishes (Gauss–Bonnet); a wrong sign of `Λ` shown to give the wrong de Sitter radius | L | GE1 |
+| GE16 | Spinors on Lorentzian spacetimes: Spin(1,3) → SO⁺(1,3), spin structures on oriented, time-oriented Lorentzian 4-manifolds, the Dirac operator in signature (−+++) | a spin structure on an oriented, time-oriented Lorentzian manifold of dimension 4 is a lift of its SO⁺(1,3) frame bundle through the double cover Spin⁺(1,3) = SL(2,ℂ) → SO⁺(1,3) (the kernel {+1, −1} proved); the spinor bundle (Dirac spinors, the Weyl splitting) and the Dirac operator for `γ^μ γ^ν + γ^ν γ^μ = 2 η^{μν}` are defined; the Dirac current is conserved for solutions of the Dirac equation; the Lichnerowicz formula `D² = ∇*∇ + R/4` holds with `∇*∇ = −g^{μν} ∇_μ ∇_ν` (sign conventions stated); on Minkowski space the plane waves of the Dirac equation satisfy `E² = \|p\|² + m²` | the kernel of `Spin⁺(1,3) → SO⁺(1,3)` is `{+1, −1}` and the group is `SL(2,ℂ)`; the free Dirac equation has exactly the positive and negative energy plane waves with `E² = \|p\|² + m²` | L | GE1, GE2, GE5 |
 
 ### Cosmology
 
@@ -279,6 +286,7 @@ it to PL topology, layer 3 to topological 3-manifolds.
 | PL6 | 3 | Moise's theorem: every topological 3-manifold has a triangulation, unique up to PL homeomorphism | R |
 | PL7a | - | Assembly up to PL homeomorphism: PL-homeomorphic closed combinatorial 3-manifolds have triangulations related by the moves on `Complex3`; consequences for the state sums | M |
 | PL7b | - | Assembly up to homeomorphism: homeomorphic closed 3-manifolds have triangulations related by the moves on `Complex3` (needs Moise's theorem, PL6); consequences for the state sums | R |
+| PL7c | - | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side | R |
 
 - **PL1, done when:** the definitions of the title (complexes in every dimension; links, stars,
   joins, cones; stellar subdivisions and welds; bistellar moves; combinatorial manifolds and PL
@@ -307,6 +315,12 @@ it to PL topology, layer 3 to topological 3-manifolds.
   invariant under the moves, is proven to be an invariant of closed 3-manifolds up to PL homeomorphism (from PL2 and PL4); and a theorem, or a docs note cited in the API map, states which PL invariance of the
   Ponzano–Regge amplitude follows from PL2 and PL4, with its cutoff and gauge-tree conditions.
 - **PL7b, done when:** the same up to homeomorphism (from PL7a and Moise's theorem, PL6).
+- **PL7c, done when:** `PachnerForwardHyp` is proven (any two triangulations of one closed combinatorial
+  3-manifold on `Complex3` have a common descendant under forward Pachner moves), so that LL-0522 holds
+  without that hypothesis; the route is Adiprasito–Pak, arXiv:2404.05930, Theorems 1.1 and 1.3 (common
+  stellar subdivisions), with PL7a's p4. Trust checks: an explicit common forward descendant of two
+  different triangulations of S³; the edge case of PL7a's p4 (an edge subdivision is not itself a forward
+  descendant).
 
 ### Quantum groups and state-sum TQFTs
 

@@ -34,6 +34,8 @@ v1.0:
   areas: [geometry, harmonic-analysis, operator-algebras, asymptotics, pl-topology, quantum-groups, regge, spin-foams]
   sizes: [S, M, L]
   count: 55
+  # Milestones in these areas and sizes that are scheduled after v1.0, not part of it (owner, 27 Nov 2026).
+  later: [GE16]
 
 milestones:
   GE1:
@@ -654,6 +656,11 @@ milestones:
         text: "The Plancherel formula for L2(SL(2,R)): principal series with density rho tanh(pi rho), discrete series, all K-types"
         decls: []
         hint: "Only the spherical (K-biinvariant) part is on main: Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph. Missing: non-spherical K-types, discrete-series weights (n - 1/2), the statement tying the abstract decomposition of L2(SL(2,R)) to the density."
+      - id: m3
+        kind: main
+        text: "The principal series (even and odd) and the discrete series of SL(2,R) are irreducible; the statement excludes only the known reducible point, the odd principal series at rho = 0"
+        decls: [Lightlike.Lorentz.SL2R.principalSeries_isIrreducible, Lightlike.Lorentz.SL2R.discreteSeries_isIrreducible, Lightlike.Lorentz.SL2R.discreteSeriesMinus_isIrreducible]
+        hint: "The done-when of HA3 requires irreducibility. Not stated on main (rg irreducible in SL2R*.lean, SL2RPlancherel/*.lean finds nothing)."
       - id: p1
         kind: piece
         text: "The principal series of SL(2,R) is a strongly continuous unitary representation"
@@ -1287,8 +1294,8 @@ milestones:
       - id: m2
         kind: main
         text: "For the Ponzano–Regge amplitude, the invariance up to PL homeomorphism that follows is stated exactly, given the cutoff and gauge-tree conditions: if triangulations of one manifold have a common forward descendant under Pachner moves, then every gauge-fixed amplitude of each is a gauge-fixed amplitude of the descendant at some tree and cutoff"
-        decls: [Lightlike.PR.triangulation_independence_of_pachner, Lightlike.PR.ampValues_mono_forward, Lightlike.PR.ampValues_move32_subset, Lightlike.PR.ampValues_move41_subset]
-        hint: "Conditional: triangulation_independence_of_pachner takes Lightlike.PR.PachnerForwardHyp as a hypothesis, whose truth is open; nothing is unconditional for Ponzano–Regge."
+        decls: [Lightlike.PR.CommonForward.ampValues_subset, Lightlike.PR.ampValues_mono_forward, Lightlike.PR.ampValues_move32_subset, Lightlike.PR.ampValues_move41_subset]
+        hint: "The statement is CommonForward.ampValues_subset: it has the common forward descendant as an antecedent, so it is proven without any open hypothesis. That any two triangulations of one manifold have such a descendant (PachnerForwardHyp, used by the conditional triangulation_independence_of_pachner, LL-0522) is the milestone PL7c."
       - id: p1
         kind: piece
         text: "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices"
@@ -1300,22 +1307,12 @@ milestones:
       - id: r1
         kind: review
         text: "The statement of the Ponzano–Regge invariance (docs/notes/pl7a-ponzano-regge.md and the PLInvariance docstring) says exactly which invariance up to PL homeomorphism follows, and matches the declarations of m2; the prose is not a Lean theorem, so a reviewer checks it"
-        review_evidence: null
-      - id: p3
-        kind: piece
-        text: "Any two triangulations of one PL polyhedron have a common stellar subdivision, and two PL homeomorphic simplicial complexes have combinatorially isomorphic stellar subdivisions (Adiprasito-Pak 2024, arXiv:2404.05930, Theorems 1.1 and 1.3)"
-        decls: []
-        hint: "Search: Mathlib and Physlib have no stellar subdivisions or PL topology; the library has StellarStep and StellarEquiv (welds allowed), Newman's theorem (SComplex.StellarEquiv.of_plHomeomorphic), common subdivisions of geometric complexes (IsGeom.exists_common_subdivision, not stellar) and barycentric subdivision, all reused."
+        review_evidence: "Compared docs/notes/pl7a-ponzano-regge.md (read in full, 50 lines) and the module docstrings of Lightlike/TuraevViro/PLInvariance.lean and Lightlike/PonzanoRegge/TriangulationIndependence/Main.lean with the Lean statements on main (dd1c19ca3): triangulation_independence_of_pachner (hypothesis PachnerForwardHyp Same; Same K K' gives K'' with ampValues K ⊆ ampValues K'' and ampValues K' ⊆ ampValues K''), ampValues_mono_forward (ForwardMoves K K' gives ampValues K ⊆ ampValues K'), ampValues_move32_subset and ampValues_move41_subset (the smaller complex has the smaller value set), and CommonForward.ampValues_subset, whose statement is the text of m2 and which the first theorem applies. Result: the note says that no equality and no unconditional invariance follows, only the inclusion along forward moves under PachnerForwardHyp; the PLInvariance docstring says the same ('Nothing here concerns the Ponzano–Regge amplitude: its regularised values are only included in one another along forward moves'); both match the declarations. Two differences found and recorded: (1) the decls of m2 name triangulation_independence_of_pachner, the hypothesis form, while the item text is the statement of CommonForward.ampValues_subset, which is unconditional and not listed; (2) the note's backlog called PachnerForwardHyp an open question; after the maintainers' decision of 27 Nov it points to the milestone PL7c, which carries the unconditional version. Not checked here: the comparison of turaevViro3_plHomeomorphic with Turaev, Chapter VII, which the PLInvariance docstring states as pending."
       - id: p4
         kind: piece
         text: "A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron or a triangle is a sequence of forward Pachner moves (2-3 and 1-4 only); at an edge the complex and its subdivision have a common forward descendant, and no edge subdivision is itself a forward descendant"
         decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.commonForward_starAt_edge, Lightlike.PR.not_forwardMoves_starAt_edge]
         hint: "Edge subdivisions are not forward: forward moves only add edges (Lightlike.PR.ForwardMoves.edges_subset) and the subdivision at an edge deletes it (Lightlike.PR.not_forwardMoves_starAt_edge, proved). Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions; reused move14, move23, edges_move23, edges_move14, CommonForward and SComplex.starAt from the library."
-      - id: p5
-        kind: piece
-        text: "PachnerForwardHyp is proven: any two triangulations of one PL manifold have a common forward descendant under forward-only moves (stellar-subdivision route), so the triangulation independence of the regularised Ponzano-Regge amplitude is unconditional on the PL side"
-        decls: []
-        hint: "Needs, besides p3 and p4, that CommonForward is invariant under relabelling and transitive (local confluence of forward moves); forward moves only add edges, so a common descendant holds the edges of both. Search: Main.lean states PachnerForwardHyp as a hypothesis, NonVacuity.lean shows it satisfiable, mapComplex3 relabels; nothing in Mathlib, Physlib or Tau Ceti."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -1327,8 +1324,8 @@ milestones:
       - id: m1
         kind: main
         text: "The q-Biedenharn–Elliott identity (Lightlike.TV.qBiedenharnElliott hr) holds for every level r ≥ 4, as a theorem with no hypothesis"
-        decls: []
-        hint: "Proven only at r = 3 (Lightlike.TV.qBiedenharnElliott_three, Lightlike/TuraevViro/LevelOne.lean). At r = 4 and r = 5 it is proven in the task files Tasks/QU/T_QU1_P2.lean and T_QU1_P4.lean (Lightlike.TV.qBiedenharnElliott_four, qBiedenharnElliott_five; no sorry), which are not in the Lightlike library, so not listed. The all-r statement qBiedenharnElliott_all is a sorry stub (Tasks/QU/T_QU1_P6.lean)."
+        decls: [Lightlike.TV.qBiedenharnElliott_all]
+        hint: "Lightlike.TV.qBiedenharnElliott_all (Lightlike/TuraevViro/QBiedenharnElliott.lean) proves it for every r ≥ 2: the Kauffman–Lins form of the recoupling coefficient at generic q (Fc_eq_klCoef) gives the generic identity GenBE at every angle with sin(nθ) ≠ 0, and the limit θ → π/r gives the identity at the root of unity. The r = 3, 4, 5 forms (qBiedenharnElliott_three in LevelOne.lean; _four, _five in the task files Tasks/QU/T_QU1_P2.lean and T_QU1_P4.lean) are special cases."
       - id: m2
         kind: main
         text: "The q-orthogonality identity (Lightlike.TV.qOrthogonality hr) holds for every level r ≥ 4, as a theorem with no hypothesis"
@@ -1337,8 +1334,8 @@ milestones:
       - id: p1
         kind: piece
         text: "The Turaev–Viro invariance theorems under the 2-3 and 1-4 moves hold for every level r ≥ 4 without q-Biedenharn–Elliott and q-orthogonality as hypotheses"
-        decls: []
-        hint: "Close but not this: Lightlike.TV.turaevViro_move23_of_BE and Lightlike.TV.turaevViro_move14_of_BE (orthogonality discharged, still take qBiedenharnElliott hr), Lightlike.TV.turaevViro_move23 and turaevViro_move14 (conditional). Missing: the unconditional versions for r ≥ 4, which follow from m1."
+        decls: [Lightlike.TV.turaevViro_move23_all, Lightlike.TV.turaevViro_move14_all]
+        hint: "Lightlike.TV.turaevViro_move23_all and turaevViro_move14_all (Lightlike/TuraevViro/TuraevViroMoves.lean): the normalised Turaev–Viro state sum is invariant under the 2-3 and 1-4 moves at every level r ≥ 2, with no hypothesis (q-Biedenharn–Elliott is qBiedenharnElliott_all, q-orthogonality is qOrthogonality_proved)."
       - id: t1
         kind: trust
         text: "Known q-6j values at a root of unity, and the q-Biedenharn–Elliott and q-orthogonality identities on concrete instances, agree with the Lean definitions"
@@ -1885,7 +1882,7 @@ milestones:
       - id: m1
         kind: main
         text: "At the BF point (γ = 1) the EPRL state sum on a closed 4-complex equals the Ooguri amplitude on the same complex and cutoffs"
-        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_signed_ooguri, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_closed, Lightlike.SpinFoam.EPRLStateSum.simpEI_eq_sum_simpE, Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_sum_nodeT]
+        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum, Lightlike.SpinFoam.EPRLStateSum.linkSign_of_tetPar, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_signed_ooguri, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_closed, Lightlike.SpinFoam.EPRLStateSum.simpEI_eq_sum_simpE, Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_sum_nodeT]
         hint: "Missing. Only Lightlike.SpinFoam.EPRL.amplitude_one_zero (cutoff 0, trivial: both sides 1) and Lightlike.SpinFoam.EPRL.amplitude_zero. Lightlike.SpinFoam.EPRLStateSum.weightE_one_eq_prod_vertexCombo (per vertex only) and Lightlike.SpinFoam.EPRLStateSum.eprlIntrinsicAmp_eq_signed_ooguri (a separately defined amplitude with a sign twist) are not the statement."
       - id: p1
         kind: piece
@@ -1894,7 +1891,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The EPRL state sum is independent of the vertex order of the 4-simplices"
-        decls: []
+        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeIeps_relabel]
         hint: "No statement found."
       - id: p3
         kind: piece
@@ -1946,7 +1943,7 @@ milestones:
       - id: m1
         kind: main
         text: "The Barrett–Crane intertwiner is unique (Reisenberger 1999): up to scale it is the only Spin(4)-invariant vector in the tensor product of four simple representations (j_i, j_i) satisfying the uniqueness hypotheses of Reisenberger's theorem"
-        decls: []
+        decls: [Lightlike.SpinFoam.BC.bcNode_unique]
         hint: "Missing: no uniqueness or basis-independence theorem; Lightlike.SpinFoam.BC.bcNode is only defined (docstring in BarrettCrane.lean claims uniqueness). Closest: Lightlike.SpinFoam.BC.bcNode, Lightlike.SpinFoam.BC.bcVertex_eq_sum."
       - id: p1
         kind: piece
@@ -1963,7 +1960,7 @@ milestones:
       - id: t1
         kind: trust
         text: "The Barrett–Crane vertex reproduces published 10j values"
-        decls: []
+        decls: [Lightlike.SpinFoam.BC.bcVertex_eq_vertexQ, Lightlike.SpinFoam.BC.Tests.bcVertex_half, Lightlike.SpinFoam.BC.Tests.bcVertex_one]
         hint: "Only hand-computed values exist: Lightlike.SpinFoam.BC.Tests.bcVertex_zero, Lightlike.SpinFoam.BC.Tests.bcVertex_cyc, Lightlike.SpinFoam.BC.Tests.bcVertex_triangle, Lightlike.SpinFoam.BC.Tests.bcVertexBC_triangle_one. docs/results.yaml LL-0052 says no published table was found; the sign link of bcVertexBC to Baez–Christensen is not proven."
       - id: t2
         kind: trust
@@ -2041,3 +2038,7 @@ milestones:
     issue: 185
   DS1:
     issue: 186
+  PL7c:
+    issue: 436
+  GE16:
+    issue: 439

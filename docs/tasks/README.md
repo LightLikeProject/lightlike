@@ -99,7 +99,6 @@ to start; it does not rank the approaches.
 | [`T-QU1-P3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU1-P3%22) | q-orthogonality of the quantum 6j symbols at r = 5 | [T_QU1_P3.lean](../../Tasks/QU/T_QU1_P3.lean) | QU1 | M | intermediate |
 | [`T-QU1-P4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU1-P4%22) | q-Biedenharn–Elliott identity at r = 5 | [T_QU1_P4.lean](../../Tasks/QU/T_QU1_P4.lean) | QU1 | M | intermediate |
 | [`T-QU1-P5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU1-P5%22) | q-orthogonality of the quantum 6j symbols for every r ≥ 2 | [T_QU1_P5.lean](../../Tasks/QU/T_QU1_P5.lean) | QU1 | L | research-level |
-| [`T-QU1-P6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU1-P6%22) | q-Biedenharn–Elliott identity for every r ≥ 2 | [T_QU1_P6.lean](../../Tasks/QU/T_QU1_P6.lean) | QU1 | L | research-level |
 | [`T-CA1-P1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CA1-P1%22) | The bracket of a smeared momentum constraint with a smeared Hamiltonian constraint is a smeared Hamiltonian … | [T_CA1_P1.lean](../../Tasks/CA/T_CA1_P1.lean) | CA1 | L | research-level |
 | [`T-CA1-P2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CA1-P2%22) | The bracket of two smeared Hamiltonian constraints is a smeared momentum constraint with the structure … | [T_CA1_P2.lean](../../Tasks/CA/T_CA1_P2.lean) | CA1 | L | research-level |
 | [`T-CA1-P3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CA1-P3%22) | The Lie-derivative form of the smeared momentum constraint equals the ADM form with the covariant divergence … | [T_CA1_P3.lean](../../Tasks/CA/T_CA1_P3.lean) | CA1 | M | intermediate |
@@ -172,6 +171,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#lorentzian-and-r
 | [`T-GE8`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GE8%22) | Heat-kernel expansion of Laplace-type operators on compact Riemannian manifolds (Seeley–DeWitt coefficients … | vassilevich-2003, bgv-1992 | L | advanced | GE1 |
 | [`T-GE5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GE5%22) | Spin structures and the Dirac operator, on Mathlib's Clifford algebras; the Lichnerowicz formula | bgv-1992 | L | advanced | GE1 |
 | [`T-GE13`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GE13%22) | Hypersurfaces: induced metric, unit normal, second fundamental form (extrinsic curvature), the Gauss and … | gourgoulhon-2007 | M | intermediate | GE1 |
+| [`T-GE16`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GE16%22) | Spinors on Lorentzian spacetimes: Spin(1,3) → SO⁺(1,3), spin structures on oriented, time-oriented Lorentzian … | lawson-michelsohn-1989 | L | advanced | GE1, GE2, GE5 |
 
 ### Cosmology
 
@@ -317,12 +317,13 @@ Done-when texts and trust checks: [milestones.md](milestones.md#pl-topology).
 |---|---|---|---|---|---|
 | [`T-PL1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL1%22) | Simplicial complexes in every dimension; links, stars, joins, cones; stellar subdivisions and welds; … | lickorish-1999 | M | intermediate |  |
 | [`T-PL2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL2%22) | Pachner's theorem: closed combinatorial manifolds are stellar-equivalent exactly when they are related by … | lickorish-1999 | L | advanced |  |
-| [`T-PL5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL5%22) | The topology Moise's proof needs: Jordan curve and Schoenflies theorems in the plane, and the 3-dimensional … | moise-1977, mccleary-2006 | R | research-level |  |
 | [`T-PL4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL4%22) | Geometric realisations, PL maps and PL homeomorphisms; Newman's theorem: PL-homeomorphic realisations exactly … | lickorish-1999 | L | advanced | PL2 |
 | [`T-PL7a`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7a%22) | Assembly up to PL homeomorphism: PL-homeomorphic closed combinatorial 3-manifolds have triangulations related … | turaev-1994, lickorish-1999 | M | intermediate | PL2, PL4 |
+| [`T-PL5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL5%22) | The topology Moise's proof needs: Jordan curve and Schoenflies theorems in the plane, and the 3-dimensional … | moise-1977, mccleary-2006 | R | research-level |  |
 | [`T-PL6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL6%22) | Moise's theorem: every topological 3-manifold has a triangulation, unique up to PL homeomorphism | moise-1977, Tame imbedding | R | research-level | PL5 |
 | [`T-PL7b`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7b%22) | Assembly up to homeomorphism: homeomorphic closed 3-manifolds have triangulations related by the moves on … | turaev-1994, lickorish-1999 | R | research-level | PL7a, PL6 |
 | [`T-PL3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL3%22) | The classification of closed combinatorial surfaces up to 2D bistellar moves | lickorish-1999, moise-1977 | L | advanced |  |
+| [`T-PL7c`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7c%22) | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side | adiprasito-pak-2024 | R | research-level | PL2, PL4, PL7a |
 
 ### Quantum groups and state-sum TQFTs
 
