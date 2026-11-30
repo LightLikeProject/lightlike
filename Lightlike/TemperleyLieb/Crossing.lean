@@ -246,4 +246,14 @@ theorem bundleX_jw_right (ha : a ≠ 0) (h : IsTL (-(a ^ 2 + a⁻¹ ^ 2)) e) (δ
   jw_intertwine δ _ _ _ n fun j hj => by
     rw [show j + (s + m) = s + m + j by omega, bundleX_e_right ha h s m n j (by omega), show s + j = j + s by omega]
 
+/-- An inverse crossing next to an element killed by its generator (on the left) is the factor `a⁻¹`. -/
+theorem crossInv_mul_of_kill {p : A} {i : ℕ} (hp : e i * p = 0) : crossInv a e i * p = a⁻¹ • p := by
+  unfold crossInv
+  rw [add_mul, smul_mul_assoc, smul_mul_assoc, hp, one_mul, smul_zero, add_zero]
+
+/-- The same on the right. -/
+theorem mul_crossInv_of_kill {p : A} {i : ℕ} (hp : p * e i = 0) : p * crossInv a e i = a⁻¹ • p := by
+  unfold crossInv
+  rw [mul_add, mul_smul_comm, mul_smul_comm, hp, mul_one, smul_zero, add_zero]
+
 end Lightlike.TemperleyLieb

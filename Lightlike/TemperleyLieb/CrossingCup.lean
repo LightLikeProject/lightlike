@@ -130,6 +130,15 @@ theorem strandT_nestCup (a : kˣ) (s : ℕ) {j n : ℕ} (hj : j ≤ n) :
       show s + j + i = s + (j + i) by omega, strandT_cup a s (show j + i ≤ n + 2 * i by omega), mul_assoc,
       strandT_nestCup a s hj i, ← mul_assoc, show s + (j + i) + 1 = s + j + 1 + i by omega]
 
+/-- **A cup leg passes a strand over or under**: `σ_m cup_{m+1} = σ_{m+1}⁻¹ cup_m` (both are `a cup_{m+1} + a⁻¹ cup_m`). -/
+theorem crossA_cup_succ (a : kˣ) (m : ℕ) :
+    crossA a m * cupOp (a ^ 2) (m + 1) = crossInv (a : k) (eA a) (m + 1) * cupOp (a ^ 2) m := by
+  have h1 : eA a (m + 1) * cupOp (a ^ 2) m = cupOp (a ^ 2) (m + 1) := e_mul_cup_succ _ m
+  have h2 : eA a m * cupOp (a ^ 2) (m + 1) = cupOp (a ^ 2) m := e_mul_cup_pred _ m
+  unfold crossA cross crossInv
+  rw [add_mul, add_mul, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, one_mul, one_mul, h1, h2,
+    add_comm]
+
 end Lightlike.TemperleyLieb
 
 
