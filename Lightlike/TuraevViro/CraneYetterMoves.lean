@@ -7,7 +7,9 @@ import Lightlike.SpinFoam.Move33
 For a move `IsMove K σ τ`: the weight of a colouring is the weight `cyOuterW` of the faces not containing `σ` times the
 weights around `σ` (`craneYetterWeight_eq_outer`), and the outer weight is the same before and after the move for
 orientations that agree away from the star (`cyOuterW_move`). `sum_pi_union_gen` splits a sum over the colourings of
-`S ∪ A` (disjoint) into the colourings of `S` and of `A` (`glueCol`), for any value monoid.
+`S ∪ A` (disjoint) into the colourings of `S` and of `A` (`glueCol`), for any value monoid. Hence the state sum is the sum
+over the outer colourings of `cyOuterW` times the local sum `cyLocal` of the star (`craneYetter_eq_outer_sum`), and a
+local identity for every outer colouring gives the invariance under the move (`craneYetter_move_of_local`).
 -/
 
 open Finset Lightlike.FourD Complex4
@@ -98,5 +100,93 @@ theorem sum_pi_union_gen {M : Type*} [AddCommMonoid M] (t : Finset V → Finset 
     by_cases hfa : f = a
     · subst hfa; simp [glueCol, Function.update]
     · simp [glueCol, Function.update, hfa]
+
+/-- The vertex of `s` depends only on the colours of the faces of `s`. -/
+lemma cyVertexAt_congr (r : ℕ) {col col' : Finset V → ℕ} {s : Finset V} (o : ℤ) (hcol : ∀ f ⊆ s, col f = col' f) :
+    cyVertexAt r col s o = cyVertexAt r col' s o := by
+  by_cases h : #s = 5
+  · have e1 : (fun F : Finset (Fin 5) => col (F.map (s.orderEmbOfFin h).toEmbedding)) =
+        fun F => col' (F.map (s.orderEmbOfFin h).toEmbedding) := by
+      funext F
+      refine hcol _ fun x hx => ?_
+      obtain ⟨y, -, rfl⟩ := mem_map.mp hx
+      exact s.orderEmbOfFin_mem h y
+    have e2 : (fun m : Fin 5 => col (s.erase (s.orderEmbOfFin h m))) =
+        fun m => col' (s.erase (s.orderEmbOfFin h m)) := funext fun m => hcol _ (erase_subset _ _)
+    simp only [cyVertexAt, dif_pos h, e1, e2]
+  · simp only [cyVertexAt, dif_neg h]
+
+/-- The weight of a tetrahedron depends only on the colours of its faces. -/
+lemma cyTetWeight_congr (r : ℕ) {col col' : Finset V → ℕ} {t : Finset V} (hcol : ∀ f ⊆ t, col f = col' f) :
+    cyTetWeight r col t = cyTetWeight r col' t := by
+  unfold cyTetWeight
+  split_ifs with h
+  · simp only [hcol t subset_rfl, hcol _ (erase_subset _ t)]
+  · rfl
+
+/-- The outer weight depends only on the colours of the faces not containing `σ`. -/
+lemma cyOuterW_congr (r : ℕ) (K : Complex4 V) (σ : Finset V) (o : Finset V → ℤ) {col col' : Finset V → ℕ}
+    (hcol : ∀ f, ¬ σ ⊆ f → col f = col' f) : cyOuterW r K σ o col = cyOuterW r K σ o col' := by
+  have hsub : ∀ {s : Finset V}, ¬ σ ⊆ s → ∀ f ⊆ s, col f = col' f :=
+    fun hs f hf => hcol f fun h => hs (h.trans hf)
+  unfold cyOuterW
+  congr 1
+  · congr 1
+    · exact prod_congr rfl fun f hf => by rw [hcol f (mem_filter.mp hf).2]
+    · exact prod_congr rfl fun t ht => by rw [cyTetWeight_congr r (hsub (mem_filter.mp ht).2)]
+  · exact prod_congr rfl fun s hs => cyVertexAt_congr r _ (hsub (mem_filter.mp hs).2)
+
+/-- The weight of the faces containing `σ` (the star of the move). -/
+noncomputable def cyInnerW (r : ℕ) (K : Complex4 V) (σ τ : Finset V) (o : Finset V → ℤ) (col : Finset V → ℕ) : ℂ :=
+  (∏ f ∈ K.tris.filter (σ ⊆ ·), (tlDelta r (col f) : ℂ)) *
+    (∏ t ∈ K.tets.filter (σ ⊆ ·), (cyTetWeight r col t : ℂ)) *
+    ∏ v ∈ τ, cyVertexAt r col ((σ ∪ τ).erase v) (o ((σ ∪ τ).erase v))
+
+/-- **The local sum of a move**: for an outer colouring `c`, the sum over the colours of the faces containing `σ` of the
+weight of the star. -/
+noncomputable def cyLocal (r : ℕ) (K : Complex4 V) (σ τ : Finset V) (o : Finset V → ℤ) (c : Finset V → ℕ) : ℂ :=
+  ∑ d ∈ ((Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·)).pi (fun _ => range (r - 1)),
+    cyInnerW r K σ τ o (glueCol ((Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·))
+      ((Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·)) c
+      (Lightlike.PR.extS ((Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·)) d))
+
+/-- **The state sum around a move**: the sum over the outer colourings of the outer weight times the local sum. -/
+theorem craneYetter_eq_outer_sum (r : ℕ) (h : IsMove K σ τ) (o : Finset V → ℤ) :
+    craneYetter r K o = (cyN r : ℂ) ^ (((K.faces 0).card : ℤ) - (K.faces 1).card) *
+      ∑ c ∈ ((Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·)).pi (fun _ => range (r - 1)),
+        cyOuterW r K σ o (Lightlike.PR.extS ((Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·)) c) *
+          cyLocal r K σ τ o (Lightlike.PR.extS ((Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·)) c) := by
+  set O := (Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·) with hO
+  set A := (Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·) with hA
+  have hOA : Lightlike.SpinFoam.colFaces K = O ∪ A := by
+    rw [hO, hA, union_comm, filter_union_filter_not_eq]
+  have hdisj : Disjoint O A := by
+    rw [hO, hA]; exact disjoint_filter.mpr fun f _ h1 h2 => h1 h2
+  unfold craneYetter
+  congr 1
+  rw [hOA, sum_pi_union_gen _ _ O A hdisj]
+  refine sum_congr rfl fun c _ => ?_
+  unfold cyLocal
+  rw [← hO, ← hA, mul_sum]
+  refine sum_congr rfl fun d _ => ?_
+  rw [craneYetterWeight_eq_outer r h]
+  congr 1
+  refine cyOuterW_congr r K σ o fun f hf => ?_
+  have hfA : f ∉ A := fun hm => hf (mem_filter.mp hm).2
+  simp only [glueCol, if_neg hfA]
+
+/-- **A local identity gives the invariance under the move**: if for every outer colouring the local sums before and
+after the move agree up to the powers of `N` of the two state sums, and the orientations agree away from the star, then
+the state sum is unchanged by the move. -/
+theorem craneYetter_move_of_local (r : ℕ) (h : IsMove K σ τ) {o o' : Finset V → ℤ}
+    (ho : ∀ s ∈ K.simps, ¬ σ ⊆ s → o' s = o s)
+    (hloc : ∀ c : Finset V → ℕ,
+      (cyN r : ℂ) ^ ((((move K h).faces 0).card : ℤ) - ((move K h).faces 1).card) * cyLocal r (move K h) τ σ o' c =
+        (cyN r : ℂ) ^ (((K.faces 0).card : ℤ) - (K.faces 1).card) * cyLocal r K σ τ o c) :
+    craneYetter r (move K h) o' = craneYetter r K o := by
+  rw [craneYetter_eq_outer_sum r h.symm o', craneYetter_eq_outer_sum r h o,
+    Lightlike.SpinFoam.colFaces_filter_move h, mul_sum, mul_sum]
+  refine sum_congr rfl fun c _ => ?_
+  rw [cyOuterW_move r h ho, mul_left_comm, hloc, mul_left_comm]
 
 end Lightlike.TV
