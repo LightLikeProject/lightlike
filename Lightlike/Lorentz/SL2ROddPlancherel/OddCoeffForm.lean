@@ -320,7 +320,7 @@ lemma norm_rotLogF_le (n : ℤ) (ξ t x : ℝ) :
     have hn : ‖((N' : ℂ) + σ * I * (D' : ℂ))‖ ≤ |N'| + |D'| := by
       calc _ ≤ ‖(N' : ℂ)‖ + ‖σ * I * (D' : ℂ)‖ := norm_add_le _ _
         _ = |N'| + |D'| := by
-          rcases hσ with h | h <;> simp [h, norm_mul]
+          rcases hσ with h | h <;> simp [h]
     rw [div_le_iff₀ hsA]
     refine le_trans hn ?_
     have hrhs : 0 ≤ 8 * E ^ 2 * S := by positivity
