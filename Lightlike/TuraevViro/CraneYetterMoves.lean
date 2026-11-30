@@ -12,7 +12,8 @@ over the outer colourings of `cyOuterW` times the local sum `cyLocal` of the sta
 local identity for every outer colouring gives the invariance under the move (`craneYetter_move_of_local`); for the 3-3 move the vertices and edges are
 unchanged (`SpinFoam.faces_move_of_lt`), so equal local sums suffice (`craneYetter_move33_of_local`). In general the `k`-faces containing `σ` are
 `C(#τ, k + 1 - #σ)` (`card_faces_filter_subset`), so the 2-4 move needs `L' = N L` (`craneYetter_move24_of_local`) and
-the 1-5 move `N⁴ L' = L` (`craneYetter_move15_of_local`).
+the 1-5 move `N⁴ L' = L` (`craneYetter_move15_of_local`); with 4-2 and 5-1 from the inverse move this gives every move
+from the local identities (`craneYetter_move_of_locals`; the local identities are hypotheses here).
 -/
 
 open Finset Lightlike.FourD Complex4
@@ -302,5 +303,39 @@ theorem craneYetter_move15_of_local {r : ℕ} (hr : 2 ≤ r) (h : IsMove K σ τ
     omega
   rw [he, zpow_add₀ hN, ← hloc, zpow_ofNat]
   ring
+
+/-- **Every Pachner move from its local identity**: the five moves (3-3, 2-4, 4-2, 1-5, 5-1, by `#σ`) of the
+Crane–Yetter state sum, given the local identities of the star for every outer colouring; 4-2 and 5-1 are 2-4 and 1-5 for
+the inverse move (`IsMove.symm`, `move_move`). -/
+theorem craneYetter_move_of_locals {r : ℕ} (hr : 2 ≤ r) (h : IsMove K σ τ) {o o' : Finset V → ℤ}
+    (ho : ∀ s ∈ K.simps, ¬ σ ⊆ s → o' s = o s)
+    (h33 : #σ = 3 → ∀ c, cyLocal r (move K h) τ σ o' c = cyLocal r K σ τ o c)
+    (h24 : #σ = 4 → ∀ c, cyLocal r (move K h) τ σ o' c = (cyN r : ℂ) * cyLocal r K σ τ o c)
+    (h42 : #σ = 2 → ∀ c, cyLocal r K σ τ o c = (cyN r : ℂ) * cyLocal r (move K h) τ σ o' c)
+    (h15 : #σ = 1 → ∀ c, (cyN r : ℂ) ^ 4 * cyLocal r (move K h) τ σ o' c = cyLocal r K σ τ o c)
+    (h51 : #σ = 5 → ∀ c, (cyN r : ℂ) ^ 4 * cyLocal r K σ τ o c = cyLocal r (move K h) τ σ o' c) :
+    craneYetter r (move K h) o' = craneYetter r K o := by
+  have hσ1 : 1 ≤ #σ := card_pos.mpr h.nonempty_left
+  have hτ1 : 1 ≤ #τ := card_pos.mpr h.nonempty_right
+  have hc := h.card
+  -- the orientations agree away from the star after the move as well
+  have ho' : ∀ s ∈ (move K h).simps, ¬ τ ⊆ s → o s = o' s := by
+    intro s hs hτ
+    have hm : s ∈ (move K h).simps.filter (¬ τ ⊆ ·) := mem_filter.mpr ⟨hs, hτ⟩
+    rw [h.filter_move] at hm
+    exact (ho s (mem_filter.mp hm).1 (mem_filter.mp hm).2).symm
+  have hK : move (move K h) h.symm = K := move_move h
+  rcases (show #σ = 1 ∨ #σ = 2 ∨ #σ = 3 ∨ #σ = 4 ∨ #σ = 5 by omega) with h1 | h2 | h3 | h4 | h5
+  · exact craneYetter_move15_of_local hr h h1 ho (h15 h1)
+  · have e := craneYetter_move24_of_local hr h.symm (by omega) ho' (o' := o) fun c => by
+      rw [hK]; exact h42 h2 c
+    rw [hK] at e
+    exact e.symm
+  · exact craneYetter_move33_of_local r h h3 ho (h33 h3)
+  · exact craneYetter_move24_of_local hr h h4 ho (h24 h4)
+  · have e := craneYetter_move15_of_local hr h.symm (by omega) ho' (o' := o) fun c => by
+      rw [hK]; exact h51 h5 c
+    rw [hK] at e
+    exact e.symm
 
 end Lightlike.TV
