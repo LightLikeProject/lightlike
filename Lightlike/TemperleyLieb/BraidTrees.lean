@@ -48,42 +48,43 @@ theorem sh_bundleX (a : kˣ) (s m : ℕ) :
 noncomputable def twistEig (a : kˣ) (m b i : ℕ) : k :=
   (-((a : k)⁻¹ ^ (m + 2))) ^ i * ((a : k) ^ (m - i) * (a : k)⁻¹ ^ i) ^ (b - i)
 
-theorem twist_Vop' (a : kˣ) {m b i : ℕ} (him : i ≤ m) (hib : i ≤ b) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) :
+theorem twist_Vop' (a : kˣ) {m b i : ℕ} (him : i ≤ m) (hib : i ≤ b) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) (hN : m + b + 2 ≤ N) :
     bundleX (a : k) (eA a) 0 m b * Vop (a ^ 2) m b i = twistEig a m b i • Vop (a ^ 2) b m i := by
   obtain ⟨n, rfl⟩ : ∃ n, b = i + n := ⟨b - i, by omega⟩
-  rw [twist_Vop a him hd n, twistEig, show i + n - i = n by omega]
+  rw [twist_Vop a him hd n (by omega), twistEig, show i + n - i = n by omega]
 
 /-- The shifted twist. -/
 theorem twist_Vop_sh (a : kˣ) (s : ℕ) {m b i : ℕ} (him : i ≤ m) (hib : i ≤ b)
-    (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) :
+    {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) (hN : m + b + 2 ≤ N) :
     bundleX (a : k) (eA a) s m b * sh s (Vop (a ^ 2) m b i) = twistEig a m b i • sh s (Vop (a ^ 2) b m i) := by
-  rw [← sh_bundleX, ← sh_mul, twist_Vop' a him hib hd, sh_smul]
+  rw [← sh_bundleX, ← sh_mul, twist_Vop' a him hib hd hN, sh_smul]
 
 /-- **The braiding of the third block over the first two, on the first tree basis**:
 `X(0; x + y, c) U_L(x, y, c; e, d) = λ(x + y - 2e, c; d) U_R(c, x, y; e, d)`. -/
-theorem braid_UL (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) {x y c e d : ℕ} (hex : e ≤ x) (hey : e ≤ y)
-    (hdX : d ≤ x + y - 2 * e) (hdc : d ≤ c) :
+theorem braid_UL (a : kˣ) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) {x y c e d : ℕ} (hN : x + y + c + 2 ≤ N) (hex : e ≤ x)
+    (hey : e ≤ y) (hdX : d ≤ x + y - 2 * e) (hdc : d ≤ c) :
     bundleX (a : k) (eA a) 0 (x + y) c * UL (a ^ 2) x y c e d =
       twistEig a (x + y - 2 * e) c d • UR (a ^ 2) c x y e d := by
   unfold UL UR
-  rw [← mul_assoc, bundleX_Vop_crossed a hex hey, mul_assoc, twist_Vop' a hdX hdc hd, mul_smul_comm]
+  rw [← mul_assoc, bundleX_Vop_crossed a hex hey, mul_assoc, twist_Vop' a hdX hdc hd (by omega), mul_smul_comm]
 
 /-- **The same on the second tree basis**: `X(0; x + y, c) U_R(x, y, c; f, g) = λ(y, c; f) Σ_{h,l} F(x, c, y; h, l; f, g)
 λ(x, c; h) U_L(c, x, y; h, l)`. -/
-theorem braid_UR [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0)
-    (hq2 : ∀ j, 1 ≤ j → (((a ^ 2 : kˣ) : k)) ^ (2 * j) ≠ 1) {x y c f g : ℕ} (hxc : 1 ≤ x + c)
+theorem braid_UR [CharZero k] (a : kˣ) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ N → (((a ^ 2 : kˣ) : k)) ^ (2 * j) ≠ 1) {x y c f g : ℕ} (hN : x + y + c + 2 ≤ N) (hxc : 1 ≤ x + c)
     (hfy : f ≤ y) (hfc : f ≤ c) (hgx : g ≤ x) (hgY : g ≤ y + c - 2 * f) :
     bundleX (a : k) (eA a) 0 (x + y) c * UR (a ^ 2) x y c f g =
       twistEig a y c f • ∑ h ∈ Finset.range (x + 1), ∑ l ∈ Finset.range (y + 1),
         (Fc (a ^ 2) x c y h l f g * twistEig a x c h) • UL (a ^ 2) c x y h l := by
-  have hδ : loopVal (a ^ 2) ≠ 0 := by simpa [chebD] using hd 1
+  have hδ : loopVal (a ^ 2) ≠ 0 := by simpa [chebD] using hd 1 (by omega)
   unfold UR
-  rw [bundleX_split, mul_assoc, ← mul_assoc (bundleX _ _ x y c), twist_Vop_sh a x hfy hfc hd, smul_mul_assoc,
+  rw [bundleX_split, mul_assoc, ← mul_assoc (bundleX _ _ x y c), twist_Vop_sh a x hfy hfc hd (by omega), smul_mul_assoc,
     mul_smul_comm]
   congr 1
   have hUR : sh x (Vop (a ^ 2) c y f) * Vop (a ^ 2) x (y + c - 2 * f) g = UR (a ^ 2) x c y f g := by
     unfold UR; rw [show c + y - 2 * f = y + c - 2 * f by ring]
-  rw [hUR, expansion_range (a ^ 2) hδ x c y f g hxc (fun j _ => hd j) (fun j h1 _ => hq2 j h1) hfc hfy hgx
+  rw [hUR, expansion_range (a ^ 2) hδ x c y f g hxc (fun j hj => hd j (by omega)) (fun j h1 h2 => hq2 j h1 (by omega))
+    hfc hfy hgx
     (by omega), Finset.mul_sum]
   refine Finset.sum_congr rfl fun h hh => ?_
   rw [Finset.mul_sum]
@@ -95,7 +96,7 @@ theorem braid_UR [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j �
   simp only [le_min_iff] at hh' hl'
   congr 1
   unfold UL
-  rw [← mul_assoc, twist_Vop' a hh'.1 hh'.2 hd, smul_mul_assoc, show x + c - 2 * h = c + x - 2 * h by ring]
+  rw [← mul_assoc, twist_Vop' a hh'.1 hh'.2 hd (by omega), smul_mul_assoc, show x + c - 2 * h = c + x - 2 * h by ring]
 
 /-- **Extracting a coefficient in the first tree basis** with the dual tree vector. -/
 theorem ULd_mul_sum [CharZero k] (q : kˣ) {a b c : ℕ} (hd : ∀ j, j ≤ a + b + c → chebD (loopVal q) j ≠ 0)
@@ -131,22 +132,23 @@ theorem ULd_mul_sum [CharZero k] (q : kˣ) {a b c : ℕ} (hd : ∀ j, j ≤ a + 
 
 /-- **The hexagon identity of the recoupling coefficients** (generic `q = a²`):
 `Σ_{e,d} F(x,y,c; e,d; f,g) λ(x+y-2e, c; d) F(c,x,y; h,l; e,d) = λ(y, c; f) λ(x, c; h) F(x,c,y; h,l; f,g)`. -/
-theorem hexagon_Fc [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0)
-    (hq2 : ∀ j, 1 ≤ j → (((a ^ 2 : kˣ) : k)) ^ (2 * j) ≠ 1) {x y c f g h l : ℕ} (hxy : 1 ≤ x + y) (hxc : 1 ≤ x + c)
+theorem hexagon_Fc [CharZero k] (a : kˣ) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ N → (((a ^ 2 : kˣ) : k)) ^ (2 * j) ≠ 1) {x y c f g h l : ℕ} (hN : x + y + c + 2 ≤ N) (hxy : 1 ≤ x + y) (hxc : 1 ≤ x + c)
     (hfy : f ≤ y) (hfc : f ≤ c) (hgx : g ≤ x) (hgY : g ≤ y + c - 2 * f)
     (hhc : h ≤ c) (hhx : h ≤ x) (hlZ : l ≤ c + x - 2 * h) (hly : l ≤ y) :
     ∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1),
         Fc (a ^ 2) x y c e d f g * twistEig a (x + y - 2 * e) c d * Fc (a ^ 2) c x y h l e d =
       twistEig a y c f * twistEig a x c h * Fc (a ^ 2) x c y h l f g := by
-  have hδ : loopVal (a ^ 2) ≠ 0 := by simpa [chebD] using hd 1
+  have hδ : loopVal (a ^ 2) ≠ 0 := by simpa [chebD] using hd 1 (by omega)
   set q := a ^ 2
-  have hd' : ∀ j, j ≤ c + x + y → chebD (loopVal q) j ≠ 0 := fun j _ => hd j
-  have hq2' : ∀ j, 1 ≤ j → j ≤ c + x + y + 1 → (q : k) ^ (2 * j) ≠ 1 := fun j h1 _ => hq2 j h1
+  have hd' : ∀ j, j ≤ c + x + y → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+  have hq2' : ∀ j, 1 ≤ j → j ≤ c + x + y + 1 → (q : k) ^ (2 * j) ≠ 1 := fun j h1 h2 => hq2 j h1 (by omega)
   -- the braiding on `U_R(x, y, c; f, g)`, computed through the first basis
   have hA : bundleX (a : k) (eA a) 0 (x + y) c * UR q x y c f g =
       ∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1),
         (Fc q x y c e d f g * twistEig a (x + y - 2 * e) c d) • UR q c x y e d := by
-    rw [expansion_range q hδ x y c f g hxy (fun j _ => hd j) (fun j h1 _ => hq2 j h1) hfy hfc hgx hgY, Finset.mul_sum]
+    rw [expansion_range q hδ x y c f g hxy (fun j hj => hd j (by omega)) (fun j h1 h2 => hq2 j h1 (by omega)) hfy hfc
+      hgx hgY, Finset.mul_sum]
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -154,7 +156,7 @@ theorem hexagon_Fc [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j
     · simp [h0]
     obtain ⟨he, hdd⟩ := Fc_guard h0
     simp only [le_min_iff] at he hdd
-    rw [mul_smul_comm, braid_UL a hd he.1 he.2 hdd.1 hdd.2, smul_smul]
+    rw [mul_smul_comm, braid_UL a hd hN he.1 he.2 hdd.1 hdd.2, smul_smul]
   -- each `U_R(c, x, y; e, d)` in the first basis
   have hA' : bundleX (a : k) (eA a) 0 (x + y) c * UR q x y c f g =
       ∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1), ∑ h' ∈ Finset.range (c + 1),
@@ -166,13 +168,14 @@ theorem hexagon_Fc [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j
     · simp [h0]
     obtain ⟨he, hdd⟩ := Fc_guard h0
     simp only [le_min_iff] at he hdd
-    rw [expansion_range q hδ c x y e d (by omega) (fun j _ => hd j) (fun j h1 _ => hq2 j h1) he.1 he.2 hdd.2
+    rw [expansion_range q hδ c x y e d (by omega) (fun j hj => hd j (by omega)) (fun j h1 h2 => hq2 j h1 (by omega))
+      he.1 he.2 hdd.2
       (by omega), Finset.smul_sum]
     refine Finset.sum_congr rfl fun h' _ => ?_
     rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun l' _ => ?_
     rw [smul_smul]
-  have hB := braid_UR a hd hq2 hxc hfy hfc hgx hgY
+  have hB := braid_UR a hd hq2 hN hxc hfy hfc hgx hgY
   have heq := congrArg (fun T => ULd q c x y h l * T) (hA'.symm.trans hB)
   have hh0 : h ≤ min c x := le_min hhc hhx
   have hl0 : l ≤ min (c + x - 2 * h) y := le_min hlZ hly
@@ -195,8 +198,8 @@ theorem hexagon_Fc [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j
       exact ⟨by rwa [min_comm], by rwa [show c + x - 2 * h' = x + c - 2 * h' by ring]⟩] at heq
   simp only [← Finset.sum_smul, smul_smul] at heq
   have hK : kapRec q c x h * kapRec q (c + x - 2 * h) y l ≠ 0 :=
-    mul_ne_zero (kapRec_ne q h c x hhc hhx fun j h1 _ => hq2 j h1)
-      (kapRec_ne q l (c + x - 2 * h) y hlZ hly fun j h1 _ => hq2 j h1)
+    mul_ne_zero (kapRec_ne q h c x hhc hhx fun j h1 h2 => hq2 j h1 (by omega))
+      (kapRec_ne q l (c + x - 2 * h) y hlZ hly fun j h1 h2 => hq2 j h1 (by omega))
   have hJ := jwAt_ne_zero (k := k) q (c + x - 2 * h + y - 2 * l)
   have h3 := (sub_smul _ _ (jwAt q 0 (c + x - 2 * h + y - 2 * l) : Module.End k (ModelSpace k))).trans
     (sub_eq_zero.mpr heq)
