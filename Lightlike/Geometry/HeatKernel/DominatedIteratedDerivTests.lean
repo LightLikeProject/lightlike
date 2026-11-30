@@ -15,8 +15,8 @@ namespace Lightlike.DominatedIteratedDerivTests
 
 example : ContDiffOn ℝ (0 : ℕ) (fun a : ℝ => ∫ _q : Unit, a ∂(Measure.dirac ())) (ball 0 1) :=
   contDiffOn_integral_of_dominated (F := fun a (_ : Unit) => a) (g := fun _ => 1) isOpen_ball
-    (fun _ => contDiffOn_id) (fun _ _ _ _ => aestronglyMeasurable_const) (integrable_const _)
-    (fun m hm _ a ha => by
+    (Filter.Eventually.of_forall fun _ => contDiffOn_id) (fun _ _ _ _ => aestronglyMeasurable_const)
+    (integrable_const _) (fun m hm => Filter.Eventually.of_forall fun _ a ha => by
       obtain rfl : m = 0 := by omega
       rw [norm_iteratedFDerivWithin_zero]
       have : |a| < 1 := by simpa [mem_ball, Real.dist_eq] using ha
