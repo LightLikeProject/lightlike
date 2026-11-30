@@ -4,8 +4,8 @@ import Lightlike.Geometry.HeatKernel.ManifoldHeatErrorJoint
 /-!
 # Joint smoothness of the manifold parametrix in pairs of charts
 
-In every pair of atlas charts `(κ_i, κ_{i'})` the manifold parametrix `(t, a, b) ↦ H(t, κ_i⁻¹ a, κ_{i'}⁻¹ b)` is jointly
-smooth on `(0, ∞) × κ_i(dom κ_i) × κ_{i'}(dom κ_{i'})` (`Lightlike.ParametrixAtlas.contDiffOn_kernel_chart`). Its time
+For the chart `κ₀` at any point and every atlas chart `κ_{i'}`, the manifold parametrix
+`(t, a, b) ↦ H(t, κ₀⁻¹ a, κ_{i'}⁻¹ b)` is jointly smooth on `(0, ∞) × κ₀(dom κ₀) × κ_{i'}(dom κ_{i'})` (`Lightlike.ParametrixAtlas.contDiffOn_kernel_chart`). Its time
 derivative and its chart derivatives in `x` are therefore jointly continuous: what differentiation of the parametrix
 operators `K_t f(x) = ∫ H(t, x, y) f(y) dvol(y)` under the integral needs.
 -/
@@ -27,14 +27,14 @@ namespace ParametrixAtlas
 variable (A : ParametrixAtlas hR N)
 
 /-- **One term of the manifold parametrix is jointly smooth in charts** near every point of
-`(0, ∞) × κ_i(dom κ_i) × κ_{i'}(dom κ_{i'})`. -/
-theorem contDiffAt_term_chart (i i' j : A.ι) {q : ℝ × (Fin n → ℝ) × (Fin n → ℝ)} (hq0 : 0 < q.1)
-    (hqa : q.2.1 ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).target)
+`(0, ∞) × κ₀(dom κ₀) × κ_{i'}(dom κ_{i'})`, for the chart `κ₀` at any point `x₀` and an atlas chart `κ_{i'}`. -/
+theorem contDiffAt_term_chart (x₀ : M) (i' j : A.ι) {q : ℝ × (Fin n → ℝ) × (Fin n → ℝ)} (hq0 : 0 < q.1)
+    (hqa : q.2.1 ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target)
     (hqb : q.2.2 ∈ (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i')).target) :
     ContDiffAt ℝ ∞ (fun q : ℝ × (Fin n → ℝ) × (Fin n → ℝ) =>
-      A.term j q.1 ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm q.2.1)
+      A.term j q.1 ((extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).symm q.2.1)
         ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i')).symm q.2.2)) q := by
-  set κi := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) with hκi
+  set κi := extChartAt 𝓘(ℝ, Fin n → ℝ) x₀ with hκi
   set κi' := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i') with hκi'
   set κj := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z j) with hκj
   set cj := κj (A.z j) with hcj
@@ -70,7 +70,7 @@ theorem contDiffAt_term_chart (i i' j : A.ι) {q : ℝ × (Fin n → ℝ) × (Fi
   · -- off the support of `H_j` the term vanishes nearby
     have hO : IsOpen {q' : ℝ × (Fin n → ℝ) × (Fin n → ℝ) |
         q'.2.1 ∈ κi.target ∩ κi.symm ⁻¹' Cjᶜ ∧ q'.2.2 ∈ Bj} :=
-      (((continuousOn_extChartAt_symm (A.z i)).isOpen_inter_preimage (isOpen_extChartAt_target _)
+      (((continuousOn_extChartAt_symm x₀).isOpen_inter_preimage (isOpen_extChartAt_target _)
         hCjc.isClosed.isOpen_compl).preimage (continuous_fst.comp continuous_snd)).inter
         (hBjo.preimage (continuous_snd.comp continuous_snd))
     refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq
@@ -91,11 +91,11 @@ theorem contDiffAt_term_chart (i i' j : A.ι) {q : ℝ × (Fin n → ℝ) × (Fi
     · rfl
   -- the main case: a composition of smooth maps
   set Oi := κi.target ∩ κi.symm ⁻¹' κj.source with hOi
-  have hOio : IsOpen Oi := (continuousOn_extChartAt_symm (A.z i)).isOpen_inter_preimage
+  have hOio : IsOpen Oi := (continuousOn_extChartAt_symm x₀).isOpen_inter_preimage
     (isOpen_extChartAt_target _) (isOpen_extChartAt_source _)
   set Oi' := κi'.target ∩ κi'.symm ⁻¹' κj.source with hOi'
   have hτ : ContDiffOn ℝ ∞ (κj ∘ κi.symm) Oi := by
-    have := contDiffOn_ext_coord_change (I := 𝓘(ℝ, Fin n → ℝ)) (n := ∞) (A.z j) (A.z i)
+    have := contDiffOn_ext_coord_change (I := 𝓘(ℝ, Fin n → ℝ)) (n := ∞) (A.z j) x₀
     rwa [PartialEquiv.trans_source] at this
   have hτ' : ContDiffOn ℝ ∞ (κj ∘ κi'.symm) Oi' := by
     have := contDiffOn_ext_coord_change (I := 𝓘(ℝ, Fin n → ℝ)) (n := ∞) (A.z j) (A.z i')
@@ -126,17 +126,17 @@ theorem contDiffAt_term_chart (i i' j : A.ι) {q : ℝ × (Fin n → ℝ) × (Fi
   simp only [term, hΦ, Function.comp_apply]
   rw [ite_eq_left_of_eq_true _ _ (eq_true (show κi.symm q'.2.1 ∈ κj.source from hq'.2.1.2))]
 
-/-- **The manifold parametrix is jointly smooth in every pair of charts** on
-`(0, ∞) × κ_i(dom κ_i) × κ_{i'}(dom κ_{i'})`. -/
-theorem contDiffOn_kernel_chart (i i' : A.ι) :
+/-- **The manifold parametrix is jointly smooth in charts** on `(0, ∞) × κ₀(dom κ₀) × κ_{i'}(dom κ_{i'})`, for the chart
+`κ₀` at any point `x₀` and every atlas chart `κ_{i'}`. -/
+theorem contDiffOn_kernel_chart (x₀ : M) (i' : A.ι) :
     ContDiffOn ℝ ∞ (fun q : ℝ × (Fin n → ℝ) × (Fin n → ℝ) =>
-      A.kernel q.1 ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm q.2.1)
+      A.kernel q.1 ((extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).symm q.2.1)
         ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i')).symm q.2.2))
-      (Ioi 0 ×ˢ ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).target ×ˢ (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i')).target)) := by
+      (Ioi 0 ×ˢ ((extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target ×ˢ (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i')).target)) := by
   intro q hq
   refine ContDiffAt.contDiffWithinAt ?_
   simp only [kernel]
-  exact ContDiffAt.sum fun j _ => A.contDiffAt_term_chart i i' j hq.1 hq.2.1 hq.2.2
+  exact ContDiffAt.sum fun j _ => A.contDiffAt_term_chart x₀ i' j hq.1 hq.2.1 hq.2.2
 
 variable [SecondCountableTopology M] [IsManifold 𝓘(ℝ, Fin n → ℝ) 2 M] [MeasurableSpace M] [BorelSpace M]
 
@@ -162,7 +162,7 @@ theorem hasDerivAt_kernel_time (x : M) :
     have hopen : IsOpen (Ioi (0 : ℝ) ×ˢ (κi.target ×ˢ κi'.target)) :=
       isOpen_Ioi.prod ((isOpen_extChartAt_target _).prod (isOpen_extChartAt_target _))
     have hJd : HasFDerivAt J (fderiv ℝ J (s, a, κi' z)) (s, a, κi' z) :=
-      (((A.contDiffOn_kernel_chart i i').contDiffAt (hopen.mem_nhds hmem)).differentiableAt
+      (((A.contDiffOn_kernel_chart (A.z i) i').contDiffAt (hopen.mem_nhds hmem)).differentiableAt
         (by simp)).hasFDerivAt
     have hline : HasDerivAt (fun s' : ℝ => ((s', a, κi' z) : ℝ × (Fin n → ℝ) × (Fin n → ℝ))) (1, 0, 0) s :=
       (hasDerivAt_id s).prodMk (hasDerivAt_const s _)
@@ -180,7 +180,7 @@ theorem hasDerivAt_kernel_time (x : M) :
     have hopen : IsOpen (Ioi (0 : ℝ) ×ˢ (κi.target ×ˢ κi'.target)) :=
       isOpen_Ioi.prod ((isOpen_extChartAt_target _).prod (isOpen_extChartAt_target _))
     have hfc : ContinuousOn (fun q => fderiv ℝ J q (1, 0, 0)) (Ioi (0 : ℝ) ×ˢ (κi.target ×ˢ κi'.target)) :=
-      ((A.contDiffOn_kernel_chart i i').continuousOn_fderiv_of_isOpen hopen (by simp)).clm_apply
+      ((A.contDiffOn_kernel_chart (A.z i) i').continuousOn_fderiv_of_isOpen hopen (by simp)).clm_apply
         continuousOn_const
     set e : ℝ × M → ℝ × (Fin n → ℝ) × (Fin n → ℝ) := fun p => (p.1, a, κi' p.2) with he
     have hpe : e p ∈ Ioi (0 : ℝ) ×ˢ (κi.target ×ˢ κi'.target) := ⟨hp.1, hat, κi'.map_source hzi'⟩

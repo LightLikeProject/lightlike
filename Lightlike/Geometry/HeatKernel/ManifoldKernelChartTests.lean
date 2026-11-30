@@ -16,11 +16,11 @@ namespace Lightlike.ManifoldKernelChartTests
 
 open Lightlike.FlatTorus
 
-example (N : ℕ) : ∃ A : ParametrixAtlas (flatRiemannian 2) N, ∀ i i' : A.ι,
+example (N : ℕ) : ∃ A : ParametrixAtlas (flatRiemannian 2) N, ∀ (x₀ : FlatTorus 2) (i' : A.ι),
     ContDiffOn ℝ ∞ (fun q : ℝ × (Fin 2 → ℝ) × (Fin 2 → ℝ) =>
-      A.kernel q.1 ((extChartAt 𝓘(ℝ, Fin 2 → ℝ) (A.z i)).symm q.2.1)
+      A.kernel q.1 ((extChartAt 𝓘(ℝ, Fin 2 → ℝ) x₀).symm q.2.1)
         ((extChartAt 𝓘(ℝ, Fin 2 → ℝ) (A.z i')).symm q.2.2))
-      (Ioi 0 ×ˢ ((extChartAt 𝓘(ℝ, Fin 2 → ℝ) (A.z i)).target ×ˢ (extChartAt 𝓘(ℝ, Fin 2 → ℝ) (A.z i')).target)) := by
+      (Ioi 0 ×ˢ ((extChartAt 𝓘(ℝ, Fin 2 → ℝ) x₀).target ×ˢ (extChartAt 𝓘(ℝ, Fin 2 → ℝ) (A.z i')).target)) := by
   obtain ⟨A⟩ := exists_parametrixAtlas (flatRiemannian 2) N
   exact ⟨A, A.contDiffOn_kernel_chart⟩
 
