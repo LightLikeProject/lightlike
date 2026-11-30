@@ -82,10 +82,12 @@ theorem continuousOn_kernelOp_deriv_time [CompactSpace M] {Q : ℝ → M → M �
 /-- **Levi's correction term is `C²` in `x`, and its Laplacian is the integral of the Laplacians**: for
 `N ≥ n/2 + 2`, `t ∈ (0, 1]` and `y`, `x ↦ (H # Φ)(t, x, y)` is `C²` on `M` and
 `Δ_x (H # Φ)(t, x, y) = ∫₀ᵗ Δ_x (K_{t−s} Φ(s, ·, y))(x) ds`. -/
-theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) (y : M) {t : ℝ}
-    (ht : t ∈ Ioc (0 : ℝ) 1) :
+theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) :
+    ∃ C : ℝ, ∀ y : M, ∀ t ∈ Ioc (0 : ℝ) 1,
     ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
       (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) ∧
+    A.IsCBound 2 (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
+      (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) C ∧
     ∀ x : M, (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => levi_conv
         (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
         (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) x =
@@ -98,6 +100,7 @@ theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 
   obtain ⟨hΦc, ⟨BΦ, hΦb⟩, -⟩ := A.levi_heatErr hN'
   obtain ⟨BC, hBC⟩ := A.levi_series_isCBound 2 (by exact_mod_cast hN)
   obtain ⟨Cop, hCop0, hCop⟩ := A.kernelOp_isCBound 2
+  refine ⟨Cop * BC, fun y t ht => ?_⟩
   have ht0 : 0 < t := ht.1
   have hs1 : ∀ s ∈ Ioo 0 t, s ∈ Ioc (0 : ℝ) 1 := fun s hs => ⟨hs.1, by linarith [hs.2, ht.2]⟩
   have hts : ∀ s ∈ Ioo 0 t, t - s ∈ Ioc (0 : ℝ) 1 := fun s hs => ⟨by linarith [hs.2], by linarith [hs.1, ht.2]⟩
@@ -175,11 +178,11 @@ theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 
       exact setIntegral_congr_fun measurableSet_Ioo fun s hs => by simp only [hg, hs, ite_true]
   have hWfun : (fun x => levi_conv μ A.kernel Φ t x y) = fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x :=
     funext hW
-  obtain ⟨hWs, -⟩ := A.contMDiff_isCBound_of_ball (ℓ := 2)
+  obtain ⟨hWs, hWb⟩ := A.contMDiff_isCBound_of_ball (ℓ := 2)
     (f := fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x) (C := Cop * BC) (fun i => (hchart i).1)
     (fun i => (hchart i).2.1)
   have hWs2 : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x) := hWs
-  refine ⟨hWfun ▸ hWs2, fun x => ?_⟩
+  refine ⟨hWfun ▸ hWs2, hWfun ▸ hWb, fun x => ?_⟩
   obtain ⟨i, hxi, hxb⟩ := A.exists_mem_ball x
   rw [hWfun, (NondegMetric.ofRiemannian hR).laplaceBeltrami_eq_coord hWs2 (A.z i) hxi,
     NondegMetric.laplaceCoord_eq_coordLaplacian]
