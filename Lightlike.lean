@@ -2617,6 +2617,7 @@ import Lightlike.TemperleyLieb.Kappa
 import Lightlike.TemperleyLieb.QNumbers
 import Lightlike.TemperleyLieb.ChannelFusion
 import Lightlike.TemperleyLieb.Closed
+import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
