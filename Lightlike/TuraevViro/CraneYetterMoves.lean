@@ -10,7 +10,9 @@ orientations that agree away from the star (`cyOuterW_move`). `sum_pi_union_gen`
 `S ∪ A` (disjoint) into the colourings of `S` and of `A` (`glueCol`), for any value monoid. Hence the state sum is the sum
 over the outer colourings of `cyOuterW` times the local sum `cyLocal` of the star (`craneYetter_eq_outer_sum`), and a
 local identity for every outer colouring gives the invariance under the move (`craneYetter_move_of_local`); for the 3-3 move the vertices and edges are
-unchanged (`faces_move_of_lt`), so equal local sums suffice (`craneYetter_move33_of_local`).
+unchanged (`SpinFoam.faces_move_of_lt`), so equal local sums suffice (`craneYetter_move33_of_local`). In general the `k`-faces containing `σ` are
+`C(#τ, k + 1 - #σ)` (`card_faces_filter_subset`), so the 2-4 move needs `L' = N L` (`craneYetter_move24_of_local`) and
+the 1-5 move `N⁴ L' = L` (`craneYetter_move15_of_local`).
 -/
 
 open Finset Lightlike.FourD Complex4
@@ -190,17 +192,6 @@ theorem craneYetter_move_of_local (r : ℕ) (h : IsMove K σ τ) {o o' : Finset 
   refine sum_congr rfl fun c _ => ?_
   rw [cyOuterW_move r h ho, mul_left_comm, hloc, mul_left_comm]
 
-/-- The `k`-faces with fewer vertices than `σ` and `τ` are unchanged by the move. -/
-lemma faces_move_of_lt (h : IsMove K σ τ) {k : ℕ} (hσ : k + 1 < #σ) (hτ : k + 1 < #τ) :
-    (move K h).faces k = K.faces k := by
-  have e := Lightlike.SpinFoam.faces_filter_move h k
-  have h1 : ((move K h).faces k).filter (¬ τ ⊆ ·) = (move K h).faces k :=
-    filter_true_of_mem fun f hf hτf => by have := card_le_card hτf; rw [card_of_mem_faces hf] at this; omega
-  have h2 : (K.faces k).filter (¬ σ ⊆ ·) = K.faces k :=
-    filter_true_of_mem fun f hf hσf => by have := card_le_card hσf; rw [card_of_mem_faces hf] at this; omega
-  rw [h1, h2] at e
-  exact e
-
 /-- **The 3-3 move from its local identity**: with `#σ = #τ = 3` the vertices and edges are unchanged, so the local sums
 must agree. -/
 theorem craneYetter_move33_of_local (r : ℕ) (h : IsMove K σ τ) (hσ : #σ = 3) {o o' : Finset V → ℤ}
@@ -209,6 +200,107 @@ theorem craneYetter_move33_of_local (r : ℕ) (h : IsMove K σ τ) (hσ : #σ = 
     craneYetter r (move K h) o' = craneYetter r K o := by
   have hτ : #τ = 3 := by have := h.card; omega
   refine craneYetter_move_of_local r h ho fun c => ?_
-  rw [faces_move_of_lt h (k := 0) (by omega) (by omega), faces_move_of_lt h (k := 1) (by omega) (by omega), hloc]
+  rw [Lightlike.SpinFoam.faces_move_of_lt h (k := 0) (by omega) (by omega),
+    Lightlike.SpinFoam.faces_move_of_lt h (k := 1) (by omega) (by omega), hloc]
+
+/-- **The `k`-faces containing `σ`** are the `σ ∪ τ'` with `τ' ⊆ τ` of size `k + 1 - #σ`; there are
+`C(#τ, k + 1 - #σ)` of them. -/
+lemma card_faces_filter_subset (h : IsMove K σ τ) {k : ℕ} (h1 : #σ ≤ k + 1) (h2 : k + 1 < #σ + #τ) :
+    #((K.faces k).filter (σ ⊆ ·)) = (#τ).choose (k + 1 - #σ) := by
+  have e : (K.faces k).filter (σ ⊆ ·) = (τ.powersetCard (k + 1 - #σ)).image (σ ∪ ·) := by
+    ext f
+    have key := congrArg (f ∈ ·) h.filter_allFaces_eq_image
+    simp only [mem_filter, mem_image, mem_erase, mem_powerset, eq_iff_iff] at key
+    simp only [mem_filter, Lightlike.SpinFoam.mem_faces_iff, mem_image, mem_powersetCard]
+    constructor
+    · rintro ⟨⟨hf, hc⟩, hσf⟩
+      obtain ⟨τ', ⟨-, hτ'⟩, rfl⟩ := key.mp ⟨hf, hσf⟩
+      refine ⟨τ', ⟨hτ', ?_⟩, rfl⟩
+      rw [card_union_of_disjoint (h.disj.mono_right hτ')] at hc
+      omega
+    · rintro ⟨τ', ⟨hτ', hc⟩, rfl⟩
+      have hcu : #(σ ∪ τ') = k + 1 := by rw [card_union_of_disjoint (h.disj.mono_right hτ')]; omega
+      refine ⟨⟨(key.mpr ⟨τ', ⟨fun he => ?_, hτ'⟩, rfl⟩).1, hcu⟩, subset_union_left⟩
+      rw [he] at hc; omega
+  rw [e, card_image_of_injOn, card_powersetCard]
+  intro a ha b hb hab
+  have ha' := (mem_powersetCard.mp ha).1
+  have hb' := (mem_powersetCard.mp hb).1
+  have hab : σ ∪ a = σ ∪ b := hab
+  ext x
+  constructor
+  · intro hx
+    rcases mem_union.mp (hab ▸ mem_union_right σ hx : x ∈ σ ∪ b) with hxσ | hxb
+    · exact absurd (ha' hx) (disjoint_left.mp h.disj hxσ)
+    · exact hxb
+  · intro hx
+    rcases mem_union.mp (hab ▸ mem_union_right σ hx : x ∈ σ ∪ a) with hxσ | hxa
+    · exact absurd (hb' hx) (disjoint_left.mp h.disj hxσ)
+    · exact hxa
+
+/-- No `k`-face contains `σ` when `σ` has more than `k + 1` vertices. -/
+lemma faces_filter_subset_eq_empty {K : Complex4 V} {σ : Finset V} {k : ℕ} (h1 : k + 1 < #σ) :
+    (K.faces k).filter (σ ⊆ ·) = ∅ :=
+  filter_false_of_mem fun f hf hσf => by have := card_le_card hσf; rw [card_of_mem_faces hf] at this; omega
+
+/-- The number of `k`-faces before and after the move. -/
+lemma card_faces_move (h : IsMove K σ τ) (k : ℕ) :
+    #((move K h).faces k) + #((K.faces k).filter (σ ⊆ ·)) =
+      #(K.faces k) + #(((move K h).faces k).filter (τ ⊆ ·)) := by
+  have e := Lightlike.SpinFoam.faces_filter_move h k
+  have a := card_filter_add_card_filter_not (s := (move K h).faces k) (p := fun f => τ ⊆ f)
+  have b := card_filter_add_card_filter_not (s := K.faces k) (p := fun f => σ ⊆ f)
+  rw [e] at a
+  omega
+
+lemma cyN_pos {r : ℕ} (hr : 2 ≤ r) : 0 < cyN r := by
+  unfold cyN
+  have := sin_pi_div_pos hr
+  have hr0 : (0 : ℝ) < r := by exact_mod_cast (show 0 < r by omega)
+  positivity
+
+/-- **The 2-4 move from its local identity**: the move adds the edge `τ`, so the local sum after the move must be `N`
+times the one before. -/
+theorem craneYetter_move24_of_local {r : ℕ} (hr : 2 ≤ r) (h : IsMove K σ τ) (hσ : #σ = 4) {o o' : Finset V → ℤ}
+    (ho : ∀ s ∈ K.simps, ¬ σ ⊆ s → o' s = o s)
+    (hloc : ∀ c : Finset V → ℕ, cyLocal r (move K h) τ σ o' c = (cyN r : ℂ) * cyLocal r K σ τ o c) :
+    craneYetter r (move K h) o' = craneYetter r K o := by
+  have hτ : #τ = 2 := by have := h.card; omega
+  have c0 := card_faces_move h 0
+  have c1 := card_faces_move h 1
+  rw [faces_filter_subset_eq_empty (by omega), card_empty,
+    faces_filter_subset_eq_empty (K := move K h) (σ := τ) (by omega), card_empty] at c0
+  rw [faces_filter_subset_eq_empty (by omega), card_empty,
+    card_faces_filter_subset h.symm (by omega) (by omega), hσ, hτ] at c1
+  have hN : (cyN r : ℂ) ≠ 0 := by exact_mod_cast (cyN_pos hr).ne'
+  refine craneYetter_move_of_local r h ho fun c => ?_
+  have he : (((move K h).faces 0).card : ℤ) - ((move K h).faces 1).card =
+      (((K.faces 0).card : ℤ) - (K.faces 1).card) - 1 := by
+    simp only [Nat.choose_zero_right, show 1 + 1 - 2 = 0 from rfl] at c1
+    omega
+  rw [he, hloc, zpow_sub_one₀ hN]
+  field_simp
+
+/-- **The 1-5 move from its local identity**: the move removes the vertex `σ` and the five edges at it, so `N⁴` times
+the local sum after the move must be the one before. -/
+theorem craneYetter_move15_of_local {r : ℕ} (hr : 2 ≤ r) (h : IsMove K σ τ) (hσ : #σ = 1) {o o' : Finset V → ℤ}
+    (ho : ∀ s ∈ K.simps, ¬ σ ⊆ s → o' s = o s)
+    (hloc : ∀ c : Finset V → ℕ, (cyN r : ℂ) ^ 4 * cyLocal r (move K h) τ σ o' c = cyLocal r K σ τ o c) :
+    craneYetter r (move K h) o' = craneYetter r K o := by
+  have hτ : #τ = 5 := by have := h.card; omega
+  have c0 := card_faces_move h 0
+  have c1 := card_faces_move h 1
+  rw [card_faces_filter_subset h (by omega) (by omega), hσ, hτ,
+    faces_filter_subset_eq_empty (K := move K h) (σ := τ) (by omega), card_empty] at c0
+  rw [card_faces_filter_subset h (by omega) (by omega), hσ, hτ,
+    faces_filter_subset_eq_empty (K := move K h) (σ := τ) (by omega), card_empty] at c1
+  have hN : (cyN r : ℂ) ≠ 0 := by exact_mod_cast (cyN_pos hr).ne'
+  refine craneYetter_move_of_local r h ho fun c => ?_
+  have he : (((move K h).faces 0).card : ℤ) - ((move K h).faces 1).card =
+      (((K.faces 0).card : ℤ) - (K.faces 1).card) + 4 := by
+    norm_num at c0 c1
+    omega
+  rw [he, zpow_add₀ hN, ← hloc, zpow_ofNat]
+  ring
 
 end Lightlike.TV
