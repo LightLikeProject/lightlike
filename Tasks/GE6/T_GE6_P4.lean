@@ -57,6 +57,10 @@ namespace Lightlike
 theorem kerr_mass_zero (a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
     kerrMetric 0 a y = Matrix.diagonal ![-1, kerrS a y / (y 1 ^ 2 + a ^ 2), kerrS a y,
       (y 1 ^ 2 + a ^ 2) * Real.sin (y 2) ^ 2] := by
-  sorry
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [kerrMetric, kerrD, diagonal_apply] <;>
+    try field_simp <;>
+    try ring
 
 end Lightlike
