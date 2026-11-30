@@ -286,17 +286,18 @@ theorem twist_step (a : kˣ) {b m i : ℕ} (hib : i ≤ b) (him : i ≤ m)
 
 /-- A vertex with one more strand in the second block, from the vertex before (the extra strand is not a cup leg). -/
 theorem Vop_succ_right (a : kˣ) {m b i : ℕ} (hib : i ≤ b) (him : i ≤ m)
-    (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) :
+    {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) (hN : m + b + 2 ≤ N) :
     Vop (a ^ 2) m (b + 1) i =
       jwAt (a ^ 2) 0 m * jwAt (a ^ 2) m (b + 1) * Vop (a ^ 2) m b i * jwAt (a ^ 2) 0 (m + b - 2 * i + 1) := by
-  have pJ : ∀ s n, JwProps (loopVal (a ^ 2)) (fun j => (modelE (a ^ 2) (j + s) : Module.End k (ModelSpace k))) n :=
-    fun s n => jwProps_of_le (isTL_shift (k := k) (a ^ 2) s) n (fun j _ => hd j) n le_rfl
-  have h11 : jwAt (a ^ 2) 0 m * jwAt (a ^ 2) 0 m = jwAt (a ^ 2) 0 m := (pJ 0 m).absR m le_rfl
-  have h22 : jwAt (a ^ 2) m (b + 1) * jwAt (a ^ 2) m b = jwAt (a ^ 2) m (b + 1) := (pJ m (b + 1)).absR b (by omega)
+  have pJ : ∀ s n, s + n ≤ m + b + 1 →
+      JwProps (loopVal (a ^ 2)) (fun j => (modelE (a ^ 2) (j + s) : Module.End k (ModelSpace k))) n :=
+    fun s n hsn => jwProps_of_le (isTL_shift (k := k) (a ^ 2) s) n (fun j hj => hd j (by omega)) n le_rfl
+  have h11 : jwAt (a ^ 2) 0 m * jwAt (a ^ 2) 0 m = jwAt (a ^ 2) 0 m := (pJ 0 m (by omega)).absR m le_rfl
+  have h22 : jwAt (a ^ 2) m (b + 1) * jwAt (a ^ 2) m b = jwAt (a ^ 2) m (b + 1) := (pJ m (b + 1) (by omega)).absR b (by omega)
   have h21 : jwAt (a ^ 2) m (b + 1) * jwAt (a ^ 2) 0 m = jwAt (a ^ 2) 0 m * jwAt (a ^ 2) m (b + 1) :=
     (jwAt_comm_far (a ^ 2) (by omega)).symm
   have h33 : jwAt (a ^ 2) 0 (m + b - 2 * i) * jwAt (a ^ 2) 0 (m + b - 2 * i + 1) = jwAt (a ^ 2) 0 (m + b - 2 * i + 1) :=
-    (pJ 0 _).absL _ (by omega)
+    (pJ 0 _ (by omega)).absL _ (by omega)
   unfold Vop Qab
   rw [show m + (b + 1) - 2 * i = m + b - 2 * i + 1 by omega]
   simp only [mul_assoc]
@@ -305,17 +306,17 @@ theorem Vop_succ_right (a : kˣ) {m b i : ℕ} (hib : i ≤ b) (him : i ≤ m)
 
 /-- **The twist eigenvalue from its base case**: if the bundle crossing of the `i`-block over the `m`-block acts on
 `V(m, i; i)` by `λ₀`, it acts on `V(m, i + n; i)` by `λ₀ (a^{m-i} a^{-i})ⁿ`. -/
-theorem twist_of_base (a : kˣ) {m i : ℕ} (him : i ≤ m) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) (lam : k)
+theorem twist_of_base (a : kˣ) {m i : ℕ} (him : i ≤ m) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) (lam : k)
     (hbase : bundleX (a : k) (eA a) 0 m i * Vop (a ^ 2) m i i = lam • Vop (a ^ 2) i m i) :
-    ∀ n, bundleX (a : k) (eA a) 0 m (i + n) * Vop (a ^ 2) m (i + n) i =
+    ∀ n, m + i + n + 2 ≤ N → bundleX (a : k) (eA a) 0 m (i + n) * Vop (a ^ 2) m (i + n) i =
       (lam * ((a : k) ^ (m - i) * (a : k)⁻¹ ^ i) ^ n) • Vop (a ^ 2) (i + n) m i
-  | 0 => by simpa using hbase
-  | n + 1 => by
+  | 0, _ => by simpa using hbase
+  | n + 1, hN => by
     have ha : (a : k) ≠ 0 := a.ne_zero
     have hTL := isTL_eA a
     set b := i + n with hb
-    have ih := twist_of_base a him hd lam hbase n
-    rw [show i + (n + 1) = b + 1 by omega, Vop_succ_right a (show i ≤ b by omega) him hd]
+    have ih := twist_of_base a him hd lam hbase n (by omega)
+    rw [show i + (n + 1) = b + 1 by omega, Vop_succ_right a (show i ≤ b by omega) him hd (by omega)]
     have hL : bundleX (a : k) (eA a) 0 m (b + 1) * jwAt (a ^ 2) 0 m =
         jwAt (a ^ 2) (b + 1) m * bundleX (a : k) (eA a) 0 m (b + 1) := by
       have := bundleX_jw_left ha hTL (loopVal (a ^ 2)) 0 m (b + 1)
@@ -326,7 +327,7 @@ theorem twist_of_base (a : kˣ) {m i : ℕ} (him : i ≤ m) (hd : ∀ j, chebD (
       simpa [jwAt, eA] using this
     have hc : jwAt (a ^ 2) (b + 1) m * jwAt (a ^ 2) 0 (b + 1) = jwAt (a ^ 2) 0 (b + 1) * jwAt (a ^ 2) (b + 1) m :=
       (jwAt_comm_far (a ^ 2) (by omega)).symm
-    have hstep := twist_step a (show i ≤ b by omega) him (fun j _ => hd j)
+    have hstep := twist_step a (show i ≤ b by omega) him (fun j hj => hd j (by omega))
     have hX : bundleX (a : k) (eA a) 0 m (b + 1) = strandT (a : k) (eA a) b m * bundleX (a : k) (eA a) 0 m b := by
       simp [bundleX]
     calc bundleX (a : k) (eA a) 0 m (b + 1) *
@@ -383,7 +384,7 @@ lemma raI {M : Type*} [Monoid M] {A B : M} (h : A * B = A) (X : M) : A * (B * X)
 
 /-- **The step of the base case of the twist** (all of the second block are cup legs): if the bundle crossing acts on
 `V(m, i; i)` by `λ`, it acts on `V(m, i+1; i+1)` by `-a^{-(m+2)} λ` (`m = i + n + 1`). -/
-theorem twist_base_step (a : kˣ) (i n : ℕ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) (lam : k)
+theorem twist_base_step (a : kˣ) (i n : ℕ) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) (hN : 2 * i + n + 3 ≤ N) (lam : k)
     (ih : bundleX (a : k) (eA a) 0 (i + n + 1) i * Vop (a ^ 2) (i + n + 1) i i =
       lam • Vop (a ^ 2) i (i + n + 1) i) :
     bundleX (a : k) (eA a) 0 (i + n + 1) (i + 1) * Vop (a ^ 2) (i + n + 1) (i + 1) (i + 1) =
@@ -393,18 +394,19 @@ theorem twist_base_step (a : kˣ) (i n : ℕ) (hd : ∀ j, chebD (loopVal (a ^ 2
   set m := i + n + 1 with hm
   set q := a ^ 2
   set P : ℕ → ℕ → Module.End k (ModelSpace k) := fun s n => jwAt q s n with hP
-  have pJ : ∀ s n, JwProps (loopVal q) (fun j => (modelE q (j + s) : Module.End k (ModelSpace k))) n :=
-    fun s n => jwProps_of_le (isTL_shift (k := k) q s) n (fun j _ => hd j) n le_rfl
+  have pJ : ∀ s n, s + n ≤ m + i + 1 →
+      JwProps (loopVal q) (fun j => (modelE q (j + s) : Module.End k (ModelSpace k))) n :=
+    fun s n hsn => jwProps_of_le (isTL_shift (k := k) q s) n (fun j hj => hd j (by omega)) n le_rfl
   -- the vertex with the outer cup peeled
   have hV : Vop q m (i + 1) (i + 1) = P 0 m * P m (i + 1) * Vop q m i i * cupOp q n * P 0 n := by
     unfold Vop Qab
     rw [show m - (i + 1) = n by omega, show m + (i + 1) - 2 * (i + 1) = n by omega, show m - i = n + 1 by omega,
       show m + i - 2 * i = n + 1 by omega, nestCup_succ_left]
     have e1 : P m (i + 1) * P 0 m = P 0 m * P m (i + 1) := (jwAt_comm_far q (by omega)).symm
-    have e2 : P 0 m * P 0 m = P 0 m := (pJ 0 m).absR m le_rfl
-    have e3 : P m (i + 1) * P m i = P m (i + 1) := (pJ m (i + 1)).absR i (by omega)
+    have e2 : P 0 m * P 0 m = P 0 m := (pJ 0 m (by omega)).absR m le_rfl
+    have e3 : P m (i + 1) * P m i = P m (i + 1) := (pJ m (i + 1) (by omega)).absR i (by omega)
     have e4 : nestCup q (n + 1) i * P 0 (n + 1) = P 0 (n + 1) * nestCup q (n + 1) i := (jwAt_nestCup_comm q (n + 1) i).symm
-    have e5 : P 0 m * P 0 (n + 1) = P 0 m := (pJ 0 m).absR (n + 1) (by omega)
+    have e5 : P 0 m * P 0 (n + 1) = P 0 m := (pJ 0 m (by omega)).absR (n + 1) (by omega)
     simp only [hP] at e1 e2 e3 e4 e5 ⊢
     simp only [mul_assoc]
     rw [← mul_assoc (jwAt q m (i + 1)) (jwAt q 0 m), e1, mul_assoc, ← mul_assoc (jwAt q 0 m) (jwAt q 0 m), e2,
@@ -441,12 +443,12 @@ theorem twist_base_step (a : kˣ) (i n : ℕ) (hd : ∀ j, chebD (loopVal (a ^ 2
     rw [mul_assoc, show 0 + n = n by omega, crossA_cup_self, mul_smul_comm, strandT_cup_self]
   have t5 : P 1 (n + 1) * invChain a n = (a : k)⁻¹ ^ n • P 1 (n + 1) := by
     refine mul_invChain_of_kill a n fun j h1 h2 => ?_
-    have := (pJ 1 (n + 1)).killR (j - 1) (by omega)
+    have := (pJ 1 (n + 1) (by omega)).killR (j - 1) (by omega)
     simpa [hP, eA, jwAt, show j - 1 + 1 = j by omega] using this
   -- the projectors of the new vertex
   have u1 : P (i + 1) m * P 0 (i + 1) = P 0 (i + 1) * P (i + 1) m := (jwAt_comm_far q (by omega)).symm
-  have u2 : P 0 (i + 1) * P 0 i = P 0 (i + 1) := (pJ 0 (i + 1)).absR i (by omega)
-  have u3 : P (i + 1) m * P (i + 1) m = P (i + 1) m := (pJ (i + 1) m).absR m le_rfl
+  have u2 : P 0 (i + 1) * P 0 i = P 0 (i + 1) := (pJ 0 (i + 1) (by omega)).absR i (by omega)
+  have u3 : P (i + 1) m * P (i + 1) m = P (i + 1) m := (pJ (i + 1) m (by omega)).absR m le_rfl
   have u4 : P (i + 1) m * invChainR a 0 i = invChainR a 0 i * P (i + 1) m := by
     simp only [hP]; unfold jwAt
     refine (jw_intertwine _ _ _ _ m fun j hj => ?_).symm
@@ -466,10 +468,10 @@ theorem twist_base_step (a : kˣ) (i n : ℕ) (hd : ∀ j, chebD (loopVal (a ^ 2
     simpa [eA] using key i le_rfl
   have u5 : P 0 (i + 1) * invChainR a 0 i = (a : k)⁻¹ ^ i • P 0 (i + 1) := by
     refine mul_invChainR_of_kill a 0 i fun j h1 h2 => ?_
-    simpa [hP, eA, jwAt] using (pJ 0 (i + 1)).killR j (by omega)
+    simpa [hP, eA, jwAt] using (pJ 0 (i + 1) (by omega)).killR j (by omega)
   have u6 : nestCup q 1 i * P 1 (n + 1) = P (1 + 2 * i) (n + 1) * nestCup q 1 i := nestCup_jwAt_far q le_rfl (n + 1) i
   have u7 : P (i + 1) m * P (1 + 2 * i) (n + 1) = P (i + 1) m := by
-    have := jwAt_absorb_suffix_all_right (k := k) q (i + 1) i (n + 1) (fun j _ => hd j)
+    have := jwAt_absorb_suffix_all_right (k := k) q (i + 1) i (n + 1) (fun j hj => hd j (by omega))
     simpa [hP, show n + 1 + i = m by omega, show i + 1 + i = 1 + 2 * i by ring] using this
   rw [hV]
   simp only [mul_assoc]
@@ -496,26 +498,26 @@ theorem twist_base_step (a : kˣ) (i n : ℕ) (hd : ∀ j, chebD (loopVal (a ^ 2
   ring
 
 /-- **The twist on a vertex whose second block is all cup legs**: `X(0; m, i) V(m, i; i) = (-a^{-(m+2)})^i V(i, m; i)`. -/
-theorem twist_base (a : kˣ) (m : ℕ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) :
-    ∀ i, i ≤ m → bundleX (a : k) (eA a) 0 m i * Vop (a ^ 2) m i i =
+theorem twist_base (a : kˣ) (m : ℕ) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    ∀ i, i ≤ m → m + i + 2 ≤ N → bundleX (a : k) (eA a) 0 m i * Vop (a ^ 2) m i i =
       (-((a : k)⁻¹ ^ (m + 2))) ^ i • Vop (a ^ 2) i m i
-  | 0, _ => by
-    have h := (jwProps_of_le (isTL_shift (k := k) (a ^ 2) 0) m (fun j _ => hd j) m le_rfl).absR m le_rfl
+  | 0, _, hN => by
+    have h := (jwProps_of_le (isTL_shift (k := k) (a ^ 2) 0) m (fun j hj => hd j (by omega)) m le_rfl).absR m le_rfl
     have j0 : ∀ s, (jwAt (a ^ 2) s 0 : Module.End k (ModelSpace k)) = 1 := fun s => rfl
     simp only [bundleX, Vop, Qab, nestCup, j0, one_mul, mul_one, pow_zero, one_smul, Nat.sub_zero, Nat.mul_zero,
       add_zero, zero_add]
-  | i + 1, hi => by
+  | i + 1, hi, hN => by
     obtain ⟨n, rfl⟩ : ∃ n, m = i + n + 1 := ⟨m - i - 1, by omega⟩
-    have ih := twist_base a (i + n + 1) hd i (by omega)
-    rw [twist_base_step a i n hd _ ih]
+    have ih := twist_base a (i + n + 1) hd i (by omega) (by omega)
+    rw [twist_base_step a i n hd (by omega) _ ih]
     congr 1
     ring
 
 /-- **The twist eigenvalue of every vertex**: the bundle crossing of the second block over the first acts on
 `V(m, i + n; i)` as `(-a^{-(m+2)})^i (a^{m-i} a^{-i})ⁿ` times `V(i + n, m; i)`. -/
-theorem twist_Vop (a : kˣ) {m i : ℕ} (him : i ≤ m) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) (n : ℕ) :
+theorem twist_Vop (a : kˣ) {m i : ℕ} (him : i ≤ m) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a ^ 2)) j ≠ 0) (n : ℕ) (hN : m + i + n + 2 ≤ N) :
     bundleX (a : k) (eA a) 0 m (i + n) * Vop (a ^ 2) m (i + n) i =
       ((-((a : k)⁻¹ ^ (m + 2))) ^ i * ((a : k) ^ (m - i) * (a : k)⁻¹ ^ i) ^ n) • Vop (a ^ 2) (i + n) m i :=
-  twist_of_base a him hd _ (twist_base a m hd i him) n
+  twist_of_base a him hd _ (twist_base a m hd i him (by omega)) n hN
 
 end Lightlike.TemperleyLieb
