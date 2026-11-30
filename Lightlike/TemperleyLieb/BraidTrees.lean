@@ -15,7 +15,10 @@ The bundle crossing of the third block over the first two acts on the two tree b
   U_L(c, x, y; h, l)` (the split bundle, the shifted twist, the expansion of `U_R(x, c, y)`, the twist of the first
   vertex).
 
-Comparing the coefficients of the two gives the hexagon identity of the recoupling coefficients `Fc`.
+Comparing the coefficients of the two with the dual tree vectors (`ULd_mul_sum`) gives **the hexagon identity of the
+recoupling coefficients** (`hexagon_Fc`):
+`Σ_{e,d} F(x,y,c; e,d; f,g) λ(x+y-2e, c; d) F(c,x,y; h,l; e,d) = λ(y, c; f) λ(x, c; h) F(x,c,y; h,l; f,g)` at generic
+`q = a²`.
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -93,5 +96,119 @@ theorem braid_UR [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j �
   congr 1
   unfold UL
   rw [← mul_assoc, twist_Vop' a hh'.1 hh'.2 hd, smul_mul_assoc, show x + c - 2 * h = c + x - 2 * h by ring]
+
+/-- **Extracting a coefficient in the first tree basis** with the dual tree vector. -/
+theorem ULd_mul_sum [CharZero k] (q : kˣ) {a b c : ℕ} (hd : ∀ j, j ≤ a + b + c → chebD (loopVal q) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + c + 1 → (q : k) ^ (2 * j) ≠ 1) {h0 l0 N M : ℕ} (hh0 : h0 ≤ min a b)
+    (hl0 : l0 ≤ min (a + b - 2 * h0) c) (hN : h0 < N) (hM : l0 < M) (C : ℕ → ℕ → k)
+    (hC : ∀ h l, C h l ≠ 0 → h ≤ min a b ∧ l ≤ min (a + b - 2 * h) c) :
+    ULd q a b c h0 l0 * ∑ h ∈ Finset.range N, ∑ l ∈ Finset.range M, C h l • UL q a b c h l =
+      C h0 l0 • ((kapRec q a b h0 * kapRec q (a + b - 2 * h0) c l0) •
+        jwAt q 0 (a + b - 2 * h0 + c - 2 * l0)) := by
+  simp only [le_min_iff] at hh0 hl0
+  rw [Finset.mul_sum, Finset.sum_eq_single h0, Finset.mul_sum, Finset.sum_eq_single l0]
+  · rw [mul_smul_comm, ULd_mul_UL q a b c hd hq2 hh0.1 hh0.2 hh0.1 hh0.2 hl0.1 hl0.2 hl0.1 hl0.2, if_pos ⟨rfl, rfl⟩]
+  · intro l _ hl
+    rw [mul_smul_comm]
+    by_cases h0' : C h0 l = 0
+    · rw [h0', zero_smul]
+    obtain ⟨-, hl'⟩ := hC h0 l h0'
+    simp only [le_min_iff] at hl'
+    rw [ULd_mul_UL q a b c hd hq2 hh0.1 hh0.2 hh0.1 hh0.2 hl0.1 hl0.2 hl'.1 hl'.2, if_neg (fun h => hl h.2.symm),
+      smul_zero]
+  · intro h; exact absurd (Finset.mem_range.mpr hM) h
+  · intro h _ hh
+    rw [Finset.mul_sum]
+    refine Finset.sum_eq_zero fun l _ => ?_
+    rw [mul_smul_comm]
+    by_cases h0' : C h l = 0
+    · rw [h0', zero_smul]
+    obtain ⟨hh', hl'⟩ := hC h l h0'
+    simp only [le_min_iff] at hh' hl'
+    rw [ULd_mul_UL q a b c hd hq2 hh0.1 hh0.2 hh'.1 hh'.2 hl0.1 hl0.2 hl'.1 hl'.2, if_neg (fun h' => hh h'.1.symm),
+      smul_zero]
+  · intro h; exact absurd (Finset.mem_range.mpr hN) h
+
+/-- **The hexagon identity of the recoupling coefficients** (generic `q = a²`):
+`Σ_{e,d} F(x,y,c; e,d; f,g) λ(x+y-2e, c; d) F(c,x,y; h,l; e,d) = λ(y, c; f) λ(x, c; h) F(x,c,y; h,l; f,g)`. -/
+theorem hexagon_Fc [CharZero k] (a : kˣ) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → (((a ^ 2 : kˣ) : k)) ^ (2 * j) ≠ 1) {x y c f g h l : ℕ} (hxy : 1 ≤ x + y) (hxc : 1 ≤ x + c)
+    (hfy : f ≤ y) (hfc : f ≤ c) (hgx : g ≤ x) (hgY : g ≤ y + c - 2 * f)
+    (hhc : h ≤ c) (hhx : h ≤ x) (hlZ : l ≤ c + x - 2 * h) (hly : l ≤ y) :
+    ∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1),
+        Fc (a ^ 2) x y c e d f g * twistEig a (x + y - 2 * e) c d * Fc (a ^ 2) c x y h l e d =
+      twistEig a y c f * twistEig a x c h * Fc (a ^ 2) x c y h l f g := by
+  have hδ : loopVal (a ^ 2) ≠ 0 := by simpa [chebD] using hd 1
+  set q := a ^ 2
+  have hd' : ∀ j, j ≤ c + x + y → chebD (loopVal q) j ≠ 0 := fun j _ => hd j
+  have hq2' : ∀ j, 1 ≤ j → j ≤ c + x + y + 1 → (q : k) ^ (2 * j) ≠ 1 := fun j h1 _ => hq2 j h1
+  -- the braiding on `U_R(x, y, c; f, g)`, computed through the first basis
+  have hA : bundleX (a : k) (eA a) 0 (x + y) c * UR q x y c f g =
+      ∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1),
+        (Fc q x y c e d f g * twistEig a (x + y - 2 * e) c d) • UR q c x y e d := by
+    rw [expansion_range q hδ x y c f g hxy (fun j _ => hd j) (fun j h1 _ => hq2 j h1) hfy hfc hgx hgY, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun e _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    by_cases h0 : Fc q x y c e d f g = 0
+    · simp [h0]
+    obtain ⟨he, hdd⟩ := Fc_guard h0
+    simp only [le_min_iff] at he hdd
+    rw [mul_smul_comm, braid_UL a hd he.1 he.2 hdd.1 hdd.2, smul_smul]
+  -- each `U_R(c, x, y; e, d)` in the first basis
+  have hA' : bundleX (a : k) (eA a) 0 (x + y) c * UR q x y c f g =
+      ∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1), ∑ h' ∈ Finset.range (c + 1),
+        ∑ l' ∈ Finset.range (y + 1),
+          (Fc q x y c e d f g * twistEig a (x + y - 2 * e) c d * Fc q c x y h' l' e d) • UL q c x y h' l' := by
+    rw [hA]
+    refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun d _ => ?_
+    by_cases h0 : Fc q x y c e d f g = 0
+    · simp [h0]
+    obtain ⟨he, hdd⟩ := Fc_guard h0
+    simp only [le_min_iff] at he hdd
+    rw [expansion_range q hδ c x y e d (by omega) (fun j _ => hd j) (fun j h1 _ => hq2 j h1) he.1 he.2 hdd.2
+      (by omega), Finset.smul_sum]
+    refine Finset.sum_congr rfl fun h' _ => ?_
+    rw [Finset.smul_sum]
+    refine Finset.sum_congr rfl fun l' _ => ?_
+    rw [smul_smul]
+  have hB := braid_UR a hd hq2 hxc hfy hfc hgx hgY
+  have heq := congrArg (fun T => ULd q c x y h l * T) (hA'.symm.trans hB)
+  have hh0 : h ≤ min c x := le_min hhc hhx
+  have hl0 : l ≤ min (c + x - 2 * h) y := le_min hlZ hly
+  rw [Finset.mul_sum] at heq
+  have hL : ∀ e ∈ Finset.range (x + 1), ULd q c x y h l * ∑ d ∈ Finset.range (c + 1), ∑ h' ∈ Finset.range (c + 1),
+      ∑ l' ∈ Finset.range (y + 1),
+        (Fc q x y c e d f g * twistEig a (x + y - 2 * e) c d * Fc q c x y h' l' e d) • UL q c x y h' l' =
+      ∑ d ∈ Finset.range (c + 1), (Fc q x y c e d f g * twistEig a (x + y - 2 * e) c d * Fc q c x y h l e d) •
+        ((kapRec q c x h * kapRec q (c + x - 2 * h) y l) • jwAt q 0 (c + x - 2 * h + y - 2 * l)) := by
+    intro e _
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    refine ULd_mul_sum q hd' hq2' hh0 hl0 (Nat.lt_succ_of_le hhc) (Nat.lt_succ_of_le hly) _ fun h' l' hne => ?_
+    have : Fc q c x y h' l' e d ≠ 0 := fun h0 => hne (by rw [h0, mul_zero])
+    exact Fc_guard this
+  rw [Finset.sum_congr rfl hL, mul_smul_comm,
+    ULd_mul_sum q hd' hq2' hh0 hl0 (Nat.lt_succ_of_le hhx) (Nat.lt_succ_of_le hly) _ fun h' l' hne => by
+      have : Fc q x c y h' l' f g ≠ 0 := fun h0 => hne (by rw [h0, zero_mul])
+      obtain ⟨g1, g2⟩ := Fc_guard this
+      exact ⟨by rwa [min_comm], by rwa [show c + x - 2 * h' = x + c - 2 * h' by ring]⟩] at heq
+  simp only [← Finset.sum_smul, smul_smul] at heq
+  have hK : kapRec q c x h * kapRec q (c + x - 2 * h) y l ≠ 0 :=
+    mul_ne_zero (kapRec_ne q h c x hhc hhx fun j h1 _ => hq2 j h1)
+      (kapRec_ne q l (c + x - 2 * h) y hlZ hly fun j h1 _ => hq2 j h1)
+  have hJ := jwAt_ne_zero (k := k) q (c + x - 2 * h + y - 2 * l)
+  have h3 := (sub_smul _ _ (jwAt q 0 (c + x - 2 * h + y - 2 * l) : Module.End k (ModelSpace k))).trans
+    (sub_eq_zero.mpr heq)
+  have := sub_eq_zero.mp ((smul_eq_zero.mp h3).resolve_right hJ)
+  have h4 : (∑ e ∈ Finset.range (x + 1), ∑ d ∈ Finset.range (c + 1),
+        Fc q x y c e d f g * twistEig a (x + y - 2 * e) c d * Fc q c x y h l e d) *
+        (kapRec q c x h * kapRec q (c + x - 2 * h) y l) =
+      (twistEig a y c f * twistEig a x c h * Fc q x c y h l f g) * (kapRec q c x h * kapRec q (c + x - 2 * h) y l) := by
+    rw [Finset.sum_mul]
+    simp_rw [Finset.sum_mul]
+    rw [this]
+    ring
+  exact mul_right_cancel₀ hK h4
 
 end Lightlike.TemperleyLieb
