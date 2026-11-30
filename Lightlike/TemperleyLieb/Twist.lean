@@ -16,7 +16,8 @@ its legs exchanged times the twist eigenvalue `λ^{m 1}_c = (-1)^{(m+1-c)/2} a^{
 
 A strand crossing the right legs of a nested cup passes under its left legs (`strandT_nestCup_right`, the step of
 the induction in the second block), and the step itself (`twist_step`): a strand crossing the `m`-block of
-`V(b, m; i)` gives `V(b + 1, m; i)` times `a^{m-i} a^{-i}`, the ratio `λ^{m, b+1}/λ^{m, b}` of the twist eigenvalues.
+`V(b, m; i)` gives `V(b + 1, m; i)` times `a^{m-i} a^{-i}`, the ratio `λ^{m, b+1}/λ^{m, b}` of the twist eigenvalues; by induction (`twist_of_base`) the bundle crossing acts
+on every `V(m, i + n; i)` by a scalar once it does on `V(m, i; i)`.
 
 These are the one-strand cases of the braiding eigenvalue of the Crane–Yetter vertex (checked numerically for all
 `a, b ≤ 3` in the model).
@@ -278,5 +279,62 @@ theorem twist_step (a : kˣ) {b m i : ℕ} (hib : i ≤ b) (him : i ≤ m)
   simp only [mul_smul_comm, smul_smul]
   congr 1
   ring
+
+/-- A vertex with one more strand in the second block, from the vertex before (the extra strand is not a cup leg). -/
+theorem Vop_succ_right (a : kˣ) {m b i : ℕ} (hib : i ≤ b) (him : i ≤ m)
+    (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) :
+    Vop (a ^ 2) m (b + 1) i =
+      jwAt (a ^ 2) 0 m * jwAt (a ^ 2) m (b + 1) * Vop (a ^ 2) m b i * jwAt (a ^ 2) 0 (m + b - 2 * i + 1) := by
+  have pJ : ∀ s n, JwProps (loopVal (a ^ 2)) (fun j => (modelE (a ^ 2) (j + s) : Module.End k (ModelSpace k))) n :=
+    fun s n => jwProps_of_le (isTL_shift (k := k) (a ^ 2) s) n (fun j _ => hd j) n le_rfl
+  have h11 : jwAt (a ^ 2) 0 m * jwAt (a ^ 2) 0 m = jwAt (a ^ 2) 0 m := (pJ 0 m).absR m le_rfl
+  have h22 : jwAt (a ^ 2) m (b + 1) * jwAt (a ^ 2) m b = jwAt (a ^ 2) m (b + 1) := (pJ m (b + 1)).absR b (by omega)
+  have h21 : jwAt (a ^ 2) m (b + 1) * jwAt (a ^ 2) 0 m = jwAt (a ^ 2) 0 m * jwAt (a ^ 2) m (b + 1) :=
+    (jwAt_comm_far (a ^ 2) (by omega)).symm
+  have h33 : jwAt (a ^ 2) 0 (m + b - 2 * i) * jwAt (a ^ 2) 0 (m + b - 2 * i + 1) = jwAt (a ^ 2) 0 (m + b - 2 * i + 1) :=
+    (pJ 0 _).absL _ (by omega)
+  unfold Vop Qab
+  rw [show m + (b + 1) - 2 * i = m + b - 2 * i + 1 by omega]
+  simp only [mul_assoc]
+  rw [← mul_assoc (jwAt (a ^ 2) m (b + 1)) (jwAt (a ^ 2) 0 m), h21, mul_assoc, ← mul_assoc (jwAt (a ^ 2) 0 m)
+    (jwAt (a ^ 2) 0 m), h11, ← mul_assoc (jwAt (a ^ 2) m (b + 1)) (jwAt (a ^ 2) m b), h22, h33]
+
+/-- **The twist eigenvalue from its base case**: if the bundle crossing of the `i`-block over the `m`-block acts on
+`V(m, i; i)` by `λ₀`, it acts on `V(m, i + n; i)` by `λ₀ (a^{m-i} a^{-i})ⁿ`. -/
+theorem twist_of_base (a : kˣ) {m i : ℕ} (him : i ≤ m) (hd : ∀ j, chebD (loopVal (a ^ 2)) j ≠ 0) (lam : k)
+    (hbase : bundleX (a : k) (eA a) 0 m i * Vop (a ^ 2) m i i = lam • Vop (a ^ 2) i m i) :
+    ∀ n, bundleX (a : k) (eA a) 0 m (i + n) * Vop (a ^ 2) m (i + n) i =
+      (lam * ((a : k) ^ (m - i) * (a : k)⁻¹ ^ i) ^ n) • Vop (a ^ 2) (i + n) m i
+  | 0 => by simpa using hbase
+  | n + 1 => by
+    have ha : (a : k) ≠ 0 := a.ne_zero
+    have hTL := isTL_eA a
+    set b := i + n with hb
+    have ih := twist_of_base a him hd lam hbase n
+    rw [show i + (n + 1) = b + 1 by omega, Vop_succ_right a (show i ≤ b by omega) him hd]
+    have hL : bundleX (a : k) (eA a) 0 m (b + 1) * jwAt (a ^ 2) 0 m =
+        jwAt (a ^ 2) (b + 1) m * bundleX (a : k) (eA a) 0 m (b + 1) := by
+      have := bundleX_jw_left ha hTL (loopVal (a ^ 2)) 0 m (b + 1)
+      simpa [jwAt, eA] using this
+    have hR : bundleX (a : k) (eA a) 0 m (b + 1) * jwAt (a ^ 2) m (b + 1) =
+        jwAt (a ^ 2) 0 (b + 1) * bundleX (a : k) (eA a) 0 m (b + 1) := by
+      have := bundleX_jw_right ha hTL (loopVal (a ^ 2)) 0 m (b + 1)
+      simpa [jwAt, eA] using this
+    have hc : jwAt (a ^ 2) (b + 1) m * jwAt (a ^ 2) 0 (b + 1) = jwAt (a ^ 2) 0 (b + 1) * jwAt (a ^ 2) (b + 1) m :=
+      (jwAt_comm_far (a ^ 2) (by omega)).symm
+    have hstep := twist_step a (show i ≤ b by omega) him (fun j _ => hd j)
+    have hX : bundleX (a : k) (eA a) 0 m (b + 1) = strandT (a : k) (eA a) b m * bundleX (a : k) (eA a) 0 m b := by
+      simp [bundleX]
+    calc bundleX (a : k) (eA a) 0 m (b + 1) *
+          (jwAt (a ^ 2) 0 m * jwAt (a ^ 2) m (b + 1) * Vop (a ^ 2) m b i * jwAt (a ^ 2) 0 (m + b - 2 * i + 1))
+        = jwAt (a ^ 2) 0 (b + 1) * jwAt (a ^ 2) (b + 1) m * strandT (a : k) (eA a) b m *
+            (bundleX (a : k) (eA a) 0 m b * Vop (a ^ 2) m b i) * jwAt (a ^ 2) 0 (b + m - 2 * i + 1) := by
+          rw [show m + b - 2 * i + 1 = b + m - 2 * i + 1 by omega, ← mul_assoc, ← mul_assoc, ← mul_assoc, hL,
+            mul_assoc (jwAt _ _ _), hR, ← mul_assoc, hc, hX]
+          simp only [mul_assoc]
+      _ = (lam * ((a : k) ^ (m - i) * (a : k)⁻¹ ^ i) ^ (n + 1)) • Vop (a ^ 2) (b + 1) m i := by
+          rw [ih, mul_smul_comm, smul_mul_assoc, hstep, smul_smul]
+          congr 1
+          ring
 
 end Lightlike.TemperleyLieb
