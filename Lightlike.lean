@@ -457,6 +457,8 @@ import Lightlike.Geometry.HeatKernel.LeviHeatEquation
 import Lightlike.Geometry.HeatKernel.LeviHeatEquationTests
 import Lightlike.Geometry.HeatKernel.LeviKernelSmall
 import Lightlike.Geometry.HeatKernel.LeviKernelSmallTests
+import Lightlike.Geometry.HeatKernel.LeviKernelDelta
+import Lightlike.Geometry.HeatKernel.LeviKernelDeltaTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
