@@ -1,6 +1,7 @@
 import Mathlib
 import Lightlike.TuraevViro.QSixJGenericHex
 import Lightlike.TuraevViro.QSixJLimit
+import Lightlike.TuraevViro.QBiedenharnElliott
 
 /-!
 # The Kauffman–Lins coefficients near the root of unity
@@ -11,9 +12,14 @@ with Lean's `x / 0 = 0`, so does every Kauffman–Lins coefficient with a triad 
 Within the level the quantum factorials below `[r]!` do not vanish (`qfac_qE_root_ne`, `thetaKL_root_ne`) and the theta
 net, the tetrahedral net and the Kauffman–Lins coefficient are continuous at `π/r` (`continuousAt_thetaKL_qE`,
 `continuousAt_tetKL_qE`, `continuousAt_klCoef_qE`).
+
+`hexagon_root_of_pairs`: if the generic-angle summands (`hexTerm`) whose middle triads are not within the level
+(`InLevel`) sum to something tending to `0` as `θ → π/r`, the hexagon holds at `q = e^{iπ/r}` for the external triads
+within the level (the generic identity near `π/r`, continuity of the right side and of the summands within the level,
+and the vanishing of the summands above the level at the root).
 -/
 
-open Complex Finset
+open Complex Finset Filter Topology
 
 namespace Lightlike.TV
 
@@ -137,5 +143,122 @@ theorem continuousAt_klCoef_qE {r a b c e d f d' : ℕ} (hr : 2 ≤ r)
     exact continuousAt_const.mul (continuousAt_qb_qE hr _)
   · simp only [if_neg hA]
     exact continuousAt_const
+
+theorem continuous_twistEig_qE (m b i : ℕ) : Continuous fun θ : ℝ => twistEig (qE (θ / 2)) m b i := by
+  have hq : ∀ θ : ℝ, ((qE (θ / 2) : ℂˣ) : ℂ) = exp ((θ / 2 : ℝ) * I) := fun θ => coe_qE _
+  have hc : Continuous fun θ : ℝ => ((qE (θ / 2) : ℂˣ) : ℂ) := by
+    simp only [hq]; fun_prop
+  have hci : Continuous fun θ : ℝ => ((qE (θ / 2) : ℂˣ) : ℂ)⁻¹ :=
+    hc.inv₀ fun θ => (qE (θ / 2)).ne_zero
+  unfold twistEig
+  fun_prop
+
+/-- The summand of the generic-angle hexagon. -/
+noncomputable def hexTerm (θ : ℝ) (x y c f g h l e d : ℕ) : ℂ :=
+  klCoef (qE θ) x y c e d f g * twistEig (qE (θ / 2)) (x + y - 2 * e) c d * klCoef (qE θ) c x y h l e d
+
+/-- The middle channels whose two triads are within the level. -/
+def InLevel (r x y c : ℕ) (D : ℕ) (e d : ℕ) : Prop :=
+  qAdm r x y (x + y - 2 * e) ∧ qAdm r (x + y - 2 * e) c D ∧ x + y - 2 * e + c - 2 * d = D
+
+instance (r x y c D e d : ℕ) : Decidable (InLevel r x y c D e d) := by unfold InLevel; infer_instance
+
+lemma qAdm_symm12 {r a b c : ℕ} (h : qAdm r a b c) : qAdm r b a c := by
+  unfold qAdm Lightlike.Pentagon.Tri at *; omega
+
+/-- **The hexagon at the root of unity, from the cancellation of the terms above the level**: if the sum of the
+generic-angle summands whose middle triads are not within the level tends to `0` as `θ → π/r`, the hexagon holds at
+`q = e^{iπ/r}` (for the external triads within the level). -/
+theorem hexagon_root_of_pairs {r : ℕ} (hr : 2 ≤ r) {x y c f g h l : ℕ} (hxy : 1 ≤ x + y) (hxc : 1 ≤ x + c)
+    (hfy : f ≤ y) (hfc : f ≤ c) (hgx : g ≤ x) (hgY : g ≤ y + c - 2 * f)
+    (hhc : h ≤ c) (hhx : h ≤ x) (hlZ : l ≤ c + x - 2 * h) (hly : l ≤ y)
+    (hDl : x + c - 2 * h + y - 2 * l = x + (y + c - 2 * f) - 2 * g)
+    (hY : qAdm r y c (y + c - 2 * f)) (hD1 : qAdm r x (y + c - 2 * f) (x + (y + c - 2 * f) - 2 * g))
+    (hZ : qAdm r x c (x + c - 2 * h)) (hD2 : qAdm r (x + c - 2 * h) y (x + (y + c - 2 * f) - 2 * g))
+    (hpair : Tendsto (fun θ => ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c (x + (y + c - 2 * f) - 2 * g) e d then 0 else hexTerm θ x y c f g h l e d)
+      (𝓝[≠] (Real.pi / r)) (𝓝 0)) :
+    ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1), hexTerm (Real.pi / r) x y c f g h l e d =
+      twistEig (qE (Real.pi / r / 2)) y c f * twistEig (qE (Real.pi / r / 2)) x c h *
+        klCoef (qE (Real.pi / r)) x c y h l f g := by
+  set D := x + (y + c - 2 * f) - 2 * g with hDdef
+  set R : ℝ → ℂ := fun θ => twistEig (qE (θ / 2)) y c f * twistEig (qE (θ / 2)) x c h * klCoef (qE θ) x c y h l f g
+  -- the generic identity near `π/r`
+  have hgen : ∀ᶠ θ in 𝓝[≠] (Real.pi / r),
+      ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1), hexTerm θ x y c f g h l e d = R θ := by
+    have hs : ∀ᶠ θ in 𝓝[≠] (Real.pi / r), ∀ n ∈ Icc 1 (2 * (x + y + c) + 6), Real.sin (n * θ) ≠ 0 :=
+      (Filter.eventually_all_finset _).mpr fun n hn => eventually_sin_ne _ (mem_Icc.mp hn).1
+    refine hs.mono fun θ hθ => ?_
+    exact hexagon_klCoef θ (fun n h1 h2 => hθ n (mem_Icc.mpr ⟨h1, h2⟩)) hxy hxc hfy hfc hgx hgY hhc hhx hlZ hly
+  -- the right side is continuous
+  have hRc : ContinuousAt R (Real.pi / r) := by
+    refine (((continuous_twistEig_qE _ _ _).continuousAt).mul (continuous_twistEig_qE _ _ _).continuousAt).mul ?_
+    refine continuousAt_klCoef_qE hr hZ ?_ ?_ ?_
+    · rw [hDl]; exact hD2
+    · rw [show c + y - 2 * f = y + c - 2 * f by omega]; exact qAdm_symm12 hY
+    · rw [show c + y - 2 * f = y + c - 2 * f by omega, hDl]; exact hD1
+  -- the summands within the level are continuous
+  have hWc : ∀ e d, ContinuousAt (fun θ => if InLevel r x y c D e d then hexTerm θ x y c f g h l e d else 0)
+      (Real.pi / r) := by
+    intro e d
+    by_cases hP : InLevel r x y c D e d
+    · simp only [if_pos hP]
+      obtain ⟨p1, p2, p3⟩ := hP
+      unfold hexTerm
+      refine ((continuousAt_klCoef_qE hr p1 (by rw [p3]; exact p2) hY (by rw [p3]; exact hD1)).mul
+        (continuous_twistEig_qE _ _ _).continuousAt).mul ?_
+      refine continuousAt_klCoef_qE hr ?_ ?_ p1 ?_
+      · rw [show c + x - 2 * h = x + c - 2 * h by omega]; exact qAdm_symm12 hZ
+      · rw [show c + x - 2 * h = x + c - 2 * h by omega, hDl]; exact hD2
+      · rw [show c + x - 2 * h + y - 2 * l = D by omega]; exact qAdm_symm12 p2
+    · simp only [if_neg hP]
+      exact continuousAt_const
+  have hWt : Tendsto (fun θ => ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c D e d then hexTerm θ x y c f g h l e d else 0) (𝓝[≠] (Real.pi / r))
+      (𝓝 (∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c D e d then hexTerm (Real.pi / r) x y c f g h l e d else 0)) :=
+    (tendsto_finset_sum _ fun e _ => tendsto_finset_sum _ fun d _ => (hWc e d).tendsto).mono_left
+      nhdsWithin_le_nhds
+  have hsplit : ∀ θ, ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1), hexTerm θ x y c f g h l e d =
+      (∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c D e d then hexTerm θ x y c f g h l e d else 0) +
+      ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c D e d then 0 else hexTerm θ x y c f g h l e d := by
+    intro θ
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun e _ => ?_
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun d _ => ?_
+    split_ifs <;> simp
+  have hWt2 : Tendsto (fun θ => ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c D e d then hexTerm θ x y c f g h l e d else 0) (𝓝[≠] (Real.pi / r))
+      (𝓝 (R (Real.pi / r) - 0)) := by
+    refine ((hRc.tendsto.mono_left nhdsWithin_le_nhds).sub hpair).congr' ?_
+    filter_upwards [hgen] with θ hθ
+    rw [← hθ, hsplit θ]
+    ring
+  have huniq := tendsto_nhds_unique hWt hWt2
+  -- at the root the summands above the level vanish
+  have hroot : ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1), hexTerm (Real.pi / r) x y c f g h l e d =
+      ∑ e ∈ range (x + 1), ∑ d ∈ range (c + 1),
+        if InLevel r x y c D e d then hexTerm (Real.pi / r) x y c f g h l e d else 0 := by
+    refine sum_congr rfl fun e _ => sum_congr rfl fun d _ => ?_
+    by_cases hP : InLevel r x y c D e d
+    · rw [if_pos hP]
+    rw [if_neg hP]
+    unfold hexTerm
+    by_cases hA : KLAdm x y c e d f g
+    · have hA' := hA
+      simp only [KLAdm, le_min_iff] at hA'
+      have h0 : klCoef (qE (Real.pi / r)) x y c e d f g = 0 := by
+        refine klCoef_root_eq_zero hr ?_
+        by_contra hlt
+        push_neg at hlt
+        apply hP
+        refine ⟨⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩, ⟨⟨by omega, by omega, by omega, by omega⟩,
+          by omega⟩, by omega⟩
+      rw [h0, zero_mul, zero_mul]
+    · rw [klCoef_eq_zero_of_not hA, zero_mul, zero_mul]
+  rw [hroot, huniq, sub_zero]
 
 end Lightlike.TV
