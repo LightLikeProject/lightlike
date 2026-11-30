@@ -30,6 +30,11 @@ example (N : ℕ) (x : FlatTorus 2) : ∃ A : ParametrixAtlas (flatRiemannian 2)
   obtain ⟨A⟩ := exists_parametrixAtlas (flatRiemannian 2) N
   exact ⟨A, A.kernelOp_heat one_pos continuous_const x⟩
 
+example (N : ℕ) : ∃ A : ParametrixAtlas (flatRiemannian 2) N,
+    ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ) ∞ (A.kernelOp 1 fun _ => 1) := by
+  obtain ⟨A⟩ := exists_parametrixAtlas (flatRiemannian 2) N
+  exact ⟨A, A.contMDiff_kernelOp one_pos continuous_const⟩
+
 example (y : Fin 2 → ℝ) : pd 0 (fun w : Fin 2 → ℝ => w 0) y =
     iteratedFDeriv ℝ 1 (fun w : Fin 2 → ℝ => w 0) y (fun _ => Pi.single 0 1) :=
   pd_eq_iteratedFDeriv_one 0 y
