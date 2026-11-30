@@ -463,6 +463,8 @@ import Lightlike.Geometry.HeatKernel.HeatUniqueness
 import Lightlike.Geometry.HeatKernel.HeatUniquenessTests
 import Lightlike.Geometry.HeatKernel.LeviSolution
 import Lightlike.Geometry.HeatKernel.LeviSolutionTests
+import Lightlike.Geometry.HeatKernel.SolutionOperator
+import Lightlike.Geometry.HeatKernel.SolutionOperatorTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
