@@ -18,7 +18,7 @@ net, the tetrahedral net and the Kauffman–Lins coefficient are continuous at `
 within the level (the generic identity near `π/r`, continuity of the right side and of the summands within the level,
 and the vanishing of the summands above the level at the root). In real form (`hexTerm_eq_klK`) a generic summand is a
 gauge independent of the middle channel times `klK · klK` times the twist eigenvalue (the gauges of the middle channel
-cancel), the input of the pair cancellation.
+cancel), the input of the pair cancellation; `decomp_klK` decomposes `klK` in powers of `η = [r]_θ` (`Decomp`).
 -/
 
 open Complex Finset Filter Topology
@@ -296,5 +296,24 @@ theorem hexTerm_eq_klK (θ : ℝ) {x y c f g h l e d : ℕ}
   have hgI' : ((gaugeI θ x y c (x + y - 2 * e) (x + y - 2 * e + c - 2 * d) : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hgI
   push_cast
   field_simp
+
+/-- **The decomposition of `klK` near the root of unity** in powers of `η = [r]_θ`: the two theta factors give
+`η⁻¹` each above the level, the Racah sum `η` if one of the triads through `i` is above it. -/
+theorem decomp_klK {r : ℕ} (hr : 2 ≤ r) {a b c i D j : ℕ} (hb : RacahBound r a b c D j)
+    (hs1 : (a + b + i) / 2 + 1 ≤ 2 * r - 1) (hs2 : (i + c + D) / 2 + 1 ≤ 2 * r - 1) :
+    Decomp r (fun θ => klK θ a b c i D j)
+      (if r - 1 ≤ (a + b + i) / 2 ∨ r - 1 ≤ (c + D + i) / 2 then 1 else 0)
+      ((if r ≤ (a + b + i) / 2 + 1 then 1 else 0) + (if r ≤ (i + c + D) / 2 + 1 then 1 else 0))
+      ((-1) ^ (i + (a + b + i) / 2 + (i + c + D) / 2) * qnum r (j + 1) * delta2Reg r a b i * delta2Reg r i c D *
+        (if r - 1 ≤ (a + b + i) / 2 ∨ r - 1 ≤ (c + D + i) / 2 then
+          Refl.SRg r (((a + b + i) / 2 : ℕ) : ℤ) (((a + D + j) / 2 : ℕ) : ℤ) (((c + b + j) / 2 : ℕ) : ℤ)
+            (((c + D + i) / 2 : ℕ) : ℤ) (((a + b + c + D) / 2 : ℕ) : ℤ) (((b + i + D + j) / 2 : ℕ) : ℤ)
+            (((i + a + j + c) / 2 : ℕ) : ℤ)
+        else qRacahSum r a b i c D j)) := by
+  have h := ((((decomp_const (r := r) ((-1 : ℝ) ^ (i + (a + b + i) / 2 + (i + c + D) / 2))).mul
+    (decomp_qnG hr (j + 1))).mul (decomp_delta2G hr a b i hs1)).mul (decomp_delta2G hr i c D hs2)).mul
+    (decomp_racahG hr hb (j₃ := i))
+  have h2 := h.congr (G := fun θ => klK θ a b c i D j) (fun θ => by simp only [klK])
+  simpa only [zero_add, add_zero] using h2
 
 end Lightlike.TV
