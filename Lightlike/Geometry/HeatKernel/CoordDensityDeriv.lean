@@ -52,9 +52,10 @@ theorem IsCoordMetric.pd_coordDensity (hg : IsCoordMetric g U) {y : Fin n → �
   rfl
 
 /-- **The coordinate Laplacian in non-divergence form**:
-`Δf = -Σᵢ ((∂ᵢρ/ρ) Σⱼ g^{ij} ∂ⱼf + Σⱼ (∂ᵢg^{ij} ∂ⱼf + g^{ij} ∂ᵢ∂ⱼf))` at a point of `U`, for `f` smooth on `U`. -/
+`Δf = -Σᵢ ((∂ᵢρ/ρ) Σⱼ g^{ij} ∂ⱼf + Σⱼ (∂ᵢg^{ij} ∂ⱼf + g^{ij} ∂ᵢ∂ⱼf))` at a point of `U`, for `f` of class `C²` on
+`U`. -/
 theorem IsCoordMetric.coordLaplacian_eq_sum (hg : IsCoordMetric g U) {f : (Fin n → ℝ) → ℝ}
-    (hf : ContDiffOn ℝ ∞ f U) {y : Fin n → ℝ} (hy : y ∈ U) :
+    (hf : ContDiffOn ℝ 2 f U) {y : Fin n → ℝ} (hy : y ∈ U) :
     coordLaplacian g f y = -∑ i, (pd i (coordDensity g) y / coordDensity g y * ∑ j, (g y)⁻¹ i j * pd j f y +
       ∑ j, (pd i (fun z => (g z)⁻¹ i j) y * pd j f y + (g y)⁻¹ i j * pd i (pd j f) y)) := by
   have hU := hg.isOpen.mem_nhds hy
@@ -63,7 +64,8 @@ theorem IsCoordMetric.coordLaplacian_eq_sum (hg : IsCoordMetric g U) {f : (Fin n
   have hH : ∀ i j, DifferentiableAt ℝ (fun z => (g z)⁻¹ i j) y := fun i j =>
     ((Regge.Conv3.cdo_inv g hg i j).contDiffAt hU).differentiableAt (by simp)
   have hfj : ∀ j, DifferentiableAt ℝ (pd j f) y := fun j =>
-    ((contDiffOn_pd hf hg.isOpen j).contDiffAt hU).differentiableAt (by simp)
+    ((((hf.fderiv_of_isOpen hg.isOpen (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).clm_apply
+      contDiffOn_const : ContDiffOn ℝ 1 (pd j f) U).contDiffAt hU).differentiableAt one_ne_zero)
   have hρ0 : coordDensity g y ≠ 0 := (hg.coordDensity_pos hy).ne'
   unfold coordLaplacian coordFlux
   rw [Finset.mul_sum, ← Finset.sum_neg_distrib]

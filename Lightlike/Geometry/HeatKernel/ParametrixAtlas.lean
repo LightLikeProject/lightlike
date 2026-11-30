@@ -1,5 +1,5 @@
 import Mathlib
-import Lightlike.Geometry.HeatKernel.ChartOperatorBound
+import Lightlike.Geometry.HeatKernel.ChartOperatorBoundFinite
 import Lightlike.Geometry.HeatKernel.ChartBaseDelta
 import Lightlike.Geometry.HeatKernel.ChartParametrixSmooth
 import Lightlike.Spacetime.NondegMetric
@@ -76,11 +76,11 @@ structure ParametrixAtlas
   /-- The partition of unity is subordinate to the chart balls of radius `ρ i`. -/
   subordinate : ∀ i, tsupport (φ i) ⊆ (extChartAt 𝓘(ℝ, Fin n → ℝ) (z i)).source ∩
     extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) ⁻¹' ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)) (ρ i)
-  /-- The chart parametrix operators are bounded on `C^ℓ` uniformly in `t ∈ (0, 1]`. -/
+  /-- The chart parametrix operators are bounded on `C^ℓ` uniformly in `t ∈ (0, 1]`, for `C^ℓ` functions. -/
   operator_bound : ∀ i (ℓ : ℕ), ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ F : (Fin n → ℝ) → ℝ,
-    ContDiff ℝ ∞ F → (∀ p, ρ i ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)‖ → F p = 0) → ∀ B : ℝ,
+    ContDiff ℝ ℓ F → (∀ p, ρ i ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) (z i) (z i)‖ → F p = 0) → ∀ B : ℝ,
       (∀ j ≤ ℓ, ∀ p, ‖iteratedFDeriv ℝ j F p‖ ≤ B) →
-      ContDiff ℝ ∞ (fun w => ∫ p, H i t p w * F p) ∧
+      ContDiff ℝ ℓ (fun w => ∫ p, H i t p w * F p) ∧
         ∀ w, ‖iteratedFDeriv ℝ ℓ (fun w => ∫ p, H i t p w * F p) w‖ ≤ C * B
   /-- The delta property in the base-point slot. -/
   base_delta : ∀ i (F : (Fin n → ℝ) → ℝ), Continuous F →
@@ -106,9 +106,9 @@ theorem exists_parametrixAtlas [T2Space M] [CompactSpace M]
   -- the radius in each chart
   have hrad : ∀ z : M, ∃ ρ : ℝ, 0 < ρ ∧ tsupport (θ z) ⊆ closedBall 0 (r z - 2 * ρ) ∧
       (∀ ℓ : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ F : (Fin n → ℝ) → ℝ,
-        ContDiff ℝ ∞ F → (∀ p, ρ ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) z z‖ → F p = 0) → ∀ B : ℝ,
+        ContDiff ℝ ℓ F → (∀ p, ρ ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) z z‖ → F p = 0) → ∀ B : ℝ,
           (∀ j ≤ ℓ, ∀ p, ‖iteratedFDeriv ℝ j F p‖ ≤ B) →
-          ContDiff ℝ ∞ (fun w => ∫ p, H z t p w * F p) ∧
+          ContDiff ℝ ℓ (fun w => ∫ p, H z t p w * F p) ∧
             ∀ w, ‖iteratedFDeriv ℝ ℓ (fun w => ∫ p, H z t p w * F p) w‖ ≤ C * B) ∧
       (∀ F : (Fin n → ℝ) → ℝ, Continuous F → (∀ p, ρ ≤ ‖p - extChartAt 𝓘(ℝ, Fin n → ℝ) z z‖ → F p = 0) →
         ∀ ε > 0, ∃ t₀ > 0, ∀ t ∈ Ioo (0 : ℝ) t₀, ∀ y, ‖y - extChartAt 𝓘(ℝ, Fin n → ℝ) z z‖ < ρ →
@@ -119,7 +119,7 @@ theorem exists_parametrixAtlas [T2Space M] [CompactSpace M]
     intro z
     have h := hb z
     have hr := h.r_pos
-    obtain ⟨ρo, hρo, -, hop⟩ := h.exists_operator_bound (hRm z).coord.toLightlike
+    obtain ⟨ρo, hρo, -, hop⟩ := h.exists_operator_bound_of_le (hRm z).coord.toLightlike
     obtain ⟨ρb, hρb, -, hbd⟩ := h.base_delta (hRm z)
     obtain ⟨ρd, hρd, -, hd⟩ := h.delta (hRm z)
     have hθc : IsCompact (tsupport (θ z)) := (isCompact_closedBall (0 : Fin n → ℝ) (r z)).of_isClosed_subset

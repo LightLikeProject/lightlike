@@ -3,13 +3,15 @@ import Lightlike.Geometry.HeatKernel.ManifoldDelta
 import Lightlike.Spacetime.LaplaceBeltrami.Smooth
 
 /-!
-# The base density of a smooth function
+# The base density and the `C^ℓ` bound of the parametrix operators
 
-For a smooth `f` on `M` and the `i`-th chart of a parametrix atlas, the base density
-`F_i = √det g_i · (φ_i f) ∘ κ_i⁻¹` on the chart target, `0` outside (`Lightlike.ParametrixAtlas.baseDensity`), is smooth
+For a `C^k` function `f` on `M` and the `i`-th chart of a parametrix atlas, the base density
+`F_i = √det g_i · (φ_i f) ∘ κ_i⁻¹` on the chart target, `0` outside (`Lightlike.ParametrixAtlas.baseDensity`), is `C^k`
 on `ℝⁿ` (`contDiff_baseDensity`) and its derivatives of order `≤ ℓ` are bounded by `C B` when those of `f ∘ κ_i⁻¹` are
 bounded by `B` on the closed chart ball of radius `ρ_i` (`exists_baseDensity_deriv_bound`). It is the input of the chart
-`C^ℓ` operator bound (`Lightlike.ParametrixAtlas.operator_bound`) for the manifold parametrix.
+`C^ℓ` operator bound (`Lightlike.ParametrixAtlas.operator_bound`) for the manifold parametrix. The parametrix operators
+`K_t f(x) = ∫ H(t, x, y) f(y) dvol(y)` are then bounded on `C^ℓ(M)` uniformly in `t ∈ (0, 1]`, for every `C^ℓ` function
+`f` (`Lightlike.ParametrixAtlas.kernelOp_isCBound`); finite smoothness is what the Levi series has.
 -/
 
 open Set Filter Metric MeasureTheory Manifold
@@ -32,6 +34,31 @@ theorem norm_iteratedFDerivWithin_mul_le_of_bounds {s : Set E} (hs : UniqueDiffO
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 (Nat.zero_le _))
   intro m hm
   refine (norm_iteratedFDerivWithin_mul_le (N := ∞) hf hh hs hx (by exact_mod_cast le_top)).trans ?_
+  calc ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i f s x‖ *
+        ‖iteratedFDerivWithin ℝ (m - i) h s x‖
+      ≤ ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * A * B := by
+        refine Finset.sum_le_sum fun i hi => ?_
+        have hi' : i ≤ m := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+        gcongr
+        · exact hA i (hi'.trans hm)
+        · exact hB (m - i) ((Nat.sub_le m i).trans hm)
+    _ = 2 ^ m * A * B := by
+        rw [← Finset.sum_mul, ← Finset.sum_mul]
+        congr 2
+        exact_mod_cast Nat.sum_range_choose m
+    _ ≤ 2 ^ ℓ * A * B := by
+        gcongr
+        · norm_num
+
+/-- **Leibniz with uniform bounds, within a set**, for `C^ℓ` functions. -/
+theorem norm_iteratedFDerivWithin_mul_le_of_bounds_of_le {s : Set E} (hs : UniqueDiffOn ℝ s) {f h : E → ℝ}
+    {ℓ : ℕ} (hf : ContDiffOn ℝ ℓ f s) (hh : ContDiffOn ℝ ℓ h s) {x : E} (hx : x ∈ s) {A B : ℝ}
+    (hA : ∀ m ≤ ℓ, ‖iteratedFDerivWithin ℝ m f s x‖ ≤ A) (hB : ∀ m ≤ ℓ, ‖iteratedFDerivWithin ℝ m h s x‖ ≤ B) :
+    ∀ m ≤ ℓ, ‖iteratedFDerivWithin ℝ m (fun y => f y * h y) s x‖ ≤ 2 ^ ℓ * A * B := by
+  have hA0 : 0 ≤ A := (norm_nonneg _).trans (hA 0 (Nat.zero_le _))
+  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 (Nat.zero_le _))
+  intro m hm
+  refine (norm_iteratedFDerivWithin_mul_le (N := ℓ) hf hh hs hx (by exact_mod_cast hm)).trans ?_
   calc ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i f s x‖ *
         ‖iteratedFDerivWithin ℝ (m - i) h s x‖
       ≤ ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * A * B := by
@@ -109,23 +136,29 @@ theorem isCompact_image_tsupport [CompactSpace M] (i : A.ι) :
     ((continuousOn_extChartAt (A.z i)).mono fun _ hy => (A.subordinate i hy).1)
 
 omit [T2Space M] [SecondCountableTopology M] [IsManifold 𝓘(ℝ, Fin n → ℝ) 2 M] [MeasurableSpace M] [BorelSpace M] in
-/-- Smooth functions on `M` are smooth in charts, on the chart target. -/
-theorem contDiffOn_comp_chart_symm {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) (x₀ : M) :
-    ContDiffOn ℝ ∞ (f ∘ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).symm) (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
+/-- `C^k` functions on `M` are `C^k` in charts, on the chart target. -/
+theorem contDiffOn_comp_chart_symm {k : ℕ∞} {f : M → ℝ}
+    (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) (k : WithTop ℕ∞) f) (x₀ : M) :
+    ContDiffOn ℝ (k : WithTop ℕ∞) (f ∘ (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).symm)
+      (extChartAt 𝓘(ℝ, Fin n → ℝ) x₀).target := by
+  have : IsManifold 𝓘(ℝ, Fin n → ℝ) (k : WithTop ℕ∞) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   have := (contMDiff_iff.1 hf).2 x₀ (0 : ℝ)
   simpa [extChartAt_model_space_eq_id] using this
 
-/-- The smooth part of the base density on the chart target. -/
-theorem contDiffOn_baseDensity_target (i : A.ι) {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) :
-    ContDiffOn ℝ ∞ (fun p => (NondegMetric.ofRiemannian hR).volDensity (A.z i) p *
+/-- The `C^k` part of the base density on the chart target. -/
+theorem contDiffOn_baseDensity_target (i : A.ι) {k : ℕ∞} {f : M → ℝ}
+    (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) (k : WithTop ℕ∞) f) :
+    ContDiffOn ℝ (k : WithTop ℕ∞) (fun p => (NondegMetric.ofRiemannian hR).volDensity (A.z i) p *
       (A.φ i ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm p) * f ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm p)))
       (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).target :=
-  ((NondegMetric.ofRiemannian hR).contDiffOn_volDensity (A.z i)).mul
-    ((contDiffOn_comp_chart_symm (A.φ i).contMDiff (A.z i)).mul (contDiffOn_comp_chart_symm hf (A.z i)))
+  (((NondegMetric.ofRiemannian hR).contDiffOn_volDensity (A.z i)).of_le (by exact_mod_cast le_top)).mul
+    (((contDiffOn_comp_chart_symm (A.φ i).contMDiff (A.z i)).of_le (by exact_mod_cast le_top)).mul
+      (contDiffOn_comp_chart_symm hf (A.z i)))
 
-/-- **The base density of a smooth function is smooth.** -/
-theorem contDiff_baseDensity [CompactSpace M] (i : A.ι) {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f) :
-    ContDiff ℝ ∞ (A.baseDensity i f) := by
+/-- **The base density of a `C^k` function is `C^k`.** -/
+theorem contDiff_baseDensity [CompactSpace M] (i : A.ι) {k : ℕ∞} {f : M → ℝ}
+    (hf : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) (k : WithTop ℕ∞) f) :
+    ContDiff ℝ (k : WithTop ℕ∞) (A.baseDensity i f) := by
   set κ := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) with hκ
   refine contDiff_iff_contDiffAt.2 fun p => ?_
   by_cases hpt : p ∈ κ.target
@@ -146,7 +179,7 @@ theorem contDiff_baseDensity [CompactSpace M] (i : A.ι) {f : M → ℝ} (hf : C
 derivatives of order `≤ ℓ` of `F_i` are bounded by `C B` whenever those of `f ∘ κ_i⁻¹` are bounded by `B` on the closed
 chart ball of radius `ρ_i`. -/
 theorem exists_baseDensity_deriv_bound [CompactSpace M] (i : A.ι) (ℓ : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : M → ℝ, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f → ∀ B : ℝ,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ f : M → ℝ, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ℓ f → ∀ B : ℝ,
       (∀ j ≤ ℓ, ∀ p ∈ closedBall (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
         ‖iteratedFDeriv ℝ j (f ∘ (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm) p‖ ≤ B) →
       ∀ j ≤ ℓ, ∀ p, ‖iteratedFDeriv ℝ j (A.baseDensity i f) p‖ ≤ C * B := by
@@ -175,13 +208,15 @@ theorem exists_baseDensity_deriv_bound [CompactSpace M] (i : A.ι) (ℓ : ℕ) :
     have hev : A.baseDensity i f =ᶠ[𝓝[U] p] G :=
       Filter.eventually_of_mem (self_mem_nhdsWithin) fun q hq => A.baseDensity_of_mem i f hq
     rw [← iteratedFDerivWithin_of_isOpen j hUo hpU, hev.iteratedFDerivWithin_eq (A.baseDensity_of_mem i f hpU) j]
-    have hΦf := norm_iteratedFDerivWithin_mul_le_of_bounds hUs
-      (contDiffOn_comp_chart_symm (A.φ i).contMDiff (A.z i)) (contDiffOn_comp_chart_symm hf (A.z i)) hpU ℓ
+    have hΦf := norm_iteratedFDerivWithin_mul_le_of_bounds_of_le hUs
+      ((contDiffOn_comp_chart_symm (A.φ i).contMDiff (A.z i)).of_le (by exact_mod_cast le_top))
+      (contDiffOn_comp_chart_symm hf (A.z i)) hpU
       (A := MΦ) (B := B) (fun m hm => hMΦ m hm p hpball) (fun m hm => by
         rw [iteratedFDerivWithin_of_isOpen m hUo hpU]; exact hB m hm p hpball)
-    have := norm_iteratedFDerivWithin_mul_le_of_bounds hUs
-      ((NondegMetric.ofRiemannian hR).contDiffOn_volDensity (A.z i))
-      ((contDiffOn_comp_chart_symm (A.φ i).contMDiff (A.z i)).mul (contDiffOn_comp_chart_symm hf (A.z i))) hpU ℓ
+    have := norm_iteratedFDerivWithin_mul_le_of_bounds_of_le hUs
+      (((NondegMetric.ofRiemannian hR).contDiffOn_volDensity (A.z i)).of_le (by exact_mod_cast le_top))
+      (((contDiffOn_comp_chart_symm (A.φ i).contMDiff (A.z i)).of_le (by exact_mod_cast le_top)).mul
+        (contDiffOn_comp_chart_symm hf (A.z i))) hpU
       (A := Mρ) (B := 2 ^ ℓ * MΦ * B) (fun m hm => hMρ m hm p hpball) hΦf j hj
     calc _ ≤ 2 ^ ℓ * Mρ * (2 ^ ℓ * MΦ * B) := this
       _ = _ := by ring
@@ -250,7 +285,7 @@ omit [SecondCountableTopology M] [IsManifold 𝓘(ℝ, Fin n → ℝ) 2 M] [Meas
 with `κ_i⁻¹ p` in the support set `C_j` of the `j`-th chart operator, the derivatives of `T ∘ κ_j ∘ κ_i⁻¹` of order
 `≤ ℓ` are bounded by `C_τ C_T` whenever those of the smooth `T` are bounded by `C_T`. -/
 theorem exists_bound_comp_chart_change (i j : A.ι) (ℓ : ℕ) :
-    ∃ Cτ : ℝ, 0 ≤ Cτ ∧ ∀ T : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ T → ∀ CT : ℝ,
+    ∃ Cτ : ℝ, 0 ≤ Cτ ∧ ∀ T : (Fin n → ℝ) → ℝ, ContDiff ℝ ℓ T → ∀ CT : ℝ,
       (∀ k ≤ ℓ, ∀ w, ‖iteratedFDeriv ℝ k T w‖ ≤ CT) →
       ∀ p ∈ closedBall (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
         (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm p ∈
@@ -290,8 +325,8 @@ theorem exists_bound_comp_chart_change (i j : A.ι) (ℓ : ℕ) :
   have hpO := hQO hpQ
   have hCT0 : 0 ≤ CT := (norm_nonneg _).trans (hCT 0 (Nat.zero_le _) 0)
   rw [← iteratedFDerivWithin_of_isOpen m hOo hpO]
-  have h := norm_iteratedFDerivWithin_comp_le (N := ∞) (g := T) (f := τ) (t := univ) hT.contDiffOn hτs
-    (n := m) (by exact_mod_cast le_top) uniqueDiffOn_univ hOo.uniqueDiffOn (mapsTo_univ _ _) hpO
+  have h := norm_iteratedFDerivWithin_comp_le (N := ℓ) (g := T) (f := τ) (t := univ) hT.contDiffOn
+    (hτs.of_le (by exact_mod_cast le_top)) (n := m) (by exact_mod_cast hm) uniqueDiffOn_univ hOo.uniqueDiffOn (mapsTo_univ _ _) hpO
     (C := CT) (D := D) (fun k hk => by rw [iteratedFDerivWithin_univ]; exact hCT k (hk.trans hm) _)
     (fun k hk1 hk => ((hMτ k (hk.trans hm) p hpQ).trans (le_max_right _ _)).trans (le_self_pow₀ hD1 (by omega)))
   refine h.trans ?_
@@ -303,8 +338,8 @@ theorem exists_bound_comp_chart_change (i j : A.ι) (ℓ : ℕ) :
 /-- **Bounds of the chart operators**: there is `C_T` with `‖D^m T_j f(w)‖ ≤ C_T B` for `m ≤ ℓ`, all `w`,
 `t ∈ (0, 1]`, whenever `f` has `C^ℓ` bound `B` in the atlas charts. -/
 theorem exists_chartOp_bound [CompactSpace M] (j : A.ι) (ℓ : ℕ) :
-    ∃ CT : ℝ, 0 ≤ CT ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ f : M → ℝ, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f → ∀ B : ℝ,
-      A.IsCBound ℓ f B → ContDiff ℝ ∞ (A.chartOp j t f) ∧ ∀ m ≤ ℓ, ∀ w, ‖iteratedFDeriv ℝ m (A.chartOp j t f) w‖ ≤ CT * B := by
+    ∃ CT : ℝ, 0 ≤ CT ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ f : M → ℝ, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ℓ f → ∀ B : ℝ,
+      A.IsCBound ℓ f B → ContDiff ℝ ℓ (A.chartOp j t f) ∧ ∀ m ≤ ℓ, ∀ w, ‖iteratedFDeriv ℝ m (A.chartOp j t f) w‖ ≤ CT * B := by
   obtain ⟨Cb, hCb0, hCb⟩ := A.exists_baseDensity_deriv_bound j ℓ
   have hop := fun m => A.operator_bound j m
   choose Co hCo0 hCo using hop
@@ -320,8 +355,8 @@ theorem exists_chartOp_bound [CompactSpace M] (j : A.ι) (ℓ : ℕ) :
     rw [mem_preimage, mem_ball, dist_eq_norm] at this; linarith
   have hFb := hCb f hf B (fun k hk p hp => hB j k hk p hp)
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB j 0 (Nat.zero_le _) _ (mem_closedBall_self (A.ρ_pos j).le))
-  refine ⟨(hCo 0 t ht _ hF hF0 (Cb * B) fun k hk p => hFb k (hk.trans (Nat.zero_le ℓ)) p).1, fun m hm w => ?_⟩
-  have h := (hCo m t ht _ hF hF0 (Cb * B) fun k hk p => hFb k (hk.trans hm) p).2 w
+  refine ⟨(hCo ℓ t ht _ hF hF0 (Cb * B) fun k hk p => hFb k hk p).1, fun m hm w => ?_⟩
+  have h := (hCo m t ht _ (hF.of_le (by exact_mod_cast hm)) hF0 (Cb * B) fun k hk p => hFb k (hk.trans hm) p).2 w
   have h1 : Co m ≤ ∑ m' ∈ Finset.range (ℓ + 1), Co m' :=
     Finset.single_le_sum (f := Co) (fun m _ => hCo0 m) (Finset.mem_range.2 (Nat.lt_succ_of_le hm))
   calc ‖iteratedFDeriv ℝ m (A.chartOp j t f) w‖ ≤ Co m * (Cb * B) := h
@@ -332,7 +367,7 @@ open scoped Classical in
 /-- **The parametrix operators are bounded on `C^ℓ(M)` uniformly in `t ∈ (0, 1]`**: if `f` has `C^ℓ` bound `B` in
 the atlas charts, `K_t f` has `C^ℓ` bound `C B`. -/
 theorem kernelOp_isCBound [CompactSpace M] (ℓ : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ f : M → ℝ, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ f → ∀ B : ℝ,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc (0 : ℝ) 1, ∀ f : M → ℝ, ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ℓ f → ∀ B : ℝ,
       A.IsCBound ℓ f B → A.IsCBound ℓ (A.kernelOp t f) (C * B) := by
   have hT := fun j => A.exists_chartOp_bound j ℓ
   choose CT hCT0 hCT using hT
@@ -353,7 +388,7 @@ theorem kernelOp_isCBound [CompactSpace M] (ℓ : ℕ) :
   have hrep : A.kernelOp t f ∘ κi.symm = fun q => ∑ j, S j q := funext fun q => by
     simp only [Function.comp_apply, hS]; exact A.kernelOp_eq ht0 hf.continuous _
   -- each `S j` near `p`: a smooth formula on an open set
-  have hloc : ∀ j, ∃ V : Set (Fin n → ℝ), IsOpen V ∧ p ∈ V ∧ ContDiffOn ℝ ∞ (S j) V ∧
+  have hloc : ∀ j, ∃ V : Set (Fin n → ℝ), IsOpen V ∧ p ∈ V ∧ ContDiffOn ℝ ℓ (S j) V ∧
       ‖iteratedFDeriv ℝ m (S j) p‖ ≤ Cτ (i, j) * CT j * B := by
     intro j
     set κj := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z j) with hκj
@@ -383,7 +418,8 @@ theorem kernelOp_isCBound [CompactSpace M] (ℓ : ℕ) :
       have hτs : ContDiffOn ℝ ∞ (κj ∘ κi.symm) O := by
         have := contDiffOn_ext_coord_change (I := 𝓘(ℝ, Fin n → ℝ)) (n := ∞) (A.z j) (A.z i)
         rwa [PartialEquiv.trans_source] at this
-      refine ⟨O, hOo, hpO, ((hTs.comp_contDiffOn hτs).congr fun q hq => hSeq q hq), ?_⟩
+      refine ⟨O, hOo, hpO, ((hTs.comp_contDiffOn (hτs.of_le (by exact_mod_cast le_top))).congr
+        fun q hq => hSeq q hq), ?_⟩
       have hev : S j =ᶠ[𝓝 p] (A.chartOp j t f ∘ κj ∘ κi.symm) := Filter.eventually_of_mem (hOo.mem_nhds hpO) hSeq
       rw [(hev.iteratedFDeriv (𝕜 := ℝ) m).eq_of_nhds]
       have := hCτ (i, j) (A.chartOp j t f) hTs (CT j * B) (fun k hk w => hTb k hk w) p hp hpC m hm
@@ -402,11 +438,11 @@ theorem kernelOp_isCBound [CompactSpace M] (ℓ : ℕ) :
   set W := ⋂ j, V j with hW
   have hWo : IsOpen W := isOpen_iInter_of_finite hVo
   have hpW : p ∈ W := mem_iInter.2 hpV
-  have hWs : ∀ j, ContDiffOn ℝ ∞ (S j) W := fun j => (hSs j).mono (iInter_subset _ j)
+  have hWs : ∀ j, ContDiffOn ℝ ℓ (S j) W := fun j => (hSs j).mono (iInter_subset _ j)
   rw [hrep, ← iteratedFDerivWithin_of_isOpen m hWo hpW,
     show (fun q => ∑ j, S j q) = ∑ j, S j from funext fun q => by simp [Finset.sum_apply],
     iteratedFDerivWithin_sum_apply (f := S) hWo.uniqueDiffOn hpW
-      (fun j _ => ((hWs j).of_le (by exact_mod_cast le_top)) p hpW)]
+      (fun j _ => ((hWs j).of_le (by exact_mod_cast hm)) p hpW)]
   refine (norm_sum_le _ _).trans ?_
   calc ∑ j, ‖iteratedFDerivWithin ℝ m (S j) W p‖ = ∑ j, ‖iteratedFDeriv ℝ m (S j) p‖ := by
         refine Finset.sum_congr rfl fun j _ => ?_
