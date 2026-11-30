@@ -179,7 +179,7 @@ theorem levi_kernel_heat [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) (x y : 
     exact contMDiff_finsetSum fun i _ => A.contMDiff_term_left i ht.1 y
   have hHs : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (fun x => A.kernel t x y) := hHs'.of_le (by norm_num)
   obtain ⟨CW, hCW⟩ := A.laplaceBeltrami_levi_conv_kernel hN
-  obtain ⟨hWs, -, hWΔ⟩ := hCW y t ht1
+  obtain ⟨hWs, -, hWΔ, -⟩ := hCW y t ht1
   rw [show (fun x => A.leviKernel t x y) = fun x' => A.kernel t x' y - levi_conv μ A.kernel Φ t x' y from rfl,
     laplaceBeltrami_sub_ofRiemannian hHs hWs, hWΔ x]
   -- `dK + Δ K f_s = ∫ R f_s` on `(0, t)`
@@ -259,7 +259,7 @@ theorem levi_conv_kernel_heat [CompactSpace M] (hN : (n : ℝ) / 2 + 2 ≤ N) (x
     show ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) ∞ (fun x => ∑ i, A.term i t x y)
     exact contMDiff_finsetSum fun i _ => A.contMDiff_term_left i ht.1 y
   obtain ⟨CW, hCW⟩ := A.laplaceBeltrami_levi_conv_kernel hN
-  obtain ⟨hWs, -, -⟩ := hCW y t ⟨ht.1, ht.2.le⟩
+  obtain ⟨hWs, -, -, -⟩ := hCW y t ⟨ht.1, ht.2.le⟩
   have hΔ := laplaceBeltrami_sub_ofRiemannian (hR := hR) (hHs'.of_le (by norm_num)) hWs x
   have hheat : A.heatErr t x y = deriv (fun s => A.kernel s x y) t +
       (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x' => A.kernel t x' y) x := rfl
