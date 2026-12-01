@@ -96,6 +96,27 @@ quantum dimensions taken at a wrong q they differ [45]. The invariance under the
 identities) and the values on CP² and the comparison of the value on S⁴ with {2} are not yet formalized (the closed form
 of the vertex is checked numerically only). [TODO]
 
+Towards the vertex as the evaluation of the 15j network of Fig. 23 of {2}, the following steps are proven; they do
+not yet give the equality of the network with the closed form, and they are not the invariance under the moves.
+Bridge: the Kauffman–Lins tetrahedral net is the quantum 6j symbol times the square root of the absolute value of its
+four theta nets, for all colours, with no hypothesis beyond r ≥ 2 [46]. Vertex: the closed form of the vertex is a sum
+over one middle channel of five quantum 6j symbols with quantum dimensions and signs, with no hypothesis beyond r ≥ 2
+[47]. Reversal: the closed form is its prefactor times a ladder sum, and on the reversed colouring the ladder sum of
+the rotated network is that ladder sum, channel by channel [48]; the reversal keeps the ten triads of the network, and
+for admissible colourings the prefactor is the twist phase of the reversed colouring at a = A⁻¹ [49]. 15j network: the
+network is defined as a word of the Temperley–Lieb model, with value 1 on the zero colouring [50]; five isotopy moves
+remove its crossings up to twist eigenvalues [51] [52] [53] [54], and at a root angle, for colourings within the level
+whose ten vertices are admissible, its closed value is the twist phase times that of the crossing-reduced network [55];
+that network is a Markov trace on one level of the Möbius ladder [56], and the network opened at the arc of 024 is a
+Temperley–Lieb word, so the rotation over the point at infinity keeps the closed value [57]; the opened network has
+continuous entries in the angle [58], and at a root angle its closed value is a sum over the channels of one level pair
+within the level [59]; the opened network is the ladder of five rungs [60] [61] [62] [63] [64], each rung keeps the
+channel up to a recoupling coefficient [65] [66], the closure is the inverse crossing [67], a closed channel is the
+product of the coefficients, an inverse twist and a theta value at generic q [68], and that identity passes to the
+root of unity when every vertex triad and every rail-pair triad is within the level [69]. The admissibility and level
+conditions are hypotheses of these theorems. Still open: the closed value of the network equals the closed form of
+the vertex (checked numerically at r = 3, …, 6), and the local identities of the moves. [TODO]
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -156,6 +177,34 @@ of the vertex is checked numerically only). [TODO]
 43. Lightlike/TuraevViro/CraneYetterThreeWeight.lean - `TV.craneYetterWeight_three`
 44. Lightlike/TuraevViro/CraneYetterSphereSum.lean - `TV.craneYetter_sphere_three`
 45. Lightlike/TuraevViro/CraneYetterTests.lean - `TV.Test.move33_local_three`, `TV.Test.move33_wrong_q`
+46. Lightlike/TuraevViro/CraneYetterBridge.lean - `TV.qSixJ_eq_tlTet`, `TV.qRacahSum_eq_tet`, `TV.tlTheta_abs`
+47. Lightlike/TuraevViro/CraneYetterVertex.lean - `TV.tlTet_eq_qSixJ_mul`, `TV.cyVertexLoc_eq_sixJ`
+48. Lightlike/TuraevViro/CraneYetterLadderRev.lean - `TV.cyVertexLoc_eq_cyPrefactor_mul_cySum`, `TV.rotSum_rev`
+49. Lightlike/TuraevViro/CraneYetterPrefactorTwist.lean - `TV.net15jAdmissible_rev`,
+    `TV.cyPrefactor_eq_net15jTwist_rev`
+50. Lightlike/TuraevViro/CraneYetterNet15j.lean - `TV.net15j`, `TV.closedVal_net15j_zero`
+51. Lightlike/TuraevViro/CraneYetterNet15jSteps.lean - `TV.net15j_eq_twist`
+52. Lightlike/TuraevViro/CraneYetterNet15jMove.lean - `TV.net15j₁_eq_twist`
+53. Lightlike/TuraevViro/CraneYetterNet15jMove4.lean - `TV.net15j₂_eq_net15j₃`, `TV.net15j₃_eq_twist`
+54. Lightlike/TuraevViro/CraneYetterNet15jLevel.lean - `TV.net15j₄_eq_twist`
+55. Lightlike/TuraevViro/CraneYetterNet15jTwistRoot.lean - `TV.net15j_eq_twist_net15j₅`,
+    `TV.closedVal_net15j_root_twist`
+56. Lightlike/TuraevViro/CraneYetterNet15jMarkov.lean - `TV.net15j₅_eq_top_mul_bot`, `TV.closedVal_net15j₅_eq_markov`
+57. Lightlike/TuraevViro/CraneYetterArcWord.lean - `TV.isTLWord_net15jArc`, `TV.closedVal_net15j_eq_rot_of_triads`
+58. Lightlike/TuraevViro/CraneYetterNet15jCont.lean - `TV.entryCont_net15j₅Open`
+59. Lightlike/TuraevViro/CraneYetterNet15jRoot.lean - `TV.closedVal_net15j₅_root`
+60. Lightlike/TuraevViro/CraneYetterNet15jPeel.lean - `TV.net15j₅Open_peel₀`
+61. Lightlike/TuraevViro/CraneYetterNet15jPeelSecond.lean - `TV.net15j₅Open₁_peel₁`
+62. Lightlike/TuraevViro/CraneYetterNet15jPeelThird.lean - `TV.net15j₅Open₂_peel₂`
+63. Lightlike/TuraevViro/CraneYetterNet15jPeelFourth.lean - `TV.net15j₅Open₃_peel₃`
+64. Lightlike/TuraevViro/CraneYetterNet15jPeelFifth.lean - `TV.net15j₅Open₄_peel₄`
+65. Lightlike/TuraevViro/CraneYetterNet15jRungs.lean - `TV.rung_apply`, `TV.net15jRung₀_Vop`, `TV.net15jRung₁_Vop`,
+    `TV.net15jRung₃_Vop`
+66. Lightlike/TuraevViro/CraneYetterNet15jRungsMirror.lean - `TV.rung_apply_mirror`, `TV.net15jRung₂_Vop`,
+    `TV.net15jRung₄_Vop`
+67. Lightlike/TuraevViro/CraneYetterNet15jClosure.lean - `TV.closure_bandCross`, `TV.net15j₅Open₅_eq`
+68. Lightlike/TuraevViro/CraneYetterNet15jTheta.lean - `TV.closedVal_net15j₅_channel`
+69. Lightlike/TuraevViro/CraneYetterNet15jChannelRoot.lean - `TV.continuousAt_net15j₅Channel`, `TV.net15j₅Channel_root`
 
 ## References
 
