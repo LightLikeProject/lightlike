@@ -512,6 +512,8 @@ import Lightlike.Geometry.HeatKernel.SmoothSeriesOnTests
 import Lightlike.Geometry.HeatKernel.SeriesTermBounds
 import Lightlike.Geometry.HeatKernel.LeviKernelJointSmooth
 import Lightlike.Geometry.HeatKernel.LeviKernelJointSmoothTests
+import Lightlike.Geometry.Riemannian.HeatTrace
+import Lightlike.Geometry.Riemannian.HeatTraceTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
