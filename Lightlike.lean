@@ -485,6 +485,8 @@ import Lightlike.Geometry.HeatKernel.HeatTraceBasis
 import Lightlike.Geometry.HeatKernel.HeatTraceBasisTests
 import Lightlike.Geometry.HeatKernel.HeatTraceZero
 import Lightlike.Geometry.HeatKernel.HeatTraceZeroTests
+import Lightlike.Geometry.HeatKernel.HeatTraceIntegral
+import Lightlike.Geometry.HeatKernel.HeatTraceIntegralTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
