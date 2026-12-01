@@ -45,11 +45,15 @@ review items of each milestone still do that comparison.
 |---|---|---|---|
 | PL7c | open, parked (no stream) | The done-when asks for `PachnerForwardHyp`: two triangulations of one closed combinatorial 3-manifold have a common descendant under forward 2-3 and 1-4 moves, over an infinite vertex type or with the common complex over `V ⊕ ℕ`. No cited source states this. Adiprasito–Pak (arXiv:2404.05930), Theorems 1.1 and 1.3, give common **stellar subdivisions**, and a stellar subdivision is not a chain of forward Pachner moves. | Done, with a negative result. `docs/notes/pl7c-bridge.md`: forward confluence fails for two 2-3 moves on the suspended octahedron, and renaming fails for `C₃ ⋆ C₃` with the transposition `(0 3)`. Both are proven on paper with a linking-number obstruction and agree with the numerics (MEASURED in that note). PL7c is therefore false as restated, for every vertex type. |
 
-Marked in `docs/tasks/milestones.md` (section "Conjectures") and by a comment in its block of
-`docs/tasks/checklists.yaml`. `scripts/milestone_status.py` rejects new keys there (MEASURED:
-`schema_problems` allows only `issue`, `ranking` and `items` in an entry, and only `v1.0` and
-`milestones` at the top level), so the mark is a comment and machines cannot read it yet. Making it
-a key is a tooling change.
+PL7c is marked in three places. In `docs/tasks/milestones.md`, the section "Conjectures". In
+`docs/tasks/sources.yaml`, `class: conjecture` with a `reason`; it keeps its refs. In
+`docs/tasks/checklists.yaml`, a comment in its block. The sources field is the machine-readable
+mark: `scripts/sources.py check` now accepts `conjecture` and requires a reason with it, and
+`scripts/tasks.py` carries it into `source_class` of the generated `docs/tasks/tasks.yaml`, the task
+board and the `Source:` line of proof-task headers. The maintainers regenerate those files after
+merging. In checklists.yaml the mark is only a comment, because `scripts/milestone_status.py`
+allows no new key in an entry (MEASURED: `schema_problems` allows `issue`, `ranking` and `items`
+there, and only `v1.0` and `milestones` at the top level).
 
 **Qualified when written, proven since (not marked).** SF5d (done on `main`, MEASURED from the
 computed status). Its done-when defines a gauge fixing of the Ooguri state sum by a combinatorial

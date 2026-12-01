@@ -590,10 +590,12 @@ def cmd_check():
             if k not in refs:
                 errs.append(f"canonical {area}: unknown reference {k}")
     for mid, m in (data.get("milestones") or {}).items():
-        if m.get("class") not in ("sourced", "exploratory"):
-            errs.append(f"milestone {mid}: class must be sourced or exploratory")
+        if m.get("class") not in ("sourced", "exploratory", "conjecture"):
+            errs.append(f"milestone {mid}: class must be sourced, exploratory or conjecture")
         if m.get("class") == "sourced" and not m.get("refs"):
             errs.append(f"milestone {mid}: a sourced milestone lists refs")
+        if m.get("class") == "conjecture" and not m.get("reason"):
+            errs.append(f"milestone {mid}: a conjecture gives the reason (why no cited source states its done-when)")
         for r in m.get("refs") or []:
             if r.get("ref") not in refs:
                 errs.append(f"milestone {mid}: unknown reference {r.get('ref')}")
