@@ -596,6 +596,7 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `PL/Complex.lean`, `PL/Complex3.lean`, `PL/PachnerMoves.lean`, `PL/SliceSubdiv.lean`, `PL/Barycentric.lean`
 - **Key declarations:** `PL.SComplex`, `PL.SComplex.link`, `PL.ofComplex3`, `PL.isBistellar_move23`, `PL.pachner4`
 - **Used in:** 89 files in 5 areas, 12 outside PL; e.g. `PonzanoRegge/TriangulationIndependence/LinkSplit.lean`, `PonzanoRegge/TriangulationIndependence/StellarEdge.lean`, `PL/Collar.lean`
+- **Notes:** Bridge to Mathlib both ways: `PL.SComplex.toPreAbstract` and `PL.SComplex.toAbstract` go to Mathlib's `PreAbstractSimplicialComplex` and `AbstractSimplicialComplex`; `PL.SComplex.ofPreAbstract` and `PL.SComplex.ofAbstract` come back from finite ones, adding the empty face. Pachner's theorem for Mathlib's complexes is in `PL/MathlibBridge.lean`.
 
 ### Pachner's theorem in stellar form and Euler-characteristic obstructions
 

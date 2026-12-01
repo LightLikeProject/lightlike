@@ -47,6 +47,9 @@ notion by `SComplex.toPreAbstract` (forget the empty face).
   boundary, `lk(σ, Δ_A) = Δ_{A∖σ}` and `lk(σ, ∂Δ_A) = ∂Δ_{A∖σ}`.
 * `link_closure`: the link of a vertex in a complex given by generating faces.
 * `toPreAbstract_injective`: the bridge to Mathlib forgets nothing on non-void complexes.
+* `ofPreAbstract`, `ofAbstract`: the converse bridge, from finite Mathlib complexes (adding the
+  empty face), with the round trips `toPreAbstract_ofPreAbstract`, `ofPreAbstract_toPreAbstract`,
+  `toAbstract_ofAbstract`, `ofAbstract_toAbstract`.
 -/
 
 open Finset
@@ -508,6 +511,91 @@ theorem toPreAbstract_injective {K L : SComplex V} (hK : ∅ ∈ K) (hL : ∅ �
   · have := SetLike.ext_iff.1 h s
     simp only [mem_toPreAbstract, hs, and_true] at this
     exact this
+
+omit [DecidableEq V] in
+/-- The Mathlib image of a complex has finitely many faces. -/
+lemma toPreAbstract_faces_finite (K : SComplex V) : K.toPreAbstract.faces.Finite :=
+  K.faces.finite_toSet.subset fun _ hs => hs.1
+
+/-- **The converse bridge.** A finite Mathlib `PreAbstractSimplicialComplex`, with the empty face
+added, as an `SComplex`. The empty face is always added, so the Mathlib complex with no faces
+(`⊥`) becomes `{∅}`, the `(−1)`-sphere, not the complex with no faces; every result below that
+needs the empty face therefore holds on this side without that hypothesis. -/
+noncomputable def ofPreAbstract (P : PreAbstractSimplicialComplex V) (hP : P.faces.Finite) :
+    SComplex V where
+  faces := insert ∅ hP.toFinset
+  down s hs t hts := by
+    rw [Finset.mem_insert, Set.Finite.mem_toFinset] at hs ⊢
+    rcases t.eq_empty_or_nonempty with rfl | ht
+    · exact Or.inl rfl
+    · rcases hs with rfl | hs
+      · exact Or.inl (Finset.subset_empty.1 hts)
+      · exact Or.inr (P.isRelLowerSet_faces.mem_of_le hs hts ht)
+
+lemma mem_ofPreAbstract {P : PreAbstractSimplicialComplex V} {hP : P.faces.Finite}
+    {s : Finset V} : s ∈ ofPreAbstract P hP ↔ s = ∅ ∨ s ∈ P := by
+  change s ∈ insert ∅ hP.toFinset ↔ _
+  rw [Finset.mem_insert, Set.Finite.mem_toFinset]
+  rfl
+
+lemma empty_mem_ofPreAbstract (P : PreAbstractSimplicialComplex V) (hP : P.faces.Finite) :
+    ∅ ∈ ofPreAbstract P hP :=
+  mem_ofPreAbstract.2 (Or.inl rfl)
+
+/-- **Round trip from Mathlib.** Adding the empty face and forgetting it again gives back the
+Mathlib complex. -/
+theorem toPreAbstract_ofPreAbstract (P : PreAbstractSimplicialComplex V) (hP : P.faces.Finite) :
+    (ofPreAbstract P hP).toPreAbstract = P := by
+  refine SetLike.ext fun s => ?_
+  rw [mem_toPreAbstract, mem_ofPreAbstract]
+  constructor
+  · rintro ⟨rfl | hs, hne⟩
+    · exact absurd rfl hne.ne_empty
+    · exact hs
+  · intro hs
+    exact ⟨Or.inr hs, P.isRelLowerSet_faces.prop_of_mem hs⟩
+
+/-- **Round trip from `SComplex`.** A complex with the empty face is recovered from its Mathlib
+image. The hypothesis `∅ ∈ K` is forced by the definitions, not a weakening: `ofPreAbstract`
+always adds the empty face, so the complex with no faces is not in its image. -/
+theorem ofPreAbstract_toPreAbstract {K : SComplex V} (h₀ : ∅ ∈ K) :
+    ofPreAbstract K.toPreAbstract K.toPreAbstract_faces_finite = K := by
+  refine ext_mem fun s => ?_
+  rw [mem_ofPreAbstract, mem_toPreAbstract]
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · exact iff_of_true (Or.inl rfl) h₀
+  · simp [hs, hs.ne_empty]
+
+/-- A complex that has every vertex of `V` as a face, as a Mathlib `AbstractSimplicialComplex`.
+The hypothesis that every singleton is a face is forced by the definitions, not a weakening:
+Mathlib's `AbstractSimplicialComplex` contains `{v}` for every `v : V`. -/
+def toAbstract (K : SComplex V) (h : ∀ v : V, {v} ∈ K) : AbstractSimplicialComplex V where
+  toPreAbstractSimplicialComplex := K.toPreAbstract
+  singleton_mem v := ⟨h v, Finset.singleton_nonempty v⟩
+
+/-- A finite Mathlib `AbstractSimplicialComplex`, with the empty face added, as an `SComplex`
+(`ofPreAbstract` of its underlying `PreAbstractSimplicialComplex`). -/
+noncomputable def ofAbstract (A : AbstractSimplicialComplex V) (hA : A.faces.Finite) :
+    SComplex V :=
+  ofPreAbstract A.toPreAbstractSimplicialComplex hA
+
+lemma singleton_mem_ofAbstract (A : AbstractSimplicialComplex V) (hA : A.faces.Finite) (v : V) :
+    {v} ∈ ofAbstract A hA :=
+  mem_ofPreAbstract.2 (Or.inr (A.singleton_mem v))
+
+/-- **Round trip from Mathlib**, for `AbstractSimplicialComplex`. -/
+theorem toAbstract_ofAbstract (A : AbstractSimplicialComplex V) (hA : A.faces.Finite) :
+    (ofAbstract A hA).toAbstract (singleton_mem_ofAbstract A hA) = A :=
+  AbstractSimplicialComplex.toPreAbstractSimplicialComplex_injective
+    (toPreAbstract_ofPreAbstract _ hA)
+
+/-- **Round trip from `SComplex`**, for complexes with the empty face and every vertex as a face:
+the two hypotheses of `ofPreAbstract_toPreAbstract` and `toAbstract`, both forced by the
+definitions. When `V` is nonempty, `∅ ∈ K` follows from the second. -/
+theorem ofAbstract_toAbstract {K : SComplex V} (h₀ : ∅ ∈ K) (h : ∀ v : V, {v} ∈ K) :
+    ofAbstract (K.toAbstract h)
+      (K.toPreAbstract_faces_finite : (K.toAbstract h).faces.Finite) = K :=
+  ofPreAbstract_toPreAbstract h₀
 
 end SComplex
 
