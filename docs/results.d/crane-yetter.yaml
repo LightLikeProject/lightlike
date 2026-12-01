@@ -76,16 +76,5 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "For r ≥ 2 and all colours A, B, C, D, E, F: qSixJ r A D E C B F = tlTet r A B E C D F / √|tlTheta r A D E · tlTheta r B C E · tlTheta r A B F · tlTheta r C D F| (qSixJ_eq_tlTet, CraneYetterBridge.lean), and the product form tlTet = qSixJ · Π √|θ| is tlTet_eq_qSixJ_mul (CraneYetterVertex.lean, cited in LL-XXXX-h's file); both sides vanish off the admissible colours. The absolute value is needed: the product of the four theta nets takes both signs. This relates the Kauffman–Lins evaluations of the Crane–Yetter weights to the square-root normalised quantum 6j symbol of the q-Biedenharn–Elliott identity. Comparison pending: no source (Kauffman–Lins, Temperley–Lieb recoupling theory) was read at a cited location for this entry."
-  since: unreleased
-- id: LL-XXXX-h
-  title: The closed form of the Crane–Yetter vertex is a sum over one middle channel of five quantum 6j symbols with quantum dimensions and signs
-  area: TuraevViro
-  file: Lightlike/TuraevViro/CraneYetterVertex.lean
-  decls: [Lightlike.TV.cyVertexLoc_eq_sixJ]
-  status: proven
-  tier: established
-  source: pending
-  review: kernel-checked
-  note: "For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex, cyVertexLoc r J I = cyVertexSixJ r J I: the sum over the middle channel x of Δ_x λ^{a₀ b₀}_x Π_t (-1)^{(a_t + b_t + x)/2} qSixJ, times the x-independent square roots of the outer theta nets; around the cycle of the five tetrahedra the square roots of the middle theta nets cancel to signs (prod_tlTet_div). A form of the vertex, not the statement that the vertex is the evaluation of the 15j network of Crane–Kauffman–Yetter, Fig. 23, which is checked numerically only. Comparison pending: cky-1997 was not read at a cited location for this entry."
+  note: "For r ≥ 2 and all colours A, B, C, D, E, F: qSixJ r A D E C B F = tlTet r A B E C D F / √|tlTheta r A D E · tlTheta r B C E · tlTheta r A B F · tlTheta r C D F| (qSixJ_eq_tlTet, CraneYetterBridge.lean), and the product form tlTet = qSixJ · Π √|θ| is tlTet_eq_qSixJ_mul (CraneYetterVertex.lean); both sides vanish off the admissible colours. The absolute value is needed: the product of the four theta nets takes both signs. This relates the Kauffman–Lins evaluations of the Crane–Yetter weights to the square-root normalised quantum 6j symbol of the q-Biedenharn–Elliott identity. Comparison pending: no source (Kauffman–Lins, Temperley–Lieb recoupling theory) was read at a cited location for this entry."
   since: unreleased

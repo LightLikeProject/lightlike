@@ -178,18 +178,18 @@ the vertex (checked numerically at r = 3, …, 6), and the local identities of t
 44. Lightlike/TuraevViro/CraneYetterSphereSum.lean - `TV.craneYetter_sphere_three`
 45. Lightlike/TuraevViro/CraneYetterTests.lean - `TV.Test.move33_local_three`, `TV.Test.move33_wrong_q`
 46. Lightlike/TuraevViro/CraneYetterBridge.lean - `TV.qSixJ_eq_tlTet`, `TV.qRacahSum_eq_tet`, `TV.tlTheta_abs`
-47. Lightlike/TuraevViro/CraneYetterVertex.lean - `TV.tlTet_eq_qSixJ_mul`, `TV.cyVertexLoc_eq_sixJ`
+47. Lightlike/TuraevViro/CraneYetterVertex.lean - `TV.tlTet_eq_qSixJ_mul`, `TV.prod_tlTet_div`, `TV.cyVertexSixJ`
 48. Lightlike/TuraevViro/CraneYetterLadderRev.lean - `TV.cyVertexLoc_eq_cyPrefactor_mul_cySum`, `TV.rotSum_rev`
 49. Lightlike/TuraevViro/CraneYetterPrefactorTwist.lean - `TV.net15jAdmissible_rev`,
     `TV.cyPrefactor_eq_net15jTwist_rev`
-50. Lightlike/TuraevViro/CraneYetterNet15j.lean - `TV.net15j`, `TV.closedVal_net15j_zero`
+50. Lightlike/TuraevViro/CraneYetterNet15j.lean - `TV.net15j`
 51. Lightlike/TuraevViro/CraneYetterNet15jSteps.lean - `TV.net15j_eq_twist`
 52. Lightlike/TuraevViro/CraneYetterNet15jMove.lean - `TV.net15j₁_eq_twist`
 53. Lightlike/TuraevViro/CraneYetterNet15jMove4.lean - `TV.net15j₂_eq_net15j₃`, `TV.net15j₃_eq_twist`
 54. Lightlike/TuraevViro/CraneYetterNet15jLevel.lean - `TV.net15j₄_eq_twist`
 55. Lightlike/TuraevViro/CraneYetterNet15jTwistRoot.lean - `TV.net15j_eq_twist_net15j₅`,
     `TV.closedVal_net15j_root_twist`
-56. Lightlike/TuraevViro/CraneYetterNet15jMarkov.lean - `TV.net15j₅_eq_top_mul_bot`, `TV.closedVal_net15j₅_eq_markov`
+56. Lightlike/TuraevViro/CraneYetterNet15jMarkov.lean - `TV.closedVal_net15j₅_eq_markov`
 57. Lightlike/TuraevViro/CraneYetterArcWord.lean - `TV.isTLWord_net15jArc`, `TV.closedVal_net15j_eq_rot_of_triads`
 58. Lightlike/TuraevViro/CraneYetterNet15jCont.lean - `TV.entryCont_net15j₅Open`
 59. Lightlike/TuraevViro/CraneYetterNet15jRoot.lean - `TV.closedVal_net15j₅_root`
