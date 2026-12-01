@@ -279,6 +279,58 @@ joined (PROXY: the earlier convention is inferred from that phrase).
   `Y_{f'}` are isomorphic (the octahedron's symmetries act transitively on its faces), and so are `X`
   and `φX`.
 
+### Novelty check (2 December 2026)
+
+The question: is it known that 2-3 and 1-4 moves alone are not confluent, or that linking numbers or
+the Wu invariant obstruct a common forward descendant? **Nothing found.** No source read or seen in a
+search states G1, G2, their failure, or an obstruction of this kind. What exists, nearest first:
+
+- **Up to isomorphism, increasing moves suffice in related settings.** Burton–He, arXiv:2012.02398
+  (v3, 2025; earlier titles say "monotonic"): any two one-vertex (generalised) triangulations of a
+  3-manifold, each with at least two tetrahedra, are joined by a *unimodal* sequence of 2-3 and 2-0
+  moves, first only increasing, then only decreasing. Read: the abstract, the introduction and §2.1
+  verbatim, through a fetch. They credit Makovetskii (*Math. Notes* 65 (1999) 295–301,
+  doi:10.1007/BF02675070, not read) with the ordering "2-3 and 0-2 moves before 3-2 and 2-0" for
+  special spines. According to a fetched summary, not read verbatim, they leave open the version with
+  2-3 and 3-2 moves only (their Conjecture 8). Reversing the descent turns a unimodal sequence into a
+  common descendant under increasing moves, *up to isomorphism*. The obstructions of §§2–3 vanish up
+  to isomorphism, so these results are consistent with them. They concern generalised one-vertex
+  triangulations and the 0-2 move, not simplicial complexes with named vertices and the 1-4 move.
+- **Common refinement exists for stellar subdivisions.** Adiprasito–Pak, arXiv:2404.05930,
+  Theorems 1.1 and 1.3 (read verbatim): any two triangulations of a geometric complex, and any two PL
+  homeomorphic simplicial complexes, have a common stellar subdivision (combinatorially isomorphic in
+  1.3). The introduction read verbatim does not mention bistellar or Pachner moves; §§6–7 were
+  only summarised. A stellar subdivision of an edge or a triangle removes that simplex, so it is not
+  a forward Pachner move in the sense of §1, where old edges stay (Lemma A).
+- **Connectivity, both directions.** Rubinstein–Segerman–Tillmann, arXiv:1812.02806 (*L'Enseignement
+  Math.*), Theorems 1.1–1.4 (read verbatim): Pachner and Matveev–Piergallini connectivity, with
+  inverse moves. Their triangulations are singular and "really statements about triangulations up
+  to isotopy". No increasing-only statement was found in the part read (the first quarter, verbatim).
+- **Knotted edges.** Hachimori–Ziegler (a 3-sphere with a knot made of three edges is not
+  constructible), Lutz, and Benedetti–Lutz, arXiv:1303.2070 (to keep a knot under bistellar flips,
+  "exclude the knot edges as pivot edges"). These use the 1-skeleton as a knot or graph in the
+  sphere. They are leads from search snippets, not read, and none is about forward moves or labels.
+- **Geometric flips.** Joe (*SIAM J. Sci. Stat. Comput.* 10 (1989) 718–741) and Edelsbrunner–Shah
+  (*Algorithmica* 1996) study 2-3 and 3-2 flips on point sets in ℝ³ towards Delaunay or regular
+  triangulations. That is a different question (a fixed point set, a target triangulation), seen in
+  search snippets only.
+
+Searched (2 December 2026; WebSearch, standard and extended, and fetches of the three arXiv papers
+above): "unimodal sequences of Pachner moves"; 2-3 and 1-4 moves only, common refinement without
+inverse moves; Matveev–Piergallini T-moves increasing first; Makovetskii 1999; bistellar flips on
+labelled triangulations, linking number of the 1-skeleton; Pachner moves as a confluent rewriting
+system; knotted edges, Wu invariant, Conway–Gordon in triangulations; Joe and Edelsbrunner–Shah
+flips. Not covered: the full texts of Lickorish (1999), Pachner (1991), Mijatović, Izmestiev–Joswig
+and Burton's "Pachner graph" papers. These appeared in the searches only as connectivity or
+simplification results, with no hint of a forward-only statement (PROXY). The statement that nothing
+is known means none was found; it is not proven that none exists.
+
+Two remarks for whoever writes this up. (1) The 1-skeleton of `C₃ ⋆ C₃` is `K₆`, the
+Conway–Gordon–Sachs graph: every embedding of `K₆` in `S³` contains a pair of disjoint triangles
+with odd linking number (Conway–Gordon 1983, Sachs 1983; cited from memory, not reread). §3 uses that this pair is unique in `X` and that the relabelling `(0 3)`
+moves it. (2) Lemma A (forward moves keep every old edge, up to isotopy rel vertices) is the step
+that turns a combinatorial question into one about spatial graphs. No source stating it was found.
+
 ## Limitations
 
 - §§2–3 are proofs in ordinary PL topology, not Lean. Lemma A uses that a ball with a given boundary
