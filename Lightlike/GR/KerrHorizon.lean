@@ -111,3 +111,160 @@ theorem kerrMetric_neg (y : Fin 4 → ℝ) (i j : Fin 4) :
   fin_cases i <;> fin_cases j <;> simp [kerrMetric, kerrS, kerrD] <;> ring
 
 end Lightlike
+
+section
+
+open Matrix
+
+namespace Lightlike
+
+/-- **The Kerr metric component `g_tt = -(Δ - a² sin²θ)/ρ²` (Carroll, eq. (7.125)).** -/
+theorem kerrMetric_tt_eq (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
+    kerrMetric M a y 0 0 = -(kerrD M a y - a ^ 2 * Real.sin (y 2) ^ 2) / kerrS a y := by
+  have hS : kerrS a y ≠ 0 := (kerrS_pos a hr).ne'
+  have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2 := rfl
+  have hD2 : kerrD M a y = y 1 ^ 2 - 2 * M * y 1 + a ^ 2 := rfl
+  have hc := Real.sin_sq_add_cos_sq (y 2)
+  simp [kerrMetric]
+  field_simp
+  rw [hS2, hD2, show Real.cos (y 2) ^ 2 = 1 - Real.sin (y 2) ^ 2 by linarith]
+  ring
+
+end Lightlike
+
+end
+
+section
+
+open Matrix
+
+namespace Lightlike
+
+/-- **On the outer-horizon radius condition `Δ = 0`, `g_tt = a² sin²θ/ρ² ≥ 0` (Carroll, eq. (7.126)).** -/
+theorem kerrMetric_tt_of_kerrD_eq_zero (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) (hD : kerrD M a y = 0) :
+    kerrMetric M a y 0 0 = a ^ 2 * Real.sin (y 2) ^ 2 / kerrS a y ∧ 0 ≤ kerrMetric M a y 0 0 := by
+  have hS : kerrS a y ≠ 0 := (kerrS_pos a hr).ne'
+  have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2 := rfl
+  have hD2 : kerrD M a y = y 1 ^ 2 - 2 * M * y 1 + a ^ 2 := rfl
+  have hc : Real.cos (y 2) ^ 2 = 1 - Real.sin (y 2) ^ 2 := by
+    have := Real.sin_sq_add_cos_sq (y 2); linarith
+  have hD' : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 = 0 := by rw [← hD2]; exact hD
+  have hgtt : kerrMetric M a y 0 0 = a ^ 2 * Real.sin (y 2) ^ 2 / kerrS a y := by
+    simp [kerrMetric]
+    field_simp
+    rw [hS2, hc]
+    linarith [hD']
+  exact ⟨hgtt, by
+    rw [hgtt]
+    exact div_nonneg (mul_nonneg (sq_nonneg a) (sq_nonneg (Real.sin (y 2)))) (kerrS_pos a hr).le⟩
+
+end Lightlike
+
+end
+
+section
+
+open Matrix
+
+namespace Lightlike
+
+/-- **For `M = 0` the Kerr metric is `-dt² + (ρ²/(r²+a²)) dr² + ρ² dθ² + (r²+a²) sin²θ dφ²` (Carroll, eq. (7.117)).** -/
+theorem kerrMetric_zero_mass (a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
+    kerrMetric 0 a y = Matrix.diagonal ![-1, kerrS a y / (y 1 ^ 2 + a ^ 2), kerrS a y,
+      (y 1 ^ 2 + a ^ 2) * Real.sin (y 2) ^ 2] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [kerrMetric, kerrD, diagonal_apply] <;>
+    try field_simp <;>
+    try ring
+
+end Lightlike
+
+end
+
+section
+
+open Matrix
+
+namespace Lightlike
+
+/-- **The irreducible mass: `M_irr² = A/(16π) = (r₊² + a²)/4 = (M² + √(M⁴ - (Ma)²))/2` for `A = 4π(r₊² + a²)` (Carroll, eqs. (7.148), (7.149), `G = 1`).** -/
+theorem kerr_irreducibleMass_sq_eq (M a : ℝ) (hM : 0 < M) (h : a ^ 2 ≤ M ^ 2) :
+    (4 * Real.pi * (kerrRplus M a ^ 2 + a ^ 2)) / (16 * Real.pi) =
+        (M ^ 2 + Real.sqrt (M ^ 4 - (M * a) ^ 2)) / 2 := by
+  have h1 := rplus_sq_add M a h
+  have hMnn : (0:ℝ) ≤ M := hM.le
+  have hmy : (0:ℝ) ≤ M ^ 2 - a ^ 2 := by linarith [h]
+  have hs2 : (Real.sqrt (M ^ 2 - a ^ 2)) ^ 2 = M ^ 2 - a ^ 2 := Real.sq_sqrt hmy
+  have hsM : Real.sqrt (M ^ 4 - (M * a) ^ 2) = M * Real.sqrt (M ^ 2 - a ^ 2) := by
+    have hp : (0:ℝ) ≤ M * Real.sqrt (M ^ 2 - a ^ 2) :=
+      mul_nonneg hMnn (Real.sqrt_nonneg (M ^ 2 - a ^ 2))
+    have hE : M ^ 4 - (M * a) ^ 2 = (M * Real.sqrt (M ^ 2 - a ^ 2)) ^ 2 := by
+      rw [show (M * Real.sqrt (M ^ 2 - a ^ 2)) ^ 2
+          = M ^ 2 * (Real.sqrt (M ^ 2 - a ^ 2)) ^ 2 by ring, hs2]
+      ring
+    rw [hE, Real.sqrt_sq_eq_abs, abs_of_nonneg hp]
+  have h16pi : (16:ℝ) * Real.pi ≠ 0 := mul_ne_zero (by norm_num) Real.pi_pos.ne'
+  rw [hsM, h1]
+  unfold kerrRplus
+  field_simp
+  ring
+
+end Lightlike
+
+end
+
+section
+
+open Matrix
+
+namespace Lightlike
+
+/-- **Extreme Kerr: the energy extractable by the Penrose process is `M - M_irr = (1 - 1/√2) M`, about 29 % of `M` (Carroll, eqs. (7.149), (7.152) and the sentence after it, `G = 1`).** -/
+theorem kerr_extremal_extractable_energy (M : ℝ) (hM : 0 < M) :
+    M - Real.sqrt ((kerrRplus M M ^ 2 + M ^ 2) / 4) = (1 - Real.sqrt 2 / 2) * M ∧
+      0.29 < 1 - Real.sqrt 2 / 2 ∧ 1 - Real.sqrt 2 / 2 < 0.30 := by
+  have hs2' : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hr : kerrRplus M M = M := by
+    unfold kerrRplus
+    rw [sub_self, Real.sqrt_zero, add_zero]
+  have hkey : kerrRplus M M ^ 2 + M ^ 2 = 2 * M ^ 2 := by rw [hr]; ring
+  have hp : (0:ℝ) ≤ M * Real.sqrt 2 / 2 :=
+    div_nonneg (mul_nonneg hM.le (Real.sqrt_nonneg 2)) (by norm_num)
+  have hE : M ^ 2 / 2 = (M * Real.sqrt 2 / 2) ^ 2 := by
+    rw [show (M * Real.sqrt 2 / 2) ^ 2 = M ^ 2 * Real.sqrt 2 ^ 2 / 4 by ring, hs2']
+    ring
+  have h2 : Real.sqrt ((kerrRplus M M ^ 2 + M ^ 2) / 4) = M * Real.sqrt 2 / 2 := by
+    rw [hkey, show 2 * M ^ 2 / 4 = M ^ 2 / 2 by ring, hE, Real.sqrt_sq_eq_abs,
+      abs_of_nonneg hp]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [h2]
+    ring
+  · have hhigh : Real.sqrt 2 < (142:ℝ)/100 := by
+      by_contra hcon
+      rw [not_lt] at hcon
+      have hprod : (0:ℝ) ≤ (Real.sqrt 2 - (142:ℝ)/100) * (Real.sqrt 2 + (142:ℝ)/100) :=
+        mul_nonneg (sub_nonneg.mpr hcon)
+          (add_nonneg (Real.sqrt_nonneg 2) (by norm_num : (0:ℝ) ≤ (142:ℝ)/100))
+      have hexp : (Real.sqrt 2 - (142:ℝ)/100) * (Real.sqrt 2 + (142:ℝ)/100)
+          = Real.sqrt 2 ^ 2 - ((142:ℝ)/100) ^ 2 := by ring
+      rw [hexp] at hprod
+      have h142 : 2 < ((142:ℝ)/100) ^ 2 := by norm_num
+      linarith [hs2', hprod, h142]
+    linarith [hhigh]
+  · have hlow : (14:ℝ)/10 < Real.sqrt 2 := by
+      by_contra hcon
+      rw [not_lt] at hcon
+      have hprod : (0:ℝ) ≤ ((14:ℝ)/10 - Real.sqrt 2) * ((14:ℝ)/10 + Real.sqrt 2) :=
+        mul_nonneg (sub_nonneg.mpr hcon)
+          (add_nonneg (by norm_num : (0:ℝ) ≤ (14:ℝ)/10) (Real.sqrt_nonneg 2))
+      have hexp : ((14:ℝ)/10 - Real.sqrt 2) * ((14:ℝ)/10 + Real.sqrt 2)
+          = ((14:ℝ)/10) ^ 2 - Real.sqrt 2 ^ 2 := by ring
+      rw [hexp] at hprod
+      have h14 : ((14:ℝ)/10) ^ 2 < 2 := by norm_num
+      linarith [hs2', hprod, h14]
+    linarith [hlow]
+
+end Lightlike
+
+end

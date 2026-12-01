@@ -82,6 +82,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P1.lean"
     decl: "Lightlike.Causal.chronFuture_subset_causalFuture"
+    duplicate_of: "LL-0154"
+    promoted_to: "Lightlike.Causal.chron_subset_causal"
     routes: ["Unfold both definitions; `IsFutureTimelike v` gives `IsFutureCausal v` (the vector is nonzero because `g(v, X) < 0`)."]
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
   - id: "T-GE2-P2"
@@ -100,6 +102,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P2.lean"
     decl: "Lightlike.Causal.mem_causalFuture_self"
+    duplicate_of: "LL-0154"
+    promoted_to: "Lightlike.Causal.self_mem_causalFuture"
     routes: ["The constant curve on `Icc 0 0`: locally Lipschitz on a point, and the velocity condition holds almost everywhere on a null set."]
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
   - id: "T-GE2-P3"
@@ -118,6 +122,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P3.lean"
     decl: "Lightlike.Causal.causalFuture_trans"
+    duplicate_of: "LL-0154"
+    promoted_to: "Lightlike.Causal.causal_trans"
     routes: ["Glue the curves at the junction; the glued curve is locally Lipschitz in charts, and the velocity condition holds almost everywhere since a point is null."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P4"
@@ -136,6 +142,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P4.lean"
     decl: "Lightlike.Causal.chronFuture_trans"
+    duplicate_of: "LL-0154"
+    promoted_to: "Lightlike.Causal.chron_trans"
     routes: ["As `causalFuture_trans`."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P5"
@@ -154,6 +162,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P5.lean"
     decl: "Lightlike.Causal.chronFuture_causalFuture_trans"
+    promoted_to: "Lightlike.Causal.chronFuture_causalFuture_trans_of_boundaryless"
     routes: ["Local result in a convex normal neighbourhood, then chain along the causal curve by compactness of its parameter interval."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P6"
@@ -172,6 +181,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P6.lean"
     decl: "Lightlike.Causal.causalFuture_chronFuture_trans"
+    promoted_to: "Lightlike.Causal.causalFuture_chronFuture_trans_of_boundaryless"
     routes: ["As `chronFuture_causalFuture_trans`, deforming the causal curve at its end."]
     labels: ["proof-task", "area: geometry", "size: M", "research-level"]
   - id: "T-GE2-P7"
@@ -190,6 +200,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P7.lean"
     decl: "Lightlike.Causal.isOpen_chronFuture"
+    duplicate_of: "LL-0618"
     routes: ["Perturb the end of a timelike curve inside a chart; the open future cone at the end point supplies the room."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P8"
@@ -208,6 +219,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P8.lean"
     decl: "Lightlike.Causal.isChronological_of_isCausal"
+    duplicate_of: "LL-0155"
+    promoted_to: "Lightlike.Causal.chronological_of_causal"
     routes: ["A timelike curve from `x` to `x` has a point `y ≠ x` (the velocity is nonzero almost everywhere); `y ∈ J⁺(x)` and `x ∈ J⁺(y)`."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P9"
@@ -226,6 +239,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P9.lean"
     decl: "Lightlike.Causal.isCausal_of_isStronglyCausal"
+    duplicate_of: "LL-0155"
     routes: ["If `y ∈ J⁺(x)` and `x ∈ J⁺(y)` with `x ≠ y`, a causally convex neighbourhood of `x` missing `y` contains the whole loop, contradiction."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P10"
@@ -244,6 +258,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P10.lean"
     decl: "Lightlike.Causal.isStronglyCausal_of_isStablyCausal"
+    duplicate_of: "LL-0156"
+    promoted_to: "Lightlike.Causal.isStronglyCausal_of_isStablyCausal_aux"
     routes: ["Preimages of small intervals of the time function intersected with a chart box are causally convex."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P11"
@@ -262,6 +278,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P11.lean"
     decl: "Lightlike.Causal.isStablyCausal_of_isCausallySimple"
+    duplicate_of: "LL-0619"
     routes: ["Construct a time function by Hawking's averaging of volumes of futures, using closedness of `J±`."]
     lock: "7f3818d52455ebb3"
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
@@ -281,6 +298,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P12.lean"
     decl: "Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic"
+    duplicate_of: "LL-0157"
     routes: ["The limit curve theorem for causal curves with endpoints converging, using compactness of the diamonds."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P13"
@@ -299,6 +317,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P13.lean"
     decl: "Lightlike.Causal.IsCauchySurface.isAchronal"
+    duplicate_of: "LL-0158"
     routes: ["Extend a timelike curve by Zorn's lemma to an inextendible one; it meets `S` at both points, contradicting uniqueness."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P14"
@@ -317,6 +336,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P14.lean"
     decl: "Lightlike.Causal.minkowski_causalFuture"
+    duplicate_of: "LL-0159"
+    promoted_to: "Lightlike.Causal.minkowski_causalFuture_eq"
     routes: ["`⊇` by a straight line (`isFutureCausalCurve_line`-type lemma); `⊆` by integrating the velocity of a Lipschitz curve (absolutely continuous) and the reverse triangle inequality of the cone."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P15"
@@ -335,6 +356,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P15.lean"
     decl: "Lightlike.Causal.minkowski_isGloballyHyperbolic"
+    duplicate_of: "LL-0160"
+    promoted_to: "Lightlike.Causal.minkowski_globallyHyperbolic"
     routes: ["From `minkowski_causalFuture`: the diamonds are closed and bounded subsets of `ℝ^{d+1}`."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P16"
@@ -353,6 +376,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P16.lean"
     decl: "Lightlike.Causal.minkowski_isCauchySurface"
+    duplicate_of: "LL-0161"
+    promoted_to: "Lightlike.Causal.minkowski_slice_isCauchySurface"
     routes: ["The time coordinate is strictly increasing along a timelike curve and unbounded on an inextendible one (the cone is bounded by lines)."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P17"
@@ -371,6 +396,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P17.lean"
     decl: "Lightlike.Causal.exists_smooth_timeOrientation"
+    duplicate_of: "LL-0162"
     routes: ["Smooth partition of unity subordinate to charts where a constant timelike field is future-directed; convex combinations of future-directed timelike vectors stay in the cone."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P18"
@@ -407,6 +433,7 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P19.lean"
     decl: "Lightlike.Causal.mem_chronFuture_of_ae_timelike"
+    duplicate_of: "LL-0607"
     routes: ["Open. The library's timelike curves carry a margin (the velocity stays in a closed cone strictly inside the timelike cone on compact intervals); the textbooks ask only for timelike velocity. The statement says the two definitions give the same chronological future. Approach: approximate the curve by piecewise-smooth timelike curves with margin in a convex chart neighbourhood."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P20"
@@ -425,6 +452,8 @@ tasks:
     deps: []
     file: "Tasks/GE2/T_GE2_P20.lean"
     decl: "Lightlike.Causal.exists_inextendible_limit_curve"
+    duplicate_of: "LL-0608"
+    promoted_to: "Lightlike.Causal.exists_inextendible_limit_curve_of_step"
     routes: ["The full limit-curve theorem (Hawking-Ellis, Lemma 6.2.1) for future-inextendible curves, across charts, with the limit curve of one subsequence. The endpoint form in one chart is `Lightlike.Causal.exists_limit_curve` (LL-0151, Lightlike/Spacetime/CausalLadder/LimitCurve.lean). Approach: reparametrise each curve by a complete Riemannian length (or cover by charts and diagonalise), apply the one-chart theorem on each chart, glue by the compact-chart cover, and extend by a maximality argument to an inextendible curve."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE3"
@@ -539,6 +568,7 @@ tasks:
     deps: []
     file: "Tasks/GE6/T_GE6_P1.lean"
     decl: "Lightlike.kerr_gtt_eq"
+    promoted_to: "Lightlike.kerrMetric_tt_eq"
     routes: ["Unfold `kerrMetric`, `kerrS`, `kerrD`; clear the denominator with `kerrS_pos` and use `sin² + cos² = 1`."]
     lock: "d1781fa563d729b6"
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
@@ -558,6 +588,7 @@ tasks:
     deps: []
     file: "Tasks/GE6/T_GE6_P2.lean"
     decl: "Lightlike.kerr_gtt_horizon"
+    promoted_to: "Lightlike.kerrMetric_tt_of_kerrD_eq_zero"
     routes: ["From `kerr_gtt_eq` (T-GE6-P1); nonnegativity from `kerrS_pos`."]
     lock: "79bfc220bf89f144"
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
@@ -596,6 +627,7 @@ tasks:
     deps: []
     file: "Tasks/GE6/T_GE6_P4.lean"
     decl: "Lightlike.kerr_mass_zero"
+    promoted_to: "Lightlike.kerrMetric_zero_mass"
     routes: ["Entrywise: `Matrix.ext` with `fin_cases`, then `simp [kerrMetric, kerrD]` and `field_simp`."]
     lock: "82a83265e184a5a9"
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
@@ -615,6 +647,7 @@ tasks:
     deps: []
     file: "Tasks/GE6/T_GE6_P5.lean"
     decl: "Lightlike.kerr_irreducible_mass"
+    promoted_to: "Lightlike.kerr_irreducibleMass_sq_eq"
     routes: ["`rplus_sq_add` gives `r₊² + a² = 2 M r₊`; then `√(M⁴ - M² a²) = M √(M² - a²)`."]
     lock: "9063c440414ff9c3"
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
@@ -634,6 +667,7 @@ tasks:
     deps: []
     file: "Tasks/GE6/T_GE6_P6.lean"
     decl: "Lightlike.kerr_extreme_extraction"
+    promoted_to: "Lightlike.kerr_extremal_extractable_energy"
     routes: ["At `a = M`, `r₊ = M`, so `M_irr² = M²/2`."]
     lock: "08476dece9bcb162"
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
@@ -2009,6 +2043,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P1.lean"
     decl: "Lightlike.OperatorAlgebras.stone_generator_isSelfAdjoint"
+    duplicate_of: "LL-0163"
     routes: ["Show `A` is closed, densely defined (domain is invariant and mollified vectors lie in it) and symmetric, then `ran (A ± i) = H` by the integral `∫₀^∞ e^{-t} U (∓ t) ψ dt` (Hall, Chapter 10, the proof of Stone's theorem).", "Reed–Simon I, Chapter VIII (Stone's theorem)."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP1-P2"
@@ -2027,6 +2062,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P2.lean"
     decl: "Lightlike.OperatorAlgebras.stone_exists"
+    duplicate_of: "LL-0438"
     routes: ["The unbounded spectral theorem (Hall, Chapter 10) and the functional calculus `U t = ∫ e^{i t λ} dE(λ)`.", "The Cayley transform and the spectral theorem for unitaries, or the Hille–Yosida resolvent route."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP1-P3"
@@ -2045,6 +2081,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P3.lean"
     decl: "Lightlike.OperatorAlgebras.stone_unique"
+    duplicate_of: "LL-0164"
     routes: ["For `ψ` in the domain, `d/dt (V (-t) U t ψ) = 0`, so `V (-t) U t ψ` is constant; extend by density of the domain (needs the domain to be invariant under the group)."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP1-P4"
@@ -2063,6 +2100,8 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P4.lean"
     decl: "Lightlike.OperatorAlgebras.translationGroup_core"
+    duplicate_of: "LL-0165"
+    promoted_to: "Lightlike.OperatorAlgebras.translationGroup_core_smooth"
     routes: ["Mollification: for ψ in the domain, ψ * ρ_ε is smooth and tends to ψ with its derivative; truncate by a cutoff and use that the generator commutes with convolution (Hall, Chapter 10).", "A dense invariant subspace of the domain is a core (Reed–Simon I, Chapter VIII, on cores); the C_c^∞ functions are invariant under translation and dense (Mathlib: Lp.dense_hasCompactSupport_contDiff)."]
     labels: ["proof-task", "area: operator-algebras", "size: M", "research-level"]
   - id: "T-OP1-P5"
@@ -2081,6 +2120,8 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P5.lean"
     decl: "Lightlike.OperatorAlgebras.momentumMin_deficiency"
+    duplicate_of: "LL-0166"
+    promoted_to: "Lightlike.OperatorAlgebras.deficiency_indices_momentumMin"
     routes: ["The adjoint of -i d/dx on C_c^∞(0,1) is -i d/dx on H¹(0,1) (weak derivative); ker(A† ∓ i) is spanned by exp(∓x), found by solving the ODE for an absolutely continuous function; density of C_c^∞(0,1) in L²(0,1) (Mathlib: density of compactly supported smooth functions in Lp)."]
     labels: ["proof-task", "area: operator-algebras", "size: M", "intermediate"]
   - id: "T-OP1-P6"
@@ -2099,6 +2140,8 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P6.lean"
     decl: "Lightlike.OperatorAlgebras.momentumGraph_closure_eq"
+    duplicate_of: "LL-0167"
+    promoted_to: "Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq"
     routes: ["Mollification: for f in C²_c(0,1), f * ρ_ε is C_c^∞(0,1) for small ε, and f * ρ_ε → f and (f * ρ_ε)' = f' * ρ_ε → f' in L²(0,1), so every graph point of the C² operator is a limit of graph points of the C_c^∞ operator; the other inclusion is monotonicity (momentumGraphSmooth_le). Needs: convolution with a mollifier commutes with the derivative and converges in L² (Mathlib: ContDiffBump, convolution approximation of the identity)."]
     labels: ["proof-task", "area: operator-algebras", "size: M", "intermediate"]
   - id: "T-OP1-P7"
@@ -2117,6 +2160,8 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P7.lean"
     decl: "Lightlike.OperatorAlgebras.hilleYosida_contraction_generation"
+    duplicate_of: "LL-0609"
+    promoted_to: "Lightlike.OperatorAlgebras.hille_yosida_generation"
     routes: ["Yosida approximation: with R(λ) = (λ - A)⁻¹, the bounded operators Y_λ = λ² R(λ) - λ give contractions exp(t Y_λ); a Cauchy estimate and the density of dom A show that exp(t Y_λ) converges strongly to a semigroup S(t), uniformly on compact time intervals; the difference quotients of S converge to A x on dom A (mean value inequality for exp(t Y_λ)), so the generator contains A, and a dissipative generator with λ - A surjective is A."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "intermediate"]
   - id: "T-OP1-P8"
@@ -2135,6 +2180,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP1_P8.lean"
     decl: "Lightlike.OperatorAlgebras.spectral_theorem"
+    duplicate_of: "LL-0610"
     routes: ["Teschl, Mathematical Methods in Quantum Mechanics, Theorem 3.7 (resolvent, Herglotz functions, Stieltjes inversion), or the Cayley transform, the continuous functional calculus of the unitary and the Riesz–Markov theorem, transported to the real line."]
     labels: ["proof-task", "area: operator-algebras", "size: XL", "research-level"]
   - id: "T-OP2"
@@ -2180,6 +2226,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P1.lean"
     decl: "Lightlike.OperatorAlgebras.fockRep_exists"
+    duplicate_of: "LL-0168"
     routes: ["Symmetric Fock space `⨁ₙ Sym^n h` with the Weyl operators `exp(i φ(f))` (Bratteli–Robinson 2, Section 5.2.3), or the GNS representation of the quasi-free state `ω(W f) = exp(-‖f‖²/4)`."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP2-P2"
@@ -2198,6 +2245,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P2.lean"
     decl: "Lightlike.OperatorAlgebras.fockRep_unique"
+    duplicate_of: "LL-0169"
     routes: ["The map `W f Ω ↦ W' f Ω'` preserves inner products by the Weyl relation and the vacuum expectation; extend by cyclicity."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP2-P3"
@@ -2216,6 +2264,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P3.lean"
     decl: "Lightlike.OperatorAlgebras.shale"
+    duplicate_of: "LL-0453"
     routes: ["Implementability by the unitary built from the Bogoliubov coefficients (Shale 1962; Bratteli–Robinson 2, Chapter 5); the converse by the number operator and the vacuum's image."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP2-P4"
@@ -2234,6 +2283,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P4.lean"
     decl: "Lightlike.OperatorAlgebras.fockRep_cyclic_of_ne_zero"
+    duplicate_of: "LL-0611"
     routes: ["The closed span of `W f ψ` is invariant, so its projection commutes with every `W f`; the projection onto the vacuum is a limit of Gaussian averages of the Weyl unitaries (over the span of finitely many vectors), which shows that the commutant is trivial."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP2-P5"
@@ -2252,6 +2302,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P5.lean"
     decl: "Lightlike.OperatorAlgebras.implements_iff_exists_gaussian_vector"
+    duplicate_of: "LL-0612"
     routes: ["`⇒`: `Ψ = U⁻¹ Ω` has `⟪Ψ, W f Ψ⟫ = ⟪Ω, W (T f) Ω⟫`. `⇐`: the vectors `W (T f) Ω` and `W f Ψ` have the same Gram matrix (the transformation preserves the symplectic form), `Ψ` is cyclic by irreducibility, and the Gram unitary (`exists_unitary_of_gram_eq`) intertwines."]
     labels: ["proof-task", "area: operator-algebras", "size: M", "advanced"]
   - id: "T-OP2-P6"
@@ -2270,6 +2321,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P6.lean"
     decl: "Lightlike.OperatorAlgebras.shale_necessity"
+    duplicate_of: "LL-0453"
     routes: ["By `T-OP2-P5` there is `Ψ` with `⟪Ψ, W f Ψ⟫ = exp (-‖T f‖² / 4)`. The overlap `|⟪Ω, Ψ⟫|²` is the limit over finite-dimensional subspaces of the Gaussian averages of `W f`, which is `∏ (1 + ‖β eᵢ‖²)⁻¹` for a Hilbert basis `eᵢ`; it is positive, so `∑ ‖β eᵢ‖² < ∞`."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP2-P7"
@@ -2288,6 +2340,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P7.lean"
     decl: "Lightlike.OperatorAlgebras.shale_sufficiency"
+    duplicate_of: "LL-0453"
     routes: ["Build the squeezed vector `Ψ` (a vector with `⟪Ψ, W f Ψ⟫ = exp (-‖T f‖² / 4)`) as a limit of finite-mode squeezed vectors, whose Cauchy estimate is `∑ ‖β eᵢ‖² < ∞`; then `T-OP2-P5` gives the unitary."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP3"
@@ -2413,6 +2466,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP6_P1.lean"
     decl: "Lightlike.OperatorAlgebras.TraceClass.compact_dual_eq_traceClass"
+    duplicate_of: "LL-0491"
     routes: ["Finite-rank operators are dense in the compact ones; a functional on them gives a bounded sesquilinear form on rank-one operators (`TraceClass.sesquilinearFormOfFunctional`), hence a bounded operator by Riesz, and its polar decomposition shows it is trace class with `‖T‖₁ = ‖f‖` (Reed-Simon I, Theorem VI.26)."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "advanced"]
   - id: "T-SP1"
@@ -2514,6 +2568,7 @@ tasks:
     deps: []
     file: "Tasks/SP/T_SP3_P1.lean"
     decl: "Lightlike.Tauberian.ingham_logarithmic"
+    duplicate_of: "LL-0613"
     routes: ["Upper bound ρ[0, X] ≤ e^{βX} L(β) with β = √(a/X). Lower bound: split L(β) into three windows around the saddle x = a/β²; the outer two are at most L(β)/4 each by comparing with the Laplace transform at β(1 + η/2) and β/(1 + η/2), so the middle window, at most e^{-βXl} ρ[0, Xh], carries at least half of L(β)."]
     labels: ["proof-task", "area: asymptotics", "size: M", "intermediate"]
   - id: "T-SP4"
@@ -2836,7 +2891,7 @@ tasks:
     labels: ["milestone", "area: pl-topology", "size: R", "research-level"]
   - id: "T-PL7c"
     kind: "milestone"
-    title: "Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side"
+    title: "Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an infinite vertex type (or with the common complex over `V ⊕ ℕ`)"
     milestone: "PL7c"
     area: "pl-topology"
     tier: "established"
@@ -2894,6 +2949,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P1.lean"
     decl: "Lightlike.TV.qOrthogonality_four"
+    duplicate_of: "LL-0075"
     routes: ["As `qOrthogonality_three` (`Lightlike/TuraevViro/LevelOne.lean`) with colours `Fin 3`; the q-numbers involve √2, so evaluate exactly in ℚ(√2) instead of `decide` on reals."]
     lock: "e1f8fee660e6bb70"
     labels: ["proof-task", "area: quantum-groups", "size: M", "intermediate"]
@@ -2913,6 +2969,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P2.lean"
     decl: "Lightlike.TV.qBiedenharnElliott_four"
+    duplicate_of: "LL-0592"
     routes: ["As `qBiedenharnElliott_three` with colours `Fin 3`, exact arithmetic in ℚ(√2)."]
     lock: "48d6183e645a58f7"
     labels: ["proof-task", "area: quantum-groups", "size: M", "intermediate"]
@@ -2932,6 +2989,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P3.lean"
     decl: "Lightlike.TV.qOrthogonality_five"
+    duplicate_of: "LL-0075"
     routes: ["As T-QU1-P1 with colours `Fin 4`; sin(π/5) involves the golden ratio, so work in ℚ(√5)."]
     lock: "f6a02ca2e41a673e"
     labels: ["proof-task", "area: quantum-groups", "size: M", "intermediate"]
@@ -2951,6 +3009,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P4.lean"
     decl: "Lightlike.TV.qBiedenharnElliott_five"
+    duplicate_of: "LL-0592"
     routes: ["As T-QU1-P2 with colours `Fin 4`, exact arithmetic in ℚ(√5)."]
     lock: "ec6a1aad4ffde404"
     labels: ["proof-task", "area: quantum-groups", "size: M", "intermediate"]
@@ -2970,6 +3029,8 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P5.lean"
     decl: "Lightlike.TV.qOrthogonality_all"
+    duplicate_of: "LL-0075"
+    promoted_to: "Lightlike.TV.Refl.qOrthogonality_proved"
     routes: ["The q-Racah formula and q-hypergeometric summation (Kirillov–Reshetikhin 1989).", "Representation theory of U_q(sl₂) at roots of unity (Turaev, Quantum invariants of knots and 3-manifolds, 1994).", "Kauffman–Lins recoupling theory (Temperley–Lieb recoupling theory and invariants of 3-manifolds, 1994)."]
     lock: "783f0bc350942e8f"
     labels: ["proof-task", "area: quantum-groups", "size: L", "research-level"]
@@ -3261,6 +3322,7 @@ tasks:
     deps: []
     file: "Tasks/CA/T_CA1_P1.lean"
     decl: "Lightlike.Canonical.bracket_momentum_hamiltonian"
+    duplicate_of: "LL-0147"
     routes: ["Covariance of the scalar density `√h R` under the flow of `ξ`, from `Lightlike.scalarCurvature_pullback`, and the first variation of the scalar curvature.", "Hojman–Kuchař–Teitelboim (1976) and Thiemann (2007), Chapter 1: the hypersurface deformation algebra."]
     labels: ["proof-task", "area: canonical-qg", "size: L", "research-level"]
   - id: "T-CA1-P2"
@@ -3279,6 +3341,7 @@ tasks:
     deps: []
     file: "Tasks/CA/T_CA1_P2.lean"
     decl: "Lightlike.Canonical.bracket_hamiltonian_hamiltonian"
+    duplicate_of: "LL-0153"
     routes: ["The first variation of `√h R` (Palatini identity in coordinates), an integration by parts, and the antisymmetry in `N, M`.", "Hojman–Kuchař–Teitelboim (1976) and Thiemann (2007), Chapter 1: the hypersurface deformation algebra."]
     labels: ["proof-task", "area: canonical-qg", "size: L", "research-level"]
   - id: "T-CA1-P3"
@@ -3297,6 +3360,7 @@ tasks:
     deps: []
     file: "Tasks/CA/T_CA1_P3.lean"
     decl: "Lightlike.Canonical.momentumConstraint_eq_adm"
+    duplicate_of: "LL-0152"
     routes: ["Pointwise `π^{ij} (ℒ_ξ h)_ij + 2 (h ξ)_i ∇_k π^{ik} = 2 ∂_j (π^{ij} h_{ik} ξ^k)` and `integral_pd_eq_zero`.", "ADM (1962), eq. (3.14b)."]
     labels: ["proof-task", "area: canonical-qg", "size: M", "intermediate"]
   - id: "T-CA1-P4"
@@ -3369,6 +3433,7 @@ tasks:
     deps: []
     file: "Tasks/CA/T_CA1_P7.lean"
     decl: "Lightlike.Canonical.constraintM_bridge"
+    duplicate_of: "LL-0614"
     routes: ["On `M = ℝᵈ` the charts are the identity and the atlas pieces partition `ℝᵈ`; for continuous compactly supported integrands the sum of the integrals over the pieces is the integral (`integral_iUnion`)."]
     labels: ["proof-task", "area: canonical-qg", "size: M", "intermediate"]
   - id: "T-CA2"
@@ -3558,6 +3623,8 @@ tasks:
     deps: []
     file: "Tasks/CS2/T_CS2_P1.lean"
     decl: "Lightlike.CausalSets.myrheimMeyer"
+    duplicate_of: "LL-0615"
+    promoted_to: "Lightlike.CausalSets.myrheimMeyer_eq"
     routes: ["Light-cone-type coordinates are not available beyond `d = 1`. Reduce, by the symmetry of the diamond, to the volume of the set of `y` in the diamond that are in the causal future of a point `x`, and integrate over `x`."]
     labels: ["proof-task", "area: causal-sets", "size: L", "research-level"]
   - id: "T-CS2-P2"
@@ -3576,6 +3643,8 @@ tasks:
     deps: []
     file: "Tasks/CS2/T_CS2_P2.lean"
     decl: "Lightlike.CausalSets.relProb_three"
+    duplicate_of: "LL-0616"
+    promoted_to: "Lightlike.CausalSets.relProb_three_eq"
     routes: ["Either specialise `myrheimMeyer` (`Γ(5) Γ(2) / (4 Γ(6)) = 1/20`) or compute the volume of the intersection of the future cone of a point with the diamond directly."]
     labels: ["proof-task", "area: causal-sets", "size: M", "advanced"]
   - id: "T-CS2-P3"
@@ -3594,6 +3663,8 @@ tasks:
     deps: []
     file: "Tasks/CS2/T_CS2_P3.lean"
     decl: "Lightlike.CausalSets.rectangle_relProb"
+    duplicate_of: "LL-0617"
+    promoted_to: "Lightlike.CausalSets.rectangle_relProb_eq"
     routes: ["For `s = t' - t ∈ [0, 1]` the density of the time difference is `1 - s`, and `|x' - x| ≤ s` has probability `s - s²/4` for the width `2`; integrate `(1 - s)(s - s²/4)` over `[0, 1]` to get `7/48`. The diamond value is `relProb_one`."]
     labels: ["proof-task", "area: causal-sets", "size: M", "intermediate"]
   - id: "T-CS3"
