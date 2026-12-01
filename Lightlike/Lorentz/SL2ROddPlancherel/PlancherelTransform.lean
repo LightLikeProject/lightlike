@@ -321,4 +321,98 @@ def planTL : Lp ℂ 2 haarR →ₗ[ℂ] planH where
   map_add' := planT_add
   map_smul' := planT_smul
 
+/-! ### The Plancherel identity -/
+
+lemma memLp_haarN (F : Lp ℂ 2 haarR) : MemLp (F : SL2R → ℂ) 2 haarN := (Lp.memLp F).smul_measure ENNReal.ofReal_ne_top
+
+lemma norm_sq_lp {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] (f : lp E 2) :
+    ‖f‖ ^ 2 = ∑' i, ‖f i‖ ^ 2 := by
+  have h := lp.norm_rpow_eq_tsum (p := 2) (by norm_num) f
+  simpa [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] using h
+
+lemma norm_sq_lp_mk {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] (f : ∀ i, E i) (hf : Memℓp f 2) :
+    ‖(⟨f, hf⟩ : lp E 2)‖ ^ 2 = ∑' i, ‖f i‖ ^ 2 := norm_sq_lp _
+
+lemma summable_mk {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] (f : ∀ i, E i) (hf : Memℓp f 2) :
+    Summable fun i => ‖f i‖ ^ 2 := by
+  have h := (memℓp_gen_iff (p := 2) (by norm_num)).1 hf
+  simpa [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] using h
+
+lemma summable_lp {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] (f : lp E 2) :
+    Summable fun i => ‖f i‖ ^ 2 := by
+  have h := (memℓp_gen_iff (p := 2) (by norm_num)).1 f.2
+  simpa [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] using h
+
+lemma hsSeriesN_congr {n n' : ℕ} (h : n = n') (hn : 2 ≤ n) (hn' : 2 ≤ n') (f : SL2R → ℂ) :
+    hsSeriesN hn (discreteSeries n) f = hsSeriesN hn' (discreteSeries n') f := by subst h; rfl
+
+lemma hsSeriesN_congr' {n n' : ℕ} (h : n = n') (hn : 2 ≤ n) (hn' : 2 ≤ n') (f : SL2R → ℂ) :
+    hsSeriesN hn (discreteSeriesMinus n) f = hsSeriesN hn' (discreteSeriesMinus n') f := by subst h; rfl
+
+lemma tsum_discCoefP (F : Lp ℂ 2 haarR) (m : ℕ) :
+    ∑' jl : ℕ × ℕ, ‖discCoefP F (m, jl)‖ ^ 2 =
+      (((m + 2 : ℕ) : ℝ) / 2 - 1 / 2) * hsSeriesN (show 2 ≤ m + 2 by omega) (discreteSeries (m + 2)) F := by
+  have hw : (0 : ℝ) ≤ ((m + 2 : ℕ) : ℝ) / 2 - 1 / 2 := by push_cast; linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+  rw [hsSeriesN, ← tsum_mul_left]
+  refine tsum_congr fun jl => ?_
+  rw [discCoefP, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, Real.sq_sqrt hw]
+
+lemma tsum_discCoefM (F : Lp ℂ 2 haarR) (m : ℕ) :
+    ∑' jl : ℕ × ℕ, ‖discCoefM F (m, jl)‖ ^ 2 =
+      (((m + 2 : ℕ) : ℝ) / 2 - 1 / 2) * hsSeriesN (show 2 ≤ m + 2 by omega) (discreteSeriesMinus (m + 2)) F := by
+  have hw : (0 : ℝ) ≤ ((m + 2 : ℕ) : ℝ) / 2 - 1 / 2 := by push_cast; linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+  rw [hsSeriesN, ← tsum_mul_left]
+  refine tsum_congr fun jl => ?_
+  rw [discCoefM, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, Real.sq_sqrt hw]
+
+/-- Splitting a discrete sum into the even and odd `n`. -/
+lemma tsum_disc_split (a : ℕ × ℕ × ℕ → ℝ) (ha : Summable a) :
+    ∑' q, a q = ∑' ν : ℕ, ∑' jl : ℕ × ℕ, a (2 * ν, jl) + ∑' ν : ℕ, ∑' jl : ℕ × ℕ, a (2 * ν + 1, jl) := by
+  have hf : ∀ m, Summable fun jl : ℕ × ℕ => a (m, jl) := fun m => ha.prod_factor m
+  set b : ℕ → ℝ := fun m => ∑' jl : ℕ × ℕ, a (m, jl) with hb
+  have hS : Summable b := ha.prod
+  have h2 : ∑' q, a q = ∑' m, b m := ha.tsum_prod' hf
+  have he : Summable fun k => b (2 * k) := hS.comp_injective (i := fun k : ℕ => 2 * k) fun x y h => by
+    simp only at h; omega
+  have ho : Summable fun k => b (2 * k + 1) := hS.comp_injective (i := fun k : ℕ => 2 * k + 1) fun x y h => by
+    simp only at h; omega
+  rw [h2]
+  exact (tsum_even_add_odd he ho).symm
+
+/-- **The Plancherel identity for the transform**: `‖planT F‖² = ∫ |F|² dμ`, `μ = haarR/(4π²)`, for every
+`F ∈ L²(SL(2,ℝ))`. -/
+theorem norm_sq_planT (F : Lp ℂ 2 haarR) : ‖planT F‖ ^ 2 = ∫ g, ‖F g‖ ^ 2 ∂haarN := by
+  have hf := memLp_haarN F
+  have hF : (memLp_haarR_of_haarN hf).toLp (F : SL2R → ℂ) = F := Lp.toLp_coeFn F _
+  rw [plancherel_normalized_L2 hf, hF, WithLp.prod_norm_sq_eq_of_L2, WithLp.prod_norm_sq_eq_of_L2,
+    WithLp.prod_norm_sq_eq_of_L2]
+  simp only [planT, WithLp.toLp_fst, WithLp.toLp_snd]
+  rw [norm_sq_lp_mk, norm_sq_lp_mk, norm_sq_lp_mk, norm_sq_lp_mk]
+  simp_rw [norm_tieOutOddU]
+  rw [tsum_disc_split _ (summable_mk _ (memℓp_discCoefP F)),
+    tsum_disc_split _ (summable_mk _ (memℓp_discCoefM F))]
+  simp_rw [tsum_discCoefP, tsum_discCoefM]
+  have e1 : ∀ ν : ℕ, (((2 * ν + 2 : ℕ) : ℝ) / 2 - 1 / 2) * hsSeriesN (show 2 ≤ 2 * ν + 2 by omega)
+      (discreteSeries (2 * ν + 2)) F = (((2 * (ν + 1) : ℕ) : ℝ) / 2 - 1 / 2) *
+        hsSeriesN (show 2 ≤ 2 * (ν + 1) by omega) (discreteSeries (2 * (ν + 1))) F := fun ν => by
+    rw [hsSeriesN_congr (show 2 * ν + 2 = 2 * (ν + 1) by ring) _ (show 2 ≤ 2 * (ν + 1) by omega)]
+    push_cast; ring_nf
+  have e2 : ∀ ν : ℕ, (((2 * ν + 1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * hsSeriesN (show 2 ≤ 2 * ν + 1 + 2 by omega)
+      (discreteSeries (2 * ν + 1 + 2)) F = (((2 * (ν + 1) + 1 : ℕ) : ℝ) / 2 - 1 / 2) *
+        hsSeriesN (show 2 ≤ 2 * (ν + 1) + 1 by omega) (discreteSeries (2 * (ν + 1) + 1)) F := fun ν => by
+    rw [hsSeriesN_congr (show 2 * ν + 1 + 2 = 2 * (ν + 1) + 1 by ring) _ (show 2 ≤ 2 * (ν + 1) + 1 by omega)]
+    push_cast; ring_nf
+  have e3 : ∀ ν : ℕ, (((2 * ν + 2 : ℕ) : ℝ) / 2 - 1 / 2) * hsSeriesN (show 2 ≤ 2 * ν + 2 by omega)
+      (discreteSeriesMinus (2 * ν + 2)) F = (((2 * (ν + 1) : ℕ) : ℝ) / 2 - 1 / 2) *
+        hsSeriesN (show 2 ≤ 2 * (ν + 1) by omega) (discreteSeriesMinus (2 * (ν + 1))) F := fun ν => by
+    rw [hsSeriesN_congr' (show 2 * ν + 2 = 2 * (ν + 1) by ring) _ (show 2 ≤ 2 * (ν + 1) by omega)]
+    push_cast; ring_nf
+  have e4 : ∀ ν : ℕ, (((2 * ν + 1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * hsSeriesN (show 2 ≤ 2 * ν + 1 + 2 by omega)
+      (discreteSeriesMinus (2 * ν + 1 + 2)) F = (((2 * (ν + 1) + 1 : ℕ) : ℝ) / 2 - 1 / 2) *
+        hsSeriesN (show 2 ≤ 2 * (ν + 1) + 1 by omega) (discreteSeriesMinus (2 * (ν + 1) + 1)) F := fun ν => by
+    rw [hsSeriesN_congr' (show 2 * ν + 1 + 2 = 2 * (ν + 1) + 1 by ring) _ (show 2 ≤ 2 * (ν + 1) + 1 by omega)]
+    push_cast; ring_nf
+  simp_rw [e1, e2, e3, e4]
+  ring
+
 end Lightlike.Lorentz.SL2ROddPlancherel
