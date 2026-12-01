@@ -489,6 +489,8 @@ import Lightlike.Geometry.HeatKernel.HeatTraceIntegral
 import Lightlike.Geometry.HeatKernel.HeatTraceIntegralTests
 import Lightlike.Geometry.HeatKernel.SortedEnum
 import Lightlike.Geometry.HeatKernel.SortedEnumTests
+import Lightlike.Geometry.HeatKernel.HeatTraceAssembly
+import Lightlike.Geometry.HeatKernel.HeatTraceAssemblyTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
