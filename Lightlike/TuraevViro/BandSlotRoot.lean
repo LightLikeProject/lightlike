@@ -73,6 +73,28 @@ theorem closedVal_band_channel_swap (q : kˣ) {s a b i : ℕ} (hia : i ≤ a) (h
     (fun j hj => hd j (by rw [max_comm]; exact hj)) (fun j hj => hde j (by omega)) s
   rwa [add_comm b a] at h
 
+/-- **The first band of the vacuum cup, closed**: for a costate `L` on `2n` strands and `P` on the left legs of
+`N(0, n)`, `⟨L · P · N(0, n)⟩ = ⟨N*(0, n) · (L · N(n, n)) · P · N(0, n)⟩`. -/
+theorem closedVal_first_band_swap (q : kˣ) {n : ℕ} {L P : Module.End k (ModelSpace k)}
+    (hL : ∀ Y : Module.End k (ModelSpace k), L * sh (n + n) Y = Y * L)
+    (hP : ∀ Y : Module.End k (ModelSpace k), P * sh n Y = sh n Y * P) :
+    closedVal (L * P * nestCup q 0 n) = closedVal (nestCap q 0 n * (L * nestCup q n n) * P * nestCup q 0 n) := by
+  have hB : IsCreation (n + n) (nestCup q 0 n : Module.End k (ModelSpace k)) := fun Y => by
+    have h := nestCup_comm_sh (k := k) q (s := 0) (l := 0) le_rfl Y n
+    rwa [sh_zero_left, zero_add, two_mul] at h
+  have hT : ∀ Y : Module.End k (ModelSpace k), L * P * sh (n + n) Y = Y * (L * P) := fun Y => by
+    have h1 := hP (sh n Y)
+    rw [sh_sh] at h1
+    rw [mul_assoc, h1, ← mul_assoc, hL, mul_assoc]
+  have hc : P * nestCup q n n = nestCup q n n * P := by
+    have h1 := hP (nestCup q 0 n)
+    rwa [sh_nestCup, zero_add] at h1
+  have hs : (nestCap q n n : Module.End k (ModelSpace k)) * nestCup q 0 n = 1 := by
+    have := nestCap_shift_mul_nestCup (k := k) q 0 n
+    rwa [zero_add] at this
+  rw [← right_closure q hB hT, mul_assoc (L * P * nestCup q n n), hs, mul_one, mul_assoc L P, hc]
+  simp only [mul_assoc]
+
 end generic
 
 /-- **The fusion identity at the last band of a state, at the root of unity**: for `q = e^{±iπ/r}`, a state `B` on
@@ -116,5 +138,41 @@ theorem closedVal_band_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r 
   have hib : i ≤ b := by have := min_le_right a b; omega
   rw [kapRec_comm, closedVal_band_channel_swap (qE θ₀) hia hib hdm (fun j hj => hd j (by omega))
     (hB θ₀).isCreation (hT θ₀).carry]
+
+/-- **The fusion identity at the first band of the vacuum cup, at the root of unity**: for `q = e^{±iπ/r}` and a
+costate `L` on `2(a + b)` strands (a continuous family of words),
+`⟨L · Q(a, b) · N(0, a + b)⟩ = Σ_i κ_i⁻¹ ⟨L · V_i W_i · N(0, a + b)⟩` over the channels `i` with `a + b - i ≤ r - 2`. -/
+theorem closedVal_first_band_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {a b : ℕ} (ha : 1 ≤ a)
+    (hb : 1 ≤ b) (ha' : a ≤ r - 2) (hb' : b ≤ r - 2) {L : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hL : ∀ θ, IsTLWord (qE θ) (a + b + (a + b)) 0 (L θ)) (hLc : ∀ w, EntryCont (a + b + (a + b) + w) w L θ₀) :
+    closedVal (L θ₀ * Qab (qE θ₀) a b * nestCup (qE θ₀) 0 (a + b)) =
+      ∑ i ∈ (Finset.range (min a b + 1)).filter (fun i => a + b - i ≤ r - 2),
+        (kapRec (qE θ₀) a b i)⁻¹ *
+          closedVal (L θ₀ * (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) * nestCup (qE θ₀) 0 (a + b)) := by
+  set n := a + b with hn
+  let O : ℝ → Module.End ℂ (ModelSpace ℂ) := fun θ => L θ * nestCup (qE θ) n n
+  have hOw : ∀ θ, IsTLWord (qE θ) n n (O θ) := fun θ => by
+    have hu := isTLWord_nestCup (k := ℂ) (qE θ) (l := n) (m := n) le_rfl n
+    rw [show n + 2 * n = n + n + n by ring] at hu
+    have hL' := (hL θ).widen n
+    rw [zero_add] at hL'
+    exact hL'.mul hu
+  have hOc : ∀ w, n ≤ w → EntryCont w w O θ₀ := fun w hw => by
+    have c1 := (entryCont_nestCup (l := n) (c := w) hw θ₀ n).cast_counts rfl (show _ = n + n + w by omega)
+    exact ((hLc w).mul c1).congr fun θ => rfl
+  have key := closedVal_Qab_root_left (X := O) hθ₀ hr ha hb ha' hb' (fun θ => (hOw θ).mem_CSub)
+    (hOc n le_rfl) (hOc (2 * n) (by omega))
+  have hP : ∀ Y : Module.End ℂ (ModelSpace ℂ), Qab (qE θ₀) a b * sh n Y = sh n Y * Qab (qE θ₀) a b :=
+    fun Y => Qab_comm_sh _ le_rfl Y
+  refine (closedVal_first_band_swap (qE θ₀) (hL θ₀).carry hP).trans (key.trans ?_)
+  refine Finset.sum_congr rfl fun i hi => ?_
+  simp only [Finset.mem_filter, Finset.mem_range] at hi
+  have hia : i ≤ a := by have := min_le_left a b; omega
+  have hib : i ≤ b := by have := min_le_right a b; omega
+  have hV := isTLWord_sh_Vop (k := ℂ) (qE θ₀) (p := 0) (m := a + b - 2 * i) hia hib (by omega)
+  have hW := isTLWord_sh_Wop (k := ℂ) (qE θ₀) (p := 0) (m := a + b - 2 * i) hia hib (by omega)
+  rw [sh_zero_left, show a + b - 2 * i + 2 * i = a + b by omega] at hV
+  rw [sh_zero_left, show a + b - 2 * i + 2 * i = a + b by omega] at hW
+  rw [closedVal_first_band_swap (qE θ₀) (hL θ₀).carry (fun Y => (hV.mul hW).comm_sh Y)]
 
 end Lightlike.TV

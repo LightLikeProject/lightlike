@@ -2439,6 +2439,7 @@ import Lightlike.TuraevViro.CraneYetterNet15jCont
 import Lightlike.TuraevViro.CraneYetterNet15jRoot
 import Lightlike.TuraevViro.BandSlotRoot
 import Lightlike.TuraevViro.Star33Cut1Root
+import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.CraneYetterNet15jPeel
 import Lightlike.TuraevViro.CraneYetterNet15jPeelSecond
 import Lightlike.TuraevViro.CraneYetterNet15jPeelThird
