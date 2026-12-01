@@ -2,6 +2,10 @@ import Mathlib
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelNormalized
 import Lightlike.Lorentz.SL2ROddPlancherel.OddPhase
 import Lightlike.Lorentz.SL2ROddPlancherel.UnimodularMul
+import Lightlike.Lorentz.SL2RPlancherel.KKSurjective
+import Lightlike.Lorentz.SL2RPlancherel.DiscretePlancherelTotal
+import Lightlike.Lorentz.SL2RPlancherel.DiscreteBarWeights
+import Lightlike.Lorentz.SL2ROddPlancherel.DiscreteMinusTie
 
 /-!
 # The Plancherel transform of `SL(2,ℝ)` at one parameter
@@ -108,5 +112,135 @@ abbrev DSpace : Type := lp (fun _ : ℕ × ℕ × ℕ => ℂ) 2
 and of the holomorphic (`D_n⁺`) and antiholomorphic (`D_n⁻`) discrete series parts. -/
 abbrev planH : Type := WithLp 2 (WithLp 2 (PSpace × PSpace) × WithLp 2 (DSpace × DSpace))
 
+
+/-! ### The transform -/
+
+lemma summable_norm_sq_kkL2 (F : Lp ℂ 2 haarR) : Summable fun m : Fin 2 → ℤ => ‖kkL2 F m‖ ^ 2 := by
+  have h := (memℓp_gen_iff (p := 2) (by norm_num)).1 (kkIso F).2
+  have e : ∀ m, ‖(kkIso F : ∀ _ : Fin 2 → ℤ, L2Ioi) m‖ ^ (2 : ENNReal).toReal = (2 * π) ^ 2 * ‖kkL2 F m‖ ^ 2 := by
+    intro m
+    rw [kkIso_apply_eq, norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+    norm_num
+    ring
+  simp_rw [e] at h
+  exact (h.mul_left ((2 * π) ^ 2)⁻¹).congr fun m => by field_simp
+
+lemma memℓp_tieOutEven (F : Lp ℂ 2 haarR) : Memℓp (fun p : ℤ × ℤ => tieOutEven F p) 2 := by
+  refine memℓp_gen ?_
+  have hs : Summable fun p : ℤ × ℤ => ‖kkL2 F ![2 * p.1, 2 * p.2]‖ ^ 2 :=
+    (summable_norm_sq_kkL2 F).comp_injective fun p q h => by
+      have h0 := congrFun h 0; have h1 := congrFun h 1
+      simp at h0 h1
+      exact Prod.ext (by omega) (by omega)
+  refine hs.of_nonneg_of_le (fun _ => by positivity) fun p => ?_
+  rw [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, norm_tieOutEven,
+    norm_sq_kkL2_even_L2]
+  have : 0 ≤ discEven F p.1 p.2 := by unfold discEven; split_ifs <;> positivity
+  linarith
+
+lemma memℓp_tieOutOddU (F : Lp ℂ 2 haarR) : Memℓp (fun p : ℤ × ℤ => tieOutOddU F p) 2 := by
+  refine memℓp_gen ?_
+  have hs : Summable fun p : ℤ × ℤ => ‖kkL2 F ![2 * p.1 + 1, 2 * p.2 + 1]‖ ^ 2 :=
+    (summable_norm_sq_kkL2 F).comp_injective fun p q h => by
+      have h0 := congrFun h 0; have h1 := congrFun h 1
+      simp at h0 h1
+      exact Prod.ext (by omega) (by omega)
+  refine hs.of_nonneg_of_le (fun _ => by positivity) fun p => ?_
+  rw [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, norm_tieOutOddU, norm_tieOutOdd,
+    norm_sq_kkL2_odd_L2]
+  have : 0 ≤ discOdd F p.1 p.2 := by unfold discOdd; split_ifs <;> positivity
+  linarith
+
+/-- The `D_n⁺` coefficient `√(n/2 - 1/2) ∫ ⟨ê_j, D_n⁺(g) ê_l⟩ F(g) dμ(g)`, `n = ν + 2`. -/
+def discCoefP (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) : ℂ :=
+  ((Real.sqrt (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) : ℝ) : ℂ) *
+    ∫ g, ⟪kUnit (show 2 ≤ q.1 + 2 by omega) q.2.1, discreteSeries (q.1 + 2) g
+      (kUnit (show 2 ≤ q.1 + 2 by omega) q.2.2)⟫_ℂ * F g ∂haarN
+
+/-- The `D_n⁻` coefficient `√(n/2 - 1/2) ∫ ⟨ê_j, D_n⁻(g) ê_l⟩ F(g) dμ(g)`, `n = ν + 2`. -/
+def discCoefM (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) : ℂ :=
+  ((Real.sqrt (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) : ℝ) : ℂ) *
+    ∫ g, ⟪kUnit (show 2 ≤ q.1 + 2 by omega) q.2.1, discreteSeriesMinus (q.1 + 2) g
+      (kUnit (show 2 ≤ q.1 + 2 by omega) q.2.2)⟫_ℂ * F g ∂haarN
+
+lemma weight_schur {n : ℕ} (hn : 2 ≤ n) : ((n : ℝ) / 2 - 1 / 2) * normK ^ 2 * schurRatio hn = normK := by
+  have hfd := formalDegree_eq_inv hn
+  have hsr : 0 < schurRatio hn := schurRatio_pos hn
+  rw [← weight_eq, hfd, mul_assoc, inv_mul_cancel₀ hsr.ne', mul_one]
+
+lemma norm_sq_discCoefP (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
+    ‖discCoefP F q‖ ^ 2 = normK * ‖⟪uLpBar (show 2 ≤ q.1 + 2 by omega) q.2, F⟫_ℂ‖ ^ 2 := by
+  have hn : 2 ≤ q.1 + 2 := by omega
+  have hw : (0 : ℝ) ≤ ((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2 := by push_cast; linarith [(Nat.cast_nonneg q.1 : (0 : ℝ) ≤ q.1)]
+  have hsr : 0 < schurRatio hn := schurRatio_pos hn
+  have hI : ∫ g, ⟪kUnit hn q.2.1, discreteSeries (q.1 + 2) g (kUnit hn q.2.2)⟫_ℂ * F g ∂haarR =
+      ((Real.sqrt (schurRatio hn) : ℝ) : ℂ) * ⟪uLpBar hn q.2, F⟫_ℂ := by
+    rw [inner_uLpBar_eq_integral, ← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ (Real.sqrt_pos.2 hsr).ne',
+      Complex.ofReal_one, one_mul]
+    rfl
+  unfold discCoefP
+  rw [integral_haarN, hI, norm_mul, norm_smul, norm_mul, Complex.norm_real, Complex.norm_real]
+  simp only [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), abs_of_pos normK_pos]
+  calc (Real.sqrt (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * (normK * (Real.sqrt (schurRatio hn) *
+        ‖⟪uLpBar hn q.2, F⟫_ℂ‖))) ^ 2
+      = (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * normK ^ 2 * schurRatio hn * ‖⟪uLpBar hn q.2, F⟫_ℂ‖ ^ 2 := by
+        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt hw, Real.sq_sqrt hsr.le]; ring
+    _ = _ := by rw [weight_schur hn]
+
+lemma norm_sq_discCoefM (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
+    ‖discCoefM F q‖ ^ 2 = normK * ‖⟪uLp (show 2 ≤ q.1 + 2 by omega) q.2, F⟫_ℂ‖ ^ 2 := by
+  have hn : 2 ≤ q.1 + 2 := by omega
+  have hw : (0 : ℝ) ≤ ((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2 := by push_cast; linarith [(Nat.cast_nonneg q.1 : (0 : ℝ) ≤ q.1)]
+  have hsr : 0 < schurRatio hn := schurRatio_pos hn
+  have hI : ∫ g, ⟪kUnit hn q.2.1, discreteSeriesMinus (q.1 + 2) g (kUnit hn q.2.2)⟫_ℂ * F g ∂haarR =
+      ((Real.sqrt (schurRatio hn) : ℝ) : ℂ) * ⟪uLp hn q.2, F⟫_ℂ := by
+    rw [inner_uLp_eq, ← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ (Real.sqrt_pos.2 hsr).ne',
+      Complex.ofReal_one, one_mul]
+    simp_rw [inner_discreteSeriesMinus_kUnit]
+  unfold discCoefM
+  rw [integral_haarN, hI, norm_mul, norm_smul, norm_mul, Complex.norm_real, Complex.norm_real]
+  simp only [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), abs_of_pos normK_pos]
+  calc (Real.sqrt (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * (normK * (Real.sqrt (schurRatio hn) *
+        ‖⟪uLp hn q.2, F⟫_ℂ‖))) ^ 2
+      = (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * normK ^ 2 * schurRatio hn * ‖⟪uLp hn q.2, F⟫_ℂ‖ ^ 2 := by
+        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt hw, Real.sq_sqrt hsr.le]; ring
+    _ = _ := by rw [weight_schur hn]
+
+lemma memℓp_discCoefP (F : Lp ℂ 2 haarR) : Memℓp (discCoefP F) 2 := by
+  refine memℓp_gen ?_
+  have hB := discFam_orthonormal.inner_products_summable F
+  have hs : Summable fun q : ℕ × ℕ × ℕ => ‖⟪discFam (false, q.1, q.2), F⟫_ℂ‖ ^ 2 :=
+    hB.comp_injective fun a b h => by simpa using h
+  refine (hs.mul_left normK).congr fun q => ?_
+  rw [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, norm_sq_discCoefP]
+  rfl
+
+lemma memℓp_discCoefM (F : Lp ℂ 2 haarR) : Memℓp (discCoefM F) 2 := by
+  refine memℓp_gen ?_
+  have hB := discFam_orthonormal.inner_products_summable F
+  have hs : Summable fun q : ℕ × ℕ × ℕ => ‖⟪discFam (true, q.1, q.2), F⟫_ℂ‖ ^ 2 :=
+    hB.comp_injective fun a b h => by simpa using h
+  refine (hs.mul_left normK).congr fun q => ?_
+  rw [show ((2 : ENNReal).toReal) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, norm_sq_discCoefM]
+  rfl
+
+/-- **The Plancherel transform of `SL(2,ℝ)`** into `planH`: the even and odd principal-series transforms
+`tieOutEven F (a, b)`, `tieOutOddU F (a, b)` at the parameter `-2ρ`, and the discrete-series coefficients
+`√(n/2 - 1/2) ∫ ⟨ê_j, D_n^±(g) ê_l⟩ F(g) dμ(g)`, `μ = haarR/(4π²)`. -/
+def planT (F : Lp ℂ 2 haarR) : planH :=
+  WithLp.toLp 2 (WithLp.toLp 2 (⟨fun p => tieOutEven F p, memℓp_tieOutEven F⟩, ⟨fun p => tieOutOddU F p, memℓp_tieOutOddU F⟩),
+    WithLp.toLp 2 (⟨discCoefP F, memℓp_discCoefP F⟩, ⟨discCoefM F, memℓp_discCoefM F⟩))
+
+lemma planT_even (F : Lp ℂ 2 haarR) (p : ℤ × ℤ) :
+    ((planT F).fst.fst : ∀ _ : ℤ × ℤ, L2Ioi) p = tieOutEven F p := rfl
+
+lemma planT_odd (F : Lp ℂ 2 haarR) (p : ℤ × ℤ) :
+    ((planT F).fst.snd : ∀ _ : ℤ × ℤ, L2Ioi) p = tieOutOddU F p := rfl
+
+lemma planT_discP (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
+    ((planT F).snd.fst : ∀ _ : ℕ × ℕ × ℕ, ℂ) q = discCoefP F q := rfl
+
+lemma planT_discM (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
+    ((planT F).snd.snd : ∀ _ : ℕ × ℕ × ℕ, ℂ) q = discCoefM F q := rfl
 
 end Lightlike.Lorentz.SL2ROddPlancherel
