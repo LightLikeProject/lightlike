@@ -5,7 +5,8 @@
                                                 and the task counts in ROADMAP.md and README.md
     python3 scripts/tasks.py check              fail if a task file breaks the rules or a generated file is stale
     python3 scripts/tasks.py status             counts by area, kind, size and difficulty
-    python3 scripts/tasks.py lock T-QU1-P5 ...  record locked statement hashes (after review)
+    python3 scripts/tasks.py lock T-QU1-P5 ...  record locked statement hashes (after review; first tries to
+                                                close each statement from the library, promote_tasks.py preclose)
     python3 scripts/tasks.py deps [--check]     write the header of each proof task's file
     python3 scripts/tasks.py drafts             the issue body of every task, in task-drafts/
     python3 scripts/tasks.py sync [--apply]     bring the task issues up to date (.github/workflows/tasks.yml)
@@ -292,24 +293,144 @@ def statement_key(header):
     return re.sub(r"\s+", "", header[m.end():]) if m else None
 
 
+_TOKEN = re.compile(r'/-|-/|--|"|\n')
+_THEOREM = re.compile(r"^(?:@\[[^\]]*\]\s*)?((?:(?:private|protected|nonrec|noncomputable)\s+)*)"
+                      r"(theorem|lemma|def|abbrev|structure|class|inductive|irreducible_def)\s+([^\s(\[{⦃:]+)")
+_LIBRARY = {}  # root -> library_theorems(root), computed once per process
+
+
+def blank_comments(src):
+    """`src` with comments and string literals replaced by spaces (newlines kept), so that line
+    numbers and columns stay as they are. The same result as `leansrc.code_mask`, but fast enough
+    for the whole library: it jumps from token to token instead of walking every character."""
+    out, state, depth, start = [], "code", 0, 0
+    for m in _TOKEN.finditer(src):
+        t, i = m.group(), m.start()
+        if state == "code":
+            if t in ("--", "/-", '"'):
+                out.append(src[start:i])
+                start, state, depth = i, {"--": "line", "/-": "block", '"': "string"}[t], 1
+        elif state == "line" and t == "\n":
+            out.append(re.sub(r"[^\n]", " ", src[start:i]))
+            start, state = i, "code"
+        elif state == "block":
+            depth += 1 if t == "/-" else -1 if t == "-/" else 0
+            if depth == 0:
+                out.append(re.sub(r"[^\n]", " ", src[start:m.end()]))
+                start, state = m.end(), "code"
+        elif state == "string" and t == '"' and (src[i - 1] != "\\" or src[i - 2:i] == "\\\\"):
+            out.append(re.sub(r"[^\n]", " ", src[start:m.end()]))
+            start, state = m.end(), "code"
+    rest = src[start:]
+    out.append(rest if state == "code" else re.sub(r"[^\n]", " ", rest))
+    return "".join(out)
+
+
+def library_theorems(root=ROOT):
+    """The theorems of the library (Lightlike/), one dict each: `name` (full, from the enclosing
+    namespaces), `file`, `line` (1-based), `key` (`statement_key` of its statement) and `proven`
+    (no sorry in its proof). Private theorems are left out: nothing outside their file can use them."""
+    return [d for d in library_declarations(root) if d["kind"] == "theorem"]
+
+
+def library_declarations(root=ROOT):
+    """As `library_theorems`, for the theorems and the definitions (def, abbrev, structure, class,
+    inductive): `kind` is `theorem` or `def`; a definition's `key` is its signature, the text after
+    its name up to `:=` or `where` (empty for a structure without parameters)."""
+    root = pathlib.Path(root)
+    if root in _LIBRARY:
+        return _LIBRARY[root]
+    found = []
+    for f in sorted((root / "Lightlike").rglob("*.lean")):
+        text = f.read_text()
+        lines, code = text.split("\n"), blank_comments(text).split("\n")
+        stack = []  # one entry per open namespace or section: the namespace components it adds
+        for i, l in enumerate(code):
+            m = re.match(r"^namespace\s+(\S+)", l)
+            if m:
+                stack.append(m.group(1).split("."))
+                continue
+            if re.match(r"^(?:noncomputable\s+)?section\b", l):
+                stack.append([])
+                continue
+            if re.match(r"^end\b", l):
+                stack and stack.pop()
+                continue
+            m = _THEOREM.match(l)
+            if not m or "private" in m.group(1):
+                continue
+            j = i + 1
+            while j < len(lines) and not leansrc.COMMAND.match(lines[j]):
+                j += 1
+            kind = "theorem" if m.group(2) in ("theorem", "lemma") else "def"
+            if kind == "theorem":
+                key, proof = block_key("\n".join(lines[i:j]))
+                parts = (None, proof or "")
+            else:
+                block = "\n".join(code[i:j])
+                cut = re.search(r":=|\bwhere\b|^\s*\|", block, re.M)
+                head = block[m.end():cut.start() if cut else len(block)]
+                parts, key = ("", block), re.sub(r"\s+", "", head)
+            if key is None:
+                continue
+            short = m.group(3)
+            name = short[len("_root_."):] if short.startswith("_root_.") else \
+                ".".join([c for fr in stack for c in fr] + [short])
+            body = blank_comments(parts[1])
+            found.append(dict(name=name, kind=kind, file=str(f.relative_to(root)), line=i + 1, key=key,
+                              proven=re.search(r"\bsorry\b", body) is None))
+    _LIBRARY[root] = found
+    return found
+
+
+_BINDER = re.compile(r"(?<![\w.'])(?:let|letI|have|haveI)(?![\w'])")
+
+
+def split_statement(src):
+    """(statement, proof) of a theorem's source, split at the `:=` that starts its proof. Unlike
+    `leansrc.split_header`, it skips the `:=` of a `let`, `letI`, `have` or `haveI` inside the
+    statement (`theorem t : letI := borel M; P := ...`), which would otherwise cut the statement short.
+    None if there is no proof `:=`."""
+    mask, depth, pending, i, n = leansrc.code_mask(src), 0, 0, 0, len(src)
+    while i < n:
+        ch = src[i]
+        if not mask[i]:
+            i += 1
+            continue
+        if ch in leansrc.OPEN:
+            depth += 1
+        elif ch in leansrc.CLOSE:
+            depth -= 1
+        elif depth == 0 and src.startswith(":=", i):
+            if pending:
+                pending -= 1
+                i += 2
+                continue
+            return src[: i + 2], src[i + 2:]
+        elif depth == 0 and ch.isalpha():
+            m = _BINDER.match(src, i)
+            if m and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_.'")):
+                pending += 1
+                i = m.end()
+                continue
+        i += 1
+    return None
+
+
+def block_key(block):
+    """`statement_key` of a theorem's source block (docstring, statement and proof)."""
+    parts = split_statement(block)
+    return (statement_key(parts[0]), parts[1]) if parts else (None, None)
+
+
 def library_duplicates(tasks, root=ROOT):
     """{task ID: [(file, line, name)]}: open proof tasks whose statement is already a theorem of the
     library (Lightlike/), proven there. A task for it would duplicate work that exists. A task whose
     own `sorry` is filled is done, not a duplicate, and is skipped."""
     keys = {}
-    for f in sorted((root / "Lightlike").rglob("*.lean")):
-        lines = f.read_text().split("\n")
-        for i, l in enumerate(lines):
-            m = re.match(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|nonrec)\s+)*(?:theorem|lemma)\s+([\w.'«»]+)", l)
-            if not m:
-                continue
-            j = i + 1
-            while j < len(lines) and not leansrc.COMMAND.match(lines[j]):
-                j += 1
-            parts = leansrc.split_header("\n".join(lines[i:j]))
-            key = statement_key(parts[0]) if parts else None
-            if key and parts and not re.search(r"\bsorry\b", parts[1]):
-                keys.setdefault(key, []).append((str(f.relative_to(root)), i + 1, m.group(1)))
+    for th in library_theorems(root):
+        if th["proven"]:
+            keys.setdefault(th["key"], []).append((th["file"], th["line"], th["name"]))
     found = {}
     for t in tasks:
         if t.get("kind") != "proof" or not t.get("file") or not (root / t["file"]).exists():
@@ -318,10 +439,79 @@ def library_duplicates(tasks, root=ROOT):
         if proven(text, t["decl"]):
             continue
         parts = ptc.split_block(text, t["decl"].split(".")[-1])
-        hits = keys.get(statement_key(parts[1])) if parts else None
+        hits = keys.get(block_key(parts[1] + parts[2])[0]) if parts else None
         if hits:
             found[t["id"]] = hits
     return found
+
+
+# --- Promotion of proven proof tasks into the library ----------------------------------------
+# A proof task proven on main becomes part of the library, in one of two ways (scripts/promote_tasks.py):
+#   promoted   its theorem, with the same statement and its proof, is a theorem of Lightlike/ under a
+#              name of its own (the task file declares the task's name, so the library copy cannot), and
+#              that theorem is catalogued in docs/results.yaml. Computed, nothing to record.
+#   duplicate  the library already had the result: the task's entry in decomposition.yaml carries
+#              `duplicate_of: <LL id, or a catalogued Lightlike declaration>`; tasks.yaml shows the LL id.
+LL_ID = re.compile(r"LL-(?:\d{4}|XXXX(?:-[a-z]+)?)")  # a number, or a draft ID before the batch numbers it
+
+
+def registry_index(root=ROOT):
+    """(the IDs of docs/results.yaml with its pending entries, {declaration: ID} of the proven ones)."""
+    import api_map
+    reg = api_map.load(pathlib.Path(root))
+    ids, decls = set(), {}
+    for e in reg:
+        ids.add(str(e.get("id")))
+        if e.get("status") == "proven":
+            for d in e.get("decls") or []:
+                decls.setdefault(d, str(e.get("id")))
+    return ids, decls
+
+
+def resolve_duplicate(mark, ids, decls):
+    """The LL ID a `duplicate_of` mark names, or None: an ID of the registry, or a declaration listed
+    in a proven entry of it."""
+    m = str(mark)
+    if LL_ID.fullmatch(m):
+        return m if m in ids else None
+    return decls.get(m)
+
+
+def add_promotion(tasks, root=ROOT):
+    """On each proof task: `duplicate_of` resolved to its LL ID, and `promoted_to` (the library theorem
+    with the task's statement, catalogued as proven) for a proven task. Returns the problems: a mark
+    that names nothing in the registry, or a mark on a task that is not a proof task."""
+    ids, decls = registry_index(root)
+    lib = {}
+    for th in library_theorems(root):
+        if th["proven"] and th["name"] in decls:
+            lib.setdefault(th["key"], []).append(th["name"])
+    problems = []
+    for t in tasks:
+        mark = t.get("duplicate_of")
+        if mark is not None:
+            if t["kind"] != "proof":
+                problems.append(f"{t['id']}: `duplicate_of` is for proof tasks only")
+            r = resolve_duplicate(mark, ids, decls)
+            if r is None:
+                problems.append(f"{t['id']}: duplicate_of {mark}: neither an LL ID of docs/results.yaml "
+                                f"nor a declaration of a proven entry there (catalogue the library result first)")
+            else:
+                t["duplicate_of"] = r
+        if t["kind"] == "proof" and t.get("proven") and t.get("file") and (root / t["file"]).exists():
+            parts = ptc.split_block((root / t["file"]).read_text(), t["decl"].split(".")[-1])
+            hits = lib.get(block_key(parts[1] + parts[2])[0]) if parts else None
+            if hits:
+                t["promoted_to"] = hits[0]
+    return problems
+
+
+def promotion_state(tasks):
+    """{task ID: state} for the proven proof tasks, after `add_promotion`: `duplicate`, `promoted`
+    or `pending` (neither: the promotion step has not run for it)."""
+    return OrderedDict((t["id"], "duplicate" if t.get("duplicate_of") and LL_ID.fullmatch(str(t["duplicate_of"]))
+                        else "promoted" if t.get("promoted_to") else "pending")
+                       for t in tasks if t["kind"] == "proof" and t.get("proven"))
 
 
 def duplicate_problems(tasks, root=ROOT):
@@ -506,6 +696,7 @@ def build(root=ROOT):
         t["tier"] = TIER_OVERRIDE.get(t.get("milestone"), TIER[group[t["area"]]])
         t["labels"] = labels_for(t)
     add_checklists(tasks, ms, root)
+    cfg["promotion_problems"] = add_promotion(tasks, root)
     return cfg, ms, tasks
 
 
@@ -540,7 +731,7 @@ def add_checklists(tasks, ms, root=ROOT):
 
 FIELDS = ["id", "kind", "role", "target", "results", "rework", "title", "milestone", "area", "tier", "source_class", "source",
           "priority", "priority_basis", "size", "difficulty",
-          "mode", "deps", "checks", "file", "decl", "routes", "lock", "release", "issue", "ranking", "labels",
+          "mode", "deps", "checks", "file", "decl", "duplicate_of", "promoted_to", "routes", "lock", "release", "issue", "ranking", "labels",
           "checklist"]
 
 
@@ -869,6 +1060,7 @@ def cmd_check(root=ROOT):
         if f.exists() and re.search(r"^import Tasks\b", f.read_text(), re.M):
             problems.append(f"{f.relative_to(root)} imports the task library (only Tasks/ may)")
     problems += duplicate_problems(tasks, root)
+    problems += cfg["promotion_problems"]
     nosrc = [t["id"] for t in tasks if not t.get("source_class")]
     if nosrc:
         problems.append(f"{len(nosrc)} tasks have no source: give their milestone a `class: sourced` entry with "
@@ -885,7 +1077,21 @@ def cmd_check(root=ROOT):
 
 # --- Lock -------------------------------------------------------------------------------------
 
-def cmd_lock(ids, root=ROOT):
+def cmd_lock(ids, root=ROOT, preclose=True, timeout=300):
+    """Record the locked statement hash of each task. Locking is the step before a proof task is
+    published (its issue opens once it is locked and ready), so first each statement is tried
+    against the library (`promote_tasks.py preclose`: `exact?`, and `apply` of the catalogued results
+    of its areas, within `timeout` seconds): a statement the library already closes is not locked."""
+    if preclose:
+        import promote_tasks
+        for i in ids:
+            rc = promote_tasks.cmd_preclose(i, timeout=timeout, root=root)
+            if rc == 1:
+                print(f"tasks lock: {i} closes from the library; mark it with `duplicate_of` instead of publishing it")
+                return 1
+            if rc == 2:
+                print("tasks lock: Lean could not be run; build the library (lake build) or pass --no-preclose")
+                return 2
     text = (root / DECOMP).read_text()
     cfg = yaml_load(text)
     hand = {t["id"]: t for t in cfg.get("tasks") or []}
@@ -1570,6 +1776,9 @@ def main(argv=None):
         sub.add_parser(c)
     p = sub.add_parser("lock")
     p.add_argument("ids", nargs="+")
+    p.add_argument("--no-preclose", action="store_true",
+                   help="lock without first trying to close the statement from the library")
+    p.add_argument("--timeout", type=int, default=300, help="seconds for that try, per task")
     p = sub.add_parser("drafts")
     p.add_argument("--out-dir", default=str(ROOT / "task-drafts"))
     p.add_argument("--packs-json", help="context packs already extracted (`context-pack --json`)")
@@ -1590,7 +1799,7 @@ def main(argv=None):
     if a.cmd == "status":
         return cmd_status()
     if a.cmd == "lock":
-        return cmd_lock(a.ids)
+        return cmd_lock(a.ids, preclose=not a.no_preclose, timeout=a.timeout)
     if a.cmd == "drafts":
         return cmd_drafts(a.out_dir, a.packs_json, a.no_packs)
     if a.cmd == "deps":
