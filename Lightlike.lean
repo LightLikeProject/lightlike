@@ -503,6 +503,8 @@ import Lightlike.Geometry.HeatKernel.DiagCoeffOne
 import Lightlike.Geometry.HeatKernel.DiagCoeffOneTests
 import Lightlike.Geometry.HeatKernel.SolOpSmooth
 import Lightlike.Geometry.HeatKernel.SolOpSmoothTests
+import Lightlike.Geometry.HeatKernel.HeatEigenBounds
+import Lightlike.Geometry.HeatKernel.HeatEigenBoundsTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
