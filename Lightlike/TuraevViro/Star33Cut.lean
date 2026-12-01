@@ -18,7 +18,9 @@ one network in which the dumbbell of the tetrahedron in the first 4-simplex is c
   network with that dumbbell cut out and an operator in its place; `closedVal_net15jCut3_glue`: the gluing;
 * the same at the dumbbell of `1̂` (`net15jCut1R`, `net15jCut1`, `closedValCut1`, `closedVal_net15jCut1_glue`), the
   slot of the star after the 3-3 move; the band of `1̂` is the rightmost one after its bottom vertex, so its cut word needs
-  no rotation over infinity.
+  no rotation over infinity;
+* the host cut at the dumbbell of `0̂` (`net15jCut0`, `closedValCut0`, `closedVal_net15jCut0_glue`), the slot of the
+  tetrahedron `1345` of the host `01345` after the 3-3 move.
 
 The closing identities of the cut words (that the cut network with `V_e W_e` in its slot is the 15j network, and that
 the reflected cut word closes to the second network) are checked numerically and are isotopy targets.
@@ -349,5 +351,77 @@ theorem closedVal_net15jCut1_glue [CharZero k] (a : kˣ) (J : Finset (Fin 5) →
               x i * closedVal (net15jCut1 a J I (Vop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j *
                 Wop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i)) else 0 :=
   linear_cut (a ^ 2) _ _ _ _ hab hab2 hcd hcd2 (closedValCut1 a J I) X x hS
+
+section words0
+
+variable (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The part of the 15j network above its dumbbell of `0̂`, without the top vertex of `0̂` (the bottom vertex of `1̂`
+moved right by the width the cut slot adds). -/
+noncomputable def net15jCutTop0 : Module.End k (ModelSpace k) :=
+  let q := a ^ 2
+  let j : Fin 5 → Fin 5 → Fin 5 → ℕ := fun x y z => J {x, y, z}
+  let f012 := j 0 1 2; let f013 := j 0 1 3; let f014 := j 0 1 4; let f023 := j 0 2 3; let f024 := j 0 2 4
+  let f034 := j 0 3 4; let f123 := j 1 2 3; let f134 := j 1 3 4; let f234 := j 2 3 4
+  let arms : ℕ → ℕ → ℕ → ℕ := fun x y c => (x + y - c) / 2
+  nestCap q 0 f012 * nestCap q (2 * f012) f023 * nestCap q f012 f013 * nestCap q (f012 + f013) f034 *
+  sh (f012 + 2 * f013 + 2 * f034) (Vop q f012 f023 (arms f012 f023 (I 4))) *
+  sh f012 (Vop q f013 f034 (arms f013 f034 (I 2))) *
+  sh (f012 + I 2 + f034 + f013) (Wop q f013 f123 (arms f013 f123 (I 4))) *
+  sh f012 (Wop q f014 f134 (arms f014 f134 (I 2))) *
+  nestCup q (f012 + f014 + f134 + f034) f013 *
+  bandCross a (f012 + f014 + f134) f123 f034 *
+  bandCross a (f012 + f014) f123 f134 *
+  nestCap q 0 f024 *
+  sh (2 * f024 + f012 + f014 + f123 + f134) (Vop q f034 f023 (arms f034 f023 (I 1))) *
+  sh f024 (Vop q f024 f012 (arms f024 f012 (I 3))) *
+  sh (f024 + I 3 + f014 + (f123 + f134)) (Wop q f234 f024 (arms f234 f024 (I 1)))
+
+/-- The part of the 15j network below its dumbbell of `0̂`. -/
+noncomputable def net15jCutBot0 : Module.End k (ModelSpace k) :=
+  let q := a ^ 2
+  let j : Fin 5 → Fin 5 → Fin 5 → ℕ := fun x y z => J {x, y, z}
+  let f014 := j 0 1 4; let f024 := j 0 2 4; let f124 := j 1 2 4; let f234 := j 2 3 4
+  let arms : ℕ → ℕ → ℕ → ℕ := fun x y c => (x + y - c) / 2
+  sh f024 (Wop q f124 f014 (arms f124 f014 (I 3))) *
+  nestCup q (f024 + f124) f014 * nestCup q (f024 + 2 * f124) f234 * nestCup q f024 f124 * nestCup q 0 f024
+
+/-- **The 15j network with its dumbbell of `0̂` cut out** and an operator `X` from the lower legs `(124, 234)` to the
+upper legs `(123, 134)` in its place (the top vertex of `0̂` taken down to the bottom one, the bottom vertex of `1̂`
+moved right; checked numerically: with `X = V_e W_e` it is the 15j network with `I 0 = e`). -/
+noncomputable def net15jCut0 (X : Module.End k (ModelSpace k)) : Module.End k (ModelSpace k) :=
+  net15jCutTop0 a J I * sh (J {0, 2, 4} + I 3 + J {0, 1, 4}) X * net15jCutBot0 a J I
+
+/-- The closed value of the network cut at `0̂`, as a linear functional of the operator in the cut. -/
+noncomputable def closedValCut0 : Module.End k (ModelSpace k) →ₗ[k] k where
+  toFun X := closedVal (net15jCut0 a J I X)
+  map_add' X Y := by simp only [net15jCut0, sh_add, mul_add, add_mul, closedVal_add]
+  map_smul' c X := by
+    simp only [net15jCut0, sh_smul, mul_smul_comm, smul_mul_assoc, closedVal_smul, RingHom.id_apply, smul_eq_mul]
+
+end words0
+
+/-- **Gluing along the tetrahedron `0̂` by the 4-band cut (generic `q`)**: as `closedVal_net15jCut3_glue`, for the dumbbell
+of `0̂` (legs `(124, 234)` below and `(123, 134)` above). -/
+theorem closedVal_net15jCut0_glue [CharZero k] (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+    (hab : ∀ j, j ≤ J {1, 2, 4} + J {2, 3, 4} → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hab2 : ∀ j, 1 ≤ j → j ≤ J {1, 2, 4} + J {2, 3, 4} + 1 → ((a ^ 2 : kˣ) : k) ^ (2 * j) ≠ 1)
+    (hcd : ∀ j, j ≤ J {1, 2, 3} + J {1, 3, 4} → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hcd2 : ∀ j, 1 ≤ j → j ≤ J {1, 2, 3} + J {1, 3, 4} + 1 → ((a ^ 2 : kˣ) : k) ^ (2 * j) ≠ 1)
+    (X : Module.End k (ModelSpace k)) (x : ℕ → k)
+    (hS : ∀ i ∈ Finset.range (min (J {1, 2, 4}) (J {2, 3, 4}) + 1),
+      ∀ j ∈ Finset.range (min (J {1, 2, 3}) (J {1, 3, 4}) + 1),
+      Wop (a ^ 2) (J {1, 2, 3}) (J {1, 3, 4}) j * X * Vop (a ^ 2) (J {1, 2, 4}) (J {2, 3, 4}) i =
+        if J {1, 2, 4} + J {2, 3, 4} - 2 * i = J {1, 2, 3} + J {1, 3, 4} - 2 * j then
+          x i • jwAt (a ^ 2) 0 (J {1, 2, 4} + J {2, 3, 4} - 2 * i) else 0) :
+    closedVal (net15jCut0 a J I (Qab (a ^ 2) (J {1, 2, 3}) (J {1, 3, 4}) * X *
+        Qab (a ^ 2) (J {1, 2, 4}) (J {2, 3, 4}))) =
+      ∑ i ∈ Finset.range (min (J {1, 2, 4}) (J {2, 3, 4}) + 1),
+        ∑ j ∈ Finset.range (min (J {1, 2, 3}) (J {1, 3, 4}) + 1),
+          if J {1, 2, 4} + J {2, 3, 4} - 2 * i = J {1, 2, 3} + J {1, 3, 4} - 2 * j then
+            (kapRec (a ^ 2) (J {1, 2, 3}) (J {1, 3, 4}) j)⁻¹ * (kapRec (a ^ 2) (J {1, 2, 4}) (J {2, 3, 4}) i)⁻¹ *
+              x i * closedVal (net15jCut0 a J I (Vop (a ^ 2) (J {1, 2, 3}) (J {1, 3, 4}) j *
+                Wop (a ^ 2) (J {1, 2, 4}) (J {2, 3, 4}) i)) else 0 :=
+  linear_cut (a ^ 2) _ _ _ _ hab hab2 hcd hcd2 (closedValCut0 a J I) X x hS
 
 end Lightlike.TV
