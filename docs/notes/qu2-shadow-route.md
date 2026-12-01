@@ -70,6 +70,26 @@ Total (ASSUMPTION): about 11-23 parts. The basis is part counts of comparable li
   item 3 has one template over the vertex orders is not known. Measuring it needs the gleams of the natural shadow
   for one 3-3 ordering.
 
+## Measurement of the translation for the 3-3 move
+
+The search for an explicit sequence of basic shadow moves between the natural shadows of the two sides of the 3-3
+star was not done: it needs a data structure for gleamed 2-polyhedra and a search over moves.
+
+What was measured is the local weight on which such a sequence acts. Guu's local shadow weight of a 4-simplex is five
+6j symbols around the tetrahedral points, twisted by gleams, with extra region colours summed with dimension
+weights. The library's `cyVertexLoc` has the same shape: `Σ_x Δ_x R(a₀, b₀, x) Π_{t<5} 6j_t(x)`. Identifying the two is
+PROXY. Every shadow move applied to the star is then an orthonormality, Racah (hexagon) or Biedenharn–Elliott step on
+this sum. A lune move may first insert two 6j symbols, so this is wider than the direct eliminations of the
+per-ordering route.
+
+For each of the 20 orderings of the 3-3 star, the occurrence profile of the summation variables was recorded: the
+numbers of 6j symbols, braid phases and tet-weight thetas containing each inner face, inner tetrahedron and loop
+colour. The profiles were then compared as unlabelled multisets, which a relabelling of the vertices preserves.
+Result (MEASURED): there are 18 distinct multisets over the 20 orderings. Only two pairs coincide, σ ∈ {025, 125} and
+σ ∈ {034, 134}. So the move sequences cannot be one chain up to relabelling: **template NO**. The per-ordering
+translation is needed for at least 18 of the 20 cases of the 3-3 move. The estimate of 11-23 parts above assumed a
+translation that is not per ordering, so it does not hold. PROXY: the translation adds a few parts per ordering case.
+
 ## First measurement, if this route is taken
 
 For the 3-3 move with σ = 012, compute numerically the natural shadow of the star before and after, and its gleams.
