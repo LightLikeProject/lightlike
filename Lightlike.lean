@@ -1313,6 +1313,7 @@ import Lightlike.PL.Links
 import Lightlike.PL.JordanComponents
 import Lightlike.PL.LoopErase
 import Lightlike.PL.Manifold
+import Lightlike.PL.MathlibBridge
 import Lightlike.PL.Pachner
 import Lightlike.PL.PachnerMain
 import Lightlike.PL.PachnerMoves
