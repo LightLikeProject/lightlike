@@ -10,6 +10,8 @@ Temperley–Lieb elements (`WtInt.of_mem`), the cups (`WtInt.of_cupOp`, `WtInt.o
 (`WtInt.mul`) do. For such `V` the weighted trace is cyclic across windows (`wtr_mul_swap`), which gives the trace of
 a channel idempotent `tr E_i = Δ_{a+b-2i}` (`mtr_Eop`), its trace against the powers of the junction element
 (`mtr_Eop_mul_pow`) and, at generic `q`, the power sums `tr (Q J^t) = Σ_i λ_i^t Δ_{a+b-2i}` (`mtr_Qab_mul_pow`).
+If `Q M Q = Σ_t c_t Q J^t`, the remainder of the fusion identity against `M` is `Σ_t c_t` times the power sums of
+the channels left out (`mtr_Qab_sub_sum_Eop`).
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -204,5 +206,61 @@ theorem mtr_Qab_mul_pow [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b : �
   refine Finset.sum_congr rfl fun i _ => ?_
   have := i.2
   exact mtr_Eop_mul_pow q hδ ha hb (by omega) (by omega) hd hq2 t
+
+/-- **The generic fusion remainder as a combination of power sums.** At generic `q`, if `Q M Q = Σ_t c_t Q J^t`, then
+for any splitting of the channels into `P` and not `P`,
+`tr (Q M) - Σ_{i ∈ P} tr (E_i M) = Σ_t c_t Σ_{i ∉ P} λ_i^t Δ_{a+b-2i}`. -/
+theorem mtr_Qab_sub_sum_Eop [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hd : ∀ j, j ≤ a + b → chebD (loopVal q) j ≠ 0) (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + 1 → (q : k) ^ (2 * j) ≠ 1)
+    (P : ℕ → Prop) [DecidablePred P] {M : Module.End k (ModelSpace k)} (hM : M ∈ CSub q (a + b - 1))
+    (c : Fin (min a b + 1) → k)
+    (hc : Qab q a b * M * Qab q a b = ∑ t, c t • (Qab q a b * junctionOp q a b ^ (t : ℕ))) :
+    mtr q (a + b) (Qab q a b * M) -
+        ∑ i ∈ (Finset.range (min a b + 1)).filter P, mtr q (a + b) (Eop q a b i * M) =
+      ∑ t, c t * ∑ i ∈ (Finset.range (min a b + 1)).filter (fun i => ¬ P i),
+        lamRec q a b i ^ (t : ℕ) * chebD (loopVal q) (a + b - 2 * i) := by
+  have hn : 1 ≤ a + b := by omega
+  have hQm := Qab_mem (k := k) q a b
+  have hQ2 := Qab_idem (k := k) q a b fun j hj => hd j (by omega)
+  have hJ := junctionOp_mem (k := k) q ha hb
+  -- `tr (Q M) = tr (Q M Q)`
+  have h1 : mtr q (a + b) (Qab q a b * M) = mtr q (a + b) (Qab q a b * M * Qab q a b) := by
+    rw [← mtr_mul_comm q hn hQm (Subalgebra.mul_mem _ hQm hM), ← mul_assoc, hQ2]
+  -- `tr (E_i M) = tr (E_i · Q M Q)`
+  have h2 : ∀ i ∈ (Finset.range (min a b + 1)).filter P,
+      mtr q (a + b) (Eop q a b i * M) = mtr q (a + b) (Eop q a b i * (Qab q a b * M * Qab q a b)) := by
+    intro i hi
+    have hi' := Finset.mem_range.mp (Finset.mem_filter.mp hi).1
+    have hE := Eop_mem (k := k) q hδ (a := a) (b := b) (i := i) (by omega) (by omega)
+    have e : Eop q a b i * (Qab q a b * M * Qab q a b) = (Eop q a b i * M) * Qab q a b := by
+      rw [← mul_assoc, ← mul_assoc, Eop_mul_Qab q a b hd]
+    rw [e, ← mtr_mul_comm q hn hQm (Subalgebra.mul_mem _ hE hM), ← mul_assoc, Qab_mul_Eop q a b hd]
+  have hpowQ : ∀ t : ℕ, mtr q (a + b) (Qab q a b * junctionOp q a b ^ t) =
+      ∑ i ∈ Finset.range (min a b + 1), lamRec q a b i ^ t * chebD (loopVal q) (a + b - 2 * i) :=
+    mtr_Qab_mul_pow q hδ ha hb hd hq2
+  have hpowE : ∀ i ∈ (Finset.range (min a b + 1)).filter P, ∀ t : ℕ,
+      mtr q (a + b) (Eop q a b i * (Qab q a b * junctionOp q a b ^ t)) =
+        lamRec q a b i ^ t * chebD (loopVal q) (a + b - 2 * i) := by
+    intro i hi t
+    have hi' := Finset.mem_range.mp (Finset.mem_filter.mp hi).1
+    rw [← mul_assoc, Eop_mul_Qab q a b hd]
+    exact mtr_Eop_mul_pow q hδ ha hb (by omega) (by omega) hd hq2 t
+  rw [h1, Finset.sum_congr rfl h2, hc]
+  have hA : mtr q (a + b) (∑ t, c t • (Qab q a b * junctionOp q a b ^ (t : ℕ))) =
+      ∑ t, c t * ∑ i ∈ Finset.range (min a b + 1), lamRec q a b i ^ (t : ℕ) * chebD (loopVal q) (a + b - 2 * i) := by
+    rw [mtr_sum']
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rw [mtr_smul, hpowQ]
+  have hB : ∀ i ∈ (Finset.range (min a b + 1)).filter P,
+      mtr q (a + b) (Eop q a b i * ∑ t, c t • (Qab q a b * junctionOp q a b ^ (t : ℕ))) =
+        ∑ t, c t * (lamRec q a b i ^ (t : ℕ) * chebD (loopVal q) (a + b - 2 * i)) := by
+    intro i hi
+    rw [Finset.mul_sum, mtr_sum']
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rw [mul_smul_comm, mtr_smul, hpowE i hi t]
+  rw [hA, Finset.sum_congr rfl hB, Finset.sum_comm, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rw [← Finset.mul_sum, ← mul_sub, ← Finset.sum_filter_add_sum_filter_not (Finset.range (min a b + 1)) P,
+    add_sub_cancel_left]
 
 end Lightlike.TemperleyLieb

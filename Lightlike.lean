@@ -2445,6 +2445,7 @@ import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
 import Lightlike.TuraevViro.FusionRootLimit
+import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
