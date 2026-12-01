@@ -124,6 +124,12 @@ is the ordinary point p = (1, 0⃗) [125]. In the null-cone picture of the compa
 conformal transformations preserve the cone form and act on the embedded points as the stated maps of V; the first
 three keep infinity, while a special conformal transformation moves the point at infinity to the finite point b [127]. The induced metric of a level set of a smooth function is defined pointwise, as the metric restricted to the kernel of the differential of the function, and it is nondegenerate wherever the normal is not null [130].
 
+A curve with timelike velocity almost everywhere, without a margin, still joins its endpoints in the timelike future [164].
+
+A limit curve through a limit point of future-inextendible causal curves is a future-inextendible causal curve [165].
+
+Causal simplicity implies stable causality [166].
+
 ## Lean References
 
 1. Lightlike/Spacetime/Curvature.lean - `IsCoordMetric`, `christoffel`, `riemann`, `ricci`,
@@ -312,6 +318,9 @@ three keep infinity, while a special conformal transformation moves the point at
 161. Lightlike/Spacetime/SpaceForms/AntiDeSitter.lean - `antiDeSitterSpace`, `adsSpaceForm`, `adsIncl`, `dι_adsIncl`, `dι_adsIncl_injective`, `exists_dι_adsIncl_eq`, `antiDeSitterSpaceMetric`, `isLorentzianForm_antiDeSitterSpaceMetric`, `antiDeSitterSpaceLorentzian`: anti-de Sitter space as the whole manifold S¹ × ℝᵐ (the quadric -|a|² + |x|² = -L² of ℝ^{2,m}) with the metric induced by the quadric, a Lorentzian metric. The universal cover ℝ × ℝᵐ is not constructed.
 162. Lightlike/Spacetime/SpaceForms/AntiDeSitterKilling.lean - `adsGen`, `adsField`, `isKillingAt_adsField`, `eq_zero_of_vanish_adsIncl`, `adsPairGen_independent`, `exists_killing_antiDeSitterSpace`: the n (n + 1) / 2 independent Killing fields of anti-de Sitter space (n = m + 1), on the quadric S¹ × ℝᵐ.
 163. Lightlike/Spacetime/SpaceForms/AntiDeSitterCurvature.lean - `hasConstantCurvature_antiDeSitterSpace`, `isMaximallySymmetric_antiDeSitterSpace`: anti-de Sitter space S¹ × ℝᵐ has constant curvature -1/L² and is maximally symmetric (on the quadric, not on its universal cover).
+164. Lightlike/Spacetime/CausalLadder/PointReach.lean - `Causal.mem_chronFuture_of_ae_timelike_lib`, `Causal.isOpen_chronFuture_aux`, `Causal.chronFuture_causalFuture_trans_of_boundaryless`, `Causal.causalFuture_chronFuture_trans_of_boundaryless`
+165. Lightlike/Spacetime/CausalLadder/LimitCurveStep.lean - `Causal.exists_inextendible_limit_curve_of_step`
+166. Lightlike/Spacetime/CausalLadder/StablyCausalSimple.lean - `Causal.isStablyCausal_of_isCausallySimple_euclid`
 
 ## References
 

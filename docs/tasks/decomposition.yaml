@@ -62,6 +62,7 @@ tasks:
     title: q-orthogonality of the quantum 6j symbols at r = 4
     file: Tasks/QU/T_QU1_P1.lean
     decl: Lightlike.TV.qOrthogonality_four
+    duplicate_of: Lightlike.TV.Refl.qOrthogonality_proved
     size: M
     difficulty: intermediate
     routes:
@@ -72,6 +73,7 @@ tasks:
     title: q-Biedenharn–Elliott identity at r = 4
     file: Tasks/QU/T_QU1_P2.lean
     decl: Lightlike.TV.qBiedenharnElliott_four
+    duplicate_of: Lightlike.TV.qBiedenharnElliott_all
     size: M
     difficulty: intermediate
     routes:
@@ -82,6 +84,7 @@ tasks:
     title: q-orthogonality of the quantum 6j symbols at r = 5
     file: Tasks/QU/T_QU1_P3.lean
     decl: Lightlike.TV.qOrthogonality_five
+    duplicate_of: Lightlike.TV.Refl.qOrthogonality_proved
     size: M
     difficulty: intermediate
     routes:
@@ -92,6 +95,7 @@ tasks:
     title: q-Biedenharn–Elliott identity at r = 5
     file: Tasks/QU/T_QU1_P4.lean
     decl: Lightlike.TV.qBiedenharnElliott_five
+    duplicate_of: Lightlike.TV.qBiedenharnElliott_all
     size: M
     difficulty: intermediate
     routes:
@@ -102,6 +106,7 @@ tasks:
     title: q-orthogonality of the quantum 6j symbols for every r ≥ 2
     file: Tasks/QU/T_QU1_P5.lean
     decl: Lightlike.TV.qOrthogonality_all
+    duplicate_of: Lightlike.TV.Refl.qOrthogonality_proved
     size: L
     difficulty: research-level
     routes:
@@ -114,6 +119,7 @@ tasks:
     title: "The generator of a strongly continuous unitary group is self-adjoint (Stone's theorem, direction 1)"
     file: Tasks/OP/T_OP1_P1.lean
     decl: Lightlike.OperatorAlgebras.stone_generator_isSelfAdjoint
+    duplicate_of: Lightlike.OperatorAlgebras.UnitaryGroup.generator_isSelfAdjoint
     size: L
     difficulty: research-level
     routes:
@@ -125,6 +131,7 @@ tasks:
     title: "Every self-adjoint operator generates a strongly continuous unitary group (Stone's theorem, direction 2)"
     file: Tasks/OP/T_OP1_P2.lean
     decl: Lightlike.OperatorAlgebras.stone_exists
+    duplicate_of: Lightlike.OperatorAlgebras.generator_stoneGroup
     size: L
     difficulty: research-level
     routes:
@@ -136,6 +143,7 @@ tasks:
     title: "A strongly continuous unitary group is determined by its generator (Stone's theorem, uniqueness)"
     file: Tasks/OP/T_OP1_P3.lean
     decl: Lightlike.OperatorAlgebras.stone_unique
+    duplicate_of: Lightlike.OperatorAlgebras.UnitaryGroup.eq_of_generator_eq
     size: L
     difficulty: research-level
     routes:
@@ -146,6 +154,7 @@ tasks:
     title: "A Fock representation of the Weyl relations exists on every complex Hilbert space"
     file: Tasks/OP/T_OP2_P1.lean
     decl: Lightlike.OperatorAlgebras.fockRep_exists
+    duplicate_of: Lightlike.OperatorAlgebras.fockRepOf
     size: L
     difficulty: research-level
     routes:
@@ -156,6 +165,7 @@ tasks:
     title: "The Fock representation is unique up to unitary equivalence"
     file: Tasks/OP/T_OP2_P2.lean
     decl: Lightlike.OperatorAlgebras.fockRep_unique
+    duplicate_of: Lightlike.OperatorAlgebras.fockUnitary_spec
     size: L
     difficulty: research-level
     routes:
@@ -166,6 +176,7 @@ tasks:
     title: "Shale's criterion: a Bogoliubov transformation is implementable in the Fock representation iff its antilinear part is Hilbert–Schmidt"
     file: Tasks/OP/T_OP2_P3.lean
     decl: Lightlike.OperatorAlgebras.shale
+    duplicate_of: Lightlike.OperatorAlgebras.shale_criterion
     size: L
     difficulty: research-level
     routes:
@@ -176,6 +187,7 @@ tasks:
     title: "Every nonzero vector of a Fock representation is cyclic for the Weyl unitaries (the Fock representation is irreducible)"
     file: Tasks/OP/T_OP2_P4.lean
     decl: Lightlike.OperatorAlgebras.fockRep_cyclic_of_ne_zero
+    duplicate_of: Lightlike.OperatorAlgebras.fockRep_cyclic
     size: L
     difficulty: research-level
     routes:
@@ -186,6 +198,7 @@ tasks:
     title: "A Bogoliubov transformation is implemented in a Fock representation iff there is a vector with Gaussian characteristic function exp(-|T f|^2/4)"
     file: Tasks/OP/T_OP2_P5.lean
     decl: Lightlike.OperatorAlgebras.implements_iff_exists_gaussian_vector
+    duplicate_of: Lightlike.OperatorAlgebras.implements_iff_gaussian_vector
     size: M
     difficulty: advanced
     routes:
@@ -196,6 +209,7 @@ tasks:
     title: "Shale's criterion, necessity: an implementable Bogoliubov transformation has Hilbert-Schmidt antilinear part"
     file: Tasks/OP/T_OP2_P6.lean
     decl: Lightlike.OperatorAlgebras.shale_necessity
+    duplicate_of: Lightlike.OperatorAlgebras.shale_necessity_of_implements
     size: L
     difficulty: research-level
     routes:
@@ -206,6 +220,7 @@ tasks:
     title: "Shale's criterion, sufficiency: a Bogoliubov transformation with Hilbert-Schmidt antilinear part is implementable"
     file: Tasks/OP/T_OP2_P7.lean
     decl: Lightlike.OperatorAlgebras.shale_sufficiency
+    duplicate_of: Lightlike.OperatorAlgebras.shale_sufficiency_of_hilbertSchmidt
     size: L
     difficulty: research-level
     routes:
@@ -216,6 +231,7 @@ tasks:
     title: "The C_c^∞ functions are a core of the generator of the translation group on L²(ℝ)"
     file: Tasks/OP/T_OP1_P4.lean
     decl: Lightlike.OperatorAlgebras.translationGroup_core
+    duplicate_of: Lightlike.OperatorAlgebras.translationGroup_core_smooth
     size: M
     difficulty: research-level
     routes:
@@ -227,6 +243,7 @@ tasks:
     title: "On L²[0,1], -i d/dx without boundary conditions has deficiency indices (1,1)"
     file: Tasks/OP/T_OP1_P5.lean
     decl: Lightlike.OperatorAlgebras.momentumMin_deficiency
+    duplicate_of: Lightlike.OperatorAlgebras.deficiency_indices_momentumMin
     size: M
     difficulty: intermediate
     routes:
@@ -238,6 +255,7 @@ tasks:
     title: "On L²(0,1), the closure of -i d/dx on C² functions supported inside (0,1) equals its closure on C_c^∞(0,1)"
     file: Tasks/OP/T_OP1_P6.lean
     decl: Lightlike.OperatorAlgebras.momentumGraph_closure_eq
+    duplicate_of: Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq
     size: M
     difficulty: intermediate
     routes:
@@ -249,6 +267,7 @@ tasks:
     title: "A logarithmic Tauberian theorem of Ingham type: if β log L(β) → a > 0 then log ρ[0, X] / (2 √(a X)) → 1"
     file: Tasks/SP/T_SP3_P1.lean
     decl: Lightlike.Tauberian.ingham_logarithmic
+    duplicate_of: Lightlike.Tauberian.ingham_log
     size: M
     difficulty: intermediate
     routes:
@@ -259,6 +278,7 @@ tasks:
     title: "The Hille–Yosida generation theorem for contraction semigroups on a Banach space"
     file: Tasks/OP/T_OP1_P7.lean
     decl: Lightlike.OperatorAlgebras.hilleYosida_contraction_generation
+    duplicate_of: Lightlike.OperatorAlgebras.hille_yosida_generation
     size: L
     difficulty: intermediate
     routes:
@@ -270,6 +290,7 @@ tasks:
     title: "The spectral theorem for unbounded self-adjoint operators: a unique projection-valued measure with A equal to the spectral integral of the identity"
     file: Tasks/OP/T_OP1_P8.lean
     decl: Lightlike.OperatorAlgebras.spectral_theorem
+    duplicate_of: Lightlike.OperatorAlgebras.Spectral.Unbounded.existsUnique_spectralMeasure_unbounded
     size: XL
     difficulty: research-level
     routes:
@@ -321,6 +342,7 @@ tasks:
     title: "Timelike futures are causal futures: I⁺(x) ⊆ J⁺(x)"
     file: Tasks/GE2/T_GE2_P1.lean
     decl: Lightlike.Causal.chronFuture_subset_causalFuture
+    duplicate_of: Lightlike.Causal.chron_subset_causal
     size: S
     difficulty: intermediate
     routes:
@@ -331,6 +353,7 @@ tasks:
     title: "A point is in its own causal future: x ∈ J⁺(x)"
     file: Tasks/GE2/T_GE2_P2.lean
     decl: Lightlike.Causal.mem_causalFuture_self
+    duplicate_of: Lightlike.Causal.self_mem_causalFuture
     size: S
     difficulty: intermediate
     routes:
@@ -341,6 +364,7 @@ tasks:
     title: "The causal future is transitive: y ∈ J⁺(x), z ∈ J⁺(y) imply z ∈ J⁺(x)"
     file: Tasks/GE2/T_GE2_P3.lean
     decl: Lightlike.Causal.causalFuture_trans
+    duplicate_of: Lightlike.Causal.causal_trans
     size: M
     difficulty: intermediate
     routes:
@@ -351,6 +375,7 @@ tasks:
     title: "The chronological future is transitive: y ∈ I⁺(x), z ∈ I⁺(y) imply z ∈ I⁺(x)"
     file: Tasks/GE2/T_GE2_P4.lean
     decl: Lightlike.Causal.chronFuture_trans
+    duplicate_of: Lightlike.Causal.chron_trans
     size: M
     difficulty: intermediate
     routes:
@@ -381,6 +406,7 @@ tasks:
     title: The chronological future is open
     file: Tasks/GE2/T_GE2_P7.lean
     decl: Lightlike.Causal.isOpen_chronFuture
+    duplicate_of: Lightlike.Causal.isOpen_chronFuture_aux
     size: L
     difficulty: research-level
     routes:
@@ -391,6 +417,7 @@ tasks:
     title: Causality implies chronology
     file: Tasks/GE2/T_GE2_P8.lean
     decl: Lightlike.Causal.isChronological_of_isCausal
+    duplicate_of: Lightlike.Causal.chronological_of_causal
     size: M
     difficulty: intermediate
     routes:
@@ -401,6 +428,7 @@ tasks:
     title: Strong causality implies causality
     file: Tasks/GE2/T_GE2_P9.lean
     decl: Lightlike.Causal.isCausal_of_isStronglyCausal
+    duplicate_of: Lightlike.Causal.causal_of_stronglyCausal
     size: M
     difficulty: intermediate
     routes:
@@ -411,6 +439,7 @@ tasks:
     title: Stable causality implies strong causality
     file: Tasks/GE2/T_GE2_P10.lean
     decl: Lightlike.Causal.isStronglyCausal_of_isStablyCausal
+    duplicate_of: Lightlike.Causal.isStronglyCausal_of_isStablyCausal_aux
     size: L
     difficulty: research-level
     routes:
@@ -421,6 +450,7 @@ tasks:
     title: Causal simplicity implies stable causality
     file: Tasks/GE2/T_GE2_P11.lean
     decl: Lightlike.Causal.isStablyCausal_of_isCausallySimple
+    duplicate_of: Lightlike.Causal.isStablyCausal_of_isCausallySimple_euclid
     size: L
     difficulty: research-level
     routes:
@@ -431,6 +461,7 @@ tasks:
     title: Global hyperbolicity implies causal simplicity
     file: Tasks/GE2/T_GE2_P12.lean
     decl: Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic
+    duplicate_of: Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic_boundaryless
     size: L
     difficulty: research-level
     routes:
@@ -441,6 +472,7 @@ tasks:
     title: A Cauchy surface is achronal
     file: Tasks/GE2/T_GE2_P13.lean
     decl: Lightlike.Causal.IsCauchySurface.isAchronal
+    duplicate_of: Lightlike.Causal.IsCauchySurface.isAchronal_of_boundaryless
     size: M
     difficulty: intermediate
     routes:
@@ -451,6 +483,7 @@ tasks:
     title: The causal future in Minkowski space is the closed light cone
     file: Tasks/GE2/T_GE2_P14.lean
     decl: Lightlike.Causal.minkowski_causalFuture
+    duplicate_of: Lightlike.Causal.minkowski_causalFuture_eq
     size: L
     difficulty: intermediate
     routes:
@@ -461,6 +494,7 @@ tasks:
     title: Minkowski space is globally hyperbolic
     file: Tasks/GE2/T_GE2_P15.lean
     decl: Lightlike.Causal.minkowski_isGloballyHyperbolic
+    duplicate_of: Lightlike.Causal.minkowski_globallyHyperbolic
     size: L
     difficulty: intermediate
     routes:
@@ -471,6 +505,7 @@ tasks:
     title: The slice t = 0 is a Cauchy surface of Minkowski space
     file: Tasks/GE2/T_GE2_P16.lean
     decl: Lightlike.Causal.minkowski_isCauchySurface
+    duplicate_of: Lightlike.Causal.minkowski_slice_isCauchySurface
     size: L
     difficulty: intermediate
     routes:
@@ -481,6 +516,7 @@ tasks:
     title: A continuous time orientation can be replaced by a smooth one
     file: Tasks/GE2/T_GE2_P17.lean
     decl: Lightlike.Causal.exists_smooth_timeOrientation
+    duplicate_of: Lightlike.Causal.exists_smooth_field
     size: L
     difficulty: research-level
     routes:
@@ -502,6 +538,7 @@ tasks:
     title: A curve with timelike velocity almost everywhere, without a margin, still joins its endpoints in the timelike future
     file: Tasks/GE2/T_GE2_P19.lean
     decl: Lightlike.Causal.mem_chronFuture_of_ae_timelike
+    duplicate_of: Lightlike.Causal.mem_chronFuture_of_ae_timelike_lib
     size: L
     difficulty: research-level
     routes:
@@ -512,6 +549,7 @@ tasks:
     title: A limit curve through a limit point of future-inextendible causal curves is a future-inextendible causal curve
     file: Tasks/GE2/T_GE2_P20.lean
     decl: Lightlike.Causal.exists_inextendible_limit_curve
+    duplicate_of: Lightlike.Causal.exists_inextendible_limit_curve_of_step
     size: L
     difficulty: research-level
     routes:
@@ -522,6 +560,7 @@ tasks:
     title: "The Myrheim–Meyer relation probability in every dimension"
     file: Tasks/CS2/T_CS2_P1.lean
     decl: Lightlike.CausalSets.myrheimMeyer
+    duplicate_of: Lightlike.CausalSets.myrheimMeyer_eq
     size: L
     difficulty: research-level
     routes:
@@ -532,6 +571,7 @@ tasks:
     title: "The Myrheim–Meyer relation probability in four dimensions is 1/20"
     file: Tasks/CS2/T_CS2_P2.lean
     decl: Lightlike.CausalSets.relProb_three
+    duplicate_of: Lightlike.CausalSets.relProb_three_eq
     size: M
     difficulty: advanced
     routes:
@@ -542,6 +582,7 @@ tasks:
     title: "A rectangle instead of the diamond gives a different relation probability"
     file: Tasks/CS2/T_CS2_P3.lean
     decl: Lightlike.CausalSets.rectangle_relProb
+    duplicate_of: Lightlike.CausalSets.rectangle_relProb_eq
     size: M
     difficulty: intermediate
     routes:
@@ -564,6 +605,7 @@ tasks:
     title: "The bracket of a smeared momentum constraint with a smeared Hamiltonian constraint is a smeared Hamiltonian constraint"
     file: Tasks/CA/T_CA1_P1.lean
     decl: Lightlike.Canonical.bracket_momentum_hamiltonian
+    duplicate_of: Lightlike.Canonical.admBracket_momentum_hamiltonian
     size: L
     difficulty: research-level
     routes:
@@ -575,6 +617,7 @@ tasks:
     title: "The bracket of two smeared Hamiltonian constraints is a smeared momentum constraint with the structure function h^{ij}"
     file: Tasks/CA/T_CA1_P2.lean
     decl: Lightlike.Canonical.bracket_hamiltonian_hamiltonian
+    duplicate_of: Lightlike.Canonical.bracket_hamiltonian_hamiltonian_of_smooth
     size: L
     difficulty: research-level
     routes:
@@ -586,6 +629,7 @@ tasks:
     title: "The Lie-derivative form of the smeared momentum constraint equals the ADM form with the covariant divergence of the momentum"
     file: Tasks/CA/T_CA1_P3.lean
     decl: Lightlike.Canonical.momentumConstraint_eq_adm
+    duplicate_of: Lightlike.Canonical.momentumConstraint_eq_adm_of_smooth
     size: M
     difficulty: intermediate
     routes:
@@ -628,6 +672,7 @@ tasks:
     title: "On a single global chart the constraints on a hypersurface are the constraints of the chart"
     file: Tasks/CA/T_CA1_P7.lean
     decl: Lightlike.Canonical.constraintM_bridge
+    duplicate_of: Lightlike.Canonical.constraintM_bridge_global
     size: M
     difficulty: intermediate
     routes:
@@ -653,6 +698,7 @@ tasks:
     title: "The dual of the compact operators is the trace class: every continuous functional on the compact operators is a trace pairing with a unique trace-class operator of the same norm"
     file: Tasks/OP/T_OP6_P1.lean
     decl: Lightlike.OperatorAlgebras.TraceClass.compact_dual_eq_traceClass
+    duplicate_of: Lightlike.OperatorAlgebras.compact_dual_eq_traceClass_proof
     size: L
     difficulty: advanced
     routes:

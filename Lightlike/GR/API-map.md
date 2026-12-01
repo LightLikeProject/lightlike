@@ -19,7 +19,10 @@ The exterior Schwarzschild metric of mass `M > 0`, in Schwarzschild coordinates 
 `a` [54]; its line element and determinant are those of Visser {5}. For `0 < M` and `a² ≤ M²` the outer
 horizon is `r₊ = M + √(M² − a²)`, the surface gravity (defined as `Δ'(r₊)/(2(r₊² + a²))`) is
 `√(M² − a²)/(2 M r₊)`, and the Killing field `∂_t + Ω_H ∂_φ`, `Ω_H = a/(2 M r₊)`, has vanishing norm on
-`r = r₊` [55]; its norm factors as `(r − r₊)` times an explicit quotient [56]. That `r = r₊` is a Killing
+`r = r₊` [55]; its norm factors as `(r − r₊)` times an explicit quotient [56]. The component `g_tt = -(Δ - a² sin²θ)/ρ²`, which equals `a² sin²θ/ρ² ≥ 0` where `Δ = 0`; at
+`M = 0` the metric is flat space in ellipsoidal coordinates; the irreducible mass satisfies
+`M_irr² = A/(16π) = (M² + √(M⁴ - (Ma)²))/2`, and for extreme Kerr the energy `M - M_irr = (1 - 1/√2) M`, about
+29 % of `M`, is extractable {3} [55]. That `r = r₊` is a Killing
 horizon, and the equation `∇_χ χ = κ χ`, are not formalized. De Sitter and other exact solutions are
 not yet formalized. [TODO]
 
@@ -253,7 +256,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `HeatKernel.abs_tsum_shift_sub_le`, `HeatKernel.gaussTail`
 53. Lightlike/GR/Kerr.lean - `kerrMetric`, `kerrU`, `isCoordMetric_kerr`
 54. Lightlike/GR/KerrRicci.lean - `kerr_isVacuumSolution`
-55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`
+55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerrMetric_tt_eq`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
 56. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravity.lean - `kerrChiNorm_eq`
 57. Lightlike/Geometry/HeatKernel/Unique.lean - `HeatKernel.HasHeatExpansionTo.coeff_unique`,
     `HeatKernel.HasHeatExpansion.coeff_unique`

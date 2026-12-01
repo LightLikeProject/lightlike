@@ -13,6 +13,8 @@
 # - `source` is `{refs: [{ref, location, check}]}` with keys of docs/tasks/sources.yaml and a
 #   location verified by `scripts/sources.py verify`, or the label `structural` or `exploratory`
 #   (checked by `scripts/sources.py check`).
+# - `contributor` (optional) is the GitHub user name of an outside contributor whose pull request
+#   proved the result (a proof task promoted into the library, scripts/promote_tasks.py).
 # - `review` is `kernel-checked` or `human-reviewed` (with `review_ref`: the issue where an
 #   expert left the review).
 # docs/RESULTS.md is generated from this file: `python3 scripts/api_map.py generate`.

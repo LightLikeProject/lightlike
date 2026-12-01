@@ -208,3 +208,36 @@ theorem mem_chronFuture_of_ae_timelike_lib [BoundarylessManifold I M] {γ : ℝ 
     (hcausal a ⟨le_rfl, hab.le⟩ σ hσI hσo.1.le) h5
 
 end Lightlike.Causal
+
+section
+
+open Bundle Manifold Set
+open scoped Manifold ContDiff
+
+namespace Lightlike.Causal
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
+  {n : ℕ} {g : LorentzianMetric I M n} (T : TimeOrientation g)
+
+/-- **Push-up, first form: y ∈ I⁺(x), z ∈ J⁺(y) imply z ∈ I⁺(x).**
+
+On a manifold without boundary, as in Hawking–Ellis, where space-time has no boundary: the openness
+of `I⁺` (`isOpen_chronFuture_aux`) discharges the hypothesis of `chronFuture_causalFuture_trans_of_isOpen`. -/
+theorem chronFuture_causalFuture_trans_of_boundaryless {x y z : M} (hxy : y ∈ chronFuture T x)
+    (hyz : z ∈ causalFuture T y) : z ∈ chronFuture T x :=
+  chronFuture_causalFuture_trans_of_isOpen T (isOpen_chronFuture_aux T) hxy hyz
+
+/-- **Push-up, second form: y ∈ J⁺(x), z ∈ I⁺(y) imply z ∈ I⁺(x).**
+
+On a manifold without boundary, as in Hawking–Ellis, where space-time has no boundary: the openness
+of `I⁻`, the chronological future of the reversed time orientation (`isOpen_chronFuture_aux`),
+discharges the hypothesis of `causalFuture_chronFuture_trans_of_isOpen`. -/
+theorem causalFuture_chronFuture_trans_of_boundaryless {x y z : M} (hxy : y ∈ causalFuture T x)
+    (hyz : z ∈ chronFuture T y) : z ∈ chronFuture T x :=
+  causalFuture_chronFuture_trans_of_isOpen T (isOpen_chronFuture_aux T.neg) hxy hyz
+
+end Lightlike.Causal
+
+end

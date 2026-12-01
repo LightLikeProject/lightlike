@@ -1,0 +1,266 @@
+- id: LL-XXXX-a
+  title: "A curve with timelike velocity almost everywhere, without a margin, still joins its endpoints in the timelike future"
+  area: Spacetime
+  file: Lightlike/Spacetime/CausalLadder/PointReach.lean
+  decls: [Lightlike.Causal.mem_chronFuture_of_ae_timelike_lib]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "A limit curve through a limit point of future-inextendible causal curves is a future-inextendible causal curve"
+  area: Spacetime
+  file: Lightlike/Spacetime/CausalLadder/LimitCurveStep.lean
+  decls: [Lightlike.Causal.exists_inextendible_limit_curve_of_step]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-c
+  title: "The Hille–Yosida generation theorem for contraction semigroups on a Banach space"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/Semigroup/Generation.lean
+  decls: [Lightlike.OperatorAlgebras.hille_yosida_generation]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
+      - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
+      - {ref: moretti-2016, location: "Theorem 142", check: "Stone"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-d
+  title: "The spectral theorem for unbounded self-adjoint operators: a unique projection-valued measure with A equal to the spectral integral of the identity"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/Spectral/Unbounded/Cayley.lean
+  decls: [Lightlike.OperatorAlgebras.Spectral.Unbounded.existsUnique_spectralMeasure_unbounded]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
+      - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
+      - {ref: moretti-2016, location: "Theorem 142", check: "Stone"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-e
+  title: "Every nonzero vector of a Fock representation is cyclic for the Weyl unitaries (the Fock representation is irreducible)"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/FockIrreducible.lean
+  decls: [Lightlike.OperatorAlgebras.fockRep_cyclic]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-f
+  title: "A Bogoliubov transformation is implemented in a Fock representation iff there is a vector with Gaussian characteristic function exp(-|T f|^2/4)"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/FockReduction.lean
+  decls: [Lightlike.OperatorAlgebras.implements_iff_gaussian_vector]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-g
+  title: "A logarithmic Tauberian theorem of Ingham type: if β log L(β) → a > 0 then log ρ[0, X] / (2 √(a X)) → 1"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/Tauberian/Ingham.lean
+  decls: [Lightlike.Tauberian.ingham_log]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: mukhametzhanov-zhiboedov-2019, location: "eq. (1.8)", check: "Ingham"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-h
+  title: "On a single global chart the constraints on a hypersurface are the constraints of the chart"
+  area: Canonical
+  file: Lightlike/Canonical/HypersurfaceBridge.lean
+  decls: [Lightlike.Canonical.constraintM_bridge_global]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: adm-1962, location: "Section 4", check: "constraint"}
+      - {ref: thiemann-2007, location: "Chapter: Classical Hamiltonian formulation of General Relativity|10.1017/CBO9780511755682.005"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-i
+  title: "The Myrheim–Meyer relation probability in every dimension"
+  area: CausalSets
+  file: Lightlike/CausalSets/MyrheimGen.lean
+  decls: [Lightlike.CausalSets.myrheimMeyer_eq]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-j
+  title: "The Myrheim–Meyer relation probability in four dimensions is 1/20"
+  area: CausalSets
+  file: Lightlike/CausalSets/Myrheim4D.lean
+  decls: [Lightlike.CausalSets.relProb_three_eq]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-k
+  title: "A rectangle instead of the diamond gives a different relation probability"
+  area: CausalSets
+  file: Lightlike/CausalSets/Rectangle.lean
+  decls: [Lightlike.CausalSets.rectangle_relProb_eq]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-l
+  title: "The chronological future is open"
+  area: Spacetime
+  file: Lightlike/Spacetime/CausalLadder/PointReach.lean
+  decls: [Lightlike.Causal.isOpen_chronFuture_aux]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-m
+  title: "Causal simplicity implies stable causality"
+  area: Spacetime
+  file: Lightlike/Spacetime/CausalLadder/StablyCausalSimple.lean
+  decls: [Lightlike.Causal.isStablyCausal_of_isCausallySimple_euclid]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+  review: kernel-checked
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-n
+  title: "The Kerr metric component g_tt = -(Δ - a² sin²θ)/ρ² (Carroll (7.125))"
+  area: GR
+  file: Lightlike/GR/KerrHorizon.lean
+  decls: [Lightlike.kerrMetric_tt_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (7.125)", check: "Killing"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-o
+  title: "g_tt = a² sin²θ/ρ² ≥ 0 where Δ = 0 (Carroll (7.126))"
+  area: GR
+  file: Lightlike/GR/KerrHorizon.lean
+  decls: [Lightlike.kerrMetric_tt_of_kerrD_eq_zero]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (7.126)", check: "Killing"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-p
+  title: "The Kerr metric at M = 0 is flat space in ellipsoidal coordinates, diagonal form (Carroll (7.117))"
+  area: GR
+  file: Lightlike/GR/KerrHorizon.lean
+  decls: [Lightlike.kerrMetric_zero_mass]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (7.117)", check: "ellipsoidal"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-q
+  title: "The irreducible mass of a Kerr black hole: A/(16π) = (M² + √(M⁴ - (Ma)²))/2 (Carroll (7.148), (7.149))"
+  area: GR
+  file: Lightlike/GR/KerrHorizon.lean
+  decls: [Lightlike.kerr_irreducibleMass_sq_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (7.149)", check: "irreducible mass"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-r
+  title: "Extreme Kerr: M - M_irr = (1 - 1/√2) M, about 29 % of M (Carroll (7.149), (7.152))"
+  area: GR
+  file: Lightlike/GR/KerrHorizon.lean
+  decls: [Lightlike.kerr_extremal_extractable_energy]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (7.149)", check: "irreducible mass"}
+      - {ref: carroll-1997, location: "eq. (7.152)", check: "irreducible"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-s
+  title: "Push-up, first form: y ∈ I⁺(x), z ∈ J⁺(y) imply z ∈ I⁺(x)"
+  area: Spacetime
+  file: Lightlike/Spacetime/CausalLadder/PointReach.lean
+  decls: [Lightlike.Causal.chronFuture_causalFuture_trans_of_boundaryless]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-XXXX-t
+  title: "Push-up, second form: y ∈ J⁺(x), z ∈ I⁺(y) imply z ∈ I⁺(x)"
+  area: Spacetime
+  file: Lightlike/Spacetime/CausalLadder/PointReach.lean
+  decls: [Lightlike.Causal.causalFuture_chronFuture_trans_of_boundaryless]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
