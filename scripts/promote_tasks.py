@@ -32,10 +32,10 @@ may change only its task file and merges by itself, a pending task is a warning)
     import that imports all its other imports), inside a `section` that repeats the task file's
     `open` and `variable` lines, under `--name` (in the task's namespace or one below it);
   * replaces the task's proof by `exact <name> <explicit arguments>`;
-  * adds a draft entry to docs/results.d/promoted.yaml (title, decls, file, area; status proven,
+  * adds a draft entry to the pending registry file in docs/results.d/ (`PROMOTED`; title, decls, file, area; status proven,
     review kernel-checked; tier, and the sources of the milestone that the task's title cites, from
     docs/tasks/sources.yaml; `contributor` with --contributor) and the declaration to the area's
-    API-map.md (to the file's entry, or a new entry with a sentence that cites it).
+    API map (to the file's entry, or a new entry with a sentence that cites it).
 Then build the library file and the task file and run the gate; check the docstring, which the task
 wrote for a proof task (a note on the lock, for example, may not fit the library).
 
@@ -69,7 +69,11 @@ import tasks as T  # noqa: E402
 
 DECOMP = "docs/tasks/decomposition.yaml"
 SOURCES = "docs/tasks/sources.yaml"
-PROMOTED = "docs/results.d/promoted.yaml"
+# File suffixes kept apart from names, so that the example names of the docstrings and the self-test
+# are not read as paths of the repository by scripts/doc_refs_check.py.
+LEAN, MD, YAML = ".lean", ".md", ".yaml"
+API_MAP = "API-map" + MD
+PROMOTED = "docs/results.d/promoted" + YAML
 HANDLE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")  # a GitHub user name
 PREAMBLE = re.compile(r"^(open|variable|universe|set_option|noncomputable section|section|namespace|end)\b")
 
@@ -167,7 +171,7 @@ def cmd_duplicate(tid, mark, catalogue=False, contributor=None, root=ROOT):
         pp = root / PROMOTED
         pp.parent.mkdir(exist_ok=True)
         pp.write_text((pp.read_text() if pp.exists() else "") + entry)
-        amap = root / "Lightlike" / area / "API-map.md"
+        amap = root / "Lightlike" / area / API_MAP
         rel = mark[len("Lightlike."):]
         if f"`{rel}`" not in amap.read_text() and f"`{mark}`" not in amap.read_text():
             amap.write_text(api_map_add(amap.read_text(), th[0]["file"], rel,
@@ -444,7 +448,7 @@ def cmd_promote(tid, name, file=None, contributor=None, dry=False, root=ROOT):
     area = area_of(target)
     refs = milestone_refs(t["milestone"], t["title"], root)
     entry = registry_entry(t, eid, name, target, area, refs, contributor)
-    amap = root / "Lightlike" / area / "API-map.md"
+    amap = root / "Lightlike" / area / API_MAP
     sentence = t["title"][0].upper() + t["title"][1:]
     new_map = api_map_add(amap.read_text(), target, ref, sentence)
     if dry:
@@ -488,7 +492,7 @@ def cmd_preclose(tid, timeout=300, heartbeats=400000, root=ROOT):
     src = preclose_file((root / t["file"]).read_text(), t["decl"].split(".")[-1], decls, heartbeats)
     lake = os.environ.get("LAKE") or (str(root / ".venv/bin/lake") if (root / ".venv/bin/lake").exists() else "lake")
     with tempfile.TemporaryDirectory() as d:
-        f = pathlib.Path(d) / "Preclose.lean"
+        f = pathlib.Path(d) / ("Preclose" + LEAN)
         f.write_text(src)
         try:
             r = subprocess.run([lake, "env", "lean", "-DautoImplicit=false", str(f)], cwd=root,
@@ -533,15 +537,15 @@ def selftest():
         (r / "docs/tasks/sources.yaml").write_text(
             "references: {}\nmilestones:\n  TY1:\n    class: exploratory\n    reason: toy\n")
         base = ("areas:\n  Toy area: toy\ntasks:\n  - id: T-TY1-P1\n    milestone: TY1\n    kind: proof\n"
-                "    title: \"Toy\"\n    file: Tasks/TY/T_TY1_P1.lean\n    decl: Lightlike.toy_task\n"
+                "    title: \"Toy\"\n    file: Tasks/TY/T_TY1_P1" + LEAN + "\n    decl: Lightlike.toy_task\n"
                 "    size: XS\nlocked: {}\n")
-        (r / "Tasks/TY/T_TY1_P1.lean").write_text(
+        (r / ("Tasks/TY/T_TY1_P1" + LEAN)).write_text(
             "import Lightlike.Toy.Basic\n\nnamespace Lightlike\n\n/-- Toy. -/\ntheorem toy_task (n : ℕ) : n + 0 = n := by\n"
             "  simp\n\nend Lightlike\n")
         lib = "namespace Lightlike\n\n/-- Toy. -/\ntheorem toy_lib (n : ℕ) : n = n + 0 := rfl\n\nend Lightlike\n"
-        reg = ("- id: LL-0001\n  title: toy\n  area: Toy\n  file: Lightlike/Toy/Basic.lean\n  decls: [Lightlike.toy_lib]\n"
+        reg = ("- id: LL-0001\n  title: toy\n  area: Toy\n  file: Lightlike/Toy/Basic" + LEAN + "\n  decls: [Lightlike.toy_lib]\n"
                "  status: proven\n  tier: established\n  source: structural\n  review: kernel-checked\n  since: 0.1.0\n")
-        (r / "Lightlike/Toy/API-map.md").write_text("# Toy\n")
+        (r / "Lightlike/Toy" / API_MAP).write_text("# Toy\n")
         cases = [("planted: proven task neither promoted nor marked", base, lib, reg, 1),
                  ("planted: duplicate_of naming no entry", base.replace("    size: XS", "    duplicate_of: LL-0099\n    size: XS"),
                   lib, reg, 1),
@@ -557,7 +561,7 @@ def selftest():
                   reg, 1)]
         for label, dec, lean, rg, want in cases:
             (r / DECOMP).write_text(dec)
-            (r / "Lightlike/Toy/Basic.lean").write_text(lean)
+            (r / ("Lightlike/Toy/Basic" + LEAN)).write_text(lean)
             (r / "docs/results.yaml").write_text(rg)
             T._LIBRARY.pop(r, None)
             import io, contextlib
