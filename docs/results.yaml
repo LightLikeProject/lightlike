@@ -8144,3 +8144,72 @@
   review: kernel-checked
   note: "For Φ g (ρ) = √(ρ tanh πρ)/(2π) · ĝ(ρ/2π) and a Schwartz function g: Φ(g⁽ʲ⁾)(ρ) = (iρ)ʲ Φ g (ρ) (phi_dS) and ∫_0^∞ (1 + ρ²)ᴺ |Φ g|² ≤ Σ_{j ≤ N} (N choose j)(‖g⁽ʲ⁾‖² + ‖g⁽ʲ⁺¹⁾‖²) (integral_weight_phi_le). An even Schwartz function h is approximated by the even compactly supported cutoffs χ(t/R) h(t) with Σ_{j ≤ M} ‖(h − g)⁽ʲ⁾‖² ≤ δ (exists_cutoff_approx_iter). Standard facts on the Fourier transform of derivatives and on cutoffs; comparison with the source: pending."
   since: unreleased
+- id: LL-0634
+  title: The quantum 15j symbol at q = e^{iπ/r} is defined as a sum over one spin of five quantum 6j symbols weighted by a quantum dimension; with all spins zero it is 1
+  area: TuraevViro
+  file: Lightlike/TuraevViro/QFifteenJ.lean
+  decls: [Lightlike.TV.qFifteenJ, Lightlike.TV.qFifteenJ_zero]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "qFifteenJ r a b c (doubled spins) is the sign (-1)^((Σ a + b + c)/2) times the sum over x ≤ a₀ + b₀ of the quantum dimension [x + 1] times five quantum 6j symbols qSixJ at q = e^{iπ/r}. qFifteenJ_zero: for r ≥ 2 the all-zero symbol is 1. The definition is QU2's piece p2; the value at zero is the only theorem about it, hence kind elementary. Comparison pending: the closure convention and the sum range were not compared with Crane–Kauffman–Yetter (cky-1997), as the docstring of the file says."
+  since: unreleased
+- id: LL-0635
+  title: The Crane–Yetter state sum of a 4-complex at q = e^{iπ/r} is defined; the zero colouring has weight 1 for every orientation, and the vertex of the reversed orientation is the complex conjugate
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetter.lean
+  decls: [Lightlike.TV.craneYetter, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetterWeight_zero, Lightlike.TV.cyVertexAt_neg]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "craneYetter r K o sums craneYetterWeight over the colourings of the triangles and tetrahedra of a Complex4 K: the signed quantum dimensions tlDelta of the triangles, the tetrahedron weights cyTetWeight (theta-graph factors), the braided vertex cyVertexAt of every 4-simplex with orientation o, and a power of N = cyN r = r/(2 sin²(π/r)). craneYetterWeight_zero (r ≥ 2): the zero colouring has weight 1 on every complex and orientation. cyVertexAt_neg: the vertex of orientation -1 is the complex conjugate of that of orientation 1. This is QU2's piece p1; the closed form of the vertex is checked numerically only. Comparison pending: the vertex was not compared with Fig. 23 of Crane–Kauffman–Yetter (cky-1997) at that location for this entry."
+  since: unreleased
+- id: LL-0636
+  title: "The ω-loop of the Crane–Yetter sum kills every colour but 0: Σ_i Δ_i (−1)^{i+j} [(i+1)(j+1)] = N δ_{j0}, and Σ_i Δ_i² = N, at q = e^{iπ/r}"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterDims.lean
+  decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For r ≥ 2 and a colour j ≤ r - 2, the sum over i ≤ r - 2 of tlDelta r i times the Hopf-link value (-1)^{i+j} [(i+1)(j+1)] is cyN r if j = 0 and 0 otherwise (sum_tlDelta_hopf, the encircling lemma), and Σ_{i ≤ r-2} tlDelta r i ² = cyN r (sum_tlDelta_sq, the total quantum dimension). These are the identities behind the powers of N in the 2-4 and 1-5 moves. Comparison pending: no source was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0637
+  title: The Crane–Yetter state sum is invariant under each 4D Pachner move once the local sums of the star agree, with the powers of N the move changes
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterMoves.lean
+  decls: [Lightlike.TV.craneYetter_eq_outer_sum, Lightlike.TV.craneYetter_move_of_local, Lightlike.TV.craneYetter_move33_of_local, Lightlike.TV.craneYetter_move24_of_local, Lightlike.TV.craneYetter_move15_of_local, Lightlike.TV.craneYetter_move_of_locals]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For a move IsMove K σ τ and orientations that agree away from the star, the state sum is the sum over the outer colourings of the outer weight times the local sum cyLocal of the star (craneYetter_eq_outer_sum). An identity of the local sums for every outer colouring gives craneYetter (move K h) o' = craneYetter K o: equal local sums for the 3-3 move, L' = N L for 2-4, N⁴ L' = L for 1-5, and 4-2 and 5-1 from the inverse move (craneYetter_move_of_locals). The local identities are hypotheses of these theorems, so this is a reduction, not the invariance of QU2's main theorem m1. Comparison pending: no source was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0638
+  title: At r = 3 with colours 0 and 1, the weight of a Crane–Yetter colouring is an integer times a power of q^{1/2}
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterThreeWeight.lean
+  decls: [Lightlike.TV.craneYetterWeight_three]
+  status: proven
+  tier: established
+  kind: supporting
+  source: pending
+  review: kernel-checked
+  note: "For every Complex4 K, orientation o and colouring col with values in {0, 1}, craneYetterWeight 3 K o col is the integer (Π_triangles (-1)^col) (Π_tetrahedra tetEps3) (Π_4-simplices vertexEps3) times qHalf 3 to the sum of the vertex exponents vertexExp3 (craneYetterWeight_three). A supporting lemma for the value on S⁴ (LL-0639). Comparison pending: no source was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0639
+  title: The Crane–Yetter state sum of the boundary of the 5-simplex (a triangulated S⁴) at r = 3 is 2 = N
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterSphereSum.lean
+  decls: [Lightlike.TV.craneYetter_sphere_three]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "craneYetter 3 sphere6 (relSign univ) = 2, for sphere6 the boundary of the 5-simplex on Fin 6 with the orientation relSign univ. The sum over the 2³⁵ colourings of triangles and tetrahedra by {0, 1} reduces to the 1024 cone colourings, each of weight 1, and N^{n₀ - n₁} = 2⁻⁹ with N = cyN 3 = 2. One level and one triangulation: this is not QU2's trust check t1, which asks for the known values on S⁴ and CP² (CP² is not triangulated in the library). Comparison pending: the value was not compared with the normalisation of Crane–Kauffman–Yetter (cky-1997) at a cited location."
+  since: unreleased
