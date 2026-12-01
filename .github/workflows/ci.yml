@@ -195,6 +195,23 @@ jobs:
           python3 -I scripts/promote_tasks.py --selftest
           python3 -I scripts/promote_tasks.py check
 
+      # A pull request that changes Lean files under Lightlike/ names what it reuses: a line
+      # `Reuses: ...` or `Reuses: none (searched: <terms>)` (AGENTS.md, Pull requests). Fails a pull
+      # request from a branch of this repository without it; a proof-task pull request is exempt, one
+      # from a fork only warned. Also warns on a new definition with the name or signature of an
+      # existing one. CI-only: it reads the pull request's body, which the local gate does not have.
+      - name: A Lean pull request names what it reuses [ci-only]
+        if: github.event_name == 'pull_request'
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          python3 -I scripts/reuse_check.py --selftest
+          printf '%s\n' "$BODY" > "$RUNNER_TEMP/body.txt"
+          outside=()
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then outside=(--outside); fi
+          python3 -I scripts/reuse_check.py --base HEAD^1 --head HEAD --body-file "$RUNNER_TEMP/body.txt" "${outside[@]}"
+
       - name: Self-test of the checks (each fails on a planted bad case) [advisory]
         continue-on-error: true
         run: python3 -I scripts/tooling_selftest.py
