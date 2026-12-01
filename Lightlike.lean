@@ -2450,6 +2450,8 @@ import Lightlike.TuraevViro.CraneYetterNet15jClosure
 import Lightlike.TuraevViro.CraneYetterNet15jRungs
 import Lightlike.TuraevViro.Star33OpenWord
 import Lightlike.TuraevViro.HorizontalReflection
+import Lightlike.TuraevViro.CraneYetterNet15jRungsMirror
+import Lightlike.TuraevViro.CraneYetterNet15jTheta
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterNet15jMove4
@@ -2737,6 +2739,7 @@ import Lightlike.TemperleyLieb.CrossingRotate
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.RungRecoupling
 import Lightlike.TemperleyLieb.RainbowSlide
+import Lightlike.TemperleyLieb.RungRecouplingMirror
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
