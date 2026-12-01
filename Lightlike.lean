@@ -2493,6 +2493,7 @@ import Lightlike.TuraevViro.CraneYetterNet15jChannelRoot
 import Lightlike.TuraevViro.LadderCoefRoot
 import Lightlike.TuraevViro.LadderCoefTL
 import Lightlike.TuraevViro.CraneYetterNet15jClosedForm
+import Lightlike.TuraevViro.CraneYetterNet15jZeroColour
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
@@ -2750,6 +2751,7 @@ import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.RungRecoupling
 import Lightlike.TemperleyLieb.RainbowSlide
 import Lightlike.TemperleyLieb.RungRecouplingMirror
+import Lightlike.TemperleyLieb.RungRecouplingZero
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
