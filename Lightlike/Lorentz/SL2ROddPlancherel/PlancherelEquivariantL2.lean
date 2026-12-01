@@ -59,7 +59,7 @@ lemma summable_mul_and_norm_tsum_le {ι : Type*} {m d : ι → ℂ} (hm : Summab
 
 /-! ### Extension from a dense set -/
 
-lemma lintegral_ofReal_norm_sq (v : L2Ioi) :
+lemma lintegral_ofReal_norm_sq_Ioi (v : L2Ioi) :
     ∫⁻ ρ, ENNReal.ofReal (‖(v : ℝ → ℂ) ρ‖ ^ 2) ∂(volume.restrict (Ioi (0 : ℝ))) = ENNReal.ofReal (‖v‖ ^ 2) := by
   rw [norm_sq_L2Ioi]
   exact (ofReal_integral_eq_lintegral_ofReal
@@ -70,11 +70,11 @@ lemma aemeasurable_ofReal_norm_sq (v : L2Ioi) :
     AEMeasurable (fun ρ => ENNReal.ofReal (‖(v : ℝ → ℂ) ρ‖ ^ 2)) (volume.restrict (Ioi (0 : ℝ))) :=
   ENNReal.measurable_ofReal.comp_aemeasurable ((Lp.aestronglyMeasurable v).norm.aemeasurable.pow_const 2)
 
-lemma lintegral_tsum_ofReal_norm_sq {ι : Type*} [Countable ι] (v : ι → L2Ioi) (hv : Summable fun c => ‖v c‖ ^ 2) :
+lemma lintegral_tsum_ofReal_norm_sq_Ioi {ι : Type*} [Countable ι] (v : ι → L2Ioi) (hv : Summable fun c => ‖v c‖ ^ 2) :
     ∫⁻ ρ, ∑' c, ENNReal.ofReal (‖(v c : ℝ → ℂ) ρ‖ ^ 2) ∂(volume.restrict (Ioi (0 : ℝ))) =
       ENNReal.ofReal (∑' c, ‖v c‖ ^ 2) := by
   rw [lintegral_tsum fun c => aemeasurable_ofReal_norm_sq (v c)]
-  simp only [lintegral_ofReal_norm_sq]
+  simp only [lintegral_ofReal_norm_sq_Ioi]
   exact (ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) hv).symm
 
 lemma summable_of_tsum_ofReal_ne_top {ι : Type*} {x : ι → ℝ} (hx : ∀ c, 0 ≤ x c)
@@ -113,8 +113,8 @@ theorem ae_hasSum_of_dense {X : Type*} [NormedAddCommGroup X] {ι : Type*} [Coun
     (AEMeasurable.tsum fun c => aemeasurable_ofReal_norm_sq _).add (aemeasurable_ofReal_norm_sq _)
   have hint : ∀ n, ∫⁻ ρ, e n ρ ∂μ ≤ ENNReal.ofReal ((C + 1) * (1 / 4 : ℝ) ^ n) := by
     intro n
-    rw [he, lintegral_add_right' _ (aemeasurable_ofReal_norm_sq _), lintegral_tsum_ofReal_norm_sq _ (hΦs _),
-      lintegral_ofReal_norm_sq, ← ENNReal.ofReal_add (tsum_nonneg fun _ => by positivity) (by positivity)]
+    rw [he, lintegral_add_right' _ (aemeasurable_ofReal_norm_sq _), lintegral_tsum_ofReal_norm_sq_Ioi _ (hΦs _),
+      lintegral_ofReal_norm_sq_Ioi, ← ENNReal.ofReal_add (tsum_nonneg fun _ => by positivity) (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     have h1 : ‖G n - F‖ ^ 2 ≤ (1 / 4 : ℝ) ^ n := by
       rw [show (1 / 4 : ℝ) ^ n = ((1 / 2 : ℝ) ^ n) ^ 2 by rw [← pow_mul, mul_comm, pow_mul]; norm_num]
@@ -133,7 +133,7 @@ theorem ae_hasSum_of_dense {X : Type*} [NormedAddCommGroup X] {ι : Type*} [Coun
   have hfin := ae_lt_top' (AEMeasurable.tsum hem) htot
   -- pointwise square summability of `Φ F`
   have hA : ∫⁻ ρ, ∑' c, ENNReal.ofReal (‖(Φ F c : ℝ → ℂ) ρ‖ ^ 2) ∂μ ≠ ∞ := by
-    rw [lintegral_tsum_ofReal_norm_sq _ (hΦs F)]
+    rw [lintegral_tsum_ofReal_norm_sq_Ioi _ (hΦs F)]
     exact ENNReal.ofReal_ne_top
   have hAfin := ae_lt_top' (AEMeasurable.tsum fun c => aemeasurable_ofReal_norm_sq _) hA
   have hsubΦ : ∀ q : ℕ × ι, (Φ (G q.1 - F) q.2 : ℝ → ℂ) =ᵐ[μ] (Φ (G q.1) q.2 : ℝ → ℂ) - (Φ F q.2 : ℝ → ℂ) := by
