@@ -170,6 +170,16 @@ Everything below is recommended practice, with the reason for it.
   ranges, hypotheses, junk values and non-vacuity ([CONTRIBUTING.md](CONTRIBUTING.md#review)). An agent asked
   to review works in a fresh context, preferably as a different model, never on its own work, and
   posts its findings on the result's issue.
+- **Private correspondence never enters the repository.** Nothing from a private message (an
+  e-mail, a direct message, a chat) goes into a file, a commit message, an issue or a pull request:
+  no quote, no example, no name taken from one. Documentation states facts and cites public sources
+  only. The one existing example, the quadrant grid, stays as it is until the maintainers decide how
+  to credit it.
+- **An outside statement review is recorded by one issue.** A reviewer outside the project sends the
+  review by e-mail and consents to be named. Once a maintainer has the consent, one issue titled
+  `Statement review: <LL id> <title>` is opened that says only: reviewed by `<name>` on `<date>`, the
+  Lean statement matches `<source>`. The result's entry in `docs/results.yaml` links that issue as
+  `review_ref` and is marked `review: human-reviewed`. The issue holds nothing else from the e-mail.
 - A change of scope or of the tier definitions is proposed in an issue first.
 - A surprising result in an `Exploratory/` folder is flagged on an issue; work continues meanwhile.
 

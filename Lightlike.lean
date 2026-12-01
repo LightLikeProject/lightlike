@@ -475,6 +475,12 @@ import Lightlike.Geometry.HeatKernel.LeviKernelSemigroup
 import Lightlike.Geometry.HeatKernel.LeviKernelSemigroupTests
 import Lightlike.Geometry.HeatKernel.LeviKernelJoint
 import Lightlike.Geometry.HeatKernel.LeviKernelJointTests
+import Lightlike.Geometry.HeatKernel.HeatOperator
+import Lightlike.Geometry.HeatKernel.HeatOperatorTests
+import Lightlike.Geometry.HeatKernel.HeatEigen
+import Lightlike.Geometry.HeatKernel.HeatEigenTests
+import Lightlike.Geometry.HeatKernel.HeatEigenfunction
+import Lightlike.Geometry.HeatKernel.HeatEigenfunctionTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -747,6 +753,7 @@ import Lightlike.Lorentz.SL2RPlancherel.L2Dense
 import Lightlike.Lorentz.SL2RPlancherel.DiscreteBarWeights
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2Weights
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2Rho
 import Lightlike.Lorentz.SL2ROddPlancherel.OddFForm
 import Lightlike.Lorentz.SL2ROddPlancherel.BaseCoefficient
 import Lightlike.Lorentz.SL2ROddPlancherel.ComplexFourier
@@ -2612,6 +2619,7 @@ import Lightlike.TemperleyLieb.Kappa
 import Lightlike.TemperleyLieb.QNumbers
 import Lightlike.TemperleyLieb.ChannelFusion
 import Lightlike.TemperleyLieb.Closed
+import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
