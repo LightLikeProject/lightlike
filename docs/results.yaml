@@ -7771,3 +7771,16 @@
   review: kernel-checked
   note: "Comparison pending: a trust check of the library's own statement. For every edge {u, w} only the zero colouring (weight 1) and the bone colouring (weight 4, weight_bone) survive the triangle constraints, both with the sign +1, so the sum is 5 for every edge and for every relabelling of the vertices. A node basis change without the sign nodeEta gives 5 or -3 (numerical control scripts/spinfoam/eprl_order_check.py), so the check tells the two definitions apart."
   since: unreleased
+- id: LL-0606
+  title: The Plancherel formula of SL(2,ℝ) for every F in L²(SL(2,ℝ)) in terms of the library's even and odd principal series and the discrete series D_n^+ and D_n^-, over all K-types, with the densities ρ tanh(πρ) and ρ coth(πρ) and the formal degrees (n − 1)/(8π²)
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTie.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_tie, Lightlike.Lorentz.SL2ROddPlancherel.hsSeries, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityE, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityO]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L². tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure. Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral). Comparison with the source: pending; Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement."
+  since: unreleased
