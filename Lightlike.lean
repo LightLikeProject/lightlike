@@ -2433,6 +2433,7 @@ import Lightlike.TuraevViro.BandRotation
 import Lightlike.TuraevViro.CraneYetterNet15jMarkov
 import Lightlike.TuraevViro.WordContinuity
 import Lightlike.TuraevViro.CraneYetterNet15jCont
+import Lightlike.TuraevViro.CraneYetterNet15jRoot
 import Lightlike.TuraevViro.Star33OpenWord
 import Lightlike.TuraevViro.HorizontalReflection
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
