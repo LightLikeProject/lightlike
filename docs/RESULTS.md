@@ -2,7 +2,7 @@
 
 # Results
 
-612 proven results with stable IDs, 11 conditional results (proven under hypotheses that are named Lean propositions) and 1 [stated target](#stated-targets) (the statement is defined in Lean, the proof is open). An ID is never reused; a withdrawn result is kept as `retired`. Every declaration of the library, and so every proven result, depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+613 proven results with stable IDs, 11 conditional results (proven under hypotheses that are named Lean propositions) and 1 [stated target](#stated-targets) (the statement is defined in Lean, the proof is open). An ID is never reused; a withdrawn result is kept as `retired`. Every declaration of the library, and so every proven result, depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Tier: **established** (standard mathematics and physics that the frontier work needs; candidates for Mathlib or Physlib later); **frontier** (proposals published in the peer-reviewed literature, labelled as proposals); **exploratory** (new or unpublished models and conjectures, kept in `Exploratory/` folders that nothing else imports; promoted to frontier only after publication). Every result is about the mathematics of a model, not a claim that the model describes nature.
 
@@ -10,9 +10,9 @@ Review: every entry is **kernel-checked**: Lean's kernel verified the proof (for
 
 ## How to read the count
 
-The catalog has 624 entries. They are not 624 theorems of equal weight:
+The catalog has 625 entries. They are not 625 theorems of equal weight:
 
-- 609 are results in the sense of a paper's theorem (no `kind`).
+- 610 are results in the sense of a paper's theorem (no `kind`).
 - 12 are of kind `supporting`: a supporting lemma of another entry; under the rule that an entry is a result a paper or book would state as a theorem it would get no entry today.
 - 2 are of kind `elementary`: an elementary fact with a short standard proof.
 - 1 is of kind `wrapper`: a restatement of a result that Mathlib or Physlib already proves; the proof is theirs.
@@ -480,6 +480,7 @@ API map: [Lightlike/GR/API-map.md](../Lightlike/GR/API-map.md)
 | LL-0622 | The Kerr metric at M = 0 is flat space in ellipsoidal coordinates, diagonal form (Carroll (7.117)) (see note) | proven | established | `Lightlike.kerrMetric_zero_mass` in [KerrHorizon.lean](../Lightlike/GR/KerrHorizon.lean) |
 | LL-0623 | The irreducible mass of a Kerr black hole: A/(16π) = (M² + √(M⁴ - (Ma)²))/2 (Carroll (7.148), (7.149)) (see note) | proven | established | `Lightlike.kerr_irreducibleMass_sq_eq` in [KerrHorizon.lean](../Lightlike/GR/KerrHorizon.lean) |
 | LL-0624 | Extreme Kerr: M - M_irr = (1 - 1/√2) M, about 29 % of M (Carroll (7.149), (7.152)) (see note) | proven | established | `Lightlike.kerr_extremal_extractable_energy` in [KerrHorizon.lean](../Lightlike/GR/KerrHorizon.lean) |
+| LL-0627 | On a non-empty compact Riemannian manifold of dimension n > 0 the Laplace–Beltrami eigenvalues, counted with multiplicity, form a sequence 0 = λ₀ ≤ λ₁ ≤ … → ∞ with smooth eigenfunctions, the heat kernel is smooth on (0, ∞) × M × M, and the heat trace Σ e^{-tλ_k} has the small-time expansion Σ a_k t^{k - n/2} with a₀ = (4π)^{-n/2} vol(M) and a₁ = (4π)^{-n/2} ∫ R/6 (see note) | proven | established | `Lightlike.Riemannian.heatTrace_hasHeatExpansion` in [HeatTrace.lean](../Lightlike/Geometry/Riemannian/HeatTrace.lean) |
 
 Notes:
 
@@ -555,6 +556,7 @@ Notes:
 - **LL-0622.** The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending.
 - **LL-0623.** The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending.
 - **LL-0624.** The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending.
+- **LL-0627.** For a compact, Hausdorff, second-countable smooth manifold M without boundary modelled on ℝⁿ and a smooth Riemannian metric g (heatTrace_hasHeatExpansion): L²(M, vol_g) has an orthonormal basis (b_k)_{k∈ℕ} with continuous representatives φ_k whose real and imaginary parts are C^∞ and satisfy Δ_g φ_k = λ_k φ_k, the λ_k form a sequence 0 = λ₀ ≤ λ₁ ≤ … → ∞, Θ(t) = Σ_k e^{-tλ_k} converges for t > 0, the heat kernel K(t, x, y) = Σ_k e^{-tλ_k}(Re φ_k(x) Re φ_k(y) + Im φ_k(x) Im φ_k(y)) converges for t > 0, is C^∞ on (0, ∞) × M × M and agrees on (0, 1) with the Levi kernel of every parametrix atlas, and HasHeatExpansion Θ n a K holds for every K with a_k = (4π)^{-n/2} ∫_M u_k(x, x) dvol_g (u_k the Minakshisundaram–Pleijel coefficients of any parametrix atlas of order ≥ k), a₀ = (4π)^{-n/2} vol_g(M) and a₁ = (4π)^{-n/2} ∫_M R/6 dvol_g, R the scalar curvature of the Levi-Civita connection. Differences from the theorem as stated in the milestone (GE8 m1): (1) the hypotheses [Nonempty M] and 0 < n are added; without them the statement is false: for n = 0 a compact 0-dimensional manifold is finite, so L²(M) is finite-dimensional and there is no infinite sequence of eigenvalues tending to ∞, and for M = ∅ there is no eigenvalue λ₀. In the proof [Nonempty M] gives λ₀ = 0 (the constant 1 is a non-zero eigenfunction of every heat operator), and 0 < n gives an infinite spectrum (Θ(t) ~ (4πt)^{-n/2} vol_g(M) → ∞ as t → 0⁺, so a finite eigenbasis is impossible). (2) The eigenfunctions are complex-valued with real and imaginary parts eigenfunctions of Δ_g, as in a complex Hilbert basis of L²(M, ℂ). These differences have no maintainer approval on record yet, so the result is partial: GE8 m1 stays open and this entry does not tick it. Trust check: on the flat torus (ℝ/ℤ)² the Levi-Civita scalar curvature vanishes, so a₁ = 0, consistent with the exact torus trace (LL-0297). Comparison with the source: pending; Vassilevich (2003), eq. (4.27), is cited as in LL-0296 to LL-0298 for a₁ = (4π)^{-n/2} ∫R/6 of the scalar Laplacian and was not read at that location for this entry.
 
 ## Finite-dimensional quantum mechanics
 

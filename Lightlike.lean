@@ -505,6 +505,15 @@ import Lightlike.Geometry.HeatKernel.SolOpSmooth
 import Lightlike.Geometry.HeatKernel.SolOpSmoothTests
 import Lightlike.Geometry.HeatKernel.HeatEigenBounds
 import Lightlike.Geometry.HeatKernel.HeatEigenBoundsTests
+import Lightlike.Geometry.HeatKernel.HeatKernelExpansion
+import Lightlike.Geometry.HeatKernel.HeatKernelExpansionTests
+import Lightlike.Geometry.HeatKernel.SmoothSeriesOn
+import Lightlike.Geometry.HeatKernel.SmoothSeriesOnTests
+import Lightlike.Geometry.HeatKernel.SeriesTermBounds
+import Lightlike.Geometry.HeatKernel.LeviKernelJointSmooth
+import Lightlike.Geometry.HeatKernel.LeviKernelJointSmoothTests
+import Lightlike.Geometry.Riemannian.HeatTrace
+import Lightlike.Geometry.Riemannian.HeatTraceTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -2415,6 +2424,8 @@ import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
+import Lightlike.TuraevViro.CraneYetterNet15jMove4
+import Lightlike.TemperleyLieb.CrossingPushPilot
 import Lightlike.TuraevViro.CraneYetterBridge
 import Lightlike.TuraevViro.CraneYetterThree
 import Lightlike.TuraevViro.CraneYetterThreeWeight
@@ -2443,6 +2454,8 @@ import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
 import Lightlike.TuraevViro.FusionRootLimit
+import Lightlike.TuraevViro.FusionRootGlue
+import Lightlike.TuraevViro.BandGlueRoot
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
@@ -2668,6 +2681,8 @@ import Lightlike.TemperleyLieb.QTLQ
 import Lightlike.TemperleyLieb.JunctionGrading
 import Lightlike.TemperleyLieb.JunctionCyclic
 import Lightlike.TemperleyLieb.WeightedTrace
+import Lightlike.TemperleyLieb.BandSum
+import Lightlike.TemperleyLieb.HopfLink
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
@@ -2682,6 +2697,7 @@ import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.RainbowCross
+import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.Pentagon
 import Lightlike.TemperleyLieb.KLCoef
 import Lightlike.TemperleyLieb.TopEntry

@@ -3,6 +3,7 @@ import Lightlike.Geometry.HeatKernel.HeatTraceZero
 import Lightlike.Geometry.HeatKernel.HeatTraceIntegral
 import Lightlike.Geometry.HeatKernel.SortedEnum
 import Lightlike.Geometry.HeatKernel.DiagCoeffOne
+import Lightlike.Geometry.HeatKernel.LeviKernelJointSmooth
 
 /-!
 # The Laplace spectrum and the small-time expansion of its heat trace
@@ -94,6 +95,7 @@ end Geometry.HeatTraceExpansion
 
 open Geometry.HeatTraceExpansion
 
+
 namespace Riemannian
 
 variable {n : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (Fin n → ℝ) M]
@@ -119,9 +121,12 @@ theorem exists_laplace_spectrum_heatExpansion [Nonempty M] (hn : 0 < n) :
         ∀ x, (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => (φ x).re) x = ev k * (φ x).re ∧
           (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => (φ x).im) x = ev k * (φ x).im) ∧
       (∀ t > 0, Summable fun k => Real.exp (-t * ev k)) ∧
+      (∀ (N' : ℕ) (A' : ParametrixAtlas hR N'), (n : ℝ) / 2 + 2 ≤ N' → ∀ k, ∀ t ∈ Ioo (0 : ℝ) 1,
+        A'.heatOp t (b k) = ((Real.exp (-t * ev k) : ℝ) : ℂ) • b k) ∧
       ∃ a : ℕ → ℝ, a 0 = (4 * Real.pi) ^ (-(n : ℝ) / 2) * (NondegMetric.ofRiemannian hR).volumeMeasure.real univ ∧
         a 1 = (4 * Real.pi) ^ (-(n : ℝ) / 2) * ∫ x, (leviCivita (NondegMetric.ofRiemannian hR)).scalarCurvatureAt
           (NondegMetric.ofRiemannian hR) x / 6 ∂(NondegMetric.ofRiemannian hR).volumeMeasure ∧
+        (∀ (N' : ℕ) (A' : ParametrixAtlas hR N'), (n : ℝ) / 2 + 2 ≤ N' → ∀ k ≤ N', a k = A'.traceCoeff k) ∧
         ∀ K, HasHeatExpansion (heatTrace ev fun _ => 1) n a K := by
   have := (NondegMetric.ofRiemannian hR).isFiniteMeasure_volumeMeasure
   have := (NondegMetric.ofRiemannian hR).isOpenPosMeasure_volumeMeasure
@@ -213,11 +218,27 @@ theorem exists_laplace_spectrum_heatExpansion [Nonempty M] (hn : 0 < n) :
     have h1 := (hexp k).mono (by omega : k + 1 ≤ k + n + 3 + 1)
     have h2 := (hexp K).mono (by omega : k + 1 ≤ K + n + 3 + 1)
     exact h1.coeff_unique h2 k (Nat.lt_succ_self k)
+  have hfinal : ∀ K, HasHeatExpansion (heatTrace ev fun _ => 1) n a K := fun K =>
+    ((hexp K).mono (by omega)).congr
+      (by filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with t ht using (hΘ t ht).symm)
+      fun k hk => (hcoeff K k hk).symm
+  have hatlas : ∀ (N' : ℕ) (A' : ParametrixAtlas hR N'), (n : ℝ) / 2 + 2 ≤ N' → ∀ k ≤ N',
+      a k = A'.traceCoeff k := by
+    intro N' A' hN' k hk
+    have hA' : HasHeatExpansion (heatTrace ev fun _ => 1) n A'.traceCoeff (N' + 1) :=
+      (A'.hasHeatExpansion_integral_leviKernel hN').congr
+        (by
+          filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with t ht
+          rw [hΘ t ht]
+          exact integral_congr_ae (Eventually.of_forall fun x => A'.leviKernel_unique (A 0) hN' (hNm 0) ht x x))
+        fun _ _ => rfl
+    exact (hfinal (k + 1)).coeff_unique (hA'.mono (by omega)) k (Nat.lt_succ_self k)
   refine ⟨ev, b', hev0, hmono, htend, fun k => by rw [hb'e]; exact hφ (e k), fun t ht => ?_,
+    fun N' A' hN' k t ht => ?_,
     a, by simp only [ha]; exact (A 0).traceCoeff_zero, by
       simp only [ha, ParametrixAtlas.traceCoeff]
       congr 1
-      exact integral_congr_ae (Eventually.of_forall fun x => (A 1).diagCoeff_one x), fun K => ?_⟩
+      exact integral_congr_ae (Eventually.of_forall fun x => (A 1).diagCoeff_one x), hatlas, hfinal⟩
   · have ht' : min t (1 / 2) ∈ Ioo (0 : ℝ) 1 := ⟨lt_min ht (by norm_num), (min_le_right _ _).trans_lt (by norm_num)⟩
     have hs := (e.summable_iff.2 (htr _ ht').summable)
     refine hs.of_nonneg_of_le (fun _ => (Real.exp_pos _).le) fun k => Real.exp_le_exp.2 ?_
@@ -225,8 +246,8 @@ theorem exists_laplace_spectrum_heatExpansion [Nonempty M] (hn : 0 < n) :
     have hmin := min_le_left t (1 / 2)
     simp only [hev, Function.comp_apply]
     nlinarith
-  · refine ((hexp K).mono (by omega)).congr ?_ fun k hk => (hcoeff K k hk).symm
-    filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with t ht using (hΘ t ht).symm
+  · rw [hb'e, Function.comp_apply, ParametrixAtlas.heatOp_congr A' (A 0) hN' (hNm 0) ht]
+    exact hPt (e k) t ht
 
 end Riemannian
 
