@@ -83,7 +83,7 @@ theorem contraction_abstract {A : Type*} [Ring A] [Algebra k A] (δ s t : k)
 /-- **Contraction of the junction** (`a = α + 2`, `b = β + 2`): with `Q'' = p_{a-1} p''_{b-1}`,
 `s = d_α / d_{α+1}`, `t = d_β / d_{β+1}` and `J = e_α`,
 `cap_{a-1} (p_a p_b') cup_{a-1} = (δ - s - t) Q'' + s t Q'' J Q''`. -/
-theorem contraction (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ α + β + 2 → chebD (loopVal q) j ≠ 0) :
+theorem contraction (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ max α β + 1 → chebD (loopVal q) j ≠ 0) :
     capOp q (α + 1) * (jwAt q 0 (α + 2) * jwAt q (α + 2) (β + 2)) * cupOp q (α + 1) =
       (loopVal q - chebD (loopVal q) α / chebD (loopVal q) (α + 1) -
           chebD (loopVal q) β / chebD (loopVal q) (β + 1)) •

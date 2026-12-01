@@ -59,7 +59,7 @@ theorem jwAt_absorb_suffix_right (q : kˣ) (s n : ℕ) (hd : ∀ j, j < n + 1 �
 noncomputable def Qab (q : kˣ) (a b : ℕ) : Module.End k (ModelSpace k) := jwAt q 0 a * jwAt q a b
 
 /-- **The cup absorbs into the product**: `Q(α+1, β+1) cup_α = Q(α+1,β+1) cup_α Q(α,β)`. -/
-theorem Qab_cup (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ α + β + 1 → chebD (loopVal q) j ≠ 0) :
+theorem Qab_cup (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ max α β → chebD (loopVal q) j ≠ 0) :
     Qab q (α + 1) (β + 1) * cupOp q α = Qab q (α + 1) (β + 1) * cupOp q α * Qab q α β := by
   have h1 : jwAt q 0 (α + 1) * jwAt q 0 α = jwAt q 0 (α + 1) := by
     have hp := jwProps_of_le (isTL_shift q 0) (α + 1) (fun j hj => hd j (by omega)) (α + 1) le_rfl
@@ -135,7 +135,7 @@ theorem contraction_abstract_one' {A : Type*} [Ring A] [Algebra k A] (δ s : k) 
 
 /-- **Contraction for all block sizes** (`a = α + 1`, `b = β + 1`):
 `cap_α Q(a,b) cup_α = (δ - s_a - s_b) Q(a-1,b-1) + s_a s_b Q(a-1,b-1) e_{a-2} Q(a-1,b-1)`. -/
-theorem contraction_all (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ α + β + 1 → chebD (loopVal q) j ≠ 0) :
+theorem contraction_all (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ max α β + 1 → chebD (loopVal q) j ≠ 0) :
     capOp q α * Qab q (α + 1) (β + 1) * cupOp q α =
       (loopVal q - sCoef q (α + 1) - sCoef q (β + 1)) • Qab q α β +
         (sCoef q (α + 1) * sCoef q (β + 1)) • (Qab q α β * modelE q (α - 1) * Qab q α β) := by
@@ -224,7 +224,7 @@ theorem Qab_mul_full (q : kˣ) (a b : ℕ) (hd : ∀ j, j < a + b → chebD (loo
 
 /-- **The eigen-equation**: `Q e_{a-1} Q` acts on the vertex with `i` arcs by `lamRec a b i`. -/
 theorem vertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i ≤ a → i ≤ b →
-    (∀ j, j ≤ a + b → chebD (loopVal q) j ≠ 0) →
+    (∀ j, j ≤ max (max a b) (a + b - 2 * i) → chebD (loopVal q) j ≠ 0) →
     (Qab q a b * modelE q (a - 1) * Qab q a b) * Vop q a b i = lamRec q a b i • Vop q a b i := by
   intro i
   induction i with
@@ -248,7 +248,7 @@ theorem vertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i �
     intro a b ha hb hia hib hd
     obtain ⟨α, rfl⟩ : ∃ α, a = α + 1 := ⟨a - 1, by omega⟩
     obtain ⟨β, rfl⟩ : ∃ β, b = β + 1 := ⟨b - 1, by omega⟩
-    have hd' : ∀ j, j ≤ α + β + 1 → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+    have hd' : ∀ j, j ≤ max α β + 1 → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
     have hQ := Qab_idem q (α + 1) (β + 1) (fun j hj => hd j (by omega))
     have hQ2 := Qab_idem q α β (fun j hj => hd j (by omega))
     -- decomposition of the vertex
@@ -266,7 +266,7 @@ theorem vertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i �
           = (Qab q (α + 1) (β + 1) * cupOp q α) * nestCup q (α - i') i' * jwAt q 0 (α + β - 2 * i') := by
             simp only [mul_assoc]
         _ = (Qab q (α + 1) (β + 1) * cupOp q α * Qab q α β) * nestCup q (α - i') i' *
-              jwAt q 0 (α + β - 2 * i') := by rw [← Qab_cup q α β hd']
+              jwAt q 0 (α + β - 2 * i') := by rw [← Qab_cup q α β (fun j hj => hd' j (by omega))]
         _ = _ := by simp only [mul_assoc]
     have hQV : Qab q α β * Vop q α β i' = Vop q α β i' := by
       unfold Vop
@@ -338,7 +338,7 @@ theorem Qab_mul_full_eq (q : kˣ) (a b : ℕ) (hd : ∀ j, j < a + b → chebD (
 
 /-- **The value of the vertex norm**: `p_c (nestCap Q nestCup) p_c = kapRec a b i · p_c`. -/
 theorem vertex_norm_value (q : kˣ) : ∀ (i a b : ℕ), i ≤ a → i ≤ b →
-    (∀ j, j ≤ a + b → chebD (loopVal q) j ≠ 0) →
+    (∀ j, j ≤ max (max a b) (a + b - 2 * i) → chebD (loopVal q) j ≠ 0) →
     jwAt q 0 (a + b - 2 * i) * (nestCap q (a - i) i * Qab q a b * nestCup q (a - i) i) *
         jwAt q 0 (a + b - 2 * i) = kapRec q a b i • jwAt q 0 (a + b - 2 * i) := by
   intro i
@@ -354,7 +354,7 @@ theorem vertex_norm_value (q : kˣ) : ∀ (i a b : ℕ), i ≤ a → i ≤ b →
     intro a b hia hib hd
     obtain ⟨α, rfl⟩ : ∃ α, a = α + 1 := ⟨a - 1, by omega⟩
     obtain ⟨β, rfl⟩ : ∃ β, b = β + 1 := ⟨b - 1, by omega⟩
-    have hd' : ∀ j, j ≤ α + β + 1 → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+    have hd' : ∀ j, j ≤ max α β + 1 → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
     have hl : α + 1 - (i' + 1) = α - i' := by omega
     have hc : α + 1 + (β + 1) - 2 * (i' + 1) = α + β - 2 * i' := by omega
     have hl2 : α - i' + i' = α := by omega

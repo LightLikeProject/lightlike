@@ -481,6 +481,16 @@ import Lightlike.Geometry.HeatKernel.HeatEigen
 import Lightlike.Geometry.HeatKernel.HeatEigenTests
 import Lightlike.Geometry.HeatKernel.HeatEigenfunction
 import Lightlike.Geometry.HeatKernel.HeatEigenfunctionTests
+import Lightlike.Geometry.HeatKernel.HeatTraceBasis
+import Lightlike.Geometry.HeatKernel.HeatTraceBasisTests
+import Lightlike.Geometry.HeatKernel.HeatTraceZero
+import Lightlike.Geometry.HeatKernel.HeatTraceZeroTests
+import Lightlike.Geometry.HeatKernel.HeatTraceIntegral
+import Lightlike.Geometry.HeatKernel.HeatTraceIntegralTests
+import Lightlike.Geometry.HeatKernel.SortedEnum
+import Lightlike.Geometry.HeatKernel.SortedEnumTests
+import Lightlike.Geometry.HeatKernel.HeatTraceAssembly
+import Lightlike.Geometry.HeatKernel.HeatTraceAssemblyTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -754,6 +764,9 @@ import Lightlike.Lorentz.SL2RPlancherel.DiscreteBarWeights
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2Weights
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2Rho
+import Lightlike.Lorentz.SL2ROddPlancherel.OddTieSame
+import Lightlike.Lorentz.SL2ROddPlancherel.OddTieOpp
+import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieSame
 import Lightlike.Lorentz.SL2ROddPlancherel.OddFForm
 import Lightlike.Lorentz.SL2ROddPlancherel.BaseCoefficient
 import Lightlike.Lorentz.SL2ROddPlancherel.ComplexFourier
@@ -2620,6 +2633,7 @@ import Lightlike.TemperleyLieb.QNumbers
 import Lightlike.TemperleyLieb.ChannelFusion
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Negligible
+import Lightlike.TemperleyLieb.MarkovTrace
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
