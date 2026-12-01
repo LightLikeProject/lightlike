@@ -363,6 +363,41 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 0 files in 0 areas, 0 outside Lorentz
 - **Notes:** The arguments only use that the space is locally compact and σ-compact with a measure finite on compacts; they are stated for `haarR`.
 
+### Polynomially weighted bounds for the weighted Fourier transform Φ and cutoffs in every Hᵏ
+
+- **Area:** Lorentz
+- **Does:** Turns derivatives of a Schwartz function into powers of the spectral variable under the weighted Fourier transform `Φ g (ρ) = √(ρ tanh πρ)/(2π) ĝ(ρ/2π)`, bounds `∫_0^∞ (1 + ρ²)ᴺ |Φ g|²` by the L² norms of the first `N + 1` derivatives, and approximates an even Schwartz function by its even compactly supported cutoffs `χ(t/R) h` in every Hᵏ.
+- **Files:** `Lorentz/SL2RPlancherel/PhiSobolev.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.phi_dS`, `Lorentz.SL2RPlancherel.integral_weight_phi_le`, `Lorentz.SL2RPlancherel.exists_cutoff_approx_iter`, `Lorentz.SL2RPlancherel.norm_iteratedDeriv_cut_le`, `Lorentz.SL2RPlancherel.dS`
+- **Used in:** 1 files in 1 areas, 0 outside Lorentz (`Lorentz/SL2RPlancherel/BlockSameSurjective.lean`)
+- **Notes:** The cutoff estimate is the pointwise Leibniz bound `norm_iteratedFDeriv_smul_le` with the derivatives of `1 - χ(t/R)` bounded uniformly for `R ≥ 1`; nothing in it is specific to SL(2,ℝ).
+
+### Surjectivity of a K-type block Plancherel isometry by weighted density
+
+- **Area:** Lorentz
+- **Does:** Shows that an isometry of L²(0, ∞) defined by extension from radial test functions is onto when its targets are a positive polynomial weight `√W` times the weighted Fourier transform of the Abel transform: weighted bound, approximation of an even Schwartz function by Abel transforms in H^M (cutoff, then the Cᵏ cosh approximation of real and imaginary parts), closure step, and the fundamental lemma of the calculus of variations.
+- **Files:** `Lorentz/SL2RPlancherel/BlockSameSurjective.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.blockL2_surjective`, `Lorentz.SL2RPlancherel.blockL2N_surjective`, `Lorentz.SL2RPlancherel.exists_abel_approx`, `Lorentz.SL2RPlancherel.wPhi_mem_range_of_approx`, `Lorentz.SL2RPlancherel.blockTgt_eq_phi`, `Lorentz.SL2RPlancherel.CoshApproxIter`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** `exists_abel_approx` is generic in the block and can serve any block whose targets factor through `Φ(𝒜G)`. Dead ends checked before this route, each of which reduces to the same density of the test-function images in L²(W dρ): a resolvent built through the spherical unitary, Casimir invariance with a moment argument, factoring `√W = |∏(ρ − i(k + ½))|` into a phase and a polynomial, and Mathlib's tempered distributions (no density of compactly supported functions in the Schwartz space there).
+
+### Cartan-coordinate test functions with a single K × K component
+
+- **Area:** Lorentz
+- **Does:** Builds, for integers `s, d` and a test function `φ` on (0, ∞), a continuous square-integrable function on SL(2,ℝ) whose only K × K component is `(s + d, s − d)`, equal to `φ`; from it, the K × K decomposition of L²(SL(2,ℝ)) is onto the square-summable families with `m₀ − m₁` even.
+- **Files:** `Lorentz/SL2RPlancherel/KKSurjective.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.kkIso_surjective`, `Lorentz.SL2RPlancherel.kkTest`, `Lorentz.SL2RPlancherel.kkCoeff_kkTest`, `Lorentz.SL2RPlancherel.cartanZ_kak`, `Lorentz.SL2RPlancherel.cartanW_kak`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** The coordinates `z = (a + d) + i(b − c)` and `w = (a − d) − i(b + c)` are `2 cosh(ξ/2) e^{i(α+θ)}` and `2 sinh(ξ/2) e^{i(α−θ)}` on `k_α a(ξ) k_θ`, so `(z/|z|)^s (w/|w|)^d` is an explicit continuous K × K character away from `w = 0`, and avoids inverting the Cartan decomposition.
+
+### The discrete part of L²(SL(2,ℝ)) as ℓ² of the matrix coefficients
+
+- **Area:** Lorentz
+- **Does:** Gives the discrete part of L²(SL(2,ℝ)) the Hilbert basis of the normalised discrete-series matrix coefficients, with coordinates the inner products with them, so that any square-summable family of discrete coefficients is attained.
+- **Files:** `Lorentz/SL2RPlancherel/DiscreteOnto.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.discreteBasis`, `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`, `Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+
 ## OperatorAlgebras
 
 ### Strongly continuous unitary groups and Stone's theorem
