@@ -149,9 +149,11 @@ over the even and the odd K-types of the squared norms of the transforms `tieOut
 in L²(0, ∞), plus the sum over n ≥ 2 of the formal degree (n − 1)/(8π²) times the Hilbert–Schmidt-type sums
 Σ_{j,l} |∫ F(g) ⟨ê_j, D_n^±(g) ê_l⟩ dg|² of the holomorphic and antiholomorphic discrete series in their K-type basis. For
 F in L¹ ∩ L² the transforms are, for almost every ρ > 0, √(ρ tanh(πρ))/(π (2π)²) and √(ρ coth(πρ))/(π (2π)²) times the
-matrix coefficients ∫ F(g) ⟨e_a, π_{∓2ρ}(g) e_b⟩ dg of the even and odd principal series; for a general F in L² they are
-the unique continuous extension. The transforms are the block outputs of the K × K decomposition with the unimodular phase
-of their ladder construction removed, which leaves the norms unchanged [102].
+matrix coefficients ∫ F(g) ⟨e_a, π_{∓2ρ}(g) e_b⟩ dg of the even and odd principal series [103]; for a general F in L² they
+are the unique continuous extension [104]. The discrete terms are the coefficients of the library's D_n^+ [105] and D_n^-
+[106] for every F in L², and the formal degree is (n/2 − 1/2)/(4π²) with n/2 the half weight of the lowest K-type [105].
+The transforms are the block outputs of the K × K decomposition with the unimodular phase of their ladder construction
+removed, which leaves the norms unchanged [102]. Not proved: surjectivity of the transform onto the direct integral.
 
 Further results of this area in the results catalogue:
 The spherical Plancherel theorem for SL(2,R): the spherical transform is a unitary equivalence from
@@ -426,6 +428,13 @@ non-vacuity check (stated, not proven) [41].
 102. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTie.lean - `Lorentz.SL2ROddPlancherel.plancherel_tie`,
     `Lorentz.SL2ROddPlancherel.hsSeries`, `Lorentz.SL2ROddPlancherel.sq_tieDensityE`,
     `Lorentz.SL2ROddPlancherel.sq_tieDensityO`
+103. Lightlike/Lorentz/SL2ROddPlancherel/TieCompact.lean - `Lorentz.SL2ROddPlancherel.tieOutEven_ae_of_integrable`,
+    `Lorentz.SL2ROddPlancherel.tieOutOdd_ae_of_integrable`
+104. Lightlike/Lorentz/SL2ROddPlancherel/TieExtension.lean - `Lorentz.SL2ROddPlancherel.tieOutEven_unique`,
+    `Lorentz.SL2ROddPlancherel.tieOutOdd_unique`
+105. Lightlike/Lorentz/SL2ROddPlancherel/DiscreteTie.lean - `Lorentz.SL2ROddPlancherel.hsMinus_eq_discreteSeries`,
+    `Lorentz.SL2ROddPlancherel.formalDegree_eq_half_weight`
+106. Lightlike/Lorentz/SL2ROddPlancherel/DiscreteMinusTie.lean - `Lorentz.SL2ROddPlancherel.hsPlus_eq_discreteSeriesMinus`
 
 ## References
 

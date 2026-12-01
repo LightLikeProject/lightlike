@@ -11,10 +11,12 @@ For every `F ∈ L²(SL(2,ℝ))` (`plancherel_tie`):
 where
 * `T^{even}_{a,b} F = tieOutEven F (a, b) ∈ L²(0, ∞)` is, for every smooth compactly supported `f` and almost every `ρ > 0`,
   `√(ρ tanh(πρ))/(π (2π)²) · ⟨e_a, π^{even}_{-2ρ}(f) e_b⟩` (`tieOutEven_ae`), the matrix coefficient of the library's even
-  principal series `principalSeries 0` in its `K`-type basis `kVecL2`, every even `K`-type `(2a, 2b)`; for a general `F` it is
+  principal series `principalSeries 0` in its `K`-type basis `kVecL2`, every even `K`-type `(2a, 2b)`; the same holds with
+  `∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg` for every `F ∈ L¹ ∩ L²` (`tieOutEven_ae_of_integrable`); for a general `F` it is
   the unique continuous extension (`tieOutEven_unique`);
 * `T^{odd}_{a,b} F = tieOutOdd F (a, b)` likewise with `√(ρ coth(πρ))/(π (2π)²)` and the odd principal series
-  `principalSeries 1` in its basis `weightL2 1` (`tieOutOdd_ae`, `tieOutOdd_unique`), every odd `K`-type `(2a+1, 2b+1)`;
+  `principalSeries 1` in its basis `weightL2 1` (`tieOutOdd_ae`, `tieOutOdd_ae_of_integrable`, `tieOutOdd_unique`), every odd
+  `K`-type `(2a+1, 2b+1)`;
 * `‖D_n^±(F)‖²_HS = hsSeries … F = ∑_{j,l} |∫ F(g) ⟨ê_j, D_n^±(g) ê_l⟩ dg|²` for the library's `discreteSeries n` and
   `discreteSeriesMinus n` in the orthonormal `K`-type basis `kUnit`, for every `F ∈ L²`.
 The densities are `ρ tanh(πρ)/(π² (2π)⁴)` and `ρ coth(πρ)/(π² (2π)⁴)` (`sq_tieDensityE`, `sq_tieDensityO`).
@@ -23,7 +25,8 @@ Differences from the Plancherel theorem as it is stated for `L²(SL(2,ℝ))`: (1
 transform on the smooth compactly supported functions and its unique continuous extension, since `π_ν(F) = ∫ F(g) π_ν(g) dg`
 is not defined by an integral for a general `F ∈ L²`; the discrete terms are literal for every `F ∈ L²`; (2) the outputs are
 the block outputs of `plancherel_L2_weights` with the unimodular phase of the ladder construction removed, which does not
-change their norms; (3) the discrete weight is `(n/2 - 1/2)/(4π²)` with `n/2` the half weight of the lowest `K`-type.
+change their norms; (3) the discrete weight is `(n/2 - 1/2)/(4π²)` with `n/2` the half weight of the lowest `K`-type
+(`formalDegree_eq_half_weight`).
 Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral).
 -/
 
