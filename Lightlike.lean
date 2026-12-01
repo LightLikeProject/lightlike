@@ -2428,6 +2428,7 @@ import Lightlike.TuraevViro.ModelMap
 import Lightlike.TuraevViro.ModelFlip
 import Lightlike.TuraevViro.ModelFlipCut
 import Lightlike.TuraevViro.Star33CutWords
+import Lightlike.TuraevViro.Star33Schur
 import Lightlike.TuraevViro.Star33Open1
 import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.Star33Opening
@@ -2444,6 +2445,9 @@ import Lightlike.TuraevViro.BandSlotRoot
 import Lightlike.TuraevViro.Star33Cut1Root
 import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.Star33GlueRoot
+import Lightlike.TuraevViro.Star33GlueSchur
+import Lightlike.TuraevViro.OutOfLevelCut
+import Lightlike.TuraevViro.CraneYetterNet15jOutOfLevel
 import Lightlike.TuraevViro.CraneYetterNet15jPeel
 import Lightlike.TuraevViro.CraneYetterNet15jPeelSecond
 import Lightlike.TuraevViro.CraneYetterNet15jPeelThird
@@ -2748,6 +2752,7 @@ import Lightlike.TemperleyLieb.RungRecouplingMirror
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
+import Lightlike.TemperleyLieb.WordTrace
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
