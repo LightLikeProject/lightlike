@@ -491,6 +491,12 @@ import Lightlike.Geometry.HeatKernel.SortedEnum
 import Lightlike.Geometry.HeatKernel.SortedEnumTests
 import Lightlike.Geometry.HeatKernel.HeatTraceAssembly
 import Lightlike.Geometry.HeatKernel.HeatTraceAssemblyTests
+import Lightlike.Geometry.HeatKernel.WorldFunctionPair
+import Lightlike.Geometry.HeatKernel.WorldFunctionPairTests
+import Lightlike.Geometry.HeatKernel.LaplacianSecondJet
+import Lightlike.Geometry.HeatKernel.LaplacianSecondJetTests
+import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiag
+import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiagTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -767,6 +773,12 @@ import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2Rho
 import Lightlike.Lorentz.SL2ROddPlancherel.OddTieSame
 import Lightlike.Lorentz.SL2ROddPlancherel.OddTieOpp
 import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieSame
+import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieOpp
+import Lightlike.Lorentz.SL2ROddPlancherel.UnimodularMul
+import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieOut
+import Lightlike.Lorentz.SL2ROddPlancherel.OddTieOut
+import Lightlike.Lorentz.SL2ROddPlancherel.DiscreteTie
+import Lightlike.Lorentz.SL2ROddPlancherel.TieExtension
 import Lightlike.Lorentz.SL2ROddPlancherel.OddFForm
 import Lightlike.Lorentz.SL2ROddPlancherel.BaseCoefficient
 import Lightlike.Lorentz.SL2ROddPlancherel.ComplexFourier
@@ -2389,6 +2401,8 @@ import Lightlike.Tests.TreeDependence
 import Lightlike.TuraevViro.FMatrix
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.CraneYetter
+import Lightlike.TuraevViro.CraneYetterNet15j
+import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterBridge
 import Lightlike.TuraevViro.CraneYetterThree
 import Lightlike.TuraevViro.CraneYetterThreeWeight
@@ -2611,6 +2625,7 @@ import Lightlike.Dirac.ModeClassify
 import Lightlike.Dirac.ModeSphere
 import Lightlike.Dirac.EigenPole
 import Lightlike.TemperleyLieb.Basic
+import Lightlike.TemperleyLieb.DumbbellGlue
 import Lightlike.TemperleyLieb.JonesWenzl
 import Lightlike.TemperleyLieb.Model
 import Lightlike.TemperleyLieb.CupCap
@@ -2645,6 +2660,7 @@ import Lightlike.TemperleyLieb.Gram
 import Lightlike.TemperleyLieb.GramVanish
 import Lightlike.TemperleyLieb.Expansion
 import Lightlike.TemperleyLieb.ShiftComm
+import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.Pentagon
 import Lightlike.TemperleyLieb.KLCoef
 import Lightlike.TemperleyLieb.TopEntry
