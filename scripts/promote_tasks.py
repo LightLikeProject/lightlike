@@ -23,8 +23,9 @@ constructs and the axioms are checked by CI on its pull request. A proven task i
              or a declaration catalogued in docs/results.yaml; tasks.yaml shows the LL ID. Nothing is
              copied into the library.
 
-`check` is the CI step: it fails while a proven task is in neither state, so a batch that proves a
-task carries its promotion or its mark.
+`check` is the CI step: it fails while a proven task is in neither state, so a batch carries the
+promotion or the mark of every proven task (see `strict`: on a proof-task pull request, which
+may change only its task file and merges by itself, a pending task is a warning).
 
 `promote` does the mechanical part of a promotion, on the working tree:
   * appends the task's docstring, statement and proof to a library file (default: the task file's
@@ -94,20 +95,37 @@ def cmd_status(root=ROOT, only_pending=False):
     return state, cfg["promotion_problems"]
 
 
-def cmd_check(root=ROOT):
+def strict(env=None):
+    """Whether a pending task fails the check here. It does in the local gate (the batch's gate
+    included), on a push to main or a run on demand, and on a pull request from an integration
+    branch (a batch). It does not on any other pull request or in the merge queue: a proof-task pull
+    request may change only its task file, so it cannot carry the promotion of the task it proves,
+    and it merges by itself; the next batch promotes it, and main fails the check until then."""
+    env = os.environ if env is None else env
+    if env.get("GITHUB_ACTIONS") != "true":
+        return True
+    event = env.get("GITHUB_EVENT_NAME", "")
+    if event == "pull_request":
+        return env.get("GITHUB_HEAD_REF", "").startswith("integration/")
+    return event not in ("merge_group", "pull_request_target")
+
+
+def cmd_check(root=ROOT, env=None):
     cfg, by = load(root)
     state = T.promotion_state(list(by.values()))
     pend = [i for i, s in state.items() if s == "pending"]
+    hard = strict(env)
     for p in cfg["promotion_problems"]:
         print("error:", p)
     for i in pend:
-        print(f"error: {i} is proven ({by[i]['file']}) but neither promoted into the library nor marked "
+        print(f"{'error' if hard else 'warning'}: {i} is proven ({by[i]['file']}) but neither promoted into the library nor marked "
               f"as a duplicate: run `python3 -I scripts/promote_tasks.py promote {i} --name <name>` "
               f"or `... duplicate {i} <LL id>` (docs in the script)")
     n = {s: sum(v == s for v in state.values()) for s in ("promoted", "duplicate", "pending")}
-    bad = pend or cfg["promotion_problems"]
+    bad = (pend and hard) or cfg["promotion_problems"]
     print(f"promotion check: {'FAILED' if bad else 'OK'} ({len(state)} proven proof tasks: "
-          f"{n['promoted']} promoted, {n['duplicate']} duplicates, {n['pending']} pending)")
+          f"{n['promoted']} promoted, {n['duplicate']} duplicates, {n['pending']} pending"
+          f"{'' if hard or not pend else '; not failing on this pull request: the next batch promotes them'})")
     return 1 if bad else 0
 
 
@@ -546,12 +564,21 @@ def selftest():
             buf = io.StringIO()
             try:
                 with contextlib.redirect_stdout(buf):
-                    got = cmd_check(r)
+                    got = cmd_check(r, env={})
             except Exception as ex:  # a broken fixture is a failure of the self-test
                 got = f"error {ex}"
             ok = got == want
             fails += not ok
             print(f"  {'ok  ' if ok else 'FAIL'} {label} (exit {got}, want {want})")
+    # where a pending task fails: the gate and batches, not a proof-task pull request
+    gh = {"GITHUB_ACTIONS": "true"}
+    want = [({}, True), ({**gh, "GITHUB_EVENT_NAME": "push"}, True),
+            ({**gh, "GITHUB_EVENT_NAME": "pull_request", "GITHUB_HEAD_REF": "integration/97"}, True),
+            ({**gh, "GITHUB_EVENT_NAME": "pull_request", "GITHUB_HEAD_REF": "proof/T-GE6-P7"}, False),
+            ({**gh, "GITHUB_EVENT_NAME": "merge_group"}, False)]
+    ok = all(strict(e) == w for e, w in want)
+    fails += not ok
+    print(f"  {'ok  ' if ok else 'FAIL'} strict in the gate, on main and on a batch; a warning on other pull requests")
     # the helpers that promote relies on
     hdr = "/-- d -/\ntheorem foo {a : ℕ} (x y : ℕ) [Inhabited ℕ] (h : x = y) : y = x :="
     got = binder_names(hdr, ["variable (z : ℕ) (w : ℕ)"])
