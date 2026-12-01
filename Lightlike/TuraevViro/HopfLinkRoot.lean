@@ -1,5 +1,7 @@
 import Lightlike.TemperleyLieb.HopfLink
 import Lightlike.TuraevViro.FusionRootGlue
+import Lightlike.TuraevViro.HexagonRoot
+import Lightlike.TuraevViro.CraneYetterDims
 
 /-!
 # The Hopf link at the root of unity
@@ -7,7 +9,9 @@ import Lightlike.TuraevViro.FusionRootGlue
 With the half angle `a(θ) = e^{iθ/2}` (`aHalf`, `a² = q`) the crossings, strand chains and bundle crossings of the
 model have continuous entries in `θ` (`entryCont_cross`, `entryCont_strandT`, `entryCont_bundleX`), hence so does the
 Hopf operator (`entryCont_hopfOp`). The generic value `hopfOp_eq_qb` passes to the limit: at `q = e^{±iπ/r}`, a loop of
-colour `b ≤ r - 2` around a band `1 ≤ m ≤ r - 2` is `(-1)^{m+b} [(m+1)(b+1)] / Δ_m · p_m` (`hopfOp_root`).
+colour `b ≤ r - 2` around a band `1 ≤ m ≤ r - 2` is `(-1)^{m+b} [(m+1)(b+1)] / Δ_m · p_m` (`hopfOp_root`). With the
+encircling sum `sum_tlDelta_hopf`, the `ω`-loop `Σ_b Δ_b` (loop of colour `b`) kills every band `1 ≤ m ≤ r - 2`
+(`omega_hopf_root`).
 -/
 
 open Filter Topology
@@ -112,5 +116,28 @@ theorem hopfOp_root {r m b : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (
   · filter_upwards [hgen] with θ hθ
     rw [hθ, LinearMap.smul_apply, Finsupp.smul_apply, smul_eq_mul]; rfl
   · rw [Finsupp.smul_apply, smul_eq_mul]; rfl
+
+/-- **The `ω`-loop kills every nonzero band at the root of unity**: at `q = e^{iπ/r}`, the sum over the colours
+`b ≤ r - 2` of `Δ_b` times a loop of colour `b` around a band `1 ≤ m ≤ r - 2` vanishes (on every window). -/
+theorem omega_hopf_root {r m : ℕ} (hr : 2 ≤ r) (hm : 1 ≤ m) (hm' : m ≤ r - 2)
+    {N : ℕ} (hmN : m ≤ N) :
+    ∀ σ ∈ tailZero N, ∑ b ∈ Finset.range (r - 1),
+      chebD (loopVal (qE (Real.pi / r))) b • hopfOp (aHalf (Real.pi / r)) m b (Finsupp.single σ 1) = 0 := by
+  intro σ hσ
+  have hθ₀ : IsRootAngle r (Real.pi / r) := Or.inl rfl
+  have hS : ∑ i ∈ Finset.range (r - 1), tlDelta r i * ((-1) ^ (i + m) * qnum r ((i + 1) * (m + 1))) = 0 := by
+    rw [sum_tlDelta_hopf hr hm', if_neg (by omega)]
+  rw [Finset.sum_congr rfl fun b hb => by
+    rw [hopfOp_root hθ₀ hr hm hm' (by have := Finset.mem_range.mp hb; omega) hmN σ hσ, smul_smul],
+    ← Finset.sum_smul]
+  convert zero_smul ℂ _
+  have hΔ : chebD (loopVal (qE (Real.pi / r))) m ≠ 0 := hθ₀.chebD_ne hr hm'
+  have e : ∀ b, chebD (loopVal (qE (Real.pi / r))) b * ((-1) ^ (m + b) * qb (qE (Real.pi / r)) ((m + 1) * (b + 1)) /
+      chebD (loopVal (qE (Real.pi / r))) m) =
+      ((tlDelta r b * ((-1) ^ (b + m) * qnum r ((b + 1) * (m + 1))) : ℝ) : ℂ) / chebD (loopVal (qE (Real.pi / r))) m := by
+    intro b
+    rw [chebD_root hr b, qb_qE_root_eq, tlDelta, add_comm m b, mul_comm (m + 1)]
+    push_cast; ring
+  rw [Finset.sum_congr rfl fun b _ => e b, ← Finset.sum_div, ← Complex.ofReal_sum, hS, Complex.ofReal_zero, zero_div]
 
 end Lightlike.TV
