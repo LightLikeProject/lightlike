@@ -1,0 +1,471 @@
+$ python3 -I forward_search.py g1 --depth 2 --deep 3 --only 'bd-4-simplex'
+bd-4-simplex: tets 5, vertices 5, Euler characteristic 0, closed 3-manifold: True
+[G1] bd-4-simplex: tets 5, one-step moves 5 (0 2-3, 5 1-4), pairs 15, depth <= 3: joined at depth [(1, 10), (2, 5)], not joined 0 (0 with the linking obstruction), 0s
+    1-4/1-4 same label, two tets: pairs 10, not joined 0 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 5, not joined 0 (linking obstruction 0)
+
+$ python3 -I forward_search.py g1 --depth 2 --deep 4 --only 'susp-bd-tet'
+susp-bd-tet: tets 8, vertices 6, Euler characteristic 0, closed 3-manifold: True
+[G1] susp-bd-tet: tets 8, one-step moves 12 (4 2-3, 8 1-4), pairs 74, depth <= 4: joined at depth [(1, 40), (2, 28)], not joined 6 (6 with the linking obstruction), 15s
+    1-4/1-4 same label, two tets: pairs 28, not joined 0 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 8, not joined 0 (linking obstruction 0)
+    2-3/1-4: pairs 32, not joined 0 (linking obstruction 0)
+    2-3/2-3 same new edge: pairs 6, not joined 6 (linking obstruction 6)
+    not joined: ('23', (0, 1, 3), (4, 5)) vs ('23', (0, 2, 3), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 3), (4, 5)) vs ('23', (1, 2, 3), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 3), (4, 5)) vs ('23', (0, 1, 2), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 3), (4, 5)) vs ('23', (1, 2, 3), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 3), (4, 5)) vs ('23', (0, 1, 2), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 3), (4, 5)) vs ('23', (0, 1, 2), (4, 5))  obstruction: linking
+
+$ python3 -I forward_search.py g1 --depth 2 --deep 3 --only 'C3*C3'
+C3*C3: tets 9, vertices 6, Euler characteristic 0, closed 3-manifold: True
+[G1] C3*C3: tets 9, one-step moves 9 (0 2-3, 9 1-4), pairs 45, depth <= 3: joined at depth [(1, 18), (2, 27)], not joined 0 (0 with the linking obstruction), 0s
+    1-4/1-4 same label, two tets: pairs 36, not joined 0 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 9, not joined 0 (linking obstruction 0)
+
+$ python3 -I forward_search.py g1 --depth 2 --deep 4 --only 'C3*C4'
+C3*C4: tets 12, vertices 7, Euler characteristic 0, closed 3-manifold: True
+[G1] C3*C4: tets 12, one-step moves 24 (12 2-3, 12 1-4), pairs 288, depth <= 4: joined at depth [(1, 168), (2, 66), (3, 12), (4, 12)], not joined 30 (30 with the linking obstruction), 415s
+    1-4/1-4 same label, two tets: pairs 66, not joined 0 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 12, not joined 0 (linking obstruction 0)
+    2-3/1-4: pairs 144, not joined 0 (linking obstruction 0)
+    2-3/2-3 different new edges: pairs 36, not joined 0 (linking obstruction 0)
+    2-3/2-3 same new edge: pairs 30, not joined 30 (linking obstruction 30)
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (0, 1, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (1, 2, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (0, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (0, 1, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (1, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (0, 1, 6), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (1, 2, 6), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (0, 2, 6), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (1, 2, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 6), (3, 5)) vs ('23', (1, 2, 6), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 6), (3, 5)) vs ('23', (0, 2, 6), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 6), (3, 5)) vs ('23', (1, 2, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 6), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 1, 3), (4, 6)) vs ('23', (1, 2, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 1, 3), (4, 6)) vs ('23', (0, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 1, 3), (4, 6)) vs ('23', (0, 1, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 1, 3), (4, 6)) vs ('23', (1, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (3, 5)) vs ('23', (0, 2, 6), (3, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (3, 5)) vs ('23', (1, 2, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (4, 6)) vs ('23', (0, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (4, 6)) vs ('23', (0, 1, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (4, 6)) vs ('23', (1, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 3), (4, 6)) vs ('23', (0, 1, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 3), (4, 6)) vs ('23', (1, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 1, 5), (4, 6)) vs ('23', (1, 2, 3), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (3, 5)) vs ('23', (1, 2, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 4), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+
+$ python3 -I forward_search.py g1 --depth 2 --deep 4 --only 'susp-octahedron'
+susp-octahedron: tets 16, vertices 8, Euler characteristic 0, closed 3-manifold: True
+[G1] susp-octahedron: tets 16, one-step moves 48 (32 2-3, 16 1-4), pairs 1144, depth <= 4: joined at depth [(1, 768), (2, 128), (3, 32), (4, 104)], not joined 112 (112 with the linking obstruction), 2418s
+    1-4/1-4 same label, two tets: pairs 120, not joined 0 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 16, not joined 0 (linking obstruction 0)
+    2-3/1-4: pairs 512, not joined 0 (linking obstruction 0)
+    2-3/2-3 different new edges: pairs 384, not joined 0 (linking obstruction 0)
+    2-3/2-3 same new edge: pairs 112, not joined 112 (linking obstruction 112)
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (3, 5, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (2, 5, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (3, 5, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (2, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (2, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (3, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 7), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (0, 5, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (1, 5, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (1, 5, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (0, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (1, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (1, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 7), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (0, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (1, 2, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (1, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (0, 2, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (1, 2, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (1, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (0, 3, 5), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (1, 2, 5), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (1, 3, 5), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (0, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (1, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (1, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (3, 5, 6), (0, 1)) vs ('23', (2, 5, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 6), (0, 1)) vs ('23', (3, 5, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 6), (0, 1)) vs ('23', (2, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 6), (0, 1)) vs ('23', (2, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 6), (0, 1)) vs ('23', (3, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 6), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (0, 5, 6), (2, 3)) vs ('23', (1, 5, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 6), (2, 3)) vs ('23', (1, 5, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 6), (2, 3)) vs ('23', (0, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 6), (2, 3)) vs ('23', (1, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 6), (2, 3)) vs ('23', (1, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 5, 6), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 3, 6), (4, 5)) vs ('23', (1, 2, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 3, 6), (4, 5)) vs ('23', (1, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 3, 6), (4, 5)) vs ('23', (0, 2, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 3, 6), (4, 5)) vs ('23', (1, 2, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 3, 6), (4, 5)) vs ('23', (1, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 3, 6), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 3, 5), (6, 7)) vs ('23', (1, 2, 5), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 3, 5), (6, 7)) vs ('23', (1, 3, 5), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 3, 5), (6, 7)) vs ('23', (0, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 3, 5), (6, 7)) vs ('23', (1, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 3, 5), (6, 7)) vs ('23', (1, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 3, 5), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (2, 5, 6), (0, 1)) vs ('23', (3, 5, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 6), (0, 1)) vs ('23', (2, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 6), (0, 1)) vs ('23', (2, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 6), (0, 1)) vs ('23', (3, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 5, 6), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (1, 5, 6), (2, 3)) vs ('23', (1, 5, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 6), (2, 3)) vs ('23', (0, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 6), (2, 3)) vs ('23', (1, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 6), (2, 3)) vs ('23', (1, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 6), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (4, 5)) vs ('23', (1, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (4, 5)) vs ('23', (0, 2, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (4, 5)) vs ('23', (1, 2, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (4, 5)) vs ('23', (1, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (6, 7)) vs ('23', (1, 3, 5), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (6, 7)) vs ('23', (0, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (6, 7)) vs ('23', (1, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (6, 7)) vs ('23', (1, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (3, 5, 7), (0, 1)) vs ('23', (2, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 7), (0, 1)) vs ('23', (2, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 7), (0, 1)) vs ('23', (3, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (3, 5, 7), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (1, 5, 7), (2, 3)) vs ('23', (0, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 7), (2, 3)) vs ('23', (1, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 7), (2, 3)) vs ('23', (1, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 5, 7), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 3, 7), (4, 5)) vs ('23', (0, 2, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 3, 7), (4, 5)) vs ('23', (1, 2, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 3, 7), (4, 5)) vs ('23', (1, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 3, 7), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 3, 5), (6, 7)) vs ('23', (0, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 3, 5), (6, 7)) vs ('23', (1, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 3, 5), (6, 7)) vs ('23', (1, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 3, 5), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (4, 5)) vs ('23', (1, 2, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (4, 5)) vs ('23', (1, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (2, 4, 6), (0, 1)) vs ('23', (2, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 4, 6), (0, 1)) vs ('23', (3, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 4, 6), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (0, 4, 6), (2, 3)) vs ('23', (1, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 4, 6), (2, 3)) vs ('23', (1, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 4, 6), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (6, 7)) vs ('23', (1, 2, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (6, 7)) vs ('23', (1, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (2, 4, 7), (0, 1)) vs ('23', (3, 4, 6), (0, 1))  obstruction: linking
+    not joined: ('23', (2, 4, 7), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (1, 4, 7), (2, 3)) vs ('23', (1, 4, 6), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 4, 7), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 2, 7), (4, 5)) vs ('23', (1, 3, 6), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 7), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 2, 4), (6, 7)) vs ('23', (1, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 4), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+    not joined: ('23', (3, 4, 6), (0, 1)) vs ('23', (3, 4, 7), (0, 1))  obstruction: linking
+    not joined: ('23', (1, 4, 6), (2, 3)) vs ('23', (0, 4, 7), (2, 3))  obstruction: linking
+    not joined: ('23', (1, 3, 6), (4, 5)) vs ('23', (0, 3, 7), (4, 5))  obstruction: linking
+    not joined: ('23', (1, 3, 4), (6, 7)) vs ('23', (0, 3, 4), (6, 7))  obstruction: linking
+
+$ python3 -I forward_search.py g1 --depth 2 --deep 3 --only 'C3*C5'
+C3*C5: tets 15, vertices 8, Euler characteristic 0, closed 3-manifold: True
+[G1] C3*C5: tets 15, one-step moves 30 (15 2-3, 15 1-4), pairs 450, depth <= 3: joined at depth [(1, 300), (2, 105), (3, 30)], not joined 15 (15 with the linking obstruction), 29s
+    1-4/1-4 same label, two tets: pairs 105, not joined 0 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 15, not joined 0 (linking obstruction 0)
+    2-3/1-4: pairs 225, not joined 0 (linking obstruction 0)
+    2-3/2-3 different new edges: pairs 90, not joined 0 (linking obstruction 0)
+    2-3/2-3 same new edge: pairs 15, not joined 15 (linking obstruction 15)
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (1, 2, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 5), (4, 6)) vs ('23', (0, 1, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (1, 2, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 4), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (3, 6)) vs ('23', (0, 1, 7), (3, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 7), (3, 6)) vs ('23', (1, 2, 7), (3, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (5, 7)) vs ('23', (1, 2, 6), (5, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 6), (5, 7)) vs ('23', (0, 1, 6), (5, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 6), (5, 7)) vs ('23', (0, 1, 6), (5, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 5), (4, 6)) vs ('23', (0, 1, 5), (4, 6))  obstruction: linking
+    not joined: ('23', (0, 2, 3), (4, 7)) vs ('23', (1, 2, 3), (4, 7))  obstruction: linking
+    not joined: ('23', (0, 2, 3), (4, 7)) vs ('23', (0, 1, 3), (4, 7))  obstruction: linking
+    not joined: ('23', (0, 1, 7), (3, 6)) vs ('23', (1, 2, 7), (3, 6))  obstruction: linking
+    not joined: ('23', (1, 2, 3), (4, 7)) vs ('23', (0, 1, 3), (4, 7))  obstruction: linking
+    not joined: ('23', (1, 2, 4), (3, 5)) vs ('23', (0, 1, 4), (3, 5))  obstruction: linking
+
+$ python3 -I forward_search.py g1 --depth 2 --deep 3 --only 'S2xS1'
+S2xS1: tets 36, vertices 12, Euler characteristic 0, closed 3-manifold: True
+[G1] S2xS1: tets 36, one-step moves 72 (36 2-3, 36 1-4), pairs 2592, depth <= 3: joined at depth [(1, 1872), (2, 300), (3, 168)], not joined 252 (0 with the linking obstruction), 1011s
+    1-4/1-4 same label, two tets: pairs 630, not joined 234 (linking obstruction 0)
+    1-4/1-4 same tet, two labels: pairs 36, not joined 0 (linking obstruction 0)
+    2-3/1-4: pairs 1296, not joined 0 (linking obstruction 0)
+    2-3/2-3 different new edges: pairs 612, not joined 0 (linking obstruction 0)
+    2-3/2-3 same new edge: pairs 18, not joined 18 (linking obstruction 0)
+    not joined: ('23', (4, 5, 6), (0, 10)) vs ('23', (2, 3, 8), (0, 10))  obstruction: none found
+    not joined: ('23', (4, 5, 10), (6, 9)) vs ('23', (5, 10, 11), (6, 9))  obstruction: none found
+    not joined: ('23', (0, 6, 7), (2, 4)) vs ('23', (8, 9, 10), (2, 4))  obstruction: none found
+    not joined: ('23', (0, 2, 7), (3, 6)) vs ('23', (1, 2, 7), (3, 6))  obstruction: none found
+    not joined: ('23', (4, 5, 7), (0, 11)) vs ('23', (4, 6, 7), (0, 11))  obstruction: none found
+    not joined: ('23', (0, 5, 7), (1, 4)) vs ('23', (0, 5, 6), (1, 4))  obstruction: none found
+    not joined: ('23', (1, 3, 8), (0, 9)) vs ('23', (1, 2, 8), (0, 9))  obstruction: none found
+    not joined: ('23', (3, 8, 9), (1, 11)) vs ('23', (5, 6, 7), (1, 11))  obstruction: none found
+    not joined: ('23', (3, 8, 10), (2, 11)) vs ('23', (3, 9, 10), (2, 11))  obstruction: none found
+    not joined: ('23', (4, 5, 11), (7, 9)) vs ('23', (1, 2, 3), (7, 9))  obstruction: none found
+    not joined: ('23', (4, 9, 11), (5, 8)) vs ('23', (4, 9, 10), (5, 8))  obstruction: none found
+    not joined: ('23', (8, 10, 11), (3, 4)) vs ('23', (8, 9, 11), (3, 4))  obstruction: none found
+    not joined: ('23', (1, 6, 7), (2, 5)) vs ('23', (0, 1, 6), (2, 5))  obstruction: none found
+    not joined: ('23', (5, 6, 11), (7, 10)) vs ('23', (4, 6, 11), (7, 10))  obstruction: none found
+    not joined: ('23', (2, 8, 9), (1, 10)) vs ('23', (2, 3, 9), (1, 10))  obstruction: none found
+    not joined: ('23', (0, 1, 3), (7, 8)) vs ('23', (0, 2, 3), (7, 8))  obstruction: none found
+    not joined: ('23', (0, 1, 2), (6, 8)) vs ('23', (4, 10, 11), (6, 8))  obstruction: none found
+    not joined: ('23', (0, 1, 7), (3, 5)) vs ('23', (9, 10, 11), (3, 5))  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (1, 3, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (2, 3, 8, 10), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (1, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (1, 2, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (1, 2, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (0, 1, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (0, 1, 2, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (0, 1, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 6, 10), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (1, 3, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (4, 5, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (3, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (5, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 6, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (1, 3, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (2, 3, 8, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (3, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (1, 2, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (0, 1, 2, 8), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (0, 4, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (5, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (1, 5, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (0, 4, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 3, 8, 9), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (4, 5, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (0, 4, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (1, 2, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (5, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (1, 5, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (0, 4, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 8, 10), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (1, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (1, 2, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (1, 2, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 1, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 1, 2, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 1, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (1, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (0, 4, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (1, 2, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (1, 5, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (0, 4, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (0, 1, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 10, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (5, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (0, 4, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (1, 2, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (0, 1, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 6, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 6, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (1, 2, 8, 9), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (0, 1, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (0, 1, 2, 8), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (0, 1, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 10, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (1, 5, 6, 7), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (0, 4, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 8, 9), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 5, 6, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (0, 4, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 8), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (4, 5, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 8), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 4, 5, 6), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 7, 11), 12) vs ('14', (2, 3, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 7, 11), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 7, 11), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 7, 11), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 7, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 7, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (4, 8, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 3, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 10, 11), 12) vs ('14', (1, 2, 3, 9), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 10, 11), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 10, 11), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 10, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 10, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 9, 10), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 9, 10), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 9, 10), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 9, 10), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 9, 10), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 3, 9, 10), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 9), 12) vs ('14', (4, 5, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 9), 12) vs ('14', (4, 6, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 9), 12) vs ('14', (4, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 9), 12) vs ('14', (0, 1, 5, 6), 12)  obstruction: none found
+    not joined: ('14', (1, 2, 3, 9), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 10), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 10), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 10), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 5, 9, 10), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 10, 11), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 10, 11), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 10, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 10, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 7, 11), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 7, 11), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 7, 11), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (4, 6, 7, 11), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 6), 12) vs ('14', (4, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 6), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 6), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 6), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 6), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 6), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 9, 10), 12) vs ('14', (0, 1, 5, 7), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 9, 10), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 9, 10), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 9, 10), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 7), 12) vs ('14', (2, 8, 9, 10), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 7), 12) vs ('14', (3, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 7), 12) vs ('14', (5, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 7), 12) vs ('14', (3, 9, 10, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 5, 7), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (2, 8, 9, 10), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 9, 11), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 9, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (3, 8, 9, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (5, 9, 10, 11), 12) vs ('14', (0, 2, 3, 8), 12)  obstruction: none found
+    not joined: ('14', (5, 9, 10, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (5, 9, 10, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 3, 8), 12) vs ('14', (5, 6, 7, 11), 12)  obstruction: none found
+    not joined: ('14', (0, 2, 3, 8), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (5, 6, 7, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (3, 9, 10, 11), 12) vs ('14', (0, 1, 2, 6), 12)  obstruction: none found
+    not joined: ('14', (3, 9, 10, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+    not joined: ('14', (0, 1, 2, 6), 12) vs ('14', (4, 8, 9, 11), 12)  obstruction: none found
+    not joined: ('14', (4, 8, 9, 11), 12) vs ('14', (0, 2, 3, 7), 12)  obstruction: none found
+

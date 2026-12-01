@@ -55,45 +55,6 @@ namespace Lightlike
 theorem kerr_extreme_extraction (M : ℝ) (hM : 0 < M) :
     M - Real.sqrt ((kerrRplus M M ^ 2 + M ^ 2) / 4) = (1 - Real.sqrt 2 / 2) * M ∧
       0.29 < 1 - Real.sqrt 2 / 2 ∧ 1 - Real.sqrt 2 / 2 < 0.30 := by
-  have hs2' : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have hr : kerrRplus M M = M := by
-    unfold kerrRplus
-    rw [sub_self, Real.sqrt_zero, add_zero]
-  have hkey : kerrRplus M M ^ 2 + M ^ 2 = 2 * M ^ 2 := by rw [hr]; ring
-  have hp : (0:ℝ) ≤ M * Real.sqrt 2 / 2 :=
-    div_nonneg (mul_nonneg hM.le (Real.sqrt_nonneg 2)) (by norm_num)
-  have hE : M ^ 2 / 2 = (M * Real.sqrt 2 / 2) ^ 2 := by
-    rw [show (M * Real.sqrt 2 / 2) ^ 2 = M ^ 2 * Real.sqrt 2 ^ 2 / 4 by ring, hs2']
-    ring
-  have h2 : Real.sqrt ((kerrRplus M M ^ 2 + M ^ 2) / 4) = M * Real.sqrt 2 / 2 := by
-    rw [hkey, show 2 * M ^ 2 / 4 = M ^ 2 / 2 by ring, hE, Real.sqrt_sq_eq_abs,
-      abs_of_nonneg hp]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [h2]
-    ring
-  · have hhigh : Real.sqrt 2 < (142:ℝ)/100 := by
-      by_contra hcon
-      rw [not_lt] at hcon
-      have hprod : (0:ℝ) ≤ (Real.sqrt 2 - (142:ℝ)/100) * (Real.sqrt 2 + (142:ℝ)/100) :=
-        mul_nonneg (sub_nonneg.mpr hcon)
-          (add_nonneg (Real.sqrt_nonneg 2) (by norm_num : (0:ℝ) ≤ (142:ℝ)/100))
-      have hexp : (Real.sqrt 2 - (142:ℝ)/100) * (Real.sqrt 2 + (142:ℝ)/100)
-          = Real.sqrt 2 ^ 2 - ((142:ℝ)/100) ^ 2 := by ring
-      rw [hexp] at hprod
-      have h142 : 2 < ((142:ℝ)/100) ^ 2 := by norm_num
-      linarith [hs2', hprod, h142]
-    linarith [hhigh]
-  · have hlow : (14:ℝ)/10 < Real.sqrt 2 := by
-      by_contra hcon
-      rw [not_lt] at hcon
-      have hprod : (0:ℝ) ≤ ((14:ℝ)/10 - Real.sqrt 2) * ((14:ℝ)/10 + Real.sqrt 2) :=
-        mul_nonneg (sub_nonneg.mpr hcon)
-          (add_nonneg (by norm_num : (0:ℝ) ≤ (14:ℝ)/10) (Real.sqrt_nonneg 2))
-      have hexp : ((14:ℝ)/10 - Real.sqrt 2) * ((14:ℝ)/10 + Real.sqrt 2)
-          = ((14:ℝ)/10) ^ 2 - Real.sqrt 2 ^ 2 := by ring
-      rw [hexp] at hprod
-      have h14 : ((14:ℝ)/10) ^ 2 < 2 := by norm_num
-      linarith [hs2', hprod, h14]
-    linarith [hlow]
+  exact Lightlike.kerr_extremal_extractable_energy M hM
 
 end Lightlike

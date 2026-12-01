@@ -56,22 +56,6 @@ namespace Lightlike
 theorem kerr_irreducible_mass (M a : ℝ) (hM : 0 < M) (h : a ^ 2 ≤ M ^ 2) :
     (4 * Real.pi * (kerrRplus M a ^ 2 + a ^ 2)) / (16 * Real.pi) =
         (M ^ 2 + Real.sqrt (M ^ 4 - (M * a) ^ 2)) / 2 := by
-  have h1 := rplus_sq_add M a h
-  have hMnn : (0:ℝ) ≤ M := hM.le
-  have hmy : (0:ℝ) ≤ M ^ 2 - a ^ 2 := by linarith [h]
-  have hs2 : (Real.sqrt (M ^ 2 - a ^ 2)) ^ 2 = M ^ 2 - a ^ 2 := Real.sq_sqrt hmy
-  have hsM : Real.sqrt (M ^ 4 - (M * a) ^ 2) = M * Real.sqrt (M ^ 2 - a ^ 2) := by
-    have hp : (0:ℝ) ≤ M * Real.sqrt (M ^ 2 - a ^ 2) :=
-      mul_nonneg hMnn (Real.sqrt_nonneg (M ^ 2 - a ^ 2))
-    have hE : M ^ 4 - (M * a) ^ 2 = (M * Real.sqrt (M ^ 2 - a ^ 2)) ^ 2 := by
-      rw [show (M * Real.sqrt (M ^ 2 - a ^ 2)) ^ 2
-          = M ^ 2 * (Real.sqrt (M ^ 2 - a ^ 2)) ^ 2 by ring, hs2]
-      ring
-    rw [hE, Real.sqrt_sq_eq_abs, abs_of_nonneg hp]
-  have h16pi : (16:ℝ) * Real.pi ≠ 0 := mul_ne_zero (by norm_num) Real.pi_pos.ne'
-  rw [hsM, h1]
-  unfold kerrRplus
-  field_simp
-  ring
+  exact Lightlike.kerr_irreducibleMass_sq_eq M a hM h
 
 end Lightlike

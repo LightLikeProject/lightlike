@@ -54,7 +54,7 @@ theorem Wop_mul_Vop (q : kˣ) (a b i : ℕ) (hia : i ≤ a) (hib : i ≤ b)
     (hd : ∀ j, j ≤ a + b → chebD (loopVal q) j ≠ 0) :
     Wop q a b i * Vop q a b i = kapRec q a b i • jwAt q 0 (a + b - 2 * i) := by
   have hQ := Qab_idem q a b (fun j hj => hd j (by omega))
-  have hn := vertex_norm_value q i a b hia hib hd
+  have hn := vertex_norm_value q i a b hia hib (fun j hj => hd j (by omega))
   unfold Wop Vop
   calc jwAt q 0 (a + b - 2 * i) * nestCap q (a - i) i * Qab q a b *
         (Qab q a b * nestCup q (a - i) i * jwAt q 0 (a + b - 2 * i))
@@ -345,7 +345,7 @@ theorem Eop_idem {i : ℕ} (hi : i ≤ a) (hi' : i ≤ b)
 theorem Eop_orth (ha : 1 ≤ a) (hb : 1 ≤ b) {i j : ℕ} (hi : i ≤ a) (hi' : i ≤ b) (hj : j ≤ a) (hj' : j ≤ b)
     (hij : i ≠ j) (hq2 : ∀ m, 1 ≤ m → m ≤ a + b + 1 → (q : k) ^ (2 * m) ≠ 1) :
     Eop q a b i * Eop q a b j = 0 := by
-  have h0 := channel_orth q a b i j ha hb hi hi' hj hj' hd (lamRec_ne q a b i j hi hi' hj hj' hij hq2)
+  have h0 := channel_orth q a b i j ha hb hi hi' hj hj' (fun t ht => hd t (by omega)) (lamRec_ne q a b i j hi hi' hj hj' hij hq2)
   unfold Eop
   rw [smul_mul_assoc, mul_smul_comm, smul_smul]
   have : Vop q a b i * Wop q a b i * (Vop q a b j * Wop q a b j) = 0 := by
@@ -446,15 +446,17 @@ lemma resW_inj {N : ℕ} (S T : Module.End k (ModelSpace k)) (hS : ∀ v ∈ Win
 /-! ### Rank of `Q` -/
 
 /-- `e_j Q = 0` for the generators `j` inside the two blocks. -/
-theorem modelE_mul_Qab (q : kˣ) {a b j : ℕ} (hd : ∀ i, i ≤ a + b → chebD (loopVal q) i ≠ 0) (hj : Jab a b j) :
+theorem modelE_mul_Qab (q : kˣ) {a b j : ℕ} (hd : ∀ i, i ≤ max a b → chebD (loopVal q) i ≠ 0) (hj : Jab a b j) :
     (modelE q j : Module.End k (ModelSpace k)) * Qab q a b = 0 := by
   unfold Qab
+  have hd' : ∀ i, i < max a b + 1 → chebD (loopVal q) i ≠ 0 := fun i hi => hd i (by omega)
+  have hal := le_max_left a b
+  have hbl := le_max_right a b
   rcases hj with hj | ⟨hj1, hj2⟩
-  · rw [← mul_assoc, modelE_mul_jwAt q (c := a) (N := a + b + 1) (by omega) (fun i hi => hd i (by omega)) (by omega),
-      zero_mul]
-  · have hc := (jwProps_of_le (isTL_shift q 0) (a + b + 1) (fun i hi => hd i (by omega)) a (by omega)).comm j hj1
+  · rw [← mul_assoc, modelE_mul_jwAt q (c := a) (N := max a b + 1) (by omega) hd' (by omega), zero_mul]
+  · have hc := (jwProps_of_le (isTL_shift q 0) (max a b + 1) hd' a (by omega)).comm j hj1
     simp only [add_zero] at hc
-    have hk := (jwProps_of_le (isTL_shift q a) (a + b + 1) (fun i hi => hd i (by omega)) b (by omega)).killL (j - a)
+    have hk := (jwProps_of_le (isTL_shift q a) (max a b + 1) hd' b (by omega)).killL (j - a)
       (by omega)
     rw [show j - a + a = j by omega] at hk
     rw [← mul_assoc]
@@ -476,7 +478,7 @@ theorem finrank_range_Qab_le (q : kˣ) (a b : ℕ) (hd : ∀ i, i ≤ a + b → 
     rintro _ ⟨x, _, rfl⟩; exact x.2
   have hker : ∀ v ∈ U, ∀ j, Jab a b j → modelE q j v = 0 := by
     rintro _ ⟨x, ⟨y, rfl⟩, rfl⟩ j hj
-    have := congrArg (fun T : Module.End k (ModelSpace k) => T (y : ModelSpace k)) (modelE_mul_Qab (k := k) q hd hj)
+    have := congrArg (fun T : Module.End k (ModelSpace k) => T (y : ModelSpace k)) (modelE_mul_Qab (k := k) q (fun i hi => hd i (le_trans hi (max_le (Nat.le_add_right _ _) (Nat.le_add_left _ _)))) hj)
     rw [Submodule.subtype_apply]
     have e : ((R y : Win k (a + b)) : ModelSpace k) = Qab q a b (y : ModelSpace k) := by rw [hR]; rfl
     rw [e]

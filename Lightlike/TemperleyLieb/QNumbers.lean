@@ -101,7 +101,7 @@ lemma qb_ne (q : kˣ) (hD : (q : k) - (q : k)⁻¹ ≠ 0) (j : ℕ) (h : (q : k)
 
 /-- The vertex eigenvalue in closed form: `lamRec a b i = -[a+b-i+1][i]/([a][b])`. -/
 theorem lamRec_eq (q : kˣ) : ∀ (i a b : ℕ), i ≤ a → i ≤ b →
-    (∀ j, 1 ≤ j → j ≤ a + b + 1 → (q : k) ^ (2 * j) ≠ 1) →
+    (∀ j, 1 ≤ j → j ≤ max a b + 1 → (q : k) ^ (2 * j) ≠ 1) →
     lamRec q a b i = -qb q (a + b - i + 1) * qb q i / (qb q a * qb q b) := by
   intro i
   induction i with
@@ -119,7 +119,7 @@ theorem lamRec_eq (q : kˣ) : ∀ (i a b : ℕ), i ≤ a → i ≤ b →
       field_simp at h
       linear_combination h
     simp only [lamRec, sCoef_eq q hD, loopVal_eq, Nat.add_sub_cancel]
-    have hnz : ∀ j, 1 ≤ j → j ≤ α + β + 3 → qb q j ≠ 0 := fun j h1 h2 => qb_ne q hD j (hq2 j h1 (by omega))
+    have hnz : ∀ j, 1 ≤ j → j ≤ max α β + 2 → qb q j ≠ 0 := fun j h1 h2 => qb_ne q hD j (hq2 j h1 (by omega))
     obtain ⟨m, hm⟩ : ∃ m, α + β = m + i := ⟨α + β - i, by omega⟩
     have e1 : α + 1 + (β + 1) - (i + 1) + 1 = m + 2 := by omega
     have e2 : α + β - i + 1 = m + 1 := by omega
@@ -224,7 +224,7 @@ theorem kapRec_eq (q : kˣ) : ∀ (i a b : ℕ), i ≤ a → i ≤ b →
       linear_combination h
     have hnz : ∀ j, 1 ≤ j → j ≤ α + β + 3 → qb q j ≠ 0 := fun j h1 h2 => qb_ne q hD j (hq2 j h1 (by omega))
     obtain ⟨m, hm⟩ : ∃ m, α + β = m + i := ⟨α + β - i, by omega⟩
-    have hlam := lamRec_eq q (i + 1) (α + 1) (β + 1) hia hib hq2
+    have hlam := lamRec_eq q (i + 1) (α + 1) (β + 1) hia hib (fun j h1 h2 => hq2 j h1 (by omega))
     have hih := ih α β (by omega) (by omega) (fun j h1 h2 => hq2 j h1 (by omega))
     simp only [kapRec, Nat.add_sub_cancel] at hih ⊢
     rw [hlam, hih]
@@ -264,6 +264,6 @@ theorem vertex_norm_closed (q : kˣ) (i a b : ℕ) (hia : i ≤ a) (hib : i ≤ 
     intro j hj
     rw [chebD_eq_qb q hD]
     exact mul_ne_zero (pow_ne_zero _ (by simp)) (qb_ne q hD (j + 1) (hq2 (j + 1) (by omega) (by omega)))
-  rw [vertex_norm_value q i a b hia hib hd, kapRec_eq q i a b hia hib hq2]
+  rw [vertex_norm_value q i a b hia hib (fun j hj => hd j (by omega)), kapRec_eq q i a b hia hib hq2]
 
 end Lightlike.TemperleyLieb

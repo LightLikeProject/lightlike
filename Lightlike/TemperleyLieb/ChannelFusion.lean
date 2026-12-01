@@ -42,7 +42,7 @@ theorem jwAt_absorb_suffix_all_right (q : kˣ) (s : ℕ) : ∀ (r n : ℕ),
       _ = _ := by rw [h2, h1]
 
 /-- **The cap absorbs into the product** (mirror of `Qab_cup`): `cap_α Q(α+1,β+1) = Q(α,β) cap_α Q(α+1,β+1)`. -/
-theorem cap_Qab (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ α + β + 1 → chebD (loopVal q) j ≠ 0) :
+theorem cap_Qab (q : kˣ) (α β : ℕ) (hd : ∀ j, j ≤ max α β → chebD (loopVal q) j ≠ 0) :
     capOp q α * Qab q (α + 1) (β + 1) = Qab q α β * (capOp q α * Qab q (α + 1) (β + 1)) := by
   have p1 := jwProps_of_le (isTL_shift q 0) (α + 1) (fun j hj => hd j (by omega)) (α + 1) le_rfl
   have h1 : jwAt q 0 α * jwAt q 0 (α + 1) = jwAt q 0 (α + 1) := p1.absL α (by omega)
@@ -88,7 +88,7 @@ theorem full_mul_Qab (q : kˣ) (a b : ℕ) (hd : ∀ j, j < a + b → chebD (loo
 
 /-- **The left eigen-equation**: `W(a,b;i) · (Q e_{a-1} Q) = lamRec a b i · W(a,b;i)`. -/
 theorem wertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i ≤ a → i ≤ b →
-    (∀ j, j ≤ a + b → chebD (loopVal q) j ≠ 0) →
+    (∀ j, j ≤ max (max a b) (a + b - 2 * i) → chebD (loopVal q) j ≠ 0) →
     Wop q a b i * (Qab q a b * modelE q (a - 1) * Qab q a b) = lamRec q a b i • Wop q a b i := by
   intro i
   induction i with
@@ -109,7 +109,7 @@ theorem wertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i �
     intro a b ha hb hia hib hd
     obtain ⟨α, rfl⟩ : ∃ α, a = α + 1 := ⟨a - 1, by omega⟩
     obtain ⟨β, rfl⟩ : ∃ β, b = β + 1 := ⟨b - 1, by omega⟩
-    have hd' : ∀ j, j ≤ α + β + 1 → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+    have hd' : ∀ j, j ≤ max α β + 1 → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
     have hQ := Qab_idem q (α + 1) (β + 1) (fun j hj => hd j (by omega))
     have hQ2 := Qab_idem q α β (fun j hj => hd j (by omega))
     have hl2 : α - i' + i' = α := by omega
@@ -125,12 +125,12 @@ theorem wertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i �
           = jwAt q 0 (α + β - 2 * i') * nestCap q (α - i') i' * (capOp q α * Qab q (α + 1) (β + 1)) := by
             simp only [mul_assoc]
         _ = jwAt q 0 (α + β - 2 * i') * nestCap q (α - i') i' *
-              (Qab q α β * (capOp q α * Qab q (α + 1) (β + 1))) := by rw [← cap_Qab q α β hd']
+              (Qab q α β * (capOp q α * Qab q (α + 1) (β + 1))) := by rw [← cap_Qab q α β (fun j hj => hd' j (by omega))]
         _ = _ := by simp only [mul_assoc]
     have hWQ : Wop q α β i' * Qab q α β = Wop q α β i' := by
       unfold Wop
       rw [mul_assoc, hQ2]
-    have hX := contraction_all q α β hd'
+    have hX := contraction_all q α β (fun j hj => hd' j (by omega))
     have key : Wop q α β i' * (capOp q α * Qab q (α + 1) (β + 1) * cupOp q α) =
         lamRec q (α + 1) (β + 1) (i' + 1) • Wop q α β i' := by
       rw [hX, mul_add, mul_smul_comm, mul_smul_comm, hWQ]
@@ -162,10 +162,11 @@ theorem wertex_eigen (q : kˣ) : ∀ (i a b : ℕ), 1 ≤ a → 1 ≤ b → i �
 
 /-- **Orthogonality of the channels**: `W_i V_j = 0` when the eigenvalues of `Q e_{a-1} Q` differ. -/
 theorem channel_orth (q : kˣ) (a b i j : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) (hia : i ≤ a) (hib : i ≤ b)
-    (hja : j ≤ a) (hjb : j ≤ b) (hd : ∀ t, t ≤ a + b → chebD (loopVal q) t ≠ 0)
+    (hja : j ≤ a) (hjb : j ≤ b)
+    (hd : ∀ t, t ≤ max (max a b) (max (a + b - 2 * i) (a + b - 2 * j)) → chebD (loopVal q) t ≠ 0)
     (hij : lamRec q a b i ≠ lamRec q a b j) : Wop q a b i * Vop q a b j = 0 := by
-  have h1 := wertex_eigen q i a b ha hb hia hib hd
-  have h2 := vertex_eigen q j a b ha hb hja hjb hd
+  have h1 := wertex_eigen q i a b ha hb hia hib (fun t ht => hd t (by omega))
+  have h2 := vertex_eigen q j a b ha hb hja hjb (fun j' hj' => hd j' (by omega))
   have h3 : lamRec q a b i • (Wop q a b i * Vop q a b j) = lamRec q a b j • (Wop q a b i * Vop q a b j) := by
     calc lamRec q a b i • (Wop q a b i * Vop q a b j)
         = (Wop q a b i * (Qab q a b * modelE q (a - 1) * Qab q a b)) * Vop q a b j := by
@@ -187,7 +188,8 @@ theorem lamRec_ne (q : kˣ) (a b i j : ℕ) (hia : i ≤ a) (hib : i ≤ b) (hja
     field_simp at h
     linear_combination h
   have hnz : ∀ m, 1 ≤ m → m ≤ a + b + 1 → qb q m ≠ 0 := fun m h1 h2 => qb_ne q hD m (hq2 m h1 h2)
-  rw [lamRec_eq q i a b hia hib hq2, lamRec_eq q j a b hja hjb hq2]
+  rw [lamRec_eq q i a b hia hib (fun m h1 h2 => hq2 m h1 (by omega)),
+    lamRec_eq q j a b hja hjb (fun m h1 h2 => hq2 m h1 (by omega))]
   rcases Nat.eq_zero_or_pos a with h0 | h0
   · subst h0; omega
   rcases Nat.eq_zero_or_pos b with h0' | h0'
