@@ -2,16 +2,19 @@ import Lightlike.TuraevViro.Star33Schur
 import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TemperleyLieb.WordTrace
 import Lightlike.TemperleyLieb.VertexBend
+import Lightlike.TuraevViro.QNumber
 
 /-!
-# A channel out of the level of a cut vanishes at the root of unity
+# A channel not admissible with the legs of a cut vanishes at the root of unity
 
 Close a network `U L` on `a + b` strands with the channel idempotent `V_i W_i` of `(a, b)` inserted, where
 `L : a + b → c + d` and `U : c + d → a + b` are words and the band `(c, d)` between them carries the projectors
-`Q(c, d)`. At `q = e^{±iπ/r}`, if the channel `x = a + b - 2i` is within the level for `(a, b)` but `(c, d, x)` is out
-of it, the closed value is `0` (`closedVal_word_cut_out_of_level_root`). The Markov trace is turned to the band
-(`mtr_mul_comm_word`) and fused there at the root (`closedVal_Qab_root`); every channel `e` of `(c, d)` left in the sum
-differs from `x`, and the word `W_e L V_i` between the two channels vanishes (`Wop_mul_word_mul_Vop_ne`).
+`Q(c, d)`. At `q = e^{±iπ/r}`, if the channel `x = a + b - 2i` is within the level for `(a, b)` but `(c, d, x)` is not
+admissible at the level (`¬ qAdm r c d x`), the closed value is `0` (`closedVal_word_cut_not_qAdm_root`). The Markov
+trace is turned to the band (`mtr_mul_comm_word`) and fused there at the root (`closedVal_Qab_root`); every channel
+`e` of `(c, d)` left in the sum differs from `x`, and the word `W_e L V_i` between the two channels vanishes
+(`Wop_mul_word_mul_Vop_ne`). If a leg of the band is empty its only channel is `c + d ≠ x`, and `L V_i` vanishes
+already (`closedVal_word_cut_zero_leg`).
 
 The projectors of the band come out of the two shapes of a rung (`Qab_mul_sh_Wop_mul_Vop`,
 `Qab_mul_Wop_mul_sh_Vop`).
@@ -68,14 +71,45 @@ namespace Lightlike.TV
 
 open Lightlike.TemperleyLieb
 
-/-- **A channel out of the level of a cut vanishes at the root of unity.** Let `L θ : a + b → c + d` and
-`U θ : c + d → a + b` be words, the band `(c, d)` carrying the projectors `Q(c, d) L = L`, `1 ≤ c, d ≤ r - 2`, and the
-product `L V_i W_i U` with continuous entries. If the channel `x = a + b - 2i` is within the level for `(a, b)`
-(`a + b - i ≤ r - 2`) but not for `(c, d)` (`r - 2 < (c + d + x) / 2`), then at `q = e^{±iπ/r}` the closure of
-`U L V_i W_i` vanishes. -/
-theorem closedVal_word_cut_out_of_level_root {r a b c d i : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
-    (hc : 1 ≤ c) (hd : 1 ≤ d) (hc' : c ≤ r - 2) (hd' : d ≤ r - 2) (hia : i ≤ a) (hib : i ≤ b)
-    (hx : a + b - i ≤ r - 2) (hout : r - 2 < (c + d + (a + b - 2 * i)) / 2)
+/-- With one leg of the band empty, the dual vertex of its only channel is the projector of the band. -/
+theorem Wop_zero_eq_Qab_of_zero (q : ℂˣ) {c d : ℕ} (h0 : c = 0 ∨ d = 0)
+    (hd : ∀ j, j < c + d → chebD (loopVal q) j ≠ 0) : Wop q c d 0 = Qab q c d := by
+  rcases h0 with rfl | rfl
+  · simp only [Wop, Qab, nestCap, zero_add, Nat.sub_zero, Nat.mul_zero, mul_one]
+    rw [show (jwAt q 0 0 : Module.End ℂ (ModelSpace ℂ)) = 1 by simp [jwAt, jw_zero], one_mul]
+    exact jwAt_idem (k := ℂ) q le_rfl (fun j hj => hd j (by omega))
+  · simp only [Wop, Qab, nestCap, add_zero, Nat.sub_zero, Nat.mul_zero, mul_one]
+    rw [show (jwAt q c 0 : Module.End ℂ (ModelSpace ℂ)) = 1 by simp [jwAt, jw_zero], mul_one]
+    exact jwAt_idem (k := ℂ) q le_rfl (fun j hj => hd j (by omega))
+
+/-- The zero-leg case of `closedVal_word_cut_not_qAdm_root`: the band `(c, d)` with `c = 0` or `d = 0` has the one
+channel `c + d`, which differs from `x`, so `L V_i = W_0 L V_i = 0`. -/
+theorem closedVal_word_cut_zero_leg {r a b c d i : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (hδ : loopVal (qE θ₀) ≠ 0) (hc' : c ≤ r - 2) (hd' : d ≤ r - 2) (hia : i ≤ a) (hib : i ≤ b)
+    (hx : a + b - i ≤ r - 2)
+    (hout : ¬ qAdm r c d (a + b - 2 * i)) (h0 : c = 0 ∨ d = 0) {U L : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hL : ∀ θ, IsTLWord (qE θ) (a + b) (c + d) (L θ)) (hQ : Qab (qE θ₀) c d * L θ₀ = L θ₀) :
+    closedVal (nestCap (qE θ₀) 0 (a + b) * U θ₀ * L θ₀ * (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) *
+      nestCup (qE θ₀) 0 (a + b)) = 0 := by
+  unfold qAdm Lightlike.Pentagon.Tri at hout
+  have hW := Wop_zero_eq_Qab_of_zero (qE θ₀) h0 (fun t ht => hθ₀.chebD_ne hr (by omega))
+  have hkill : Wop (qE θ₀) c d 0 * L θ₀ * Vop (qE θ₀) a b i = 0 :=
+    Wop_mul_word_mul_Vop_ne (qE θ₀) hδ hia hib (Nat.zero_le _) (Nat.zero_le _) (by omega) (hL θ₀)
+      (fun t ht => hθ₀.chebD_ne hr (by omega))
+  rw [hW, hQ] at hkill
+  rw [show nestCap (qE θ₀) 0 (a + b) * U θ₀ * L θ₀ * (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) *
+      nestCup (qE θ₀) 0 (a + b) = nestCap (qE θ₀) 0 (a + b) * U θ₀ * (L θ₀ * Vop (qE θ₀) a b i) *
+        (Wop (qE θ₀) a b i * nestCup (qE θ₀) 0 (a + b)) by simp only [mul_assoc], hkill]
+  simp [closedVal]
+
+/-- **A channel which is not admissible with the legs of a cut vanishes at the root of unity.** Let
+`L θ : a + b → c + d` and `U θ : c + d → a + b` be words, the band `(c, d)` carrying the projectors `Q(c, d) L = L`,
+`c, d ≤ r - 2`, and the product `L V_i W_i U` with continuous entries. If the channel `x = a + b - 2i` is within the
+level for `(a, b)` (`a + b - i ≤ r - 2`) but `(c, d, x)` is not admissible at the level (`¬ qAdm r c d x`: a triangle
+inequality or the level bound fails), then at `q = e^{±iπ/r}` the closure of `U L V_i W_i` vanishes. -/
+theorem closedVal_word_cut_not_qAdm_root {r a b c d i : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (hc' : c ≤ r - 2) (hd' : d ≤ r - 2) (hia : i ≤ a) (hib : i ≤ b)
+    (hx : a + b - i ≤ r - 2) (hout : ¬ qAdm r c d (a + b - 2 * i))
     {U L : ℝ → Module.End ℂ (ModelSpace ℂ)} (hU : ∀ θ, IsTLWord (qE θ) (c + d) (a + b) (U θ))
     (hL : ∀ θ, IsTLWord (qE θ) (a + b) (c + d) (L θ)) (hQ : Qab (qE θ₀) c d * L θ₀ = L θ₀)
     (hYn : EntryCont (c + d) (c + d)
@@ -84,8 +118,17 @@ theorem closedVal_word_cut_out_of_level_root {r a b c d i : ℕ} {θ₀ : ℝ} (
       (fun θ => L θ * (Vop (qE θ) a b i * Wop (qE θ) a b i) * U θ) θ₀) :
     closedVal (nestCap (qE θ₀) 0 (a + b) * U θ₀ * L θ₀ * (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) *
       nestCup (qE θ₀) 0 (a + b)) = 0 := by
+  have hout' := hout
+  unfold qAdm Lightlike.Pentagon.Tri at hout'
+  have hr3 : 3 ≤ r := by
+    by_contra h
+    exact hout' ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩
   set q₀ := qE θ₀
   have hδ : loopVal q₀ ≠ 0 := by simpa [chebD] using hθ₀.chebD_ne hr (n := 1) (by omega)
+  rcases Nat.eq_zero_or_pos c with hc0 | hc
+  · exact closedVal_word_cut_zero_leg hθ₀ hr hδ hc' hd' hia hib hx hout (Or.inl hc0) hL hQ
+  rcases Nat.eq_zero_or_pos d with hd0 | hd
+  · exact closedVal_word_cut_zero_leg hθ₀ hr hδ hc' hd' hia hib hx hout (Or.inr hd0) hL hQ
   have hVW : ∀ θ, IsTLWord (qE θ) (a + b) (a + b) (Vop (qE θ) a b i * Wop (qE θ) a b i) := fun θ => by
     have hV := isTLWord_sh_Vop (k := ℂ) (qE θ) (p := 0) (x := a) (y := b) (f := i) (m := a + b - 2 * i) hia hib
       (by omega)

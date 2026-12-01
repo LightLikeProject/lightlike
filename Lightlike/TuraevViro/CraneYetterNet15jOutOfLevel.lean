@@ -5,17 +5,17 @@ import Lightlike.TuraevViro.CraneYetterArcWord
 import Lightlike.TuraevViro.Star33GlueRoot
 
 /-!
-# The channels of the 15j network out of the level of a rung vanish at the root of unity
+# The channels of the 15j network not admissible with a rail pair vanish at the root of unity
 
 The opened 15j network is the closure `Open₅` after the five rungs, `Open = Open₅ R₄ R₃ R₂ R₁ R₀`
 (`net15j₅Open_peel₀` … `net15j₅Open₄_peel₄`). Between the rungs `R_t` and `R_{t+1}` the network crosses the two
 rails `(a_{t+1}, b_{t+1})`, `a = (012, I3, 014, I2, 034, I1)`, `b = (I1, 234, I0, 123, I4, 012)`. At
-`q = e^{±iπ/r}`, if the channel `x` of `(012, I1)` is within the level but `(a_{t+1}, b_{t+1}, x)` is not for some
-`t < 4`, the summand of `x` in `closedVal_net15j₅_root` vanishes (`closedVal_net15j₅_root_term_eq_zero`).
+`q = e^{±iπ/r}`, if the channel `x` of `(012, I1)` is within the level but `(a_{t+1}, b_{t+1}, x)` is not admissible
+at the level (`¬ qAdm`) for some `t < 4`, the summand of `x` in `closedVal_net15j₅_root` vanishes (`closedVal_net15j₅_root_term_eq_zero`).
 
 The peel identities ask for nonzero quantum integers beyond the level, so they are taken to the root through the
 continuity of the two closed values (`closedVal_net15j₅Open_root_eq_peeled`); then the cut between `R_t` and
-`R_{t+1}` is closed off by `closedVal_word_cut_out_of_level_root`.
+`R_{t+1}` is closed off by `closedVal_word_cut_not_qAdm_root`.
 -/
 
 open Lightlike.TemperleyLieb
@@ -245,11 +245,6 @@ lemma triad_half_le_left {x y z : ℕ} (h : IsTriad x y z) : (x + y - z) / 2 ≤
 lemma triad_half_le_right {x y z : ℕ} (h : IsTriad x y z) : (x + y - z) / 2 ≤ y := by
   obtain ⟨h1, h2, h3, h4⟩ := h; omega
 
-/-- Out of the level forces both legs to be nonzero. -/
-lemma one_le_of_out_of_level {r c d x : ℕ} (hc : c ≤ r - 2) (hd : d ≤ r - 2) (hx : x ≤ r - 2)
-    (h : r - 2 < (c + d + x) / 2) : 1 ≤ c ∧ 1 ≤ d := by
-  omega
-
 end arith
 
 section root
@@ -314,9 +309,9 @@ theorem closedVal_net15j₅Open_root_eq_peeled :
   rw [net15j₅Open_eq_peeled (aHalf θ) J I h3b h0b h1b h3t h0t h1t h2b h2t h4b h4t (N := 2 * r)
     (fun t ht => by rw [aHalf_sq]; exact hθ.1 t (by omega)) (by omega) (by omega) (by omega) (by omega)]
 
-/-- The peeled network vanishes at the root when the cut between `R₀` and `R₁`, on `(I3, 234)` is out of the level for `x`. -/
+/-- The peeled network vanishes at the root when the cut between `R₀` and `R₁`, on `(I3, 234)` is not admissible with `x` at the level. -/
 theorem closedVal_net15j₅Peeled_cut₀
-    (h : r - 2 < (I 3 + J {2, 3, 4} + (J {0, 1, 2} + I 1 - 2 * i)) / 2) :
+    (h : ¬ qAdm r (I 3) (J {2, 3, 4}) (J {0, 1, 2} + I 1 - 2 * i)) :
     closedVal (nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * net15j₅Peeled (aHalf θ₀) J I *
       (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1)) = 0 := by
@@ -351,8 +346,6 @@ theorem closedVal_net15j₅Peeled_cut₀
   have E2 := entryCont_net15jRung₂ J I θ₀ hd hJ' hI' h0t h2b
   have E3 := entryCont_net15jRung₃ J I θ₀ hd hJ' hI' h2t h4b
   have E4 := entryCont_net15jRung₄ J I θ₀ hd hJ' hI' h4t h1t
-  have hxx : J {0, 1, 2} + I 1 - 2 * i ≤ r - 2 := by clear h; omega
-  obtain ⟨hc, hd1⟩ := one_le_of_out_of_level (hI 3) (hJ _) hxx h
   have hQ : Qab (qE θ₀) (I 3) (J {2, 3, 4}) * net15jRung₀ (aHalf θ₀) J I = net15jRung₀ (aHalf θ₀) J I := by
     have := Qab_mul_sh_Wop_mul_Vop (qE θ₀) (N := r - 1) hd (p := I 3) (y := J {0, 2, 4}) (z := I 1)
       (g := (J {0, 2, 4} + I 1 - J {2, 3, 4}) / 2) (f := (I 3 + J {0, 2, 4} - J {0, 1, 2}) / 2) (hI' 3)
@@ -363,7 +356,8 @@ theorem closedVal_net15j₅Peeled_cut₀
       nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) : Module.End ℂ (ModelSpace ℂ)) =
       nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * (net15j₅Open₅ (aHalf θ₀) J I * net15jRung₄ (aHalf θ₀) J I * net15jRung₃ (aHalf θ₀) J I * net15jRung₂ (aHalf θ₀) J I * net15jRung₁ (aHalf θ₀) J I) * (net15jRung₀ (aHalf θ₀) J I) * (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) by unfold net15j₅Peeled; simp only [mul_assoc]]
-  exact closedVal_word_cut_out_of_level_root hθ₀ hr (c := I 3) (d := J {2, 3, 4}) hc hd1 (hI 3)
+  exact closedVal_word_cut_not_qAdm_root hθ₀ hr (c := I 3) (d := J {2, 3, 4})
+      (hI 3)
     (hJ _) hia hib hx h
     (U := fun θ => net15j₅Open₅ (aHalf θ) J I * net15jRung₄ (aHalf θ) J I * net15jRung₃ (aHalf θ) J I *
       net15jRung₂ (aHalf θ) J I * net15jRung₁ (aHalf θ) J I)
@@ -374,9 +368,9 @@ theorem closedVal_net15j₅Peeled_cut₀
     ((((E0 _).mul (hVW _)).mul (((((EO _).mul (E4 _)).mul (E3 _)).mul (E2 _)).mul
       (E1 (I 3 + J {2, 3, 4})))).cast_counts (two_mul _).symm (two_mul _).symm)
 
-/-- The peeled network vanishes at the root when the cut between `R₁` and `R₂`, on `(014, I0)` is out of the level for `x`. -/
+/-- The peeled network vanishes at the root when the cut between `R₁` and `R₂`, on `(014, I0)` is not admissible with `x` at the level. -/
 theorem closedVal_net15j₅Peeled_cut₁
-    (h : r - 2 < (J {0, 1, 4} + I 0 + (J {0, 1, 2} + I 1 - 2 * i)) / 2) :
+    (h : ¬ qAdm r (J {0, 1, 4}) (I 0) (J {0, 1, 2} + I 1 - 2 * i)) :
     closedVal (nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * net15j₅Peeled (aHalf θ₀) J I *
       (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1)) = 0 := by
@@ -411,8 +405,6 @@ theorem closedVal_net15j₅Peeled_cut₁
   have E2 := entryCont_net15jRung₂ J I θ₀ hd hJ' hI' h0t h2b
   have E3 := entryCont_net15jRung₃ J I θ₀ hd hJ' hI' h2t h4b
   have E4 := entryCont_net15jRung₄ J I θ₀ hd hJ' hI' h4t h1t
-  have hxx : J {0, 1, 2} + I 1 - 2 * i ≤ r - 2 := by clear h; omega
-  obtain ⟨hc, hd1⟩ := one_le_of_out_of_level (hJ _) (hI 0) hxx h
   have hQ1 : Qab (qE θ₀) (J {0, 1, 4}) (I 0) * net15jRung₁ (aHalf θ₀) J I = net15jRung₁ (aHalf θ₀) J I := by
     have := Qab_mul_sh_Wop_mul_Vop (qE θ₀) (N := r - 1) hd (p := J {0, 1, 4}) (y := J {1, 2, 4})
       (z := J {2, 3, 4}) (g := (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)
@@ -425,8 +417,8 @@ theorem closedVal_net15j₅Peeled_cut₁
       nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) : Module.End ℂ (ModelSpace ℂ)) =
       nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * (net15j₅Open₅ (aHalf θ₀) J I * net15jRung₄ (aHalf θ₀) J I * net15jRung₃ (aHalf θ₀) J I * net15jRung₂ (aHalf θ₀) J I) * (net15jRung₁ (aHalf θ₀) J I * net15jRung₀ (aHalf θ₀) J I) * (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) by unfold net15j₅Peeled; simp only [mul_assoc]]
-  exact closedVal_word_cut_out_of_level_root hθ₀ hr (c := J {0, 1, 4}) (d := I 0) hc hd1
-    (hJ _) (hI 0) hia hib hx h
+  exact closedVal_word_cut_not_qAdm_root hθ₀ hr (c := J {0, 1, 4}) (d := I 0)
+      (hJ _) (hI 0) hia hib hx h
     (U := fun θ => net15j₅Open₅ (aHalf θ) J I * net15jRung₄ (aHalf θ) J I * net15jRung₃ (aHalf θ) J I *
       net15jRung₂ (aHalf θ) J I)
     (L := fun θ => net15jRung₁ (aHalf θ) J I * net15jRung₀ (aHalf θ) J I)
@@ -436,9 +428,9 @@ theorem closedVal_net15j₅Peeled_cut₁
     (((((E1 _).mul (E0 _)).mul (hVW _)).mul ((((EO _).mul (E4 _)).mul (E3 _)).mul
       (E2 (J {0, 1, 4} + I 0)))).cast_counts (two_mul _).symm (two_mul _).symm)
 
-/-- The peeled network vanishes at the root when the cut between `R₂` and `R₃`, on `(I2, 123)` is out of the level for `x`. -/
+/-- The peeled network vanishes at the root when the cut between `R₂` and `R₃`, on `(I2, 123)` is not admissible with `x` at the level. -/
 theorem closedVal_net15j₅Peeled_cut₂
-    (h : r - 2 < (I 2 + J {1, 2, 3} + (J {0, 1, 2} + I 1 - 2 * i)) / 2) :
+    (h : ¬ qAdm r (I 2) (J {1, 2, 3}) (J {0, 1, 2} + I 1 - 2 * i)) :
     closedVal (nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * net15j₅Peeled (aHalf θ₀) J I *
       (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1)) = 0 := by
@@ -473,8 +465,6 @@ theorem closedVal_net15j₅Peeled_cut₂
   have E2 := entryCont_net15jRung₂ J I θ₀ hd hJ' hI' h0t h2b
   have E3 := entryCont_net15jRung₃ J I θ₀ hd hJ' hI' h2t h4b
   have E4 := entryCont_net15jRung₄ J I θ₀ hd hJ' hI' h4t h1t
-  have hxx : J {0, 1, 2} + I 1 - 2 * i ≤ r - 2 := by clear h; omega
-  obtain ⟨hc, hd1⟩ := one_le_of_out_of_level (hI 2) (hJ _) hxx h
   have hQ2 : Qab (qE θ₀) (I 2) (J {1, 2, 3}) * net15jRung₂ (aHalf θ₀) J I = net15jRung₂ (aHalf θ₀) J I := by
     have := Qab_mul_Wop_mul_sh_Vop (qE θ₀) (N := r - 1) hd (u := J {0, 1, 4}) (v := J {1, 3, 4})
       (z := J {1, 2, 3}) (g := (J {0, 1, 4} + J {1, 3, 4} - I 2) / 2)
@@ -490,8 +480,8 @@ theorem closedVal_net15j₅Peeled_cut₂
       nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) : Module.End ℂ (ModelSpace ℂ)) =
       nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * (net15j₅Open₅ (aHalf θ₀) J I * net15jRung₄ (aHalf θ₀) J I * net15jRung₃ (aHalf θ₀) J I) * (net15jRung₂ (aHalf θ₀) J I * net15jRung₁ (aHalf θ₀) J I * net15jRung₀ (aHalf θ₀) J I) * (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) by unfold net15j₅Peeled; simp only [mul_assoc]]
-  exact closedVal_word_cut_out_of_level_root hθ₀ hr (c := I 2) (d := J {1, 2, 3}) hc hd1
-    (hI 2) (hJ _) hia hib hx h
+  exact closedVal_word_cut_not_qAdm_root hθ₀ hr (c := I 2) (d := J {1, 2, 3})
+      (hI 2) (hJ _) hia hib hx h
     (U := fun θ => net15j₅Open₅ (aHalf θ) J I * net15jRung₄ (aHalf θ) J I * net15jRung₃ (aHalf θ) J I)
     (L := fun θ => net15jRung₂ (aHalf θ) J I * net15jRung₁ (aHalf θ) J I * net15jRung₀ (aHalf θ) J I)
     (fun θ => (((O5 θ).mul (W4 θ)).mul (W3 θ))) (fun θ => ((W2 θ).mul (W1 θ)).mul (W0 θ)) hQ
@@ -500,9 +490,9 @@ theorem closedVal_net15j₅Peeled_cut₂
     ((((((E2 _).mul (E1 _)).mul (E0 _)).mul (hVW _)).mul (((EO _).mul (E4 _)).mul
       (E3 (I 2 + J {1, 2, 3})))).cast_counts (two_mul _).symm (two_mul _).symm)
 
-/-- The peeled network vanishes at the root when the cut between `R₃` and `R₄`, on `(034, I4)` is out of the level for `x`. -/
+/-- The peeled network vanishes at the root when the cut between `R₃` and `R₄`, on `(034, I4)` is not admissible with `x` at the level. -/
 theorem closedVal_net15j₅Peeled_cut₃
-    (h : r - 2 < (J {0, 3, 4} + I 4 + (J {0, 1, 2} + I 1 - 2 * i)) / 2) :
+    (h : ¬ qAdm r (J {0, 3, 4}) (I 4) (J {0, 1, 2} + I 1 - 2 * i)) :
     closedVal (nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * net15j₅Peeled (aHalf θ₀) J I *
       (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1)) = 0 := by
@@ -537,8 +527,6 @@ theorem closedVal_net15j₅Peeled_cut₃
   have E2 := entryCont_net15jRung₂ J I θ₀ hd hJ' hI' h0t h2b
   have E3 := entryCont_net15jRung₃ J I θ₀ hd hJ' hI' h2t h4b
   have E4 := entryCont_net15jRung₄ J I θ₀ hd hJ' hI' h4t h1t
-  have hxx : J {0, 1, 2} + I 1 - 2 * i ≤ r - 2 := by clear h; omega
-  obtain ⟨hc, hd1⟩ := one_le_of_out_of_level (hJ _) (hI 4) hxx h
   have hQ3 : Qab (qE θ₀) (J {0, 3, 4}) (I 4) * net15jRung₃ (aHalf θ₀) J I = net15jRung₃ (aHalf θ₀) J I := by
     have := Qab_mul_sh_Wop_mul_Vop (qE θ₀) (N := r - 1) hd (p := J {0, 3, 4}) (y := J {0, 1, 3})
       (z := J {1, 2, 3}) (g := (J {0, 1, 3} + J {1, 2, 3} - I 4) / 2)
@@ -554,8 +542,8 @@ theorem closedVal_net15j₅Peeled_cut₃
       nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) : Module.End ℂ (ModelSpace ℂ)) =
       nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * (net15j₅Open₅ (aHalf θ₀) J I * net15jRung₄ (aHalf θ₀) J I) * (net15jRung₃ (aHalf θ₀) J I * net15jRung₂ (aHalf θ₀) J I * net15jRung₁ (aHalf θ₀) J I * net15jRung₀ (aHalf θ₀) J I) * (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1) by unfold net15j₅Peeled; simp only [mul_assoc]]
-  exact closedVal_word_cut_out_of_level_root hθ₀ hr (c := J {0, 3, 4}) (d := I 4) hc hd1
-    (hJ _) (hI 4) hia hib hx h
+  exact closedVal_word_cut_not_qAdm_root hθ₀ hr (c := J {0, 3, 4}) (d := I 4)
+      (hJ _) (hI 4) hia hib hx h
     (U := fun θ => net15j₅Open₅ (aHalf θ) J I * net15jRung₄ (aHalf θ) J I)
     (L := fun θ => net15jRung₃ (aHalf θ) J I * net15jRung₂ (aHalf θ) J I * net15jRung₁ (aHalf θ) J I *
       net15jRung₀ (aHalf θ) J I)
@@ -565,15 +553,16 @@ theorem closedVal_net15j₅Peeled_cut₃
     (((((((E3 _).mul (E2 _)).mul (E1 _)).mul (E0 _)).mul (hVW _)).mul ((EO _).mul
       (E4 (J {0, 3, 4} + I 4)))).cast_counts (two_mul _).symm (two_mul _).symm)
 
-/-- **A channel of the 15j network out of the level of a rung vanishes at the root of unity.** At
+/-- **A channel of the 15j network not admissible with a rail pair vanishes at the root of unity.** At
 `q = e^{±iπ/r}`, the summand of the channel `x = 012 + I1 - 2i` (within the level for `(012, I1)`) in
-`closedVal_net15j₅_root` is `0` when `(a_{t+1}, b_{t+1}, x)` is out of the level for one of the four inner rail pairs
+`closedVal_net15j₅_root` is `0` when `(a_{t+1}, b_{t+1}, x)` is not admissible at the level (`¬ qAdm`: a triangle
+inequality or the level bound fails) for one of the four inner rail pairs
 `(I3, 234)`, `(014, I0)`, `(I2, 123)`, `(034, I4)`. -/
 theorem closedVal_net15j₅_root_term_eq_zero
-    (hout : r - 2 < (I 3 + J {2, 3, 4} + (J {0, 1, 2} + I 1 - 2 * i)) / 2 ∨
-      r - 2 < (J {0, 1, 4} + I 0 + (J {0, 1, 2} + I 1 - 2 * i)) / 2 ∨
-      r - 2 < (I 2 + J {1, 2, 3} + (J {0, 1, 2} + I 1 - 2 * i)) / 2 ∨
-      r - 2 < (J {0, 3, 4} + I 4 + (J {0, 1, 2} + I 1 - 2 * i)) / 2) :
+    (hout : ¬ qAdm r (I 3) (J {2, 3, 4}) (J {0, 1, 2} + I 1 - 2 * i) ∨
+      ¬ qAdm r (J {0, 1, 4}) (I 0) (J {0, 1, 2} + I 1 - 2 * i) ∨
+      ¬ qAdm r (I 2) (J {1, 2, 3}) (J {0, 1, 2} + I 1 - 2 * i) ∨
+      ¬ qAdm r (J {0, 3, 4}) (I 4) (J {0, 1, 2} + I 1 - 2 * i)) :
     closedVal (nestCap (qE θ₀) 0 (J {0, 1, 2} + I 1) * net15j₅Open (aHalf θ₀) J I *
       (Vop (qE θ₀) (J {0, 1, 2}) (I 1) i * Wop (qE θ₀) (J {0, 1, 2}) (I 1) i) *
         nestCup (qE θ₀) 0 (J {0, 1, 2} + I 1)) = 0 := by
