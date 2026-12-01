@@ -501,6 +501,10 @@ import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValue
 import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValueTests
 import Lightlike.Geometry.HeatKernel.DiagCoeffOne
 import Lightlike.Geometry.HeatKernel.DiagCoeffOneTests
+import Lightlike.Geometry.HeatKernel.SolOpSmooth
+import Lightlike.Geometry.HeatKernel.SolOpSmoothTests
+import Lightlike.Geometry.HeatKernel.HeatEigenBounds
+import Lightlike.Geometry.HeatKernel.HeatEigenBoundsTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -2410,6 +2414,7 @@ import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
+import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterBridge
 import Lightlike.TuraevViro.CraneYetterThree
 import Lightlike.TuraevViro.CraneYetterThreeWeight
@@ -2437,6 +2442,7 @@ import Lightlike.TuraevViro.QSixJHexLimit
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
+import Lightlike.TuraevViro.FusionRootLimit
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
@@ -2659,6 +2665,9 @@ import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.MarkovTrace
 import Lightlike.TemperleyLieb.QTLQ
+import Lightlike.TemperleyLieb.JunctionGrading
+import Lightlike.TemperleyLieb.JunctionCyclic
+import Lightlike.TemperleyLieb.WeightedTrace
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
@@ -2672,6 +2681,7 @@ import Lightlike.TemperleyLieb.Expansion
 import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
+import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.Pentagon
 import Lightlike.TemperleyLieb.KLCoef
 import Lightlike.TemperleyLieb.TopEntry

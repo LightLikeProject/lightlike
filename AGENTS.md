@@ -25,6 +25,9 @@ columns Ready, In progress, Done and Not scheduled.
 3. **Search before writing anything**: the library (`Lightlike/`, [docs/RESULTS.md](docs/RESULTS.md)
    and the API maps), Mathlib, Physlib, and the open work (open pull requests and claimed issues).
    Reuse what exists; do not define a notion twice.
+   Start every session by reading [docs/methods.md](docs/methods.md) (the reusable techniques and
+   machinery of each area, where they live and where they are used) and the API map of your area
+   (`Lightlike/<Area>/API-map.md`).
 4. **Work its checklist.** The issue body is the milestone's checklist (from
    [docs/tasks/checklists.yaml](docs/tasks/checklists.yaml)): its main theorem, pieces, trust
    checks, catalogue entry and review items. Each item names the declarations that satisfy it. A
@@ -91,6 +94,15 @@ Everything below is recommended practice, with the reason for it.
   ([What to work on](#what-to-work-on)). A proof task's issue closes by itself once its proof is on
   `main`.
 - **AI assistance.** Fill in the template's field: the tool and the model.
+- **Reuses.** A pull request that changes a Lean file under `Lightlike/` has a line
+  `Reuses: <the library results and methods it builds on>`, or `Reuses: none (searched: <terms>)`.
+  CI fails a pull request from a branch of this repository without it; a proof-task pull request is
+  exempt, and one from a fork gets a warning. CI also warns when a new definition has the name or the
+  signature of an existing one (`scripts/reuse_check.py`): reuse it, or say in its docstring why yours
+  differs.
+- **Methods index.** A batch that brings new reusable machinery (a technique, a tactic, a general
+  construction that other results can build on) adds its entry to
+  [docs/methods.md](docs/methods.md), in the format described at the top of that file.
 - **Claims.** Comment `/claim` on a task before starting it (48 hours, or while a pull request naming
   it is open; at most 3 claims per person) and `/unclaim` to release it. A task has one claimant at a
   time (a second `/claim` is not recorded), so that two competing definitions of one notion do not

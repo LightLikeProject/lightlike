@@ -106,6 +106,10 @@ def review_cell(review, ref, prefix: str = "") -> str:
 # LL-XXXX and LL-XXXX-<letter> are draft IDs in a pull request; merging assigns the numbers
 ID_RE = re.compile(r"^LL-(?:\d{4}|XXXX(?:-[a-z])?)$")
 DRAFT_RE = re.compile(r"^LL-XXXX(?:-[a-z])?$")
+# `contributor`: the GitHub user name of an outside contributor whose pull request proved the result
+# (a proof task promoted into the library, scripts/promote_tasks.py): letters, digits and single
+# hyphens, at most 39 characters, as GitHub allows.
+HANDLE_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 REGISTRY = "docs/results.yaml"
 PENDING = "docs/results.d"
 ENTRY_RE = re.compile(r"^(\d+)\. (\S+\.lean) [-\u2014] (.+)$")
@@ -322,6 +326,9 @@ def lint_registry(root: Path, reg: list[dict]) -> list[str]:
                 errs.append(f"{i}: a main result is proven")
             elif not (isinstance(src, dict) and src.get("refs")):
                 errs.append(f"{i}: a main result cites its source")
+        if "contributor" in e and not (isinstance(e["contributor"], str) and HANDLE_RE.match(e["contributor"])):
+            errs.append(f"{i}: contributor is a GitHub user name (letters, digits, single hyphens), "
+                        f"not {e['contributor']!r}")
         if e.get("tier") == "exploratory" and "/Exploratory/" not in str(e.get("file")):
             errs.append(f"{i}: an exploratory result lives in an Exploratory/ folder")
         if e.get("source") == "exploratory" and "/Exploratory/" not in str(e.get("file")):
@@ -645,6 +652,9 @@ def selftest() -> int:
         ("source pending is accepted", "REG:  since:", "  source: pending\n  since:", False),
         ("planted: main result without a source", "REG:  since:", "  main: true\n  since:", True),
         ("planted: main result not proven", "REG:status: proven", "status: retired\n  note: gone\n  main: true\n  source:\n    refs:\n      - {ref: toy-2000, location: \"Theorem 1\"}\n", True),
+        ("a contributor's GitHub user name is accepted", "REG:  since:", "  contributor: octo-cat42\n  since:", False),
+        ("planted: contributor that is not a GitHub user name", "REG:  since:", "  contributor: \"@octo cat\"\n  since:", True),
+        ("planted: contributor with a double hyphen", "REG:  since:", "  contributor: octo--cat\n  since:", True),
         ("planted: main not true", "REG:  since:", "  main: false\n  source:\n    refs:\n      - {ref: toy-2000, location: \"Theorem 1\"}\n  since:", True),
     ]
     fails = 0
