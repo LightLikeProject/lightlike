@@ -2734,6 +2734,7 @@ import Lightlike.TemperleyLieb.VertexBendChannel
 import Lightlike.TemperleyLieb.CrossingRotate
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.RungRecoupling
+import Lightlike.TemperleyLieb.RungRecouplingMirror
 import Lightlike.TemperleyLieb.RainbowSlide
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
