@@ -2891,7 +2891,7 @@ tasks:
     labels: ["milestone", "area: pl-topology", "size: R", "research-level"]
   - id: "T-PL7c"
     kind: "milestone"
-    title: "Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side"
+    title: "Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an infinite vertex type (or with the common complex over `V ⊕ ℕ`)"
     milestone: "PL7c"
     area: "pl-topology"
     tier: "established"
