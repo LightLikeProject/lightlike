@@ -95,6 +95,15 @@ theorem closedVal_first_band_swap (q : kˣ) {n : ℕ} {L P : Module.End k (Model
   rw [← right_closure q hB hT, mul_assoc (L * P * nestCup q n n), hs, mul_one, mul_assoc L P, hc]
   simp only [mul_assoc]
 
+/-- **The first band of the last cap, closed**: for a state `S` on `2m` strands and `P` on the left legs of
+`N*(0, m)`, `⟨N*(0, m) · P · S⟩ = ⟨N*(0, m) · P · (N*(m, m) · S) · N(0, m)⟩`. -/
+theorem closedVal_cap_band_swap (q : kˣ) {m : ℕ} {P S : Module.End k (ModelSpace k)} (hS : IsCreation (m + m) S) :
+    closedVal (nestCap q 0 m * P * S) = closedVal (nestCap q 0 m * P * (nestCap q m m * S) * nestCup q 0 m) := by
+  have h1 := hS (nestCup q 0 m)
+  rw [sh_nestCup, zero_add] at h1
+  rw [mul_assoc (nestCap q 0 m * P), mul_assoc (nestCap q m m), h1, ← mul_assoc (nestCap q m m),
+    nestCap_mul_nestCup_shift, one_mul]
+
 end generic
 
 /-- **The fusion identity at the last band of a state, at the root of unity**: for `q = e^{±iπ/r}`, a state `B` on
@@ -174,5 +183,33 @@ theorem closedVal_first_band_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAn
   rw [sh_zero_left, show a + b - 2 * i + 2 * i = a + b by omega] at hV
   rw [sh_zero_left, show a + b - 2 * i + 2 * i = a + b by omega] at hW
   rw [closedVal_first_band_swap (qE θ₀) (hL θ₀).carry (fun Y => (hV.mul hW).comm_sh Y)]
+
+/-- **The fusion identity at the first band of the last cap, at the root of unity**: for `q = e^{±iπ/r}` and a
+state `S` on `2(a + b)` strands (a continuous family of words),
+`⟨N*(0, a + b) · Q(a, b) · S⟩ = Σ_i κ_i⁻¹ ⟨N*(0, a + b) · V_i W_i · S⟩` over the channels `i` with `a + b - i ≤ r - 2`. -/
+theorem closedVal_cap_band_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {a b : ℕ} (ha : 1 ≤ a)
+    (hb : 1 ≤ b) (ha' : a ≤ r - 2) (hb' : b ≤ r - 2) {S : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hS : ∀ θ, IsTLWord (qE θ) 0 (a + b + (a + b)) (S θ)) (hSc : ∀ w, EntryCont w (a + b + (a + b) + w) S θ₀) :
+    closedVal (nestCap (qE θ₀) 0 (a + b) * Qab (qE θ₀) a b * S θ₀) =
+      ∑ i ∈ (Finset.range (min a b + 1)).filter (fun i => a + b - i ≤ r - 2),
+        (kapRec (qE θ₀) a b i)⁻¹ *
+          closedVal (nestCap (qE θ₀) 0 (a + b) * (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) * S θ₀) := by
+  set n := a + b with hn
+  let O : ℝ → Module.End ℂ (ModelSpace ℂ) := fun θ => nestCap (qE θ) n n * S θ
+  have hOw : ∀ θ, IsTLWord (qE θ) n n (O θ) := fun θ => by
+    have hc := isTLWord_nestCap (k := ℂ) (qE θ) (l := n) (m := n) le_rfl n
+    rw [show n + 2 * n = n + n + n by ring] at hc
+    have hS' := (hS θ).widen n
+    rw [zero_add] at hS'
+    exact hc.mul hS'
+  have hOc : ∀ w, n ≤ w → EntryCont w w O θ₀ := fun w hw => by
+    have c1 := (entryCont_nestCap' (l := n) (m := w) hw θ₀ n).cast_counts (show _ = n + n + w by omega) rfl
+    exact (c1.mul (hSc w)).congr fun θ => rfl
+  have key := closedVal_Qab_root (X := fun _ => 1) (Y := O) hθ₀ hr ha hb ha' hb' (fun _ => Subalgebra.one_mem _)
+    (fun θ => (hOw θ).mem_CSub) (EntryCont.one _ _) (hOc n le_rfl) (EntryCont.one _ _) (hOc (2 * n) (by omega))
+  simp only [mul_one] at key
+  refine (closedVal_cap_band_swap (qE θ₀) (hS θ₀).isCreation).trans (key.trans ?_)
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [closedVal_cap_band_swap (qE θ₀) (hS θ₀).isCreation]
 
 end Lightlike.TV
