@@ -1,6 +1,7 @@
 import Mathlib
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.HeatCoeffs
+import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValue
 import Lightlike.Geometry.HeatKernel.WorldFunctionBounds
 import Lightlike.Asymptotics.ExpDecay
 import Lightlike.Asymptotics.GaussianIntegralPi
@@ -171,6 +172,8 @@ structure IsChartParametrix (g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ)
   H_eq : ∀ t p y, H t p y = θ (y - p) * (heatGaussian n (σ (p, y)) t * truncAnsatz (fun k y => u k (p, y)) N t y)
   heatError_le : ∃ C : ℝ, ∀ t ∈ Ioc (0 : ℝ) 1, ∀ p, ‖p - x‖ < r → ∀ y, ∃ D, HasDerivAt (fun s => H s p y) D t ∧
     |D + coordLaplacian g (H t p) y| ≤ C * t ^ ((N : ℝ) - n / 2)
+  /-- The first heat coefficient on the diagonal is a sixth of the scalar curvature. -/
+  u_one_diag : ∀ p, ‖p - x‖ < r → u 1 (p, p) = scalarCurvature g p / 6
 
 set_option maxHeartbeats 1200000 in
 /-- **The parametrix in a chart, at every order with the same coefficients**: near `x` there are `r > 0`, coefficients
@@ -358,6 +361,10 @@ theorem exists_chart_parametrix_uniform {g : (Fin n → ℝ) → Matrix (Fin n) 
         ∑ k ∈ Finset.range (N + 1), t ^ k * coordGradPair g (fun z => θ (z - p)) (fun z => u k (p, z)) y :=
       hgU'.coordGradPair_sum_smul_right _ (fun k => t ^ k) hup hqΩ
     rw [coordGradPair_gauss_mul hσd hUd t, hgpU]
+  have hu1 : ∀ p, ‖p - x‖ < r → u 1 (p, p) = scalarCurvature g p / 6 := fun p hp => by
+    have hpΩ : (p, p) ∈ Ω := hKcΩ (hmemK p p hp (by rw [sub_self, norm_zero]; exact hr))
+    exact hg'.heatCoeff_one_diag hΩo hΩU hσs hus heik hVs hpΩ (hVd p hpΩ).1 (hVd p hpΩ).2 hσV (hdiag p hpΩ).2
+      (htr p 1)
   refine ⟨H, ⟨hr, fun p hp => (hdiag p ?_).2, fun t ht p hp => ?_,
     ⟨CG, a, hapos, hGauss⟩, ⟨CG * (Real.pi / a) ^ ((n : ℝ) / 2), fun t ht p hp => ?_⟩,
     hΩo, hxΩ, fun p y hp hy => hKcΩ (hmemK p y hp hy), hΩU, hVs, hus, hVd, hσV,
@@ -372,7 +379,7 @@ theorem exists_chart_parametrix_uniform {g : (Fin n → ℝ) → Matrix (Fin n) 
       have := hA2 _ (hmemK p y hp hy)
       rw [Real.norm_eq_abs, abs_of_nonneg (Finset.sum_nonneg fun k _ => abs_nonneg _)] at this
       exact (abs_sum_pow_mul_le ht.1.le ht.2 N _).trans (this.trans (le_abs_self _))⟩,
-    fun t p y => rfl, ⟨C, fun t ht p hp y => ?_⟩⟩⟩
+    fun t p y => rfl, ⟨C, fun t ht p hp y => ?_⟩, hu1⟩⟩
   · exact hKcΩ (hmemK p p hp (by simpa using hr))
   · have hpp := hKcΩ (hmemK p p hp (by simpa using hr))
     simp only [hHdef, sub_self, hθ1 0 (hKW₀ (mem_closedBall_self (by linarith))), one_mul, heatGaussian,
