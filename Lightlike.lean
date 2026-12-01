@@ -2702,6 +2702,7 @@ import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
+import Lightlike.TemperleyLieb.VertexBend
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
