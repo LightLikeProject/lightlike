@@ -154,6 +154,11 @@ are the unique continuous extension [104]. The discrete terms are the coefficien
 [106] for every F in L², and the formal degree is (n/2 − 1/2)/(4π²) with n/2 the half weight of the lowest K-type [105].
 The transforms are the block outputs of the K × K decomposition with the unimodular phase of their ladder construction
 removed, which leaves the norms unchanged [102]. Not proved: surjectivity of the transform onto the direct integral.
+With the Haar measure haarR/(4π²) and the orthonormal K-type bases π^{-1/2} e_k (‖e_k‖² = π for the odd basis too [107])
+the formula has no constants: for f in L¹ ∩ L², ∫ |f|² is the sum over all K-types of ∫_0^∞ ρ tanh(πρ) |∫ f ⟨ê_a, π^{even}_{-2ρ}
+ê_b⟩|² dρ and ∫_0^∞ ρ coth(πρ) |∫ f ⟨ê_a, π^{odd}_{±2ρ} ê_b⟩|² dρ, plus the sum over n ≥ 2 of (n/2 − 1/2) = (j − 1/2), j = n/2
+the Bargmann label, times the Hilbert–Schmidt-type sums of D_n^+ and D_n^-; for a general f in L² the same holds with the
+transforms, which are √(density) times these coefficients on L¹ ∩ L² and their unique continuous extension [108].
 
 Further results of this area in the results catalogue:
 The spherical Plancherel theorem for SL(2,R): the spherical transform is a unitary equivalence from
@@ -435,6 +440,12 @@ non-vacuity check (stated, not proven) [41].
 105. Lightlike/Lorentz/SL2ROddPlancherel/DiscreteTie.lean - `Lorentz.SL2ROddPlancherel.hsMinus_eq_discreteSeries`,
     `Lorentz.SL2ROddPlancherel.formalDegree_eq_half_weight`
 106. Lightlike/Lorentz/SL2ROddPlancherel/DiscreteMinusTie.lean - `Lorentz.SL2ROddPlancherel.hsPlus_eq_discreteSeriesMinus`
+107. Lightlike/Lorentz/SL2ROddPlancherel/WeightNorm.lean - `Lorentz.SL2R.norm_sq_weightL2`
+108. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelNormalized.lean - `Lorentz.SL2ROddPlancherel.plancherel_normalized`,
+    `Lorentz.SL2ROddPlancherel.plancherel_normalized_L2`, `Lorentz.SL2ROddPlancherel.tieOutEven_ae_normalized`,
+    `Lorentz.SL2ROddPlancherel.tieOutOdd_ae_normalized`, `Lorentz.SL2ROddPlancherel.tieOutEven_unique_normalized`,
+    `Lorentz.SL2ROddPlancherel.tieOutOdd_unique_normalized`, `Lorentz.SL2ROddPlancherel.norm_eHat`,
+    `Lorentz.SL2ROddPlancherel.norm_oHat`
 
 ## References
 
