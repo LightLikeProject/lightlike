@@ -2,19 +2,18 @@ import Mathlib
 import Lightlike.TuraevViro.KLContinuityRoot
 import Lightlike.TuraevViro.Star33GlueRoot
 import Lightlike.TuraevViro.CraneYetterNet15jCont
+import Lightlike.TuraevViro.CraneYetterNet15jTheta
 
 /-!
 # A channel of the 15j network at the root of unity, from its value at a generic angle
 
 The channel term of `net15j₅` fused at the pair `(012, I 1)` (the summand of `closedVal_net15j₅_root`),
-`T_x(θ) = ⟨N*(0, n) · net15j₅Open · V_x W_x · N(0, n)⟩`, is continuous in the angle (`continuousAt_net15j₅Channel`). At
-a generic angle it is `κ_x` times the product of the ladder coefficients (`ladderCoef`: `Δ_x`, the inverse twist of the
-closure, and per rung the Kauffman–Lins coefficient times the bubble coefficient of the rung). When every triad of the
-ladder is within the level, that product is continuous at the root (`continuousAt_ladderCoef`), so the identity at a
-generic angle passes to the root (`net15j₅Channel_root`).
-
-The rails and rungs are those of the ladder rotated to the level pair `(012, I 1)`: rails
-`a = [012, I3, 014, I2, 034, I1]`, `b = [I1, 234, I0, 123, I4, 012]`, rungs `c = [024, 124, 134, 013, 023]`.
+`T_x(θ) = ⟨N*(0, n) · net15j₅Open · V_x W_x · N(0, n)⟩`, is continuous in the angle (`continuousAt_net15j₅Channel`).
+At a generic angle it is the ladder coefficient times the inverse twist of the closure, the bubble coefficient and the
+loop value of the channel (`closedVal_net15j₅_channel`, with the recoupling coefficients `Fc`). Its Kauffman–Lins
+form `net15jLadderKL` (`Fc` replaced by `klCoef`) is continuous at the root when every vertex triad and every triad
+of a rail pair with the channel is within the level (`continuousAt_net15jLadderKL`), so the identity at the generic
+angles near the root passes to the root (`net15j₅Channel_root`).
 -/
 
 open Complex Finset Filter Topology Lightlike.Pentagon
@@ -31,65 +30,20 @@ theorem eq_of_eventually_punctured {T F : ℝ → ℂ} {θ₀ : ℝ} (hT : Conti
 
 section ladder
 
-variable {k : Type*} [Field k]
+variable {k : Type*} [Field k] (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
 
-/-- **The coefficient of a channel along a ladder** with rails `A, B` (six labels each, `(A 5, B 5)` the closing pair)
-and rungs `C`, for the total channel `x`: `Δ_x` times the inverse twist of the closure times, per rung `t`, the
-Kauffman–Lins coefficient of the rung times the bubble coefficient of the rung on the rail `b`. -/
-noncomputable def ladderCoef (a : kˣ) (A B : Fin 6 → ℕ) (C : Fin 5 → ℕ) (x : ℕ) : k :=
-  deltaKL (a ^ 2) x * (twistEig a (B 5) (A 5) ((A 5 + B 5 - x) / 2))⁻¹ *
-    ∏ t : Fin 5, klCoef (a ^ 2) (B t.castSucc) (C t) (A t.succ) ((C t + B t.castSucc - B t.succ) / 2)
-        ((A t.succ + B t.succ - x) / 2) ((A t.succ + C t - A t.castSucc) / 2) ((A t.castSucc + B t.castSucc - x) / 2) *
-      kapRec (a ^ 2) (C t) (B t.castSucc) ((C t + B t.castSucc - B t.succ) / 2)
+/-- **The ladder coefficient of a channel** in the Kauffman–Lins form: `net15jLadderCoef` with every recoupling
+coefficient `Fc` replaced by its value `klCoef` (`Fc_eq_klCoef`); rungs 0, 1, 3 in the first orientation, rungs 2, 4
+mirrored. -/
+noncomputable def net15jLadderKL (i d₀ d₁ d₂ d₃ : ℕ) : k :=
+  let q := a ^ 2
+  (klCoef q (I 1) (J {0, 2, 4}) (I 3) ((J {0, 2, 4} + I 1 - J {2, 3, 4}) / 2) d₀ ((I 3 + J {0, 2, 4} - J {0, 1, 2}) / 2) i * kapRec q (J {0, 2, 4}) (I 1) ((J {0, 2, 4} + I 1 - J {2, 3, 4}) / 2)) *
+    (klCoef q (J {2, 3, 4}) (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) d₁ ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) d₀ * kapRec q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) *
+    (klCoef q (J {0, 1, 4}) (J {1, 3, 4}) (J {1, 2, 3}) ((J {0, 1, 4} + J {1, 3, 4} - I 2) / 2) d₂ ((J {1, 2, 3} + J {1, 3, 4} - I 0) / 2) d₁ * kapRec q (J {0, 1, 4}) (J {1, 3, 4}) ((J {0, 1, 4} + J {1, 3, 4} - I 2) / 2)) *
+    (klCoef q (J {1, 2, 3}) (J {0, 1, 3}) (J {0, 3, 4}) ((J {0, 1, 3} + J {1, 2, 3} - I 4) / 2) d₃ ((J {0, 1, 3} + J {0, 3, 4} - I 2) / 2) d₂ * kapRec q (J {0, 1, 3}) (J {1, 2, 3}) ((J {0, 1, 3} + J {1, 2, 3} - I 4) / 2)) *
+    (klCoef q (J {0, 3, 4}) (J {0, 2, 3}) (J {0, 1, 2}) ((J {0, 3, 4} + J {0, 2, 3} - I 1) / 2) i ((J {0, 1, 2} + J {0, 2, 3} - I 4) / 2) d₃ * kapRec q (J {0, 3, 4}) (J {0, 2, 3}) ((J {0, 3, 4} + J {0, 2, 3} - I 1) / 2))
 
 end ladder
-
-/-- The rails `a` of the ladder rotated to the level pair `(012, I 1)`. -/
-def rotRailA (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) : Fin 6 → ℕ :=
-  ![J {0, 1, 2}, I 3, J {0, 1, 4}, I 2, J {0, 3, 4}, I 1]
-
-/-- The rails `b` of the ladder rotated to the level pair `(012, I 1)`. -/
-def rotRailB (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) : Fin 6 → ℕ :=
-  ![I 1, J {2, 3, 4}, I 0, J {1, 2, 3}, I 4, J {0, 1, 2}]
-
-/-- The rungs of the ladder rotated to the level pair `(012, I 1)`. -/
-def rotRung (J : Finset (Fin 5) → ℕ) : Fin 5 → ℕ :=
-  ![J {0, 2, 4}, J {1, 2, 4}, J {1, 3, 4}, J {0, 1, 3}, J {0, 2, 3}]
-
-/-- **The ladder coefficient is continuous at the root of unity** when all labels are at most `r - 2` and every
-triad of the ladder (the vertices of the rungs on both rails and the rails with the channel) is within the level. -/
-theorem continuousAt_ladderCoef {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {A B : Fin 6 → ℕ}
-    {C : Fin 5 → ℕ} {x : ℕ} (hB : ∀ t, B t ≤ r - 2) (hC : ∀ t, C t ≤ r - 2)
-    (hv : ∀ t : Fin 5, qAdm r (B t.castSucc) (C t) (B t.succ))
-    (hw : ∀ t : Fin 5, qAdm r (A t.succ) (C t) (A t.castSucc)) (hl : ∀ t : Fin 6, qAdm r (A t) (B t) x) :
-    ContinuousAt (fun θ => ladderCoef (aHalf θ) A B C x) θ₀ := by
-  have hx : x ≤ r - 2 := by have := hl 0; unfold qAdm Tri at this; omega
-  simp only [ladderCoef, aHalf_sq]
-  refine ((continuousAt_deltaKL_root hθ₀ hr x).mul ((continuous_twistEig_qE _ _ _).continuousAt.inv₀ ?_)).mul
-    (tendsto_finsetProd _ fun t _ => ?_)
-  · have ha : ((qE (θ₀ / 2) : ℂˣ) : ℂ) ≠ 0 := (qE (θ₀ / 2)).ne_zero
-    unfold twistEig
-    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero ha))))
-      (pow_ne_zero _ (mul_ne_zero (pow_ne_zero _ ha) (pow_ne_zero _ (inv_ne_zero ha))))
-  · have v := hv t; have w := hw t; have l0 := hl t.castSucc; have l1 := hl t.succ
-    unfold qAdm Tri at v w l0 l1
-    have e1 : B t.castSucc + C t - 2 * ((C t + B t.castSucc - B t.succ) / 2) = B t.succ := by omega
-    have e2 : B t.succ + A t.succ - 2 * ((A t.succ + B t.succ - x) / 2) = x := by omega
-    have e3 : C t + A t.succ - 2 * ((A t.succ + C t - A t.castSucc) / 2) = A t.castSucc := by omega
-    have h1 : qAdm r (B t.castSucc) (C t) (B t.castSucc + C t - 2 * ((C t + B t.castSucc - B t.succ) / 2)) := by
-      rw [e1]; exact hv t
-    have h2 : qAdm r (B t.castSucc + C t - 2 * ((C t + B t.castSucc - B t.succ) / 2)) (A t.succ)
-        (B t.castSucc + C t - 2 * ((C t + B t.castSucc - B t.succ) / 2) + A t.succ -
-          2 * ((A t.succ + B t.succ - x) / 2)) := by
-      rw [e1, e2]; exact qAdm_swap12 (hl t.succ)
-    have h3 : qAdm r (C t) (A t.succ) (C t + A t.succ - 2 * ((A t.succ + C t - A t.castSucc) / 2)) := by
-      rw [e3]; exact qAdm_swap12 (hw t)
-    have h4 : qAdm r (B t.castSucc) (C t + A t.succ - 2 * ((A t.succ + C t - A t.castSucc) / 2))
-        (B t.castSucc + C t - 2 * ((C t + B t.castSucc - B t.succ) / 2) + A t.succ -
-          2 * ((A t.succ + B t.succ - x) / 2)) := by
-      rw [e3, e1, e2]; exact qAdm_swap12 (hl t.castSucc)
-    exact (continuousAt_klCoef_root hθ₀ hr h1 h2 h3 h4).mul (continuousAt_kapRec θ₀ _ _ _ fun j hj =>
-      hθ₀.chebD_ne hr (le_trans hj (max_le (hC t) (hB _))))
 
 section channel
 
@@ -118,38 +72,104 @@ theorem continuousAt_net15j₅Channel {θ₀ : ℝ} {N : ℕ} (hd : ∀ j, j < N
   have cap := (entryCont_nestCap' (l := 0) (m := 0) le_rfl θ₀ n).cast_counts (show 0 + 2 * n = n + n by omega) rfl
   exact ((((cap.mul op).mul vw).mul cup).congr fun θ => rfl).continuousAt_closedVal
 
+end channel
+
+/-- A recoupling coefficient is continuous at the root when its four triads, named by their colours, are within the
+level. -/
+lemma continuousAt_klCoef_rung {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {a b c e d f d' A₁ X A₃ : ℕ}
+    (e1 : a + b - 2 * e = A₁) (e2 : A₁ + c - 2 * d = X) (e3 : b + c - 2 * f = A₃) (h1 : qAdm r a b A₁)
+    (h2 : qAdm r A₁ c X) (h3 : qAdm r b c A₃) (h4 : qAdm r a A₃ X) :
+    ContinuousAt (fun θ : ℝ => klCoef (qE θ) a b c e d f d') θ₀ := by
+  subst e1 e2 e3
+  exact continuousAt_klCoef_root hθ₀ hr h1 h2 h3 h4
+
+/-- **The ladder coefficient is continuous at the root of unity** when every vertex triad and every triad of a rail
+pair with the channel is within the level. -/
+theorem continuousAt_net15jLadderKL {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (hJ : ∀ s, J s ≤ r - 2) (hI : ∀ m, I m ≤ r - 2)
+    (q3b : qAdm r (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (q0b : qAdm r (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (q1b : qAdm r (J {2, 3, 4}) (J {0, 2, 4}) (I 1)) (q3t : qAdm r (J {0, 2, 4}) (J {0, 1, 2}) (I 3))
+    (q0t : qAdm r (J {1, 2, 3}) (J {1, 3, 4}) (I 0)) (q1t : qAdm r (J {0, 3, 4}) (J {0, 2, 3}) (I 1))
+    (q2b : qAdm r (J {0, 1, 4}) (J {1, 3, 4}) (I 2)) (q2t : qAdm r (J {0, 1, 3}) (J {0, 3, 4}) (I 2))
+    (q4b : qAdm r (J {0, 1, 3}) (J {1, 2, 3}) (I 4)) (q4t : qAdm r (J {0, 1, 2}) (J {0, 2, 3}) (I 4))
+    {i d₀ d₁ d₂ d₃ : ℕ}
+    (t0 : J {2, 3, 4} + I 3 - 2 * d₀ = J {0, 1, 2} + I 1 - 2 * i)
+    (t1 : I 0 + J {0, 1, 4} - 2 * d₁ = I 3 + J {2, 3, 4} - 2 * d₀)
+    (t2 : I 2 + J {1, 2, 3} - 2 * d₂ = J {0, 1, 4} + I 0 - 2 * d₁)
+    (t3 : I 4 + J {0, 3, 4} - 2 * d₃ = I 2 + J {1, 2, 3} - 2 * d₂)
+    (t4 : I 1 + J {0, 1, 2} - 2 * i = J {0, 3, 4} + I 4 - 2 * d₃)
+    (l0 : qAdm r (J {0, 1, 2}) (I 1) (J {0, 1, 2} + I 1 - 2 * i)) (l1 : qAdm r (I 3) (J {2, 3, 4}) (J {0, 1, 2} + I 1 - 2 * i))
+    (l2 : qAdm r (J {0, 1, 4}) (I 0) (J {0, 1, 2} + I 1 - 2 * i)) (l3 : qAdm r (I 2) (J {1, 2, 3}) (J {0, 1, 2} + I 1 - 2 * i))
+    (l4 : qAdm r (J {0, 3, 4}) (I 4) (J {0, 1, 2} + I 1 - 2 * i)) :
+    ContinuousAt (fun θ => net15jLadderKL (aHalf θ) J I i d₀ d₁ d₂ d₃) θ₀ := by
+  have hdm : ∀ {u v : ℕ}, u ≤ r - 2 → v ≤ r - 2 → ∀ j, j ≤ max u v → chebD (loopVal (qE θ₀)) j ≠ 0 :=
+    fun hu hv j hj => hθ₀.chebD_ne hr (le_trans hj (max_le hu hv))
+  simp only [net15jLadderKL, aHalf_sq]
+  exact ((((((continuousAt_klCoef_rung hθ₀ hr (by have := q1b; unfold qAdm Tri at this; omega) (by omega) (by have := q3t; unfold qAdm Tri at this; omega)
+      (qAdm_perm_321 q1b) (qAdm_swap12 l1) (qAdm_perm_132 q3t) (qAdm_swap12 l0)).mul
+      (continuousAt_kapRec θ₀ _ _ _ (hdm (hJ _) (hI _)))).mul
+    ((continuousAt_klCoef_rung hθ₀ hr (by have := q0b; unfold qAdm Tri at this; omega) (by omega) (by have := q3b; unfold qAdm Tri at this; omega)
+      (qAdm_swap12 q0b) (qAdm_swap12 l2) (q3b) (qAdm_swap12 l1)).mul
+      (continuousAt_kapRec θ₀ _ _ _ (hdm (hJ _) (hJ _))))).mul
+    ((continuousAt_klCoef_rung hθ₀ hr (by have := q2b; unfold qAdm Tri at this; omega) (by omega) (by have := q0t; unfold qAdm Tri at this; omega)
+      (q2b) (l3) (qAdm_swap12 q0t) (l2)).mul
+      (continuousAt_kapRec θ₀ _ _ _ (hdm (hJ _) (hJ _))))).mul
+    ((continuousAt_klCoef_rung hθ₀ hr (by have := q4b; unfold qAdm Tri at this; omega) (by omega) (by have := q2t; unfold qAdm Tri at this; omega)
+      (qAdm_swap12 q4b) (qAdm_swap12 l4) (q2t) (qAdm_swap12 l3)).mul
+      (continuousAt_kapRec θ₀ _ _ _ (hdm (hJ _) (hJ _))))).mul
+    ((continuousAt_klCoef_rung hθ₀ hr (by have := q1t; unfold qAdm Tri at this; omega) (by omega) (by have := q4t; unfold qAdm Tri at this; omega)
+      (q1t) (qAdm_swap12 l0) (qAdm_swap12 q4t) (l4)).mul
+      (continuousAt_kapRec θ₀ _ _ _ (hdm (hJ _) (hJ _)))))
+
+
 /-- **A channel of the 15j network at the root of unity**: if at the generic angles near `θ₀` the channel term is
-`κ_x` times the ladder coefficient (the rung recoupling of the ladder), and every triad of the ladder is within the
+the Kauffman–Lins ladder coefficient times the inverse twist of the closure, the bubble coefficient and the loop value
+of the channel (the rung recoupling of the ladder), and every vertex triad and every rail–channel triad is within the
 level, then the same holds at `θ₀`. -/
 theorem net15j₅Channel_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
-    (hJ : ∀ s, J s ≤ r - 2) (hI : ∀ m, I m ≤ r - 2)
+    (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (hJ : ∀ s, J s ≤ r - 2) (hI : ∀ m, I m ≤ r - 2)
+    (q3b : qAdm r (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (q0b : qAdm r (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (q1b : qAdm r (J {2, 3, 4}) (J {0, 2, 4}) (I 1)) (q3t : qAdm r (J {0, 2, 4}) (J {0, 1, 2}) (I 3))
+    (q0t : qAdm r (J {1, 2, 3}) (J {1, 3, 4}) (I 0)) (q1t : qAdm r (J {0, 3, 4}) (J {0, 2, 3}) (I 1))
+    (q2b : qAdm r (J {0, 1, 4}) (J {1, 3, 4}) (I 2)) (q2t : qAdm r (J {0, 1, 3}) (J {0, 3, 4}) (I 2))
+    (q4b : qAdm r (J {0, 1, 3}) (J {1, 2, 3}) (I 4)) (q4t : qAdm r (J {0, 1, 2}) (J {0, 2, 3}) (I 4))
+    {i d₀ d₁ d₂ d₃ : ℕ}
+    (t0 : J {2, 3, 4} + I 3 - 2 * d₀ = J {0, 1, 2} + I 1 - 2 * i)
+    (t1 : I 0 + J {0, 1, 4} - 2 * d₁ = I 3 + J {2, 3, 4} - 2 * d₀)
+    (t2 : I 2 + J {1, 2, 3} - 2 * d₂ = J {0, 1, 4} + I 0 - 2 * d₁)
+    (t3 : I 4 + J {0, 3, 4} - 2 * d₃ = I 2 + J {1, 2, 3} - 2 * d₂)
+    (t4 : I 1 + J {0, 1, 2} - 2 * i = J {0, 3, 4} + I 4 - 2 * d₃)
+    (l0 : qAdm r (J {0, 1, 2}) (I 1) (J {0, 1, 2} + I 1 - 2 * i)) (l1 : qAdm r (I 3) (J {2, 3, 4}) (J {0, 1, 2} + I 1 - 2 * i))
+    (l2 : qAdm r (J {0, 1, 4}) (I 0) (J {0, 1, 2} + I 1 - 2 * i)) (l3 : qAdm r (I 2) (J {1, 2, 3}) (J {0, 1, 2} + I 1 - 2 * i))
+    (l4 : qAdm r (J {0, 3, 4}) (I 4) (J {0, 1, 2} + I 1 - 2 * i))
     (h3b : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (h0b : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
     (h1b : IsTriad (J {2, 3, 4}) (J {0, 2, 4}) (I 1)) (h3t : IsTriad (J {0, 2, 4}) (J {0, 1, 2}) (I 3))
     (h0t : IsTriad (J {1, 2, 3}) (J {1, 3, 4}) (I 0)) (h1t : IsTriad (J {0, 3, 4}) (J {0, 2, 3}) (I 1))
     (h2b : IsTriad (J {0, 1, 4}) (J {1, 3, 4}) (I 2)) (h2t : IsTriad (J {0, 1, 3}) (J {0, 3, 4}) (I 2))
     (h4b : IsTriad (J {0, 1, 3}) (J {1, 2, 3}) (I 4)) (h4t : IsTriad (J {0, 1, 2}) (J {0, 2, 3}) (I 4))
-    {i : ℕ} (hia : i ≤ J {0, 1, 2}) (hib : i ≤ I 1)
-    (hv : ∀ t : Fin 5, qAdm r (rotRailB J I t.castSucc) (rotRung J t) (rotRailB J I t.succ))
-    (hw : ∀ t : Fin 5, qAdm r (rotRailA J I t.succ) (rotRung J t) (rotRailA J I t.castSucc))
-    (hl : ∀ t : Fin 6, qAdm r (rotRailA J I t) (rotRailB J I t) (J {0, 1, 2} + I 1 - 2 * i))
-    (hgen : ∀ᶠ θ in 𝓝[≠] θ₀, net15j₅Channel J I i θ = kapRec (qE θ) (J {0, 1, 2}) (I 1) i *
-      ladderCoef (aHalf θ) (rotRailA J I) (rotRailB J I) (rotRung J) (J {0, 1, 2} + I 1 - 2 * i)) :
-    net15j₅Channel J I i θ₀ = kapRec (qE θ₀) (J {0, 1, 2}) (I 1) i *
-      ladderCoef (aHalf θ₀) (rotRailA J I) (rotRailB J I) (rotRung J) (J {0, 1, 2} + I 1 - 2 * i) := by
+    (hia : i ≤ J {0, 1, 2}) (hib : i ≤ I 1)
+    (hgen : ∀ᶠ θ in 𝓝[≠] θ₀, net15j₅Channel J I i θ = net15jLadderKL (aHalf θ) J I i d₀ d₁ d₂ d₃ *
+      (twistEig (aHalf θ) (J {0, 1, 2}) (I 1) i)⁻¹ * kapRec (qE θ) (J {0, 1, 2}) (I 1) i * deltaKL (qE θ) (J {0, 1, 2} + I 1 - 2 * i)) :
+    net15j₅Channel J I i θ₀ = net15jLadderKL (aHalf θ₀) J I i d₀ d₁ d₂ d₃ *
+      (twistEig (aHalf θ₀) (J {0, 1, 2}) (I 1) i)⁻¹ * kapRec (qE θ₀) (J {0, 1, 2}) (I 1) i *
+        deltaKL (qE θ₀) (J {0, 1, 2} + I 1 - 2 * i) := by
   have hd : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
   have hJ' : ∀ s, J s ≤ r - 1 := fun s => (hJ s).trans (by omega)
   have hI' : ∀ m, I m ≤ r - 1 := fun m => (hI m).trans (by omega)
-  have hB : ∀ t, rotRailB J I t ≤ r - 2 := fun t => by
-    fin_cases t <;> simp [rotRailB, hJ, hI]
-  have hC : ∀ t, rotRung J t ≤ r - 2 := fun t => by
-    fin_cases t <;> simp [rotRung, hJ]
-  have hx : J {0, 1, 2} + I 1 - 2 * i ≤ r - 1 := by
-    have := hl 0; simp only [rotRailA, rotRailB] at this; unfold qAdm Tri at this; simp at this; omega
-  have hT := continuousAt_net15j₅Channel J I hd hJ' hI' h3b h0b h1b h3t h0t h1t h2b h2t h4b h4t hia hib hx
+  have hx : J {0, 1, 2} + I 1 - 2 * i ≤ r - 2 := by have := l0; unfold qAdm Tri at this; omega
+  have hT := continuousAt_net15j₅Channel J I hd hJ' hI' h3b h0b h1b h3t h0t h1t h2b h2t h4b h4t hia hib
+    (by omega)
+  have hL := continuousAt_net15jLadderKL hθ₀ hr J I hJ hI q3b q0b q1b q3t q0t q1t q2b q2t q4b q4t t0 t1 t2 t3 t4
+    l0 l1 l2 l3 l4
+  have hne : twistEig (aHalf θ₀) (J {0, 1, 2}) (I 1) i ≠ 0 := by
+    have ha : ((aHalf θ₀ : ℂˣ) : ℂ) ≠ 0 := (aHalf θ₀).ne_zero
+    unfold twistEig
+    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero ha))))
+      (pow_ne_zero _ (mul_ne_zero (pow_ne_zero _ ha) (pow_ne_zero _ (inv_ne_zero ha))))
+  have hw : ContinuousAt (fun θ => (twistEig (aHalf θ) (J {0, 1, 2}) (I 1) i)⁻¹) θ₀ :=
+    (continuous_twistEig_qE _ _ _).continuousAt.inv₀ hne
   have hκ := continuousAt_kapRec θ₀ i (J {0, 1, 2}) (I 1) fun j hj =>
     hθ₀.chebD_ne hr (le_trans hj (max_le (hJ _) (hI 1)))
-  exact eq_of_eventually_punctured hT (hκ.mul (continuousAt_ladderCoef hθ₀ hr hB hC hv hw hl)) hgen
-
-end channel
+  exact eq_of_eventually_punctured hT (((hL.mul hw).mul hκ).mul (continuousAt_deltaKL_root hθ₀ hr _)) hgen
 
 end Lightlike.TV
