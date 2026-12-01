@@ -2424,6 +2424,7 @@ import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
+import Lightlike.TuraevViro.ModelMap
 import Lightlike.TuraevViro.Star33CutWords
 import Lightlike.TuraevViro.Star33Open1
 import Lightlike.TuraevViro.Star33Isotopy
@@ -2431,6 +2432,9 @@ import Lightlike.TuraevViro.Star33Opening
 import Lightlike.TuraevViro.CraneYetterArcWord
 import Lightlike.TuraevViro.BandRotation
 import Lightlike.TuraevViro.CraneYetterNet15jMarkov
+import Lightlike.TuraevViro.WordContinuity
+import Lightlike.TuraevViro.CraneYetterNet15jCont
+import Lightlike.TuraevViro.CraneYetterNet15jRoot
 import Lightlike.TuraevViro.Star33OpenWord
 import Lightlike.TuraevViro.HorizontalReflection
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
@@ -2466,6 +2470,7 @@ import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
 import Lightlike.TuraevViro.FusionRootLimit
+import Lightlike.TuraevViro.FreeLoop
 import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TuraevViro.HopfLinkRoot
 import Lightlike.TuraevViro.BandGlueRoot
@@ -2711,6 +2716,7 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
+import Lightlike.TemperleyLieb.RungRecoupling
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.CrossingPush
