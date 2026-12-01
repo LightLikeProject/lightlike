@@ -2428,6 +2428,7 @@ import Lightlike.TuraevViro.ModelMap
 import Lightlike.TuraevViro.ModelFlip
 import Lightlike.TuraevViro.ModelFlipCut
 import Lightlike.TuraevViro.Star33CutWords
+import Lightlike.TuraevViro.Star33Schur
 import Lightlike.TuraevViro.Star33Open1
 import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.Star33Opening
