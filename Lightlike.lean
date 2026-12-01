@@ -2428,6 +2428,8 @@ import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.CraneYetterArcWord
 import Lightlike.TuraevViro.BandRotation
 import Lightlike.TuraevViro.CraneYetterNet15jMarkov
+import Lightlike.TuraevViro.WordContinuity
+import Lightlike.TuraevViro.CraneYetterNet15jCont
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterNet15jMove4
