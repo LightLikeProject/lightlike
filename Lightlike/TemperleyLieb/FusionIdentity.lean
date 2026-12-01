@@ -54,7 +54,7 @@ theorem Wop_mul_Vop (q : kˣ) (a b i : ℕ) (hia : i ≤ a) (hib : i ≤ b)
     (hd : ∀ j, j ≤ a + b → chebD (loopVal q) j ≠ 0) :
     Wop q a b i * Vop q a b i = kapRec q a b i • jwAt q 0 (a + b - 2 * i) := by
   have hQ := Qab_idem q a b (fun j hj => hd j (by omega))
-  have hn := vertex_norm_value q i a b hia hib hd
+  have hn := vertex_norm_value q i a b hia hib (fun j hj => hd j (by omega))
   unfold Wop Vop
   calc jwAt q 0 (a + b - 2 * i) * nestCap q (a - i) i * Qab q a b *
         (Qab q a b * nestCup q (a - i) i * jwAt q 0 (a + b - 2 * i))

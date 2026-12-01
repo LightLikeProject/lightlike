@@ -64,7 +64,7 @@ theorem Wop_mul_Vop_self (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i ≤ b)
     calc _ = jwAt q 0 (a + b - 2 * i) * nestCap q (a - i) i * (Qab q a b * Qab q a b) * nestCup q (a - i) i *
           jwAt q 0 (a + b - 2 * i) := by simp only [mul_assoc]
       _ = _ := by rw [hQ]; simp only [mul_assoc]
-  rw [e, vertex_norm_value q i a b hia hib hd]
+  rw [e, vertex_norm_value q i a b hia hib (fun j hj => hd j (by omega))]
 
 /-- **The theta net**: closing the vertex `V(a, b; c)` with its dual gives `κ Δ_c = θ(a, b, c)`. -/
 theorem closedVal_theta (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i ≤ b)
