@@ -20,7 +20,9 @@ one network in which the dumbbell of the tetrahedron in the first 4-simplex is c
   slot of the star after the 3-3 move; the band of `1̂` is the rightmost one after its bottom vertex, so its cut word needs
   no rotation over infinity;
 * the host cut at the dumbbell of `0̂` (`net15jCut0`, `closedValCut0`, `closedVal_net15jCut0_glue`), the slot of the
-  tetrahedron `1345` of the host `01345` after the 3-3 move.
+  tetrahedron `1345` of the host `01345` after the 3-3 move;
+* the left-right mirror of the cut word at `1̂` with crossings kept (`net15jCut1RH`), for the reversed legs of the
+  tetrahedron `1345`.
 
 The closing identities of the cut words (that the cut network with `V_e W_e` in its slot is the 15j network, and that
 the reflected cut word closes to the second network) are checked numerically and are isotopy targets.
@@ -423,5 +425,44 @@ theorem closedVal_net15jCut0_glue [CharZero k] (a : kˣ) (J : Finset (Fin 5) →
               x i * closedVal (net15jCut0 a J I (Vop (a ^ 2) (J {1, 2, 3}) (J {1, 3, 4}) j *
                 Wop (a ^ 2) (J {1, 2, 4}) (J {2, 3, 4}) i)) else 0 :=
   linear_cut (a ^ 2) _ _ _ _ hab hab2 hcd hcd2 (closedValCut0 a J I) X x hS
+
+section mirror
+
+variable (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- **The left-right mirror of the cut word at `1̂`, crossings kept**: `net15jCut1R` reflected in a vertical line (every
+position mirrored in the current width, the legs of every vertex and the blocks of every crossing exchanged). It maps
+the legs `(024, 234)` to `(023, 034)`, the order of the host `01345` at the tetrahedron `1345` against `12345`, and
+closes to the 15j network (checked numerically, generated from the symbolic mirror). -/
+noncomputable def net15jCut1RH : Module.End k (ModelSpace k) :=
+  let q := a ^ 2
+  let j : Fin 5 → Fin 5 → Fin 5 → ℕ := fun x y z => J {x, y, z}
+  let f012 := j 0 1 2; let f013 := j 0 1 3; let f014 := j 0 1 4; let f023 := j 0 2 3; let f024 := j 0 2 4
+  let f034 := j 0 3 4; let f123 := j 1 2 3; let f124 := j 1 2 4; let f134 := j 1 3 4; let f234 := j 2 3 4
+  let arms : ℕ → ℕ → ℕ → ℕ := fun x y c => (x + y - c) / 2
+  nestCap q (f023 + f034) (f024 + f234) *
+  nestCap q (f023 + f024 + f034 + f234) f024 *
+  nestCap q (f023 + 2 * f024 + f034 + f234) f124 *
+  nestCap q (f023 + 2 * f024 + f034 + f234) f234 *
+  nestCap q (f023 + 2 * f024 + f034 + f124 + 3 * f234) f014 *
+  sh (f014 + f023 + 2 * f024 + f034 + f124 + 3 * f234) (Vop q f014 f124 (arms f014 f124 (I 3))) *
+  sh (f023 + 2 * f024 + f034 + 2 * f234) (Vop q f234 f124 (arms f234 f124 (I 0))) *
+  nestCup q (f023 + f034) (f024 + f234) *
+  sh (I 0 + f014 + f023 + f034) (Wop q f012 f024 (arms f012 f024 (I 3))) *
+  sh (f023 + f034) (Wop q f134 f123 (arms f134 f123 (I 0))) *
+  nestCup q (f012 + f014 + f023 + f034 + f123 + f134) f024 *
+  bandCross a (f023 + f034) f123 f134 *
+  bandCross a f023 f123 f034 *
+  nestCap q (f023 + f123) f013 *
+  sh (2 * f013 + f023 + f034 + f123) (Vop q f134 f014 (arms f134 f014 (I 2))) *
+  sh f023 (Vop q f123 f013 (arms f123 f013 (I 4))) *
+  sh (I 4 + f013 + f023 + f034) (Wop q f034 f013 (arms f034 f013 (I 2))) *
+  sh f023 (Wop q f023 f012 (arms f023 f012 (I 4))) *
+  nestCup q (f012 + f013 + 2 * f023) f034 *
+  nestCup q (f012 + 2 * f023) f013 *
+  nestCup q 0 f023 *
+  nestCup q 0 f012
+
+end mirror
 
 end Lightlike.TV
