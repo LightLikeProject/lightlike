@@ -1,0 +1,13 @@
+- id: LL-XXXX-b
+  title: The Plancherel isometries of the even K-type blocks of L²(SL(2,ℝ)) are onto
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/EvenBlockSurjective.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.blockL2_onto, Lightlike.Lorentz.SL2RPlancherel.blockL2N_onto, Lightlike.Lorentz.SL2RPlancherel.coshApproxIter]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "For all natural r, l the block isometry blockL2 r l of the same-sign even K-types (2l, −2r) is onto L²(0, ∞) (blockL2_onto), and so is the isometry blockL2N s l of the continuous part of an opposite-sign even block (blockL2N_onto). The proof (BlockSameSurjective.lean) writes the block target as π √W Φ(𝒜G), W = w_l w_r a positive even polynomial of degree 2(l + r), approximates in H^{l+r+1} by Abel transforms using exists_cutoff_approx_iter and the C^k cosh approximation exists_cosh_cutoff_approx_iter (coshApproxIter), and concludes with the fundamental lemma. No hypothesis. Comparison with the source: pending; Knapp (Chapter II) was not read at the statement."
+  since: unreleased

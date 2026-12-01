@@ -159,6 +159,9 @@ the formula has no constants: for f in L¹ ∩ L², ∫ |f|² is the sum over al
 ê_b⟩|² dρ and ∫_0^∞ ρ coth(πρ) |∫ f ⟨ê_a, π^{odd}_{±2ρ} ê_b⟩|² dρ, plus the sum over n ≥ 2 of (n/2 − 1/2) = (j − 1/2), j = n/2
 the Bargmann label, times the Hilbert–Schmidt-type sums of D_n^+ and D_n^-; for a general f in L² the same holds with the
 transforms, which are √(density) times these coefficients on L¹ ∩ L² and their unique continuous extension [108].
+Towards the surjectivity of the transform: the K × K decomposition is onto the families with m₀ − m₁ even [109];
+polynomially weighted bounds and Hᵏ cutoffs for the weighted Fourier transform [110]; the discrete part is ℓ² of the
+discrete-series coefficients [111]; and the even block isometries are onto [112].
 
 Further results of this area in the results catalogue:
 The spherical Plancherel theorem for SL(2,R): the spherical transform is a unitary equivalence from
@@ -446,6 +449,14 @@ non-vacuity check (stated, not proven) [41].
     `Lorentz.SL2ROddPlancherel.tieOutOdd_ae_normalized`, `Lorentz.SL2ROddPlancherel.tieOutEven_unique_normalized`,
     `Lorentz.SL2ROddPlancherel.tieOutOdd_unique_normalized`, `Lorentz.SL2ROddPlancherel.norm_eHat`,
     `Lorentz.SL2ROddPlancherel.norm_oHat`
+109. Lightlike/Lorentz/SL2RPlancherel/KKSurjective.lean - `Lorentz.SL2RPlancherel.kkIso_surjective`,
+    `Lorentz.SL2RPlancherel.cartanZ_kak`, `Lorentz.SL2RPlancherel.cartanW_kak`, `Lorentz.SL2RPlancherel.kkCoeff_kkTest`
+110. Lightlike/Lorentz/SL2RPlancherel/PhiSobolev.lean - `Lorentz.SL2RPlancherel.integral_weight_phi_le`,
+    `Lorentz.SL2RPlancherel.exists_cutoff_approx_iter`, `Lorentz.SL2RPlancherel.phi_dS`
+111. Lightlike/Lorentz/SL2RPlancherel/DiscreteOnto.lean - `Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq`,
+    `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`
+112. Lightlike/Lorentz/SL2RPlancherel/EvenBlockSurjective.lean - `Lorentz.SL2RPlancherel.blockL2_onto`,
+    `Lorentz.SL2RPlancherel.blockL2N_onto`, `Lorentz.SL2RPlancherel.coshApproxIter`
 
 ## References
 
