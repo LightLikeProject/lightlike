@@ -505,6 +505,15 @@ import Lightlike.Geometry.HeatKernel.SolOpSmooth
 import Lightlike.Geometry.HeatKernel.SolOpSmoothTests
 import Lightlike.Geometry.HeatKernel.HeatEigenBounds
 import Lightlike.Geometry.HeatKernel.HeatEigenBoundsTests
+import Lightlike.Geometry.HeatKernel.HeatKernelExpansion
+import Lightlike.Geometry.HeatKernel.HeatKernelExpansionTests
+import Lightlike.Geometry.HeatKernel.SmoothSeriesOn
+import Lightlike.Geometry.HeatKernel.SmoothSeriesOnTests
+import Lightlike.Geometry.HeatKernel.SeriesTermBounds
+import Lightlike.Geometry.HeatKernel.LeviKernelJointSmooth
+import Lightlike.Geometry.HeatKernel.LeviKernelJointSmoothTests
+import Lightlike.Geometry.Riemannian.HeatTrace
+import Lightlike.Geometry.Riemannian.HeatTraceTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -2416,6 +2425,7 @@ import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.Star33Opening
+import Lightlike.TuraevViro.CraneYetterArcWord
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterNet15jMove4
@@ -2450,6 +2460,7 @@ import Lightlike.TuraevViro.ModelContinuity
 import Lightlike.TuraevViro.FusionRootLimit
 import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TuraevViro.HopfLinkRoot
+import Lightlike.TuraevViro.BandGlueRoot
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
@@ -2691,6 +2702,7 @@ import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.RainbowCross
+import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
