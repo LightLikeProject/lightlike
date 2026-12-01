@@ -144,6 +144,15 @@ only for `ν = 0` and `1 + ε + 2k = 0` [99]; the weight vectors are complete in
 series of SL(2,R) is irreducible for every real ν when the parity is even and for every ν ≠ 0 when it is odd; the
 single excluded case, the odd series at ν = 0, is exactly where the linking argument breaks [101].
 
+For every F in L²(SL(2,R)) the Plancherel formula holds in terms of these representations: ‖F‖² is (2π)² times the sums
+over the even and the odd K-types of the squared norms of the transforms `tieOutEven F (a, b)` and `tieOutOdd F (a, b)`
+in L²(0, ∞), plus the sum over n ≥ 2 of the formal degree (n − 1)/(8π²) times the Hilbert–Schmidt-type sums
+Σ_{j,l} |∫ F(g) ⟨ê_j, D_n^±(g) ê_l⟩ dg|² of the holomorphic and antiholomorphic discrete series in their K-type basis. For
+F in L¹ ∩ L² the transforms are, for almost every ρ > 0, √(ρ tanh(πρ))/(π (2π)²) and √(ρ coth(πρ))/(π (2π)²) times the
+matrix coefficients ∫ F(g) ⟨e_a, π_{∓2ρ}(g) e_b⟩ dg of the even and odd principal series; for a general F in L² they are
+the unique continuous extension. The transforms are the block outputs of the K × K decomposition with the unimodular phase
+of their ladder construction removed, which leaves the norms unchanged [102].
+
 Further results of this area in the results catalogue:
 The spherical Plancherel theorem for SL(2,R): the spherical transform is a unitary equivalence from
 L²(1,∞) onto L²(0,∞), with the density ρ tanh(πρ) [32]. The spherical Plancherel formula for SL(2,R) on
@@ -414,6 +423,9 @@ non-vacuity check (stated, not proven) [41].
 100. Lightlike/Lorentz/SL2RIrreducible/PrincipalComplete.lean - `Lorentz.SL2R.weightL2_complete`
 101. Lightlike/Lorentz/SL2RIrreducible/Principal.lean - `Lorentz.SL2R.principalSeries_isIrreducible`,
     `Lorentz.SL2R.weightExp_sub_eq_zero_iff`, `Lorentz.SL2R.exists_weightExp_sub_eq_zero_iff`
+102. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTie.lean - `Lorentz.SL2ROddPlancherel.plancherel_tie`,
+    `Lorentz.SL2ROddPlancherel.hsSeries`, `Lorentz.SL2ROddPlancherel.sq_tieDensityE`,
+    `Lorentz.SL2ROddPlancherel.sq_tieDensityO`
 
 ## References
 
