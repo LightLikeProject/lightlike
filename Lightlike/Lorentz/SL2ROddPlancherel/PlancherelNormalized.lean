@@ -19,7 +19,9 @@ conjugate-linear in its first argument, so `⟨ê_a, π(g) ê_b⟩` is the `(a, 
 The label of the discrete series: `D_n^±` is indexed by its lowest `K`-weight `n ≥ 2`; its Bargmann label is `j = n/2`
 (`j = 1, 3/2, 2, …`), and the weight `n/2 - 1/2` is `j - 1/2`.  The parameter of the principal series: the library's
 `principalSeries ε ν` has the multiplier `|t|^{iν - 1}`, so `ν = -2ρ` is the parameter `s = 1/2 + iρ`; the odd blocks
-`(a, b)` with `a ≥ 0 > b` use `ν = 2ρ`, the equivalent representation `π_{-ν} ≅ π_ν`.
+`(a, b)` with `a ≥ 0 > b` use `ν = 2ρ` (`oddParam`), the equivalent representation: `π_{-ν} ≅ π_ν` through an
+intertwining operator that is diagonal in the `K`-type basis with entries of modulus one, so the moduli of the coefficients
+are the same at `±2ρ` (this intertwiner is not formalised here; the formula is stated with the parameter used).
 
 For a general `f ∈ L²(μ)` the coefficient integrals need not converge (the principal-series coefficients are not square
 integrable).  There the formula holds with the transforms `tieOutEven F (a, b)` and `tieOutOdd F (a, b)` of `L²(0, ∞)`
