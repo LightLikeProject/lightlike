@@ -2424,6 +2424,7 @@ import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
+import Lightlike.TuraevViro.ModelMap
 import Lightlike.TuraevViro.Star33CutWords
 import Lightlike.TuraevViro.Star33Open1
 import Lightlike.TuraevViro.Star33Isotopy
