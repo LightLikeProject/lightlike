@@ -2591,6 +2591,7 @@ import Lightlike.Dirac.ModeClassify
 import Lightlike.Dirac.ModeSphere
 import Lightlike.Dirac.EigenPole
 import Lightlike.TemperleyLieb.Basic
+import Lightlike.TemperleyLieb.DumbbellGlue
 import Lightlike.TemperleyLieb.JonesWenzl
 import Lightlike.TemperleyLieb.Model
 import Lightlike.TemperleyLieb.CupCap
