@@ -2439,6 +2439,7 @@ import Lightlike.TuraevViro.CraneYetterNet15jPeelFifth
 import Lightlike.TuraevViro.CraneYetterNet15jClosure
 import Lightlike.TuraevViro.CraneYetterNet15jRungs
 import Lightlike.TuraevViro.CraneYetterNet15jRungsMirror
+import Lightlike.TuraevViro.CraneYetterNet15jTheta
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterNet15jMove4
