@@ -85,8 +85,16 @@ tetrahedron, the signed dimensions (-1)^n [n+1], the theta-graph factors of the 
 braided vertex given by the evaluation of the ribbon graph of Fig. 23 of {2} (a closed form with the braiding
 eigenvalue of Rbr, complex conjugated on the other orientation), times a power of N = -2r/(q - q^{-1})^2. The zero
 colouring has weight 1 on every complex, for either orientation, and the vertex of the reversed orientation is the
-complex conjugate [37]. The invariance under the 4D Pachner moves and the values on the 4-sphere and on CP² are not yet
-formalized (the closed form is checked numerically only). [TODO]
+complex conjugate [37]. The quantum 15j symbol, a sum over one spin of five quantum 6j symbols weighted by a quantum
+dimension, is defined [40]. The ω-loop around a strand of colour j gives N δ_{j0}, and Σ_i Δ_i² = N [41]. The state sum is
+the sum over the colourings away from the star of a move of the outer weight times a local sum of the star, so each 4D
+Pachner move (3-3, 2-4, 4-2, 1-5, 5-1) leaves it unchanged once the local sums agree, up to the powers of N the move
+changes [42]; the local identities themselves are hypotheses there. At r = 3 with colours 0, 1 the weight of a colouring
+is an integer times a power of q^{1/2} [43], and the state sum of the boundary of the 5-simplex is 2 = N [44]. On the
+3-3 move of the boundary of the 5-simplex at r = 3 the two local sums agree on a boundary colouring, and with the
+quantum dimensions taken at a wrong q they differ [45]. The invariance under the 4D Pachner moves (the local
+identities) and the values on CP² and the comparison of the value on S⁴ with {2} are not yet formalized (the closed form
+of the vertex is checked numerically only). [TODO]
 
 ## Lean References
 
@@ -140,6 +148,14 @@ formalized (the closed form is checked numerically only). [TODO]
     `TV.craneYetterWeight_zero`
 38. Lightlike/TuraevViro/QBiedenharnElliott.lean - `TV.qBiedenharnElliott_all`
 39. Lightlike/TuraevViro/TuraevViroMoves.lean - `TV.turaevViro_move23_all`, `TV.turaevViro_move14_all`
+40. Lightlike/TuraevViro/QFifteenJ.lean - `TV.qFifteenJ`, `TV.qFifteenJ_zero`
+41. Lightlike/TuraevViro/CraneYetterDims.lean - `TV.sum_tlDelta_hopf`, `TV.sum_tlDelta_sq`
+42. Lightlike/TuraevViro/CraneYetterMoves.lean - `TV.craneYetter_eq_outer_sum`, `TV.craneYetter_move_of_local`,
+    `TV.craneYetter_move33_of_local`, `TV.craneYetter_move24_of_local`, `TV.craneYetter_move15_of_local`,
+    `TV.craneYetter_move_of_locals`
+43. Lightlike/TuraevViro/CraneYetterThreeWeight.lean - `TV.craneYetterWeight_three`
+44. Lightlike/TuraevViro/CraneYetterSphereSum.lean - `TV.craneYetter_sphere_three`
+45. Lightlike/TuraevViro/CraneYetterTests.lean - `TV.Test.move33_local_three`, `TV.Test.move33_wrong_q`
 
 ## References
 
