@@ -345,7 +345,7 @@ theorem Eop_idem {i : ℕ} (hi : i ≤ a) (hi' : i ≤ b)
 theorem Eop_orth (ha : 1 ≤ a) (hb : 1 ≤ b) {i j : ℕ} (hi : i ≤ a) (hi' : i ≤ b) (hj : j ≤ a) (hj' : j ≤ b)
     (hij : i ≠ j) (hq2 : ∀ m, 1 ≤ m → m ≤ a + b + 1 → (q : k) ^ (2 * m) ≠ 1) :
     Eop q a b i * Eop q a b j = 0 := by
-  have h0 := channel_orth q a b i j ha hb hi hi' hj hj' hd (lamRec_ne q a b i j hi hi' hj hj' hij hq2)
+  have h0 := channel_orth q a b i j ha hb hi hi' hj hj' (fun t ht => hd t (by omega)) (lamRec_ne q a b i j hi hi' hj hj' hij hq2)
   unfold Eop
   rw [smul_mul_assoc, mul_smul_comm, smul_smul]
   have : Vop q a b i * Wop q a b i * (Vop q a b j * Wop q a b j) = 0 := by

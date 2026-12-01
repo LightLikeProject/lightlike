@@ -20,7 +20,7 @@ example : ∃ ev : ℕ → ℝ, ev 0 = 0 ∧ Monotone ev ∧ Tendsto ev atTop at
     a 0 = (4 * Real.pi) ^ (-(2 : ℝ) / 2) *
       (NondegMetric.ofRiemannian (flatRiemannian 2)).volumeMeasure.real univ ∧
     HasHeatExpansion (heatTrace ev fun _ => 1) 2 a 3 := by
-  obtain ⟨ev, -, h0, hm, ht, -, -, a, ha0, hK⟩ :=
+  obtain ⟨ev, -, h0, hm, ht, -, -, a, ha0, -, hK⟩ :=
     Riemannian.exists_laplace_spectrum_heatExpansion (flatRiemannian 2) (by norm_num)
   exact ⟨ev, h0, hm, ht, a, by simpa using ha0, hK 3⟩
 

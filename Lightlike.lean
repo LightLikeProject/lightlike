@@ -497,6 +497,10 @@ import Lightlike.Geometry.HeatKernel.LaplacianSecondJet
 import Lightlike.Geometry.HeatKernel.LaplacianSecondJetTests
 import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiag
 import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiagTests
+import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValue
+import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValueTests
+import Lightlike.Geometry.HeatKernel.DiagCoeffOne
+import Lightlike.Geometry.HeatKernel.DiagCoeffOneTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
@@ -779,6 +783,9 @@ import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieOut
 import Lightlike.Lorentz.SL2ROddPlancherel.OddTieOut
 import Lightlike.Lorentz.SL2ROddPlancherel.DiscreteTie
 import Lightlike.Lorentz.SL2ROddPlancherel.TieExtension
+import Lightlike.Lorentz.SL2ROddPlancherel.DiscreteMinusTie
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelTie
+import Lightlike.Lorentz.SL2ROddPlancherel.TieCompact
 import Lightlike.Lorentz.SL2ROddPlancherel.OddFForm
 import Lightlike.Lorentz.SL2ROddPlancherel.BaseCoefficient
 import Lightlike.Lorentz.SL2ROddPlancherel.ComplexFourier
@@ -2428,6 +2435,8 @@ import Lightlike.TuraevViro.QSixJGenericPentagon
 import Lightlike.TuraevViro.QSixJGenericHex
 import Lightlike.TuraevViro.QSixJHexLimit
 import Lightlike.TuraevViro.HexagonRoot
+import Lightlike.TuraevViro.FusionRoot
+import Lightlike.TuraevViro.ModelContinuity
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
@@ -2649,6 +2658,7 @@ import Lightlike.TemperleyLieb.ChannelFusion
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.MarkovTrace
+import Lightlike.TemperleyLieb.QTLQ
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
@@ -2661,6 +2671,7 @@ import Lightlike.TemperleyLieb.GramVanish
 import Lightlike.TemperleyLieb.Expansion
 import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.CapShift
+import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.Pentagon
 import Lightlike.TemperleyLieb.KLCoef
 import Lightlike.TemperleyLieb.TopEntry
