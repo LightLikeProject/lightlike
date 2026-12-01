@@ -2570,6 +2570,7 @@ import Lightlike.TemperleyLieb.ChannelFusion
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.MarkovTrace
+import Lightlike.TemperleyLieb.QTLQ
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
