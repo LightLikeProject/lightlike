@@ -2,6 +2,7 @@ import Mathlib
 import Lightlike.Geometry.HeatKernel.HeatTraceZero
 import Lightlike.Geometry.HeatKernel.HeatTraceIntegral
 import Lightlike.Geometry.HeatKernel.SortedEnum
+import Lightlike.Geometry.HeatKernel.DiagCoeffOne
 
 /-!
 # The Laplace spectrum and the small-time expansion of its heat trace
@@ -10,15 +11,15 @@ On a compact Riemannian manifold `M` of dimension `n > 0`, `M` non-empty, the ei
 operator form a sequence `0 = λ₀ ≤ λ₁ ≤ … → ∞`, counted with multiplicity by an orthonormal eigenbasis of
 `L²(M, vol_g)`. The heat trace `Θ(t) = ∑_k e^{-tλ_k}` converges for every `t > 0`, and it has the expansion
 `Θ(t) = ∑_{k<K} a_k t^{k - n/2} + O(t^{K - n/2})` as `t → 0⁺` for every `K`, with `a_0 = (4π)^{-n/2} vol_g(M)`
+and `a_1 = (4π)^{-n/2} ∫_M R/6 dvol_g`, `R` the scalar curvature of the Levi-Civita connection
 (`Lightlike.Riemannian.exists_laplace_spectrum_heatExpansion`). Here `a_k = (4π)^{-n/2} ∫ u_k(x, x)` for the
-Minakshisundaram–Pleijel coefficients of any parametrix atlas of order `≥ k`.
+Minakshisundaram–Pleijel coefficients of any parametrix atlas of order `≥ k`, and `u_1(x, x) = R(x)/6`
+(`ParametrixAtlas.diagCoeff_one`).
 
 **The hypotheses `0 < n` and `[Nonempty M]` are needed and are the only additions to the GE8 m1 statement.**
 - For `n = 0`, a compact `0`-dimensional manifold is a finite set, so `L²(M)` is finite-dimensional and the
   eigenvalues form no infinite sequence `→ ∞`.
 - For `M = ∅`, `L²(M) = 0` has no eigenvalue, so there is no `λ₀ = 0`.
-
-`a_1 = (4π)^{-n/2} ∫ R/6` is not part of this file; it needs `u_1(x, x) = R(x)/6`.
 
 ## Proof
 
@@ -107,7 +108,8 @@ variable [SecondCountableTopology M] [IsManifold 𝓘(ℝ, Fin n → ℝ) 2 M] [
   representative whose real and imaginary parts are `C²` with `Δ φ_k = λ_k φ_k`;
 - the eigenvalues satisfy `0 = λ₀ ≤ λ₁ ≤ … → ∞`;
 - `Θ(t) = ∑ e^{-tλ_k}` converges for every `t > 0`;
-- `Θ` has the heat expansion to every order, with `a_0 = (4π)^{-n/2} vol_g(M)`. -/
+- `Θ` has the heat expansion to every order, with `a_0 = (4π)^{-n/2} vol_g(M)` and
+  `a_1 = (4π)^{-n/2} ∫_M R/6 dvol_g`. -/
 theorem exists_laplace_spectrum_heatExpansion [Nonempty M] (hn : 0 < n) :
     ∃ (ev : ℕ → ℝ) (b : HilbertBasis ℕ ℂ (Lp ℂ 2 (NondegMetric.ofRiemannian hR).volumeMeasure)),
       ev 0 = 0 ∧ Monotone ev ∧ Tendsto ev atTop atTop ∧
@@ -118,6 +120,8 @@ theorem exists_laplace_spectrum_heatExpansion [Nonempty M] (hn : 0 < n) :
           (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => (φ x).im) x = ev k * (φ x).im) ∧
       (∀ t > 0, Summable fun k => Real.exp (-t * ev k)) ∧
       ∃ a : ℕ → ℝ, a 0 = (4 * Real.pi) ^ (-(n : ℝ) / 2) * (NondegMetric.ofRiemannian hR).volumeMeasure.real univ ∧
+        a 1 = (4 * Real.pi) ^ (-(n : ℝ) / 2) * ∫ x, (leviCivita (NondegMetric.ofRiemannian hR)).scalarCurvatureAt
+          (NondegMetric.ofRiemannian hR) x / 6 ∂(NondegMetric.ofRiemannian hR).volumeMeasure ∧
         ∀ K, HasHeatExpansion (heatTrace ev fun _ => 1) n a K := by
   have := (NondegMetric.ofRiemannian hR).isFiniteMeasure_volumeMeasure
   have := (NondegMetric.ofRiemannian hR).isOpenPosMeasure_volumeMeasure
@@ -210,7 +214,10 @@ theorem exists_laplace_spectrum_heatExpansion [Nonempty M] (hn : 0 < n) :
     have h2 := (hexp K).mono (by omega : k + 1 ≤ K + n + 3 + 1)
     exact h1.coeff_unique h2 k (Nat.lt_succ_self k)
   refine ⟨ev, b', hev0, hmono, htend, fun k => by rw [hb'e]; exact hφ (e k), fun t ht => ?_,
-    a, by simp only [ha]; exact (A 0).traceCoeff_zero, fun K => ?_⟩
+    a, by simp only [ha]; exact (A 0).traceCoeff_zero, by
+      simp only [ha, ParametrixAtlas.traceCoeff]
+      congr 1
+      exact integral_congr_ae (Eventually.of_forall fun x => (A 1).diagCoeff_one x), fun K => ?_⟩
   · have ht' : min t (1 / 2) ∈ Ioo (0 : ℝ) 1 := ⟨lt_min ht (by norm_num), (min_le_right _ _).trans_lt (by norm_num)⟩
     have hs := (e.summable_iff.2 (htr _ ht').summable)
     refine hs.of_nonneg_of_le (fun _ => (Real.exp_pos _).le) fun k => Real.exp_le_exp.2 ?_

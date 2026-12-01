@@ -499,6 +499,8 @@ import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiag
 import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiagTests
 import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValue
 import Lightlike.Geometry.HeatKernel.HeatCoeffOneDiagValueTests
+import Lightlike.Geometry.HeatKernel.DiagCoeffOne
+import Lightlike.Geometry.HeatKernel.DiagCoeffOneTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
