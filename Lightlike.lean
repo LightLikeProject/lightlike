@@ -2445,6 +2445,7 @@ import Lightlike.TuraevViro.CraneYetterNet15jPeelSecond
 import Lightlike.TuraevViro.CraneYetterNet15jPeelThird
 import Lightlike.TuraevViro.CraneYetterNet15jPeelFourth
 import Lightlike.TuraevViro.CraneYetterNet15jPeelFifth
+import Lightlike.TuraevViro.CraneYetterNet15jClosure
 import Lightlike.TuraevViro.Star33OpenWord
 import Lightlike.TuraevViro.HorizontalReflection
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
