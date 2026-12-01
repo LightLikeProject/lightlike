@@ -336,6 +336,33 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Lorentz.Poincare.WignerClassification`, `Lorentz.Poincare.pairing`, `Lorentz.Poincare.IsIrreducible`, `Lorentz.Poincare.lightPL_eq`
 - **Used in:** 5 files in 1 area, 0 outside Lorentz; e.g. `Lorentz/PoincareIrreps/Tests.lean`, `Lorentz/PoincareIrreps/LightPoincare.lean`, `Lorentz/PoincareIrreps/PauliLubanski.lean`
 
+### Identification of Plancherel block outputs with matrix coefficients of the library's representations
+
+- **Area:** Lorentz
+- **Does:** Turns a block isometry of the K × K decomposition, known as a transform `√(W)/c(2ρ) · pairing(2ρ)` on smooth sources, into the statement that its output is an explicit factor times the matrix coefficient ∫ f(g) ⟨e_a, π(g) e_b⟩ dg of a library principal series; removes the unimodular phase by an isometric multiplication on L²(0, ∞), and characterises the result as the unique continuous extension from the smooth class.
+- **Files:** `Lorentz/SL2ROddPlancherel/OddTieSame.lean`, `Lorentz/SL2ROddPlancherel/EvenTieSame.lean`, `Lorentz/SL2ROddPlancherel/UnimodularMul.lean`, `Lorentz/SL2ROddPlancherel/EvenTieOut.lean`, `Lorentz/SL2ROddPlancherel/OddTieOut.lean`, `Lorentz/SL2ROddPlancherel/TieExtension.lean`, `Lorentz/SL2ROddPlancherel/PlancherelTie.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.ae_eq_tie_block`, `Lorentz.SL2ROddPlancherel.ae_eq_tie_block_even`, `Lorentz.SL2RPlancherel.mulU`, `Lorentz.SL2ROddPlancherel.tieOutEven`, `Lorentz.SL2ROddPlancherel.tieOutOdd`, `Lorentz.SL2ROddPlancherel.tieOutEven_unique`, `Lorentz.SL2ROddPlancherel.ae_eq_of_tendsto_L2Ioi`, `Lorentz.SL2ROddPlancherel.plancherel_tie`
+- **Used in:** 3 files in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/EvenTieOpp.lean`, `Lorentz/SL2ROddPlancherel/OddTieOpp.lean`, `Lorentz/SL2ROddPlancherel/TieCompact.lean`
+- **Notes:** `ae_eq_of_tendsto_L2Ioi` (an L²(0, ∞) limit of functions that converge pointwise a.e. is their pointwise limit) and `mulU` are generic and do not depend on SL(2,ℝ).
+
+### Cartan decomposition of SL(2,ℝ) and the conjugate discrete series
+
+- **Area:** Lorentz
+- **Does:** Every g ∈ SL(2,ℝ) is k_α a(ξ) k_θ, from the explicit 2 × 2 formulas; with it, the matrix coefficients of the antiholomorphic series D_n⁻ (D_n⁺ composed with g ↦ JgJ) in the K-type basis are the complex conjugates of those of D_n⁺.
+- **Files:** `Lorentz/SL2ROddPlancherel/DiscreteMinusTie.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.exists_rot_aR_rot`, `Lorentz.SL2ROddPlancherel.mcoef_flipHom`, `Lorentz.SL2ROddPlancherel.inner_discreteSeriesMinus_kUnit`, `Lorentz.SL2ROddPlancherel.hsPlus_eq_discreteSeriesMinus`
+- **Used in:** 1 file in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/PlancherelTie.lean`
+- **Notes:** `exists_rot_aR_rot` is the pointwise decomposition; the integral form over the Cartan coordinates is `integral_haarR_torus`. The SL(2,ℂ) analogue is `exists_cartan` in `Lorentz/Cartan.lean`.
+
+### Simultaneous L¹ and L² approximation on SL(2,ℝ) and passing a.e. identities to the limit
+
+- **Area:** Lorentz
+- **Does:** Approximates an L² function vanishing outside a compact set by smooth compactly supported functions of the matrix entries in L¹ and L² at once (L² approximation, Urysohn cut-off, uniform smoothing), truncates L¹ ∩ L² functions to a compact exhaustion, and transfers an a.e. identity `T f = C f` from the approximants to the limit when T is L²-continuous and C is L¹-Lipschitz.
+- **Files:** `Lorentz/SL2ROddPlancherel/TieCompact.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.exists_smoothClass_approx_L1L2`, `Lorentz.SL2ROddPlancherel.ae_eq_of_approx_L1L2`, `Lorentz.SL2ROddPlancherel.tendsto_eLpNorm_indicator_compl`, `Lorentz.SL2ROddPlancherel.norm_integral_mul_sub_le`, `Lorentz.SL2ROddPlancherel.eLpNorm_one_le_of_compact`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** The arguments only use that the space is locally compact and σ-compact with a measure finite on compacts; they are stated for `haarR`.
+
 ## OperatorAlgebras
 
 ### Strongly continuous unitary groups and Stone's theorem
