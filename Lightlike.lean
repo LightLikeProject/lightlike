@@ -2425,6 +2425,7 @@ import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
 import Lightlike.TuraevViro.Star33Isotopy
+import Lightlike.TuraevViro.Star33Opening
 import Lightlike.TuraevViro.CraneYetterArcWord
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
@@ -2709,6 +2710,7 @@ import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
+import Lightlike.TemperleyLieb.Reflection
 import Lightlike.TemperleyLieb.Pentagon
 import Lightlike.TemperleyLieb.KLCoef
 import Lightlike.TemperleyLieb.TopEntry
