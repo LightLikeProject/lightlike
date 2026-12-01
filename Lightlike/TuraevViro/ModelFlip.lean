@@ -310,7 +310,7 @@ lemma arms_spec {x y c : ℕ} (h : IsTriad x y c) :
 lemma net15j_eq_net15jQ (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) :
     (net15j a J I : Module.End k (ModelSpace k)) = net15jQ (a ^ 2) (a : k) J I := rfl
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 1000000 in
 /-- **The bit flip `q ↦ q⁻¹`**: the closed value of the 15j network does not change when the Temperley–Lieb
 parameter is inverted and the crossing coefficient kept, for admissible colours at the ten vertices. -/
 theorem closedVal_net15jQ_inv (q : kˣ) (a : k) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
