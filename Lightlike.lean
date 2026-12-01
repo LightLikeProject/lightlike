@@ -2426,6 +2426,7 @@ import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.Star33Opening
 import Lightlike.TuraevViro.CraneYetterArcWord
+import Lightlike.TuraevViro.Star33OpenWord
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterNet15jMove4
