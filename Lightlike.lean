@@ -2700,6 +2700,7 @@ import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.RainbowCross
+import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Pentagon
