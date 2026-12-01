@@ -88,11 +88,18 @@ theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 
       (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) ∧
     A.IsCBound 2 (fun x => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
       (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) C ∧
-    ∀ x : M, (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => levi_conv
+    (∀ x : M, (NondegMetric.ofRiemannian hR).laplaceBeltrami (fun x => levi_conv
         (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
         (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t x y) x =
       ∫ s in Ioo 0 t, (NondegMetric.ofRiemannian hR).laplaceBeltrami
-        (A.kernelOp (t - s) fun z => levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr s z y) x := by
+        (A.kernelOp (t - s) fun z => levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr s z y) x) ∧
+    ∀ i : A.ι, ∀ m ≤ 2, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
+      iteratedFDeriv ℝ m (fun a => levi_conv (NondegMetric.ofRiemannian hR).volumeMeasure A.kernel
+        (levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr) t
+        ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a) y) a =
+      ∫ s in Ioo 0 t, iteratedFDeriv ℝ m (fun a => A.kernelOp (t - s)
+        (fun z => levi_series (NondegMetric.ofRiemannian hR).volumeMeasure A.heatErr s z y)
+        ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a := by
   set μ := (NondegMetric.ofRiemannian hR).volumeMeasure with hμ
   have := (NondegMetric.ofRiemannian hR).isFiniteMeasure_volumeMeasure
   set Φ := levi_series μ A.heatErr with hΦ
@@ -120,10 +127,15 @@ theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 
       (∀ m ≤ 2, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
         ‖iteratedFDeriv ℝ m (fun a => ∫ s in Ioo 0 t,
           A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a‖ ≤ Cop * BC) ∧
-      ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
+      (∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
         coordLaplacian ((NondegMetric.ofRiemannian hR).coordMetric (A.z i))
           (fun a => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a =
         ∫ s in Ioo 0 t, coordLaplacian ((NondegMetric.ofRiemannian hR).coordMetric (A.z i))
+          (fun a => A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a) ∧
+      ∀ m ≤ 2, ∀ a ∈ ball (extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) (A.z i)) (A.ρ i),
+        iteratedFDeriv ℝ m (fun a => ∫ s in Ioo 0 t,
+          A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a =
+        ∫ s in Ioo 0 t, iteratedFDeriv ℝ m
           (fun a => A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a)) a := by
     intro i
     set κ := extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i) with hκ
@@ -166,7 +178,7 @@ theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 
       Eventually.of_forall fun s a ha => hgb m hm s a ha
     have hF := contDiffOn_integral_of_dominated (ν := volume.restrict (Ioo (0 : ℝ) t)) hVo
       (Eventually.of_forall hgs) hgm hint hgb'
-    refine ⟨hfeq ▸ hF, fun m hm a ha => ?_, fun a ha => ?_⟩
+    refine ⟨hfeq ▸ hF, fun m hm a ha => ?_, fun a ha => ?_, fun m hm a ha => ?_⟩
     · rw [hfeq, ← iteratedFDerivWithin_of_isOpen m hVo ha]
       refine (norm_iteratedFDerivWithin_integral_le hVo (Eventually.of_forall hgs) hgm hint hgb' hm ha).trans ?_
       rw [integral_const, smul_eq_mul, measureReal_restrict_apply_univ, Real.volume_real_Ioo_of_le ht0.le, sub_zero]
@@ -176,17 +188,25 @@ theorem laplaceBeltrami_levi_conv_kernel [CompactSpace M] (hN : (n : ℝ) / 2 + 
       rw [hfeq, hgV.coordLaplacian_integral (ν := volume.restrict (Ioo (0 : ℝ) t)) hVo hVt hgs hF hgm hint
         (fun m hm s a ha => hgb m hm s a ha) ha]
       exact setIntegral_congr_fun measurableSet_Ioo fun s hs => by simp only [hg, hs, ite_true]
+    · rw [hfeq, ← iteratedFDerivWithin_of_isOpen m hVo ha,
+        iteratedFDerivWithin_integral_of_dominated hVo (Eventually.of_forall hgs) hgm hint hgb' hm ha]
+      exact setIntegral_congr_fun measurableSet_Ioo fun s hs => hgd s hs m a ha
   have hWfun : (fun x => levi_conv μ A.kernel Φ t x y) = fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x :=
     funext hW
   obtain ⟨hWs, hWb⟩ := A.contMDiff_isCBound_of_ball (ℓ := 2)
     (f := fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x) (C := Cop * BC) (fun i => (hchart i).1)
     (fun i => (hchart i).2.1)
   have hWs2 : ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) 2 (fun x => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) x) := hWs
-  refine ⟨hWfun ▸ hWs2, hWfun ▸ hWb, fun x => ?_⟩
+  refine ⟨hWfun ▸ hWs2, hWfun ▸ hWb, fun x => ?_, fun i m hm a ha => ?_⟩
+  swap
+  · rw [show (fun a => levi_conv μ A.kernel Φ t ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a) y) =
+      fun a => ∫ s in Ioo 0 t, A.kernelOp (t - s) (f s) ((extChartAt 𝓘(ℝ, Fin n → ℝ) (A.z i)).symm a) from
+      funext fun a => hW _]
+    exact (hchart i).2.2.2 m hm a ha
   obtain ⟨i, hxi, hxb⟩ := A.exists_mem_ball x
   rw [hWfun, (NondegMetric.ofRiemannian hR).laplaceBeltrami_eq_coord hWs2 (A.z i) hxi,
     NondegMetric.laplaceCoord_eq_coordLaplacian]
-  refine ((hchart i).2.2 _ hxb).trans (setIntegral_congr_fun measurableSet_Ioo fun s hs => ?_)
+  refine ((hchart i).2.2.1 _ hxb).trans (setIntegral_congr_fun measurableSet_Ioo fun s hs => ?_)
   rw [(NondegMetric.ofRiemannian hR).laplaceBeltrami_eq_coord
     ((A.contMDiff_kernelOp (hts s hs).1 (hfc s hs)).of_le (by norm_num)) (A.z i) hxi,
     NondegMetric.laplaceCoord_eq_coordLaplacian]

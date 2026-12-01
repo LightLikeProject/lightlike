@@ -27,6 +27,6 @@ example (y : FlatTorus 2) : ∃ A : ParametrixAtlas (flatRiemannian 2) 3,
           levi_series (NondegMetric.ofRiemannian (flatRiemannian 2)).volumeMeasure A.heatErr s z y) x := by
   obtain ⟨A⟩ := exists_parametrixAtlas (flatRiemannian 2) 3
   obtain ⟨C, hC⟩ := A.laplaceBeltrami_levi_conv_kernel (by norm_num)
-  exact ⟨A, (hC y 1 ⟨one_pos, le_rfl⟩).1, (hC y 1 ⟨one_pos, le_rfl⟩).2.2⟩
+  exact ⟨A, (hC y 1 ⟨one_pos, le_rfl⟩).1, (hC y 1 ⟨one_pos, le_rfl⟩).2.2.1⟩
 
 end Lightlike.DuhamelLaplacianTests
