@@ -775,6 +775,7 @@ import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieOpp
 import Lightlike.Lorentz.SL2ROddPlancherel.UnimodularMul
 import Lightlike.Lorentz.SL2ROddPlancherel.EvenTieOut
 import Lightlike.Lorentz.SL2ROddPlancherel.OddTieOut
+import Lightlike.Lorentz.SL2ROddPlancherel.DiscreteTie
 import Lightlike.Lorentz.SL2ROddPlancherel.OddFForm
 import Lightlike.Lorentz.SL2ROddPlancherel.BaseCoefficient
 import Lightlike.Lorentz.SL2ROddPlancherel.ComplexFourier
