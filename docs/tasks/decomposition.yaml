@@ -799,7 +799,7 @@ upstream:
     size: S
     results: [LL-0018]
     title: "Orthogonality of the 3j symbols in the general parametrisation"
-    rework: "Already stated for Physlib's `threeJ` in doubled spins. Rename to Physlib conventions, drop the `Lightlike` namespace, and place it next to `sum_wigner3j_mul_wigner3j` (PhyslibAlpha/QuantumMechanics/AngularMomentum/Wigner3j.lean)."
+    rework: "Already stated for Physlib's `threeJ` in doubled spins. Rename to Physlib conventions, drop the `Lightlike` namespace, and place it next to `sum_wigner3j_mul_wigner3j` (PhyslibAlpha/QuantumMechanics/AngularMomentum/Wigner3j.lean). Checked 2 Dec 2026 against Physlib master 511abd5 (the AngularMomentum files Wigner3j, SixJ and SixJSymmetry are unchanged since the pinned cdfa609): partly there. Physlib proves orthogonality only for `wigner3j m n k l α β` (the Clebsch–Gordan parametrisation, with 0 < m + n), not for `threeJ`; no open pull request adds it."
 
   - id: T-UP-4
     target: Physlib
@@ -808,7 +808,7 @@ upstream:
     results: [LL-0019]
     deps: [T-UP-3]
     title: "Orthonormal 4-valent intertwiners and orthogonality of the 6j symbols for all spins"
-    rework: "Physlib's `sum_sixJ_mul_sixJ` assumes positive spins; ours covers every spin and is stated for `sixJSym`. Contribute the zero-spin cases and the `sixJSym` form, with the long case analyses split into lemmas."
+    rework: "Physlib's `sum_sixJ_mul_sixJ` assumes positive spins; ours covers every spin and is stated for `sixJSym`. Contribute the zero-spin cases and the `sixJSym` form, with the long case analyses split into lemmas. Checked 2 Dec 2026 against Physlib master 511abd5: partly there, unchanged. `sum_sixJ_mul_sixJ` (SixJ.lean:417) still needs 0 < a + b, 0 < b + c, 0 < a, 0 < c and is stated for `sixJ`; no orthogonality for `sixJSym` and no orthonormal 4-valent intertwiners. Open pull requests #2148, #2150 and #2151 (rational values of 6j symbols) do not touch it."
 
   - id: T-UP-5
     target: Physlib
@@ -817,7 +817,7 @@ upstream:
     results: [LL-0022]
     deps: [T-UP-4]
     title: "The Biedenharn–Elliott identity for all spins"
-    rework: "Already stated for Physlib's `sixJSym` in doubled units, so no definitions change. Split the zero-spin case analysis into lemmas and follow Physlib naming."
+    rework: "Already stated for Physlib's `sixJSym` in doubled units, so no definitions change. Split the zero-spin case analysis into lemmas and follow Physlib naming. Checked 2 Dec 2026 against Physlib master 511abd5: absent. No Biedenharn–Elliott (pentagon) identity in Physlib or PhyslibAlpha, and no open pull request for it."
 
   - id: T-UP-6
     target: Physlib
@@ -826,7 +826,7 @@ upstream:
     results: [LL-0009]
     deps: [T-UP-1]
     title: "The derivative of the spin-n/2 representation is Physlib's sl₂-module"
-    rework: "Needs the spin representations in Mathlib first (T-UP-1)."
+    rework: "Needs the spin representations in Mathlib first (T-UP-1). Checked 2 Dec 2026: absent. Physlib master 511abd5 has the sl₂-modules (`StandardSl2Module`) but no SU(2) group representation to differentiate, and Mathlib has no spin representations of SU(2) and no open pull request for them (only #39146 and #39151, topological instances for `specialUnitaryGroup`)."
 
   - id: T-UP-7
     target: Mathlib
