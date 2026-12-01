@@ -2351,6 +2351,7 @@ import Lightlike.TuraevViro.QSixJGenericHex
 import Lightlike.TuraevViro.QSixJHexLimit
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
+import Lightlike.TuraevViro.ModelContinuity
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
 import Lightlike.TuraevViro.QSixJRegular
