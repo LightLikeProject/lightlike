@@ -2422,6 +2422,8 @@ import Lightlike.TuraevViro.FMatrix
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterNet15j
+import Lightlike.TuraevViro.Star33Words
+import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
 import Lightlike.TuraevViro.CraneYetterNet15jMove
 import Lightlike.TuraevViro.CraneYetterNet15jMove4
