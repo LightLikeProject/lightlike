@@ -291,8 +291,8 @@ search states G1, G2, their failure, or an obstruction of this kind. What exists
   moves, first only increasing, then only decreasing. Read: the abstract, the introduction and §2.1
   verbatim, through a fetch. They credit Makovetskii (*Math. Notes* 65 (1999) 295–301,
   doi:10.1007/BF02675070, not read) with the ordering "2-3 and 0-2 moves before 3-2 and 2-0" for
-  special spines. According to a fetched summary, not read verbatim, they leave open the version with
-  2-3 and 3-2 moves only (their Conjecture 8). Reversing the descent turns a unimodal sequence into a
+  special spines. They leave open the version with 2-3 and 3-2 moves only (their Conjecture 8, quoted
+  below). Reversing the descent turns a unimodal sequence into a
   common descendant under increasing moves, *up to isomorphism*. The obstructions of §§2–3 vanish up
   to isomorphism, so these results are consistent with them. They concern generalised one-vertex
   triangulations and the 0-2 move, not simplicial complexes with named vertices and the 1-4 move.
@@ -320,10 +320,48 @@ above): "unimodal sequences of Pachner moves"; 2-3 and 1-4 moves only, common re
 inverse moves; Matveev–Piergallini T-moves increasing first; Makovetskii 1999; bistellar flips on
 labelled triangulations, linking number of the 1-skeleton; Pachner moves as a confluent rewriting
 system; knotted edges, Wu invariant, Conway–Gordon in triangulations; Joe and Edelsbrunner–Shah
-flips. Not covered: the full texts of Lickorish (1999), Pachner (1991), Mijatović, Izmestiev–Joswig
-and Burton's "Pachner graph" papers. These appeared in the searches only as connectivity or
-simplification results, with no hint of a forward-only statement (PROXY). The statement that nothing
-is known means none was found; it is not proven that none exists.
+flips.
+
+A second pass read the full texts. **None states, special-cases or contradicts G1 or G2, and every
+one works up to simplicial isomorphism.**
+
+- Lickorish (1999), arXiv:math/9911256, read in full. On p. 311 is the nearest statement: "It is a
+  classic conjecture, which the author believes to be still unsolved, that if two complexes are
+  piecewise linearly homeomorphic (that is, they have isomorphic subdivisions) then they have
+  isomorphic subdivisions each obtained by a sequence of stellar subdivisions (with no welds being
+  used)." This is forward-only confluence for stellar moves, up to isomorphism, and it is no longer
+  open: Adiprasito–Pak prove it ("former Alexander's conjecture": Theorem 1.3 of arXiv v2, 2024;
+  Theorem 1.4 of the final version, 2026). Their Theorem 1.1 is the literal version for geometric
+  complexes in ℝᵈ. On p. 314: "any κ(A,B) is the composition
+  of a stellar subdivision and a weld", so a 2-3 move is not forward in the stellar sense. A 1-4
+  move is the stellar subdivision of a tetrahedron.
+- Burton–He, arXiv:2012.02398, §3, Conjecture 8, verbatim: "For any two triangulations T and U of a
+  3-manifold M, subject to Notation 6, there is a unimodal sequence of 2-3 and 3-2 moves relating T
+  to U." The authors add: "This conjecture remains open." A unimodal path from T to U is a common
+  2-3 descendant up to isomorphism. The obstructions of §§2–3 vanish up to isomorphism, so they do
+  not contradict it. G1 and G2 are its labelled counterparts, not counterexamples to it.
+- Mijatović (*Pacific J. Math.* 208 (2003); 219 (2005); *Math. Ann.* (2004)) works up to isomorphism
+  and uses all four moves. Even his subdivision step uses a 3-2 move: subdividing an edge deletes it.
+  Izmestiev–Joswig (arXiv:math/0108202) studies branched coverings; its linking number is that of
+  loops with a branch set. Burton's two Pachner-graph papers (arXiv:1011.4169, 1110.6080) have
+  isomorphism classes as nodes and undirected arcs, and the 2011 paper sets labelled
+  triangulations aside explicitly.
+- Lutz–Nevo, "Stellar theory for flag complexes", *Math. Scand.* 118 (2016), arXiv:1302.5197,
+  Conjecture 1.4: "Two simplicial complexes ∆ and ∆′ are PL homeomorphic if and only if they have a
+  common refinement by a sequence of edge subdivisions from each of them." This is open as far as
+  read. It is forward-only, but by edge subdivisions, which delete edges.
+- Pachner (1987, *Abh. Math. Sem. Hamburg* 57) and Pachner (1991, *Europ. J. Combin.* 12) were
+  **not read in the original**. No openly available copy was found. They are covered only through
+  secondary statements of their theorems (Lickorish Thm 5.9, Izmestiev–Klee–Novik
+  arXiv:1512.04384 Thms 2.2 and 2.4, Capitelli–Minian arXiv:1108.4955), all of which allow
+  isomorphisms and both directions.
+
+In short: forward stellar confluence holds (Adiprasito–Pak, up to isomorphism, and literally for
+geometric complexes). Forward 2-3 and 1-4 confluence fails on labelled complexes (§§2–3). The 2-3
+analogue up to isomorphism (Burton–He, Conjecture 8) and the edge-subdivision version (Lutz–Nevo,
+Conjecture 1.4) are open.
+
+Nothing known means none was found; it is not proven that none exists.
 
 Two remarks for whoever writes this up. (1) The 1-skeleton of `C₃ ⋆ C₃` is `K₆`, the
 Conway–Gordon–Sachs graph: every embedding of `K₆` in `S³` contains a pair of disjoint triangles
