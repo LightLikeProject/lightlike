@@ -2432,6 +2432,7 @@ import Lightlike.TuraevViro.QSixJGenericPentagon
 import Lightlike.TuraevViro.QSixJGenericHex
 import Lightlike.TuraevViro.QSixJHexLimit
 import Lightlike.TuraevViro.HexagonRoot
+import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
