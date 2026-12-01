@@ -6,6 +6,7 @@ import Lightlike.Lorentz.SL2RPlancherel.PhiRangeAux
 import Lightlike.Lorentz.SL2RPlancherel.WeightIntegrable
 import Lightlike.Lorentz.SL2RPlancherel.SphericalSurjective
 import Lightlike.Lorentz.SL2RPlancherel.KKL2
+import Lightlike.Lorentz.SL2RPlancherel.KTypeOppositeIso
 
 /-!
 # Surjectivity of the Plancherel isometry of a same-sign `K`-type block
@@ -17,7 +18,9 @@ transform of the Abel transform `𝒜G` (`blockTgt_eq_phi`).  The weight `W` is 
 whose Fourier transform is a test function of `(0, ∞)` divided by `√W`.  Such `√W Φ h` lie in the range: approximate
 `h` in `H^{l+r+1}` by even compactly supported cutoffs (`exists_cutoff_approx_iter`) and these by Abel transforms
 `√2 P ∘ cosh` (the `C^k` approximation `CoshApproxIter`, taken here as a hypothesis), and use the weighted bound
-`integral_weight_phi_le`.  Then the fundamental lemma gives `blockL2_surjective`.
+`integral_weight_phi_le`.  Then the fundamental lemma gives `blockL2_surjective`.  The isometry `blockL2N s l` of the continuous part of an
+opposite-sign block sends the ladder images to the same targets `blockF s l G`, which are therefore dense, so it is onto
+as well (`blockL2N_surjective`).
 -/
 
 open MeasureTheory Set Real Filter Topology
@@ -426,5 +429,26 @@ theorem blockL2_surjective (hb : CoshApproxIter) (r l : ℕ) : Function.Surjecti
   have : u ∈ S := by rw [htop]; trivial
   obtain ⟨f, hf⟩ := this
   exact ⟨f, hf⟩
+
+/-- The block targets of the radial test functions are dense in `L²(0, ∞)`. -/
+theorem denseRange_blockF (hb : CoshApproxIter) (r l : ℕ) : DenseRange (blockF r l) := by
+  have h := (blockL2_surjective hb r l).denseRange.comp (denseRange_blockE r l) (blockL2 r l).continuous
+  have e : ⇑(blockL2 r l) ∘ ⇑(blockE r l) = ⇑(blockF r l) := funext fun G => blockL2_apply r l G
+  rwa [e] at h
+
+/-- **The Plancherel isometry of the continuous part of an opposite-sign block is onto**, given the `C^k` cosh
+approximation. -/
+theorem blockL2N_surjective (hb : CoshApproxIter) (s l : ℕ) : Function.Surjective (blockL2N s l) := by
+  have hcl : IsClosed (Set.range (blockL2N s l)) := (blockL2N s l).isometry.isClosedEmbedding.isClosed_range
+  have hsub : Set.range (blockF s l) ⊆ Set.range (blockL2N s l) := by
+    rintro _ ⟨G, rfl⟩
+    exact ⟨blockENc s l G, blockL2N_apply s l G⟩
+  have huniv : Set.range (blockL2N s l) = Set.univ := by
+    refine Set.eq_univ_of_univ_subset ?_
+    rw [← (denseRange_blockF hb s l).closure_range]
+    exact hcl.closure_subset_iff.2 hsub
+  intro u
+  have : u ∈ Set.range (blockL2N s l) := by rw [huniv]; trivial
+  exact this
 
 end Lightlike.Lorentz.SL2RPlancherel
