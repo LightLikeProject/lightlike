@@ -1004,3 +1004,17 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** 
 - **Used in:** no other file imports it and names it
 - **Notes:** Four files outside `Upstream/` import it (three in `Lorentz/PoincareIrreps` import `Upstream/SU2Spin`, one in `Geometry/HeatKernel` imports `Upstream/GeodesicExpansion`); the originals in `Regge/Geodesic`, `SU2` and `PonzanoRegge` are separate copies, so a change to one is not seen by the other.
+
+## Dead ends
+
+Every new route proposal checks this section first: approaches tried and measured not to work, with the numbers, the
+reason, and what would have to change to reopen them.
+
+### Swap covariance of the Crane–Yetter vertex under adjacent vertex-order transpositions
+
+- **Area:** TuraevViro
+- **Does:** Dead end. The approach: express `cyVertexLoc` under an adjacent transposition of the vertex order of a 4-simplex as one recoupling (6j) matrix per affected tetrahedron times a phase, so that ordering independence of the state sum follows from local swap lemmas.
+- **Files:** `TuraevViro/CraneYetter.lean`
+- **Key declarations:** `TV.cyVertexLoc`
+- **Used in:** not applicable (no Lean code; numerical probes only)
+- **Notes:** Measured for the transposition of local vertices 3, 4 (the three tetrahedra omitting 0, 1, 2 change their pairing). Each tetrahedron alone fits a braid recoupling law `N · R^{±1} · N` with twists `q^{±n(n+2)/2}` to 1e-15. The joint law, the tensor product of the per-tetrahedron laws times a global scalar, does not fit: the best projective residual is 0.20 in a first run and 0.255 in a second (r = 5, 13 colourings non-zero before and after the swap, 10³ choices of exponents and twists). Reason: the change of vertex order moves crossings between strands of different tetrahedra (the projection of the 15j network, Crane–Kauffman–Yetter, hep-th/9409167, Fig. 23), so the change is not a tensor product over the tetrahedra. To reopen: a law that includes the crossings between tetrahedra, derived from the change of projection, or a global argument (the blob lemma of hep-th/9409167, §3) instead of adjacent swaps.
