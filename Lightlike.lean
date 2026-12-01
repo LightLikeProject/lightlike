@@ -2755,6 +2755,8 @@ import Lightlike.TemperleyLieb.RainbowSlide
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
+import Lightlike.TemperleyLieb.WordTrace
+import Lightlike.TuraevViro.MidBandRoot
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
