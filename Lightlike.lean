@@ -2716,6 +2716,7 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
+import Lightlike.TemperleyLieb.VertexBendCup
 import Lightlike.TemperleyLieb.RungRecoupling
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
