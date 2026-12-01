@@ -495,6 +495,8 @@ import Lightlike.Geometry.HeatKernel.WorldFunctionPair
 import Lightlike.Geometry.HeatKernel.WorldFunctionPairTests
 import Lightlike.Geometry.HeatKernel.LaplacianSecondJet
 import Lightlike.Geometry.HeatKernel.LaplacianSecondJetTests
+import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiag
+import Lightlike.Geometry.HeatKernel.LaplacianSecondJetDiagTests
 import Lightlike.Geometry.HeatKernel.CutoffAnsatz
 import Lightlike.Geometry.HeatKernel.CutoffAnsatzTests
 import Lightlike.Geometry.HeatKernel.ChartParametrix
