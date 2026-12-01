@@ -72,7 +72,7 @@ MAX_CLAIMS = 3  # open claims per person
 SOURCES = "docs/tasks/sources.yaml"  # literature sources per milestone (scripts/sources.py)
 VERIFIED = "docs/tasks/sources-verified.json"
 STRUCTURAL = ("upstream",)  # kinds that need no literature source
-SOURCE_CLASSES = ["sourced", "structural", "exploratory"]
+SOURCE_CLASSES = ["sourced", "structural", "exploratory", "conjecture"]
 # Priority within an area, in this order: milestones citing one of the area's canonical sources,
 # then highly cited sources, then milestones that many others need, then recent sources.
 BASES = ["canonical", "highly cited", "unlocks many", "recent", "other"]
@@ -670,9 +670,11 @@ def add_sources(tasks, ms, root):
             t["source_class"] = "structural"
             t["source"] = ("serves " + (t["milestone"] or ", ".join(t.get("results") or [])
                                         or "the library")).rstrip()
-        elif i and i["cls"] in ("sourced", "exploratory"):
+        elif i and i["cls"] in ("sourced", "exploratory", "conjecture"):
             t["source_class"] = i["cls"]
-            t["source"] = i["source"] if i["cls"] == "sourced" else f"exploratory: {i['reason']}"
+            t["source"] = (i["source"] if i["cls"] == "sourced" else f"exploratory: {i['reason']}"
+                           if i["cls"] == "exploratory" else
+                           "; ".join(filter(None, (f"conjecture: {i['reason']}", i["source"]))))
         else:
             t["source_class"], t["source"] = None, None
         if i:
@@ -799,7 +801,7 @@ def source_cell(t):
     src = t.get("source") or ""
     if t.get("source_class") == "sourced":
         return md_cell(", ".join(dict.fromkeys(r.split(",")[0] for r in src.split("; "))), 60)
-    return "exploratory" if t.get("source_class") == "exploratory" else ""
+    return t.get("source_class") if t.get("source_class") in ("exploratory", "conjecture") else ""
 
 
 def search(repo, q):
@@ -1064,7 +1066,7 @@ def cmd_check(root=ROOT):
     nosrc = [t["id"] for t in tasks if not t.get("source_class")]
     if nosrc:
         problems.append(f"{len(nosrc)} tasks have no source: give their milestone a `class: sourced` entry with "
-                        f"refs, or `class: exploratory` with a reason, in {SOURCES} ({', '.join(nosrc[:5])}, ...)")
+                        f"refs, or `class: exploratory` (or `conjecture`) with a reason, in {SOURCES} ({', '.join(nosrc[:5])}, ...)")
     unknown = sorted({e for m in ms.values() for e in m["external"] if LOOKS_LIKE_ID.fullmatch(e)})
     if unknown:
         problems.append("Needs entries that look like milestone IDs but match none: " + ", ".join(unknown))
@@ -1365,6 +1367,9 @@ def source_line(m, root=ROOT):
     if src.get("cls") == "exploratory":
         return f"Exploratory: {src.get('reason')}."
     refs = src.get("refs") or []
+    if src.get("cls") == "conjecture":
+        refs_line = source_line(dict(m, src=dict(src, cls="sourced")), root) if refs else ""
+        return " ".join(filter(None, (f"Conjecture: {src.get('reason')}.", refs_line)))
     if not refs:
         return f"Structural: serves milestone {m['id']}."
     cites = (yaml_load((root / SOURCES).read_text()).get("references") or {})
