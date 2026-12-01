@@ -1,0 +1,119 @@
+# Conjecture audit of the milestones (2 December 2026)
+
+**One milestone qualifies: PL7c.** Its done-when is a statement of the project's own, and it is
+already known to be false as restated. Five more are borderline and wait on a maintainers'
+decision (§3). One milestone met the criterion when it was written but is proven on `main` now
+(§2). The other 211 formalise results that their cited sources state (§4).
+
+Tags: MEASURED = read in this repository (the file and line are given); PROXY = inferred from the
+done-when and the cited source, without reading that source at its location; ASSUMPTION = unverified.
+
+## 1. The criterion
+
+The standing rule says that a milestone whose done-when is not a published theorem is marked
+"conjecture" and gets a truth check (numerics on small cases and a literature search) before work
+in Lean starts. In practice:
+
+- **(i) Conjecture, marked.** The central mathematical claim of the done-when appears in none of
+  the cited sources, neither as a theorem nor as an explicit result (a formula, a computed value, a
+  derived equation), and it is not a direct special case of one. A cited source with a different
+  statement counts as no source.
+- **(ii) Not marked.** Definitions and infrastructure, or the formalisation of a result that its
+  cited source states. Physics results count as published when the source states them explicitly
+  (for example the Myrheim–Meyer count or the Harer–Zagier recursion), even if the source's own
+  argument is not rigorous. Making such an argument rigorous is the work the milestone does; it is
+  not a doubt about whether the claim is true.
+- **(iii) Borderline, for the maintainers.** The done-when goes beyond its source in a way that may
+  change whether it is true: a hypothesis of the source is left out, the claim is heuristic in the
+  source, or the done-when says itself that its source has not been checked.
+
+Why the existing fields do not decide this (MEASURED): all 219 entries of `docs/tasks/sources.yaml`
+carry `class: sourced`, and many locations are only `Abstract` or `Chapter`. A cited source is not
+proof that the done-when is a theorem of that source. PL7c shows this: it cites Adiprasito–Pak
+Theorems 1.1 and 1.3, and its done-when is false.
+
+Method: the 218 milestone rows were extracted with the repository's own parser
+(`scripts/tasks.py` `parse_roadmap`, 218 rows: 7 S, 88 M, 75 L, 48 R; MEASURED). Every done-when
+was read against the titles, locations and snippets of its cited sources. For PL7c, CS6 and CO27
+the evidence was looked up as cited below. Classifying a row (ii) means that its claim matches a
+result the source is known for. That source was not read at its location (PROXY), and the
+review items of each milestone still do that comparison.
+
+## 2. Conjectures
+
+| ID | Status on `main` | Reason | Truth check |
+|---|---|---|---|
+| PL7c | open, parked (no stream) | The done-when asks for `PachnerForwardHyp`: two triangulations of one closed combinatorial 3-manifold have a common descendant under forward 2-3 and 1-4 moves, over an infinite vertex type or with the common complex over `V ⊕ ℕ`. No cited source states this. Adiprasito–Pak (arXiv:2404.05930), Theorems 1.1 and 1.3, give common **stellar subdivisions**, and a stellar subdivision is not a chain of forward Pachner moves. | Done, with a negative result. `docs/notes/pl7c-bridge.md`: forward confluence fails for two 2-3 moves on the suspended octahedron, and renaming fails for `C₃ ⋆ C₃` with the transposition `(0 3)`. Both are proven on paper with a linking-number obstruction and agree with the numerics (MEASURED in that note). PL7c is therefore false as restated, for every vertex type. |
+
+Marked in `docs/tasks/milestones.md` (section "Conjectures") and by a comment in its block of
+`docs/tasks/checklists.yaml`. `scripts/milestone_status.py` rejects new keys there (MEASURED:
+`schema_problems` allows only `issue`, `ranking` and `items` in an entry, and only `v1.0` and
+`milestones` at the top level), so the mark is a comment and machines cannot read it yet. Making it
+a key is a tooling change.
+
+**Qualified when written, proven since (not marked).** SF5d (done on `main`, MEASURED from the
+computed status). Its done-when defines a gauge fixing of the Ooguri state sum by a combinatorial
+rule on triangles, the 4D analogue of Freidel–Louapre's maximal tree, and states invariance under
+the five 4D moves and independence of the gauge choice. Its only source, Freidel–Louapre (2003)
+§IV, treats the 3D Ponzano–Regge model, so the 4D statement was the project's own (PROXY). Its
+Lean proof is now the truth check. SF4b and SF5b use SF5d's gauge fixing for their gauge-fixed,
+finite-cutoff versions of Ooguri's invariance; both are done too. Marking proven milestones as
+conjectures would mislead, so none of the three is marked.
+
+## 3. Borderline (for the maintainers)
+
+| ID | Status on `main` | What goes beyond the source | Suggested truth check |
+|---|---|---|---|
+| CS6 | open, not scheduled | "The general solution of Bell causality and discrete general covariance is generalized percolation": Rideout–Sorkin (gr-qc/9904062) found the general solution under the assumption that no transition probability vanishes. Varadarajan–Rideout (gr-qc/0504066, *Phys. Rev. D* 73 (2006)) drop that assumption and get a larger family (PROXY: the search snippet of their abstract, not read in full). Without the hypothesis, the done-when may be false. | Read both papers at their statements; state the non-vanishing hypothesis, or take the Varadarajan–Rideout solution as the target. |
+| CO27 | open, not scheduled | "The generic loop has one [cusp]": the cited source (Hindmarsh–Kibble 1995, eq. (3.19)) is an example of one family of loops. That cusps are generic is a heuristic argument of Kibble–Turok (curves on `S²` that generically meet), "generic" is not defined, and cuspless loops are known (Blanco-Pillado–Olum–Shlaer, arXiv:1508.02693, from the search snippet; PROXY). | Fix the meaning of "generic" (an open dense set of smooth loops in a stated topology, or full measure), then check numerically on random Fourier loops how often `a′` and `b′` meet. |
+| CO7 | open, not scheduled | The source (Kolb–Turner 1990, the chapter on thermodynamics) gives the freeze-out equation and an approximate `Y_∞`. Its existence, uniqueness, finite limit and "two-sided bounds" are not stated there (PROXY: chapter-level citation only). The claim is elementary and very probably true. | An ODE integration over a grid of `λ`, checking the bounds the statement will name; a few lines of SymPy or SciPy. |
+| CO9 | open, not scheduled | The done-when says itself that only the abstract of Rendall (2005) was read, that the paper is about intermediate inflation, and that the attractor statement "may need another source". | The source check the done-when already asks for: find a source that states the slow-roll attractor as a theorem, or mark it a conjecture. |
+| CO22 | open, not scheduled | Weinberg's no-go argument (1989) is a physics argument, and its conclusion ("cannot vanish without tuning") is not yet a mathematical statement. | Fix the hypotheses and the conclusion against Weinberg 1989 §6 before locking; then decide whether the result is a theorem of the source. |
+
+None of the five is held by a stream, and none is in v1.0.
+
+## 4. Not marked (211)
+
+Definitions and infrastructure, or formalisations of results their cited sources state (PROXY,
+as said in §1). Remarks: QU2 (open, worked by a stream now) is Crane–Kauffman–Yetter (1997),
+Theorem 3.2, so it is not a conjecture, although its form as a sum of products of `qFifteenJ` with
+the library's normalisation still has to be compared with that source. DT5 does not claim the
+general case; its done-when says that the case stays open. CO23 and CO28 state conjectures or
+theorems of others as named hypotheses and prove only what follows from them.
+
+- **geometry** (16): GE1, GE2, GE3, GE4, GE5, GE6, GE7, GE8, GE9, GE10, GE11, GE12, GE13, GE14, GE15, GE16
+- **cosmology** (25): CO1, CO2, CO3, CO4, CO5, CO6, CO8, CO10, CO11, CO12, CO13, CO14, CO15, CO16, CO17, CO18, CO19, CO20, CO21, CO23, CO24, CO25, CO26, CO28, CO29
+- **semiclassical** (9): SC1, SC2, SC3, SC4, SC5, SC6, SC7, SC8, SC9
+- **cft** (5): CF1, CF2, CF3, CF4, CF5
+- **dynamics** (3): DS1, DS2, DS3
+- **gauge-constrained** (5): GC1, GC2, GC3, GC4, GC5
+- **harmonic-analysis** (6): HA1, HA2, HA3, HA4, HA5, HA6
+- **operator-algebras** (6): OP1, OP2, OP3, OP4, OP5, OP6
+- **asymptotics** (4): SP1, SP2, SP3, SP4
+- **qft-rg** (6): FT1, FT2, FT3, FT4, FT5, FT6
+- **pl-topology** (8): PL1, PL2, PL3, PL4, PL5, PL6, PL7a, PL7b
+- **quantum-groups** (5): QU1, QU2, QU3, QU4, QU5
+- **random-geometry** (5): RN1, RN2, RN3, RN4, RN5
+- **asymptotic-safety** (4): AS1, AS2, AS3, AS4
+- **canonical-qg** (9): CA1, CA2, CA3, CA4, CA5, CA6, CA7, CA8, CA9
+- **causal-sets** (7): CS1, CS2, CS3, CS4, CS5, CS7, CS8
+- **dynamical-triangulations** (5): DT1, DT2, DT3, DT4, DT5
+- **gft-tensor** (7): GF1, GF2, GF3, GF4, GF5, GF6, GF7
+- **holography** (8): HO1, HO2, HO3, HO4, HO5, HO6, HO7, HO8
+- **low-dim-gravity** (7): LD1, LD2, LD3, LD4, LD5, LD6, LD7
+- **matrix-models** (5): MM1, MM2, MM3, MM4, MM5
+- **ncg** (6): NC1, NC2, NC3, NC4, NC5, NC6
+- **perturbative-qg** (8): PG1, PG2, PG3, PG4, PG5, PG6, PG7, PG8
+- **regge** (6): RC1, RC2, RC3, RC4, RC5, RC6
+- **spin-foams** (15): SF1, SF2, SF3, SF4, SF4b, SF5a, SF5b, SF5c, SF5e, SF6, SF6b, SF7, SF8, SF9, SF10
+- **string-theory** (11): ST1, ST2, ST3, ST4, ST5, ST6, ST7, ST8, ST9, ST10, ST11
+- **twistors** (6): TW1, TW2, TW3, TW4, TW5, TW6
+- **other** (4): OA1, OA2, OA3, OA4
+
+## Limitations
+
+- §4 rests on the claims the sources are known for, not on reading each source at its location.
+  A statement that differs from its source in a quantifier or a hypothesis can still be hiding in
+  §4. The review items are where that is caught.
+- The check covers the done-when only, not the trust checks or the bullets below the tables.
+- The CS6 and CO27 evidence comes from search results, not from reading the papers.
