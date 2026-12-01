@@ -841,7 +841,7 @@ Definition 3.1). Lickorish's Theorem 5.9 (Newman, Pachner) has "PL homeomorphic"
 The complexes are finite (`SComplex`). Finiteness is needed: the quadrant `[0, ∞)²` cut into unit squares, every square split along its `/` diagonal,
 versus every square split along its `\` diagonal, are PL homeomorphic, but no finite sequence of bistellar moves
 and isomorphisms joins them. The boundary is essential: on the whole plane the two grids are mirror images, hence
-isomorphic. -/
+isomorphic. This example is due to Garett Cunningham. -/
 theorem pachner {n : ℕ} {K L : SComplex V} (hK : IsClosedCombManifold n K) :
     StellarEquiv K L ↔ BistellarEquiv K L :=
   ⟨fun h => StellarEquivIn.bistellarEquivIn h (isMfdIn_false_iff.2 hK),
