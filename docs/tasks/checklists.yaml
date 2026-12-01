@@ -12,7 +12,7 @@
 #             the issue, so a second run never opens a second one. Never edited by hand.
 #   ranking:  v1.0 only: its place in the order in which the streams take milestones (1 = first),
 #             kept by the maintainers (milestones that unblock others come first).
-#   items:    v1.0 only: the checklist, built from the done-when and the trust checks. Each item:
+#   items:    v1.0 and v2.0 only: the checklist, built from the done-when and the trust checks. Each item:
 #     id:              unique within the milestone (m = main theorem, p = piece, t = trust check,
 #                      c = catalogue, r = review), e.g. m1, p2, t3
 #     kind:            main | piece | trust | catalogue | review
@@ -36,6 +36,20 @@ v1.0:
   count: 55
   # Milestones in these areas and sizes that are scheduled after v1.0, not part of it (owner, 27 Nov 2026).
   later: [GE16]
+
+# v2.0 (owner decision, 2 Dec 2026): the Tier 2 foundations, worked when v1.0 closes: the S, M and L
+# milestones of the six areas that v1.0 does not feed (CFT; QFT and RG; gauge and constrained
+# systems; random geometry; dynamical systems; twistor foundations). Planning only for now:
+# scripts/milestone_status.py checks this block and the format of these milestones' checklists, but
+# computes and ticks only v1.0, and scripts/tasks.py still lists them as not scheduled.
+v2.0:
+  areas: [cft, qft-rg, gauge-constrained, random-geometry, dynamics, twistors]
+  sizes: [S, M, L]
+  count: 25
+  # In these areas and sizes but not in v2.0: Hodges' formula is not a twistor foundation.
+  later: [TW5]
+  milestones: [CF1, CF2, CF3, CF4, CF5, FT1, FT2, FT3, FT4, FT5, FT6, GC1, GC2, GC3, GC4, GC5,
+               RN1, RN2, RN3, RN4, DS1, DS2, TW1, TW2, TW4]
 
 milestones:
   GE1:
