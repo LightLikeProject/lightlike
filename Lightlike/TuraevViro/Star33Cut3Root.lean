@@ -646,7 +646,7 @@ theorem closedVal_net15jCut3_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAn
     (hT : Net15jAdmissible J I) (ha : 1 ≤ J {1, 2, 4}) (hb : 1 ≤ J {0, 1, 4})
     {Z : ℝ → Module.End ℂ (ModelSpace ℂ)}
     (hZ : ∀ θ, IsTLWord (qE θ) (J {1, 2, 4} + J {0, 1, 4}) (J {0, 2, 4} + J {0, 1, 2}) (Z θ))
-    (hZp : ∀ θ, jwAt (qE θ) 0 (J {0, 2, 4}) * Z θ = Z θ)
+    (hZp : jwAt (qE θ₀) 0 (J {0, 2, 4}) * Z θ₀ = Z θ₀)
     (hZc : ∀ w, EntryCont (J {1, 2, 4} + J {0, 1, 4} + w) (J {0, 2, 4} + J {0, 1, 2} + w) Z θ₀) :
     closedVal (net15jCut3 (aHalf θ₀) J I (Z θ₀ * Qab (qE θ₀) (J {1, 2, 4}) (J {0, 1, 4}))) =
       ∑ i ∈ (Finset.range (min (J {1, 2, 4}) (J {0, 1, 4}) + 1)).filter
@@ -659,7 +659,7 @@ theorem closedVal_net15jCut3_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAn
   have hdh : ∀ j, j < J {0, 2, 4} → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hd j (by have := hJ {0, 2, 4}; omega)
   have hQ : IsTLWord (qE θ₀) (J {1, 2, 4} + J {0, 1, 4}) (J {1, 2, 4} + J {0, 1, 4})
       (Qab (qE θ₀) (J {1, 2, 4}) (J {0, 1, 4})) := isTLWord_of_mem (Qab_mem _ _ _)
-  rw [closedVal_net15jCut3_eq_first_band (aHalf θ₀) J I (qE θ₀) (aHalf_sq θ₀) hT hdh (hZ θ₀) (hZp θ₀) hQ]
+  rw [closedVal_net15jCut3_eq_first_band (aHalf θ₀) J I (qE θ₀) (aHalf_sq θ₀) hT hdh (hZ θ₀) hZp hQ]
   rw [closedVal_first_band_Qab_root (L := fun θ => net15jCut3Open (aHalf θ) J I (qE θ) (Z θ)) hθ₀ hr ha hb (hJ _)
     (hJ _) (fun θ => isTLWord_net15jCut3Open (aHalf θ) J I (qE θ) (aHalf_sq θ) hT (hZ θ))
     (fun w => entryCont_net15jCut3Open J I θ₀ w hd hJ' hI' hT hZc)]
@@ -671,7 +671,7 @@ theorem closedVal_net15jCut3_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAn
   have hW := isTLWord_sh_Wop (k := ℂ) (qE θ₀) (p := 0) (m := J {1, 2, 4} + J {0, 1, 4} - 2 * i) hia hib (by omega)
   rw [sh_zero_left, show J {1, 2, 4} + J {0, 1, 4} - 2 * i + 2 * i = J {1, 2, 4} + J {0, 1, 4} by omega] at hV
   rw [sh_zero_left, show J {1, 2, 4} + J {0, 1, 4} - 2 * i + 2 * i = J {1, 2, 4} + J {0, 1, 4} by omega] at hW
-  rw [closedVal_net15jCut3_eq_first_band (aHalf θ₀) J I (qE θ₀) (aHalf_sq θ₀) hT hdh (hZ θ₀) (hZp θ₀) (hV.mul hW)]
+  rw [closedVal_net15jCut3_eq_first_band (aHalf θ₀) J I (qE θ₀) (aHalf_sq θ₀) hT hdh (hZ θ₀) hZp (hV.mul hW)]
 
 /-- **The projector pair of the upper legs of `3̂` fuses in place at the root of unity**: the hypothesis `hcd` of the
 gluing at `3̂`, for a continuous family of words `Z` from the lower legs to the upper legs. -/
