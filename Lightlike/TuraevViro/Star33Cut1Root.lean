@@ -12,7 +12,9 @@ The network cut at its dumbbell of `1̂` (`net15jCut1`) carries the operator in 
 `Z` from the lower legs to the upper legs, the projector pair of the lower legs fuses in place
 (`closedVal_net15jCut1_Qab_root`): `⟨Cut1(Z · Q(a, b))⟩ = Σ_i κ_i⁻¹ ⟨Cut1(Z · V_i W_i)⟩` with
 `(a, b) = (234, 024)`, the sum over the channels `i` with `a + b - i ≤ r - 2`. This is the hypothesis `hab` of the
-gluing at `1̂`, in its form at the root of unity (`closedVal_band_Qab_root`).
+gluing at `1̂`, in its form at the root of unity (`closedVal_band_Qab_root`). The upper legs `(034, 023)` are the last
+band of the state `sh_s Z · net15jCutBot1`, so their projector pair fuses in place the same way
+(`closedVal_net15jCut1_Qcd_root`, the hypothesis `hcd`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -226,6 +228,43 @@ theorem closedVal_net15jCut1_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAn
       (fun θ => (net15jCutBot1 (aHalf θ) J I : Module.End ℂ (ModelSpace ℂ))) θ₀ := fun w =>
     (entryCont_net15jCutBot1 J I θ₀ w hd hJ' hI' hT).cast_counts (zero_add w) rfl
   have key := closedVal_band_Qab_root hθ₀ hr ha hb (hJ _) (hJ _) hTw hBw hTc hBc
+  simp only [sh_mul, mul_assoc] at key
+  simp only [net15jCut1, sh_mul, mul_assoc]
+  exact key
+
+/-- **The projector pair of the upper legs of `1̂` fuses in place at the root of unity**: the hypothesis `hcd` of the
+gluing at `1̂`, for a continuous family of words `Z` from the lower legs to the upper legs. -/
+theorem closedVal_net15jCut1_Qcd_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (hJ : ∀ s, J s ≤ r - 2) (hI : ∀ m, I m ≤ r - 2)
+    (hT : Net15jAdmissible J I) (hc : 1 ≤ J {0, 3, 4}) (hd' : 1 ≤ J {0, 2, 3})
+    {Z : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hZ : ∀ θ, IsTLWord (qE θ) (J {2, 3, 4} + J {0, 2, 4}) (J {0, 3, 4} + J {0, 2, 3}) (Z θ))
+    (hZc : ∀ w, EntryCont (J {2, 3, 4} + J {0, 2, 4} + w) (J {0, 3, 4} + J {0, 2, 3} + w) Z θ₀) :
+    closedVal (net15jCut1 (aHalf θ₀) J I (Qab (qE θ₀) (J {0, 3, 4}) (J {0, 2, 3}) * Z θ₀)) =
+      ∑ i ∈ (Finset.range (min (J {0, 3, 4}) (J {0, 2, 3}) + 1)).filter
+          (fun i => J {0, 3, 4} + J {0, 2, 3} - i ≤ r - 2),
+        (kapRec (qE θ₀) (J {0, 3, 4}) (J {0, 2, 3}) i)⁻¹ * closedVal (net15jCut1 (aHalf θ₀) J I
+          ((Vop (qE θ₀) (J {0, 3, 4}) (J {0, 2, 3}) i * Wop (qE θ₀) (J {0, 3, 4}) (J {0, 2, 3}) i) * Z θ₀)) := by
+  have hd : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  have hJ' : ∀ s, J s ≤ r - 1 := fun s => (hJ s).trans (by omega)
+  have hI' : ∀ m, I m ≤ r - 1 := fun m => (hI m).trans (by omega)
+  have hTw : ∀ θ, IsTLWord (qE θ) (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3})) 0
+      (net15jCutTop1 (aHalf θ) J I) := fun θ => by
+    have h1 := isTLWord_net15jCutTop1 (k := ℂ) (aHalf θ) J I hT
+    rwa [aHalf_sq] at h1
+  have hBw : ∀ θ, IsTLWord (qE θ) 0 (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}))
+      (sh (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0) (Z θ) * net15jCutBot1 (aHalf θ) J I) := fun θ => by
+    have h1 := isTLWord_net15jCutBot1 (k := ℂ) (aHalf θ) J I hT
+    rw [aHalf_sq] at h1
+    exact (((hZ θ).sh _).cast_counts (by omega) (by omega)).mul h1
+  have hTc : ∀ w, EntryCont (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}) + w) w
+      (fun θ => (net15jCutTop1 (aHalf θ) J I : Module.End ℂ (ModelSpace ℂ))) θ₀ := fun w =>
+    (entryCont_net15jCutTop1 J I θ₀ w hd hJ' hI' hT).cast_counts rfl (zero_add w)
+  have hBc : ∀ w, EntryCont w (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}) + w)
+      (fun θ => sh (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0) (Z θ) * net15jCutBot1 (aHalf θ) J I) θ₀ := fun w =>
+    (((hZc w).sh _).cast_counts (by omega) (by omega)).mul
+      ((entryCont_net15jCutBot1 J I θ₀ w hd hJ' hI' hT).cast_counts (zero_add w) rfl)
+  have key := closedVal_band_Qab_root hθ₀ hr hc hd' (hJ _) (hJ _) hTw hBw hTc hBc
   simp only [sh_mul, mul_assoc] at key
   simp only [net15jCut1, sh_mul, mul_assoc]
   exact key
