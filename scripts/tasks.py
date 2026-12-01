@@ -364,8 +364,8 @@ def library_declarations(root=ROOT):
                 j += 1
             kind = "theorem" if m.group(2) in ("theorem", "lemma") else "def"
             if kind == "theorem":
-                parts = leansrc.split_header("\n".join(lines[i:j]))
-                key = statement_key(parts[0]) if parts else None
+                key, proof = block_key("\n".join(lines[i:j]))
+                parts = (None, proof or "")
             else:
                 block = "\n".join(code[i:j])
                 cut = re.search(r":=|\bwhere\b|^\s*\|", block, re.M)
@@ -381,6 +381,46 @@ def library_declarations(root=ROOT):
                               proven=re.search(r"\bsorry\b", body) is None))
     _LIBRARY[root] = found
     return found
+
+
+_BINDER = re.compile(r"(?<![\w.'])(?:let|letI|have|haveI)(?![\w'])")
+
+
+def split_statement(src):
+    """(statement, proof) of a theorem's source, split at the `:=` that starts its proof. Unlike
+    `leansrc.split_header`, it skips the `:=` of a `let`, `letI`, `have` or `haveI` inside the
+    statement (`theorem t : letI := borel M; P := ...`), which would otherwise cut the statement short.
+    None if there is no proof `:=`."""
+    mask, depth, pending, i, n = leansrc.code_mask(src), 0, 0, 0, len(src)
+    while i < n:
+        ch = src[i]
+        if not mask[i]:
+            i += 1
+            continue
+        if ch in leansrc.OPEN:
+            depth += 1
+        elif ch in leansrc.CLOSE:
+            depth -= 1
+        elif depth == 0 and src.startswith(":=", i):
+            if pending:
+                pending -= 1
+                i += 2
+                continue
+            return src[: i + 2], src[i + 2:]
+        elif depth == 0 and ch.isalpha():
+            m = _BINDER.match(src, i)
+            if m and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_.'")):
+                pending += 1
+                i = m.end()
+                continue
+        i += 1
+    return None
+
+
+def block_key(block):
+    """`statement_key` of a theorem's source block (docstring, statement and proof)."""
+    parts = split_statement(block)
+    return (statement_key(parts[0]), parts[1]) if parts else (None, None)
 
 
 def library_duplicates(tasks, root=ROOT):
@@ -399,7 +439,7 @@ def library_duplicates(tasks, root=ROOT):
         if proven(text, t["decl"]):
             continue
         parts = ptc.split_block(text, t["decl"].split(".")[-1])
-        hits = keys.get(statement_key(parts[1])) if parts else None
+        hits = keys.get(block_key(parts[1] + parts[2])[0]) if parts else None
         if hits:
             found[t["id"]] = hits
     return found
@@ -460,7 +500,7 @@ def add_promotion(tasks, root=ROOT):
                 t["duplicate_of"] = r
         if t["kind"] == "proof" and t.get("proven") and t.get("file") and (root / t["file"]).exists():
             parts = ptc.split_block((root / t["file"]).read_text(), t["decl"].split(".")[-1])
-            hits = lib.get(statement_key(parts[1])) if parts else None
+            hits = lib.get(block_key(parts[1] + parts[2])[0]) if parts else None
             if hits:
                 t["promoted_to"] = hits[0]
     return problems
