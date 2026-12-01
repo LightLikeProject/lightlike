@@ -243,4 +243,82 @@ lemma planT_discP (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
 lemma planT_discM (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
     ((planT F).snd.snd : ∀ _ : ℕ × ℕ × ℕ, ℂ) q = discCoefM F q := rfl
 
+/-! ### Linearity -/
+
+lemma discCoefP_eq (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
+    discCoefP F q = ((Real.sqrt (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * (normK *
+      Real.sqrt (schurRatio (show 2 ≤ q.1 + 2 by omega))) : ℝ) : ℂ) * ⟪uLpBar (show 2 ≤ q.1 + 2 by omega) q.2, F⟫_ℂ := by
+  have hn : 2 ≤ q.1 + 2 := by omega
+  have hsr : 0 < schurRatio hn := schurRatio_pos hn
+  have hI : ∫ g, ⟪kUnit hn q.2.1, discreteSeries (q.1 + 2) g (kUnit hn q.2.2)⟫_ℂ * F g ∂haarR =
+      ((Real.sqrt (schurRatio hn) : ℝ) : ℂ) * ⟪uLpBar hn q.2, F⟫_ℂ := by
+    rw [inner_uLpBar_eq_integral, ← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ (Real.sqrt_pos.2 hsr).ne',
+      Complex.ofReal_one, one_mul]
+    rfl
+  unfold discCoefP
+  rw [integral_haarN, hI, Complex.real_smul]
+  push_cast
+  ring
+
+lemma discCoefM_eq (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ) :
+    discCoefM F q = ((Real.sqrt (((q.1 + 2 : ℕ) : ℝ) / 2 - 1 / 2) * (normK *
+      Real.sqrt (schurRatio (show 2 ≤ q.1 + 2 by omega))) : ℝ) : ℂ) * ⟪uLp (show 2 ≤ q.1 + 2 by omega) q.2, F⟫_ℂ := by
+  have hn : 2 ≤ q.1 + 2 := by omega
+  have hsr : 0 < schurRatio hn := schurRatio_pos hn
+  have hI : ∫ g, ⟪kUnit hn q.2.1, discreteSeriesMinus (q.1 + 2) g (kUnit hn q.2.2)⟫_ℂ * F g ∂haarR =
+      ((Real.sqrt (schurRatio hn) : ℝ) : ℂ) * ⟪uLp hn q.2, F⟫_ℂ := by
+    rw [inner_uLp_eq, ← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ (Real.sqrt_pos.2 hsr).ne',
+      Complex.ofReal_one, one_mul]
+    simp_rw [inner_discreteSeriesMinus_kUnit]
+  unfold discCoefM
+  rw [integral_haarN, hI, Complex.real_smul]
+  push_cast
+  ring
+
+lemma evenOut_add (F G : Lp ℂ 2 haarR) (p : ℤ × ℤ) : evenOut (F + G) p = evenOut F p + evenOut G p := by
+  unfold evenOut; split_ifs <;> simp [map_add]
+
+lemma evenOut_smul (c : ℂ) (F : Lp ℂ 2 haarR) (p : ℤ × ℤ) : evenOut (c • F) p = c • evenOut F p := by
+  unfold evenOut; split_ifs <;> simp [map_smul]
+
+lemma oddOut_add (F G : Lp ℂ 2 haarR) (p : ℤ × ℤ) : oddOut (F + G) p = oddOut F p + oddOut G p := by
+  unfold oddOut; split_ifs <;> simp [map_add]
+
+lemma oddOut_smul (c : ℂ) (F : Lp ℂ 2 haarR) (p : ℤ × ℤ) : oddOut (c • F) p = c • oddOut F p := by
+  unfold oddOut; split_ifs <;> simp [map_smul]
+
+lemma planT_add (F G : Lp ℂ 2 haarR) : planT (F + G) = planT F + planT G := by
+  have h1 : ∀ p, tieOutEven (F + G) p = tieOutEven F p + tieOutEven G p := fun p => by
+    simp only [tieOutEven, evenOut_add, map_add]
+  have h2 : ∀ p, tieOutOddU (F + G) p = tieOutOddU F p + tieOutOddU G p := fun p => by
+    simp only [tieOutOddU, tieOutOdd, oddOut_add, map_add]
+  have h3 : ∀ q, discCoefP (F + G) q = discCoefP F q + discCoefP G q := fun q => by
+    simp only [discCoefP_eq, inner_add_right, mul_add]
+  have h4 : ∀ q, discCoefM (F + G) q = discCoefM F q + discCoefM G q := fun q => by
+    simp only [discCoefM_eq, inner_add_right, mul_add]
+  unfold planT
+  simp only [← WithLp.toLp_add, Prod.mk_add_mk]
+  congr 3 <;> (try refine Prod.ext ?_ ?_) <;> refine lp.ext (funext fun x => ?_) <;> simp only [lp.coeFn_add, Pi.add_apply] <;>
+    first | exact h1 x | exact h2 x | exact h3 x | exact h4 x
+
+lemma planT_smul (c : ℂ) (F : Lp ℂ 2 haarR) : planT (c • F) = c • planT F := by
+  have h1 : ∀ p, tieOutEven (c • F) p = c • tieOutEven F p := fun p => by
+    simp only [tieOutEven, evenOut_smul, map_smul]
+  have h2 : ∀ p, tieOutOddU (c • F) p = c • tieOutOddU F p := fun p => by
+    simp only [tieOutOddU, tieOutOdd, oddOut_smul, map_smul]
+  have h3 : ∀ q, discCoefP (c • F) q = c • discCoefP F q := fun q => by
+    simp only [discCoefP_eq, inner_smul_right, smul_eq_mul]; ring
+  have h4 : ∀ q, discCoefM (c • F) q = c • discCoefM F q := fun q => by
+    simp only [discCoefM_eq, inner_smul_right, smul_eq_mul]; ring
+  unfold planT
+  simp only [← WithLp.toLp_smul, Prod.smul_mk]
+  congr 3 <;> (try refine Prod.ext ?_ ?_) <;> refine lp.ext (funext fun x => ?_) <;> simp only [lp.coeFn_smul, Pi.smul_apply] <;>
+    first | exact h1 x | exact h2 x | exact h3 x | exact h4 x
+
+/-- **The Plancherel transform as a linear map.** -/
+def planTL : Lp ℂ 2 haarR →ₗ[ℂ] planH where
+  toFun := planT
+  map_add' := planT_add
+  map_smul' := planT_smul
+
 end Lightlike.Lorentz.SL2ROddPlancherel
