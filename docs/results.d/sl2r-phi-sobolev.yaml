@@ -1,0 +1,13 @@
+- id: LL-XXXX-d
+  title: Polynomially weighted bounds for the weighted Fourier transform Φ and cutoff approximation of even Schwartz functions in every Hᵏ
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/PhiSobolev.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.integral_weight_phi_le, Lightlike.Lorentz.SL2RPlancherel.exists_cutoff_approx_iter, Lightlike.Lorentz.SL2RPlancherel.phi_dS]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hormander-1990, location: "Chapter: The Fourier Transformation|10.1007/978-3-642-61497-2_8", check: "Fourier"}
+  review: kernel-checked
+  note: "For Φ g (ρ) = √(ρ tanh πρ)/(2π) · ĝ(ρ/2π) and a Schwartz function g: Φ(g⁽ʲ⁾)(ρ) = (iρ)ʲ Φ g (ρ) (phi_dS) and ∫_0^∞ (1 + ρ²)ᴺ |Φ g|² ≤ Σ_{j ≤ N} (N choose j)(‖g⁽ʲ⁾‖² + ‖g⁽ʲ⁺¹⁾‖²) (integral_weight_phi_le). An even Schwartz function h is approximated by the even compactly supported cutoffs χ(t/R) h(t) with Σ_{j ≤ M} ‖(h − g)⁽ʲ⁾‖² ≤ δ (exists_cutoff_approx_iter). Standard facts on the Fourier transform of derivatives and on cutoffs; comparison with the source: pending."
+  since: unreleased

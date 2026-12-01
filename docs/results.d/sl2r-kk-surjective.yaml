@@ -1,0 +1,13 @@
+- id: LL-XXXX-c
+  title: The K × K decomposition of L²(SL(2,ℝ)) is onto the square-summable families of components with m₀ − m₁ even
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/KKSurjective.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.kkIso_surjective, Lightlike.Lorentz.SL2RPlancherel.cartanZ_kak, Lightlike.Lorentz.SL2RPlancherel.cartanW_kak, Lightlike.Lorentz.SL2RPlancherel.kkCoeff_kkTest]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "kkIso_surjective: every v in ℓ²(ℤ², L²(0, ∞)) whose components with m₀ − m₁ odd vanish is kkIso F for some F in L²(SL(2,ℝ)); the components with m₀ − m₁ odd vanish for every F (kkL2_eq_zero_of_odd), so this is the whole range. Test functions: for g = [[a, b], [c, d]], z = (a + d) + i(b − c) and w = (a − d) − i(b + c) are 2 cosh(ξ/2) e^{i(α+θ)} and 2 sinh(ξ/2) e^{i(α−θ)} on k_α a(ξ) k_θ (cartanZ_kak, cartanW_kak); (z/|z|)^s (w/|w|)^d φ(2 arsinh(|w|/2)) has the single K × K component (s+d, s−d), equal to φ (kkCoeff_kkTest). Comparison with the source: pending; Knapp (Chapter II) was not read at the statement."
+  since: unreleased

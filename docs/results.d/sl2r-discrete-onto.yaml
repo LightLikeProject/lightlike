@@ -1,0 +1,13 @@
+- id: LL-XXXX-a
+  title: The discrete part of L²(SL(2,ℝ)) is the ℓ² space of the matrix coefficients of the discrete series
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteOnto.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq, Lightlike.Lorentz.SL2RPlancherel.discreteBasis_repr_apply]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "The normalised matrix coefficients of all holomorphic and antiholomorphic discrete series D_n^±, n ≥ 2, are a Hilbert basis of the discrete part discreteAll of L²(SL(2,ℝ)) (discreteBasis), with coordinates the inner products with the coefficients (discreteBasis_repr_apply); every square-summable family of coefficients is attained by an element of the discrete part (exists_mem_discreteAll_inner_eq). Comparison with the source: pending; Knapp (Chapter II) was not read at the statement."
+  since: unreleased
