@@ -178,7 +178,9 @@ def locTet (v : Fin 5 → Fin 6) (c : Finset (Fin 6) → ℕ) : Fin 5 → ℕ :=
 
 /-- The three 4-simplices around `σ = {0, 1, 2}`: `01245`, `01235`, `01234`. -/
 def v01245 : Fin 5 → Fin 6 := ![0, 1, 2, 4, 5]
+/-- The 4-simplex `01235`. -/
 def v01235 : Fin 5 → Fin 6 := ![0, 1, 2, 3, 5]
+/-- The 4-simplex `01234`. -/
 def v01234 : Fin 5 → Fin 6 := ![0, 1, 2, 3, 4]
 
 /-- The tetrahedron `3̂` of `01245` is `0125`, that of `01235` too; `4̂` of `01245` is `0124`, which is `3̂` of `01234`. -/
@@ -319,7 +321,9 @@ theorem net15jIns01_sandwich (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 �
 
 /-- The three 4-simplices around `τ = {3, 4, 5}`: `01345`, `12345`, `02345`. -/
 def v01345 : Fin 5 → Fin 6 := ![0, 1, 3, 4, 5]
+/-- The 4-simplex `12345`. -/
 def v12345 : Fin 5 → Fin 6 := ![1, 2, 3, 4, 5]
+/-- The 4-simplex `02345`. -/
 def v02345 : Fin 5 → Fin 6 := ![0, 2, 3, 4, 5]
 
 /-- `0̂` of `01345` is `1345`, which is `1̂` of `12345`; `1̂` of `01345` is `0345`, which is `1̂` of `02345`. -/
