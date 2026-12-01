@@ -2428,6 +2428,7 @@ import Lightlike.TuraevViro.ModelMap
 import Lightlike.TuraevViro.ModelFlip
 import Lightlike.TuraevViro.ModelFlipCut
 import Lightlike.TuraevViro.Star33CutWords
+import Lightlike.TuraevViro.Star33Schur
 import Lightlike.TuraevViro.Star33Open1
 import Lightlike.TuraevViro.Star33Isotopy
 import Lightlike.TuraevViro.Star33Opening
@@ -2441,6 +2442,7 @@ import Lightlike.TuraevViro.BandSlotRoot
 import Lightlike.TuraevViro.Star33Cut1Root
 import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.Star33GlueRoot
+import Lightlike.TuraevViro.Star33GlueSchur
 import Lightlike.TuraevViro.CraneYetterNet15jPeel
 import Lightlike.TuraevViro.CraneYetterNet15jPeelSecond
 import Lightlike.TuraevViro.CraneYetterNet15jPeelThird
@@ -2448,6 +2450,8 @@ import Lightlike.TuraevViro.CraneYetterNet15jPeelFourth
 import Lightlike.TuraevViro.CraneYetterNet15jPeelFifth
 import Lightlike.TuraevViro.CraneYetterNet15jClosure
 import Lightlike.TuraevViro.CraneYetterNet15jRungs
+import Lightlike.TuraevViro.CraneYetterNet15jRungsMirror
+import Lightlike.TuraevViro.CraneYetterNet15jTheta
 import Lightlike.TuraevViro.Star33OpenWord
 import Lightlike.TuraevViro.HorizontalReflection
 import Lightlike.TuraevViro.CraneYetterNet15jSteps
@@ -2479,6 +2483,7 @@ import Lightlike.TuraevViro.QSixJGenericBE
 import Lightlike.TuraevViro.QSixJGenericPentagon
 import Lightlike.TuraevViro.QSixJGenericHex
 import Lightlike.TuraevViro.QSixJHexLimit
+import Lightlike.TuraevViro.KLContinuityRoot
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
@@ -2734,6 +2739,7 @@ import Lightlike.TemperleyLieb.VertexBendChannel
 import Lightlike.TemperleyLieb.CrossingRotate
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.RungRecoupling
+import Lightlike.TemperleyLieb.RungRecouplingMirror
 import Lightlike.TemperleyLieb.RainbowSlide
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
