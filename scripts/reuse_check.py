@@ -21,8 +21,14 @@ Every new definition (def, abbrev, structure, class, inductive) on an added line
 is compared with the definitions of the library at the head: one with the same last name component
 in another namespace, or with the same signature (the text after the name up to `:=` or `where`,
 whitespace removed; signatures shorter than 12 characters are not compared), is printed as a
-warning. Warnings never fail the check: a match may be intended (a variant, an instance of a general
-notion), but it should be a choice, named in the docstring. Exit 0 = pass, 1 = no `Reuses:` line.
+warning. Every new theorem on an added line is compared in the same way with the theorems of the library:
+one whose statement (`block_key` of scripts/tasks.py: the text after the name up to the `:=` that starts
+the proof, a `let`/`have` inside the statement included, docstring and whitespace removed; statements shorter than 20 characters are not compared) is that of another
+theorem is printed as a warning; the two may still differ through the `variable` and `open` lines of
+their files. Warnings never fail the check: a match may be intended (a variant, an instance of a general
+notion), but it should be a choice, named in the docstring. The comparison is bounded (the library index,
+about 10 s, is given 300 s) and an error in it is a note, never a failure. Exit 0 = pass, 1 = no
+`Reuses:` line.
 """
 from __future__ import annotations
 
@@ -31,6 +37,8 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -41,6 +49,8 @@ REUSES = re.compile(r"^\s*Reuses:\s*(?P<what>.*\S)\s*$", re.M | re.I)
 NONE = re.compile(r"^none\b", re.I)
 SEARCHED = re.compile(r"^none\s*\(\s*searched:\s*[^)\s][^)]*\)", re.I)
 MIN_SIGNATURE = 12
+MIN_STATEMENT = 20  # shorter statements (`: True`, `(n : ℕ) : n = n`) are too generic to compare
+BUDGET = 300  # seconds for the library index; the whole library takes about 10 s
 
 
 def git(root, *args):
@@ -99,10 +109,43 @@ def similar_definitions(decls, new):
     return out
 
 
-def new_definitions(root, base, head, files):
+def restated_theorems(decls, new):
+    """Warnings for each new theorem whose statement (`statement_key`: the text after the name up to
+    `:=`, docstring and whitespace removed) is that of another theorem of the library. Statements
+    shorter than MIN_STATEMENT characters are not compared. Two theorems with the same text can still
+    differ through the `variable` and `open` lines of their files, so this is a pointer, not a proof."""
+    by_key = {}
+    for d in decls:
+        if d["kind"] == "theorem" and len(d["key"]) >= MIN_STATEMENT:
+            by_key.setdefault(d["key"], []).append(d)
+    out = []
+    for n in new:
+        for d in by_key.get(n["key"], []) if len(n["key"]) >= MIN_STATEMENT else []:
+            if d["name"] != n["name"] or d["file"] != n["file"]:
+                out.append(f"{n['file']}:{n['line']}: new theorem {n['name']} restates "
+                           f"{d['name']} ({d['file']}:{d['line']}): the same statement")
+    return out
+
+
+def new_declarations(root, base, head, files):
+    """(the library's declarations, the definitions and the theorems on lines the diff adds)."""
     decls = T.library_declarations(root)
     added = {f: added_lines(root, base, head, f) for f in files}
-    return decls, [d for d in decls if d["kind"] == "def" and d["file"] in added and d["line"] in added[d["file"]]]
+    new = [d for d in decls if d["file"] in added and d["line"] in added[d["file"]]]
+    return decls, [d for d in new if d["kind"] == "def"], [d for d in new if d["kind"] == "theorem"]
+
+
+def warnings(root, base, head, files, budget=BUDGET):
+    """The advisory warnings (look-alike definitions, restated theorems) and the counts. Never raises:
+    a failure or a run over `budget` seconds becomes a note, since these warnings never fail the check."""
+    t0 = time.monotonic()
+    try:
+        decls, defs, thms = new_declarations(root, base, head, files)
+        if time.monotonic() - t0 > budget:
+            return [f"note: the library index took more than {budget} s; definitions and theorems not compared"], 0, 0
+        return similar_definitions(decls, defs) + restated_theorems(decls, thms), len(defs), len(thms)
+    except Exception as e:  # advisory: report and go on
+        return [f"note: definitions and theorems not compared ({type(e).__name__}: {e})"], 0, 0
 
 
 def run(root, base, head, body=None, outside=False):
@@ -110,11 +153,12 @@ def run(root, base, head, body=None, outside=False):
     if not files:
         print("reuse check: no Lean file under Lightlike/ changed; nothing to check")
         return 0
-    decls, new = new_definitions(root, base, head, [f for f in files if (root / f).exists()])
-    for w in similar_definitions(decls, new):
-        print("warning:", w)
+    ws, ndefs, nthms = warnings(root, base, head, [f for f in files if (root / f).exists()])
+    for w in ws:
+        print(w if w.startswith("note:") else "warning: " + w)
+    counts = f"{ndefs} new definitions, {nthms} new theorems compared"
     if body is None:
-        print(f"reuse check: {len(new)} new definitions compared (no pull request body given)")
+        print(f"reuse check: {counts} (no pull request body given)")
         return 0
     p = body_problem(body, files)
     if p and outside:
@@ -122,7 +166,7 @@ def run(root, base, head, body=None, outside=False):
         p = None
     if p:
         print("error:", p)
-    print(f"reuse check: {'FAILED' if p else 'OK'} ({len(files)} Lean files, {len(new)} new definitions)")
+    print(f"reuse check: {'FAILED' if p else 'OK'} ({len(files)} Lean files, {counts})")
     return 1 if p else 0
 
 
@@ -148,8 +192,51 @@ def selftest():
     ok = len(w) == 2 and "has the name of Lightlike.A.foo" in w[0] and "signature of Lightlike.B.bar" in w[1]
     fails += not ok
     print(f"  {'ok  ' if ok else 'FAIL'} planted: a new definition with an existing name, one with an existing signature ({len(w)} warnings)")
+    old = [dict(name="Lightlike.A.add_comm'", kind="theorem", file="Lightlike/A.lean", line=2, key="(abc:ℕ)(h:a≤b):a+(b-a)+c=b+c:="),
+           dict(name="Lightlike.A.trivial'", kind="theorem", file="Lightlike/A.lean", line=4, key=":True")]
+    fresh = [dict(name="Lightlike.C.my_comm", kind="theorem", file="Lightlike/C.lean", line=2, key="(abc:ℕ)(h:a≤b):a+(b-a)+c=b+c:="),
+             dict(name="Lightlike.C.my_triv", kind="theorem", file="Lightlike/C.lean", line=4, key=":True"),
+             dict(name="Lightlike.C.other", kind="theorem", file="Lightlike/C.lean", line=6, key="(abc:ℕ)(h:a≤b):a*(b-a)+c=b+c:=")]
+    w = restated_theorems(old + fresh, fresh)
+    ok = len(w) == 1 and "restates Lightlike.A.add_comm'" in w[0]
+    fails += not ok
+    print(f"  {'ok  ' if ok else 'FAIL'} planted: a new theorem restating an existing one; short and different statements pass ({len(w)} warnings)")
+    fails += fixture()
     print(f"reuse_check selftest: {'OK' if not fails else 'FAILED'}")
     return 1 if fails else 0
+
+
+def fixture():
+    """End to end on a throwaway repository: a commit that adds a theorem restating an existing one, in
+    another namespace and file, gets one warning and still passes; the check reads the diff, not the tree."""
+    def sh(root, *a):
+        subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True)
+    lean = ".lean"
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "Lightlike/A").mkdir(parents=True)
+        (root / ("Lightlike/A/Basic" + lean)).write_text(
+            "namespace Lightlike.A\n\n/-- Old. -/\ntheorem old_comm (a b c : ℕ) (h : a ≤ b) : a + (b - a) + c = b + c := by omega\n\n"
+            "end Lightlike.A\n")
+        sh(root, "init", "-q")
+        sh(root, "-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
+        sh(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "base")
+        (root / "Lightlike/B").mkdir()
+        (root / ("Lightlike/B/New" + lean)).write_text(
+            "namespace Lightlike.B\n\n/-- New. -/\ntheorem new_comm (a b c : ℕ) (h : a ≤ b) : a + (b - a) + c = b + c := by\n  omega\n\n"
+            "/-- Different. -/\ntheorem new_mul (a b c : ℕ) (h : a ≤ b) : a * (b - a) + c = a * b - a * a + c := by\n  simp [Nat.mul_sub]\n\nend Lightlike.B\n")
+        sh(root, "-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
+        sh(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "head")
+        T._LIBRARY.pop(root, None)
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = run(root, "HEAD~1", "HEAD", "Reuses: none (searched: commutativity)\n")
+        out = buf.getvalue()
+        ok = (rc == 0 and out.count("restates") == 1 and "new_comm restates Lightlike.A.old_comm" in out
+              and "2 new theorems compared" in out)
+    print(f"  {'ok  ' if ok else 'FAIL'} fixture: a commit restating a theorem gets one warning and passes")
+    return 0 if ok else 1
 
 
 def main(argv=None):
