@@ -120,11 +120,11 @@ theorem nestCap_mul_nestCap_inside (q : kˣ) :
 /-! ### The projector pair -/
 
 /-- **The projector pair slides through a rainbow**, its legs exchanged. -/
-theorem nestCap_mul_Qab_slide (q : kˣ) {a b : ℕ} (hd : ∀ j, j < a + b → chebD (loopVal q) j ≠ 0) (l : ℕ) :
+theorem nestCap_mul_Qab_slide (q : kˣ) {a b : ℕ} (hd : ∀ j, j < max a b → chebD (loopVal q) j ≠ 0) (l : ℕ) :
     nestCap q l (a + b) * sh (l + (a + b)) (Qab q a b) =
       (nestCap q l (a + b) * sh l (Qab q b a) : Module.End k (ModelSpace k)) := by
-  have hda : ∀ j, j < a → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
-  have hdb : ∀ j, j < b → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+  have hda : ∀ j, j < a → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (lt_max_of_lt_left hj)
+  have hdb : ∀ j, j < b → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (lt_max_of_lt_right hj)
   have s1 := nestCap_mul_jwAt_slide (k := k) q l (a + b) 0 a (by omega) hda
   have s2 := nestCap_mul_jwAt_slide (k := k) q l (a + b) a b (by omega) hdb
   rw [show l + (a + b) + 0 = l + (a + b) by ring, show l + (a + b) - 0 - a = l + b by omega] at s1
@@ -145,11 +145,12 @@ lemma Qab_comm_sh (q : kˣ) {x y s : ℕ} (h : x + y ≤ s) (Y : Module.End k (M
 
 /-- **The outputs of a vertex bent down**: `N*(0, a + b) · sh_{a+b} V(a, b; i) = N*(0, e) · W(b, a; i)`. -/
 theorem nestCap_mul_sh_Vop_bend (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i ≤ b)
-    (hd : ∀ j, j < a + b → chebD (loopVal q) j ≠ 0) :
+    (hd : ∀ j, j < max a b → chebD (loopVal q) j ≠ 0)
+    (hde : ∀ j, j < a + b - 2 * i → chebD (loopVal q) j ≠ 0) :
     nestCap q 0 (a + b) * sh (a + b) (Vop q a b i) =
       (nestCap q 0 (a + b - 2 * i) * Wop q b a i : Module.End k (ModelSpace k)) := by
   obtain ⟨e, he⟩ : ∃ e, a + b - 2 * i = e := ⟨_, rfl⟩
-  have hde : ∀ j, j < e → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+  rw [he] at hde
   have hQ := nestCap_mul_Qab_slide (k := k) q hd 0
   rw [zero_add, sh_zero_left] at hQ
   have c1 : (Qab q b a : Module.End k (ModelSpace k)) * nestCup q (a + b + (a - i)) i =
@@ -178,11 +179,12 @@ theorem nestCap_mul_sh_Vop_bend (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i
 
 /-- **The inputs of a dual vertex bent up**: `N*(0, e) · sh_e W(a, b; i) = N*(0, a + b) · V(b, a; i)`. -/
 theorem nestCap_mul_sh_Wop_bend (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i ≤ b)
-    (hd : ∀ j, j < a + b → chebD (loopVal q) j ≠ 0) :
+    (hd : ∀ j, j < max a b → chebD (loopVal q) j ≠ 0)
+    (hde : ∀ j, j < a + b - 2 * i → chebD (loopVal q) j ≠ 0) :
     nestCap q 0 (a + b - 2 * i) * sh (a + b - 2 * i) (Wop q a b i) =
       (nestCap q 0 (a + b) * Vop q b a i : Module.End k (ModelSpace k)) := by
   obtain ⟨e, he⟩ : ∃ e, a + b - 2 * i = e := ⟨_, rfl⟩
-  have hde : ∀ j, j < e → chebD (loopVal q) j ≠ 0 := fun j hj => hd j (by omega)
+  rw [he] at hde
   have s1 := nestCap_mul_jwAt_slide (k := k) q 0 e 0 e (by omega) hde
   rw [show 0 + e + 0 = e by ring, show 0 + e - 0 - e = 0 by omega] at s1
   have c1 := jwAt_mul_nestCap (k := k) q (a := e) (l := e + (a - i)) (by omega) i
@@ -206,7 +208,8 @@ theorem nestCap_mul_sh_Wop_bend (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i
 /-- **The channel slides through a rainbow**, its legs exchanged: under `N*(l, a + b)`,
 `sh_{l+a+b} (V_i W_i)(a, b) = sh_l (V_i W_i)(b, a)`. -/
 theorem nestCap_mul_channel_slide (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib : i ≤ b)
-    (hd : ∀ j, j < a + b → chebD (loopVal q) j ≠ 0) (l : ℕ) :
+    (hd : ∀ j, j < max a b → chebD (loopVal q) j ≠ 0)
+    (hde : ∀ j, j < a + b - 2 * i → chebD (loopVal q) j ≠ 0) (l : ℕ) :
     nestCap q l (a + b) * sh (l + (a + b)) (Vop q a b i * Wop q a b i) =
       (nestCap q l (a + b) * sh l (Vop q b a i * Wop q b a i) : Module.End k (ModelSpace k)) := by
   have hc : (Wop q b a i : Module.End k (ModelSpace k)) * sh (a + b) (Wop q a b i) =
@@ -215,8 +218,8 @@ theorem nestCap_mul_channel_slide (q : kˣ) {a b i : ℕ} (hia : i ≤ a) (hib :
     rwa [sh_zero_left, zero_add, zero_add, show b + a = a + b by ring] at h1
   have h0 : nestCap q 0 (a + b) * sh (a + b) (Vop q a b i * Wop q a b i) =
       (nestCap q 0 (a + b) * (Vop q b a i * Wop q b a i) : Module.End k (ModelSpace k)) := by
-    rw [sh_mul, ← mul_assoc, nestCap_mul_sh_Vop_bend q hia hib hd, mul_assoc, hc, ← mul_assoc,
-      nestCap_mul_sh_Wop_bend q hia hib hd, mul_assoc]
+    rw [sh_mul, ← mul_assoc, nestCap_mul_sh_Vop_bend q hia hib hd hde, mul_assoc, hc, ← mul_assoc,
+      nestCap_mul_sh_Wop_bend q hia hib hd hde, mul_assoc]
   have h1 := congrArg (sh l) h0
   rwa [sh_mul l (nestCap q 0 (a + b)), sh_mul l (nestCap q 0 (a + b)), sh_nestCap, sh_sh, zero_add] at h1
 
