@@ -2435,6 +2435,7 @@ import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterRootFour
 import Lightlike.TuraevViro.CraneYetterVertexFour
 import Lightlike.TuraevViro.CraneYetterVertexFourModel
+import Lightlike.TuraevViro.CraneYetterSphereFour
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
