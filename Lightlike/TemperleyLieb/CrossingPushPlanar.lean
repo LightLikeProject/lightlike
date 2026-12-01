@@ -126,6 +126,61 @@ theorem push_twist (a : kˣ) {N : ℕ} (hd : ∀ j, j < N → chebD (loopVal (a 
   subst hp
   rw [← mul_assoc, twist_Vop_sh a p him hib hd hN, smul_mul_assoc]
 
+/-! ### Naturality through a part of the crossed block -/
+
+/-- A vertex on a part of the output of the crossed block passes the crossing. -/
+theorem push_Vop_crossed_sub (a : kˣ) {p x y f s m n u w : ℕ} (hfx : f ≤ x) (hfy : f ≤ y) (hp : p = s + n + u)
+    (hm : m = u + (x + y - 2 * f) + w) (Z : Module.End k (ModelSpace k)) :
+    sh p (Vop (a ^ 2) x y f) * ((bX a s m n) * Z) =
+      (bX a s (u + (x + y) + w) n) * (sh (s + u) (Vop (a ^ 2) x y f) * Z) := by
+  subst hp hm
+  rw [show u + (x + y - 2 * f) + w = u + (x + y - 2 * f + w) by omega,
+    ← push_merge a (s := s) (x := u) (y := x + y - 2 * f + w) (p := s + u) rfl,
+    ← push_merge a (s := s + u) (x := x + y - 2 * f) (y := w) (p := s + u + (x + y - 2 * f)) rfl,
+    push_far_left a (by omega), push_Vop_crossed a hfx hfy (s := s + u) (by omega) rfl,
+    push_far_right_Vop a hfx hfy (s := s + u + (x + y - 2 * f)) (by omega),
+    push_merge a (s := s + u) (x := x + y) (p := s + u + (x + y - 2 * f) + 2 * f) (by omega),
+    push_merge a (s := s) (x := u) (p := s + u) rfl, show u + (x + y + w) = u + (x + y) + w by omega]
+
+/-- A dual vertex on a part of the output of the crossed block passes the crossing. -/
+theorem push_Wop_crossed_sub (a : kˣ) {p x y f s m n u w : ℕ} (hfx : f ≤ x) (hfy : f ≤ y) (hp : p = s + n + u)
+    (hm : m = u + (x + y) + w) (Z : Module.End k (ModelSpace k)) :
+    sh p (Wop (a ^ 2) x y f) * ((bX a s m n) * Z) =
+      (bX a s (u + (x + y - 2 * f) + w) n) * (sh (s + u) (Wop (a ^ 2) x y f) * Z) := by
+  subst hp hm
+  rw [show u + (x + y) + w = u + (x + y + w) by omega,
+    ← push_merge a (s := s) (x := u) (y := x + y + w) (p := s + u) rfl,
+    ← push_merge a (s := s + u) (x := x + y) (y := w) (p := s + u + (x + y)) rfl,
+    push_far_left a (by omega), push_Wop_crossed a hfx hfy (s := s + u) (by omega) rfl,
+    push_far_right_Wop a hfx hfy (s := s + u + (x + y)) (by omega),
+    push_merge a (s := s + u) (x := x + y - 2 * f) (p := s + u + (x + y) - 2 * f) (by omega),
+    push_merge a (s := s) (x := u) (p := s + u) rfl, show u + (x + y - 2 * f + w) = u + (x + y - 2 * f) + w by omega]
+
+/-- A vertex on a part of the output of the crossed block passes the crossing (rule form). -/
+theorem push_Vop_in (a : kˣ) {p x y f s m n : ℕ} (hfx : f ≤ x) (hfy : f ≤ y) (h1 : s + n ≤ p)
+    (h2 : p - s - n + (x + y - 2 * f) ≤ m) (Z : Module.End k (ModelSpace k)) :
+    sh p (Vop (a ^ 2) x y f) * ((bX a s m n) * Z) =
+      (bX a s (m + 2 * f) n) * (sh (p - n) (Vop (a ^ 2) x y f) * Z) := by
+  rw [push_Vop_crossed_sub a hfx hfy (u := p - s - n) (w := m - (p - s - n) - (x + y - 2 * f)) (by omega) (by omega),
+    show p - s - n + (x + y) + (m - (p - s - n) - (x + y - 2 * f)) = m + 2 * f by omega,
+    show s + (p - s - n) = p - n by omega]
+
+/-- A dual vertex on a part of the output of the crossed block passes the crossing (rule form). -/
+theorem push_Wop_in (a : kˣ) {p x y f s m n : ℕ} (hfx : f ≤ x) (hfy : f ≤ y) (h1 : s + n ≤ p)
+    (h2 : p - s - n + (x + y) ≤ m) (Z : Module.End k (ModelSpace k)) :
+    sh p (Wop (a ^ 2) x y f) * ((bX a s m n) * Z) =
+      (bX a s (m - 2 * f) n) * (sh (p - n) (Wop (a ^ 2) x y f) * Z) := by
+  rw [push_Wop_crossed_sub a hfx hfy (u := p - s - n) (w := m - (p - s - n) - (x + y)) (by omega) (by omega),
+    show p - s - n + (x + y - 2 * f) + (m - (p - s - n) - (x + y)) = m - 2 * f by omega,
+    show s + (p - s - n) = p - n by omega]
+
+/-- The part of a crossing to the left of a translated operator that overlaps its crossed block passes it. -/
+theorem push_split_left (a : kˣ) {r s m n : ℕ} (h1 : s + n < r) (h2 : r - s - n ≤ m) (Y Z : Module.End k (ModelSpace k)) :
+    sh r Y * ((bX a s m n) * Z) = (bX a s (r - s - n) n) * (sh r Y * ((bX a (r - n) (m - (r - s - n)) n) * Z)) := by
+  conv_lhs => rw [show m = r - s - n + (m - (r - s - n)) by omega,
+    ← push_merge a (s := s) (x := r - s - n) (y := m - (r - s - n)) (p := r - n) (by omega)]
+  rw [push_far_left a (by omega)]
+
 /-! ### The snake identities of a bundle -/
 
 /-- **Snake identity**: a rainbow of caps on the left of a rainbow of cups straightens. -/
@@ -181,24 +236,25 @@ theorem snake_left (q : kˣ) {l n p : ℕ} (hp : p = l + n) (Z : Module.End k (M
   subst hp; rw [← mul_assoc, nestCap_shift_mul_nestCup, one_mul]
 
 /-- **The isotopy tactic** of the model: every oriented rule, then the positions by `omega`. -/
-syntax "push_crossings" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
-
-macro_rules
-  | `(tactic| push_crossings) => `(tactic| (
-    simp (disch := omega) only [mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, one_smul,
+macro "push_crossings" : tactic => `(tactic| (
+  simp (disch := omega) only [mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, one_smul,
       push_far_left, push_far_left_cap, push_far_left_cup, push_far_right_Vop, push_far_right_Wop,
       push_far_right_cap, push_far_right_cup, push_Vop_crossed, push_Wop_crossed, push_cap_crossed,
       push_cup_crossed, push_Vop_moving, push_cup_moving, push_cap_slide, push_merge,
+      push_Vop_in, push_Wop_in, push_split_left,
       order_Vop, order_Wop, order_cap, order_cup, order_Vop_cap, order_Vop_cup, order_Wop_cap, order_Wop_cup,
       order_cap_cap, order_cap_cup, order_cup_cap, order_cup_cup, merge_caps, merge_cups, snake_right, snake_left]
-    all_goals repeat' (first | rfl | omega | congr 1)))
-  | `(tactic| push_crossings [$hs,*]) => `(tactic| (
-    simp (disch := omega) only [mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, one_smul,
+  all_goals repeat' (first | with_reducible rfl | omega | congr 1)))
+
+/-- The isotopy tactic with additional rules, for instance `push_twist a hd`. -/
+macro "push_crossings" " [" hs:Lean.Parser.Tactic.simpLemma,* "]" : tactic => `(tactic| (
+  simp (disch := omega) only [mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, one_smul,
       push_far_left, push_far_left_cap, push_far_left_cup, push_far_right_Vop, push_far_right_Wop,
       push_far_right_cap, push_far_right_cup, push_Vop_crossed, push_Wop_crossed, push_cap_crossed,
       push_cup_crossed, push_Vop_moving, push_cup_moving, push_cap_slide, push_merge,
+      push_Vop_in, push_Wop_in, push_split_left,
       order_Vop, order_Wop, order_cap, order_cup, order_Vop_cap, order_Vop_cup, order_Wop_cap, order_Wop_cup,
       order_cap_cap, order_cap_cup, order_cup_cap, order_cup_cup, merge_caps, merge_cups, snake_right, snake_left, $hs,*]
-    all_goals repeat' (first | rfl | omega | congr 1)))
+  all_goals repeat' (first | with_reducible rfl | omega | congr 1)))
 
 end Lightlike.TemperleyLieb

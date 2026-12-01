@@ -17,6 +17,9 @@ Result, measured on these three proofs (168 lines):
   - The two twists need the twist rule, given the hypothesis on the quantum dimensions as `push_twist a hd`.
   - The 4 planar moves need the planar ordering rules.
 - The whole of `move4_step` also closes by one call.
+- The whole of `move_step` does not. The rules carry its crossing up to the rainbow of caps and slide it, but the
+  twist then needs the crossing moved back down onto the vertex. That move is against the orientation of the rules,
+  so it remains a hand step.
 -/
 
 open Lightlike.TemperleyLieb Lightlike.TV
