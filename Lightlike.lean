@@ -2442,6 +2442,7 @@ import Lightlike.TuraevViro.QSixJHexLimit
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
+import Lightlike.TuraevViro.FusionRootLimit
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
@@ -2666,6 +2667,7 @@ import Lightlike.TemperleyLieb.MarkovTrace
 import Lightlike.TemperleyLieb.QTLQ
 import Lightlike.TemperleyLieb.JunctionGrading
 import Lightlike.TemperleyLieb.JunctionCyclic
+import Lightlike.TemperleyLieb.WeightedTrace
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
