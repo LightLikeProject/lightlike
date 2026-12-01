@@ -785,6 +785,7 @@ import Lightlike.Lorentz.SL2ROddPlancherel.OddSum
 import Lightlike.Lorentz.SL2ROddPlancherel.OddInt
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelAll
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelEquivariant
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelEquivariantL2
 import Lightlike.Lorentz.SL2RPlancherel.L2Dense
 import Lightlike.Lorentz.SL2RPlancherel.DiscreteBarWeights
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2
