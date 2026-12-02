@@ -3294,3 +3294,4 @@ import Lightlike.TuraevViro.GlobalJoinOpen
 import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
 import Lightlike.CFT.Virasoro
+import Lightlike.CFT.KacDeterminant
