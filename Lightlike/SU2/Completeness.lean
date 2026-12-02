@@ -1,6 +1,7 @@
 module
 
 public import Lightlike.SU2.Brackets
+public import Lightlike.Upstream.SU2Spin.Completeness
 
 /-!
 # Group-level completeness of the spin representations
@@ -266,10 +267,6 @@ lemma intertwine_exp {m m' : ℕ} (T : (Fin m → ℂ) →ₗ[ℂ] (Fin m' → �
   rw [smul_mulVec, T.map_smul_of_tower, hpow, smul_mulVec]
   rfl
 
-lemma dSpin_rsmul (n : ℕ) (r : ℝ) (X : Matrix (Fin 2) (Fin 2) ℂ) :
-    dSpin n (r • X) = r • dSpin n X := by
-  rw [show r • X = (r : ℂ) • X from rfl, dSpin_smul]; rfl
-
 lemma spinMat_zero' (g : Matrix (Fin 2) (Fin 2) ℂ) : spinMat 0 g = 1 := by
   have hk : kron 0 g = 1 := by
     ext s t
@@ -287,88 +284,8 @@ on `ℂ^d` is equivalent to a spin representation `spinRep n`. -/
 theorem spinRep_complete (ρ : SU2 →* Matrix (Fin d) (Fin d) ℂ) (hρ : Continuous ρ)
     (hirr : ∀ W : Submodule ℂ (Fin d → ℂ), (∀ g : SU2, ∀ v ∈ W, ρ g *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) :
     ∃ n : ℕ, ∃ T : (Fin d → ℂ) ≃ₗ[ℂ] (Fin (n + 1) → ℂ), ∀ (g : SU2) (v : Fin d → ℂ),
-      T (ρ g *ᵥ v) = (spinRep n g : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) *ᵥ T v := by
-  by_cases hH : opH ρ = 0
-  · -- degenerate case: `dρ = 0`, so `ρ` is trivial and `d = 1`
-    obtain ⟨b1, b2, -⟩ := brackets hρ
-    have hz : dρ ρ suZ = 0 := by rw [dρZ_eq, hH, smul_zero]
-    have hx : dρ ρ suX = 0 := by
-      rw [hz, zero_mul, mul_zero, sub_zero] at b1
-      have := b1.symm
-      rwa [neg_smul, neg_eq_zero, smul_eq_zero, or_iff_right (by norm_num)] at this
-    have hy : dρ ρ suY = 0 := by
-      rw [hz, zero_mul, mul_zero, sub_zero] at b2
-      have := b2.symm
-      rwa [smul_eq_zero, or_iff_right (by norm_num)] at this
-    have htriv : ∀ g, ρ g = 1 := by
-      intro g
-      obtain ⟨X, hX, rfl⟩ := exists_Γ_one g
-      rw [rho_Γ hρ hX, one_smul, hX.decomp,
-        dρ_add hρ ((isSu2_Z.smul _).add (isSu2_Y.smul _)) (isSu2_X.smul _),
-        dρ_add hρ (isSu2_Z.smul _) (isSu2_Y.smul _), dρ_smul hρ isSu2_Z, dρ_smul hρ isSu2_Y,
-        dρ_smul hρ isSu2_X, hz, hy, hx]
-      simp
-    have hd1 : d = 1 := by
-      set x : Fin d → ℂ := Pi.single 0 1
-      have hx0 : x ≠ 0 := fun h => by simpa [x] using congrFun h 0
-      rcases hirr (Submodule.span ℂ {x}) (fun g v hv => by rw [htriv g, one_mulVec]; exact hv)
-        with h | h
-      · exact absurd (Submodule.span_singleton_eq_bot.mp h) hx0
-      · have h1 := finrank_span_singleton (K := ℂ) hx0
-        rw [h, finrank_top, Module.finrank_fin_fun] at h1
-        exact h1
-    subst hd1
-    refine ⟨0, LinearEquiv.refl ℂ _, fun g v => ?_⟩
-    simp [htriv g, spinMat_zero']
-  · -- regular case: an irreducible sl₂-module, classified by Physlib
-    have t := isSl2Triple_ops hρ hH
-    have : LieModule.IsIrreducible ℂ ↥(t.toLieSubalgebra (R := ℂ)) (Fin d → ℂ) := by
-      refine LieModule.IsIrreducible.mk fun N hN => ?_
-      have hmem : ∀ (y : Module.End ℂ (Fin d → ℂ)) (hy : y ∈ t.toLieSubalgebra (R := ℂ)),
-          ∀ v ∈ N, y v ∈ N := by
-        intro y hy v hv
-        have := N.lie_mem (x := (⟨y, hy⟩ : t.toLieSubalgebra (R := ℂ))) hv
-        rwa [LieSubalgebra.coe_bracket_of_module, Module.End.lie_apply] at this
-      have hinv := invariant_of_ops hρ N.toSubmodule
-        (fun v hv => by simpa [endo, Matrix.toLin'_apply] using hmem _ (e_mem_subalgebra t) v hv)
-        (fun v hv => by simpa [endo, Matrix.toLin'_apply] using hmem _ (f_mem_subalgebra t) v hv)
-        (fun v hv => by simpa [endo, Matrix.toLin'_apply] using hmem _ (h_mem_subalgebra t) v hv)
-      rcases hirr N.toSubmodule hinv with h | h
-      · rw [LieSubmodule.toSubmodule_eq_bot] at h
-        exact absurd h hN
-      · rwa [LieSubmodule.toSubmodule_eq_top] at h
-    obtain ⟨n, T, hT⟩ := exists_dSpin_equiv (M := Fin d → ℂ) t
-    refine ⟨n, T, fun g v => ?_⟩
-    have hTE : ∀ v, T (opE ρ *ᵥ v) = dSpin n matE *ᵥ T v := fun v => by
-      have := (hT v).1; rwa [Module.End.lie_apply, endo, Matrix.toLin'_apply] at this
-    have hTF : ∀ v, T (opF ρ *ᵥ v) = dSpin n matF *ᵥ T v := fun v => by
-      have := (hT v).2.1; rwa [Module.End.lie_apply, endo, Matrix.toLin'_apply] at this
-    have hTH : ∀ v, T (opH ρ *ᵥ v) = dSpin n matH *ᵥ T v := fun v => by
-      have := (hT v).2.2; rwa [Module.End.lie_apply, endo, Matrix.toLin'_apply] at this
-    have hTZ : ∀ v, T (dρ ρ suZ *ᵥ v) = dSpin n suZ *ᵥ T v := fun v => by
-      rw [dρZ_eq, smul_mulVec, map_smul, hTH, suZ_eq, dSpin_smul, smul_mulVec]
-    have hTY : ∀ v, T (dρ ρ suY *ᵥ v) = dSpin n suY *ᵥ T v := fun v => by
-      rw [dρY_eq, sub_mulVec, map_sub, hTF, hTE, suY_eq, dSpin_sub, sub_mulVec]
-    have hTX : ∀ v, T (dρ ρ suX *ᵥ v) = dSpin n suX *ᵥ T v := fun v => by
-      rw [dρX_eq, smul_mulVec, add_mulVec, map_smul, map_add, hTE, hTF, suX_eq, dSpin_smul,
-        dSpin_add, smul_mulVec, add_mulVec]
-    obtain ⟨X, hX, rfl⟩ := exists_Γ_one g
-    have hTd : ∀ v, T (dρ ρ X *ᵥ v) = dSpin n X *ᵥ T v := by
-      intro v
-      have hdec := hX.decomp
-      rw [hdec, dρ_add hρ ((isSu2_Z.smul _).add (isSu2_Y.smul _)) (isSu2_X.smul _),
-        dρ_add hρ (isSu2_Z.smul _) (isSu2_Y.smul _), dρ_smul hρ isSu2_Z, dρ_smul hρ isSu2_Y,
-        dρ_smul hρ isSu2_X, dSpin_add, dSpin_add, dSpin_rsmul, dSpin_rsmul, dSpin_rsmul]
-      have hr : ∀ (r : ℝ) (w : Fin d → ℂ), T (r • w) = r • T w :=
-        fun r w => T.toLinearMap.map_smul_of_tower r w
-      simp only [add_mulVec, smul_mulVec, map_add]
-      rw [hr, hr, hr, hTZ, hTY, hTX]
-    have hσ : (spinRep n (Γ X hX 1) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) =
-        NormedSpace.exp (dSpin n X) := by
-      rw [← dσ_eq n hX, show (spinRep n (Γ X hX 1) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) =
-        σ n (Γ X hX 1) from rfl, rho_Γ (continuous_σ n) hX, one_smul]
-    rw [rho_Γ hρ hX, one_smul, hσ]
-    exact intertwine_exp T.toLinearMap hTd v
+      T (ρ g *ᵥ v) = (spinRep n g : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) *ᵥ T v :=
+  SU2Spin.spinRep_complete ρ hρ hirr
 
 end Main
 

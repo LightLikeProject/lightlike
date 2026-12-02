@@ -3,6 +3,7 @@ module
 public import Lightlike.SU2.SpinRep
 public import PhyslibAlpha.Mathematics.RepresentationTheory.Sl2.Classification
 public import Mathlib.Algebra.Lie.OfAssociative
+public import Lightlike.Upstream.SpinReps2.LieBridge
 
 /-!
 # The spin-`n/2` representation of SU(2) differentiates to Physlib's `V(n)`
@@ -274,15 +275,15 @@ lemma dSpin_Ψ_of {X : Matrix (Fin 2) (Fin 2) ℂ} {ρX : Module.End ℂ (Standa
 /-- **Algebraic half.** Under `Ψ`, the differential of the spin-`n/2` representation is Physlib's
 standard `sl₂`-module `V(n)`: `E, F, H` act by `ρE, ρF, ρH`. -/
 theorem dSpin_E (w : StandardSl2Module ℂ n) : dSpin n matE *ᵥ Ψ n w = Ψ n (ρE w) :=
-  dSpin_Ψ_of dkron_E_psi w
+  SU2Spin.dSpin_E w
 
 /-- Under `Ψ`, the differential of `F` acts as Physlib's `ρF` on `V(n)`. -/
 theorem dSpin_F (w : StandardSl2Module ℂ n) : dSpin n matF *ᵥ Ψ n w = Ψ n (ρF w) :=
-  dSpin_Ψ_of dkron_F_psi w
+  SU2Spin.dSpin_F w
 
 /-- Under `Ψ`, the differential of `H` acts as Physlib's `ρH` on `V(n)`. -/
 theorem dSpin_H (w : StandardSl2Module ℂ n) : dSpin n matH *ᵥ Ψ n w = Ψ n (ρH w) :=
-  dSpin_Ψ_of dkron_H_psi w
+  SU2Spin.dSpin_H w
 
 /-! ## Linearity of the differential -/
 
