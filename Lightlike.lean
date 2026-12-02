@@ -2827,12 +2827,17 @@ import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TuraevViro.Star33Host3Refl
 import Lightlike.TuraevViro.Star33MidX3
 import Lightlike.TuraevViro.Star33MidX3Cont
+import Lightlike.TuraevViro.Star33Host3ReflQ
+import Lightlike.TuraevViro.Star33MidX3Q
+import Lightlike.TuraevViro.Star33MidX3QCont
+import Lightlike.TuraevViro.Star33GlueCut3Inv
 import Lightlike.TuraevViro.Star33Twist0124
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
 import Lightlike.TemperleyLieb.Reflection
+import Lightlike.TemperleyLieb.ReflectionQ
 import Lightlike.TemperleyLieb.Pentagon
 import Lightlike.TemperleyLieb.KLCoef
 import Lightlike.TemperleyLieb.TopEntry
