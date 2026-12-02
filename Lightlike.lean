@@ -2889,6 +2889,7 @@ import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
 import Lightlike.TemperleyLieb.WordTrace
 import Lightlike.TuraevViro.MidBandRoot
+import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TuraevViro.Star33Host3Refl
 import Lightlike.TuraevViro.Star33MidX3

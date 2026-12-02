@@ -10,9 +10,21 @@ import Lightlike.TuraevViro.HexagonRoot
 /-!
 # The F-move in a slot of a closed word
 
-Step 1, at generic `q`: the first-bracketing tree vector `UL(a, b, c; e, d)` expanded in the second-bracketing ones,
-`UL(a,b,c; e,d) = Σ_{g,h} Fc(c,b,a; g,h; e,d) · UR(a,b,c; g,h)` (`UL_expand_UR`): the expansion of the second
-bracketing of the mirrored blocks `(c, b, a)` (`expansion`), conjugated by the reflection (`reflect_UL`).
+At a root of unity `q = e^{±iπ/r}`, inside a closed word `T · sh s X · B`, the first-bracketing tree vector
+`UL(a, b, c; e, d)` of three blocks (inner colour `E = a + b - 2e`, total `D = E + c - 2d`) is replaced by the sum,
+over the colours `F` of the blocks `b, c` with `(b, c, F)` and `(a, F, D)` within the level, of the F-move coefficient
+`Fcoef = Δ_F · Tet[b c E; D a F] / (θ(b, c, F) θ(a, F, D))` times the second-bracketing tree vector
+(`closedVal_slot_fmove`).
+
+* At generic `q`: the expansion of `UL` in the second-bracketing basis (`UL_expand_UR`), from the mirrored expansion
+  (`expansion`, `reflect_UL`), and the channel identity on the blocks `b, c` (`sh_VW_mul_UL`).
+* At the root: completeness on the blocks `b, c` in the slot (`closedVal_UL_complete_root`, from
+  `closedVal_mid_band_Qab_root`); each in-level channel by continuity from generic angles
+  (`closedVal_VW_UL_root`, `closedVal_slot_root_of_eventually`); a channel with `(a, F, D)` out of the level vanishes
+  (`closedVal_VW_UL_root_out`: completeness on the blocks `a, F` and channel selection), where the recoupling
+  coefficient itself has no limit; the recoupling coefficient at the root is `Fcoef` (`klCoef_root_Fcoef`).
+
+The blocks `b, c` are nonempty (`1 ≤ b`, `1 ≤ c`). The dual move (on `W_d W_e`) is not stated here.
 -/
 
 open Finset Lightlike.TemperleyLieb
