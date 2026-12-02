@@ -2851,6 +2851,10 @@ import Lightlike.TuraevViro.MidBandRectGen
 import Lightlike.TuraevViro.Star33GlueGen
 import Lightlike.TuraevViro.Star33GlueGen2
 import Lightlike.TuraevViro.Star33GlueGen3
+import Lightlike.TuraevViro.Star33AfterCYParts
+import Lightlike.TuraevViro.Star33AfterCYVertex
+import Lightlike.TuraevViro.Star33AfterCYLabels
+import Lightlike.TuraevViro.Star33AfterCYUnfold
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
