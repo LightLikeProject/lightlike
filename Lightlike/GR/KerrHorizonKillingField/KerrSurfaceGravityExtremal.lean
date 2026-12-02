@@ -33,7 +33,7 @@ def kerrChiRext (M r θ : ℝ) : ℝ :=
 lemma kerrRplus_ext (ha : a ^ 2 = M ^ 2) : kerrRplus M a = M := by
   unfold kerrRplus; rw [ha, sub_self, Real.sqrt_zero, add_zero]
 
-lemma kerrKappa_ext (ha : a ^ 2 = M ^ 2) (hM : 0 < M) : kerrKappa M a = 0 := by
+lemma kerrKappa_ext (ha : a ^ 2 = M ^ 2) : kerrKappa M a = 0 := by
   unfold kerrKappa; rw [kerrRplus_ext ha]; simp
 
 /-- **Factorisation of `N` for extremal Kerr**: `N = (r − M)² R`. -/
@@ -78,7 +78,7 @@ theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ
     Tendsto (fun r => ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
         (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ))
       (𝓝[>] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) := by
-  rw [kerrRplus_ext ha, kerrKappa_ext ha hM]
+  rw [kerrRplus_ext ha, kerrKappa_ext ha]
   set F : ℝ × ℝ → ℝ := fun q => kerrChiRext M q.1 q.2 with hF
   have hFc := contDiffAt_kerrChiRext hM θ
   set R : ℝ → ℝ := fun r => kerrChiRext M r θ with hR
