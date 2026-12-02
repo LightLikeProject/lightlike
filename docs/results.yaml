@@ -9131,3 +9131,62 @@
   review: kernel-checked
   note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
   since: unreleased
+- id: LL-0714
+  title: "The Connes–Kreimer Hopf algebra of rooted forests over ℚ: the coproduct Δ(t) = Σ_C P^C(t) ⊗ R^C(t) over the admissible cuts (the empty and the total cut included) is a coassociative algebra map, with the counit vanishing on trees a bialgebra, and with the antipode S(t) = −t − Σ_C S(P^C(t)) R^C(t) over the proper admissible cuts a Hopf algebra"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Antipode.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts, Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes–Kreimer arXiv:hep-th/9808042v1 §2, eqs. (44)–(51), read from the arXiv PDF: (50) is the defining recursion and (51) the cut formula; that source is not yet in the registered source list, so the source field is pending. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
+  since: unreleased
+- id: LL-0715
+  title: "The Connes–Kreimer coproduct of rooted forests is coassociative, and with the counit that vanishes on every tree the algebra of rooted forests over ℚ is a bialgebra; the coproduct of a tree is the sum over its admissible cuts"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Bialgebra.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.comul_coassoc, Lightlike.FieldTheory.RootedTrees.instBialgebraForests]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Source as in the Hopf algebra entry (Connes–Kreimer arXiv:hep-th/9808042 §2, pending registration). No unproved hypothesis."
+  since: unreleased
+- id: LL-0716
+  title: "The coproduct of a rooted tree is the sum over its admissible cuts: Δ(t) = Σ_C P^C(t) ⊗ R^C(t), the empty cut giving 1 ⊗ t and the total cut t ⊗ 1"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Cuts.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT2 p1. The admissible cuts of node(t₁, …, tₙ) are defined recursively (cutsT, choices): the total cut, or for every child a cut of it, cutting the edge above a child being that child's total cut; this is Connes–Kreimer's 'at most one elementary cut on any path to the root' (arXiv:hep-th/9808042 §2, (47), (51)). empty_mem_cutsT and total_mem_cutsT give the two trivial terms. No unproved hypothesis."
+  since: unreleased
+- id: LL-0717
+  title: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T on a commutative ℚ-algebra A, every character φ of the Connes–Kreimer Hopf algebra of rooted forests factors as φ = φ₋^{*−1} ⋆ φ₊, with the counterterm character φ₋ = −T(φ̄) and φ₊ = (1 − T)φ̄ on the augmentation ideal, φ₋ in T(A) and φ₊ in (1 − T)(A)"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Birkhoff.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
+  review: kernel-checked
+  note: "FT2 p2. A Rota–Baxter projection is T with T ∘ T = T and T(xy) + T(x)T(y) = T(T(x)y + xT(y)) (RotaBaxterProj); φ₋ (counterChar) is the character with φ₋(t) = −T(φ̄(t)) on trees, φ̄ the Bogoliubov preparation, φ̄(t) = φ(t) + Σ_C φ₋(P^C)φ(R^C) over the proper admissible cuts (prepMap_X_mk_eq_cuts); φ₊ = φ₋ ⋆ φ (renormChar); φ₋^{*−1} = φ₋ ∘ S, two-sided, in Mathlib's convolution monoid. The Rota–Baxter property enters through the closure of T(A) and (1 − T)(A) under products, which carries the recursion from trees to all forests of ker ε. Setting compared with Connes–Kreimer arXiv:hep-th/9912092 §III: (1) rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042, Kreimer arXiv:q-alg/9707029), not the Feynman-graph Hopf algebra, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U (24); (4) the plain coproduct with T in the target, as in arXiv:hep-th/9912092, not Kreimer's R-dependent coproduct (q-alg/9707029, (33)). No unproved hypothesis."
+  since: unreleased
+- id: LL-0718
+  title: "Minimal subtraction, the pole part of a formal Laurent series over a field of characteristic zero, is a Rota–Baxter projection that is neither zero nor the identity, and every character of the Connes–Kreimer Hopf algebra with values in Laurent series has its Birkhoff decomposition with pole-part counterterms and regular renormalized values"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/MinimalSubtraction.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.minimalSubtractionRB, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_zero, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_id, Lightlike.FieldTheory.RootedTrees.birkhoff_minimalSubtraction]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
+  review: kernel-checked
+  note: "FT2 p2. T = HahnSeries.truncLT 0 on LaurentSeries K; Rota–Baxter because the pole parts and the power series are both closed under products (RotaBaxterProj.ofSplit); T(z⁻¹) = z⁻¹ and T(1) = 0. Setting difference (3): formal Laurent series K((z)) at 0, T the pole part; the analytic statements of arXiv:hep-th/9912092 (γ₋ holomorphic on C₋, γ₋(∞) = 1, (50)) are not claimed. The ℚ-algebra structure used is Mathlib's coefficientwise HahnSeries.instAlgebra (a local instance; see the module docstring). Control: the projection of ℚ[X] onto ℚ·X is idempotent but not Rota–Baxter, and the counterterm leaves its image (projX_not_rotaBaxter, RootedTrees/BirkhoffTests.lean). No unproved hypothesis."
+  since: unreleased
