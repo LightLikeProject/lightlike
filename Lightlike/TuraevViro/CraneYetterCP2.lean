@@ -1,4 +1,4 @@
-import Lightlike.TuraevViro.CraneYetterGaugeThree
+import Lightlike.FourD.Orientation
 
 /-!
 # The 9-vertex triangulation of `CP²`
@@ -71,8 +71,61 @@ lemma star_cp2_pair : ∀ t ∈ cp2Tets, #(cp2Simps.filter (t ⊆ ·)) = 2 := by
 theorem star_cp2 : ∀ t ∈ cp2_9.tets, #(cp2_9.star t) = 2 := by
   rw [tets_cp2]; exact star_cp2_pair
 
-lemma coherent_cp2 : ∀ t ∈ cp2Tets, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+/-- Tetrahedra 0–14. -/
+def cp2TetsC0 : Finset (Finset (Fin 9)) :=
+  ([{0, 1, 2, 6}, {0, 1, 2, 7}, {0, 1, 2, 8}, {0, 1, 3, 4}, {0, 1, 3, 5}, {0, 1, 3, 6}, {0, 1, 3, 8}, {0, 1, 4, 5}, {0, 1, 4, 7}, {0, 1, 4, 8}, {0, 1, 5, 6}, {0, 1, 5, 7}, {0, 1, 6, 7}, {0, 1, 6, 8}, {0, 1, 7, 8}] : List (Finset (Fin 9))).toFinset
+
+lemma coherent_cp2_0 : ∀ t ∈ cp2TetsC0, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
     oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by decide +kernel
+
+/-- Tetrahedra 15–29. -/
+def cp2TetsC1 : Finset (Finset (Fin 9)) :=
+  ([{0, 2, 3, 4}, {0, 2, 3, 5}, {0, 2, 3, 6}, {0, 2, 3, 7}, {0, 2, 4, 5}, {0, 2, 4, 6}, {0, 2, 4, 8}, {0, 2, 5, 7}, {0, 2, 5, 8}, {0, 2, 6, 7}, {0, 2, 6, 8}, {0, 2, 7, 8}, {0, 3, 4, 5}, {0, 3, 4, 6}, {0, 3, 4, 8}] : List (Finset (Fin 9))).toFinset
+
+lemma coherent_cp2_1 : ∀ t ∈ cp2TetsC1, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+    oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by decide +kernel
+
+/-- Tetrahedra 30–44. -/
+def cp2TetsC2 : Finset (Finset (Fin 9)) :=
+  ([{0, 3, 5, 6}, {0, 3, 5, 7}, {0, 3, 6, 7}, {0, 3, 6, 8}, {0, 4, 5, 7}, {0, 4, 5, 8}, {0, 4, 6, 8}, {0, 4, 7, 8}, {0, 5, 6, 7}, {0, 5, 7, 8}, {1, 2, 3, 4}, {1, 2, 3, 5}, {1, 2, 3, 7}, {1, 2, 3, 8}, {1, 2, 4, 5}] : List (Finset (Fin 9))).toFinset
+
+lemma coherent_cp2_2 : ∀ t ∈ cp2TetsC2, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+    oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by decide +kernel
+
+/-- Tetrahedra 45–59. -/
+def cp2TetsC3 : Finset (Finset (Fin 9)) :=
+  ([{1, 2, 4, 6}, {1, 2, 4, 7}, {1, 2, 5, 6}, {1, 2, 5, 8}, {1, 2, 6, 7}, {1, 2, 6, 8}, {1, 2, 7, 8}, {1, 3, 4, 5}, {1, 3, 4, 7}, {1, 3, 4, 8}, {1, 3, 5, 6}, {1, 3, 5, 8}, {1, 3, 6, 8}, {1, 3, 7, 8}, {1, 4, 5, 6}] : List (Finset (Fin 9))).toFinset
+
+lemma coherent_cp2_3 : ∀ t ∈ cp2TetsC3, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+    oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by decide +kernel
+
+/-- Tetrahedra 60–74. -/
+def cp2TetsC4 : Finset (Finset (Fin 9)) :=
+  ([{1, 4, 5, 7}, {1, 4, 6, 7}, {1, 4, 7, 8}, {1, 5, 6, 7}, {1, 5, 6, 8}, {2, 3, 4, 5}, {2, 3, 4, 6}, {2, 3, 4, 7}, {2, 3, 5, 7}, {2, 3, 5, 8}, {2, 3, 6, 7}, {2, 3, 7, 8}, {2, 4, 5, 6}, {2, 4, 5, 8}, {2, 4, 6, 7}] : List (Finset (Fin 9))).toFinset
+
+lemma coherent_cp2_4 : ∀ t ∈ cp2TetsC4, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+    oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by decide +kernel
+
+/-- Tetrahedra 75–89. -/
+def cp2TetsC5 : Finset (Finset (Fin 9)) :=
+  ([{2, 4, 6, 8}, {2, 5, 6, 8}, {2, 5, 7, 8}, {3, 4, 6, 7}, {3, 4, 6, 8}, {3, 4, 7, 8}, {3, 5, 6, 7}, {3, 5, 6, 8}, {3, 5, 7, 8}, {3, 6, 7, 8}, {4, 5, 6, 7}, {4, 5, 6, 8}, {4, 5, 7, 8}, {4, 6, 7, 8}, {5, 6, 7, 8}] : List (Finset (Fin 9))).toFinset
+
+lemma coherent_cp2_5 : ∀ t ∈ cp2TetsC5, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+    oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by decide +kernel
+
+lemma cp2Tets_chunks : cp2Tets = cp2TetsC0 ∪ cp2TetsC1 ∪ cp2TetsC2 ∪ cp2TetsC3 ∪ cp2TetsC4 ∪ cp2TetsC5 := by decide +kernel
+lemma coherent_cp2 : ∀ t ∈ cp2Tets, ∀ s ∈ cp2Simps.filter (t ⊆ ·), ∀ s' ∈ cp2Simps.filter (t ⊆ ·), s ≠ s' →
+    oCP2 s * relSign s t = -(oCP2 s' * relSign s' t) := by
+  intro t ht
+  rw [cp2Tets_chunks] at ht
+  simp only [mem_union] at ht
+  rcases ht with ((((ht | ht) | ht) | ht) | ht) | ht
+  · exact coherent_cp2_0 t ht
+  · exact coherent_cp2_1 t ht
+  · exact coherent_cp2_2 t ht
+  · exact coherent_cp2_3 t ht
+  · exact coherent_cp2_4 t ht
+  · exact coherent_cp2_5 t ht
 
 /-- **`oCP2` is an orientation of `cp2_9`.** -/
 theorem isOrientation_oCP2 : cp2_9.IsOrientation oCP2 where

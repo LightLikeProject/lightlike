@@ -1,4 +1,5 @@
 import Lightlike.TuraevViro.CraneYetterCP2Support
+import Lightlike.TuraevViro.CraneYetterGaugeThree
 import Lightlike.TuraevViro.CraneYetterSphereSum
 import Lightlike.TuraevViro.CraneYetterCKY
 
@@ -11,7 +12,8 @@ moves act on `d` by the vectors `gv e` and keep the weight (`weight_extCol_gauge
 (`cp2B`, with inverse `cp2Binv`), so the sum is `2²⁸ (w(0) + w(zv))` (`sum_weight_cp2`). The zero colouring has weight `1`
 and the colouring `extCol zv` has phase `3`, weight `-i`, for `oCP2` (kernel `decide`), so
 `craneYetter 3 cp2_9 oCP2 = 2⁻²⁷ · 2²⁸ (1 - i) = 2 - 2i`. This is the closed form `N^{χ/2} κ^{σ}` of Crane, Kauffman and
-Yetter at `r = 3` for `χ = 3` and `σ = 1` (`craneYetter_three_cp2`); the opposite orientation gives `2 + 2i`, the value
+Yetter at `r = 3` for `χ = 3` and `σ = 1`, the complex orientation as in their Proposition 6.2, supplied as input: the
+signature is an argument of `ckyValue` and is not computed here (`craneYetter_three_cp2`); the opposite orientation gives `2 + 2i`, the value
 at `σ = -1` (`craneYetter_three_cp2_neg`).
 -/
 
