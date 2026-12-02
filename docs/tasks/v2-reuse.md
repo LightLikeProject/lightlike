@@ -28,9 +28,9 @@ licence (Tau Ceti: Apache 2.0), attribution and the maintainers' approval.
 - **Discovery:** web searches for other Lean projects on VOAs, modular and theta functions,
   Feynman graphs and Connes–Kreimer, BRST/BV, planar maps and random matrices, principal bundles
   and Chern–Simons, ODE stability, twistors; and the Lean Zulip archive.
-- **Not found:** "PhyslibARENA": no repository, nothing in the Physlib tree (the word occurs only
-  as prose in one API map) and nothing on the web. The maintainers have been asked for its
-  address.
+- **PhyslibARENA:** its address is https://physcode.org/arena/ (given by the maintainers, 2 Dec 2026). Its goals load by
+  JavaScript and there is no repository, so it was not searched here; it is to be checked by hand per milestone at
+  the v2.0 start. Nothing in the Physlib tree (the word occurs only as prose in one API map).
 - **Not checked:** the TauCetiRoadmap repository; the FLT project; whether a Tau Ceti file
   compiles on Mathlib v4.35.0.
 
