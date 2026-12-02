@@ -57,3 +57,47 @@ theorem UL_expand_UR [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d :
     have hρ' := reflect_UL q c b a g h hgb hgc hha hhC (fun j hj => hd j (by omega))
     rw [show c + b + a = N by omega, show c + b - 2 * g + a - 2 * h = D by omega] at hρ'
     rw [smul_mul_assoc, mul_smul_comm, ← mul_assoc, hρ', mul_assoc, hρD, mul_one]
+
+/-- The projector of the second block is absorbed by a vertex. -/
+lemma sh_jwAt_mul_Vop (q : kˣ) {a F h : ℕ} (hd : ∀ j, j < F → chebD (loopVal q) j ≠ 0) :
+    sh a (jwAt q 0 F) * Vop q a F h = Vop q a F h := by
+  have hid : (jwAt q a F : Module.End k (ModelSpace k)) * jwAt q a F = jwAt q a F := by
+    have := congrArg (sh a) (jwAt_idem (k := k) q (le_refl F) hd)
+    rwa [sh_mul, sh_jwAt, zero_add] at this
+  have hc := jwAt_comm_jwAt (k := k) q (le_refl a) F
+  unfold Vop Qab
+  rw [sh_jwAt, zero_add]
+  simp only [← mul_assoc]
+  rw [← hc, mul_assoc (jwAt q 0 a), hid]
+
+/-- **The generic Schur identity**: the second-bracketing vertex of channel `f` on the blocks `b, c` applied to the
+first-bracketing tree vector is a multiple of the vertex `V(a, b + c - 2f)` of the matching total. -/
+theorem shW_mul_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d f : ℕ} (hb : 1 ≤ b) (hc : 1 ≤ c)
+    (hd : ∀ j, j ≤ a + b + c + 1 → chebD (loopVal q) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + c + 1 → (q : k) ^ (2 * j) ≠ 1)
+    (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c) (hdA : d ≤ a + b - 2 * e) (hfb : f ≤ b) (hfc : f ≤ c) :
+    sh a (Wop q b c f) * UL q a b c e d = ∑ h : Fin (min (c + b - 2 * f) a + 1),
+      (Fc q c b a f h e d * kapRec q b c f) • Vop q a (b + c - 2 * f) h := by
+  rw [UL_expand_UR q hδ (by omega) hd hq2 hea heb hdc hdA, mul_sum]
+  have hfm : f < min c b + 1 := Nat.lt_succ_of_le (le_min hfc hfb)
+  rw [sum_eq_single ⟨f, hfm⟩]
+  · rw [mul_sum]
+    refine sum_congr rfl fun h _ => ?_
+    unfold UR
+    rw [mul_smul_comm, ← mul_assoc, ← sh_mul,
+      Wop_mul_Vop q b c f hfb hfc (fun j hj => hd j (by omega)), sh_smul, smul_mul_assoc,
+      sh_jwAt_mul_Vop q (fun j hj => hd j (by omega)), smul_smul]
+  · intro g _ hg
+    rw [mul_sum]
+    refine sum_eq_zero fun h _ => ?_
+    have hgc : (g : ℕ) ≤ c := (Nat.lt_succ_iff.mp g.2).trans (min_le_left _ _)
+    have hgb : (g : ℕ) ≤ b := (Nat.lt_succ_iff.mp g.2).trans (min_le_right _ _)
+    have hne : (g : ℕ) ≠ f := fun h' => hg (Fin.ext h')
+    unfold UR
+    rw [mul_smul_comm, ← mul_assoc, ← sh_mul,
+      channel_orth q b c f g hb hc hfb hfc hgb hgc (fun t ht => hd t (by omega))
+        (lamRec_ne q b c f g hfb hfc hgb hgc (Ne.symm hne) (fun j h1 h2 => hq2 j h1 (by omega))),
+      sh_zero, zero_mul, smul_zero]
+  · intro h; exact absurd (mem_univ _) h
+
+end Lightlike.TV
