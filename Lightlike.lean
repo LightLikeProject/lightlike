@@ -3003,6 +3003,7 @@ import Lightlike.FieldTheory.ZeroDim.GraphIso
 import Lightlike.FieldTheory.ZeroDim.GraphRules
 import Lightlike.FieldTheory.ZeroDim.GraphSplit
 import Lightlike.FieldTheory.ZeroDim.Graphs
+import Lightlike.FieldTheory.ZeroDim.LegSource
 import Lightlike.FieldTheory.ZeroDim.MapsEGF
 import Lightlike.FieldTheory.ZeroDim.OnePI
 import Lightlike.FieldTheory.ZeroDim.Quartic
