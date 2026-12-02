@@ -179,7 +179,7 @@ lemma transport_image {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts) 
   exact ⟨fun ⟨ht, h⟩ => image_inj_of_simps hf ht hs h, fun h => by subst h; exact ⟨hs, rfl⟩⟩
 
 /-- **A transported orientation is an orientation.** -/
-theorem IsOrientation.transport {K : Complex4 V} {o : Finset V → ℤ} (ho : K.IsOrientation o) {f : V → W}
+theorem Complex4.IsOrientation.transport {K : Complex4 V} {o : Finset V → ℤ} (ho : K.IsOrientation o) {f : V → W}
     (hf : Set.InjOn f K.verts) : (K.relabel f hf).IsOrientation (Lightlike.FourD.transport K f o) where
   sign s' hs' := by
     obtain ⟨s, hs, rfl⟩ := mem_image.1 hs'
