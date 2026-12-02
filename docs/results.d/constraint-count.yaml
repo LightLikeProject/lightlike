@@ -1,0 +1,11 @@
+- id: LL-XXXX-a
+  title: "Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r"
+  area: Gauge
+  file: Lightlike/Gauge/ConstraintCount.lean
+  decls: [Lightlike.Gauge.finrank_reducedTangentSpace, Lightlike.Gauge.finrank_reducedTangentSpace_eq_reducedDim, Lightlike.Gauge.finrank_tangentSub, Lightlike.Gauge.finrank_radical]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "On Physlib's flat phase space X × X (n = dim X) at a point: the tangent space T of the constraint surface has dimension 2n − m, the radical T ∩ T^Ω of the form on it has dimension m − r (the image of the kernel of the bracket matrix C, r = rank C), so T ⧸ (T ∩ T^Ω) has dimension 2n − 2m + r: an identity of integers, equal to reducedDim n m r (LL-0348) when m ≤ n. Pointwise linear algebra; the reduced phase space as a manifold is not built. Comparison with the source at a cited location pending."
+  since: unreleased
