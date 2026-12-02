@@ -419,7 +419,7 @@
 - id: LL-0031
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at level r
   area: TuraevViro
-  file: Lightlike/TuraevViro/TuraevViro.lean
+  file: Lightlike/TuraevViro/TuraevViroMoves.lean
   decls: [Lightlike.TV.turaevViro_move23, Lightlike.TV.turaevViro_move14, Lightlike.TV.turaevViro_move23_all, Lightlike.TV.turaevViro_move14_all]
   status: proven
   tier: established
@@ -1569,7 +1569,7 @@
 - id: LL-0118
   title: The coherent 15j integral decays faster than every power of the spin scale when its finitely many maxima are noncritical
   area: Asymptotics
-  file: Lightlike/Asymptotics/EPRL/Suppression.lean
+  file: Lightlike/Asymptotics/EPRL/Suppression15j.lean
   decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max, Lightlike.Asymptotics.EPRL.coh15j_suppression]
   status: proven
   tier: frontier
