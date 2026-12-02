@@ -59,6 +59,28 @@ registered, is still not read.
 - Differs: Rosellen defines the Witt algebra as derivations of K[z^{±1}], the milestone by a basis; the two are isomorphic by
   ℓ_n ↦ L_n. Neither side is narrower.
 
+## 3c. Review of the level-1 and level-2 determinants against Ginsparg (first half of CF1 r1)
+
+Independent review by the plan agent (a separate session from the author), 2 Dec 2026, of the CF1 work in
+`Lightlike/CFT/KacDeterminant.lean` and `Lightlike/CFT/Verma.lean` (not yet on `main`), against Ginsparg,
+arXiv:hep-th/9108028, read in the arXiv PDF:
+
+- Ginsparg §4.2, (4.4a): the Gram matrix in the basis L₋₂|h⟩, L₋₁²|h⟩ has the entries ⟨h|L₂L₋₂|h⟩ = 4h + c/2,
+  ⟨h|L₁²L₋₂|h⟩ = ⟨h|L₂L₋₁²|h⟩ = 6h and ⟨h|L₁²L₋₁²|h⟩ = 4h(1 + 2h); (4.4b): its determinant is
+  2(16h³ − 10h² + 2h²c + hc). Level 1: (3.19) at n = 1 gives ⟨h|L₁L₋₁|h⟩ = 2h⟨h|h⟩.
+- Lean: `gram_level_one` gives B(L₋₁v, L₋₁v) = 2h B(v, v), and `gram_level_two` gives the four entries 4h + c/2, 6h, 6h and
+  4h(1 + 2h), times B(v, v), for any contravariant form B and highest-weight vector v of central charge c and weight h;
+  `det_gram_level_two` gives the determinant 2(16h³ − 10h² + 2h²c + hc) B(v, v)². On the Verma module, with the Shapovalov
+  form and B(v, v) = 1 (`vermaShap_vac`), `verma_det_gram_level_two` is 2(16h³ − 10h² + 2h²c + hc), over any field of
+  characteristic zero, and `verma_level_two_linearIndependent` shows the two states are independent, so the matrix is the
+  Gram matrix of a basis of level 2.
+- Result: match, entry by entry and for the determinant, with ⟨h|h⟩ = 1 on both sides. The milestone's form
+  2h(16h² + 2(c − 5)h + c) is the same polynomial. The Lean is over any field of characteristic zero, wider than Ginsparg's
+  complex numbers.
+- The second half of CF1 r1 (universality, against Schottenloher chapter 5) is not done: Schottenloher is still unread.
+  Universality has been compared with Rosellen (section 3a); r1 names Schottenloher, so this review does not tick r1, and
+  its `review_evidence` stays empty until both halves are done.
+
 ## 4. Conjecture check
 
 Not a conjecture: both claims are published theorems (the Kac determinant at level 2, Ginsparg (4.4b),
