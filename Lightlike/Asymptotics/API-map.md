@@ -111,6 +111,8 @@ finite critical set K, the integral of (ψ − χ) A e^{λS} decays faster than 
 no nonzero real vector lies in the common kernel of the real and imaginary parts of its negative; the
 real part is positive semidefinite and the matrix is symmetric [57]. Racah's sum with a zero spin has a single nonzero term, whose closed value agrees with the 6j symbol [59]. As a trust check of the method on a sum with independently known asymptotics, Kummer's sum Σ_t (−1)^t C(m,t)² is run through the same chain (contour identity, complex Stirling, Laplace's method at the complex saddle α₀ = (1+i)/2 of its own phase, ψ''(α₀) = −4): its leading term 2^{2n+1}(−1)^n √(π/(2(2n+1)))/π at m = 2n agrees with the asymptotics (−1)^n 4^n/√(πn) of the closed form (−1)^n C(2n,n) obtained from the real Stirling formula [61].
 
+The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64].
+
 ## Lean References
 
 1. Lightlike/Asymptotics/Saddle.lean - `Asymptotics.disc_eq`, `Asymptotics.saddle_root`,
@@ -306,6 +308,7 @@ real part is positive semidefinite and the matrix is symmetric [57]. Racah's sum
     `Asymptotics.tendsto_kummerSum_div_kummerLead`, `Asymptotics.tendsto_centralBinom_div_kummerLead`
 62. Lightlike/Asymptotics/EulerPrimitive.lean - `eulerPrimitive`, `fderiv_eulerPrimitive_apply_self`, `radialAverage`, `fderiv_radialAverage_apply_self`, `fderiv_transportSolution_apply_self`: smooth solutions of the radial (Euler) transport equations DU(v) v + (k − H(v)) U(v) = F(v) on ℝⁿ for H(0) = 0.
 63. Lightlike/Asymptotics/EulerPrimitiveTests.lean - `EulerPrimitiveTests.radialAverage_two_coord`: the order-2 radial average of v₀ is v₀/3.
+64. Lightlike/Asymptotics/EPRL/Suppression15j.lean - `Asymptotics.EPRL.coh15j_suppression`, `Asymptotics.EPRL.coh15j_smul_eq_integral`, `Asymptotics.EPRL.contDiff_gaugeF_chartMap`
 
 ## References
 

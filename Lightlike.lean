@@ -599,6 +599,9 @@ import Lightlike.GR.PenroseTransform
 import Lightlike.GR.WeylSpinor
 import Lightlike.GR.ZeroRestMass
 import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravity
+import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravityLimit
+import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravityExtremal
+import Lightlike.GR.KerrHorizonKillingField.KerrKilling
 import Lightlike.GR.TwistorConformal
 import Lightlike.GR.TwistorKlein
 import Lightlike.GR.TwistorSpace
@@ -1293,6 +1296,9 @@ import Lightlike.OperatorAlgebras.TestsVonNeumann
 import Lightlike.OperatorAlgebras.EntropyBell
 import Lightlike.OperatorAlgebras.WeylAlgebra
 import Lightlike.OperatorAlgebras.TestsWeylAlgebra
+import Lightlike.PlanarDynamics.CrossingArc
+import Lightlike.PlanarDynamics.CrossingMonotone
+import Lightlike.PlanarDynamics.LoopCircle
 import Lightlike.PlanarDynamics.LinearCentre
 import Lightlike.PlanarDynamics.LinearClassification
 import Lightlike.PlanarDynamics.Transversal
@@ -3323,5 +3329,7 @@ import Lightlike.TuraevViro.GlobalJoinSlots
 import Lightlike.TuraevViro.GlobalJoinOpen
 import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
+import Lightlike.Asymptotics.EPRL.Suppression15j
+import Lightlike.Lorentz.EPRLTwisted
 import Lightlike.Poincare.PauliLubanskiMasslessSq
 import Lightlike.SU2.UpstreamBridge

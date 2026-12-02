@@ -47,4 +47,17 @@ theorem bell_conditional_entropy_neg : qConditionalEnt (MState.pure (Ket.MES (Fi
   rw [h.1, hl]
   linarith
 
+/-- **The conditional entropy of the Bell state is `S(A|B) = -log 2`**, which is negative. -/
+theorem bell_conditional_entropy :
+    qConditionalEnt (MState.pure (Ket.MES (Fin 2))) = -Real.log 2 ∧
+      qConditionalEnt (MState.pure (Ket.MES (Fin 2))) < 0 := by
+  have h := bell_entropies
+  have hl : Sᵥₙ (MState.pure (Ket.MES (Fin 2))).traceLeft = Real.log 2 := by
+    rw [Sᵥₙ_of_partial_eq]; exact h.2
+  have he : qConditionalEnt (MState.pure (Ket.MES (Fin 2))) = -Real.log 2 := by
+    unfold qConditionalEnt
+    rw [h.1, hl]
+    ring
+  exact ⟨he, he ▸ neg_neg_of_pos (Real.log_pos (by norm_num))⟩
+
 end Lightlike.OperatorAlgebras

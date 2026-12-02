@@ -210,7 +210,7 @@ milestones:
       - id: m2
         kind: main
         text: "The surface gravity κ = √(M²−a²)/(2Mr₊) and the horizon angular velocity Ω_H = a/(2Mr₊) of Kerr are computed"
-        decls: [Lightlike.kerrKappa_eq, Lightlike.kerrKappa, Lightlike.kerrOmega, Lightlike.kerr_chi_isKilling, Lightlike.kerr_surfaceGravity]
+        decls: [Lightlike.kerrKappa_eq, Lightlike.kerrKappa, Lightlike.kerrOmega, Lightlike.kerr_chi_isKilling, Lightlike.kerr_surfaceGravity_of_le]
         hint: "kerrKappa and kerrOmega are defined by formula (Δ'(r₊)/(2(r₊²+a²)) and a/(2Mr₊)), not derived from the Killing field."
       - id: p1
         kind: piece
@@ -1382,6 +1382,11 @@ milestones:
         text: "The quantum 15j symbol at q = e^{iπ/r} is defined, as the sum over one spin of five quantum 6j symbols weighted by a quantum dimension"
         decls: [Lightlike.TV.qFifteenJ]
         hint: "Also Lightlike.TV.qFifteenJ_zero (all spins zero gives 1 for r ≥ 2). The closure convention and the sum range are not compared with Crane–Kauffman–Yetter (the docstring says so)."
+      - id: p3
+        kind: piece
+        text: "The Crane–Yetter state sum of m1 does not depend on the ordering of the vertices of the complex, for the same complexes and the same q = e^{iπ/r} as m1"
+        decls: []
+        hint: "Numerical evidence at r = 4 (the boundary of the 5-simplex and its 1-5 subdivision, eight vertex orders, phases included): the state sum takes one value in every order, and an orientation that is not transported between orders changes it"
       - id: t1
         kind: trust
         text: "The invariant of S⁴ and of CP² agrees with the known values (Crane–Kauffman–Yetter, J. Knot Theory Ramif. 6 (1997) 177)"

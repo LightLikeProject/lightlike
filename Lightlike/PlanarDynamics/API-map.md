@@ -1,0 +1,56 @@
+# Planar dynamical systems
+
+## Abstract (Alpha)
+
+This API treats autonomous ordinary differential equations in the plane: the classification of hyperbolic
+equilibria of planar linear systems by trace and determinant, with their stability; the ω-limit set of a bounded
+forward orbit of a C¹ field; transversal sections at regular points and the monotone order of the crossings of an
+orbit with a transversal, the topological core of the Poincaré–Bendixson theorem; and the linear centre, which has
+no limit cycle.
+
+## Content (Alpha)
+
+For a real 2 × 2 matrix A, the equilibrium of ẋ = Ax is hyperbolic iff det A ≠ 0 and (tr A ≠ 0 or det A < 0); for a
+hyperbolic A it is a saddle iff det A < 0, a node iff det A > 0 and tr² ≥ 4 det, and a focus iff det A > 0 and
+tr² < 4 det, the type being defined by the eigenvalues; and it is asymptotically stable (every solution tends to 0)
+iff tr A < 0 and det A > 0, otherwise some solution is unbounded [1] {1}. A saddle is never asymptotically stable [1].
+
+For a C¹ field on a finite-dimensional real space, the ω-limit set of a bounded forward orbit is non-empty, compact,
+connected and invariant: through each of its points runs a solution on the whole line that stays in it [2]. It is
+Mathlib's `omegaLimit` of the curve [2]. The invariance uses a cut-off of the field and global solutions of globally
+Lipschitz fields [2].
+
+At a regular point of a continuous planar field there is a transversal segment, and a solution near it crosses the
+line through it at most once, always in one direction [3]. A closed loop injective on a fundamental interval is a
+continuous injective map of the circle [4], the form of the Jordan curve theorem of `Lightlike/PL/JordanCurve.lean`.
+The orbit arc between two successive crossings of a set is simple [5]. For a C¹ planar field the orbit arc between
+two successive crossings of a transversal and the segment back form a Jordan curve, and the successive crossings of
+every orbit with a transversal are all one point (a closed orbit) or strictly monotone along the transversal [6]
+{1}.
+
+A linear centre (tr A = 0, det A > 0) has only periodic solutions and no limit cycle [7] {1}.
+
+The Poincaré–Bendixson theorem itself (a bounded forward orbit whose ω-limit set contains no equilibrium approaches
+a periodic orbit) and the limit cycle of the van der Pol oscillator are not yet formalized. [TODO]
+
+## Lean References
+
+1. Lightlike/PlanarDynamics/LinearClassification.lean - `PlanarDynamics.isHyperbolic_iff`,
+   `PlanarDynamics.isSaddle_iff`, `PlanarDynamics.isNode_iff`, `PlanarDynamics.isFocus_iff`,
+   `PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus`, `PlanarDynamics.isAsymptoticallyStable_iff`,
+   `PlanarDynamics.exists_unbounded_solution`, `PlanarDynamics.IsSaddle.not_isAsymptoticallyStable`
+2. Lightlike/PlanarDynamics/OmegaLimit.lean - `PlanarDynamics.omegaLimit_props`,
+   `PlanarDynamics.omegaSet_eq_omegaLimit`, `PlanarDynamics.exists_cutoff`, `PlanarDynamics.exists_global_solution`
+3. Lightlike/PlanarDynamics/Transversal.lean - `PlanarDynamics.exists_transversal`,
+   `PlanarDynamics.strictMonoOn_phi_comp`, `PlanarDynamics.eq_of_phi_eq_zero`
+4. Lightlike/PlanarDynamics/LoopCircle.lean - `PlanarDynamics.exists_circle_param`
+5. Lightlike/PlanarDynamics/CrossingArc.lean - `PlanarDynamics.injOn_of_successive`
+6. Lightlike/PlanarDynamics/CrossingMonotone.lean - `PlanarDynamics.exists_jordan`,
+   `PlanarDynamics.crossings_monotone`, `PlanarDynamics.crossings_const_or_strictMono_or_strictAnti`,
+   `PlanarDynamics.crossings_monotone_or_antitone`
+7. Lightlike/PlanarDynamics/LinearCentre.lean - `PlanarDynamics.IsCentre.periodic`,
+   `PlanarDynamics.IsCentre.not_isLimitCycle`
+
+## References
+
+1. L. Perko, *Differential Equations and Dynamical Systems*, 3rd ed., Springer (2001).
