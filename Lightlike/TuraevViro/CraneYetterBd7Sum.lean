@@ -285,6 +285,7 @@ theorem craneYetterFourLow_bd7 :
 lemma isMove_bd7 : bd7.IsMove {0, 1, 2, 3, 4} {6} := by
   with_unfolding_all exact isMove_sub7
 
+/-- `sub7` is the 1-5 Pachner move of `bd7`. -/
 lemma sub7_eq_move_bd7 : sub7 = bd7.move isMove_bd7 := by
   with_unfolding_all rfl
 
@@ -302,6 +303,7 @@ theorem craneYetterFourLow_move15_ne :
   rw [← sub7_eq_move_bd7, craneYetterFourLow_bd7, craneYetterFourLow_sub7]
   norm_num
 
+/-- `relSign {0, …, 5}` is an orientation of `bd7`. -/
 lemma isOrientation_bd7 : bd7.IsOrientation (relSign S6in7) := by
   with_unfolding_all exact Complex4.isOrientation_sphere (S := S6in7) (by decide +kernel)
 
