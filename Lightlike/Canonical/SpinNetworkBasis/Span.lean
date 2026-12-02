@@ -489,6 +489,49 @@ theorem spinNetwork_zero_one :
     simp [phiEdge, h]
   simp [spinNetwork, vertexCoeff, phiLp, hphi]
 
+
+/-! ## Trust check: a non-invariant function is not in the span -/
+
+/-- The one-edge graph `0 → 1`. -/
+abbrev edgeSrc : Unit → Fin 2 := fun _ => 0
+
+/-- The one-edge graph `0 → 1`. -/
+abbrev edgeTgt : Unit → Fin 2 := fun _ => 1
+
+/-- The normalised spin-1/2 matrix element `√2 D^{1/2}(h)_{00}` of the edge holonomy. -/
+def halfElement : Lp ℂ 2 (haarPi Unit) := phiLp (fun _ : Unit => 1) (fun _ => 0) (fun _ => 0)
+
+/-- The gauge transformation `−1` at the source flips the sign of the spin-1/2 matrix element. -/
+lemma gauge_negOne_halfElement :
+    gauge edgeSrc edgeTgt ![SU2.negOne, 1] halfElement = -halfElement := by
+  have hC : (phiC (fun _ : Unit => 1) (fun _ => 0) (fun _ => 0)).comp
+      ⟨act edgeSrc edgeTgt ![SU2.negOne, 1], continuous_act edgeSrc edgeTgt ![SU2.negOne, 1]⟩ =
+      -phiC (fun _ : Unit => 1) (fun _ => 0) (fun _ => 0) := by
+    ext h
+    simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, ContinuousMap.neg_apply, phiC, phi, act,
+      Fintype.prod_unique, phiEdge, Matrix.cons_val_zero, Matrix.cons_val_one, inv_one,
+      mul_one, Submonoid.coe_mul, SU2.spinMat_mul, SU2.spinMat_negOne]
+    simp
+  unfold halfElement phiLp
+  rw [gauge_toLp, hC, map_neg]
+
+/-- **A non-invariant function is not in the span** (spin `1/2` on one edge): the spin-1/2 matrix element of the
+holonomy of the edge `0 → 1` is not in the closed span of the spin-network functions of that graph. -/
+theorem halfElement_not_mem_closure_spinNetwork :
+    halfElement ∉ (Submodule.span ℂ {f | ∃ (n : Unit → ℕ) (ι : ∀ v, OutIdx edgeSrc n v → InIdx edgeTgt n v → ℂ),
+      (∀ v, IsVertexInt edgeSrc edgeTgt n v (ι v)) ∧ f = spinNetwork edgeSrc edgeTgt n ι}).topologicalClosure := by
+  rw [gaugeInv_eq_closure_spinNetwork]
+  intro hf
+  have h1 := hf ![SU2.negOne, 1]
+  rw [gauge_negOne_halfElement] at h1
+  have h2 : (2 : ℂ) • halfElement = 0 := by
+    rw [two_smul]; nth_rw 1 [← h1]; exact neg_add_cancel _
+  have h3 : halfElement = 0 := (smul_eq_zero.1 h2).resolve_left two_ne_zero
+  have hn := (orthonormal_phiLp (E := Unit)).1 ⟨fun _ => 1, fun _ => 0, fun _ => 0⟩
+  simp only at hn
+  rw [show phiLp (fun _ : Unit => 1) (fun _ => 0) (fun _ => 0) = halfElement from rfl, h3, norm_zero] at hn
+  exact zero_ne_one hn
+
 end
 
 end Lightlike.Canonical.SpinNetworkBasis
