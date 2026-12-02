@@ -9069,9 +9069,11 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
   review: kernel-checked
-  note: "For ẋ = f(x) on a real normed space: Lyapunov stability quantifies over solutions on intervals [0, T] (starting within δ, they stay within ε); asymptotic stability adds that from every point near x₀ a solution on [0, ∞) exists and every such solution tends to x₀; exponential stability asks for the existence of solutions on [0, ∞) and ‖γ t − x₀‖ ≤ C e^{−αt} ‖γ 0 − x₀‖ for every solution on [0, T]. Exponential stability implies asymptotic stability (IsExponentiallyStable.isAsymptoticallyStable). Definitions for the linearized stability theorem; the comparison with the registered source is pending."
+  note: "For ẋ = f(x) on a real normed space: Lyapunov stability quantifies over solutions on intervals [0, T] (starting within δ, they stay within ε); asymptotic stability adds that from every point near x₀ a solution on [0, ∞) exists and every such solution tends to x₀; exponential stability asks for the existence of solutions on [0, ∞) and ‖γ t − x₀‖ ≤ C e^{−αt} ‖γ 0 − x₀‖ for every solution on [0, T]. Exponential stability implies asymptotic stability (IsExponentiallyStable.isAsymptoticallyStable). Definitions for the linearized stability theorem; the comparison with the registered source is pending. These are the notions of stability in which Teschl states Theorem 6.10 (the linearization theorem, LL-0711); the comparison of the definitions with Teschl is pending."
   since: unreleased
 - id: LL-0710
   title: For a real square matrix whose eigenvalues all have negative real part, ‖e^{tA}‖ ≤ C e^{−αt}, with no symmetry assumption
@@ -9080,7 +9082,22 @@
   decls: [Lightlike.ODE.norm_exp_le_of_re_neg, Lightlike.ODE.exists_norm_exp_smul_le, Lightlike.ODE.exists_genEigen_decomposition]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
   review: kernel-checked
-  note: "For A a real n × n matrix (acting on ℝⁿ with the sup norm, matCLM A) whose complex eigenvalues (IsComplexEigenvalue: eigenvalues of A acting on ℂⁿ) all have negative real part, there are C, α > 0 with ‖e^{tA}‖ ≤ C e^{−αt} for all t ≥ 0 (norm_exp_le_of_re_neg); A need not be symmetric or normal. Over ℂ: a linear map of a finite-dimensional space decomposes the space into generalized eigenspaces with bounded projections (exists_genEigen_decomposition), and ‖e^{tB}‖ ≤ C e^{βt} for t ≥ 0 when every eigenvalue has real part < β (exists_norm_exp_smul_le); on the generalized eigenspace of μ the exponential is e^{tμ} times a finite exponential series of a nilpotent map. The real exponential is the restriction of the complex one by uniqueness for linear equations. Piece of the linearized stability theorem; the comparison with the registered source is pending."
+  note: "For A a real n × n matrix (acting on ℝⁿ with the sup norm, matCLM A) whose complex eigenvalues (IsComplexEigenvalue: eigenvalues of A acting on ℂⁿ) all have negative real part, there are C, α > 0 with ‖e^{tA}‖ ≤ C e^{−αt} for all t ≥ 0 (norm_exp_le_of_re_neg); A need not be symmetric or normal. Over ℂ: a linear map of a finite-dimensional space decomposes the space into generalized eigenspaces with bounded projections (exists_genEigen_decomposition), and ‖e^{tB}‖ ≤ C e^{βt} for t ≥ 0 when every eigenvalue has real part < β (exists_norm_exp_smul_le); on the generalized eigenspace of μ the exponential is e^{tμ} times a finite exponential series of a nilpotent map. The real exponential is the restriction of the complex one by uniqueness for linear equations. Piece of the linearized stability theorem; the comparison with the registered source is pending. This is the linear case of Teschl, Theorem 6.10 (LL-0711), and the estimate its proof uses; the comparison with Teschl is pending."
+  since: unreleased
+- id: LL-0711
+  title: Linearized stability, if every eigenvalue of Df(x₀) has negative real part then x₀ is exponentially, hence asymptotically, stable
+  area: ODE
+  file: Lightlike/ODE/Linearization.lean
+  decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.norm_sub_exp_le]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+  review: kernel-checked
+  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased

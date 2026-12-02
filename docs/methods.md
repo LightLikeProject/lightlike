@@ -1522,6 +1522,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `ODE.flowComp`
 - **Used in:** no other file imports it and names it
 
+### Comparison with the linear flow near an equilibrium, and bootstrap
+
+- **Area:** ODE
+- **Does:** Bounds the distance between a solution of ẋ = f(x) near an equilibrium and the linear flow of D = Df(x₀) on a time window, and keeps a solution inside a ball by a first-exit (bootstrap) argument.
+- **Files:** `ODE/Linearization.lean`
+- **Key declarations:** `ODE.norm_sub_exp_le`, `ODE.norm_le_of_deriv_le_near`, `ODE.lt_of_bootstrap`
+- **Used in:** no other file imports it and names it
+
 ## CausalSets
 
 ### Causal sets, sprinkling and the Myrheim–Meyer relation count
