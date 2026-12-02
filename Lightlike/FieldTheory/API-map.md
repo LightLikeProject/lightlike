@@ -36,6 +36,8 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 
 **Missing.** The explicit error bound of the quartic expansion is not stated in the sources read: Borinsky treats the integral formally, and Skinner states the asymptotic expansion (2.28) in the sense of (2.20) {6}, which the bound implies [27]. The formal integral is compared with Borinsky's Definition 3.1.1 and eq. (3.1.8) {2}, the graphs with Borinsky §2.1 and §2.3 {2}, the exponential formula with Theorem 2.4.1 {2}, and Wick's theorem with Tubaro–Zanella's Theorem 2.19 {3}, the Feynman expansion with Polyak's eq. (18) {4} (labelled contractions of a polynomial potential) and Proposition 2.17 {4} (graphs with `1/|Aut Γ|` for a general polynomial potential, with the `1/k!` normalisation); the Gaussian densities and their normalisation with Rasmussen–Williams's eq. (A.4) {5} and Tubaro–Zanella's Definition 2.1 {3}, and the Gaussian integration by parts and the moment recursion with Tubaro–Zanella's Proposition 5.5, eq. (22), and its proof {3}. Nevanlinna's theorem, which turns [28] into the Borel summability of `Z` (Rivasseau–Wang, Theorem IV.1 with `k = 2`), is formalised [29] [30]: the Borel transform continues analytically to a strip, and `Z` is its Laplace transform on every disk `C_R`. Trust checks: the Borel sum is within `3√(2π) λ` of the zeroth-order term for every small real coupling, and coefficients of size `(q!)²` or more violate the hypotheses for every `K` and `ρ` [31]. The comparison with the sources is pending (not read at the cited theorem).
 
+Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate [33].
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -91,7 +93,6 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 26. Lightlike/FieldTheory/ZeroDim/ConnectedGraphs.lean - `FieldTheory.ConnPairing`, `FieldTheory.connOn_smul`, `FieldTheory.sum_inv_aut_connected`,
    `FieldTheory.coeff_vacuumSeries`, `FieldTheory.coeff_connectedSeries`, `FieldTheory.logOf_vacuumSeries`,
    `FieldTheory.coeff_logOf_vacuumSeries`, `FieldTheory.numConnected_two`, `FieldTheory.sum_inv_aut_connected_two`
-
 27. Lightlike/FieldTheory/ZeroDim/Ties.lean - `FieldTheory.dfact_eq_integral`, `FieldTheory.coeff_formalZ_eq_integral`,
    `FieldTheory.coeff_formalIntegral_eq_formalZ`, `FieldTheory.tendsto_quartic_div`
 28. Lightlike/FieldTheory/ZeroDim/QuarticComplex.lean - `FieldTheory.cexpNegRem`, `FieldTheory.norm_cexpNegRem_le`,
@@ -103,6 +104,7 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
     `FieldTheory.not_sokalHyp_of_superfactorial`, `FieldTheory.quartic_borelSum_vs_series`
 32. Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean - `FieldTheory.gaussianSeries`, `FieldTheory.graphSeries`,
     `FieldTheory.gaussianSeries_eq_graphSeries`, `FieldTheory.quartic_expansion_eq_graphs`
+33. Lightlike/FieldTheory/Legendre/FenchelMoreau.lean - `FieldTheory.fenchelMoreau_euclidean`, `FieldTheory.fenchelBiconj_eq_iff`, `FieldTheory.fenchelBiconj_eq`, `FieldTheory.fenchelBiconj_le`, `FieldTheory.fenchelConj_econvex'`, `FieldTheory.fenchelConj_lowerSemicontinuous'`, `FieldTheory.fenchelConj_half_sq`, `FieldTheory.fenchelBiconj_half_sq`, `FieldTheory.fenchelBiconj_ne_of_not_convex`, `FieldTheory.fenchelBiconj_ne_of_not_lsc`
 
 ## References
 

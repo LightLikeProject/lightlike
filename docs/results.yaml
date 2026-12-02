@@ -8741,3 +8741,47 @@
   review: kernel-checked
   note: "For all real M and a, on the Kerr domain kerrU M a = {r > 0, Δ ≠ 0, 0 < θ < π} of Boyer–Lindquist coordinates, taken as an open submanifold of ℝ⁴ (kerrOpen) with the Kerr metric as a nondegenerate metric on it (kerrNondeg), and for every connection on it that is the Levi-Civita connection of that metric: at every point p of the domain of the chart at any x₀, the coordinate fields ∂_t and ∂_φ of that chart (coordinate indices 0 and 3) are Killing at p, g(∇_v X, w) + g(v, ∇_w X) = 0 for all v, w (kerr_coordField_killing), because the components of the Kerr metric do not depend on t and φ; hence so is χ = ∂_t + Ω_H ∂_φ with Ω_H = kerrOmega M a = a/(2 M r₊), r₊ = M + √(M² − a²) (kerr_chi_isKilling). Compared with Carroll, arXiv:gr-qc/9712019, p. 214, eq. (7.142) (read): the Killing vector χ^μ = ζ^μ + Ω_H η^μ, with ζ = ∂_t and η = ∂_φ the two Killing fields of the Kerr metric, is null on the event horizon. Differences: (a) Δ ≠ 0 on the Boyer–Lindquist domain, so the horizon r = r₊ is excluded and the Killing property is proved off the horizon; that χ is null at r = r₊ is the separate kerr_chi_null; (b) 0 < θ < π, so the coordinate axis is excluded; (c) the statement is pointwise (IsKillingAt) in the chart domains, not global. Ω_H = a/(2 M r₊) is the horizon angular velocity for 0 < M and a² ≤ M²; for other M, a it is a Lean junk value (a/0 = 0, √ of a negative number = 0), and the statement still holds because every constant combination of ∂_t and ∂_φ is Killing."
   since: unreleased
+- id: LL-0684
+  title: "The Verma module M(c, h) of the Virasoro algebra with its Shapovalov form: the Virasoro relations hold on the basis of ordered products L_{-s₁}⋯L_{-s_k}v, the form is contravariant with B(v,v) = 1, L₋₂v and L₋₁²v are linearly independent, the level-1 Gram entry is 2h and the level-2 Gram determinant is 2(16h³ − 10h² + 2h²c + hc) for every c, h; at c = 1/2 it vanishes exactly at h ∈ {0, 1/16, 1/2}"
+  area: CFT
+  file: Lightlike/CFT/Verma.lean
+  decls: [Lightlike.CFT.verma, Lightlike.CFT.rel_single, Lightlike.CFT.vL_comm, Lightlike.CFT.rho, Lightlike.CFT.vermaVac_isHighestWeight, Lightlike.CFT.vermaShap_isContravariant, Lightlike.CFT.vermaShap_vac, Lightlike.CFT.verma_level_two_linearIndependent, Lightlike.CFT.verma_det_gram_level_two, Lightlike.CFT.verma_gram_level_one, Lightlike.CFT.verma_det_gram_level_two_ising]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The Verma module is built on its Poincaré–Birkhoff–Witt basis (multisets of positive parts), not as a quotient of the universal enveloping algebra (Mathlib has no PBW theorem); the Virasoro relations are proved on every basis state by induction on the degree. Field of characteristic zero for the determinant. The determinant is Ginsparg's (4.4b) (hep-th/9108028, p. 26), read at the cited location; the location is not yet machine-verified, hence source: pending. The recursion was checked numerically before the proof: 0 violations of the relations in 5445 checks up to degree 7, while a sign-flipped commutator fails 284 of 931."
+  since: unreleased
+- id: LL-0685
+  title: "The second cohomology of the Witt algebra with trivial coefficients is one-dimensional: in characteristic zero every 2-cocycle is a unique multiple of the Virasoro cocycle (m³ − m)/12 · δ_{m+n,0} plus a coboundary"
+  area: CFT
+  file: Lightlike/CFT/WittCohomology.lean
+  decls: [Lightlike.CFT.witt_twoCocycle_eq, Lightlike.CFT.witt_twoCocycle_unique, Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.cv_diag, Lightlike.CFT.normalize_L0, Lightlike.CFT.symmDelta_not_twoCochain, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. The comparison with Rosellen was made by another session (plan) at the cited location, not re-read for this entry; the source key and its verification are pending. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain."
+  since: unreleased
+- id: LL-0686
+  title: "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Legendre/FenchelMoreau.lean
+  decls: [Lightlike.FieldTheory.fenchelMoreau_euclidean, Lightlike.FieldTheory.fenchelBiconj_eq_iff, Lightlike.FieldTheory.fenchelBiconj_eq, Lightlike.FieldTheory.fenchelBiconj_le, Lightlike.FieldTheory.fenchelConj_econvex', Lightlike.FieldTheory.fenchelConj_lowerSemicontinuous', Lightlike.FieldTheory.fenchelConj_half_sq, Lightlike.FieldTheory.fenchelBiconj_half_sq, Lightlike.FieldTheory.fenchelBiconj_ne_of_not_convex, Lightlike.FieldTheory.fenchelBiconj_ne_of_not_lsc]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Proved on every real normed space X, for f : X → EReal, with the conjugate on the dual X →L[ℝ] ℝ; ℝⁿ is the instance EuclideanSpace ℝ (Fin n) (fenchelMoreau_euclidean). Convexity of an extended-real function is convexity of its epigraph; proper means never ⊥ and not identically ⊤. For proper f, f** = f if and only if f is convex and lower semicontinuous (Clason, arXiv:1708.04180, §5.1, Theorem 5.1 (iii)). Trust checks: x²/2 on ℝ has conjugate (φ 1)²/2 and is its own biconjugate (the Gaussian W(J) = J²/2 gives Γ = φ²/2); a lower-semicontinuous non-convex function and the convex non-lower-semicontinuous indicator of (0, 1) differ from their biconjugates. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0687
+  title: "The generating function of plane trees counted by edges satisfies T = 1 + zT², equals (1 − √(1 − 4z))/(2z) near 0, has its dominant singularity at z = 1/4 of square-root type, and its coefficients are the Catalan numbers, asymptotic to 4ⁿ n^{−3/2}/√π"
+  area: GFT
+  file: Lightlike/GFT/CatalanAsymptotics/PlaneTreeGeneratingFunction.lean
+  decls: [Lightlike.PlaneTree.planeTree_generatingFunction, Lightlike.PlaneTree.count_eq_catalan, Lightlike.PlaneTree.genSeries_sq_mul_X_add_one, Lightlike.PlaneTree.summable_norm_gf, Lightlike.PlaneTree.not_summable_gf, Lightlike.PlaneTree.gf_eq, Lightlike.PlaneTree.gf_sqrt_form, Lightlike.PlaneTree.not_analyticExtension_gf, Lightlike.PlaneTree.count_small]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over the complex numbers: the series converges absolutely for ‖z‖ < 1/4 and diverges for ‖z‖ > 1/4 (radius 1/4); the closed form holds on the punctured disc with the principal square root; near 1/4, T = A − B√(1 − 4z) with A, B analytic on a complex neighbourhood of 1/4 and B(1/4) ≠ 0, and T has no analytic extension to any neighbourhood of 1/4. Plane trees are rooted ordered trees (OrderedTree), counted through the first-child/next-sibling bijection with binary trees; the first counts are 1, 1, 2, 5, 14. The asymptotics is catalan_isEquivalent. Comparison with the source at a cited location pending."
+  since: unreleased

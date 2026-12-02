@@ -44,6 +44,11 @@ differentiable sections [15]. With the adjoint representation, by (63) the local
 one antisymmetric 2-form with values in the adjoint bundle `P ×_Ad g`; the bracket is a continuous bilinear map, and
 for `C^{m+1}` potentials the form is `C^m` in every trivialization [16].
 
+Transport along a piecewise `C¹` path solves the same equation with right derivatives at the break points; it
+exists, is unique and multiplies along concatenations [17]. The small-loop estimate holds with constants uniform on a
+compact set of base points [18], and from it a flat connection has trivial holonomy around every parallelogram and
+is path independent on triangles in a convex set where the curvature vanishes [19].
+
 ## Lean References
 
 1. Lightlike/Gauge/Connection/Basic.lean - `Gauge.Connection`, `Gauge.curvature`, `Gauge.curvature_antisymm`,
@@ -98,6 +103,15 @@ for `C^{m+1}` potentials the form is `C^m` in every trivialization [16].
    `Gauge.PrincipalCocycle.lieBrCLM`, `Gauge.PrincipalCocycle.lieBr_eq_lieBrCLM`, `Gauge.PrincipalCocycle.curvBilin`,
    `Gauge.PrincipalCocycle.curvBilin_apply`, `Gauge.PrincipalCocycle.contDiffOn_curvBilin`,
    `Gauge.PrincipalCocycle.contDiffOn_curvatureForm`
+
+17. Lightlike/Gauge/Connection/PathTransport.lean - `Gauge.PiecewiseC1`, `Gauge.IsPathTransport`,
+   `Gauge.exists_pathTransport`, `Gauge.pathTransport_unique`, `Gauge.IsSegmentTransport.isPathTransport`,
+   `Gauge.pathConcat`, `Gauge.pathTransport_trans`
+18. Lightlike/Gauge/Connection/SmallLoopUniform.lean - `Gauge.taylor_one_unif`, `Gauge.lipschitz_near_unif`,
+   `Gauge.SmallU`, `Gauge.prod_legP_unif`, `Gauge.squareHolonomy_eq_unif`
+19. Lightlike/Gauge/Connection/FlatParallelogram.lean - `Gauge.IsSegmentTransport.split`,
+   `Gauge.IsSegmentTransport.rev_mul`, `Gauge.IsSegmentTransport.mul_rev`, `Gauge.grid_exchange`,
+   `Gauge.holonomy_parallelogram_flat`, `Gauge.transport_triangle_flat`, `Gauge.transport_triangle_convex`
 
 ## References
 

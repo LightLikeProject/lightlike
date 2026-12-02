@@ -2276,7 +2276,7 @@ milestones:
       - id: m1
         kind: main
         text: "The generating function T(z) of plane trees counted by edges satisfies T = 1 + zT², equals (1 − √(1 − 4z))/(2z) near 0, has its dominant singularity at z = 1/4 of square-root type, and its coefficients are the Catalan numbers, asymptotic to 4ⁿ n^{−3/2}/√π"
-        decls: []
+        decls: [Lightlike.PlaneTree.planeTree_generatingFunction]
         hint: "Mathlib Nat.catalan, catalan_eq_centralBinom_div; on main catalan_isEquivalent (the asymptotics); Stirling (Stirling.factorial_isEquivalent_stirling)"
       - id: m2
         kind: main
@@ -2286,7 +2286,7 @@ milestones:
       - id: t1
         kind: trust
         text: "The Catalan counts: plane trees with n edges number 1, 1, 2, 5, 14 for n = 0, …, 4"
-        decls: []
+        decls: [Lightlike.PlaneTree.count_small]
         hint: "Nat.catalan"
       - id: t2
         kind: trust
@@ -2786,7 +2786,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T (the minimal-subtraction projection on Laurent series), every character φ factors as φ = φ₋^{*−1} * φ₊ with φ₋ = −T(φ̄) recursively"
-        decls: []
+        decls: [Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition, Lightlike.FieldTheory.RootedTrees.minimalSubtractionRB, Lightlike.FieldTheory.RootedTrees.birkhoff_minimalSubtraction]
       - id: m1
         kind: main
         text: "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one"

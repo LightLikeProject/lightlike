@@ -16,8 +16,15 @@ trivial module, and 2-cocycles under a three-term condition on `φ` [1]. The Vir
 For a highest-weight vector of central charge `c` and weight `h` in a Virasoro module with a contravariant
 form, the Gram matrix at level 1 is `2h` and at level 2 it is `(4h + c/2, 6h; 6h, 4h(1 + 2h))`, with determinant
 `2(16h³ - 10h² + 2h²c + hc)`, whose zeros for real `c ≤ 1` are `h = 0` and the Kac weights `h₁,₂`, `h₂,₁` [2] {1}.
-The Verma module itself, the Kac determinant at higher levels and the universality of the Virasoro extension
-(the second cohomology of the Witt algebra is one-dimensional) are not covered yet. [TODO]
+The Verma module `M(c, h)` is built on the basis of ordered products `L_{-s₁} ⋯ L_{-s_k} v` (multisets of positive
+integers), the Virasoro relations are proved on every state, and its Shapovalov form is contravariant with
+`B(v, v) = 1`; so the level-2 Gram determinant of `M(c, h)` is `2(16h³ - 10h² + 2h²c + hc)` for every `c, h` in
+characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent, and at level 1 it is `2h` [3] {1}. At
+`c = 1/2` the level-2 determinant vanishes exactly at the Ising weights `h ∈ {0, 1/16, 1/2}` [3]. In characteristic zero every 2-cocycle of the Witt
+algebra with trivial coefficients is a unique multiple of the Virasoro cocycle plus a coboundary, so the second
+cohomology is one-dimensional, spanned by the class of the Virasoro cocycle [4] {2}; a symmetric form
+such as `δ_{m+n,0}` is not even a 2-cochain [4]. The coboundary `m · δ_{m+n,0}` gives a split extension: it is
+isomorphic to the trivial one and has a Lie algebra section [4]. The Kac determinant at higher levels is not covered yet. [TODO]
 
 ## Lean References
 
@@ -28,7 +35,17 @@ The Verma module itself, the Kac determinant at higher levels and the universali
 2. Lightlike/CFT/KacDeterminant.lean - `Lightlike.CFT.IsHighestWeight`, `Lightlike.CFT.IsContravariant`,
    `Lightlike.CFT.gram_level_one`, `Lightlike.CFT.gram_level_two`, `Lightlike.CFT.det_gram_level_two`,
    `Lightlike.CFT.det_gram_level_two_factor`, `Lightlike.CFT.triv_highestWeight_contravariant`
+3. Lightlike/CFT/Verma.lean - `Lightlike.CFT.verma`, `Lightlike.CFT.rel_single`, `Lightlike.CFT.vL_comm`,
+   `Lightlike.CFT.rho`, `Lightlike.CFT.vermaVac_isHighestWeight`, `Lightlike.CFT.shap_contra_single`,
+   `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
+   `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`,
+   `Lightlike.CFT.verma_gram_level_one`, `Lightlike.CFT.verma_det_gram_level_two_ising`
+4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,
+   `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
+   `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`,
+   `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`
 
 ## References
 
 1. P. Ginsparg, *Applied conformal field theory*, Les Houches lectures (1988), arXiv:hep-th/9108028.
+2. M. Rosellen, *A Course in Vertex Algebra*, arXiv:math/0607270, §2.1.5.

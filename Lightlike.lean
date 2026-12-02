@@ -252,6 +252,8 @@ import Lightlike.Canonical.TetradFieldEquations
 import Lightlike.Canonical.ConnectionEquation
 import Lightlike.Canonical.TetradVariation
 import Lightlike.Canonical.TetradFieldEquationsExplicit
+import Lightlike.Canonical.HolstTermVariation
+import Lightlike.Canonical.HolstFieldEquations
 import Lightlike.Canonical.Holst
 import Lightlike.Canonical.AshtekarCanonical
 import Lightlike.Canonical.SpinVariation
@@ -2864,6 +2866,11 @@ import Lightlike.TuraevViro.MidBandRoot
 import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TuraevViro.Star33Host3Refl
 import Lightlike.TuraevViro.Star33MidX3
+import Lightlike.TuraevViro.Star33MidX3Cont
+import Lightlike.TuraevViro.Star33Twist0124
+import Lightlike.TuraevViro.Star33Glued012
+import Lightlike.TuraevViro.Star33Flip0124
+import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
@@ -2935,6 +2942,7 @@ import Lightlike.FieldTheory.Gaussian.Mono
 import Lightlike.FieldTheory.Gaussian.Tests
 import Lightlike.FieldTheory.Gaussian.Wick
 import Lightlike.FieldTheory.Gaussian.WickSemidef
+import Lightlike.FieldTheory.Legendre.FenchelMoreau
 import Lightlike.FieldTheory.ZeroDim.Components
 import Lightlike.FieldTheory.ZeroDim.Connected
 import Lightlike.FieldTheory.ZeroDim.ConnectedGraphs
@@ -2956,6 +2964,9 @@ import Lightlike.FieldTheory.RootedTrees.Coproduct
 import Lightlike.FieldTheory.RootedTrees.Cuts
 import Lightlike.FieldTheory.RootedTrees.Antipode
 import Lightlike.FieldTheory.RootedTrees.Bialgebra
+import Lightlike.FieldTheory.RootedTrees.Birkhoff
+import Lightlike.FieldTheory.RootedTrees.BirkhoffTests
+import Lightlike.FieldTheory.RootedTrees.MinimalSubtraction
 import Lightlike.FieldTheory.RootedTrees.SmallTrees
 import Lightlike.FieldTheory.RootedTrees.Tests
 import Lightlike.GFT.Borel.Deriv
@@ -2991,6 +3002,9 @@ import Lightlike.Gauge.Connection.PrincipalHorizontal
 import Lightlike.Gauge.Connection.PrincipalSmooth
 import Lightlike.Gauge.Connection.PureGauge
 import Lightlike.Gauge.Connection.SmallLoop
+import Lightlike.Gauge.Connection.SmallLoopUniform
+import Lightlike.Gauge.Connection.FlatParallelogram
+import Lightlike.Gauge.Connection.PathTransport
 import Lightlike.Gauge.Connection.Transport
 import Lightlike.Gauge.LieConnection.ChartCalculus
 import Lightlike.Gauge.LieConnection.ChartGauge
@@ -3332,6 +3346,7 @@ import Lightlike.Canonical.UniformHolonomyRefinement.Uniform
 import Lightlike.Cosmology.BianchiClassification.Bianchi
 import Lightlike.Cosmology.BianchiClassification.LieStructure
 import Lightlike.GFT.CatalanAsymptotics.CatalanAsymptotics
+import Lightlike.GFT.CatalanAsymptotics.PlaneTreeGeneratingFunction
 import Lightlike.Spacetime.EventHorizon.EventHorizon
 import Lightlike.OperatorAlgebras.BisognanoWichmannStandardSubspace.Parts
 import Lightlike.Cosmology.BoseIntegral.BoseIntegral
@@ -3374,6 +3389,8 @@ import Lightlike.TuraevViro.GlobalJoinSpherical
 import Lightlike.Gauge.ConstraintCount
 import Lightlike.CFT.Virasoro
 import Lightlike.CFT.KacDeterminant
+import Lightlike.CFT.Verma
+import Lightlike.CFT.WittCohomology
 import Lightlike.Asymptotics.EPRL.Suppression15j
 import Lightlike.Lorentz.EPRLTwisted
 import Lightlike.Poincare.PauliLubanskiMasslessSq

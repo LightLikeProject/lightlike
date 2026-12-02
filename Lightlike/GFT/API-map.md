@@ -36,6 +36,8 @@ the dual of every colored graph is a normal simplicial pseudo-manifold, and
 the identification of the bubbles with the links of the dual simplices, are due to Gurau {1}; they
 are [TODO] here.
 
+The generating function of plane trees counted by edges satisfies T = 1 + zT², equals (1 − √(1 − 4z))/(2z) near 0, has its dominant singularity at z = 1/4 of square-root type, and its coefficients are the Catalan numbers, asymptotic to 4ⁿ n^{−3/2}/√π [10].
+
 ## Lean References
 
 1. Lightlike/GFT/ColoredGraph.lean - `GFT.ColoredGraph`, `GFT.ColoredGraph.inv_ne`,
@@ -71,6 +73,7 @@ are [TODO] here.
 9. Lightlike/GFT/DualSurface.lean - `GFT.ColoredGraph.face`, `GFT.ColoredGraph.flag`,
    `GFT.ColoredGraph.surf`, `GFT.ColoredGraph.isSurface_surf`, `GFT.ColoredGraph.euler2_surf`,
    `GFT.ColoredGraph.euler_le_two`
+10. Lightlike/GFT/CatalanAsymptotics/PlaneTreeGeneratingFunction.lean - `PlaneTree.planeTree_generatingFunction`, `PlaneTree.count_eq_catalan`, `PlaneTree.genSeries_sq_mul_X_add_one`, `PlaneTree.summable_norm_gf`, `PlaneTree.not_summable_gf`, `PlaneTree.gf_eq`, `PlaneTree.gf_sqrt_form`, `PlaneTree.not_analyticExtension_gf`, `PlaneTree.count_small`
 
 ## References
 
