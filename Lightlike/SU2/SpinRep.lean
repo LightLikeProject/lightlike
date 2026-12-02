@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Lightlike.Upstream.SU2Spin.SpinRep
 
 /-!
 # Unitary representations of the group SU(2): spin `j = n/2`
@@ -288,9 +289,8 @@ theorem spinMat_conjTranspose (g : Matrix (Fin 2) (Fin 2) ℂ) :
 /-- Unitary `g` gives a unitary spin matrix. -/
 theorem spinMat_mem_unitaryGroup {g : Matrix (Fin 2) (Fin 2) ℂ}
     (hg : g ∈ Matrix.unitaryGroup (Fin 2) ℂ) :
-    spinMat n g ∈ Matrix.unitaryGroup (Fin (n + 1)) ℂ := by
-  rw [Matrix.mem_unitaryGroup_iff, star_eq_conjTranspose, spinMat_conjTranspose, ← spinMat_mul,
-    ← star_eq_conjTranspose, Matrix.mem_unitaryGroup_iff.mp hg, spinMat_one]
+    spinMat n g ∈ Matrix.unitaryGroup (Fin (n + 1)) ℂ :=
+  SU2Spin.spinMat_mem_unitaryGroup hg
 
 /-- **The spin-`n/2` unitary representation of the group SU(2)** on `ℂ^{n+1}`. -/
 noncomputable def spinRep (n : ℕ) : SU2 →* Matrix.unitaryGroup (Fin (n + 1)) ℂ where
@@ -313,7 +313,7 @@ theorem continuous_spinMat :
 /-- The spin-`n/2` representation is a continuous homomorphism `SU(2) → U(n+1)`. -/
 theorem continuous_spinRep :
     Continuous fun g : SU2 => (spinRep n g : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :=
-  continuous_spinMat.comp continuous_subtype_val
+  SU2Spin.continuous_spinRep
 
 /-- The same representation in Mathlib's `Representation` form (acting on `Fin (n+1) → ℂ`). -/
 noncomputable def spinRepresentation (n : ℕ) : Representation ℂ SU2 (Fin (n + 1) → ℂ) where
@@ -644,14 +644,8 @@ theorem isInvariant_eq_bot_or_eq_top {W : Submodule ℂ (Fin (n + 1) → ℂ)} (
 
 /-- **Irreducibility** of the spin-`n/2` representation, in Mathlib's sense
 (`Representation.IsIrreducible`: the lattice of subrepresentations is `{⊥, ⊤}`). -/
-theorem spinRepresentation_isIrreducible : (spinRepresentation n).IsIrreducible := by
-  have : Nontrivial (Subrepresentation (spinRepresentation n)) :=
-    ⟨⊥, ⊤, fun h => bot_ne_top (congrArg Subrepresentation.toSubmodule h)⟩
-  refine { eq_bot_or_eq_top := fun W => ?_ }
-  rcases isInvariant_eq_bot_or_eq_top (n := n) (W := W.toSubmodule)
-      (fun g v hv => W.apply_mem_toSubmodule g hv) with h | h
-  · exact Or.inl (Subrepresentation.toSubmodule_injective h)
-  · exact Or.inr (Subrepresentation.toSubmodule_injective h)
+theorem spinRepresentation_isIrreducible : (spinRepresentation n).IsIrreducible :=
+  SU2Spin.spinRepresentation_isIrreducible
 
 end SU2
 
