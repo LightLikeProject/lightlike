@@ -3278,9 +3278,19 @@
     "snippet": "barbero recently suggested a modification of ashtekar s choice of canonical variables for general relativity although leading to a more complicated hamiltonian constraint this modified version in whic",
     "why": null
    },
+   "eq. (1)": {
+    "verified": true,
+    "snippet": "(1) 2 2 2 KL αβ Here eαI is the tetrad, e its determinant, Fαβ IJ the curvature considered as a function of the connection AαIJ , and α a (complex) parameter which will allow us to account for all the cases mentioned abo",
+    "why": null
+   },
    "eq. (3)": {
     "verified": true,
     "snippet": "(3) Hence, if (1) is considered as a first order action it implies, exactly as the ordinary HP action does, that AαIJ is the Levi-Civita spin-connection. Before we perform the 3+1 decomposition of (1) we convince ourselv",
+    "why": null
+   },
+   "eq. (4)": {
+    "verified": true,
+    "snippet": "(4) Here Rαβγδ is the Riemann tensor, and (3) was used in the last step, meaning that this only is true when the evolution equations is used. But this is clearly equal to zero, since R[αβγ]δ = 0. Thus (1) differ from the",
     "why": null
    }
   },
