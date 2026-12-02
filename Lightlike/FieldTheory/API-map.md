@@ -24,7 +24,7 @@ The disjoint union of labelled graphs is compatible with relabelling, so it is d
 
 **The exponential formula `X = e^{X_c}`** holds coefficientwise in the algebra of all graphs (any vertex degrees, legs allowed) {2}: the components of a labelled graph are its closed connected vertex sets and their number is a class invariant [15]; cutting a graph at a component and gluing it back is a bijection with the pairs (connected graph, rest) [16]; double counting the pairs (graph, component) gives `X_c^m(c) = [c has m components] · m! · #labelled copies/(n! k!)`, and so `e^{X_c} = X` [17].
 
-The Feynman expansion of a Gaussian integral on `ℝⁿ`: for a homogeneous polynomial `V` of degree `d` with coefficient tensor `c` and a positive semidefinite covariance `S`, `E_S[V^m]` is the sum over the labellings of the `m` vertices and the full Wick contractions of their `md` legs of `∏_v c_(i_v) ∏_(pairs) S`; it vanishes when `md` is odd [18] {4}. The same holds for a general polynomial potential `U = Σ_κ V_κ` with homogeneous parts of degrees `d κ`: `E_S[U^m]` is the sum over the types of the `m` vertices, their labellings and the full Wick contractions of all the legs [19] {4}. As a sum over Feynman graphs: for a symmetric coefficient tensor, `E_S[(V/d!)^m]/m!` is the sum over the orbits of the leg pairings under `S_d ≀ S_m` of the graph weight divided by the order of the stabilizer, `|Aut Γ|` [20] {4}. For a general polynomial `U = Σ_κ V_κ/d_κ!` (vertices of several types and degrees), `E_S[U^m]/m!` is the sum over the multiplicities of the vertex types and the Feynman graphs with these vertices of the graph weight over `|Aut Γ|`, by the multinomial theorem [21] {4}.
+The Feynman expansion of a Gaussian integral on `ℝⁿ`: for a homogeneous polynomial `V` of degree `d` with coefficient tensor `c` and a positive semidefinite covariance `S`, `E_S[V^m]` is the sum over the labellings of the `m` vertices and the full Wick contractions of their `md` legs of `∏_v c_(i_v) ∏_(pairs) S`; it vanishes when `md` is odd [18] {4}. The same holds for a general polynomial potential `U = Σ_κ V_κ` with homogeneous parts of degrees `d κ`: `E_S[U^m]` is the sum over the types of the `m` vertices, their labellings and the full Wick contractions of all the legs [19] {4}. As a sum over Feynman graphs: for a symmetric coefficient tensor, `E_S[(V/d!)^m]/m!` is the sum over the orbits of the leg pairings under `S_d ≀ S_m` of the graph weight divided by the order of the stabilizer, `|Aut Γ|` [20] {4}. For a general polynomial `U = Σ_κ V_κ/d_κ!` (vertices of several types and degrees), `E_S[U^m]/m!` is the sum over the multiplicities of the vertex types and the Feynman graphs with these vertices of the graph weight over `|Aut Γ|`, by the multinomial theorem [21] {4}. As one identity of formal power series in the coupling `g`, the expansion of `E_S[e^{-g V/d!}]` is the series of the Feynman graphs with their symmetry factors; for the quartic model, the series with the coefficients `(-1)^m/m! ∫ e^{-x²/2} (x⁴/4!)^m dx` is `√(2π)` times the series of the vacuum graphs with `m` quartic vertices weighted `1/|Aut Γ|` [32] {2}.
 
 **The Feynman rules with a source**: a weight on graph classes that is multiplicative under disjoint union turns `X = e^{X_c}` into `Σ_Γ w(Γ)/|Aut Γ| = exp(Σ_γ w(γ)/|Aut γ|)` for the generating functions graded by half-edges and vertices [22]. With the vertex weights `μ_d` (`μ_1 = j`, `μ_d = λ_d`) on the leg-free graphs, distributing the half-edges over the vertices [23] and pairing them gives the formal partition function with a source, `Z(ħ, j) = Σ_Γ ∏_v μ_{deg v}/|Aut Γ|`, and `Z = exp(W/ħ)` with `W/ħ` the sum over the connected graphs [24] {2}.
 
@@ -44,7 +44,8 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 4. Lightlike/FieldTheory/Gaussian/Ibp.lean - `FieldTheory.hasLineDerivAt_weight`, `FieldTheory.integral_weight_mul_lineDeriv`
 5. Lightlike/FieldTheory/Gaussian/Mono.lean - `FieldTheory.mono`, `FieldTheory.dmono`, `FieldTheory.hasLineDerivAt_mono`
 6. Lightlike/FieldTheory/Gaussian/Moments.lean - `FieldTheory.integrable_mono`, `FieldTheory.integral_dmono`, `FieldTheory.moment_cons`, `FieldTheory.moment_odd`, `FieldTheory.moment_two`, `FieldTheory.moment_four`
-7. Lightlike/FieldTheory/ZeroDim/FormalIntegral.lean - `FieldTheory.formalIntegral`, `FieldTheory.formalIntegral_quartic_two`
+7. Lightlike/FieldTheory/ZeroDim/FormalIntegral.lean - `FieldTheory.formalIntegral`, `FieldTheory.formalIntegral_quartic_two`,
+   `FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset`
 8. Lightlike/FieldTheory/ZeroDim/Graphs.lean - `FieldTheory.vertexPerm`, `FieldTheory.Pairing`, `FieldTheory.sum_inv_card_stabilizer`,
    `FieldTheory.sum_inv_aut`, `FieldTheory.sum_inv_aut_two`, `FieldTheory.sum_inv_aut_one`,
    `FieldTheory.crossCount_smul`, `FieldTheory.figEights`, `FieldTheory.dumbbell`, `FieldTheory.melon`,
@@ -100,6 +101,8 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 30. Lightlike/GFT/Borel/Quartic.lean - `FieldTheory.quarticZ_sokalHyp`, `FieldTheory.quarticZ_borel_summable`
 31. Lightlike/GFT/Borel/Tests.lean - `FieldTheory.quartic_coeff_factorial_bound`,
     `FieldTheory.not_sokalHyp_of_superfactorial`, `FieldTheory.quartic_borelSum_vs_series`
+32. Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean - `FieldTheory.gaussianSeries`, `FieldTheory.graphSeries`,
+    `FieldTheory.gaussianSeries_eq_graphSeries`, `FieldTheory.quartic_expansion_eq_graphs`
 
 ## References
 

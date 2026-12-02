@@ -45,11 +45,8 @@ lemma continuous_smul_cone_left (P : LightCone) : Continuous fun A : SL2C => A �
   have h1 : Continuous fun A : SL2C => ((A : SL2C) : Matrix (Fin 2) (Fin 2) ℂ) := continuous_subtype_val
   exact (h1.matrix_mul continuous_const).matrix_mul h1.matrix_conjTranspose
 
-lemma continuous_smul_cone_right (A : SL2C) : Continuous fun P : LightCone => A • P := by
-  apply continuous_induced_rng.2
-  change Continuous fun P : LightCone => actP A P.1
-  unfold actP
-  exact (continuous_const.matrix_mul continuous_subtype_val).matrix_mul continuous_const
+/-- Alias of `Poincare.continuous_smul_lightCone`, the same statement. -/
+alias continuous_smul_cone_right := Lightlike.Poincare.continuous_smul_lightCone
 
 /-- The orbit map `A ↦ A • K`. -/
 def coneOrbit (A : SL2C) : LightCone := A • coneBase

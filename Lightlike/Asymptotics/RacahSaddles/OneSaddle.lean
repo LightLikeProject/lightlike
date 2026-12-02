@@ -48,18 +48,6 @@ lemma sin_eq_zero_of_tendsto_cos_zero (α β : ℝ)
   have h6 : Real.sin α ^ 2 = 0 := by simpa using this
   exact pow_eq_zero_iff (two_ne_zero) |>.1 h6
 
-/-- `cos (6 (π − arccos ⅓)) = 329/729` (`T₆(⅓)`), so `sin (6 (π − arccos ⅓)) ≠ 0`. -/
-lemma sin_six_theta_ne_zero : Real.sin (6 * (π - Real.arccos (1 / 3))) ≠ 0 := by
-  intro h
-  have hc : Real.cos (6 * (π - Real.arccos (1 / 3))) = 329 / 729 := by
-    have e : 6 * (π - Real.arccos (1 / 3)) = 2 * (3 * (π - Real.arccos (1 / 3))) := by ring
-    have hc1 : Real.cos (π - Real.arccos (1 / 3)) = -(1 / 3) := by
-      rw [Real.cos_pi_sub, Real.cos_arccos (by norm_num) (by norm_num)]
-    rw [e, Real.cos_two_mul, Real.cos_three_mul, hc1]
-    norm_num
-  have := Real.sin_sq_add_cos_sq (6 * (π - Real.arccos (1 / 3)))
-  rw [h, hc] at this
-  norm_num at this
 
 /-- **One saddle is not enough**: at the regular tetrahedron, the formula of
 `racahSumAsymptotics_regular` with the amplitude of a single saddle (half of the full amplitude)
@@ -81,6 +69,6 @@ theorem not_racahSumAsymptotics_one_saddle_regular :
     refine this.congr fun n => ?_
     field_simp
     ring_nf
-  exact sin_six_theta_ne_zero (sin_eq_zero_of_tendsto_cos_zero _ _ hcos)
+  exact Lightlike.Asymptotics.sin_six_extAngle_ne_zero (sin_eq_zero_of_tendsto_cos_zero _ _ hcos)
 
 end Lightlike.Asymptotics

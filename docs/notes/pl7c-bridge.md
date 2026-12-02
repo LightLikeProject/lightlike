@@ -354,7 +354,8 @@ one works up to simplicial isomorphism.**
   **not read in the original**. No openly available copy was found. They are covered only through
   secondary statements of their theorems (Lickorish Thm 5.9, Izmestiev–Klee–Novik
   arXiv:1512.04384 Thms 2.2 and 2.4, Capitelli–Minian arXiv:1108.4955), all of which allow
-  isomorphisms and both directions.
+  isomorphisms and both directions. The maintainers decided on 2 Dec 2026 that these secondary statements are
+  enough for this comparison; the originals are not needed.
 
 In short: forward stellar confluence holds (Adiprasito–Pak, up to isomorphism, and literally for
 geometric complexes). Forward 2-3 and 1-4 confluence fails on labelled complexes (§§2–3). The 2-3

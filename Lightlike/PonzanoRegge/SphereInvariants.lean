@@ -20,7 +20,7 @@ edge replaces one edge by another.
 These are the conditions that, by the classification of surfaces, characterise the 2-sphere among
 closed connected surfaces; the remaining surface condition (the link of each vertex is a single
 cycle) and the converse (every triangulated 2-sphere is reached by bistellar moves, a theorem of
-Steinitz and Wagner) are not formalised. The invariants give strong rejection tests: a complex
+Steinitz and Wagner) are in `SphereConverse.lean` and `SphereRecognition.lean`. The invariants give strong rejection tests: a complex
 with Euler characteristic other than `2` (two spheres glued at a vertex, a torus, a disk) is not a
 combinatorial 2-sphere.
 -/

@@ -61,9 +61,8 @@ lemma seg_simple (a b : ℝ × ℝ) (h : a ≠ b) : IsSimpleChain [a, b] := by
   rw [this]
   exact Set.inter_eq_right.2 (Set.singleton_subset_iff.2 (right_mem_segment ℝ a b))
 
-lemma chainSet2 (a b : ℝ × ℝ) : chainSet [a, b] = segment ℝ a b := by
-  simp [chainSet]
-  exact right_mem_segment ℝ a b
+/-- Alias of `PL.chainSet_pair`, the same statement. -/
+alias chainSet2 := Lightlike.PL.chainSet_pair
 
 /-- **A polygonal drawing of `K₃,₃ − (2, 2)`**: `PLDrawing E` is inhabited. -/
 def drawing : PLDrawing E where

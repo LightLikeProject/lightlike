@@ -248,6 +248,9 @@ import Lightlike.Canonical.FoliationSmooth
 import Lightlike.Canonical.Triad
 import Lightlike.Canonical.SpinConnection
 import Lightlike.Canonical.Tetrad
+import Lightlike.Canonical.TetradFieldEquations
+import Lightlike.Canonical.ConnectionEquation
+import Lightlike.Canonical.TetradVariation
 import Lightlike.Canonical.Holst
 import Lightlike.Canonical.AshtekarCanonical
 import Lightlike.Canonical.SpinVariation
@@ -533,6 +536,8 @@ import Lightlike.Geometry.HeatKernel.Sphere3Product
 import Lightlike.Geometry.HeatKernel.Sphere3Summand
 import Lightlike.Geometry.HeatKernel.Sphere3Trace
 import Lightlike.Geometry.HeatKernel.SphereCurvatureTie
+import Lightlike.Geometry.HeatKernel.SphereCurvatureEverywhere
+import Lightlike.Geometry.HeatKernel.SphereIntegral
 import Lightlike.Geometry.HeatKernel.SphereSummand
 import Lightlike.Geometry.HeatKernel.StereoCurvature
 import Lightlike.Geometry.HeatKernel.RoundCurvature
@@ -695,6 +700,10 @@ import Lightlike.HarmonicAnalysis.WeylIntegrationSU2
 import Lightlike.HarmonicAnalysis.SchurOrthogonality
 import Lightlike.HarmonicAnalysis.PeterWeylAcceptance.Acceptance
 import Lightlike.HarmonicAnalysis.PeterWeylAxioms.AxiomCheck
+import Lightlike.HarmonicAnalysis.ThetaFunctions
+import Lightlike.HarmonicAnalysis.EtaModular
+import Lightlike.HarmonicAnalysis.CompactBoson
+import Lightlike.HarmonicAnalysis.JacobiIdentity
 import Lightlike.GR.SAdSVacuum
 import Lightlike.GR.StaticSphericalJet
 import Lightlike.GR.StaticSphericalRicci
@@ -1284,6 +1293,10 @@ import Lightlike.OperatorAlgebras.TestsVonNeumann
 import Lightlike.OperatorAlgebras.EntropyBell
 import Lightlike.OperatorAlgebras.WeylAlgebra
 import Lightlike.OperatorAlgebras.TestsWeylAlgebra
+import Lightlike.PlanarDynamics.LinearCentre
+import Lightlike.PlanarDynamics.LinearClassification
+import Lightlike.PlanarDynamics.Transversal
+import Lightlike.PlanarDynamics.OmegaLimit
 import Lightlike.QM.PageEntropy.PageValue
 import Lightlike.QM.PageEntropy.Ensemble
 import Lightlike.QM.PageEntropy.Measurable
@@ -1319,6 +1332,7 @@ import Lightlike.PL.Complex
 import Lightlike.PL.Complex3
 import Lightlike.PL.Complex4
 import Lightlike.PL.ContK33
+import Lightlike.PL.CycleEnum
 import Lightlike.PL.Euler
 import Lightlike.PL.Exchange
 import Lightlike.PL.Image
@@ -1608,7 +1622,9 @@ import Lightlike.PonzanoRegge.SphereHomology
 import Lightlike.PonzanoRegge.SphereInvariants
 import Lightlike.PonzanoRegge.SphereRecognition
 import Lightlike.PonzanoRegge.TriangulationIndependence.Moves
+import Lightlike.PonzanoRegge.TriangulationIndependence.StellarManifold
 import Lightlike.PonzanoRegge.TriangulationIndependence.Values
+import Lightlike.PonzanoRegge.TriangulationIndependence.ForwardChain
 import Lightlike.PonzanoRegge.TriangulationIndependence.Main
 import Lightlike.PonzanoRegge.TriangulationIndependence.StellarForward
 import Lightlike.PonzanoRegge.TriangulationIndependence.Relabel
@@ -2462,6 +2478,7 @@ import Lightlike.TuraevViro.CraneYetterSphereFourSum
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
+import Lightlike.TuraevViro.Star33CutClose
 import Lightlike.TuraevViro.ModelMap
 import Lightlike.TuraevViro.ModelFlip
 import Lightlike.TuraevViro.ModelFlipCut
@@ -2484,7 +2501,14 @@ import Lightlike.TuraevViro.Star33Cut1Root
 import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.Star33GlueRoot
 import Lightlike.TuraevViro.Star33GlueSchur
+import Lightlike.TuraevViro.Star33Cut4
+import Lightlike.TuraevViro.Star33Cut4Words
+import Lightlike.TuraevViro.Star33Cut4Cont
+import Lightlike.TuraevViro.Star33Cut4Lower
+import Lightlike.TuraevViro.Star33Cut4Root
+import Lightlike.TuraevViro.Star33Glue0124
 import Lightlike.TuraevViro.Star33InvertedCut
+import Lightlike.TuraevViro.Star33InvertedCut3
 import Lightlike.TuraevViro.OutOfLevelCut
 import Lightlike.TuraevViro.CraneYetterNet15jOutOfLevel
 import Lightlike.TuraevViro.CraneYetterNet15jPeel
@@ -2533,6 +2557,7 @@ import Lightlike.TuraevViro.LadderCoefRoot
 import Lightlike.TuraevViro.LadderCoefTL
 import Lightlike.TuraevViro.CraneYetterNet15jClosedForm
 import Lightlike.TuraevViro.CraneYetterNet15jZeroColour
+import Lightlike.TuraevViro.MidBandZeroLeg
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
@@ -2584,6 +2609,7 @@ import Lightlike.TuraevViro.Reflect.SixJNorm
 import Lightlike.TuraevViro.Reflect.JacksonWZ
 import Lightlike.TuraevViro.Reflect.QDougallMap
 import Lightlike.TuraevViro.Reflect.QDougallAll
+import Lightlike.TuraevViro.Reflect.OrthFull
 import Lightlike.TuraevViro.Reflect.RacahPhi43
 import Lightlike.TuraevViro.Reflect.SixJNormOneAll
 import Lightlike.TuraevViro.QBiedenharnElliott
@@ -2791,10 +2817,13 @@ import Lightlike.TemperleyLieb.RungRecoupling
 import Lightlike.TemperleyLieb.RungRecouplingMirror
 import Lightlike.TemperleyLieb.RungRecouplingZero
 import Lightlike.TemperleyLieb.RainbowSlide
+import Lightlike.TemperleyLieb.RainbowBendCup
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
 import Lightlike.TemperleyLieb.WordTrace
+import Lightlike.TuraevViro.MidBandRoot
+import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
@@ -2855,6 +2884,7 @@ import Lightlike.FieldTheory.Borel.Transform
 import Lightlike.FieldTheory.Gaussian.Density
 import Lightlike.FieldTheory.Gaussian.FeynmanExpansion
 import Lightlike.FieldTheory.Gaussian.FeynmanGraphs
+import Lightlike.FieldTheory.Gaussian.FeynmanSeries
 import Lightlike.FieldTheory.Gaussian.FeynmanGraphsPoly
 import Lightlike.FieldTheory.Gaussian.FeynmanPoly
 import Lightlike.FieldTheory.Gaussian.Ibp
@@ -3293,3 +3323,5 @@ import Lightlike.TuraevViro.GlobalJoinSlots
 import Lightlike.TuraevViro.GlobalJoinOpen
 import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
+import Lightlike.Poincare.PauliLubanskiMasslessSq
+import Lightlike.SU2.UpstreamBridge

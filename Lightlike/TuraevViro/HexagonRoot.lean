@@ -60,8 +60,8 @@ theorem deltaKL_root (r n : ℕ) : deltaKL (qE (Real.pi / r)) n = (tlDelta r n :
   push_cast
   ring
 
-lemma qAdm_perm_132 {r a b c : ℕ} (h : qAdm r a b c) : qAdm r a c b := by
-  unfold qAdm Tri at *; omega
+/-- Alias of `TV.qAdm_swap23`, the same statement. -/
+alias qAdm_perm_132 := Lightlike.TV.qAdm_swap23
 
 lemma qAdm_perm_312 {r a b c : ℕ} (h : qAdm r a b c) : qAdm r c a b := by
   unfold qAdm Tri at *; omega

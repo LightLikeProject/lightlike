@@ -170,8 +170,8 @@ def InLevel (r x y c : ℕ) (D : ℕ) (e d : ℕ) : Prop :=
 
 instance (r x y c D e d : ℕ) : Decidable (InLevel r x y c D e d) := by unfold InLevel; infer_instance
 
-lemma qAdm_symm12 {r a b c : ℕ} (h : qAdm r a b c) : qAdm r b a c := by
-  unfold qAdm Lightlike.Pentagon.Tri at *; omega
+/-- Alias of `TV.qAdm_swap12`, the same statement. -/
+alias qAdm_symm12 := Lightlike.TV.qAdm_swap12
 
 /-- **The hexagon at the root of unity, from the cancellation of the terms above the level**: if the sum of the
 generic-angle summands whose middle triads are not within the level tends to `0` as `θ → π/r`, the hexagon holds at

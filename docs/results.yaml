@@ -364,7 +364,7 @@
   review: kernel-checked
   since: 0.1.0
 - id: LL-0027
-  title: The cutoff gauge-fixed Ponzano–Regge amplitude (spin 0 on the gauge set, finite cutoffs on the other edges) is unchanged along chains of 2-3, 1-4 and recut steps
+  title: "The cutoff gauge-fixed Ponzano–Regge amplitude (spin 0 on the gauge set, finite cutoffs on the other edges) is unchanged along chains of 2-3, 1-4 and recut steps that satisfy their cutoff conditions"
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/GaugeFixed.lean
   decls: [Lightlike.PR.amplitudeGF_eqvGen, Lightlike.PR.amplitudeGF_eqvGen_tree]
@@ -505,7 +505,7 @@
   review: kernel-checked
   since: 0.1.0
 - id: LL-0038
-  title: Injectivity of the EPRL map on intertwiners
+  title: "Injectivity of the EPRL map on intertwiners: for 0 < γ < 1 and EPRL labels it is injective exactly when the sum of the n_a is even or there are no SU(2) intertwiners"
   area: Spin4
   file: Lightlike/Spin4/Fusion.lean
   decls: [Lightlike.Spin4.eprlIntertwiner_injective_iff]
@@ -582,7 +582,7 @@
   review: kernel-checked
   since: 0.1.0
 - id: LL-0044
-  title: The Regge equations are the vanishing of the interior deficit angles, in 4D
+  title: "The 4D Regge equations: the Regge action is stationary under length variations that fix the boundary iff Σ_{t ∋ e} (∂A_t/∂ℓ_e) ε_t = 0 at every interior edge e"
   area: Regge
   file: Lightlike/Regge/D4/ReggeEquations.lean
   decls: [Lightlike.Regge4.reggeAction4_stationary_iff]
@@ -608,7 +608,7 @@
   review: kernel-checked
   since: 0.1.0
 - id: LL-0046
-  title: The Lorentzian EPRL vertex amplitude is finite for every Immirzi parameter, all spins and every coefficient array
+  title: "An untwisted EPRL-type Lorentzian vertex integral (the form of Engle–Pereira (30) without the ε twist) is finite for every Immirzi parameter, all spins and every coefficient array"
   area: Lorentz
   file: Lightlike/Lorentz/EPRL.lean
   decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner]
@@ -652,7 +652,7 @@
   note: "Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Null triangles and tetrahedra are excluded (IsNonNull4); the null cases are not covered. Checked numerically (scripts/regge). That flat Minkowski regions have zero deficit angles is proved as `Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero` in Lightlike/Regge/Lorentzian/Embedded.lean."
   since: 0.2.0
 - id: LL-0049
-  title: The gauge-fixed Ooguri state sum at finite cutoff is invariant under the 4D Pachner 3-3 move, and the gauge rule survives the move
+  title: "The gauge-fixed Ooguri state sum at finite cutoff, for cutoffs large enough on the faces inside the move, is invariant under the 4D Pachner 3-3 move, and the gauge rule survives the move"
   area: SpinFoam
   file: Lightlike/SpinFoam/Move33.lean
   decls: [Lightlike.SpinFoam.amplitudeGF_move33, Lightlike.SpinFoam.amplitudeGF_move33_gauge]
@@ -666,7 +666,7 @@
   note: "An identity at finite cutoff: the cutoff conditions make the cutoffs on the faces inside the move non-binding. The gauge rule (IsGauge: the vertices, the edges and the gauge triangles form a collapsible 2-complex) is this library's proposal for the 4D analogue of the maximal tree, not a construction from the literature. Non-vacuity: amplitudeGF_move33_example and amplitudeGF_move33_star1 check every hypothesis in the kernel on closed 4-spheres. A perturbed vertex amplitude breaks the identity (ampBad_breaks_move33). Removal of the cutoff and independence of the gauge set are not proven."
   since: 0.2.0
 - id: LL-0050
-  title: The gauge-fixed Ooguri state sum at finite cutoff is invariant under the 4D Pachner 2-4 and 4-2 moves, and the gauge rule survives the 2-4 move
+  title: "The gauge-fixed Ooguri state sum at finite cutoff, for cutoffs large enough on the faces inside the move, is invariant under the 4D Pachner 2-4 and 4-2 moves, and the gauge rule survives the 2-4 move"
   area: SpinFoam
   file: Lightlike/SpinFoam/Move24Global.lean
   decls: [Lightlike.SpinFoam.amplitudeGF_move24, Lightlike.SpinFoam.IsGauge.move24, Lightlike.SpinFoam.amplitudeGF_move24_gauge, Lightlike.SpinFoam.amplitudeGF_move42_gauge]
@@ -680,7 +680,7 @@
   note: "An identity at finite cutoff: the cutoff conditions make the cutoffs on the faces inside the move non-binding. The 2-4 move adds one triangle to the gauge set (IsGauge.move24); the 4-2 move is the 2-4 move read backwards (the gauge set is given on the complex after the 4-2 move). Non-vacuity: amplitudeGF_move24_example checks every hypothesis of amplitudeGF_move24 in the kernel on the 1-5 subdivision of the boundary of the 5-simplex, with no gauge triangles, and amplitudeGF_move24_gauge_example does the same for the gauge-fixed form with a gauge set of fourteen triangles (isGauge_T14), so the gauge-fixed statement is instantiated in the kernel; the two sums are shown equal, their value is not computed. There is no wrong-model check for this move; the perturbed amplitude ampBad is checked against the 3-3 move only (LL-0049). Removal of the cutoff and independence of the gauge set are not proven."
   since: 0.2.0
 - id: LL-0051
-  title: The gauge-fixed Ooguri state sum at finite cutoff is invariant under the 4D Pachner 1-5 and 5-1 moves, and the gauge rule survives the 1-5 move
+  title: "The gauge-fixed Ooguri state sum at finite cutoff, for cutoffs large enough on the faces inside the move, is invariant under the 4D Pachner 1-5 and 5-1 moves, and the gauge rule survives the 1-5 move"
   area: SpinFoam
   file: Lightlike/SpinFoam/Move15Global.lean
   decls: [Lightlike.SpinFoam.Move15.amplitudeGF_move15, Lightlike.SpinFoam.Move15.isGauge_move15, Lightlike.SpinFoam.Move15.amplitudeGF_move15_gauge, Lightlike.SpinFoam.Move15.amplitudeGF_move51_gauge]
@@ -785,7 +785,7 @@
   note: "The map from the ten squared edge lengths of a 4-simplex to its ten squared triangle areas (Heron's formula in squared lengths) has invertible Jacobian at the regular simplex (all squared lengths 1; jac_regular_isUnit, through an explicit integer inverse of the edge-triangle incidence matrix), so by the inverse function theorem it is injective on a neighbourhood of the regular simplex with open image, and so are the areas themselves. The result is local: at the corner configuration (squared lengths 1 on the edges at one vertex, 2 on the others) the Jacobian is singular (jac_corner_det, with an explicit kernel vector), and corner_pair gives two different length assignments, the corner configuration moved by plus and minus half that kernel vector, both satisfying the Gram-minor criterion IsSimplex, with the same ten areas. IsSimplex is the positivity of the leading principal minors of the Gram matrix; Realization.lean gives both assignments as the squared distances of affinely independent five-point sets in ℝ⁴, so they are Euclidean 4-simplices of non-zero volume (Lightlike.AreaRegge.corner_pair_realized). scripts/regge/area_jacobian_check.py recomputes det Jac = −48/8¹⁰ at the regular simplex, the corner kernel and the corner pair in SymPy."
   since: 0.2.0
 - id: LL-0059
-  title: The Einstein–Regge action of dynamical triangulations in terms of N₀, N₄ and χ, and its change under the Pachner moves
+  title: "The Einstein–Regge action of dynamical triangulations in terms of N₀, N₄ and χ, and its change under the 1-5, 2-4, 3-3 and 4-2 Pachner moves"
   area: DynamicalTriangulations
   file: Lightlike/DynamicalTriangulations/Action.lean
   decls: [Lightlike.DynamicalTriangulations.dtAction_eq, Lightlike.DynamicalTriangulations.dtAction_move, Lightlike.DynamicalTriangulations.dtAction_move_one_five]
@@ -1004,7 +1004,7 @@
   note: "Every weighted norm of the q-6j matrix, of each row and of each column, equals 1 at every level r ≥ 2, without hypothesis: sixj_norm_one with its hypothesis QDougall discharged. The range hypotheses of sixj_norm_one force the lowest third colour, the highest third colour and the lowest sixth colour to be the extremes of the admissible ranges (range_eq), so the boundary evaluation is QDougallAt, which qDougallAll_proved proves at every level (LL-0104). The earlier conditional form sixj_norm_one remains in Lightlike/TuraevViro/Reflect/SixJNormOne.lean."
   since: 0.3.0
 - id: LL-0075
-  title: q-orthogonality of the 6j symbol at every level r ≥ 2
+  title: "Diagonal q-orthogonality of the 6j symbol at every level r ≥ 2: Σ_x [x+1] {B A x; E F q}² = 1/[q+1] on admissible triples"
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/QDougallAll.lean
   decls: [Lightlike.TV.Refl.qOrthogonality_proved]
@@ -1281,7 +1281,7 @@
   note: "The variation of z cancels by the second critical equation (21) alone (zedge_cancel in ZStationary.lean); the group variations are the logarithmic derivatives of Stationary.lean and sum to zero by closure at each node, with p = gamma n / 2 (hcl_of_closure). Conditional on closure at every node and on the product of the overlaps r c on each edge lying off the negative real axis (slitPlane). The curves in SL(2,C) are given by their entrywise derivative X0 genMat c. NOT PROVED: that the Frechet derivative of the pulled-back action vanishes, which needs the chart of step 5."
   since: 0.3.0
 - id: LL-0096
-  title: The second derivative of the Lorentzian vertex action along a one-parameter subgroup at one node is the sum over its ends of an explicit end formula, a quarter of BDFHP eq. (61) at source ends and different from it at target ends
+  title: "The second derivative of the Lorentzian vertex action along a one-parameter subgroup at one node is the sum over its ends of an explicit end formula"
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianNode.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_block, Lightlike.Asymptotics.Lorentzian.re_hessRR_neg, Lightlike.Asymptotics.Lorentzian.hessZZ_line, Lightlike.Asymptotics.Lorentzian.hessZZ_block, Lightlike.Asymptotics.Lorentzian.hessXZ_block, Lightlike.Asymptotics.Lorentzian.endForm, Lightlike.Asymptotics.Lorentzian.hasDerivAt_srcCoeff, Lightlike.Asymptotics.Lorentzian.hasDerivAt_tgtCoeff]
@@ -1380,7 +1380,7 @@
   note: "For spins admissible at level r (hypotheses hadmX at every third colour j1 - j2 + 2k, k ≤ n, with 2n = j4 + j5 - (j1 - j2), and hadmQ at q0 = j1 - j5), the boundary evaluation QDougall of LL-0074 holds in the case x0 = j1 - j2, q0 = j1 - j5 in the untruncated range (2n = j4 + j5 - (j1 - j2) and every third colour admissible up to it): jOmega(q0) · Σ_k jOmega(x0+2k) · Sj(q0, x0+2k)² = 1 (qDougall_orbit). When j4 + j5 < j1 + j2 the proof matches the weighted terms with the summand of Jackson's terminating very-well-poised 6φ5 sum at Q = u², u = e^{iπ/r}, with a = Q^(x0+1), b = Q^(j1+2), c = Q^((x0+j4-j5)/2+1), x = Q^n (wTerm_eq_Tj, from the one-term form of Sj at the lowest sixth colour and the one-step ratio of the Δ² factors), applies jackson_sumT with its nonvanishing hypotheses checked from the admissibility (qd_jhyp), writes Jackson's right side as a ratio of quantum factorials (jacksonRhs_val), and finishes with an exact cancellation of the quantum factorials (prod_identity). When j4 + j5 = j1 + j2, where the hypotheses of Jackson's sum fail because a numerator and a denominator vanish together, the same map holds, the summand is the term of a series with fewer parameters, and its partial sums have a closed form proved by induction (tDeg_sum, sDeg_val); the same cancellation closes the proof (qDougall_deg_param). The sum is DLMF §17.7(iii), equation (17.7.16); the location was read in the DLMF page, and no sources.yaml key is used. The case x0 = j1 - j2, q0 = j4 - j2 (the third orbit of the spin symmetries) with j1 + j2 < j4 + j5, and third colours from j1 - j2 up to j1 + j2, is proved the same way (qDougall_orbit3): the one-term form of Sj at q0 = j4 - j2, the summand of Jackson's sum with b = Q^(n+x0+2), c = Q^((x0+j4-j5)/2+1), x = Q^(j2) as the terminating parameter, and the cancellation prod_identity3. Instances: QDougall at level r = 5, spins (2, 2, 1, 1) (qDougall_five), at level r = 5, spins (1, 1, 2, 2) in the third orbit (qDougall_five_orbit3), and at level r = 7, spins (2, 2, 2, 2), in the degenerate case (qDougall_seven_degenerate). Not shown: a Lean proof that every admissible case falls into one of the proved forms for every level r; the forms cover all 1610 cases at levels 5 to 8 by a count (scripts/qracah/qd_coverage_check.py), not by a proof for all r. The truncated first orbit is proved by exchanging b with 1/x in Jackson's summand (the series is symmetric in b, c, 1/x) and terminating at Q^K = b^-1, K = r - 2 - j1, since Q^r = 1 (qDougall_trunc_param for j4 + j5 < j1 + j2, qDougallAt_O1_trunc); the truncated right side equals the untruncated one by [m]! [r-1-m]! = [r-1]!. For j4 + j5 = j1 + j2 the hypotheses of Jackson's sum fail (b = a q x) and the partial sums of the series with fewer parameters are used instead (qDougall_trunc_deg_param). By the symmetries of the four spins, the statement QDougallAt is proved for the untruncated first and third orbit and the truncated first orbit and the truncated third orbit (qDougall_orbit3_trunc_param, qDougallAt_O3_trunc): all 1610 cases at levels 5 to 8 (scripts/qracah/qd_coverage_check.py); the second and fourth orbit never occur alone, since a case matching one of them matches the others too. So LL-0074 and LL-0075 stay conditional on QDougall and QDougallAll."
   since: 0.3.0
 - id: LL-0104
-  title: The boundary evaluation QDougallAll holds at every level r ≥ 2, and with it the q-orthogonality of the 6j symbol
+  title: "The boundary evaluation QDougallAll holds at every level r ≥ 2, and with it the diagonal q-orthogonality of the 6j symbol"
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/QDougallAll.lean
   decls: [Lightlike.TV.Refl.qDougallAll_proved, Lightlike.TV.Refl.qOrthogonality_proved]
@@ -2380,7 +2380,7 @@
   since: unreleased
 
 - id: LL-0180
-  title: Dust with non-negative density satisfies the null, weak, strong and dominant energy conditions, a positive cosmological constant violates the strong one, and a scalar field with negative potential violates the weak one
+  title: "Dust with non-negative density satisfies the null, weak, strong and dominant energy conditions, a positive cosmological constant violates the strong one, and a scalar field with negative potential violates the weak one at a point where its gradient vanishes"
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.dust_energyConditions, Lightlike.cosmo_energyConditions, Lightlike.scalar_negative_potential_violates_weak, Lightlike.fluid_weakEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.em_nullEC]
@@ -2869,7 +2869,7 @@
   note: "Compared with Krajewski, arXiv:hep-th/9701081, Section 3.2, p. 12 (read): K(H_ij) = H_ji, so the matrix of multiplicities is symmetric, m_ij = m_ji; here for A = ⊕ M_(n_i)(C) represented complex-linearly, with r_ij the multiplicity in H_ij ≅ C^(n_i) ⊗ C^(r_ij) ⊗ C^(n_j)."
   since: unreleased
 - id: LL-0217
-  title: Every symmetric multiplicity matrix is the multiplicity matrix of a real finite spectral triple over a sum of complex matrix algebras, with a grading for every symmetric choice of signs
+  title: "Every symmetric multiplicity matrix with no zero row is the multiplicity matrix of a real finite spectral triple over a sum of complex matrix algebras, with a grading for every symmetric choice of signs"
   area: NCG
   file: Lightlike/NCG/KrajewskiModel.lean
   decls: [Lightlike.NCG.krajewskiTriple, Lightlike.NCG.krajewskiReal, Lightlike.NCG.krajewskiGrading, Lightlike.NCG.multiplicity_krajewskiReal]
@@ -2883,7 +2883,7 @@
   note: "Compared with Krajewski, arXiv:hep-th/9701081, Section 3.2, p. 13 (read): conversely, if the matrix of multiplicities is symmetric it is possible to define J, J (e_a ⊗ ψ ⊗ e_b) = e_b ⊗ ψ̄ ⊗ e_a; and Section 3.3, p. 13: the chirality is ±1 on H_ij with χ_ij = χ_ji. Here A = ⊕ M_(n_i)(C), r symmetric with every summand acting on some vertex (faithfulness), D = 0."
   since: unreleased
 - id: LL-0218
-  title: The real structure of a finite spectral triple over a sum of complex matrix algebras is unique up to unitary equivalence, given its multiplicity matrix
+  title: "The real structure of a finite spectral triple over a sum of complex matrix algebras acting complex-linearly is unique up to unitary equivalence, given its multiplicity matrix"
   area: NCG
   file: Lightlike/NCG/Uniqueness.lean
   decls: [Lightlike.NCG.exists_compatible_bases, Lightlike.NCG.coordIso, Lightlike.NCG.exists_unitary_krajewski]
@@ -2896,7 +2896,7 @@
   note: "Compared with Krajewski, arXiv:hep-th/9701081, Section 3.2, p. 13 (read): if the matrix of multiplicities is symmetric, the charge conjugation is unique up to unitary equivalence and acts as J (e_a ⊗ ψ ⊗ e_b) = e_b ⊗ ψ̄ ⊗ e_a; the orthonormal basis with L_ii ψ = ψ is exists_orthonormalBasis_fixed. Here A = ⊕ M_(n_i)(C) represented complex-linearly; the unitary intertwines π and J with the model krajewskiReal of the multiplicity matrix."
   since: unreleased
 - id: LL-0219
-  title: The Dirac operator of a real finite spectral triple is D = Δ + J Δ J with Δ hermitian, commuting with the right action and anticommuting with the chirality, and Δ is unique
+  title: "The Dirac operator of a real finite spectral triple whose chirality is a scalar on each vertex H_ij is D = Δ + J Δ J with Δ hermitian, commuting with the right action and anticommuting with the chirality, and Δ is unique"
   area: NCG
   file: Lightlike/NCG/DiracDecomposition.lean
   decls: [Lightlike.NCG.proj_D_proj_rightOp, Lightlike.NCG.proj_D_proj_pi, Lightlike.NCG.Delta, Lightlike.NCG.D_eq_Delta_add, Lightlike.NCG.Delta_rightOp, Lightlike.NCG.Delta_gamma, Lightlike.NCG.Delta_symm, Lightlike.NCG.Delta_unique]
@@ -3262,7 +3262,7 @@
   note: "Compared with Adamo §1.4, p. 9, and §2.3, (2.25)–(2.29) and footnote 2, pp. 19–21 (read). Representation: lines of CP^3 as 2-planes of C^4, the line at infinity as the plane λ = 0, the quadric in P(C^6) in the coordinates (X^01, …, X^23). Limits: kleinEquiv is a bijection of sets; the quadric is not given a complex-submanifold structure."
   since: unreleased
 - id: LL-0246
-  title: A bispinor 2-form is ε F̃ + ε̄ F with symmetric SD and ASD parts (a linear equivalence), and Maxwell's equations hold iff the parts satisfy the spin-1 zero-rest-mass equations
+  title: "A bispinor 2-form is ε F̃ + ε̄ F with symmetric SD and ASD parts (a bijection), and Maxwell's equations hold iff the parts satisfy the spin-1 zero-rest-mass equations"
   area: GR
   file: Lightlike/GR/ZeroRestMass.lean
   decls: [Lightlike.Spinor.maxwell_decomposition, Lightlike.Spinor.maxwellEquiv, Lightlike.Spinor.maxwell_iff_zrm_D, Lightlike.Spinor.maxwell_iff_zrm]
@@ -3454,7 +3454,7 @@
   since: unreleased
 
 - id: LL-0259
-  title: The commutators of second quantization for finite-rank one-particle operators on any inner product space, dΓ(∑ₖ |uₖ⟩⟨vₖ|) = ∑ₖ a*(uₖ) a(vₖ), with [dΓ(h), a*(w)] = a*(hw), [dΓ(h), a(w)] = -a(h* w) and [dΓ(h₁), dΓ(h₂)] = dΓ([h₁, h₂]), for the CAR and the CCR alike
+  title: "The commutators of second quantization for finite-rank one-particle operators given as Σₖ |uₖ⟩⟨vₖ| on any inner product space, with dΓ(u, v) = ∑ₖ a*(uₖ) a(vₖ): [dΓ(u, v), a*(w)] = a*(hw), [dΓ(u, v), a(w)] = -a(h* w) and the commutator of two such is dΓ of the commutator decomposition, for the CAR and the CCR alike"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantRank.lean
   decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsFieldAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.rankOp, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.rankOp_comp, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator]
@@ -3499,7 +3499,7 @@
   since: unreleased
 
 - id: LL-0262
-  title: The chirality of an orientable finite spectral triple over a sum of complex matrix algebras is a sign on each vertex, symmetric under the charge conjugation
+  title: "The chirality of an orientable finite spectral triple over a sum of complex matrix algebras acting complex-linearly is a sign on each vertex, symmetric under the charge conjugation"
   area: NCG
   file: Lightlike/NCG/Chirality.lean
   decls: [Lightlike.NCG.IsOrientable, Lightlike.NCG.chiScalar, Lightlike.NCG.grading_smul_of_mem_Vsub, Lightlike.NCG.chiScalarAt_eq, Lightlike.NCG.chiScalar_eq_one_or, Lightlike.NCG.chiScalar_symm]
@@ -3610,7 +3610,7 @@
   note: "Compared with Rivasseau and Wang, arXiv:1003.1037, Theorem II.1, eq. (II-1), p. 2, and the convex combination (II-4) of block matrices of ones, pp. 2-3 (read): the symmetric n x n matrix X^F with X_ii = 1 and X_ij the infimum of the parameters w on the path of the forest F from i to j (0 if there is none) is positive. posSemidef_forestMatrix: for any finite set of links F and parameters with w_l <= 1 on F, forestMatrix F w (1 on the diagonal, the ultrametric of F off it, equal to the path infimum for w >= 0 by forestPoint_eq_path_inf and forestMatrix_eq_forestPoint) is Matrix.PosSemidef. Difference, representation, with the meaning unchanged: positive is Matrix.PosSemidef (symmetric with x^T X x >= 0); the matrix can be singular (one link with parameter 1 gives the 2 x 2 matrix of ones), so the source's positive is positive semidefinite. Not a difference: the statement holds for any finite set of links and needs only w_l <= 1 on F, which contains the source's case of a forest with parameters in the unit interval. Proof: the integral form of (II-4): for t in (0, 1], t <= X_ij exactly when i and j are joined by the links with w >= t (le_ultra_iff), so X is the integral over t of the block matrices of ones of those clusters, each positive (sum_block_nonneg)."
   since: unreleased
 - id: LL-0270
-  title: First law of Kerr black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H dJ, along any differentiable family of non-extremal Kerr black holes
+  title: "First law of Kerr black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H dJ, with kappa the closed form sqrt(M^2 - a^2)/(2 M r_plus), along any differentiable family of non-extremal Kerr black holes"
   area: GR
   file: Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean
   decls: [Lightlike.GR.KerrFirstLaw.kerr_first_law]
@@ -3623,7 +3623,7 @@
   note: "Geometric units G = c = 1, 0 < M and a^2 < M^2 along the family (M t, a t). A = 4 pi (r_+^2 + a^2) is the exact Kerr horizon area (kerrArea), J = M a, with kappa and Omega_H as in Lightlike/GR/KerrHorizon.lean. Curve form: A and J are differentiable and the identity holds for their derivatives. Row G1-066, milestone GE6."
   since: unreleased
 - id: LL-0271
-  title: Smarr formula for Kerr, M = 2 Omega_H J + kappa A/(4 pi), for 0 < M and a^2 <= M^2
+  title: "Smarr formula for Kerr, M = 2 Omega_H J + kappa A/(4 pi), with kappa the closed form sqrt(M^2 - a^2)/(2 M r_plus), for 0 < M and a^2 <= M^2"
   area: GR
   file: Lightlike/GR/KerrFirstLaw/KerrArea.lean
   decls: [Lightlike.GR.KerrFirstLaw.kerr_smarr]
@@ -3659,7 +3659,7 @@
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
-  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79)-(80), p. 14 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
+  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
   since: unreleased
 - id: LL-0274
   title: "The spherical Plancherel formula for SL(2,R) on smooth compactly supported functions of the hyperbolic distance, with the density ρ tanh(πρ)"
@@ -3672,7 +3672,7 @@
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
-  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79)-(80), p. 14 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
+  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
   since: unreleased
 - id: LL-0275
   title: "The principal series of SL(2,R), |cx+d|^{iν-1} on L²(R), is a unitary representation"
@@ -3727,7 +3727,7 @@
   note: "The representation is built by induction from the little group SU(2) on the mass shell of SL(2,C) = double cover of the Lorentz group, spin s = n/2 (n = 1: two states per momentum). Not claimed: Wigner's classification theorem (irreducibility is a separate entry: irreducible_massive_sourceMeasure) (ClassificationStatement.lean states it as a Prop, it is not proven: its proof needs Mackey's imprimitivity theorem). The comparison with Weinberg (1995), Chapter 2, is pending: the book was not read at the cited location, and Wigner (1939) was not read for this statement (it was read for the classification, LL-0313, Section 7B, p. 198). Weinberg works in signature (-,+,+,+) with W^2 = m^2 j(j+1); here (+,-,-,-), so W^2 = -m^2 s(s+1) (the sign convention is stated in the task, milestones.md HA6). Difference of form: the vector W of pauliLubanski is the little-group formula m L(A) J (the spin operator carried to the momentum), not the generator operator built from the representation poincareRep; the generator form is the theorem pauliLubanski_sq_generators (Lightlike/Poincare/PauliLubanskiGenerators.lean), which is not a separate catalogue entry. The square of the Pauli–Lubanski operators built from the generators of the representation is proved as `Lightlike.Poincare.pauliLubanski_sq_generators` in Lightlike/Poincare/PauliLubanskiGenerators.lean."
   since: unreleased
 - id: LL-0279
-  title: "The massless one-particle representation of finite helicity h/2, induced from the character of ISO(2): it preserves the L² norm of the light cone, has P² = 0, W = (h/2) P and W² = 0"
+  title: "The massless one-particle representation of finite helicity h/2, induced from the character of ISO(2): it preserves the L² norm of the light cone and has P² = 0; its little-group Pauli–Lubanski vector is (h/2) P, with square 0"
   area: Lorentz
   file: Lightlike/Lorentz/PoincareIrreps/Classification.lean
   decls: [Lightlike.Lorentz.Poincare.wigner_massless]
@@ -3766,7 +3766,7 @@
   note: "Statements in the spinor model of momentum space (Hermitian 2x2 matrices, A acts by A P A†). The comparison with Weinberg (1995), Chapter 2, is pending: the book was not read at the cited location, and Wigner (1939) was not read. Weinberg works in signature (-,+,+,+) with W^2 = m^2 j(j+1); here (+,-,-,-), so W^2 = -m^2 s(s+1) (the sign convention is stated in the task, milestones.md HA6)."
   since: unreleased
 - id: LL-0282
-  title: "For massless states of finite helicity the Pauli–Lubanski vector is W = (h/2) P"
+  title: "For massless states of finite helicity, the Pauli–Lubanski vector defined from the little-group character as (h/2) k transforms covariantly to W = (h/2) P"
   area: Lorentz
   file: Lightlike/Lorentz/PoincareIrreps/MasslessPL.lean
   decls: [Lightlike.Lorentz.Poincare.lightPL_eq, Lightlike.Lorentz.Poincare.lightPL_square, Lightlike.Lorentz.Poincare.helChar_upper]
@@ -3988,7 +3988,7 @@
   note: "The curvature of the stereographic round metric is scalarCurvature_stereo (StereoCurvature.lean); the uniqueness of the coefficients is HasHeatExpansionTo.coeff_unique (Unique.lean). Compared with Vassilevich (2003), arXiv:hep-th/0306138, eq. (4.27), p. 40 (read): a_2(f, D) = (4π)^{-n/2} 6^{-1} ∫ tr{f(6E + R)}, so for the scalar Laplacian (E = 0, f = 1) a_1 = (4π)^{-n/2} ∫R/6 in the Lightlike normalisation (the heat trace coefficient of t^{1-n/2}), with R positive on spheres as in the source; on the unit 2-sphere this is (4π)^{-1}·(2/6)·4π = 1/3, and eq. (4.28) gives the next coefficient (4π)^{-1} 360^{-1} ∫(5R² - 2R_ij R_ij + 2R_ijkl R_ijkl) = 24/360 = 1/15, the t/15 of the milestone (computed by hand from the source, not formalised). This is an example-level result: the general Seeley-DeWitt expansion on a compact Riemannian manifold is NOT proved (Mathlib has no Laplace-Beltrami operator, manifold heat kernel or elliptic theory), so GE8 stays open."
   since: unreleased
 - id: LL-0299
-  title: "The scalar curvature of the round unit n-sphere in stereographic coordinates is n(n-1)"
+  title: "The scalar curvature of the round unit n-sphere in stereographic coordinates is n(n-1) at the origin of the chart"
   area: GR
   file: Lightlike/Geometry/HeatKernel/StereoCurvature.lean
   decls: [Lightlike.HeatKernel.scalarCurvature_stereo]
@@ -4002,7 +4002,7 @@
   note: "Source of the value n(n-1) (read, 26 Nov 2026): Carroll, Lecture Notes on General Relativity, gr-qc/9712019, eq. (3.106): in any number of dimensions the curvature of a maximally symmetric space satisfies R_{rho sigma mu nu} = a^{-2} (g_{rho mu} g_{sigma nu} - g_{rho nu} g_{sigma mu}); the round unit n-sphere is maximally symmetric with a = 1, and contracting once gives R_{sigma nu} = (n-1) a^{-2} g_{sigma nu}, twice R = n(n-1) a^{-2}, so R = n(n-1) (the contraction is the reader's step, not printed there). Vassilevich eq. (4.27) is the a_2 heat coefficient and is cited only for the a_1 formula below, not for the value of R. Used to tie the a₁ coefficient of the sphere heat traces to Lightlike's scalar curvature. Convention: the sign of R is that of Lightlike.scalarCurvature (positive on spheres). Compared with Vassilevich (2003), arXiv:hep-th/0306138, eq. (4.27), p. 40 (read): a_2(f, D) = (4π)^{-n/2} 6^{-1} ∫ tr{f(6E + R)}, so for the scalar Laplacian (E = 0, f = 1) a_1 = (4π)^{-n/2} ∫R/6 in the Lightlike normalisation (the heat trace coefficient of t^{1-n/2}), with R positive on spheres as in the source; on the unit 2-sphere this is (4π)^{-1}·(2/6)·4π = 1/3, and eq. (4.28) gives the next coefficient (4π)^{-1} 360^{-1} ∫(5R² - 2R_ij R_ij + 2R_ijkl R_ijkl) = 24/360 = 1/15, the t/15 of the milestone (computed by hand from the source, not formalised). This is an example-level result: the general Seeley-DeWitt expansion on a compact Riemannian manifold is NOT proved (Mathlib has no Laplace-Beltrami operator, manifold heat kernel or elliptic theory), so GE8 stays open."
   since: unreleased
 - id: LL-0300
-  title: "Induced gravity from the heat kernel: for D = -Δ + ξR the coefficient a₁ is proportional to (1-6ξ), it vanishes for the conformal coupling in n = 4 and not in other dimensions, and the induced inverse Newton constant is (1-6ξ)/(12πε) with proper-time cutoff ε"
+  title: "Induced gravity from the Seeley–DeWitt formula: for D = -Δ + ξR the coefficient a₁, as given by its formula, is proportional to (1-6ξ), it vanishes for the conformal coupling in n = 4 and not in other dimensions, and the induced inverse Newton constant is (1-6ξ)/(12πε) with proper-time cutoff ε"
   area: GR
   file: Lightlike/Geometry/HeatKernel/InducedGravity.lean
   decls: [Lightlike.HeatKernel.heatCoeffsE_conformal_four_one, Lightlike.HeatKernel.heatCoeffsE_conformal_one_ne_zero, Lightlike.HeatKernel.conformalCoupling_eq_sixth_iff, Lightlike.HeatKernel.inducedInvG_spec]
@@ -4041,7 +4041,7 @@
   note: "Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
   since: unreleased
 - id: LL-0303
-  title: "A flat background gives zero linearized deficit"
+  title: "The flat hexagonal star (six equilateral triangles) has zero deficit"
   area: Regge
   file: Lightlike/Regge/Linearized/Tests.lean
   decls: [Lightlike.Regge.Linearized.flat_background_zero]
@@ -4174,7 +4174,7 @@
   title: "Wigner's classification of irreducible, strongly continuous, unitary, positive-energy representations of the Poincaré group, stated as a precise proposition with a non-vacuity check"
   area: Lorentz
   file: Lightlike/Lorentz/PoincareIrreps/ClassificationStatement.lean
-  decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified]
+  decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified, Lightlike.Lorentz.Poincare.trivialRep_admissible]
   status: stated
   tier: established
   source:
@@ -4252,20 +4252,20 @@
   title: "The coefficient of λ² in the formal integral of the quartic potential λx⁴/4! is 35/384"
   area: FieldTheory
   file: Lightlike/FieldTheory/ZeroDim/FormalIntegral.lean
-  decls: [Lightlike.FieldTheory.formalIntegral_quartic_two]
+  decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset]
   status: proven
   tier: established
   source:
     refs:
       - {ref: borinsky-2018, location: "Abstract"}
   review: kernel-checked
-  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by an unnamed example in the same file (1/128 + 1/16 + 1/24 ≠ 35/384, the melon graph taken with 1/24 instead of 1/48). The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by formalIntegral_quartic_two_ne_wrong_sunset in the same file: with the melon graph weighted 1/24 instead of 1/48 the sum of the three graphs is not the ħ² coefficient, for every λ ≠ 0. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
   since: unreleased
 - id: LL-0320
   title: "The vacuum graphs of the quartic model with two vertices are exactly the figure-eights, the dumbbell and the melon graph, with automorphism groups of orders 128, 16 and 48, and the sum of the inverse orders is 35/384"
   area: FieldTheory
   file: Lightlike/FieldTheory/ZeroDim/Graphs.lean
-  decls: [Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.vacuum_graphs_two]
+  decls: [Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.card_stabilizer_figEights, Lightlike.FieldTheory.card_stabilizer_dumbbell, Lightlike.FieldTheory.card_stabilizer_melon]
   status: proven
   tier: established
   source:
@@ -4366,7 +4366,7 @@
   note: "FT1. Ties the formal series to the integral (Skinner's (2.20) sense of an asymptotic expansion). The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
   since: unreleased
 - id: LL-0328
-  title: "The on-shell recursion for the colour-ordered Feynman amplitudes of Yang–Mills theory: under the large-z falloff of the shifted amplitude, A_n is the sum over the planar channels of the product of the lower amplitudes at the poles divided by the propagator"
+  title: "The on-shell recursion for the colour-ordered Feynman amplitudes of Yang–Mills theory: under the large-z falloff of the shifted amplitude and the Ward identity, A_n is the sum over the planar channels of the product of the lower amplitudes at the poles divided by the propagator"
   area: GR
   file: Lightlike/GR/FeynmanRecursion.lean
   decls: [Lightlike.SpinorHelicity.eq_sum_div_sub_of_residues, Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels]
@@ -4626,7 +4626,7 @@
   note: "Part of QU3 (G3-200), which stays open. The tensor square fundTensorRep is the representation on k² ⊗ k² with E, F, K, K⁻¹ acting by the matrices fundCoE, fundCoF, fundCoK, fundCoKi of ΔE = E ⊗ K + 1 ⊗ E, ΔF = F ⊗ 1 + K⁻¹ ⊗ F, ΔK = K ⊗ K, ΔK⁻¹ = K⁻¹ ⊗ K⁻¹ (the coproduct of UqSl2); it is shown to be a representation by the defining relations (tensorGen_rel). Ř = P R is the unique intertwiner up to the identity with the eigenvalue q on v₀₀, v₁₁ and trace q − q⁻¹ on the weight-zero space, so it is the R-matrix of this representation in the form Ř. Not proved: that the universal R-matrix exists and acts as Ř, and that fundTensorRep is the tensor product of fundRep with itself through the library's comul (the matrices were checked against comul_E, comul_F, comul_K by reading, not by a Lean statement). The braid relation holds for every unit q; the Hecke relation is a quadratic relation with eigenvalues q and −q⁻¹. The comparison with Turaev, Chapter XI, is pending."
   since: unreleased
 - id: LL-0348
-  title: "Constraint counting and the circle check: the number of degrees of freedom of the reduced phase space is 2n − 2m + r (r second-class constraints), a second-class set has an even number of constraints, and for the particle on a circle the constraints |q|² − 1 and ⟨p,q⟩ are second class (reduced dimension 2) while treating them as first class gives the wrong count 0"
+  title: "Constraint counting: a second-class set has an even number of constraints, the Dirac bracket of a function with a constraint vanishes where the constraint matrix is invertible, for a linear symplectic action at a zero of its moment map the reduced tangent space has dimension dim E − 2 dim(orbit), and for the particle on a circle the constraints |q|² − 1 and ⟨p,q⟩ are second class"
   area: Gauge
   file: Lightlike/Gauge/ConstraintsAPI.lean
   decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent]
@@ -4741,7 +4741,7 @@
     refs:
       - {ref: turaev-1994, location: "Chapter: Chapter VI. 6j-symbols|10.1515/9783110883275-007"}
   review: kernel-checked
-  note: "QU3 (G3-201), conditional in the style of LL-0031: fMat_pentagon takes qBiedenharnElliott hr, the q-Biedenharn–Elliott identity (proved at r = 3, qBiedenharnElliott_three, which gives fMat_pentagon_three unconditionally, and at r = 4 and r = 5 in the proof-task files Tasks/QU/T_QU1_P2.lean and Tasks/QU/T_QU1_P4.lean, qBiedenharnElliott_four and qBiedenharnElliott_five; open for every r, task T-QU1-P6; numerical evidence for other r, docs/notes/qbe-all-levels.md). The pentagon is the Biedenharn–Elliott sum over h with the signs and the square roots of the dimensions moved into the F-matrices; the signs agree termwise under the parity of the admissible triads. The convention (the sign (−1)^((a+b+c+d)/2) and the symmetric normalisation √(dim e dim f)) was checked numerically at r = 5 for all labels before the Lean statement, and the same pentagon without the sign fails (difference 2.0). Not proved: the hexagon, the existence of the full modular tensor category, the F-matrices as the associator of a representation category of U_q(sl₂) (they are defined from the 6j symbols, not from UqSl2). The comparison with Turaev, Chapter VI, is pending."
+  note: "QU3 (G3-201), conditional in the style of LL-0031: fMat_pentagon takes qBiedenharnElliott hr, the q-Biedenharn–Elliott identity (proved at r = 3, qBiedenharnElliott_three, which gives fMat_pentagon_three unconditionally, and at r = 4 and r = 5 in the proof-task files Tasks/QU/T_QU1_P2.lean and Tasks/QU/T_QU1_P4.lean, qBiedenharnElliott_four and qBiedenharnElliott_five; and at every level r ≥ 2 as qBiedenharnElliott_all, LL-0592; fMat_pentagon applied to qBiedenharnElliott_all gives the pentagon at every level, a corollary that is not stated in the library). The pentagon is the Biedenharn–Elliott sum over h with the signs and the square roots of the dimensions moved into the F-matrices; the signs agree termwise under the parity of the admissible triads. The convention (the sign (−1)^((a+b+c+d)/2) and the symmetric normalisation √(dim e dim f)) was checked numerically at r = 5 for all labels before the Lean statement, and the same pentagon without the sign fails (difference 2.0). Not proved: the hexagon, the existence of the full modular tensor category, the F-matrices as the associator of a representation category of U_q(sl₂) (they are defined from the 6j symbols, not from UqSl2). The comparison with Turaev, Chapter VI, is pending."
   since: unreleased
 - id: LL-0357
   title: "On a Lorentzian manifold a perfect fluid field with unit timelike velocity satisfies the null, weak, strong and dominant energy conditions exactly when ρ + p ≥ 0; ρ ≥ 0 and ρ + p ≥ 0; ρ + p ≥ 0 and ρ + 3p ≥ 0; |p| ≤ ρ everywhere, and dust with ρ ≥ 0 satisfies all four"
@@ -4867,7 +4867,7 @@
   note: "GE3 (G1-005). The same hypotheses as the focusing theorem with Θ(γ 0) ≤ C < 0: L ≤ 3/|C|, built on hawking_bound_manifold. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
 - id: LL-0366
-  title: "Contracting FLRW universe: a time-like geodesic through a contracting FLRW with Ricci curvature nonnegative has length at most one Hubble time 1/h"
+  title: "Contracting FLRW universe: a comoving observer (an integral curve of ∂_t) in a contracting FLRW with Ricci curvature nonnegative has proper time at most one Hubble time 1/h"
   area: Spacetime
   file: Lightlike/Spacetime/Raychaudhuri/HawkingFLRW.lean
   decls: [Lightlike.hawking_bound_flrw]
@@ -5218,7 +5218,7 @@
   note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
   since: unreleased
 - id: LL-0394
-  title: "The BCFW large-z falloff for the colour-ordered Feynman amplitudes: under the [0,1> shift |0^] = |0] + z|1], |1^> = |1> - z|0> of a negative gluon 0 and its positive neighbour 1, with the polarizations of Elvang-Huang (2.49)-(2.50) with constant reference spinors, the Berends-Giele amplitude of any number of gluons tends to 0 as z tends to infinity (generic kinematics)"
+  title: "The BCFW large-z falloff for the colour-ordered Feynman amplitudes in the MHV configuration: under the [0,1> shift |0^] = |0] + z|1], |1^> = |1> - z|0> of a negative gluon 0 and its positive neighbour 1, with the second negative gluon at any position j ≥ 2 and the polarizations of Elvang-Huang (2.49)-(2.50) with constant reference spinors, the Berends-Giele amplitude of any number of gluons tends to 0 as z tends to infinity (generic kinematics)"
   area: GR
   file: Lightlike/GR/BCFWFalloffSpinor.lean
   decls: [Lightlike.SpinorHelicity.tendsto_bgAmplitude_shift, Lightlike.SpinorHelicity.falloffData_spinor]
@@ -5231,7 +5231,7 @@
   note: "Compared with Elvang-Huang (3.6) and (3.11), p. 36-37 (read): the source quotes the falloff of the [-,+> shift from the background-field argument and does not derive it; here it is proved for the Feynman-rule amplitude by power counting in z on the Berends-Giele recursion: the polarizations of the two shifted legs are O(1/z) (|q]/[q 0^], |q'>/<q' 1^>), the momentum of an interval containing exactly one of the legs is O(z), a propagator of such an interval is O(1/z), and every current containing a shifted leg is O(1/z); the amputated last vertex gives O(1/z). WEAKER: only the [-,+> shift of the legs 0 and 1 with constant references (the other shifts of the source are not covered); the nonvanishing of the channel propagators for generic kinematics is a hypothesis; LL-0267 stays conditional because the pole factorization into Parke-Taylor amplitudes for the true amplitudes is not yet proved."
   since: unreleased
 - id: LL-0395
-  title: "The colour-ordered Feynman amplitudes with at most one negative-helicity gluon vanish: if all polarizations are bispinors with a common angle spinor the Berends-Giele amplitude is 0 (all-plus amplitude with a common reference spinor), and the single-minus amplitude with arbitrary reference spinors is 0 by the gauge invariance (Ward identity) and the common-angle-spinor gauge"
+  title: "The colour-ordered Feynman amplitudes with at most one negative-helicity gluon vanish: if all polarizations are bispinors with a common angle spinor the Berends-Giele amplitude is 0 (all-plus amplitude with a common reference spinor), and the single-minus amplitude is 0 when the positive gluons share one reference spinor and the negative gluon has its own, by the gauge invariance (Ward identity) and the common-angle-spinor gauge"
   area: GR
   file: Lightlike/GR/MHVVanishing.lean
   decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom]
@@ -5433,7 +5433,7 @@
   title: The curvature of a connection defined with extensions of tangent vectors does not depend on the extensions, and in a chart it is an expression in the Christoffel tensor and its derivative
   area: Spacetime
   file: Lightlike/Spacetime/ChartCurvature.lean
-  decls: [Lightlike.curvatureAt_apply_proved]
+  decls: [Lightlike.curvatureAt_apply_proved, Lightlike.curvature_hat]
   status: proven
   tier: established
   source:
@@ -5912,7 +5912,7 @@
   note: "The Einstein tensor of the Kerr metric vanishes on its domain, from the vanishing of every component of the Ricci tensor (ricci_kerr, computed from the jet of the metric). Visser does not prove Ricci-flatness in the section read, so the statement is not compared with a source for the Ricci tensor; the metric is as in the previous entry. Controls: the metric with g_t phi multiplied by 1/2 (M = 1, a = 1/2, at r = 3, theta = pi/2) has R_22 = -25/456, not zero (ctrl_not_ricci_flat), and reversing the sign of g_t phi alone is a -> -a, which is again Kerr and Ricci-flat (kerrMetric_neg). Holds for all M and a, including a^2 > M^2 (naked singularity) and M <= 0."
   since: unreleased
 - id: LL-0451
-  title: Surface gravity and horizon angular velocity of the Kerr black hole - for 0 < M and a^2 <= M^2, kappa = sqrt(M^2 - a^2)/(2 M r_plus) and the Killing field chi = d_t + Omega_H d_phi with Omega_H = a/(2 M r_plus) has vanishing norm on r = r_plus for every theta
+  title: "Kerr horizon quantities - for 0 < M and a^2 <= M^2, the closed form (r_plus - M)/(r_plus^2 + a^2) equals sqrt(M^2 - a^2)/(2 M r_plus), and the vector field chi = d_t + Omega_H d_phi with Omega_H = a/(2 M r_plus) has vanishing norm on r = r_plus for every theta"
   area: GR
   file: Lightlike/GR/KerrHorizon.lean
   decls: [Lightlike.kerrKappa_eq, Lightlike.kerr_chi_null]
@@ -6029,7 +6029,7 @@
   note: "Comparison pending: the original is E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, not read; it has no arXiv text, so the source registry cannot verify a location in it and the entry has no registered source. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
   since: unreleased
 - id: LL-0460
-  title: The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) = -log 2 is negative, so the classical inequality S(AB) >= S(A) fails
+  title: "The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) is negative, so the classical inequality S(AB) >= S(A) fails"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/EntropyBell.lean
   decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
@@ -6176,7 +6176,7 @@
   title: Group averaging P = ∫ ρ(g) dg over SU(2) on the tensor product of spin representations is an orthogonal projection onto the invariant subspace, and the coherent intertwiner P(⊗ |J_a/2, g_a⟩) is invariant
   area: Spin4
   file: Lightlike/Spin4/CoherentIntertwiner.lean
-  decls: [Lightlike.Spin4.avgP_mul_avgP, Lightlike.Spin4.cohInt_isInvariantN]
+  decls: [Lightlike.Spin4.avgP_mul_avgP, Lightlike.Spin4.cohInt_isInvariantN, Lightlike.Spin4.avgP_conjTranspose, Lightlike.Spin4.avgP_mulVec_of_invariant, Lightlike.Spin4.isInvariantN_avgP_mulVec]
   status: proven
   tier: established
   source:
@@ -6242,7 +6242,7 @@
   note: "For f = F ∘ coshDist with F smooth and compactly supported on ℝ, and Haar measure haarC (the hyperbolic distance has law 4π³ sinh² r dr under it), ∫_G |f|² dg = (2π⁴)⁻¹ ∫_0^∞ ρ² |f̂(ρ)|² dρ, where f̂(ρ) = ∫_G f(g) φ_ρ(g) dg is the spherical transform with the spherical function sin(ρr)/(ρ sinh r) of the principal series (0, ρ); the density is ρ². The proof writes both sides through the odd Schwartz profile sinh r F(cosh r) and uses Plancherel's theorem on ℝ. The constant (2π⁴)⁻¹ belongs to this normalisation of haarC; on hyperbolic space SL(2,ℂ)/SU(2) with the measure 4π sinh² r dr it is the classical (2π²)⁻¹ (the fibre SU(2) has volume π²). It is the radial part of the Plancherel formula of LL-0134 (the n = 0 sector); the two constants were not checked against each other in Lean. Source location chapter-level only (Knapp 1986, chapter II); the density ρ² was not compared with an equation of a source."
   since: unreleased
 - id: LL-0476
-  title: The gauge-fixed Ponzano-Regge amplitude is unchanged by the 3-2 and 4-1 Pachner moves under the cutoff conditions of the inverse 2-3 and 1-4 moves
+  title: "The gauge-fixed Ponzano-Regge amplitude is unchanged by the 3-2 and 4-1 Pachner moves under the cutoff conditions of the inverse 2-3 and 1-4 moves and conditions on the gauge set, which the 4-1 move changes"
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/InverseMoves.lean
   decls: [Lightlike.PR.amplitudeGF_move32, Lightlike.PR.amplitudeGF_move41]
@@ -6331,7 +6331,7 @@
   note: "For a metric g on a smooth manifold modelled on R^n (second countable, Hausdorff, C^2) and a real Λ, IsEHStationary g Λ says that for every smooth symmetric tensor field h and every compact K outside which h vanishes the first variation of the Einstein–Hilbert action of g over K is zero: variations with fixed boundary data, that is vanishing outside a compact set. It holds iff in every chart the symmetric part of R^{αβ} − ½ R g^{αβ} + Λ g^{αβ} vanishes at every point of the chart target (isEHStationary_iff), the vacuum Einstein equations with the cosmological constant, by eh_first_variation_manifold_compact and the fundamental lemma of the calculus of variations in a chart with test fields supported in coordinate balls. The statement is for the manifold M itself, with variations of compact support; a region with boundary is covered through its interior as a manifold, and the version with variations vanishing only on the boundary and the Gibbons–Hawking–York term is eh_ghy_variation_manifold (LL-0238). KIND representation: variations with compact support in the interior stand for variations with fixed boundary data; the boundary version with the Gibbons–Hawking–York term is eh_ghy_variation_manifold (LL-0238). The 'compact region with fixed boundary data' of the milestone is thus represented by compactly supported variations on a manifold without boundary. Compared with Carroll, eq. (4.67), p. 116 (read at that location: the equations of motion follow because the variation vanishes for arbitrary variations)."
   since: unreleased
 - id: LL-0483
-  title: "A non-null gradient gives a unit normal: if φ is smooth near x₀ and its gradient at x₀ is not null, the level sets of φ near x₀ have a smooth unit normal field n = |g(∇φ, ∇φ)|^{-1/2} ∇φ with g(n, n) = ε = ±1, the sign of g(∇φ, ∇φ)"
+  title: "A non-null gradient gives a unit normal: if φ is smooth near x₀ and its gradient at x₀ is not null, the level sets of φ near x₀ have a smooth unit normal field n with g(n, n) = ε = ±1 and ker dφ = n^⊥"
   area: Spacetime
   file: Lightlike/Spacetime/HypersurfaceNormal.lean
   decls: [Lightlike.Hypersurface.exists_isUnitNormal]
@@ -6839,6 +6839,8 @@
   tier: established
   source:
     refs:
+      - {ref: carroll-1997, location: "eq. (3.79)", check: "interchange"}
+      - {ref: carroll-1997, location: "eq. (3.80)", check: "cyclic"}
       - {ref: carroll-1997, location: "eq. (3.91)", check: "Ricci"}
   review: kernel-checked
   note: "For a locally smooth connection cov on a manifold modelled with corners on a finite-dimensional space and [IsManifold I 2 M]: if the torsion is zero, R(X,Y)Z + R(Y,Z)X + R(Z,X)Y = 0 (bianchi_first_provedW); if moreover cov is compatible with a non-degenerate metric g of any signature, g(R(X,Y)Z, W) = g(R(Z,W)X, Y) (riemannLowerAt_pair_symmW; the antisymmetries in each pair are riemannLowerAt_antisymm_lastW and curvatureAt_antisymm_leftW) and the Ricci tensor Ric(Y,Z) = tr(X ↦ R(X,Y)Z) is symmetric (ricciAt_symm_provedW). It is LL-0230 for any ModelWithCorners, with torsion freeness and metric compatibility as two hypotheses instead of IsLeviCivita, and with no Hausdorff hypothesis. Carroll states these in coordinates, eqs. (3.78)-(3.81) and (3.91) (verified locations in the registry: (3.79), (3.80), (3.91)); the statements here are the intrinsic ones (KIND representation). The comparison with Wald, General Relativity, Section 3.2, is pending: the book was not read at the cited location."
@@ -6870,7 +6872,7 @@
   note: "For a manifold modelled with corners on Fin n → R (any ModelWithCorners, derivatives in the chart within the range of the model), C², and a non-degenerate metric g, the section ∇σ of the bundle of endomorphisms of the tangent bundle is C^∞ at p for every vector field σ that is smooth near p (contMDiffAt_leviCivitaW); this is the local smoothness that the Corners layer uses (LocallySmoothConnectionW of leviCivita g). The proof reads ∇σ in the trivialization at p as D σ̂(∂_a) + Γ̂(σ̂, a), with Γ̂ the Christoffel symbol of the smooth coordinate metric. This is a regularity statement of the construction, not a statement of a source; no source location applies. Limits: the model space is Fin n → R, not an arbitrary finite-dimensional space (the generalisation to any finite-dimensional model space is open, see GE11 m4 and m5)."
   since: unreleased
 - id: LL-0528
-  title: "A continuously differentiable eigenspinor of the Dirac operator of the unit 2-sphere in the stereographic chart, given by two complex components with (1+|x|^2) i (d_0 + i d_1) g_1 = 2 lambda g_2 and (1+|x|^2) i (d_0 - i d_1) g_2 = 2 lambda g_1, that is bounded by C/|x| for |x| at least 1 and is not zero, has lambda = plus or minus k for an integer k at least 1"
+  title: "A continuously differentiable eigenspinor of the Dirac operator of the unit 2-sphere in the stereographic chart, given by two complex components with (1+|x|^2) i (d_0 + i d_1) g_1 = 2 lambda g_2 and (1+|x|^2) i (d_0 - i d_1) g_2 = 2 lambda g_1, that is bounded by C/|x| for |x| at least 1, is not zero and has lambda nonzero, has lambda = plus or minus k for an integer k at least 1"
   area: GR
   file: Lightlike/Dirac/ModeSphere.lean
   decls: [Lightlike.Dirac.chart_eigenspinor_quantized, Lightlike.Dirac.fourier_modes_isModeSol]
@@ -7534,7 +7536,7 @@
   note: "For a complex of tetrahedra (Complex3): the stellar subdivision at a tetrahedron is exactly one 1-4 move (ofComplex3_move14_eq_starAt, in the starAt form of the library's stellar subdivisions); at a triangle shared by two tetrahedra it is a 1-4 move followed by one 2-3 move (ForwardMoves.exists_starAt_triangle); no edge subdivision is a forward descendant, because forward moves (2-3 and 1-4) only add edges (ForwardMoves.edges_subset) while the subdivision at an edge deletes it (not_forwardMoves_starAt_edge). Piece p4 of PL7a, with LL-0586 for edges. Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions."
   since: unreleased
 - id: LL-0586
-  title: The stellar subdivision of a closed combinatorial 3-manifold at an edge has a common forward descendant with the complex
+  title: "The stellar subdivision of a combinatorial 3-complex at an edge AB whose link is a cycle of at least three tetrahedra and whose vertex A has a 2-sphere link has a common forward descendant with the complex"
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarEdge.lean
   decls: [Lightlike.PR.commonForward_starAt_edge]
@@ -7634,7 +7636,7 @@
   note: "At every level r ≥ 2 the normalised Turaev–Viro state sum of a triangulated 3-manifold is unchanged by the 2-3 and the 1-4 Pachner move, with no hypothesis: turaevViro_move23_all and turaevViro_move14_all apply turaevViro_move23_of_BE and turaevViro_move14_of_BE to qBiedenharnElliott_all (LL-0592), the q-orthogonality being qOrthogonality_proved (LL-0075). This discharges the hypotheses of LL-0031, whose conditional statements turaevViro_move23 and turaevViro_move14 stay. Not covered here: invariance up to PL homeomorphism at r ≥ 4; at r = 3 it is turaevViro3_plHomeomorphic (LL-0289)."
   since: unreleased
 - id: LL-0594
-  title: "The unitary principal series of SL(2,R) on L2(R) is irreducible for every real parameter nu when the parity is even and for every nu different from 0 when it is odd; the odd series at nu = 0 is the only exception (it is reducible)"
+  title: "The unitary principal series of SL(2,R) on L2(R) is irreducible for every real parameter nu when the parity is even and for every nu different from 0 when it is odd; at the odd series with nu = 0 the irreducibility argument breaks, and reducibility there is not proven"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RIrreducible/Principal.lean
   decls: [Lightlike.Lorentz.SL2R.principalSeries_isIrreducible, Lightlike.Lorentz.SL2R.exists_weightExp_sub_eq_zero_iff]
@@ -8158,7 +8160,7 @@
   note: "qFifteenJ r a b c (doubled spins) is the sign (-1)^((Σ a + b + c)/2) times the sum over x ≤ a₀ + b₀ of the quantum dimension [x + 1] times five quantum 6j symbols qSixJ at q = e^{iπ/r}. qFifteenJ_zero: for r ≥ 2 the all-zero symbol is 1. The definition is QU2's piece p2; the value at zero is the only theorem about it, hence kind elementary. Comparison pending: the closure convention and the sum range were not compared with Crane–Kauffman–Yetter (cky-1997), as the docstring of the file says."
   since: unreleased
 - id: LL-0635
-  title: The Crane–Yetter state sum of a 4-complex at q = e^{iπ/r} is defined; the zero colouring has weight 1 for every orientation, and the vertex of the reversed orientation is the complex conjugate
+  title: "The Crane–Yetter state sum of a 4-complex at q = e^{iπ/r} is defined, with the vertex of a reversed orientation taken as the complex conjugate; the zero colouring has weight 1 for every orientation"
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetter.lean
   decls: [Lightlike.TV.craneYetter, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetterWeight_zero, Lightlike.TV.cyVertexAt_neg]
@@ -8349,4 +8351,180 @@
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
   note: "planT_regRep and planT_regRepR: for every h in SL(2,ℝ) and every F in L²(haarR); planU and planUR are unitary representations of SL(2,ℝ) on planH (PlancherelRep.lean: planU_mul, planUR_mul), acting by the principal series at −2ρ and by D_n^± on the blocks, with no phase in their statements. HA3 m2."
+  since: unreleased
+- id: LL-0651
+  title: "The holonomy of a connection around a small parallelogram is the curvature to second order: for a C² connection A, the transport around x → x + εξ → x + εξ + εη → x + εη → x is 1 + ε² F(η, ξ) up to O(ε³)"
+  area: Gauge
+  file: Lightlike/Gauge/Connection/SmallLoop.lean
+  decls: [Lightlike.Gauge.squareHolonomy_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "For A : E → (E →L[ℝ] 𝔄) of class C² with values in a normed algebra and F(η, ξ) = dA(η, ξ) + [A(η), A(ξ)] (curvature), any transports U₁, …, U₄ along the four legs satisfy ‖U₄ U₃ U₂ U₁ − (1 + ε² F(η, ξ))‖ ≤ C ε³ for small ε. The module docstring follows Svetlichny, Preparation for Gauge Theory, arXiv:math-ph/9902027, p. 42, eq. (62). The trust checks are squareHolonomy_uniformField (Abelian.lean: a uniform U(1) field) and squareHolonomy_pureGauge (PureGauge.lean: trivial holonomy for a pure gauge). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0652
+  title: "On the round unit 2-sphere, any expansion of the heat trace has a₁ = (4π)^{-1} ∫ R/6, with R the scalar curvature of the round metric at every point and the integral over the sphere with its Riemannian measure (total scalar curvature 8π, area 4π)"
+  area: GR
+  file: Lightlike/Geometry/HeatKernel/SphereIntegral.lean
+  decls: [Lightlike.HeatKernel.sphere2_a1_integral, Lightlike.HeatKernel.sphere2Measure, Lightlike.HeatKernel.sphere2Measure_univ, Lightlike.HeatKernel.sphere2Measure_univ_eq_toSphere, Lightlike.HeatKernel.integral_scalarCurvature_sphere2]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: vassilevich-2003, location: "eq. (4.27)", check: "6E"}
+  review: kernel-checked
+  note: "The round unit 2-sphere is described by its stereographic chart from the north pole, which covers the sphere minus one point, a null set; in it the round metric is g = f·δ with f = 4/(1 + |y|²)², and the Riemannian measure is √(det g) dy (sphere2Measure). Its total mass is 4π, equal to Mathlib's surface measure of the unit sphere of ℝ³ (Measure.toSphere), an independent check of the density; the flat measure of the chart has infinite mass (volume_univ_chart_eq_top). The integrand is the scalar curvature computed by Lightlike's scalarCurvature at every point of the chart (scalarCurvature_stereo_two_everywhere, R = 2), so ∫R = 8π = 4πχ(S²) and a₁ = (4π)^{-1}·8π/6 = 1/3. The heat-coefficient formula a₁ = (4π)^{-n/2} ∫R/6 is the one compared with Vassilevich (2003), arXiv:hep-th/0306138, eq. (4.27), in LL-0298; that comparison was made there, not repeated here. Supersedes the hard-coded V·R(0) form of LL-0298 for the 2-sphere."
+  since: unreleased
+- id: LL-0653
+  title: "The scalar curvature of the round unit 2-sphere is 2 at every point of the stereographic chart"
+  area: GR
+  file: Lightlike/Geometry/HeatKernel/SphereCurvatureEverywhere.lean
+  decls: [Lightlike.HeatKernel.scalarCurvature_stereo_two_everywhere, Lightlike.HeatKernel.scalarCurvature_conf_two, Lightlike.HeatKernel.pd_christoffel_conf_gen]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
+  review: kernel-checked
+  note: "Computed with Lightlike's coordinate scalarCurvature of the conformally flat metric f·δ at a general point (pd_christoffel_conf_gen; in dimension 2, R = (|∇f|² - f Δf)/f³, scalarCurvature_conf_two), for f = 4/(1 + |y|²)². Dimension 2 only: the general n(n-1) at every point is not claimed (LL-0299 is at the chart origin). The value 2 = n(n-1) is the one read off Carroll, gr-qc/9712019, eq. (3.106), in LL-0299 (the contraction is the reader's step there); the comparison was made in LL-0299, not repeated here."
+  since: unreleased
+- id: LL-0654
+  title: "The theta functions θ₂, θ₃, θ₄ under τ ↦ τ + 1 and τ ↦ −1/τ: θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂; θ₃ ↦ √(−iτ)θ₃, and θ₂ ↔ θ₄ with the same factor"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/ThetaFunctions.lean
+  decls: [Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Comparison pending: these transformations are not compared with a printed source here (Ginsparg hep-th/9108028 §7.6 and Di Francesco–Mathieu–Sénéchal are the card's sources; DMS has no open copy). Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
+  since: unreleased
+- id: LL-0655
+  title: "The Dedekind η under τ ↦ τ + 1 and τ ↦ −1/τ: η(τ + 1) = e^{iπ/12}η(τ) and η(−1/τ) = √(−iτ)η(τ)"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/EtaModular.lean
+  decls: [Lightlike.HarmonicAnalysis.eta_add_one, Lightlike.HarmonicAnalysis.eta_S]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Comparison pending: Ginsparg (hep-th/9108028) eq. (7.33) was read for the statement card of CF4, not re-read for this entry. For Mathlib's ModularForm.eta; eta_S is derived from the transformation of E₂ (Mathlib's E2_slash_action): both sides have the logarithmic derivative (πi/12)E₂(τ) + 1/(2τ), so their ratio is constant on the upper half-plane and equals 1 at τ = i."
+  since: unreleased
+- id: LL-0656
+  title: "The partition function of the compact boson of radius r, |η(τ)|^{-2} Σ_{m,n} q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/(2r) ± n r, is invariant under τ ↦ τ + 1, under τ ↦ −1/τ and under r ↔ 1/(2r); without the winding sum it is not invariant under τ ↦ −1/τ"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/CompactBoson.lean
+  decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S, Lightlike.HarmonicAnalysis.compactBosonZ_dual, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Units of Ginsparg (hep-th/9108028), §8.1, eq. (8.7): p_{L,R} = m/2r ± nr, duality Z_circ(r) = Z_circ(1/2r); in the radius R = √2 r (α′ = 2) the duality is R ↔ 1/R. The S-invariance goes through Poisson summation in the momentum (the functional equation of jacobiTheta₂) to the Lagrangian form √(2r²/Im τ) Σ_{n,k} e^{-2πr²|k - nτ|²/Im τ}, invariant under (n, k) ↦ (-k, n). The non-invariance without windings is exact: at r = 1/√2, τ = 4i, Z_mom(-1/τ) = Z_mom(τ)/2. Comparison pending: Ginsparg eq. (8.7) was read for the statement card of CF4, not re-read for this entry; the comparison with Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance' (the source of CF4 r1), is pending: no open copy."
+  since: unreleased
+- id: LL-0657
+  title: "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ on the upper half-plane"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/JacobiIdentity.lean
+  decls: [Lightlike.HarmonicAnalysis.jacobi_theta_identity, Lightlike.HarmonicAnalysis.theta3_sq, Lightlike.HarmonicAnalysis.theta4_sq, Lightlike.HarmonicAnalysis.theta2_sq]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Comparison pending: the statement card of CF4 cites Di Francesco–Mathieu–Sénéchal (no open copy) and Ginsparg §8.1 was not re-read for this identity."
+  since: unreleased
+- id: LL-0658
+  title: "The gauge-fixed Ponzano–Regge amplitude is unchanged along every chain of 2-3 and 1-4 moves, from any gauge set and cutoff, once the cutoffs of the new edges are chosen: the gauge set grows and the cutoffs of the old edges are kept"
+  area: PonzanoRegge
+  file: Lightlike/PonzanoRegge/TriangulationIndependence/ForwardChain.lean
+  decls: [Lightlike.PR.amplitudeGF_forward_chain]
+  status: proven
+  tier: frontier
+  source: pending
+  review: kernel-checked
+  note: "QU5, the forward half of the move invariance. For a chain of forward moves K to K' (ForwardMoves) and any gauge set T ⊆ K.edges and cutoff cut there are T' ⊇ T and cut' with cut' = cut on every summed edge of K and amplitudeGF K' T' cut' = amplitudeGF K T cut. Each move is preceded by a change of the cutoffs of the edges it creates (DE for a 2-3 move, the edges through the new vertex for a 1-4 move), so the cutoff inequalities of GFStep hold and amplitudeGF_eqvGen applies. The inverse moves (3-2, 4-1) are not covered: they need the cutoff inequalities on edges that already exist. Comparison pending: a statement about this library's regularised amplitude. No unproved hypothesis."
+  since: unreleased
+- id: LL-0659
+  title: "The full q-orthogonality of the 6j symbol at every level r ≥ 2: Σ_x [x+1][q+1]{B A x; E F q}{B A x; E F q'} = δ_{qq'} for q admissible with A, E and with B, F, and 0 otherwise"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/Reflect/OrthFull.lean
+  decls: [Lightlike.TV.Refl.qSixJ_orth_all, Lightlike.TV.Refl.qSixJ_orth_offdiag]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.1)", check: "q-Racah"}
+      - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.2)", check: "orthogonality"}
+  review: kernel-checked
+  note: "The q-analogue of the classical sixJSym_orth_all (LL-0019), diagonal and off-diagonal, with no hypothesis beyond 2 ≤ r. The diagonal q = q' is qOrthogonality_proved (LL-0075, LL-0104). For q ≠ q' (qSixJ_orth_offdiag) the normalisation qDelta of the 6j symbol is taken out of the sum and the remaining q-Racah sums are orthogonal for the weight jOmega by the Jacobi recurrence in the third colour (sixj_offdiag), whose endpoint rows are proved; the sum over all third colours is reduced to the admissible progression. A sixth colour that is not admissible with B, F and E, A gives a zero column. The sum runs over the third colours x < r - 1 at q = e^{iπ/r}, as in qOrthogonality."
+  since: unreleased
+- id: LL-0660
+  title: "From the generators of the massive representation of spin n/2, the Pauli–Lubanski square is W_μW^μ = −m² s(s+1) at every momentum, in signature (+,−,−,−)"
+  area: Lorentz
+  file: Lightlike/Poincare/PauliLubanskiGenerators.lean
+  decls: [Lightlike.Poincare.pauliLubanski_sq_generators, Lightlike.Poincare.pauliLubanski_sq_apply]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The Hermitian Pauli–Lubanski operators i W^μ act at P by i plMat; the Minkowski square of them is −m² s(s+1) times the identity at every momentum P of the mass shell, so it holds for every wave function. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0661
+  title: "On the massless helicity representation the Pauli–Lubanski combination of the Lorentz generators acts as W^μ = i (n/2) p^μ, that is W = h P with h = n/2, from the generators"
+  area: Lorentz
+  file: Lightlike/Poincare/PauliLubanskiMassless.lean
+  decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_lorCurve]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The generators are the derivatives along curves in SL(2,C) with the Lorentz generators as velocities, on wave functions differentiable in the chart of the spatial momentum, at momenta with P₀₀ > 0 (the light cone minus the negative z-axis, of full invariant measure). Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0662
+  title: "On the massless helicity representation W_μW^μ = 0 from the generators: the Pauli–Lubanski combination applied twice, summed with the Minkowski signs, vanishes because p² = 0"
+  area: Lorentz
+  file: Lightlike/Poincare/PauliLubanskiMasslessSq.lean
+  decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "W^μψ = i(n/2)p^μψ is again differentiable in the chart of the spatial momentum (p⁰ = |p| on the cone), so the generators act on it by the same formula; the identity holds at every momentum with P₀₀ > 0, a set of full invariant measure, hence almost everywhere, as an identity in L². Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0663
+  title: The stellar subdivision of a closed combinatorial 3-manifold at any triangle is reached by forward moves, and at any edge has a common forward descendant with the complex
+  area: PonzanoRegge
+  file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarManifold.lean
+  decls: [Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold, Lightlike.PR.edgeData_of_isCombManifold]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For every closed combinatorial 3-manifold K (IsCombManifold: every vertex link is a combinatorial 2-sphere) and a fresh vertex: at every triangle ABC of K, a 1-4 move and a 2-3 move give the stellar subdivision (ForwardMoves.exists_starAt_triangle_of_isCombManifold); at every edge AB of K, the edge star realises the stellar subdivision and has a common forward descendant with K (commonForward_starAt_edge_of_isCombManifold). These are ForwardMoves.exists_starAt_triangle (LL-0585) and commonForward_starAt_edge (LL-0586) with their hypotheses on the star derived from the manifold condition: the triangle lies in exactly two tetrahedra because every edge of the 2-sphere link of A lies in exactly two triangles (IsSphere2.closed), and the tetrahedra around AB form one cycle (edgeData_of_isCombManifold) because the link of B in the link of A is 2-regular and connected (IsSurfaceSphere.link), hence a cycle (PL.CycleGraph.exists_enum). Non-vacuity: the boundary of the 4-simplex (isCombManifold_bdry4), with both theorems applied to it. Piece p4 of PL7a."
+  since: unreleased
+- id: LL-0664
+  title: A finite connected 2-regular graph is a cycle, its vertices listed in cyclic order
+  area: PL
+  file: Lightlike/PL/CycleEnum.lean
+  decls: [Lightlike.PL.CycleGraph.exists_enum]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For a cycle graph G (CycleGraph: non-empty, edges of two vertices, every vertex in exactly two edges, connected) there are m and c with c 0, …, c (m + 2) all different, c (m + 3) = c 0, every pair {c i, c (i + 1)} an edge and every edge such a pair; so the graph has at least three vertices. CycleGraph.isSphere1 shows the same graphs are combinatorial 1-spheres without giving the order. Used for the cycle of tetrahedra around an edge of a closed combinatorial 3-manifold (LL-0663)."
+  since: unreleased
+- id: LL-0665
+  title: "The expansion of ∫ e^{−x²/2 − g x⁴/4!} dx as a formal power series in g equals √(2π) times the series of the vacuum Feynman graphs with quartic vertices and symmetry factors 1/|Aut Γ|; for any homogeneous potential and covariance, the formal expansion of E_S[e^{−g V/d!}] is the Feynman graph series"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean
+  decls: [Lightlike.FieldTheory.quartic_expansion_eq_graphs, Lightlike.FieldTheory.gaussianSeries_eq_graphSeries]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: borinsky-2018, location: "Abstract", check: "zero-dimensional"}
+  review: kernel-checked
+  note: "FT1, the main theorem as one identity of formal power series, not order by order. gaussianSeries S c has the coefficients (-1)^m E_S[(V/d!)^m]/m!, the termwise expansion of the exponential; graphSeries S c has the coefficients (-1)^m Σ_Γ W(Γ)/|Aut Γ| over the orbits of leg pairings under S_d ≀ S_m; they agree for a positive semidefinite symmetric S and a symmetric coefficient tensor (gaussianSeries_eq_graphSeries, from integral_homogPoly_pow_graphs, LL-0323). For S = 1 and V = x⁴ the expectation is (2π)^{-1/2} ∫ e^{-x²/2}, which gives quartic_expansion_eq_graphs with the factor √(2π). Compared with Borinsky (arXiv:1807.02046v1) Proposition 2.3.1, Corollary 2.3.1 and (3.1.4); the differences (normalisation √(2π), the acting group P_{m,k} versus S_d ≀ S_m with the same stabilizers Aut Γ) are in docs/cards/feynman-graph-expansion.md section 3. A formal identity: nothing is claimed about convergence."
   since: unreleased

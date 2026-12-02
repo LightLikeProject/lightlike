@@ -16,7 +16,7 @@ A causal set grows by adding one element at a time above a down-set of the exist
 
 The labelled strict partial orders on `0, 1, 2, 3, 4` elements number `1, 1, 3, 19, 219`, and those of height at most two (no chain of three) `1, 1, 3, 13, 87`, by exact enumeration; the two-layer fraction decreases (`13/19`, `87/219`), in line with the Kleitman–Rothschild theorem that almost all finite partial orders have three layers, which is not formalised [12] {4}.
 
-The Poisson form is formalized for a finite intensity: the Poisson point process of intensity `lam ν`, for a probability measure `ν`, is a Poisson number of independent points of law `ν` [13]; the count in a set has the Poisson law, with variance `lam ν(A)`, and given `n` points the points are independent with law `ν`, whatever `n` [14]; the counts in disjoint sets are independent [15]; and a Poisson sprinkling into a region of Minkowski space of finite positive volume has expected relation count `lam² p`, with `lam²/20` for the diamond in 3 + 1 dimensions [16].
+The Poisson form is formalized for a finite intensity: the Poisson point process of intensity `lam ν`, for a probability measure `ν`, is a Poisson number of independent points of law `ν` [13]; the count in a set has the Poisson law, with variance `lam ν(A)`, and given `n` points the points are independent with law `ν`, whatever `n` [14]; the counts in disjoint sets are independent [15]; and a Poisson sprinkling into a region of Minkowski space of finite positive volume has expected relation count `lam² p`, with `lam²/20` for the diamond in 3 + 1 dimensions [16]. A binomial process (a fixed number of independent points) has dependent counts on disjoint sets, so the Poisson number of points is needed for independence [17].
 
 **Missing.** Poisson point processes of infinite (σ-finite) intensity are not defined. The comparison of the statements with the sources is pending: the sources have not been read at the cited locations. The tasks T-CS2-P1 (the formula in every dimension), T-CS2-P2 (`1/20`) and T-CS2-P3 (the rectangle) state theorems proved in the library and are closed by those proofs.
 
@@ -40,6 +40,7 @@ The Poisson form is formalized for a finite intensity: the Poisson point process
 15. Lightlike/CausalSets/PoissonProcessCounts/Independence.lean - `CausalSets.PoissonProcessCounts.indepFun_poissonProcess_ptCount`
 16. Lightlike/CausalSets/PoissonProcessCounts/Minkowski.lean - `CausalSets.PoissonProcessCounts.expected_relations_poisson_region`,
     `CausalSets.PoissonProcessCounts.expected_relations_poisson_diamond_four`
+17. Lightlike/CausalSets/PoissonProcessCounts/Binomial.lean - `CausalSets.PoissonProcessCounts.not_indepCount_sample`
 
 ## References
 

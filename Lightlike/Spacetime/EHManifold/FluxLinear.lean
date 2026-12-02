@@ -19,15 +19,6 @@ namespace Lightlike
 
 variable {n : ℕ}
 
-/-- The partial derivative of a sum of two differentiable functions. -/
-lemma pd_add_of_differentiableAt {f₁ f₂ : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ}
-    (h₁ : DifferentiableAt ℝ f₁ x) (h₂ : DifferentiableAt ℝ f₂ x) (k : Fin n) :
-    pd k (fun y => f₁ y + f₂ y) x = pd k f₁ x + pd k f₂ x := by
-  unfold pd
-  have h := (h₁.hasFDerivAt.add h₂.hasFDerivAt).fderiv
-  show (fderiv ℝ (f₁ + f₂) x) (Pi.single k 1) = _
-  rw [h]
-  rfl
 
 variable (g h₁ h₂ : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ)
   (hh₁ : ∀ a b, ContDiff ℝ ∞ (fun y => h₁ y a b)) (hh₂ : ∀ a b, ContDiff ℝ ∞ (fun y => h₂ y a b))
@@ -39,7 +30,7 @@ theorem dChristoffel_add (i j k : Fin n) (y : Fin n → ℝ) :
       dChristoffel g h₁ i j k y + dChristoffel g h₂ i j k y := by
   have hp : ∀ a b c, pd a (fun z => h₁ z b c + h₂ z b c) y =
       pd a (fun z => h₁ z b c) y + pd a (fun z => h₂ z b c) y := fun a b c =>
-    pd_add_of_differentiableAt ((hh₁ b c).differentiable (by simp)).differentiableAt
+    Lightlike.pd_add ((hh₁ b c).differentiable (by simp)).differentiableAt
       ((hh₂ b c).differentiable (by simp)).differentiableAt a
   unfold dChristoffel
   simp only [Matrix.mul_add, Matrix.add_mul, Matrix.add_apply, hp]
@@ -70,7 +61,7 @@ theorem ehFluxDiv_add (x : Fin n → ℝ) :
     funext y
     rw [Wvec_add g h₁ h₂ hh₁ hh₂, mul_add]
   rw [hfun]
-  exact pd_add_of_differentiableAt
+  exact Lightlike.pd_add
     ((contDiff_flux g h₁ hg hh₁ hdet ρ).differentiable (by simp)).differentiableAt
     ((contDiff_flux g h₂ hg hh₂ hdet ρ).differentiable (by simp)).differentiableAt ρ
 

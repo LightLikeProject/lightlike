@@ -26,11 +26,8 @@ lemma sum22_swap (f : Fin n → Fin n → Fin n → Fin n → ℝ) :
         Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun a _ => Finset.sum_comm
     _ = ∑ c, ∑ d, ∑ a, ∑ b, f a b c d := Finset.sum_congr rfl fun c _ => Finset.sum_comm
 
-/-- Moving the first of three summation indices to the last place. -/
-lemma sum3_first_last (f : Fin n → Fin n → Fin n → ℝ) :
-    ∑ a, ∑ b, ∑ c, f a b c = ∑ b, ∑ c, ∑ a, f a b c := by
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun b _ => Finset.sum_comm
+/-- Alias of `sum3_rotate`, the same statement. -/
+alias sum3_first_last := Lightlike.sum3_rotate
 
 /-- Moving the first of five summation indices to the last place. -/
 lemma sum5_first_last (f : Fin n → Fin n → Fin n → Fin n → Fin n → ℝ) :

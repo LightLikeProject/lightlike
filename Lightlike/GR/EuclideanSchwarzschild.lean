@@ -79,15 +79,13 @@ def eucΓ (i j k : Fin 4) (y : Fin 4 → ℝ) : ℝ :=
   else if i = 3 ∧ ((j = 2 ∧ k = 3) ∨ (j = 3 ∧ k = 2)) then cos (y 2) / sin (y 2)
   else 0
 
-/-- Region where the coordinate expression is valid: `r > 0`, `r ≠ 2M`, `sin θ ≠ 0`. -/
-def eucRegion : Set (Fin 4 → ℝ) := {y | 0 < y 1 ∧ y 1 - 2 * M ≠ 0 ∧ sin (y 2) ≠ 0}
 
-lemma eucRegion_open : IsOpen (eucRegion M) := by
+lemma eucRegion_open : IsOpen (Lightlike.schRegion M) := by
   refine (isOpen_lt continuous_const (continuous_apply 1)).inter
     ((isOpen_ne_fun ((continuous_apply 1).sub continuous_const) continuous_const).inter
       (isOpen_ne_fun (continuous_sin.comp (continuous_apply 2)) continuous_const))
 
-lemma christoffel_euc {y : Fin 4 → ℝ} (hy : y ∈ eucRegion M) (i j k : Fin 4) :
+lemma christoffel_euc {y : Fin 4 → ℝ} (hy : y ∈ Lightlike.schRegion M) (i j k : Fin 4) :
     christoffel (eucMetric M) i j k y = eucΓ M i j k y := by
   obtain ⟨h1, h2, h3⟩ := hy
   have h1' : y 1 ≠ 0 := h1.ne'
@@ -123,7 +121,7 @@ def eucDΓ (m i j k : Fin 4) (x : Fin 4 → ℝ) : ℝ :=
     (if m = 2 then -1 / sin (x 2) ^ 2 else 0)
   else 0
 
-lemma pd_eucΓ {x : Fin 4 → ℝ} (hx : x ∈ eucRegion M) (m i j k : Fin 4) :
+lemma pd_eucΓ {x : Fin 4 → ℝ} (hx : x ∈ Lightlike.schRegion M) (m i j k : Fin 4) :
     pd m (fun y => eucΓ M i j k y) x = eucDΓ M m i j k x := by
   obtain ⟨h1, h2, h3⟩ := hx
   have h1' : x 1 ≠ 0 := h1.ne'
@@ -171,14 +169,14 @@ lemma pd_eucΓ {x : Fin 4 → ℝ} (hx : x ∈ eucRegion M) (m i j k : Fin 4) :
     | simpa using c8
     | simp [pd_const]
 
-lemma pd_christoffel_euc {x : Fin 4 → ℝ} (hx : x ∈ eucRegion M) (m i j k : Fin 4) :
+lemma pd_christoffel_euc {x : Fin 4 → ℝ} (hx : x ∈ Lightlike.schRegion M) (m i j k : Fin 4) :
     pd m (christoffel (eucMetric M) i j k) x = eucDΓ M m i j k x := by
   have hev : christoffel (eucMetric M) i j k =ᶠ[nhds x] fun y => eucΓ M i j k y :=
     Filter.eventually_of_mem ((eucRegion_open M).mem_nhds hx) fun y hy => christoffel_euc M hy i j k
   rw [pd_congr hev, pd_eucΓ M hx]
 
 /-- The Ricci tensor of Schwarzeucild vanishes (wherever the chart is valid). -/
-theorem ricci_euc {x : Fin 4 → ℝ} (hx : x ∈ eucRegion M) (σ ν : Fin 4) :
+theorem ricci_euc {x : Fin 4 → ℝ} (hx : x ∈ Lightlike.schRegion M) (σ ν : Fin 4) :
     ricci (eucMetric M) σ ν x = 0 := by
   have hx' := hx
   obtain ⟨h1, h2, h3⟩ := hx'

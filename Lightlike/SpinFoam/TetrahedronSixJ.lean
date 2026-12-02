@@ -410,10 +410,8 @@ section SixJ
 
 variable (s : Fin 6 → ℕ)
 
-/-- Exchange of the first and last columns. -/
-lemma threeJ_swap₁₃ (j₁ j₂ j₃ : ℕ) (m₁ m₂ m₃ : ℤ) :
-    threeJ j₃ j₂ j₁ m₃ m₂ m₁ = (-1) ^ ((j₁ + j₂ + j₃) / 2) * threeJ j₁ j₂ j₃ m₁ m₂ m₃ := by
-  rw [threeJ_cycle j₁ j₃ j₂ m₁ m₃ m₂, threeJ_swap₂₃]
+/-- Alias of `Recoupling.threeJ_swap₁₃`, the same statement. -/
+alias threeJ_swap₁₃ := Lightlike.Recoupling.threeJ_swap₁₃
 
 /-- The projections of the six edges in the arrangement of Physlib's `sixJTerm` for the
 spins `(s₀, s₁, s₂, s₅, s₄, s₃)`. -/

@@ -36,9 +36,9 @@ closed combinatorial 3-manifolds, in both directions and along chains [9].
 
 The tetrahedron's squared volume, its dihedral angles and its Regge action are defined from the
 edge lengths, and the Ponzano–Regge asymptotic formula for the 6j symbol is stated as a
-proposition {3} [12]. Its proof is not yet formalized. [TODO] A forward chain of 2-3 and 1-4 moves only enlarges the set of regularised amplitude values, so the complex obtained by a 3-2 or 4-1 move has a subset of the values [15]. If complexes related by a given relation have a common forward descendant under Pachner moves, every regularised amplitude of each is a regularised amplitude of one common complex [16]. For two complexes that do have a common forward descendant, every regularised amplitude of each is a regularised amplitude of that descendant, with no hypothesis [16]; that any two triangulations of one manifold have such a descendant is not proved here.
+proposition {3} [12]. Its proof is not yet formalized. [TODO] A forward chain of 2-3 and 1-4 moves only enlarges the set of regularised amplitude values, so the complex obtained by a 3-2 or 4-1 move has a subset of the values [15]. Along every chain of forward moves, from any gauge set and cut-off, the gauge-fixed amplitude itself is unchanged once the cut-offs of the new edges are chosen, and the cut-offs of the old edges are kept [19]. If complexes related by a given relation have a common forward descendant under Pachner moves, every regularised amplitude of each is a regularised amplitude of one common complex [16]. For two complexes that do have a common forward descendant, every regularised amplitude of each is a regularised amplitude of that descendant, with no hypothesis [16]; that any two triangulations of one manifold have such a descendant is not proved here.
 
-A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron is one 1-4 move, and at an interior triangle a 1-4 move followed by a 2-3 move [17]; at an edge the complex and its subdivision have a common forward descendant [18], while no edge subdivision is itself a forward descendant, since forward moves only add edges [17].
+A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron is one 1-4 move, and at an interior triangle a 1-4 move followed by a 2-3 move [17]; at an edge the complex and its subdivision have a common forward descendant [18], while no edge subdivision is itself a forward descendant, since forward moves only add edges [17]. The hypotheses on the star of the triangle or the edge hold at every triangle and every edge of a closed combinatorial 3-manifold [20].
 
 ## Lean References
 
@@ -69,6 +69,10 @@ A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron is o
 17. Lightlike/PonzanoRegge/TriangulationIndependence/StellarForward.lean - `PR.ofComplex3_move14_eq_starAt`,
     `PR.ForwardMoves.exists_starAt_triangle`, `PR.ForwardMoves.edges_subset`, `PR.not_forwardMoves_starAt_edge`
 18. Lightlike/PonzanoRegge/TriangulationIndependence/StellarEdge.lean - `PR.commonForward_starAt_edge`
+19. Lightlike/PonzanoRegge/TriangulationIndependence/ForwardChain.lean - `PR.amplitudeGF_forward_chain`,
+    `PR.reachGF_move23`, `PR.reachGF_move14`, `PR.ForwardMoves.reachGF`
+20. Lightlike/PonzanoRegge/TriangulationIndependence/StellarManifold.lean -
+    `PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold`, `PR.commonForward_starAt_edge_of_isCombManifold`, `PR.edgeData_of_isCombManifold`, `PR.isCombManifold_bdry4`
 
 ## References
 

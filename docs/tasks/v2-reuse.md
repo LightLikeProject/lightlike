@@ -28,9 +28,9 @@ licence (Tau Ceti: Apache 2.0), attribution and the maintainers' approval.
 - **Discovery:** web searches for other Lean projects on VOAs, modular and theta functions,
   Feynman graphs and Connes–Kreimer, BRST/BV, planar maps and random matrices, principal bundles
   and Chern–Simons, ODE stability, twistors; and the Lean Zulip archive.
-- **Not found:** "PhyslibARENA": no repository, nothing in the Physlib tree (the word occurs only
-  as prose in one API map) and nothing on the web. The maintainers have been asked for its
-  address.
+- **PhyslibARENA:** its address is https://physcode.org/arena/ (given by the maintainers, 2 Dec 2026). Its goals load by
+  JavaScript and there is no repository, so it was not searched here; it is to be checked by hand per milestone at
+  the v2.0 start. Nothing in the Physlib tree (the word occurs only as prose in one API map).
 - **Not checked:** the TauCetiRoadmap repository; the FLT project; whether a Tau Ceti file
   compiles on Mathlib v4.35.0.
 
@@ -162,9 +162,10 @@ licence (Tau Ceti: Apache 2.0), attribution and the maintainers' approval.
 
 ## 5. Dynamical systems: DS1–DS2
 
-- **DS1, partly.** `exists_norm_exp_smul_le_of_aeval_eq_zero` (exponential decay without symmetry)
-  and Tau Ceti `ExponentialDichotomy/Hyperbolic.lean` (400). No stability predicate; instability
-  absent. **Elsewhere:** a Lean ODE preprint, arXiv:2602.13247 (Picard–Lindelöf, Grönwall, integral
+- **DS1, partly, in Tau Ceti.** `exists_norm_exp_smul_le_of_aeval_eq_zero` (exponential decay
+  without symmetry; line 219, with a complex variant at line 159) is in Tau Ceti
+  `Analysis/ODE/ExponentialDichotomy/Hyperbolic.lean` (400 lines), not in this library. No stability
+  predicate; instability absent. **Elsewhere:** a Lean ODE preprint, arXiv:2602.13247 (Picard–Lindelöf, Grönwall, integral
   curves; from a search snippet).
 - **DS2, partly.** ω-limits: Mathlib `omegaLimit`, Tau Ceti `Dynamics/Flow/OmegaLimit.lean` (76);
   periodic orbits: Tau Ceti `Flow.ClosedOrbit` (`Dynamics/Flow/ClosedOrbit.lean`, 1158); Jordan

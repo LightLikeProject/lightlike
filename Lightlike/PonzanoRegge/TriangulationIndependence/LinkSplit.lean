@@ -81,16 +81,13 @@ lemma StackData.mem_stackAll {K : Complex3 V} {S : Finset (Finset V)} {g : Finse
     · exact ⟨.inl h1, K.card_eq s h1.1⟩
     · exact ⟨.inr ⟨t, ht, x, hx, rfl⟩, card_stackPiece (h.sub ht) (h.fresh t ht) hx⟩
 
-/-- Two complexes with the same tetrahedra are equal. -/
-lemma complex3_eq' {K L : Complex3 V} (h : ∀ t, t ∈ K.tets ↔ t ∈ L.tets) : K = L := by
-  cases K; cases L; congr; ext t; exact h t
 
 /-- **Stacking a set of tetrahedra is a chain of 1-4 moves.** -/
 theorem forwardMoves_stackAll {K : Complex3 V} {S : Finset (Finset V)} {g : Finset V → V}
     (h : StackData K S g) : ForwardMoves K (stackAll K S g) := by
   induction S using Finset.induction_on with
   | empty =>
-    have : stackAll K ∅ g = K := complex3_eq' fun s => by
+    have : stackAll K ∅ g = K := Lightlike.PR.complex3_eq fun s => by
       rw [(h.mono (empty_subset _)).mem_stackAll]
       simp
     rw [this]
@@ -116,7 +113,7 @@ theorem forwardMoves_stackAll {K : Complex3 V} {S : Finset (Finset V)} {g : Fins
           · exact hE (mem_biUnion.2 ⟨u, h.sub (mem_insert_of_mem hu), mem_of_mem_erase e⟩)
     suffices e : move14 (stackAll K S g) h14 = stackAll K (insert {A, B, C, D} S) g by
       rw [← e]; exact (ih hS).tail (.m14 h14)
-    refine complex3_eq' fun s => ?_
+    refine Lightlike.PR.complex3_eq fun s => ?_
     rw [h.mem_stackAll]
     simp only [move14, mem_union, mem_insert, mem_singleton, mem_erase, hS.mem_stackAll]
     have eA : insert E (({A, B, C, D} : Finset V).erase A) = {B, C, D, E} := by
@@ -623,7 +620,7 @@ theorem forwardStep_flip {Ed : Finset (Finset V)} {opp : Finset V → Finset V �
     rw [he_def]; ext w; simp only [mem_insert, mem_singleton]
     constructor <;> intro hw <;> rcases hw with hw | hw | hw | hw <;> simp [hw]
   have q3 : insert v (insert y ({a, b} : Finset V)) = ({y, v, a, b} : Finset V) := insert_comm v y _
-  refine complex3_eq' fun t => ?_
+  refine Lightlike.PR.complex3_eq fun t => ?_
   rw [h.mem_flipAll]
   simp only [move23, mem_union, mem_insert, mem_singleton, mem_erase, h0.mem_flipAll,
     flipRemoved, flipAdded, mem_image, he_def]
@@ -660,7 +657,7 @@ theorem forwardStep_flip {Ed : Finset (Finset V)} {opp : Finset V → Finset V �
 /-- With no edge flipped, `flipAll` is the stacked complex. -/
 lemma flipAll_empty (opp : Finset V → Finset V × Finset V) :
     flipAll K v g ∅ opp = stackAll K (starTets K v) g :=
-  complex3_eq' fun t => by
+  Lightlike.PR.complex3_eq fun t => by
     simp only [flipAll, mem_filter, biUnion_empty, sdiff_empty, union_empty]
     exact ⟨fun h1 => h1.1, fun h1 => ⟨h1, (stackAll K (starTets K v) g).card_eq t h1⟩⟩
 

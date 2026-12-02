@@ -122,9 +122,6 @@ theorem dirs_nonneg' (k : Fin 7) (i : Fin 3) : 0 ≤ dirs k i := by
 theorem dirs_le_one' (k : Fin 7) (i : Fin 3) : dirs k i ≤ 1 := by
   rw [← dirsN_cast]; exact_mod_cast dirsN_le k i
 
-theorem dirs_norm_le' (k : Fin 7) : ‖dirs k‖ ≤ 1 := by
-  refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => ?_
-  rw [Real.norm_eq_abs, abs_of_nonneg (dirs_nonneg' k i)]; exact dirs_le_one' k i
 
 /-- The box `[-1, 2]³`. -/
 def boxB : Set (Fin 3 → ℝ) := Set.pi Set.univ fun _ => Set.Icc (-1 : ℝ) 2
@@ -156,7 +153,7 @@ theorem hAt_close {hf : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ}
     rw [Set.uIoc_of_le zero_le_one] at ht
     have hdy : ‖ε • ((t - 1 / 2) • dirs k)‖ ≤ ε := by
       rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hε]
-      have hd : ‖dirs k‖ ≤ 1 := dirs_norm_le' k
+      have hd : ‖dirs k‖ ≤ 1 := Lightlike.Regge.Conv3.dirs_norm_le k
       have : |t - 1 / 2| ≤ 1 := by rw [abs_le]; constructor <;> linarith [ht.1, ht.2]
       calc ε * (|t - 1 / 2| * ‖dirs k‖) ≤ ε * (1 * 1) := by
             apply mul_le_mul_of_nonneg_left _ hε.le
