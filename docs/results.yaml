@@ -8763,3 +8763,14 @@
   review: kernel-checked
   note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. The comparison with Rosellen was made by another session (plan) at the cited location, not re-read for this entry; the source key and its verification are pending. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain."
   since: unreleased
+- id: LL-0686
+  title: "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Legendre/FenchelMoreau.lean
+  decls: [Lightlike.FieldTheory.fenchelMoreau_euclidean, Lightlike.FieldTheory.fenchelBiconj_eq_iff, Lightlike.FieldTheory.fenchelBiconj_eq, Lightlike.FieldTheory.fenchelBiconj_le, Lightlike.FieldTheory.fenchelConj_econvex', Lightlike.FieldTheory.fenchelConj_lowerSemicontinuous', Lightlike.FieldTheory.fenchelConj_half_sq, Lightlike.FieldTheory.fenchelBiconj_half_sq, Lightlike.FieldTheory.fenchelBiconj_ne_of_not_convex, Lightlike.FieldTheory.fenchelBiconj_ne_of_not_lsc]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Proved on every real normed space X, for f : X → EReal, with the conjugate on the dual X →L[ℝ] ℝ; ℝⁿ is the instance EuclideanSpace ℝ (Fin n) (fenchelMoreau_euclidean). Convexity of an extended-real function is convexity of its epigraph; proper means never ⊥ and not identically ⊤. For proper f, f** = f if and only if f is convex and lower semicontinuous (Clason, arXiv:1708.04180, §5.1, Theorem 5.1 (iii)). Trust checks: x²/2 on ℝ has conjugate (φ 1)²/2 and is its own biconjugate (the Gaussian W(J) = J²/2 gives Γ = φ²/2); a lower-semicontinuous non-convex function and the convex non-lower-semicontinuous indicator of (0, 1) differ from their biconjugates. Comparison with the source at a cited location pending."
+  since: unreleased
