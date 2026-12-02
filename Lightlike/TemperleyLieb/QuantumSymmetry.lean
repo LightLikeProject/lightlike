@@ -43,10 +43,13 @@ lemma siteOp_comm {s t : ℕ} (hst : s ≠ t) (M N : Bool → Bool → k) : site
     Function.update_of_ne hst.symm, e1]
   module
 
-/-- The matrices of `E`, `F`, `K`, `K⁻¹` on one bit. -/
+/-- The matrix of `E` on one bit: it sends the bit `0` to `1` and kills `1`. -/
 def matE : Bool → Bool → k := fun b c => if b = true ∧ c = false then 1 else 0
+/-- The matrix of `F` on one bit: it sends the bit `1` to `0` and kills `0`. -/
 def matF : Bool → Bool → k := fun b c => if b = false ∧ c = true then 1 else 0
+/-- The matrix of `K` on one bit: `q` on `1`, `q⁻¹` on `0`. -/
 def matK (q : kˣ) : Bool → Bool → k := fun b c => if b = c then (if b then (q : k) else ((q⁻¹ : kˣ) : k)) else 0
+/-- The matrix of `K⁻¹` on one bit: `q⁻¹` on `1`, `q` on `0`. -/
 def matKi (q : kˣ) : Bool → Bool → k := fun b c => if b = c then (if b then ((q⁻¹ : kˣ) : k) else (q : k)) else 0
 
 variable (q : kˣ)
