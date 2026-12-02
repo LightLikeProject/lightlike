@@ -1999,6 +1999,28 @@ milestones:
     issue: 14
   FT1:
     issue: 23
+    items:
+      - id: m1
+        kind: main
+        text: "The expansion of ∫ e^{−x²/2 − g x⁴/4!} dx, as a formal power series in g, equals the sum over Feynman graphs with symmetry factors"
+        decls: []
+        hint: "On main, order by order and for any homogeneous potential and covariance: Lightlike.FieldTheory.integral_homogPoly_pow_graphs (FieldTheory/Gaussian/FeynmanGraphs.lean, LL-0323); the formal series with the sign (−1)^m is the sum of these coefficients. Source: Borinsky, arXiv:1807.02046, Proposition 2.2.2 and Corollary 2.3.1"
+      - id: t1
+        kind: trust
+        text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two]
+      - id: t2
+        kind: trust
+        text: "A wrong symmetry factor is shown to fail"
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset]
+      - id: r1
+        kind: review
+        text: "The expansion and the symmetry factors match Borinsky, arXiv:1807.02046, Proposition 2.3.1 and Corollary 2.3.1"
+        review_evidence: null
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
   FT3:
     issue: 24
   FT5:
@@ -2043,6 +2065,25 @@ milestones:
     issue: 82
   TW1:
     issue: 83
+    items:
+      - id: m1
+        kind: main
+        text: "Points of complexified Minkowski space are lines in ℙ³ (the incidence relation µ^α̇ = x^{αα̇} λ_α), and two points are null separated iff their lines meet"
+        decls: []
+        hint: "On main: Lightlike.twistorLine (GR/ComplexMinkowski.lean) and Lightlike.twistorLine_inf_ne_bot_iff (LL-0242), with kleinEquiv (GR/TwistorKlein.lean). Source: Adamo, arXiv:1712.02196, eq. (1.23) and (1.26)–(1.28)"
+      - id: t1
+        kind: trust
+        text: "Timelike-separated points give skew lines"
+        decls: []
+        hint: "Not a separate lemma on main: a corollary of twistorLine_inf_ne_bot_iff once a timelike separation is shown to have qC ≠ 0"
+      - id: r1
+        kind: review
+        text: "The incidence relation and the null-separation criterion match Adamo, arXiv:1712.02196, eq. (1.23) and (1.26)–(1.28)"
+        review_evidence: null
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
   TW4:
     issue: 84
   OA4:

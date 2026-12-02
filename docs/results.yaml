@@ -4251,14 +4251,14 @@
   title: "The coefficient of λ² in the formal integral of the quartic potential λx⁴/4! is 35/384"
   area: FieldTheory
   file: Lightlike/FieldTheory/ZeroDim/FormalIntegral.lean
-  decls: [Lightlike.FieldTheory.formalIntegral_quartic_two]
+  decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset]
   status: proven
   tier: established
   source:
     refs:
       - {ref: borinsky-2018, location: "Abstract"}
   review: kernel-checked
-  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by an unnamed example in the same file (1/128 + 1/16 + 1/24 ≠ 35/384, the melon graph taken with 1/24 instead of 1/48). The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by formalIntegral_quartic_two_ne_wrong_sunset in the same file: with the melon graph weighted 1/24 instead of 1/48 the sum of the three graphs is not the ħ² coefficient, for every λ ≠ 0. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
   since: unreleased
 - id: LL-0320
   title: "The vacuum graphs of the quartic model with two vertices are exactly the figure-eights, the dumbbell and the melon graph, with automorphism groups of orders 128, 16 and 48, and the sum of the inverse orders is 35/384"
