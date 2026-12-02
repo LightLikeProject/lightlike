@@ -26,6 +26,17 @@ manifold, π is a principal G-bundle, and there is a unique symplectic form ω_r
 | compact G, free on µ⁻¹(0) | "a free proper action at a regular value" | The milestone's form (proper, not necessarily compact; regular value) is Marsden–Weinstein's original setting. It is more general than Theorem 23.1. A free action on µ⁻¹(0) makes 0 a regular value, so the regular-value hypothesis follows from freeness in the source. The statement names which form it proves; the compact case is a special case. |
 | existence of ω_red | uniqueness too | Uniqueness follows from π being a surjective submersion. |
 
+## 3a. A second open copy (compact case only), and the free proper case
+
+- *Lectures on Symplectic Geometry, Poisson Geometry, Deformation Quantization and Quantum Field Theory*,
+  arXiv:2012.14662, Theorem 2.9.14 ("Marsden–Weinstein [MW74]", read): for a compact Lie group G acting freely on µ⁻¹(0),
+  the orbit space M_red := µ⁻¹(0)/G is a manifold, π : µ⁻¹(0) → M_red is a principal G-bundle, and there is a symplectic
+  form ω_red with i*ω = π*ω_red.
+- This matches the statement above (Cannas da Silva, Theorem 23.1) word for word in content. It is compact G only.
+- **Still unread:** a statement for a free proper action of a non-compact group, the milestone's setting. Marsden–Weinstein
+  1974 (Rep. Math. Phys.) has no open copy found. One search found lecture notes that treat the proper case, but none was
+  read at a location. The comparison for the proper case stays pending. The compact case is a special case.
+
 ## 4. Conjecture check
 
 Not a conjecture: a published theorem (Cannas da Silva Theorem 23.1, read, for compact G; Marsden–Weinstein 1974

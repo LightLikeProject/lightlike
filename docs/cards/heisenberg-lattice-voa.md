@@ -29,6 +29,19 @@ with the Virasoro relations, and a grading by L₀ with finite-dimensional piece
 The choice of axioms (Jacobi identity or locality) and of the cocycle for V_L must be named in the docstring
 when the statement is written. No difference is known.
 
+## 3a. Open-copy statement (Dong), matches and differences
+
+- C. Dong, *Introduction to vertex operator algebras I*, arXiv:q-alg/9504017, §3 (read):
+  - Proposition 3.1: "The space M(1) = (M(1), Y, 1, ω) is a vertex operator algebra and M(1, λ) … is a complete list of
+    inequivalent irreducible module[s] for M(1)". This is the Heisenberg VOA of m1.
+  - Theorem 3.3: for an even positive definite lattice L, "1. (V(0), Y, 1, ω) is a simple vertex operator algebra (see [B1],
+    [FLM3])". Here V(0) = V_L is the lattice VOA of m2.
+- Matches m1 and m2 (the VOA axioms hold). Dong states them as results with references (Borcherds; Frenkel–Lepowsky–Meurman)
+  and does not reprove them.
+- Differs: Dong's statements are stronger. They add the classification of irreducible modules and rationality (Theorem 3.3
+  (2)–(3)), which CF3 does not ask for.
+- The comparison with Lepowsky–Li and Frenkel–Ben-Zvi (registered) stays pending.
+
 ## 4. Conjecture check
 
 Not a conjecture: textbook theorems. The comparison is pending until a source is read at its location.

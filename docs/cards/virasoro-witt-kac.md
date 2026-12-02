@@ -35,6 +35,18 @@ not read).
 | the Gram matrix in the basis L₋₂, L₋₁² | "the Kac determinant at levels 1 and 2 at least" | The determinant depends on the basis only through a nonzero constant; the statement fixes this basis. |
 | (m³ − m)/12 | the central term of Virasoro | The cocycle m/12 · δ is a coboundary; that is the milestone's trust check. |
 
+## 3a. Open-copy statement for universality (Rosellen), matches and differences
+
+- M. Rosellen, *A Course in Vertex Algebra*, arXiv:math/0607270, §2.1.5 "Virasoro Algebra", Lemma (read): "Let h be a trivial
+  Witt-module. (i) Any Chevalley-Eilenberg 2-cocycle ε : Λ² Witt → h is cohomologous to a cocycle of the form
+  ℓn ∧ ℓm ↦ cn δn+m for some cn ∈ h. (ii) … ε is a cocycle iff cn = n³a + nb for some a, b ∈ h. Moreover, ε is a coboundary
+  iff a = 0." Rosellen defines Vir as the universal central extension of Witt ("Witt is perfect").
+- Matches the universality claim: H²(Witt; K) is one-dimensional, spanned by the n³ cocycle, so every central extension by
+  K is a multiple of the Virasoro one. The proof is elementary (cocycle conditions at n = 0 and n = 1).
+- Differs: none in content. The Virasoro normalisation c/12 (n³ − n) differs from Rosellen's n³ a + n b by a coboundary
+  (the n b term), which is exactly part (ii).
+- The comparison with Schottenloher (registered) stays pending.
+
 ## 4. Conjecture check
 
 Not a conjecture: both claims are published theorems (the Kac determinant at level 2, Ginsparg (4.4b),
