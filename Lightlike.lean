@@ -1076,7 +1076,9 @@ import Lightlike.ODE.LocalFlow
 import Lightlike.ODE.Tests
 import Lightlike.ODE.StableManifold.Cutoff
 import Lightlike.ODE.StableManifold.Dichotomy
+import Lightlike.ODE.StableManifold.LocalUnstable
 import Lightlike.ODE.StableManifold.LPConverse
+import Lightlike.ODE.StableManifold.LPGraph
 import Lightlike.ODE.StableManifold.LPOperator
 import Lightlike.ODE.StableManifold.LPSolution
 import Lightlike.ODE.StableManifold.LyapunovPerron
