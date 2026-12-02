@@ -1084,6 +1084,7 @@ import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
 import Lightlike.ODE.LocalFlow
 import Lightlike.ODE.Tests
+import Lightlike.ODE.TestsStability
 import Lightlike.OperatorAlgebras.BoundedGroup
 import Lightlike.OperatorAlgebras.CARBogoliubov
 import Lightlike.OperatorAlgebras.CARFlip

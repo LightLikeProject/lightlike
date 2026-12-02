@@ -9223,3 +9223,17 @@
   review: kernel-checked
   note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. Source pending: the tadpole value is to be registered with Weinzierl, arXiv:hep-ph/0604068, at a location its record confirms; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
   since: unreleased
+- id: LL-0722
+  title: Trust checks of linearized stability, ẋ = −x stable and ẋ = x unstable, the centre outside both theorems, and a non-normal Jordan block stable
+  area: ODE
+  file: Lightlike/ODE/TestsStability.lean
+  decls: [Lightlike.ODE.neg_isAsymptoticallyStable, Lightlike.ODE.id_not_isLyapunovStable, Lightlike.ODE.centre_not_re_neg, Lightlike.ODE.centre_not_re_pos, Lightlike.ODE.jordan_symm_not_negDef, Lightlike.ODE.jordan_isAsymptoticallyStable]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+      - {ref: berglund-2001, location: "Corollary 2.2.11"}
+  review: kernel-checked
+  note: "The trust checks of the DS1 milestone, each through the main theorems. On ℝ: ẋ = −x is exponentially and asymptotically stable (neg_isAsymptoticallyStable, by isExponentiallyStable_of_re_neg) and ẋ = x is not Lyapunov stable (id_not_isLyapunovStable, by not_isLyapunovStable_of_re_pos). The centre ẋ = (−y, x) has the eigenvalue i of real part 0, so the hypothesis of the stability theorem fails (centre_not_re_neg), and no eigenvalue has positive real part, so that of the instability theorem fails too (centre_not_re_pos). The Jordan block A with rows (−1, 100) and (0, −1) has a symmetric part that is not negative definite (vᵀAv = 98 for v = (1, 1), jordan_symm_not_negDef), yet ẋ = Ax is exponentially and asymptotically stable (jordan_isAsymptoticallyStable), since −1 is its only eigenvalue."
+  since: unreleased
