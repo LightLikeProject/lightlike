@@ -5,7 +5,8 @@ import Lightlike.ODE.StableManifold.Splitting
 
 For a hyperbolic real matrix `A` there are complementary projections `P_s`, `P_u` commuting with `A` and constants
 `K, α > 0` with `‖e^{tA} P_s‖ ≤ K e^{−αt}` and `‖e^{−tA} P_u‖ ≤ K e^{−αt}` for all `t ≥ 0` (`exists_dichotomy`): the
-flow contracts the stable subspace forward in time and the unstable subspace backward in time.
+flow contracts the stable subspace forward in time and the unstable subspace backward in time. The projections are
+annihilated by polynomials in `A` whose complex roots lie in the left, resp. right, half-plane.
 -/
 
 namespace Lightlike.ODE
@@ -93,6 +94,8 @@ theorem norm_exp_mul_le {A' P : Matrix (Fin n) (Fin n) ℝ} (h : ∀ μ, IsCompl
 /-- **The exponential dichotomy of a hyperbolic matrix.** -/
 theorem exists_dichotomy {A : Matrix (Fin n) (Fin n) ℝ} (hA : IsHyperbolicMatrix A) :
     ∃ Ps Pu : Matrix (Fin n) (Fin n) ℝ, Ps + Pu = 1 ∧ Ps * Pu = 0 ∧ Pu * Ps = 0 ∧ Commute Ps A ∧ Commute Pu A ∧
+      (∃ qs qu : ℝ[X], aeval A qs * Ps = 0 ∧ (∀ z, IsCRoot qs z → z.re < 0) ∧ aeval A qu * Pu = 0 ∧
+        ∀ z, IsCRoot qu z → 0 < z.re) ∧
       ∃ K ≥ 0, ∃ α > 0, ∀ t : ℝ, 0 ≤ t →
         ‖exp (t • matCLM A) * matCLM Ps‖ ≤ K * Real.exp (-α * t) ∧
         ‖exp ((-t) • matCLM A) * matCLM Pu‖ ≤ K * Real.exp (-α * t) := by
@@ -123,7 +126,7 @@ theorem exists_dichotomy {A : Matrix (Fin n) (Fin n) ℝ} (hA : IsHyperbolicMatr
   have hc2 : Commute A2 Pu := (hcu.symm.neg_left.mul_left (Commute.refl Pu)).add_left (hcPuPs.symm.smul_left _)
   have hA2 : A2 * Pu = (-A) * Pu := by rw [add_mul, mul_assoc, hPu, smul_mul_assoc, h1, smul_zero, add_zero]
   obtain ⟨K2, hK2, α2, hα2, hb2⟩ := norm_exp_mul_le (P := Pu) he2
-  refine ⟨Ps, Pu, hsum, h1, h2, hcs, hcu, max K1 K2, le_max_of_le_left hK1, min α1 α2, lt_min hα1 hα2,
+  refine ⟨Ps, Pu, hsum, h1, h2, hcs, hcu, ⟨qs, qu, hqs, hrs, hqu, hru⟩, max K1 K2, le_max_of_le_left hK1, min α1 α2, lt_min hα1 hα2,
     fun t ht => ⟨?_, ?_⟩⟩
   · rw [exp_matCLM_mul_eq hPs hcs.symm hc1 hA1]
     refine (hb1 t ht).trans (mul_le_mul (le_max_left _ _) (Real.exp_le_exp.mpr ?_) (Real.exp_pos _).le
