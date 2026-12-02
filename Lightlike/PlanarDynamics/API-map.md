@@ -33,10 +33,13 @@ A linear centre (tr A = 0, det A > 0) has only periodic solutions and no limit c
 A bounded forward orbit approaches its ω-limit set: the distance from it to the ω-limit set tends to 0 [8]. An orbit
 of speed at most M that passes close enough to a point of a transversal crosses the transversal within a bounded time
 close to that point, and in a bounded time window an orbit crosses a slightly smaller transversal only finitely
-often [9]. These are steps of the Poincaré–Bendixson theorem.
+often [9]. Any three crossings of an orbit with a transversal are ordered weakly along it, so a transversal meets the ω-limit set
+of a bounded forward orbit in at most one point [10]. Through every point of an ω-limit set free of equilibria runs a
+periodic solution, and its orbit is the whole ω-limit set [11]. Together: the Poincaré–Bendixson theorem, a bounded
+forward orbit of a C¹ planar field whose ω-limit set contains no equilibrium has as ω-limit set the orbit of a
+non-constant periodic solution, and approaches it [12] {1}.
 
-The Poincaré–Bendixson theorem itself (a bounded forward orbit whose ω-limit set contains no equilibrium approaches
-a periodic orbit) and the limit cycle of the van der Pol oscillator are not yet formalized. [TODO]
+The limit cycle of the van der Pol oscillator is not yet formalized. [TODO]
 
 ## Lean References
 
@@ -58,6 +61,12 @@ a periodic orbit) and the limit cycle of the van der Pol oscillator are not yet 
 8. Lightlike/PlanarDynamics/OmegaApproach.lean - `PlanarDynamics.tendsto_infDist_omegaSet`
 9. Lightlike/PlanarDynamics/CrossingNear.lean - `PlanarDynamics.exists_crossing_near`,
    `PlanarDynamics.finite_crossings`
+10. Lightlike/PlanarDynamics/CrossingOrder.lean - `PlanarDynamics.crossings_between`,
+   `PlanarDynamics.omegaSet_inter_transversal_subsingleton`
+11. Lightlike/PlanarDynamics/OmegaPeriodic.lean - `PlanarDynamics.exists_periodic_through`,
+   `PlanarDynamics.omegaSet_eq_range`
+12. Lightlike/PlanarDynamics/PoincareBendixson.lean - `PlanarDynamics.poincare_bendixson`,
+   `PlanarDynamics.poincare_bendixson_rotation`
 
 ## References
 
