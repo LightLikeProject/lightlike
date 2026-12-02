@@ -2521,6 +2521,7 @@ import Lightlike.TuraevViro.KLContinuityRoot
 import Lightlike.TuraevViro.CraneYetterNet15jChannelRoot
 import Lightlike.TuraevViro.LadderCoefRoot
 import Lightlike.TuraevViro.LadderCoefTL
+import Lightlike.TuraevViro.CraneYetterNet15jClosedForm
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
