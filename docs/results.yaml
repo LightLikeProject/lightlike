@@ -9190,3 +9190,36 @@
   review: kernel-checked
   note: "FT2 p2. T = HahnSeries.truncLT 0 on LaurentSeries K; Rota–Baxter because the pole parts and the power series are both closed under products (RotaBaxterProj.ofSplit); T(z⁻¹) = z⁻¹ and T(1) = 0. Setting difference (3): formal Laurent series K((z)) at 0, T the pole part; the analytic statements of arXiv:hep-th/9912092 (γ₋ holomorphic on C₋, γ₋(∞) = 1, (50)) are not claimed. The ℚ-algebra structure used is Mathlib's coefficientwise HahnSeries.instAlgebra (a local instance; see the module docstring). Control: the projection of ℚ[X] onto ℚ·X is idempotent but not Rota–Baxter, and the counterterm leaves its image (projX_not_rotaBaxter, RootedTrees/BirkhoffTests.lean). No unproved hypothesis."
   since: unreleased
+- id: LL-0719
+  title: "The Euclidean one-loop master integral: for ν > 0, q ∈ ℝ^d and M > |q|², in every integer dimension 0 < d < 2ν, (k² + 2k·q + M)^{−ν} is integrable and ∫ dᵈk (k² + 2k·q + M)^{−ν} = π^{d/2} Γ(ν − d/2)/Γ(ν) · (M − |q|²)^{d/2 − ν}"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/OneLoop.lean
+  decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop, Lightlike.FieldTheory.DimReg.lintegral_oneLoop, Lightlike.FieldTheory.DimReg.schwinger_rpow_neg]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  since: unreleased
+- id: LL-0720
+  title: "The master formula continued in the dimension: F(D) = π^{D/2} Γ(ν − D/2)/Γ(ν) · a^{D/2 − ν} is meromorphic on ℂ, equals the master integral at its integer dimensions, and its poles are exactly the points D = 2ν + 2j, j ∈ ℕ, all simple"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/Continuation.lean
+  decls: [Lightlike.FieldTheory.DimReg.dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster, Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For ν > 0 and a = M − |q|² > 0. Simple poles as meromorphicOrderAt = −1; analytic at every other point. The continuation is through the Gamma function, not an axiomatic D-dimensional integral. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  since: unreleased
+- id: LL-0721
+  title: "The massive tadpole π^{d/2} Γ(1 − d/2) m^{d−2}: the case ν = 1, q = 0, M = m² of the master integral, with simple poles at d = 2, 4, 6, …; at d = 4 its dimensionally regularised finite part π² m² (γ − 1 + log π + log m²) differs from the hard-cutoff finite part π² m² log m²"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/Tadpole.lean
+  decls: [Lightlike.FieldTheory.DimReg.tadpole, Lightlike.FieldTheory.DimReg.integral_tadpole_eq, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole, Lightlike.FieldTheory.DimReg.analyticAt_tadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole_eq, Lightlike.FieldTheory.DimReg.tendsto_cutoffTadpole_finitePart, Lightlike.FieldTheory.DimReg.tendsto_tadpole_finitePart, Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. Source pending: the tadpole value is to be registered with Weinzierl, arXiv:hep-ph/0604068, at a location its record confirms; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
+  since: unreleased

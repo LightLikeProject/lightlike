@@ -3004,6 +3004,9 @@ import Lightlike.FieldTheory.RootedTrees.BirkhoffTests
 import Lightlike.FieldTheory.RootedTrees.MinimalSubtraction
 import Lightlike.FieldTheory.RootedTrees.SmallTrees
 import Lightlike.FieldTheory.RootedTrees.Tests
+import Lightlike.FieldTheory.DimReg.OneLoop
+import Lightlike.FieldTheory.DimReg.Continuation
+import Lightlike.FieldTheory.DimReg.Tadpole
 import Lightlike.GFT.Borel.Deriv
 import Lightlike.GFT.Borel.NormBound
 import Lightlike.GFT.Borel.Local
