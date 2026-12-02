@@ -1282,6 +1282,8 @@ import Lightlike.OperatorAlgebras.TestsVonNeumann
 import Lightlike.OperatorAlgebras.EntropyBell
 import Lightlike.OperatorAlgebras.WeylAlgebra
 import Lightlike.OperatorAlgebras.TestsWeylAlgebra
+import Lightlike.PlanarDynamics.CrossingArc
+import Lightlike.PlanarDynamics.LoopCircle
 import Lightlike.PlanarDynamics.OmegaLimit
 import Lightlike.PlanarDynamics.Transversal
 import Lightlike.QM.PageEntropy.PageValue
