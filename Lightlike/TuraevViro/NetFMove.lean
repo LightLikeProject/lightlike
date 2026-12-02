@@ -278,4 +278,91 @@ theorem closedVal_VW_UL_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ�
     (Y := fun θ => (UR (qE θ) a b c f h : Module.End ℂ (ModelSpace ℂ)))
     (c := fun θ => klCoef (qE θ) c b a f h e d * kapRec (qE θ) b c f) hTc hBc hX hY hcont hev
 
+omit [Field k] in
+/-- The first-bracketing tree vector is a Temperley–Lieb word, from the window `m` of the total to `m + 2(d + e)`. -/
+lemma isTLWord_UL {k : Type*} [Field k] (q : kˣ) {a b c e d m : ℕ} (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c)
+    (hdA : d ≤ a + b - 2 * e) (hm : a + b - 2 * e + c - 2 * d ≤ m) :
+    IsTLWord q m (m + 2 * d + 2 * e) (UL q a b c e d : Module.End k (ModelSpace k)) := by
+  have h2 := isTLWord_sh_Vop q (p := 0) (x := a + b - 2 * e) (y := c) (f := d) (m := m) hdA hdc (by omega)
+  have h1 := isTLWord_sh_Vop q (p := 0) (x := a) (y := b) (f := e) (m := m + 2 * d) hea heb (by omega)
+  rw [sh_zero_left] at h1 h2
+  exact h1.mul h2
+
+/-- **Completeness on the blocks `b, c` at the root**: the first-bracketing tree vector closed in a slot is the sum of
+its in-level channels on the blocks `b, c`. -/
+theorem closedVal_UL_complete_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {s t a b c e d : ℕ}
+    (hb : 1 ≤ b) (hc : 1 ≤ c) (he : e ≤ min a b) (hdm : d ≤ min (a + b - 2 * e) c)
+    (hab : qAdm r a b (a + b - 2 * e)) (hEc : qAdm r (a + b - 2 * e) c (a + b - 2 * e + c - 2 * d))
+    {T B : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hT : ∀ θ, IsTLWord (qE θ) (s + (a + b + c) + t) 0 (T θ))
+    (hB : ∀ θ, IsTLWord (qE θ) 0 (s + (a + b - 2 * e + c - 2 * d) + t) (B θ))
+    (hTc : ∀ w, EntryCont (s + (a + b + c) + t + w) w T θ₀)
+    (hBc : ∀ w, EntryCont w (s + (a + b - 2 * e + c - 2 * d) + t + w) B θ₀) :
+    closedVal (T θ₀ * sh s (UL (qE θ₀) a b c e d) * B θ₀) =
+      ∑ f ∈ (Finset.range (min b c + 1)).filter (fun f => b + c - f ≤ r - 2),
+        (kapRec (qE θ₀) b c f)⁻¹ *
+          closedVal (T θ₀ * sh s (sh a (Vop (qE θ₀) b c f * Wop (qE θ₀) b c f) * UL (qE θ₀) a b c e d) * B θ₀) := by
+  obtain ⟨hab1, hab2⟩ := hab
+  obtain ⟨hEc1, hEc2⟩ := hEc
+  unfold Lightlike.Pentagon.Tri at hab1 hEc1
+  have hea : e ≤ a := he.trans (min_le_left _ _)
+  have heb : e ≤ b := he.trans (min_le_right _ _)
+  have hdc : d ≤ c := hdm.trans (min_le_right _ _)
+  have hdA : d ≤ a + b - 2 * e := hdm.trans (min_le_left _ _)
+  have hbr : b ≤ r - 2 := by omega
+  have hcr : c ≤ r - 2 := by omega
+  have hd0 : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  set D := a + b - 2 * e + c - 2 * d with hD
+  -- step 1: insert the projector on the blocks `b, c`
+  have hUL := fun w => (entryCont_UL (m := D + t + w) (N := r - 1) θ₀ hea heb hdc hdA (by omega) (by omega)
+    (by omega) (by omega) (by omega) (by omega) hd0)
+  have hQ : EntryCont (a + b + c + t) (a + b + c + t)
+      (fun θ => sh a (Qab (qE θ) b c : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+    have := (entryCont_Qab (N := b + c + t) (a := b) (b := c) (by omega) θ₀
+      (fun j hj => hd0 j (by have := max_le hbr hcr; omega))).sh a
+    rw [show a + (b + c + t) = a + b + c + t by ring] at this
+    exact this
+  have hX : EntryCont (D + t) (a + b + c + t)
+      (fun θ => sh a (Qab (qE θ) b c : Module.End ℂ (ModelSpace ℂ)) * UL (qE θ) a b c e d) θ₀ :=
+    hQ.mul ((hUL 0).cast (by omega))
+  have hev : ∀ᶠ θ in nhdsWithin θ₀ {θ₀}ᶜ,
+      (sh a (Qab (qE θ) b c) * UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ)) =
+        (1 : ℂ) • UL (qE θ) a b c e d := by
+    clear hab1 hab2 hEc1 hEc2 hX hQ hUL hTc hBc hT hB
+    filter_upwards [eventually_generic θ₀ (2 * (a + b + c) + 8)] with θ hθ
+    obtain ⟨hdg, hq2g, hδg⟩ := hθ
+    rw [one_smul]
+    exact sh_Qab_mul_UL (qE θ) hδg (by omega) (fun j hj => hdg j (by omega)) (fun j h1 h2 => hq2g j h1 (by omega))
+      hea heb hdc hdA
+  have h1 := closedVal_slot_root_of_eventually (nT := a + b + c) (nB := D)
+    (X := fun θ => (sh a (Qab (qE θ) b c) * UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ)))
+    (Y := fun θ => (UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ))) (c := fun _ => (1 : ℂ))
+    (hTc 0) (hBc 0) hX ((hUL 0).cast (by omega)) continuousAt_const hev
+  rw [one_mul] at h1
+  rw [← h1]
+  -- step 2: the projector sits in the band `s + a`, under the remaining word `sh s UL · B`
+  have e1 : ∀ X : Module.End ℂ (ModelSpace ℂ), T θ₀ * sh s (sh a X * UL (qE θ₀) a b c e d) * B θ₀ =
+      T θ₀ * sh (s + a) X * (sh s (UL (qE θ₀) a b c e d) * B θ₀) := by
+    intro X; rw [sh_mul, sh_sh]; simp only [mul_assoc]
+  have hw : s + a + (b + c) + t = s + (a + b + c) + t := by ring
+  have hT' : ∀ θ, IsTLWord (qE θ) (s + a + (b + c) + t) 0 (T θ) := fun θ => by rw [hw]; exact hT θ
+  have hTc' : ∀ w, EntryCont (s + a + (b + c) + t + w) w T θ₀ := fun w => by rw [hw]; exact hTc w
+  have hB' : ∀ θ, IsTLWord (qE θ) 0 (s + a + (b + c) + t)
+      (sh s (UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ)) * B θ) := by
+    intro θ
+    have h2 := (isTLWord_UL (k := ℂ) (qE θ) (m := D + t) hea heb hdc hdA (by omega)).sh s
+    rw [show D + t + s = s + D + t by ring, show D + t + 2 * d + 2 * e + s = s + a + (b + c) + t by omega] at h2
+    exact h2.mul (hB θ)
+  have hBc' : ∀ w, EntryCont w (s + a + (b + c) + t + w)
+      (fun θ => sh s (UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ)) * B θ) θ₀ := by
+    intro w
+    have h2 := (hUL w).sh s
+    rw [show s + (D + t + w) = s + D + t + w by ring,
+      show s + (D + t + w + 2 * d + 2 * e) = s + a + (b + c) + t + w by omega] at h2
+    exact h2.mul (hBc w)
+  have hm := closedVal_mid_band_Qab_root hθ₀ hr (s := s + a) (t := t) hb hc hbr hcr hT' hB' hTc' hBc'
+  rw [e1, hm]
+  refine sum_congr rfl fun f _ => ?_
+  rw [e1]
+
 end Lightlike.TV
