@@ -832,6 +832,26 @@ theorem verma_det_gram_level_two [CharZero K] :
   rw [det_gram_level_two (vermaShap_isContravariant K c h) (vermaVac_isHighestWeight K c h), vermaShap_vac]
   ring
 
+/-- **The Kac determinant at level 1 of the Verma module**: `B(L₋₁ v, L₋₁ v) = 2h`. -/
+theorem verma_gram_level_one [CharZero K] :
+    vermaShap K c h ⁅virL K (-1), vermaVac K c h⁆ ⁅virL K (-1), vermaVac K c h⁆ = 2 * h := by
+  rw [gram_level_one (vermaShap_isContravariant K c h) (vermaVac_isHighestWeight K c h), vermaShap_vac, mul_one]
+
+/-- **Trust check, the Ising model `c = 1/2`**: the level-2 Kac determinant of `M(1/2, h)` vanishes exactly at
+`h ∈ {0, 1/16, 1/2}`, the weights of the Ising model. -/
+theorem verma_det_gram_level_two_ising [CharZero K] (h : K) :
+    Matrix.det !![vermaShap K (1 / 2) h ⁅virL K (-2), vermaVac K (1 / 2) h⁆ ⁅virL K (-2), vermaVac K (1 / 2) h⁆,
+      vermaShap K (1 / 2) h ⁅virL K (-2), vermaVac K (1 / 2) h⁆ ⁅virL K (-1), ⁅virL K (-1), vermaVac K (1 / 2) h⁆⁆;
+      vermaShap K (1 / 2) h ⁅virL K (-1), ⁅virL K (-1), vermaVac K (1 / 2) h⁆⁆ ⁅virL K (-2), vermaVac K (1 / 2) h⁆,
+      vermaShap K (1 / 2) h ⁅virL K (-1), ⁅virL K (-1), vermaVac K (1 / 2) h⁆⁆
+        ⁅virL K (-1), ⁅virL K (-1), vermaVac K (1 / 2) h⁆⁆] = 0 ↔
+      h = 0 ∨ h = 1 / 16 ∨ h = 1 / 2 := by
+  rw [verma_det_gram_level_two]
+  have e : 2 * (16 * h ^ 3 - 10 * h ^ 2 + 2 * h ^ 2 * (1 / 2) + h * (1 / 2)) =
+      32 * (h * ((h - 1 / 16) * (h - 1 / 2))) := by ring
+  rw [e, mul_eq_zero, mul_eq_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+  simp
+
 end verma
 
 end Lightlike.CFT

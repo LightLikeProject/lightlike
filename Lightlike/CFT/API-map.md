@@ -19,7 +19,8 @@ form, the Gram matrix at level 1 is `2h` and at level 2 it is `(4h + c/2, 6h; 6h
 The Verma module `M(c, h)` is built on the basis of ordered products `L_{-s₁} ⋯ L_{-s_k} v` (multisets of positive
 integers), the Virasoro relations are proved on every state, and its Shapovalov form is contravariant with
 `B(v, v) = 1`; so the level-2 Gram determinant of `M(c, h)` is `2(16h³ - 10h² + 2h²c + hc)` for every `c, h` in
-characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent [3] {1}. The Kac determinant at higher levels and
+characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent, and at level 1 it is `2h` [3] {1}. At
+`c = 1/2` the level-2 determinant vanishes exactly at the Ising weights `h ∈ {0, 1/16, 1/2}` [3]. The Kac determinant at higher levels and
 the universality of the Virasoro extension (the second cohomology of the Witt algebra is one-dimensional) are not
 covered yet. [TODO]
 
@@ -35,7 +36,8 @@ covered yet. [TODO]
 3. Lightlike/CFT/Verma.lean - `Lightlike.CFT.verma`, `Lightlike.CFT.rel_single`, `Lightlike.CFT.vL_comm`,
    `Lightlike.CFT.rho`, `Lightlike.CFT.vermaVac_isHighestWeight`, `Lightlike.CFT.shap_contra_single`,
    `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
-   `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`
+   `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`,
+   `Lightlike.CFT.verma_gram_level_one`, `Lightlike.CFT.verma_det_gram_level_two_ising`
 
 ## References
 
