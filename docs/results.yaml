@@ -8752,3 +8752,14 @@
   review: kernel-checked
   note: "The Verma module is built on its Poincaré–Birkhoff–Witt basis (multisets of positive parts), not as a quotient of the universal enveloping algebra (Mathlib has no PBW theorem); the Virasoro relations are proved on every basis state by induction on the degree. Field of characteristic zero for the determinant. The determinant is Ginsparg's (4.4b) (hep-th/9108028, p. 26), read at the cited location; the location is not yet machine-verified, hence source: pending. The recursion was checked numerically before the proof: 0 violations of the relations in 5445 checks up to degree 7, while a sign-flipped commutator fails 284 of 931."
   since: unreleased
+- id: LL-0685
+  title: "The second cohomology of the Witt algebra with trivial coefficients is one-dimensional: in characteristic zero every 2-cocycle is a unique multiple of the Virasoro cocycle (m³ − m)/12 · δ_{m+n,0} plus a coboundary"
+  area: CFT
+  file: Lightlike/CFT/WittCohomology.lean
+  decls: [Lightlike.CFT.witt_twoCocycle_eq, Lightlike.CFT.witt_twoCocycle_unique, Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.cv_diag, Lightlike.CFT.normalize_L0, Lightlike.CFT.symmDelta_not_twoCochain]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. The comparison with Rosellen was made by another session (plan) at the cited location, not re-read for this entry; the source key and its verification are pending. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain."
+  since: unreleased

@@ -20,9 +20,10 @@ The Verma module `M(c, h)` is built on the basis of ordered products `L_{-s₁} 
 integers), the Virasoro relations are proved on every state, and its Shapovalov form is contravariant with
 `B(v, v) = 1`; so the level-2 Gram determinant of `M(c, h)` is `2(16h³ - 10h² + 2h²c + hc)` for every `c, h` in
 characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent, and at level 1 it is `2h` [3] {1}. At
-`c = 1/2` the level-2 determinant vanishes exactly at the Ising weights `h ∈ {0, 1/16, 1/2}` [3]. The Kac determinant at higher levels and
-the universality of the Virasoro extension (the second cohomology of the Witt algebra is one-dimensional) are not
-covered yet. [TODO]
+`c = 1/2` the level-2 determinant vanishes exactly at the Ising weights `h ∈ {0, 1/16, 1/2}` [3]. In characteristic zero every 2-cocycle of the Witt
+algebra with trivial coefficients is a unique multiple of the Virasoro cocycle plus a coboundary, so the second
+cohomology is one-dimensional, spanned by the class of the Virasoro cocycle [4] {2}; a symmetric form
+such as `δ_{m+n,0}` is not even a 2-cochain [4]. The Kac determinant at higher levels is not covered yet. [TODO]
 
 ## Lean References
 
@@ -38,7 +39,11 @@ covered yet. [TODO]
    `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
    `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`,
    `Lightlike.CFT.verma_gram_level_one`, `Lightlike.CFT.verma_det_gram_level_two_ising`
+4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,
+   `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
+   `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`
 
 ## References
 
 1. P. Ginsparg, *Applied conformal field theory*, Les Houches lectures (1988), arXiv:hep-th/9108028.
+2. M. Rosellen, *A Course in Vertex Algebra*, arXiv:math/0607270, §2.1.5.
