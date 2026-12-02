@@ -156,4 +156,26 @@ theorem sh_VW_mul_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d f
   rw [mul_smul_comm]
   rfl
 
+/-- A slotted closed word with continuous entries has a continuous value. -/
+lemma continuousAt_closedVal_slot {s t nT nB : ℕ} {θ₀ : ℝ} {T B X : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hTc : EntryCont (s + nT + t) 0 T θ₀) (hBc : EntryCont 0 (s + nB + t) B θ₀)
+    (hX : EntryCont (nB + t) (nT + t) X θ₀) :
+    ContinuousAt (fun θ => closedVal (T θ * sh s (X θ) * B θ)) θ₀ := by
+  have hXs := (hX.sh s).cast (show s + (nT + t) = s + nT + t by omega)
+  have hBc' := hBc.cast (show s + nB + t = s + (nB + t) by omega)
+  exact ((hTc.mul hXs).mul hBc').continuousAt_closedVal
+
+/-- **From generic to the root**: a slotted identity `X = c · Y` near `θ₀`, with continuous entries and a continuous
+coefficient, holds for the closed values at `θ₀`. -/
+lemma closedVal_slot_root_of_eventually {s t nT nB : ℕ} {θ₀ : ℝ} {T B X Y : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    {c : ℝ → ℂ} (hTc : EntryCont (s + nT + t) 0 T θ₀) (hBc : EntryCont 0 (s + nB + t) B θ₀)
+    (hX : EntryCont (nB + t) (nT + t) X θ₀) (hY : EntryCont (nB + t) (nT + t) Y θ₀) (hc : ContinuousAt c θ₀)
+    (h : ∀ᶠ θ in nhdsWithin θ₀ {θ₀}ᶜ, X θ = c θ • Y θ) :
+    closedVal (T θ₀ * sh s (X θ₀) * B θ₀) = c θ₀ * closedVal (T θ₀ * sh s (Y θ₀) * B θ₀) := by
+  refine eq_of_eventually_ne (f := fun θ => closedVal (T θ * sh s (X θ) * B θ))
+    (g := fun θ => c θ * closedVal (T θ * sh s (Y θ) * B θ)) (continuousAt_closedVal_slot hTc hBc hX)
+    (hc.mul (continuousAt_closedVal_slot hTc hBc hY)) ?_
+  filter_upwards [h] with θ hθ
+  rw [hθ, sh_smul, mul_smul_comm, smul_mul_assoc, closedVal_smul]
+
 end Lightlike.TV
