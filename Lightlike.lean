@@ -1322,6 +1322,7 @@ import Lightlike.PlanarDynamics.LinearClassification
 import Lightlike.PlanarDynamics.LoopCircle
 import Lightlike.PlanarDynamics.OmegaApproach
 import Lightlike.PlanarDynamics.OmegaLimit
+import Lightlike.RandomGeometry.GaltonWatson.Extinction
 import Lightlike.RandomGeometry.GaltonWatson.Lagrange
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
