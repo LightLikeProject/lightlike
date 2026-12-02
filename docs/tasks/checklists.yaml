@@ -2786,7 +2786,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T (the minimal-subtraction projection on Laurent series), every character φ factors as φ = φ₋^{*−1} * φ₊ with φ₋ = −T(φ̄) recursively"
-        decls: []
+        decls: [Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition, Lightlike.FieldTheory.RootedTrees.minimalSubtractionRB, Lightlike.FieldTheory.RootedTrees.birkhoff_minimalSubtraction]
       - id: m1
         kind: main
         text: "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one"
