@@ -3343,6 +3343,7 @@ import Lightlike.Canonical.UniformHolonomyRefinement.Uniform
 import Lightlike.Cosmology.BianchiClassification.Bianchi
 import Lightlike.Cosmology.BianchiClassification.LieStructure
 import Lightlike.GFT.CatalanAsymptotics.CatalanAsymptotics
+import Lightlike.GFT.CatalanAsymptotics.PlaneTreeGeneratingFunction
 import Lightlike.Spacetime.EventHorizon.EventHorizon
 import Lightlike.OperatorAlgebras.BisognanoWichmannStandardSubspace.Parts
 import Lightlike.Cosmology.BoseIntegral.BoseIntegral
