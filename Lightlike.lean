@@ -1079,6 +1079,7 @@ import Lightlike.ODE.Gronwall
 import Lightlike.ODE.GlobalLipschitz
 import Lightlike.ODE.HigherVariational
 import Lightlike.ODE.InvolutiveFrame
+import Lightlike.ODE.LinearizedStability
 import Lightlike.ODE.LocalFlow
 import Lightlike.ODE.Tests
 import Lightlike.OperatorAlgebras.BoundedGroup
