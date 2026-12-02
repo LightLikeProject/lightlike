@@ -36,7 +36,7 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 
 **Missing.** The explicit error bound of the quartic expansion is not stated in the sources read: Borinsky treats the integral formally, and Skinner states the asymptotic expansion (2.28) in the sense of (2.20) {6}, which the bound implies [27]. The formal integral is compared with Borinsky's Definition 3.1.1 and eq. (3.1.8) {2}, the graphs with Borinsky §2.1 and §2.3 {2}, the exponential formula with Theorem 2.4.1 {2}, and Wick's theorem with Tubaro–Zanella's Theorem 2.19 {3}, the Feynman expansion with Polyak's eq. (18) {4} (labelled contractions of a polynomial potential) and Proposition 2.17 {4} (graphs with `1/|Aut Γ|` for a general polynomial potential, with the `1/k!` normalisation); the Gaussian densities and their normalisation with Rasmussen–Williams's eq. (A.4) {5} and Tubaro–Zanella's Definition 2.1 {3}, and the Gaussian integration by parts and the moment recursion with Tubaro–Zanella's Proposition 5.5, eq. (22), and its proof {3}. Nevanlinna's theorem, which turns [28] into the Borel summability of `Z` (Rivasseau–Wang, Theorem IV.1 with `k = 2`), is formalised [29] [30]: the Borel transform continues analytically to a strip, and `Z` is its Laplace transform on every disk `C_R`. Trust checks: the Borel sum is within `3√(2π) λ` of the zeroth-order term for every small real coupling, and coefficients of size `(q!)²` or more violate the hypotheses for every `K` and `ρ` [31]. The comparison with the sources is pending (not read at the cited theorem).
 
-Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate [33].
+Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate [33]. The Connes–Kreimer Hopf algebra of rooted forests over `ℚ`: rooted trees are planar trees up to reordering the children, forests are the monomials of the polynomial algebra on them, and grafting onto a new root is `B₊` [34] {8}. The coproduct is the algebra map with `Δ(t) = t ⊗ 1 + (id ⊗ B₊)Δ(B₋ t)` and satisfies the cocycle identity `Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ` [35] {8}; on a tree it is the sum over the admissible cuts of `P^C(t) ⊗ R^C(t)`, the empty and the total cut included [36] {8}. It is coassociative, and with the counit that vanishes on every tree the forests form a bialgebra [37] {8}; the antipode, `S(t) = −t − Σ_C S(P^C(t)) R^C(t)` over the proper admissible cuts, makes them a Hopf algebra [38] {8}. The recursion without the grafting is not coassociative [39]. For a Rota–Baxter projection `T` (`T ∘ T = T`, `T(xy) + T(x)T(y) = T(T(x)y + xT(y))`) every character `φ` with values in a commutative `ℚ`-algebra has the algebraic Birkhoff decomposition `φ = φ₋^{*−1} ⋆ φ₊`, with the counterterm character `φ₋ = −T(φ̄)` on the augmentation ideal, `φ₋` in the image of `T` and `φ₊` in the image of `1 − T` [40] {9}. Minimal subtraction, the pole part of a formal Laurent series, is such a projection, neither zero nor the identity [41] {9}; a projection that is idempotent but not Rota–Baxter breaks the decomposition [42].
 
 ## Lean References
 
@@ -105,6 +105,22 @@ Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is co
 32. Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean - `FieldTheory.gaussianSeries`, `FieldTheory.graphSeries`,
     `FieldTheory.gaussianSeries_eq_graphSeries`, `FieldTheory.quartic_expansion_eq_graphs`
 33. Lightlike/FieldTheory/Legendre/FenchelMoreau.lean - `FieldTheory.fenchelMoreau_euclidean`, `FieldTheory.fenchelBiconj_eq_iff`, `FieldTheory.fenchelBiconj_eq`, `FieldTheory.fenchelBiconj_le`, `FieldTheory.fenchelConj_econvex'`, `FieldTheory.fenchelConj_lowerSemicontinuous'`, `FieldTheory.fenchelConj_half_sq`, `FieldTheory.fenchelBiconj_half_sq`, `FieldTheory.fenchelBiconj_ne_of_not_convex`, `FieldTheory.fenchelBiconj_ne_of_not_lsc`
+34. Lightlike/FieldTheory/RootedTrees/Basic.lean - `FieldTheory.RootedTrees.RTree`, `FieldTheory.RootedTrees.Forests`,
+    `FieldTheory.RootedTrees.graftB`, `FieldTheory.RootedTrees.graftB_prod_X`
+35. Lightlike/FieldTheory/RootedTrees/Coproduct.lean - `FieldTheory.RootedTrees.comul`,
+    `FieldTheory.RootedTrees.comul_graftB`
+36. Lightlike/FieldTheory/RootedTrees/Cuts.lean - `FieldTheory.RootedTrees.cutsT`,
+    `FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts`
+37. Lightlike/FieldTheory/RootedTrees/Bialgebra.lean - `FieldTheory.RootedTrees.comul_coassoc`,
+    `FieldTheory.RootedTrees.counit`, `FieldTheory.RootedTrees.instBialgebraForests`
+38. Lightlike/FieldTheory/RootedTrees/Antipode.lean - `FieldTheory.RootedTrees.antipode`,
+    `FieldTheory.RootedTrees.antipode_X_mk_eq_cuts`, `FieldTheory.RootedTrees.instHopfAlgebraForests`
+39. Lightlike/FieldTheory/RootedTrees/Tests.lean - `FieldTheory.RootedTrees.wrongComul_not_coassoc`
+40. Lightlike/FieldTheory/RootedTrees/Birkhoff.lean - `FieldTheory.RootedTrees.RotaBaxterProj`,
+    `FieldTheory.RootedTrees.counterChar`, `FieldTheory.RootedTrees.renormChar`, `FieldTheory.RootedTrees.birkhoff_decomposition`
+41. Lightlike/FieldTheory/RootedTrees/MinimalSubtraction.lean - `FieldTheory.RootedTrees.minimalSubtractionRB`,
+    `FieldTheory.RootedTrees.minimalSubtraction_ne_zero`, `FieldTheory.RootedTrees.birkhoff_minimalSubtraction`
+42. Lightlike/FieldTheory/RootedTrees/BirkhoffTests.lean - `FieldTheory.RootedTrees.projX_not_rotaBaxter`
 
 ## References
 
@@ -115,3 +131,9 @@ Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is co
 5. C. E. Rasmussen, C. K. I. Williams, Gaussian Processes for Machine Learning, MIT Press (2006), Appendix A, §A.2, eq. (A.4), p. 200, and the sampling of `N(m, K)` as `m + L u` with `K = L Lᵀ`, p. 201.
 6. D. Skinner, Advanced Quantum Field Theory, lecture notes, University of Cambridge, Chapter 2, QFT in zero dimensions (www.damtp.cam.ac.uk/user/dbs26/AQFT/chap2.pdf), eq. (2.20), p. 17, and eqs. (2.26)-(2.28), pp. 19-20.
 7. V. Rivasseau, Z. Wang, Loop vertex expansion for Φ^{2k} theory in zero dimension, arXiv:1003.1037, Theorem III.2 (Nevanlinna–Le Roy) and eqs. (III-34)-(III-35), p. 9; eq. (III-38), p. 9; Theorem IV.1, p. 17.
+8. A. Connes, D. Kreimer, Hopf algebras, renormalization and noncommutative geometry, Commun. Math. Phys. 199 (1998)
+   203, arXiv:hep-th/9808042, §2, eqs. (44)–(51) (`B₋`, `B₊`, admissible cuts, the coproduct (48)–(50) and its cut
+   form (51)).
+9. A. Connes, D. Kreimer, Renormalization in quantum field theory and the Riemann–Hilbert problem I, Commun. Math.
+   Phys. 210 (2000) 249, arXiv:hep-th/9912092, eqs. (25)–(29), (32), (35) (the BPHZ recursion), (43)–(44) and (49) (the
+   convolution identity), (48) (`γ₋`, `γ₊`); D. Kreimer, arXiv:q-alg/9707029 (the counterterm as the antipode).

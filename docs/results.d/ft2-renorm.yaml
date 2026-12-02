@@ -1,0 +1,26 @@
+- id: LL-XXXX-d
+  title: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T on a commutative ℚ-algebra A, every character φ of the Connes–Kreimer Hopf algebra of rooted forests factors as φ = φ₋^{*−1} ⋆ φ₊, with the counterterm character φ₋ = −T(φ̄) and φ₊ = (1 − T)φ̄ on the augmentation ideal, φ₋ in T(A) and φ₊ in (1 − T)(A)"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Birkhoff.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
+  review: kernel-checked
+  note: "FT2 p2. A Rota–Baxter projection is T with T ∘ T = T and T(xy) + T(x)T(y) = T(T(x)y + xT(y)) (RotaBaxterProj); φ₋ (counterChar) is the character with φ₋(t) = −T(φ̄(t)) on trees, φ̄ the Bogoliubov preparation, φ̄(t) = φ(t) + Σ_C φ₋(P^C)φ(R^C) over the proper admissible cuts (prepMap_X_mk_eq_cuts); φ₊ = φ₋ ⋆ φ (renormChar); φ₋^{*−1} = φ₋ ∘ S, two-sided, in Mathlib's convolution monoid. The Rota–Baxter property enters through the closure of T(A) and (1 − T)(A) under products, which carries the recursion from trees to all forests of ker ε. Setting compared with Connes–Kreimer arXiv:hep-th/9912092 §III: (1) rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042, Kreimer arXiv:q-alg/9707029), not the Feynman-graph Hopf algebra, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U (24); (4) the plain coproduct with T in the target, as in arXiv:hep-th/9912092, not Kreimer's R-dependent coproduct (q-alg/9707029, (33)). No unproved hypothesis."
+  since: unreleased
+- id: LL-XXXX-e
+  title: "Minimal subtraction, the pole part of a formal Laurent series over a field of characteristic zero, is a Rota–Baxter projection that is neither zero nor the identity, and every character of the Connes–Kreimer Hopf algebra with values in Laurent series has its Birkhoff decomposition with pole-part counterterms and regular renormalized values"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/MinimalSubtraction.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.minimalSubtractionRB, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_zero, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_id, Lightlike.FieldTheory.RootedTrees.birkhoff_minimalSubtraction]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
+  review: kernel-checked
+  note: "FT2 p2. T = HahnSeries.truncLT 0 on LaurentSeries K; Rota–Baxter because the pole parts and the power series are both closed under products (RotaBaxterProj.ofSplit); T(z⁻¹) = z⁻¹ and T(1) = 0. Setting difference (3): formal Laurent series K((z)) at 0, T the pole part; the analytic statements of arXiv:hep-th/9912092 (γ₋ holomorphic on C₋, γ₋(∞) = 1, (50)) are not claimed. The ℚ-algebra structure used is Mathlib's coefficientwise HahnSeries.instAlgebra (a local instance; see the module docstring). Control: the projection of ℚ[X] onto ℚ·X is idempotent but not Rota–Baxter, and the counterterm leaves its image (projX_not_rotaBaxter, RootedTrees/BirkhoffTests.lean). No unproved hypothesis."
+  since: unreleased
