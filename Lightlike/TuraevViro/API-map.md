@@ -132,6 +132,13 @@ subdivision [83] [84]. Computed on the complex the move is performed on, the two
 state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4 invariant, over the colours
 {0, 1, 2}, is not evaluated.
 
+The state sum of a relabelled complex is a sum over the colourings of the original one, and an order-preserving
+relabelling keeps it [89]. Ordering independence for a fixed geometric orientation, on complexes in which every
+tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [90]. For that case the
+tetrahedra through the edge of the two values change basis; when the matrices of the two 4-simplices through each such
+tetrahedron are orthogonal, the change does not alter the sum [91]. The local identity of the vertex under the
+transposition is not yet formalized. [TODO]
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -248,6 +255,11 @@ state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4
     `TV.cy3_locJ_of_parity`
 87. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
 88. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
+89. Lightlike/TuraevViro/CraneYetterRelabel.lean - `TV.pushCol`, `TV.craneYetter_relabel_eq_sum`,
+    `TV.craneYetter_relabel_of_strictMonoOn`
+90. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
+    `TV.craneYetter_relabel_of_swaps`
+91. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 
 ## References
 

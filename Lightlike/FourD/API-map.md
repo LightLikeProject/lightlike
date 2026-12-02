@@ -15,6 +15,10 @@ counts `(5, 10, 10, 5, 1)` and Euler characteristic `1`, and the boundary of a 5
 counts `(6, 15, 20, 15, 6)` and Euler characteristic `2` [1]. A complex is closed exactly when it
 is a pseudo-manifold without boundary tetrahedra, the boundary tetrahedra through a triangle are
 even in number, and the boundary of a 5-simplex is closed [4]. It is coherently oriented [3].
+A map injective on the vertices relabels a complex, and the orientation of each 4-simplex is carried along with the sign
+of the permutation the map induces on its sorted vertices, so that it is the same geometric orientation; the result is
+again an orientation, the signs compose, and an adjacent transposition has sign −1 exactly on the simplices containing
+both values [5].
 
 The five Pachner moves of dimension four {1} are one operation, given by a pair of complementary
 faces of a 5-simplex [2]. Applying it twice gives back the complex [2], and it preserves the Euler
@@ -35,6 +39,8 @@ are not yet formalized. [TODO]
 4. Lightlike/FourD/Boundary.lean - `FourD.Complex4.isClosed4_iff`,
    `FourD.Complex4.even_card_bdryTets`, `FourD.Complex4.boundary_simplex_closed`,
    `FourD.Complex4.isClosed4_sphere`
+5. Lightlike/FourD/Relabel.lean - `FourD.Complex4.relabel`, `FourD.transport`, `FourD.tSign`,
+   `FourD.Complex4.IsOrientation.transport`, `FourD.tSign_comp`, `FourD.relabel_relabel`, `FourD.tSign_swap`
 
 ## References
 
