@@ -2878,6 +2878,10 @@ import Lightlike.TuraevViro.Star33Host3ReflQ
 import Lightlike.TuraevViro.Star33MidX3Q
 import Lightlike.TuraevViro.Star33MidX3QCont
 import Lightlike.TuraevViro.Star33GlueCut3Inv
+import Lightlike.TuraevViro.Star33Host1ReflQ
+import Lightlike.TuraevViro.Star33MidX1Q
+import Lightlike.TuraevViro.Star33MidX1QCont
+import Lightlike.TuraevViro.Star33GlueCut1Inv
 import Lightlike.TuraevViro.Star33Twist0124
 import Lightlike.TuraevViro.Star33Glued012
 import Lightlike.TuraevViro.Star33Flip0124
