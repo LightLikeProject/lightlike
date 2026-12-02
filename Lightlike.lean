@@ -2846,6 +2846,10 @@ import Lightlike.TuraevViro.Star33ChannelSum
 import Lightlike.TuraevViro.Star33Cut34InvFlip
 import Lightlike.TuraevViro.Star33Cut34InvFlipColours
 import Lightlike.TuraevViro.Star33After012Rev
+import Lightlike.TuraevViro.MidBandRectGen
+import Lightlike.TuraevViro.Star33GlueGen
+import Lightlike.TuraevViro.Star33GlueGen2
+import Lightlike.TuraevViro.Star33GlueGen3
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
