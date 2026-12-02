@@ -2430,6 +2430,7 @@ milestones:
     # conjecture: its done-when is not a published theorem (docs/tasks/milestones.md, Conjectures)
     issue: 436
   PL7d:
+    issue: 498
     # conjecture: its done-when is not a published theorem (docs/tasks/milestones.md, Conjectures).
     # Not scheduled, so no items; the draft checklist and the truth check are in docs/cards/pr-value-sets-pachner.md.
   GE16:
