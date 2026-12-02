@@ -1,0 +1,23 @@
+- id: LL-XXXX-a
+  title: Lyapunov, asymptotic and exponential stability of an equilibrium, and exponential implies asymptotic stability
+  area: ODE
+  file: Lightlike/ODE/LinearizedStability.lean
+  decls: [Lightlike.ODE.IsLyapunovStable, Lightlike.ODE.IsAsymptoticallyStable, Lightlike.ODE.IsExponentiallyStable, Lightlike.ODE.IsExponentiallyStable.isAsymptoticallyStable]
+  status: proven
+  tier: established
+  kind: supporting
+  source: pending
+  review: kernel-checked
+  note: "For ẋ = f(x) on a real normed space: Lyapunov stability quantifies over solutions on intervals [0, T] (starting within δ, they stay within ε); asymptotic stability adds that from every point near x₀ a solution on [0, ∞) exists and every such solution tends to x₀; exponential stability asks for the existence of solutions on [0, ∞) and ‖γ t − x₀‖ ≤ C e^{−αt} ‖γ 0 − x₀‖ for every solution on [0, T]. Exponential stability implies asymptotic stability (IsExponentiallyStable.isAsymptoticallyStable). Definitions for the linearized stability theorem; the comparison with the registered source is pending."
+  since: unreleased
+- id: LL-XXXX-b
+  title: For a real square matrix whose eigenvalues all have negative real part, ‖e^{tA}‖ ≤ C e^{−αt}, with no symmetry assumption
+  area: ODE
+  file: Lightlike/ODE/LinearizedStability.lean
+  decls: [Lightlike.ODE.norm_exp_le_of_re_neg, Lightlike.ODE.exists_norm_exp_smul_le, Lightlike.ODE.exists_genEigen_decomposition]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For A a real n × n matrix (acting on ℝⁿ with the sup norm, matCLM A) whose complex eigenvalues (IsComplexEigenvalue: eigenvalues of A acting on ℂⁿ) all have negative real part, there are C, α > 0 with ‖e^{tA}‖ ≤ C e^{−αt} for all t ≥ 0 (norm_exp_le_of_re_neg); A need not be symmetric or normal. Over ℂ: a linear map of a finite-dimensional space decomposes the space into generalized eigenspaces with bounded projections (exists_genEigen_decomposition), and ‖e^{tB}‖ ≤ C e^{βt} for t ≥ 0 when every eigenvalue has real part < β (exists_norm_exp_smul_le); on the generalized eigenspace of μ the exponential is e^{tμ} times a finite exponential series of a nilpotent map. The real exponential is the restriction of the complex one by uniqueness for linear equations. Piece of the linearized stability theorem; the comparison with the registered source is pending."
+  since: unreleased
