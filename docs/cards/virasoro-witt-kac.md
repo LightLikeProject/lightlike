@@ -4,8 +4,8 @@
 |---|---|
 | Result | not written yet: the milestone CF1 (v2.0); its checklist is to be written |
 | Files | to be chosen by the stream |
-| Source | P. Ginsparg, *Applied conformal field theory*, arXiv:hep-th/9108028, §3.3 and §4.2, eq. (4.4b); M. Schottenloher, *A Mathematical Introduction to Conformal Field Theory*, Springer (2008), chapter "The Virasoro Algebra" |
-| Card written | 2 Dec 2026, from the arXiv PDF of Ginsparg (text extracted; §4.2 read). Schottenloher was not read (no open copy): the comparison for universality is pending. No Lean statement exists yet; §2 is the intended form |
+| Source | P. Ginsparg, *Applied conformal field theory*, arXiv:hep-th/9108028, §3.3 and §4.2, eq. (4.4b); M. Schottenloher, *A Mathematical Introduction to Conformal Field Theory*, Springer (2008), chapter "The Virasoro Algebra"; M. Rosellen, *A Course in Vertex Algebra*, arXiv:math/0607270, §2.1.5, Lemma and Proposition (registered 2 Dec 2026, for universality) |
+| Card written | 2 Dec 2026, from the arXiv PDF of Ginsparg (text extracted; §4.2 read). Universality is compared with Rosellen §2.1.5 (read, section 3a). Schottenloher is still not read (no open copy). No Lean statement exists yet; §2 is the intended form |
 
 ## 1. The source, word for word
 
@@ -16,8 +16,8 @@ Ginsparg §4.2, the level-2 Gram matrix of a highest-weight state |h⟩ in the b
 
 The universality of the central extension is not stated in the part of Ginsparg read. It is the
 standard theorem that H²(Witt, ℂ) is one-dimensional, spanned by the cocycle (m³ − m)/12 · δ_{m+n,0},
-in Schottenloher's chapter cited above (PROXY: from the chapter title and the standard literature,
-not read).
+stated and proved in Rosellen §2.1.5 (Lemma and Proposition, read; section 3a). Schottenloher's chapter, also
+registered, is still not read.
 
 ## 2. The intended Lean statements
 
@@ -45,7 +45,8 @@ not read).
   K is a multiple of the Virasoro one. The proof is elementary (cocycle conditions at n = 0 and n = 1).
 - Differs: none in content. The Virasoro normalisation c/12 (n³ − n) differs from Rosellen's n³ a + n b by a coboundary
   (the n b term), which is exactly part (ii).
-- The comparison with Schottenloher (registered) stays pending.
+- The universality comparison is done against Rosellen, a registered source of CF1 m1 since 2 Dec 2026. The comparison with
+  Schottenloher (also registered) is not done: it is still unread.
 
 ## 3b. Open-copy statements for the normalisations (Ginsparg, Rosellen), matches and differences
 
@@ -61,4 +62,4 @@ not read).
 ## 4. Conjecture check
 
 Not a conjecture: both claims are published theorems (the Kac determinant at level 2, Ginsparg (4.4b),
-read; universality, Schottenloher's chapter, not read).
+read; universality, Rosellen §2.1.5, read; Schottenloher's chapter, not read).
