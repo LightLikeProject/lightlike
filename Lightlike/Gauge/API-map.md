@@ -40,6 +40,9 @@ the dual bivector density: its field equations under compactly supported variati
 The Chern–Simons density `ε^{μνρ} tr(A_μ ∂_ν A_ρ + (2/3) A_μ A_ν A_ρ)` on ℝ³ changes under a smooth gauge transformation
 `A ↦ g⁻¹Ag + g⁻¹∂g` by a total derivative and `−8π²` times the winding number density, at every point [14] {5}, from
 the algebra of the ε-contracted traces of matrix products [13]; in the abelian case the winding term vanishes [14].
+For a gauge field of compact support and a gauge transformation equal to 1 outside a compact set, the
+total derivative integrates to zero and the Chern–Simons action changes by `−8π²κN = −2πkN`, `N = ∫ w(g)` the winding
+number [15] {5}.
 
 ## Lean References
 
@@ -69,6 +72,8 @@ the algebra of the ε-contracted traces of matrix products [13]; in the abelian 
 14. Lightlike/Gauge/ChernSimons/Density.lean - `Gauge.ChernSimons.csDensity_gaugeTr`, `Gauge.ChernSimons.csDensity`,
     `Gauge.ChernSimons.chernSimons`, `Gauge.ChernSimons.gaugeTr`, `Gauge.ChernSimons.windingDensity`,
     `Gauge.ChernSimons.windingDensity_abelian`
+15. Lightlike/Gauge/ChernSimons/LargeGauge.lean - `Gauge.ChernSimons.chernSimons_gaugeTr`,
+    `Gauge.ChernSimons.chernSimons_gaugeTr_k`, `Gauge.ChernSimons.integral_dC_eq_zero`
 
 ## References
 
