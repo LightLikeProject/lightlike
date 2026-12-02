@@ -5,7 +5,8 @@
 This API collects results on autonomous ordinary differential equations on finite-dimensional real spaces that
 are used across the library. It defines the stability of an equilibrium and proves the exponential decay of the
 exponential of a real square matrix whose eigenvalues all have negative real part, the linear part of the
-linearized stability theorem.
+linearized stability theorem, and the theorem itself: an equilibrium of a C¹ field at which every eigenvalue of the
+derivative has negative real part is exponentially stable.
 
 ## Content (Alpha)
 
@@ -18,10 +19,19 @@ with bounded projections, and the exponential of the map grows at most like e^{�
 of the eigenvalues [1]. For a real square matrix whose complex eigenvalues all have negative real part,
 ‖e^{tA}‖ ≤ C e^{−αt} for t ≥ 0, with no symmetry assumption on A [1].
 
+Near an equilibrium a solution follows the linear flow: if f(x) is D(x − x₀) up to ε ‖x − x₀‖, the solution differs
+from x₀ + e^{tD}(x(0) − x₀) by at most ε ‖x(0) − x₀‖ t e^{(2‖D‖+1)t} while it stays near x₀ [2]. Hence the linearized
+stability theorem: for f : ℝⁿ → ℝⁿ of class C¹ with f(x₀) = 0, if every eigenvalue of Df(x₀) has negative real part,
+then x₀ is exponentially stable, and so asymptotically stable [2] {1}.
+
 ## Lean References
 
 1. Lightlike/ODE/LinearizedStability.lean - `ODE.IsLyapunovStable`, `ODE.IsAsymptoticallyStable`,
    `ODE.IsExponentiallyStable`, `ODE.IsExponentiallyStable.isAsymptoticallyStable`,
    `ODE.exists_genEigen_decomposition`, `ODE.exists_norm_exp_smul_le`, `ODE.norm_exp_le_of_re_neg`
+2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`
 
 ## References
+
+1. G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in Mathematics 140,
+   American Mathematical Society (2012).
