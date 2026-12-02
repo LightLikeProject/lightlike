@@ -29,6 +29,10 @@ real part at most σ₋ < σ₊ give a splitting that commutes with e^{tB}, on w
 at most like e^{at} for any b < σ₊ and a > σ₋ [3]. Hence linearized instability: if some eigenvalue of Df(x₀) has
 positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues are, imaginary ones included [3] {2}.
 
+Trust checks: ẋ = −x is asymptotically stable and ẋ = x is not; the centre ẋ = (−y, x) satisfies the hypothesis of
+neither theorem; the Jordan block [[−1, 100], [0, −1]], whose symmetric part is not negative definite, is
+asymptotically stable [4].
+
 ## Lean References
 
 1. Lightlike/ODE/LinearizedStability.lean - `ODE.IsLyapunovStable`, `ODE.IsAsymptoticallyStable`,
@@ -37,6 +41,9 @@ positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues 
 2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`
 3. Lightlike/ODE/Instability.lean - `ODE.exists_spectral_split`, `ODE.exists_spectral_gap`,
    `ODE.not_isLyapunovStable_of_re_pos`
+4. Lightlike/ODE/TestsStability.lean - `ODE.neg_isAsymptoticallyStable`, `ODE.id_not_isLyapunovStable`,
+   `ODE.centre_not_re_neg`, `ODE.centre_not_re_pos`, `ODE.jordan_symm_not_negDef`,
+   `ODE.jordan_isAsymptoticallyStable`
 
 ## References
 

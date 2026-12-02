@@ -51,3 +51,17 @@
   review: kernel-checked
   note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
+- id: LL-XXXX-e
+  title: Trust checks of linearized stability, ẋ = −x stable and ẋ = x unstable, the centre outside both theorems, and a non-normal Jordan block stable
+  area: ODE
+  file: Lightlike/ODE/TestsStability.lean
+  decls: [Lightlike.ODE.neg_isAsymptoticallyStable, Lightlike.ODE.id_not_isLyapunovStable, Lightlike.ODE.centre_not_re_neg, Lightlike.ODE.centre_not_re_pos, Lightlike.ODE.jordan_symm_not_negDef, Lightlike.ODE.jordan_isAsymptoticallyStable]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+      - {ref: berglund-2001, location: "Corollary 2.2.11"}
+  review: kernel-checked
+  note: "The trust checks of the DS1 milestone, each through the main theorems. On ℝ: ẋ = −x is exponentially and asymptotically stable (neg_isAsymptoticallyStable, by isExponentiallyStable_of_re_neg) and ẋ = x is not Lyapunov stable (id_not_isLyapunovStable, by not_isLyapunovStable_of_re_pos). The centre ẋ = (−y, x) has the eigenvalue i of real part 0, so the hypothesis of the stability theorem fails (centre_not_re_neg), and no eigenvalue has positive real part, so that of the instability theorem fails too (centre_not_re_pos). The Jordan block A = [[−1, 100], [0, −1]] has a symmetric part that is not negative definite (vᵀAv = 98 for v = (1, 1), jordan_symm_not_negDef), yet ẋ = Ax is exponentially and asymptotically stable (jordan_isAsymptoticallyStable), since −1 is its only eigenvalue."
+  since: unreleased
