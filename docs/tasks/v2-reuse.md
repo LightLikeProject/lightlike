@@ -211,8 +211,8 @@ Each of these was read at its location; none changes a done-when here.
   boundary conditions at infinity, up to the sign of the change. **GC5.** Matches Holst eqs. (1)–(4)
   ("the right theory … for all complex values of α").
 - Not read (books with no open copy, or unreachable): DMS (CF2, CF4), Lepowsky–Li and
-  Frenkel–Ben-Zvi (CF3), Perko (DS2), Hamilton (GC1), Anderson–Guionnet–Zeitouni (RN4),
-  Huggett–Tod (TW2). Their comparisons are pending in the review items.
+  Frenkel–Ben-Zvi (CF3), Perko (DS2), Hamilton (GC1), Huggett–Tod (TW2).
+  Anderson–Guionnet–Zeitouni (RN4) was read later, for its statement card, and matches. Their comparisons are pending in the review items.
 
 ## 8. Open pull requests searched
 
