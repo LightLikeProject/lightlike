@@ -89,6 +89,42 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 5 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/HexagonRoot.lean`, `TuraevViro/CraneYetterThree.lean`, `TuraevViro/CraneYetterBridge.lean`
 - **Notes:** Invariance under the 4D Pachner moves is not formalized (see the area API map).
 
+### Sphericality of the closed value for every Temperley–Lieb element
+
+- **Area:** TuraevViro
+- **Does:** The left closure of any element of the Temperley–Lieb algebra on n ≥ 1 strands equals its Markov trace (right closure), so an arc of a closed network can be taken over the point at infinity whatever operator it closes.
+- **Files:** `TuraevViro/GlobalJoinSpherical.lean`
+- **Key declarations:** `TV.closedVal_left_eq_mtr_of_mem`, `TV.closedVal_left_eq_mtr_reflect`, `TV.reflect_mem_and_sh`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces the projector form `TV.closedVal_left_eq_mtr` (which needs a Jones–Wenzl projector absorbing the operator) and the network-specific sphere moves such as `TV.closedVal_net15j_eq_rot`. Applies to every rotation of a band or arc over infinity in the Turaev–Viro and Crane–Yetter networks. The proof goes through the quantum group action of `TemperleyLieb/QuantumSymmetry.lean`.
+
+### Opening a network at a slot in any position
+
+- **Area:** TuraevViro
+- **Does:** `PassesAt n n' Z` (Z maps its first n strands to n' and passes the others), stable under products, shifts and added strands and true for cups, caps, vertices and bundle crossings; an operator at any position p of the output of a creation operator is moved to the left end by two zigzags, with no hypothesis on p beyond the width.
+- **Files:** `TuraevViro/GlobalJoinOpen.lean`
+- **Key declarations:** `TemperleyLieb.PassesAt`, `TemperleyLieb.sh_mul_eq_rotInv`, `TemperleyLieb.closedVal_sh_eq_rotInv`, `TemperleyLieb.passesAt_zero_iff`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces per-word creation lemmas such as `TV.isCreation_net15jRotBase` and per-slot openings of the lower half. Applies to cutting or gluing a network at any slot (the 3-3, 2-4 and 1-5 stars, 6j gluings). The upper half needs the dual rotation for annihilation operators, which is not formalized.
+
+### The 15j network with its five dumbbells as slots
+
+- **Area:** TuraevViro
+- **Does:** Writes the 15j network as one word with an operator in the slot of each tetrahedron (the dumbbells give back the network), and splits the word with any operator in the slot of any tetrahedron as A * sh p X * B by one argument for all five slots.
+- **Files:** `TuraevViro/GlobalJoinSlots.lean`
+- **Key declarations:** `TV.net15jD`, `TV.net15jDumb`, `TV.net15j_eq_net15jD`, `TV.net15jD_update`, `TV.slotPos`, `TV.slotLow`, `TV.slotUp`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces the per-slot host words `TV.net15jCut0`, `TV.net15jCut1`, `TV.net15jCut3` on the host side of a gluing. Applies to the host network of every gluing of 4-simplices along a tetrahedron, for every vertex ordering.
+
+### The local sum of a Pachner move from its star
+
+- **Area:** TuraevViro
+- **Does:** The local sum of a 4D Pachner move depends on the complex only through the faces containing σ; `cyStarLocal` defines it from σ and τ alone. On six ordered vertices, `star33Sum` is the local sum of the 3-3 star with a given core, oriented by the faces of the boundary of the 5-simplex.
+- **Files:** `TuraevViro/GlobalJoin.lean`
+- **Key declarations:** `TV.cyStarLocal`, `TV.cyLocal_eq_cyStarLocal`, `TV.star33Sum`, `TV.cyLocal_eq_star33Sum`, `TV.starFaces`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Turns the hypotheses of `TV.craneYetter_move_of_local` and its variants into statements about σ and τ only. Applies to the 3-3, 2-4 and 1-5 moves alike.
+
 ## TemperleyLieb
 
 ### The Temperley–Lieb algebra by generators and relations
@@ -155,6 +191,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `TemperleyLieb/Jones.lean`, `TemperleyLieb/Reduction.lean`, `TemperleyLieb/Gram.lean`, `TemperleyLieb/Slide.lean`
 - **Key declarations:** `TemperleyLieb.tlSub`, `TemperleyLieb.midSpan`, `TemperleyLieb.comm_tlSub`, `TemperleyLieb.gramMid`
 - **Used in:** 7 files in 1 area, 0 outside TemperleyLieb; e.g. `TemperleyLieb/GramVanish.lean`, `TemperleyLieb/Window.lean`, `TemperleyLieb/Iterated.lean`
+
+### Quantum group symmetry of the model and the two weighted traces
+
+- **Area:** TemperleyLieb
+- **Does:** The generators E, F, K, K⁻¹ of U_q(sl₂) acting on the first n positions of the model through the coproduct, with (q − q⁻¹)(EF − FE) = K − K⁻¹, commuting with every Temperley–Lieb element; hence K − K⁻¹ has trace zero against every Temperley–Lieb element on the window, and the weighted traces with inverse weights agree.
+- **Files:** `TemperleyLieb/QuantumSymmetry.lean`
+- **Key declarations:** `TemperleyLieb.qE`, `TemperleyLieb.qF`, `TemperleyLieb.qK`, `TemperleyLieb.qE_qF_comm`, `TemperleyLieb.mem_CSub_comm_qE_qF`, `TemperleyLieb.wTrace_qK_sub_qKi`, `TemperleyLieb.wtr_eq_sum_seqWtL`, `TemperleyLieb.siteOp`
+- **Used in:** 0 files in 0 areas, 0 outside TemperleyLieb
+- **Notes:** The model's link to `QuantumGroups/UqSl2Rep.lean` (which acts on the fundamental representation only). Applies to quantum traces, weight-space arguments and the sphericality of closed networks.
 
 ## SU2
 
