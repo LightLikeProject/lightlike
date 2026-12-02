@@ -2828,6 +2828,7 @@ import Lightlike.TuraevViro.Star33Host3Refl
 import Lightlike.TuraevViro.Star33MidX3
 import Lightlike.TuraevViro.Star33MidX3Cont
 import Lightlike.TuraevViro.Star33Twist0124
+import Lightlike.TuraevViro.Star33Flip0124
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
