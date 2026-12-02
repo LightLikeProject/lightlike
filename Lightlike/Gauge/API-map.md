@@ -42,7 +42,10 @@ The Chern–Simons density `ε^{μνρ} tr(A_μ ∂_ν A_ρ + (2/3) A_μ A_ν A_
 the algebra of the ε-contracted traces of matrix products [13]; in the abelian case the winding term vanishes [14].
 For a gauge field of compact support and a gauge transformation equal to 1 outside a compact set, the
 total derivative integrates to zero and the Chern–Simons action changes by `−8π²κN = −2πkN`, `N = ∫ w(g)` the winding
-number [15] {5}.
+number [15] {5}. The hedgehog `cos f + i sin f x̂·σ`, with `f` from `−π` at the
+origin to `0` outside a ball, satisfies these hypotheses and has winding number `1`; under it the action changes by
+exactly `−8π²κ` [16]. Hence `exp(i S_CS)` is invariant under it for every such field exactly
+when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes sign [17] {5}.
 
 ## Lean References
 
@@ -74,6 +77,12 @@ number [15] {5}.
     `Gauge.ChernSimons.windingDensity_abelian`
 15. Lightlike/Gauge/ChernSimons/LargeGauge.lean - `Gauge.ChernSimons.chernSimons_gaugeTr`,
     `Gauge.ChernSimons.chernSimons_gaugeTr_k`, `Gauge.ChernSimons.integral_dC_eq_zero`
+16. Lightlike/Gauge/ChernSimons/Hedgehog.lean - `Gauge.ChernSimons.integral_windingDensity_basicMap`,
+    `Gauge.ChernSimons.chernSimons_gaugeTr_basicMap`, `Gauge.ChernSimons.basicMap`,
+    `Gauge.ChernSimons.windingDensity_basicMap`, `Gauge.ChernSimons.basicMap_eq_one`, `Gauge.ChernSimons.trace_quatToMat`,
+    `Gauge.ChernSimons.integral_rsq_eq`
+17. Lightlike/Gauge/ChernSimons/LevelQuantization.lean - `Gauge.ChernSimons.exp_chernSimons_basicMap_iff`,
+    `Gauge.ChernSimons.exp_chernSimons_basicMap_wrong`, `Gauge.ChernSimons.not_quantised_wrong`
 
 ## References
 

@@ -1085,7 +1085,16 @@ import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
 import Lightlike.ODE.LocalFlow
 import Lightlike.ODE.Tests
+import Lightlike.ODE.StableManifold.Cutoff
 import Lightlike.ODE.StableManifold.Dichotomy
+import Lightlike.ODE.StableManifold.Hyperbolic
+import Lightlike.ODE.StableManifold.LocalStable
+import Lightlike.ODE.StableManifold.LocalUnstable
+import Lightlike.ODE.StableManifold.LPConverse
+import Lightlike.ODE.StableManifold.LPGraph
+import Lightlike.ODE.StableManifold.LPOperator
+import Lightlike.ODE.StableManifold.LPSolution
+import Lightlike.ODE.StableManifold.LyapunovPerron
 import Lightlike.ODE.StableManifold.SplitPoly
 import Lightlike.ODE.StableManifold.Splitting
 import Lightlike.ODE.TestsStability
@@ -2905,6 +2914,7 @@ import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
 import Lightlike.TemperleyLieb.WordTrace
 import Lightlike.TuraevViro.MidBandRoot
+import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TuraevViro.Star33Host3Refl
 import Lightlike.TuraevViro.Star33MidX3
@@ -3435,7 +3445,9 @@ import Lightlike.Gauge.AbelianHiggsBogomolny.Field
 import Lightlike.Gauge.AbelianHiggsBogomolny.Stokes
 import Lightlike.Gauge.ChernSimons.BF
 import Lightlike.Gauge.ChernSimons.Density
+import Lightlike.Gauge.ChernSimons.Hedgehog
 import Lightlike.Gauge.ChernSimons.LargeGauge
+import Lightlike.Gauge.ChernSimons.LevelQuantization
 import Lightlike.Gauge.ChernSimons.TraceForms
 import Lightlike.Canonical.UniformHolonomyRefinement.Uniform
 import Lightlike.Cosmology.BianchiClassification.Bianchi
