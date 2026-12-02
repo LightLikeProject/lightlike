@@ -9048,3 +9048,16 @@
   review: kernel-checked
   note: "GC1 t1. For a : E → (E →L[ℝ] ℝ) of class C¹ on a normed space, A = −i a (u1Conn), and Sg : ℝ² → E of class C² with Sg (x, 1) = Sg (0, y) = Sg (1, y) = Sg (0, 0) for x, y ∈ [0, 1], every transport U along the loop γ t = Sg (t, 0) satisfies U 1 = exp(i Φ), Φ = ∫₀¹∫₀¹ f(∂₁Sg, ∂₂Sg) with f(η, ξ) = ∂_η a(ξ) − ∂_ξ a(η) (fieldStrength); the flux is through the surface Sg, the loop's spanning surface. The proof: the abelian transport is exp(−∫ A(γ)γ') (IsPathTransport.eq_exp_of_primitive), and Green's theorem on the square (circulation_eq_flux, from Mathlib's divergence theorem on a box) turns the circulation into the integral of the curvature, which is −i f (curvature_u1Conn). Check: for the uniform field on the parallelogram Sg(s, t) = x + s a + t b' the flux is i b det(a, b'), the circulation that squareHolonomy_uniformField computes on the four legs (uniformField_circulation_eq_flux); for b = 1 on the unit square the flux is 1. Sign convention: uniformField b is A = −i a with the real potential a(y) = −(b/2) det(y, ·), whose field strength is −b dx₁ ∧ dx₂, so exp(i · flux) here is exp(−i b det(a, b')), the exp(−iΦ) of squareHolonomy_uniformField; the two forms differ only by the convention A = −i a between a U(1) connection and a real potential, not by a sign error. The loop is the bottom of a C² square map; a general spanning surface (a disc) is not treated. Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
   since: unreleased
+- id: LL-0708
+  title: The van der Pol oscillator has a limit cycle for every μ > 0
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/VanDerPol.lean
+  decls: [Lightlike.PlanarDynamics.vanDerPol_limit_cycle, Lightlike.PlanarDynamics.exists_vdpW_deriv_neg, Lightlike.PlanarDynamics.exists_norm_le_of_vdpW_le, Lightlike.PlanarDynamics.poincare_bendixson_fails_with_equilibrium]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For every μ > 0 the system ẋ = y, ẏ = μ (1 − x²) y − x has a limit cycle (vanDerPol_limit_cycle): a non-constant periodic solution η on the whole line and a forward solution γ with γ 0 not on the orbit of η and ω(γ) = range η, a limit cycle in the sense of a periodic orbit that is the ω-limit set of another trajectory. Proof by poincare_bendixson with two barriers: in Liénard coordinates u = x, v = y + μ (x³/3 − x), the function W = (u² + v²)/2 − μ⁻¹ v arctan u decreases along solutions wherever W > R (exists_vdpW_deriv_neg) and has bounded sublevel sets (exists_norm_le_of_vdpW_le); and x² + y² does not decrease while below 1, so ω(γ) avoids the origin, the only equilibrium. Trust control (poincare_bendixson_fails_with_equilibrium): for ẋ = −x the bounded orbit (e^(−t), 0) has ω-limit set {0}, an equilibrium, and no non-constant curve has range {0}, so the conclusion fails when the hypothesis does. Uniqueness of the limit cycle is not proved. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased

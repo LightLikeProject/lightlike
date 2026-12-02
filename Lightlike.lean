@@ -1318,6 +1318,7 @@ import Lightlike.PlanarDynamics.OmegaLimit
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
+import Lightlike.PlanarDynamics.VanDerPol
 import Lightlike.QM.PageEntropy.PageValue
 import Lightlike.QM.PageEntropy.Ensemble
 import Lightlike.QM.PageEntropy.Measurable
