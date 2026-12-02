@@ -2858,6 +2858,11 @@ import Lightlike.TuraevViro.Star33AfterCYUnfold
 import Lightlike.TuraevViro.Star33AfterCYTerms
 import Lightlike.TuraevViro.Star33AfterCYCore
 import Lightlike.TuraevViro.Star33AfterCY
+import Lightlike.TuraevViro.Star33Cut01Gen
+import Lightlike.TuraevViro.Star33Cut01Colours
+import Lightlike.TuraevViro.Star33BeforeCYLabels
+import Lightlike.TuraevViro.Star33BeforeCYTerms
+import Lightlike.TuraevViro.Star33BeforeCY
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
