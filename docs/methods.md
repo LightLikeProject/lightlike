@@ -215,9 +215,9 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** TemperleyLieb
 - **Does:** Defines the crossing and its inverse from the generators, proves the Kauffman skein relations and the twist eigenvalue of a vertex.
-- **Files:** `TemperleyLieb/Crossing.lean`, `TemperleyLieb/CrossingCup.lean`, `TemperleyLieb/BraidTrees.lean`, `TemperleyLieb/Naturality.lean`, `TemperleyLieb/Twist.lean`
-- **Key declarations:** `TemperleyLieb.cross`, `TemperleyLieb.crossInv`, `TemperleyLieb.cross_mul_crossInv`, `TemperleyLieb.twistEig`
-- **Used in:** 2 files in 1 area, 2 outside TemperleyLieb; e.g. `TuraevViro/QSixJHexLimit.lean`, `TuraevViro/QSixJGenericHex.lean`
+- **Files:** `TemperleyLieb/Crossing.lean`, `TemperleyLieb/CrossingCup.lean`, `TemperleyLieb/BraidTrees.lean`, `TemperleyLieb/Naturality.lean`, `TemperleyLieb/Twist.lean`, `TemperleyLieb/CrossingInverse.lean`, `TemperleyLieb/CrossingCapMoving.lean`
+- **Key declarations:** `TemperleyLieb.cross`, `TemperleyLieb.crossInv`, `TemperleyLieb.cross_mul_crossInv`, `TemperleyLieb.twistEig`, `TemperleyLieb.bundleX_inv_mul`, `TemperleyLieb.nestCap_bundleX_moving`
+- **Used in:** 34 files in 2 areas, 25 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15j.lean`, `TuraevViro/CraneYetterNet15jChannelRoot.lean`, `TuraevViro/CraneYetterNet15jLevel.lean`
 
 ### Jones conditional expectation and diagram reduction
 
@@ -240,9 +240,9 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** TemperleyLieb
 - **Does:** The value of a closed word (cups and caps in equal number) as the vacuum coefficient, the trace of a Jones–Wenzl projector and the theta net, and the weighted trace across windows with its cyclicity and the traces of the channel idempotents.
-- **Files:** `TemperleyLieb/Closed.lean`, `TemperleyLieb/WeightedTrace.lean`
-- **Key declarations:** `TemperleyLieb.closedVal`, `TemperleyLieb.closedVal_trace_jw`, `TemperleyLieb.closedVal_theta`, `TemperleyLieb.wtr_mul_swap`, `TemperleyLieb.mtr_Eop`
-- **Used in:** 38 files in 2 areas, 31 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterArcWord.lean`
+- **Files:** `TemperleyLieb/Closed.lean`, `TemperleyLieb/WeightedTrace.lean`, `TemperleyLieb/WordTrace.lean`
+- **Key declarations:** `TemperleyLieb.closedVal`, `TemperleyLieb.closedVal_trace_jw`, `TemperleyLieb.closedVal_theta`, `TemperleyLieb.wtr_mul_swap`, `TemperleyLieb.mtr_Eop`, `TemperleyLieb.mtr_mul_comm_word`
+- **Used in:** 51 files in 2 areas, 45 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterArcWord.lean`
 
 ### Moving generators in words: slides under rainbows, planar ordering and rotations
 
@@ -268,6 +268,30 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `TemperleyLieb/VertexBend.lean`
 - **Key declarations:** `TemperleyLieb.nestCap_mul_jwAt_slide`, `TemperleyLieb.nestCap_Vop_left`, `TemperleyLieb.nestCap_Vop_right`, `TemperleyLieb.jwAt_eq_sh`
 - **Used in:** 9 files in 2 areas, 5 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15jMarkov.lean`, `TuraevViro/CraneYetterNet15jPeel.lean`, `TuraevViro/CraneYetterNet15jPeelFifth.lean`
+
+### Mirror symmetry of the model and of the recoupling trees
+
+- **Area:** TemperleyLieb
+- **Does:** The reflection of the first N strands as an operator of the model, which maps each generator, cap, cup and Jones–Wenzl projector to its mirror image; on tree vectors it exchanges the two bracketings, so the recoupling matrices of (a, b, c) and (c, b, a) are inverse to each other.
+- **Files:** `TemperleyLieb/Mirror.lean`, `TemperleyLieb/MirrorTree.lean`
+- **Key declarations:** `TemperleyLieb.reflectOp`, `TemperleyLieb.jwAt_mirror`, `TemperleyLieb.reflect_capOp`, `TemperleyLieb.Fc_mirror_inv`
+- **Used in:** 9 files in 2 areas, 4 outside TemperleyLieb; e.g. `TuraevViro/GlobalJoinSpherical.lean`, `TuraevViro/HorizontalReflection.lean`, `TuraevViro/Star33Flip0124.lean`
+
+### Rungs of ladders on fused pairs of rails
+
+- **Area:** TemperleyLieb
+- **Does:** A rung joining two rails of a ladder, applied to the pair fused into one channel, is a combination of the vertices of the next pair with recoupling coefficients, and with a single channel when the total colour is fixed; variants for an empty rung or rail and the mirrored rung.
+- **Files:** `TemperleyLieb/RungRecoupling.lean`, `TemperleyLieb/RungRecouplingZero.lean`, `TemperleyLieb/RungRecouplingMirror.lean`
+- **Key declarations:** `TemperleyLieb.UL_eq_sum_UR`, `TemperleyLieb.rung_UL`, `TemperleyLieb.rung_UL_single`, `TemperleyLieb.rung_UL_single'`, `TemperleyLieb.rung_UR_single`
+- **Used in:** 3 files in 1 area, 3 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15jRungs.lean`, `TuraevViro/CraneYetterNet15jRungsMirror.lean`, `TuraevViro/CraneYetterNet15jZeroColour.lean`
+
+### The Hopf link on a band
+
+- **Area:** TemperleyLieb
+- **Does:** A loop of colour b around a band of colour m is a scalar on the band, (−1)^{m+b} [(m+1)(b+1)] / Δ_m times the projector, at generic q; this is the Hopf link that the ω-loops of the Crane–Yetter state sum kill.
+- **Files:** `TemperleyLieb/HopfLink.lean`
+- **Key declarations:** `TemperleyLieb.hopfOp`, `TemperleyLieb.hopfOp_eq`, `TemperleyLieb.hopf_sum`, `TemperleyLieb.hopfOp_eq_qb`
+- **Used in:** 1 file in 1 area, 1 outside TemperleyLieb; e.g. `TuraevViro/HopfLinkRoot.lean`
 
 ## SU2
 
