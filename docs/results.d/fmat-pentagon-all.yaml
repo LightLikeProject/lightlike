@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: "The pentagon equation of the F-matrices of U_q(sl₂) at q = e^{iπ/r}, with F^{abc}_d[e, f] = (−1)^((a+b+c+d)/2) √([e+1][f+1]) {a b e; c d f}_q, holds at every level r ≥ 2"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/FMatrixAll.lean
+  decls: [Lightlike.TV.fMat_pentagon_all]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: turaev-1994, location: "Chapter: Chapter VI. 6j-symbols|10.1515/9783110883275-007"}
+  review: kernel-checked
+  note: "fMat_pentagon_all: for every r ≥ 2 and all colours, F^{pcd}_e[g, l] F^{abl}_e[p, k] = Σ_{h < r − 1} F^{abc}_g[p, h] F^{ahd}_e[g, k] F^{bcd}_k[h, l], with no hypothesis. It is the conditional pentagon fMat_pentagon (LL-0356) applied to qBiedenharnElliott_all (LL-0592), the q-Biedenharn–Elliott identity at every level; the statement of fMat_pentagon is unchanged. Not proved: the hexagon of the F-matrices with the braiding at every level, the existence of the full modular tensor category, the F-matrices as the associator of a representation category of U_q(sl₂). The comparison with Turaev, Chapter VI, is pending."
+  since: unreleased
