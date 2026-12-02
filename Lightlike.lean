@@ -2464,6 +2464,7 @@ import Lightlike.Tests.TreeDependence
 import Lightlike.TuraevViro.FMatrix
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.CraneYetter
+import Lightlike.TuraevViro.CraneYetterVertexZero
 import Lightlike.TuraevViro.CraneYetterRootFour
 import Lightlike.TuraevViro.CraneYetterVertexFour
 import Lightlike.TuraevViro.CraneYetterVertexFourModel
