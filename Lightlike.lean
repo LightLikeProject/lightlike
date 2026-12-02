@@ -3298,3 +3298,5 @@ import Lightlike.CFT.KacDeterminant
 import Lightlike.CFT.Verma
 import Lightlike.CFT.WittCohomology
 import Lightlike.CFT.FreeBoson
+import Lightlike.CFT.VOA
+import Lightlike.CFT.VOAFields
