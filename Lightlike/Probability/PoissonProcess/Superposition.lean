@@ -13,8 +13,8 @@ their points. Then `superN ω B = ∑ⱼ Nⱼ(B)` (`superN_apply`), `superN` is 
 (`measurable_superN`), and its values on measurable sets lie in `ℕ ∪ {∞}` (`superN_mem_range`).
 
 This is the construction of Last–Penrose, *Lectures on the Poisson Process*, proof of Theorem 3.6, by superposition
-(the Tau Ceti project, `TauCeti/Probability/PointProcess/Poisson/Construction.lean`, builds the σ-finite case from a
-partition instead; nothing is taken from it).
+(the Tau Ceti project builds the σ-finite case from a partition instead, in its Poisson construction module;
+nothing is taken from it).
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
