@@ -3659,7 +3659,7 @@
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
-  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79)-(80), p. 14 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
+  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
   since: unreleased
 - id: LL-0274
   title: "The spherical Plancherel formula for SL(2,R) on smooth compactly supported functions of the hyperbolic distance, with the density ρ tanh(πρ)"
@@ -3672,7 +3672,7 @@
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
-  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79)-(80), p. 14 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
+  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
   since: unreleased
 - id: LL-0275
   title: "The principal series of SL(2,R), |cx+d|^{iν-1} on L²(R), is a unitary representation"
@@ -6839,6 +6839,8 @@
   tier: established
   source:
     refs:
+      - {ref: carroll-1997, location: "eq. (3.79)", check: "interchange"}
+      - {ref: carroll-1997, location: "eq. (3.80)", check: "cyclic"}
       - {ref: carroll-1997, location: "eq. (3.91)", check: "Ricci"}
   review: kernel-checked
   note: "For a locally smooth connection cov on a manifold modelled with corners on a finite-dimensional space and [IsManifold I 2 M]: if the torsion is zero, R(X,Y)Z + R(Y,Z)X + R(Z,X)Y = 0 (bianchi_first_provedW); if moreover cov is compatible with a non-degenerate metric g of any signature, g(R(X,Y)Z, W) = g(R(Z,W)X, Y) (riemannLowerAt_pair_symmW; the antisymmetries in each pair are riemannLowerAt_antisymm_lastW and curvatureAt_antisymm_leftW) and the Ricci tensor Ric(Y,Z) = tr(X ↦ R(X,Y)Z) is symmetric (ricciAt_symm_provedW). It is LL-0230 for any ModelWithCorners, with torsion freeness and metric compatibility as two hypotheses instead of IsLeviCivita, and with no Hausdorff hypothesis. Carroll states these in coordinates, eqs. (3.78)-(3.81) and (3.91) (verified locations in the registry: (3.79), (3.80), (3.91)); the statements here are the intrinsic ones (KIND representation). The comparison with Wald, General Relativity, Section 3.2, is pending: the book was not read at the cited location."
