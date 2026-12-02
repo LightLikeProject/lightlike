@@ -3344,6 +3344,7 @@ import Lightlike.Gauge.AbelianHiggsBogomolny.Field
 import Lightlike.Gauge.AbelianHiggsBogomolny.Stokes
 import Lightlike.Gauge.ChernSimons.BF
 import Lightlike.Gauge.ChernSimons.Density
+import Lightlike.Gauge.ChernSimons.Hedgehog
 import Lightlike.Gauge.ChernSimons.LargeGauge
 import Lightlike.Gauge.ChernSimons.TraceForms
 import Lightlike.Canonical.UniformHolonomyRefinement.Uniform
