@@ -142,6 +142,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `TV.Refl.eval_add`, `TV.Refl.eval_mul`, `TV.Refl.eval_neg`, `TV.Refl.eval_scale`
 - **Used in:** 10 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/Reflect/RacahAssemble.lean`, `TuraevViro/Reflect/RacahCert0.lean`, `TuraevViro/Reflect/RacahCert10.lean`
 
+### Gluing across slots with reversed legs: flip, mirror and crossing
+
+- **Area:** TuraevViro
+- **Does:** Glues a 4-simplex into a slot whose leg pairs are in the opposite order by the left-right flip of its band operator (`reflectOp` on both sides: the index reversal with the crossing type kept), which reverses the legs with no twist and no change of value; the Schur coefficient of the flipped operator is that of the operator with the legs exchanged, at a root of unity.
+- **Files:** `TuraevViro/Star33Flip0124.lean`, `TuraevViro/Star33Twist0124.lean`, `TemperleyLieb/TwistDual.lean`
+- **Key declarations:** `TemperleyLieb.IsTLWord.reflect`, `TV.mtr_reflect_conj`, `TV.mtr_flip_root`, `TV.closedVal_net15jCut4_glue_root_flip`, `TV.closedVal_net15jCut4_glue_root_midX3`, `TemperleyLieb.twist_Wop'`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Three operations, not to be confused. The flip (index reversal) reverses the leg order and keeps the closed value. The front-back mirror (all crossings inverted) conjugates the closed value at a root of unity and does NOT reverse the legs. A band crossing (`bundleX`) reverses the legs and multiplies each channel by the twist eigenvalues `λ_low^{±1} λ_up^{±1}`. For the Crane–Yetter convention a guest is mirrored iff its orientation differs from the host's and flipped iff its legs are reversed; the crossed glue `closedVal_net15jCut4_glue_root_midX3` is a true identity but carries the twist, so it is not the Crane–Yetter glue.
+
 ## TemperleyLieb
 
 ### The Temperley–Lieb algebra by generators and relations
