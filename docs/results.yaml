@@ -9120,3 +9120,14 @@
   review: kernel-checked
   note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
+- id: LL-0713
+  title: "One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/ZeroDim/OnePI.lean
+  decls: [Lightlike.FieldTheory.GraphAlg.IsOnePI, Lightlike.FieldTheory.GraphAlg.cutEdge, Lightlike.FieldTheory.GraphAlg.cutEdge_smul, Lightlike.FieldTheory.GraphAlg.isOnePI_smul, Lightlike.FieldTheory.GraphAlg.melon_isOnePI, Lightlike.FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
+  since: unreleased

@@ -40,6 +40,8 @@ Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is co
 
 The formal Legendre transform of a generating function W(J) with no one-point function and an invertible propagator: Γ(φ) = J(φ)φ − W(J(φ)) with Γ′ = J and Γ″(0) W″(0) = 1 [34].
 
+One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class [35].
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -108,6 +110,7 @@ The formal Legendre transform of a generating function W(J) with no one-point fu
     `FieldTheory.gaussianSeries_eq_graphSeries`, `FieldTheory.quartic_expansion_eq_graphs`
 33. Lightlike/FieldTheory/Legendre/FenchelMoreau.lean - `FieldTheory.fenchelMoreau_euclidean`, `FieldTheory.fenchelBiconj_eq_iff`, `FieldTheory.fenchelBiconj_eq`, `FieldTheory.fenchelBiconj_le`, `FieldTheory.fenchelConj_econvex'`, `FieldTheory.fenchelConj_lowerSemicontinuous'`, `FieldTheory.fenchelConj_half_sq`, `FieldTheory.fenchelBiconj_half_sq`, `FieldTheory.fenchelBiconj_ne_of_not_convex`, `FieldTheory.fenchelBiconj_ne_of_not_lsc`
 34. Lightlike/FieldTheory/Legendre/FormalLegendre.lean - `FieldTheory.legendre`, `FieldTheory.legendreSource`, `FieldTheory.legendreSource_spec`, `FieldTheory.legendreSource_unique`, `FieldTheory.derivative_legendre`, `FieldTheory.constantCoeff_legendre`, `FieldTheory.legendre_propagator`, `FieldTheory.legendre_quartic`, `FieldTheory.legendre_quartic_vertices`
+35. Lightlike/FieldTheory/ZeroDim/OnePI.lean - `FieldTheory.GraphAlg.IsOnePI`, `FieldTheory.GraphAlg.cutEdge`, `FieldTheory.GraphAlg.cutEdge_smul`, `FieldTheory.GraphAlg.isOnePI_smul`, `FieldTheory.GraphAlg.melon_isOnePI`, `FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI`
 
 ## References
 
