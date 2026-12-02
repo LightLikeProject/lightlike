@@ -92,3 +92,16 @@
   review: kernel-checked
   note: "Lebesgue measure on ℝ is σ-finite and infinite; the existence theorem gives a Poisson process with this intensity, whose count of [0, 1] has mean and variance 1 (lebesgue_count_unit), and for which, given N([0, 1]) = n, the points in [0, 1] are n independent uniform points (lebesgue_cond_unit). The hypotheses of the main theorems are therefore satisfiable."
   since: unreleased
+- id: LL-XXXX-h
+  title: "A binomial process has dependent counts on disjoint sets, so it is not a Poisson process"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Binomial.lean
+  decls: [Lightlike.Probability.not_indepFun_binomialMeasure, Lightlike.Probability.not_isPoissonProcess_binomialMeasure]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For a probability measure ν, n ≥ 1 and disjoint measurable A, B with ν(A), ν(B) > 0, the counts of the binomial process binomialMeasure n x = ∑_{i<n} δ_{x i} (n i.i.d. points with law ν, under sample ν) in A and B are not independent (not_indepFun_binomialMeasure; their covariance is −n ν(A) ν(B), not_indepCount_sample), so the binomial process is not a Poisson process for any intensity (not_isPoissonProcess_binomialMeasure). The RN1 trust check t2 in the language of random measures. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased

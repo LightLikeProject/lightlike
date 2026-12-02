@@ -24,6 +24,9 @@ N(B) = n for 0 < λ(B) < ∞, the restriction to B has the law of n independent 
 λ(· ∩ B)/λ(B) [5] {1}. The count of a set of finite intensity has mean and variance λ(B) [6]. A Poisson process with
 Lebesgue intensity on ℝ exists and satisfies these statements [7].
 
+A binomial process (a fixed number of independent points) has dependent counts on disjoint sets of positive
+measure, so it is not a Poisson process for any intensity [8].
+
 The finite-intensity process itself, and the dependence of the counts of a fixed number of independent points, are in
 `Lightlike/CausalSets/PoissonProcessCounts/`.
 
@@ -43,6 +46,8 @@ The finite-intensity process itself, and the dependence of the counts of a fixed
    `Probability.IsPoissonProcess.variance_count`
 7. Lightlike/Probability/PoissonProcess/Tests.lean - `Probability.lebesgue_count_unit`,
    `Probability.lebesgue_cond_unit`
+8. Lightlike/Probability/PoissonProcess/Binomial.lean - `Probability.not_indepFun_binomialMeasure`,
+   `Probability.not_isPoissonProcess_binomialMeasure`
 
 ## References
 
