@@ -8671,3 +8671,25 @@
   review: kernel-checked
   note: "On a four-dimensional Lorentzian vector space (signature −+++) with the stress-energy T = dφ ⊗ dφ − (½ g⁻¹(dφ, dφ) + V) g of a scalar field at a point (scalarT, Lightlike/Spacetime/EnergyConditions.lean): ¬ WeakEC g T ↔ V + |tr_g(dφ ⊗ dφ)|/2 < 0 (scalar_violates_weak_iff). Necessity: T(v, v) ≥ −g(v, v)(V + ½|X|) for timelike v, X = g⁻¹(dφ, dφ), from the reverse Cauchy–Schwarz inequality (rev_cs). Sufficiency: explicit timelike v with T(v, v) < 0, along the dual of dφ (dφ timelike), with dφ(v) = 0 (dφ spacelike), and near the null direction of dφ (dφ null and nonzero: the infimum V is approached, not attained). This is the general form of the trust check scalar_negative_potential_violates_weak (LL-0180, the case dφ = 0, recovered as scalar_zero_violates_weak_iff). The weak energy condition is Carroll's (4.72), arXiv:gr-qc/9712019, p. 117 (read); the criterion itself is a derivation, not stated in the source."
   since: unreleased
+- id: LL-0678
+  title: "The Witt algebra: the free module on Lₙ, n ∈ ℤ, with ⁅Lₘ, Lₙ⁆ = (m − n)Lₘ₊ₙ, is a Lie algebra over any commutative ring"
+  area: CFT
+  file: Lightlike/CFT/Virasoro.lean
+  decls: [Lightlike.CFT.witt, Lightlike.CFT.lie_wittL]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Defined on ℤ →₀ R by its structure constants (antisymmetry and the Jacobi identity checked on the basis), not as the derivations of the Laurent polynomials. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-0679
+  title: "The Virasoro algebra as the central extension of the Witt algebra by the 2-cocycle (m³ − m)/12 · δ_{m+n,0}: ⁅Lₘ, Lₙ⁆ = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} C with C central; the cocycle is not a coboundary, while m · δ_{m+n,0} is one"
+  area: CFT
+  file: Lightlike/CFT/Virasoro.lean
+  decls: [Lightlike.CFT.virasoroCocycle, Lightlike.CFT.virasoro, Lightlike.CFT.lie_virL, Lightlike.CFT.lie_virC, Lightlike.CFT.virasoroCocycle_not_coboundary, Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.quintic_not_cocycle]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field; the factor 1/12 is Lean's junk value 0 in characteristic 2 or 3, and the two coboundary statements assume characteristic zero. The extension is Mathlib's LieAlgebra.ofTwoCocycle with the trivial module K. Universality (H² of the Witt algebra is one-dimensional) is not part of this entry. Comparison pending: the normalisation (m³ − m)/12 is Ginsparg's (hep-th/9108028), but the equation was not read at its cited location for this entry."
+  since: unreleased
