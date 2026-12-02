@@ -28,6 +28,20 @@ decreases as n^{−3/2} provided σ² < ∞".
 convention Z_n ∼ μⁿ n^{γ−2}; the statement must fix the convention. This is ASSUMPTION about the milestone's intent,
 and the review item checks it.
 
+## 3a. Open-copy statements for m1 (Flajolet–Sedgewick, Janson), matches and differences
+
+- P. Flajolet, R. Sedgewick, *Analytic Combinatorics* (the authors' free PDF), "An invitation to analytic combinatorics", p. 7
+  (read): the Catalan generating function "C(z) := Σ_{n≥0} C_n z^n satisfies … C(z) = 1 + zC(z)²", so
+  "C(z) = (1 − √(1 − 4z))/(2z)"; Figure 0.4 and the text after it: C has "a square-root singularity at z = 1/4", with
+  C_n ∼ 4ⁿ/√(πn³).
+- Janson, arXiv:1112.0510, Remark 2.2 and (2.1) (read): the number of ordered rooted trees with n nodes is the Catalan number
+  C_{n−1} = (2n − 2)!/(n!(n − 1)!).
+- Matches m1: singularity at z = 1/4 of square-root type, and the count ∼ 4ⁿ n^{−3/2}/√π.
+- Differs in the indexing: Flajolet–Sedgewick's C(z) counts by edges (C = 1 + zC², C(z) = (1 − √(1 − 4z))/(2z)); §2 above writes
+  T = z/(1 − T), T(z) = (1 − √(1 − 4z))/2, which counts by vertices; the two are T = zC. The RN3 checklist item m1 uses the
+  edge form, T = 1 + zT², as Flajolet–Sedgewick do. Same singularity, same asymptotics up to the shift n ↦ n + 1.
+- m2 (Janson, Theorem 17.11) is not compared here.
+
 ## 4. Conjecture check
 
 Not a conjecture: Janson, Theorem 17.11, read (Otter; Meir–Moon; Kolchin; Drmota).

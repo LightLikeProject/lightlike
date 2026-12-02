@@ -42,6 +42,20 @@ when the statement is written. No difference is known.
   (2)–(3)), which CF3 does not ask for.
 - The comparison with Lepowsky–Li and Frenkel–Ben-Zvi (registered) stays pending.
 
+## 3b. Open-copy statements for the axioms and the modes (Dong §2, Tong), matches and differences
+
+- Dong, arXiv:q-alg/9504017, §2, the definition (2.4)–(2.9) (read): V = ⊕_{n∈ℤ} V_n "such that dim V_n < ∞ for all n ∈ ℤ and
+  V_n = 0 if n is sufficiently small"; Y : V → (End V)[[z, z⁻¹]], v ↦ Σ v_n z^{−n−1} (2.4); u_n v = 0 for n sufficiently large
+  (2.5); Y(1, z) = 1 (2.6); Y(v, z)1 ∈ V[[z]] with limit v (2.7); the Jacobi identity (2.8); and "[L(m), L(n)] = (m − n)L(m + n)
+  + (1/12)(m³ − m)δ_{m+n,0}(rank V)" (2.9) with L(n) = ω_{n+1}.
+- D. Tong, *Lectures on String Theory*, arXiv:0908.0333, §4.6.2 (read): the free-boson modes satisfy "[α_m, α_n] = m δ_{m+n,0}",
+  and the Fock space is built by the α_{−m}, m > 0.
+- Matches p1's axiom list (vacuum, creation, the Virasoro relation, a grading with finite-dimensional pieces bounded below)
+  and m1's Heisenberg modes and central charge 1.
+- Differs: Dong states the Jacobi identity (2.8); §2 lists "locality or the Jacobi identity". With the other axioms the two
+  are equivalent (a standard theorem, not read here), so the choice must be named, and Dong's form is the one read. Dong's
+  central charge is written as rank V (2.9); for M(1) this is 1, as m1 asks. Neither side is narrower.
+
 ## 4. Conjecture check
 
 Not a conjecture: textbook theorems. The comparison is pending until a source is read at its location.

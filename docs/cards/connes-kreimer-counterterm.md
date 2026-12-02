@@ -33,6 +33,19 @@ subdivergences "C(Γ) = −T(U(Γ))" (25), "R(Γ) = U(Γ) + C(Γ)" (26); with su
 | "the antipode S[R[X]]", the antipode twisted by the renormalization map | "the antipode as the BPHZ counterterm map" | **Difference** (reported; the checklist item m1 follows the source). The untwisted antipode composed with the Feynman rules is the inverse of the unrenormalized character, not the counterterm. |
 | Feynman graphs (CK 2000) or rooted trees (Kreimer 1998) | trust checks on small rooted trees | The rooted-tree algebra is the universal case; the statement names which one it uses. |
 
+## 3a. Open-copy statement for p1 (Connes–Kreimer 1998), matches and differences
+
+- A. Connes, D. Kreimer, *Hopf algebras, renormalization and noncommutative geometry*, arXiv:hep-th/9808042 (1998), §§2–3 (read):
+  an admissible cut is "any assignment of elementary cuts to a rooted tree t such that any path from any vertex of the tree to
+  the root has at most one elementary cut"; it maps t to a monomial C(t) = Π t_{j_i} (47), whose factor containing the root
+  is R^C(t) and the rest P^C(t); the counit is ε(e) = 1; the coproduct is Δ(e) = e ⊗ e, Δ(t₁ … t_n) = Δ(t₁) … Δ(t_n) and
+  "Δ(t) = t ⊗ e + (id ⊗ B₊)[Δ(B₋(t))]" (48)–(50); "One checks coassociativity of Δ".
+- Matches p1: the rooted-forest Hopf algebra with the coproduct by admissible cuts, P^C on the left and R^C on the right.
+- Differs: the 1998 paper defines Δ by the recursion (50) through B₊ and B₋, §2 above by the sum over admissible cuts,
+  Δ(t) = t ⊗ 1 + 1 ⊗ t + Σ_c P^c(t) ⊗ R^c(t); (47) introduces the cuts for this sum, and the two definitions agree (a standard
+  check, not read as a stated lemma). The registered sources (CK 2000, Theorem 1 there) are about the Hopf algebra of Feynman
+  graphs; the rooted-tree algebra of p1 is the 1998 paper's. The antipode and the counterterm of m1 are not compared here.
+
 ## 4. Conjecture check
 
 Not a conjecture: published theorems (Kreimer 1998; Connes–Kreimer 2000), read at the locations above. The

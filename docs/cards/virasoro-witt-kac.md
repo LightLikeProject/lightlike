@@ -47,6 +47,17 @@ not read).
   (the n b term), which is exactly part (ii).
 - The comparison with Schottenloher (registered) stays pending.
 
+## 3b. Open-copy statements for the normalisations (Ginsparg, Rosellen), matches and differences
+
+- Ginsparg, arXiv:hep-th/9108028, (3.19), read on the rendered page (p. 37): "⟨h|L_n L_{−n}|h⟩ = ⟨h|[L_n, L_{−n}]|h⟩ =
+  2n⟨h|L₀|h⟩ + (c/12)(n³ − n)⟨h|h⟩". The central term (c/12)(m³ − m)δ_{m+n,0} of (3.8a) is read through (3.19); the
+  extracted text of (3.8a) itself is garbled.
+- Rosellen, arXiv:math/0607270, §2.1.4: the Witt algebra as Der K[z^{±1}], "ℓ_n := −z^{n+1}∂_z. Then [ℓ_n, ℓ_m] = (n − m)ℓ_{n+m}".
+- Matches m1's basis and sign, [L_m, L_n] = (m − n)L_{m+n} (ℓ_n ↦ L_n), and the cocycle ω(L_m, L_n) = (m³ − m)/12 · δ_{m+n,0}
+  of §2, which is Ginsparg's central term divided by c.
+- Differs: Rosellen defines the Witt algebra as derivations of K[z^{±1}], the milestone by a basis; the two are isomorphic by
+  ℓ_n ↦ L_n. Neither side is narrower.
+
 ## 4. Conjecture check
 
 Not a conjecture: both claims are published theorems (the Kac determinant at level 2, Ginsparg (4.4b),
