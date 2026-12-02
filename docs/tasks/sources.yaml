@@ -1919,6 +1919,8 @@ milestones:
     class: sourced
     refs:
       - {ref: delamotte-2007, location: "§2.5.3", check: "critical exponents"}
+      - {ref: teschl-2012, location: "Theorem 9.4, p. 259", check: "Stable manifold"}
+      - {ref: teschl-2012, location: "Theorem 9.5, p. 259", check: "hyperbolic fixed point"}
       - {ref: hohenberg-krekhov-2015, location: "eq. (5.50)", check: "Wilson-Fisher"}
       # levy-2026: a secondary cross-check for the explicit one-loop ν = 1/2 + ε/12 only; it states
       # the one-loop coefficient without proof (eqs. (12.94)-(12.97)).
