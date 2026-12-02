@@ -16,8 +16,12 @@ trivial module, and 2-cocycles under a three-term condition on `φ` [1]. The Vir
 For a highest-weight vector of central charge `c` and weight `h` in a Virasoro module with a contravariant
 form, the Gram matrix at level 1 is `2h` and at level 2 it is `(4h + c/2, 6h; 6h, 4h(1 + 2h))`, with determinant
 `2(16h³ - 10h² + 2h²c + hc)`, whose zeros for real `c ≤ 1` are `h = 0` and the Kac weights `h₁,₂`, `h₂,₁` [2] {1}.
-The Verma module itself, the Kac determinant at higher levels and the universality of the Virasoro extension
-(the second cohomology of the Witt algebra is one-dimensional) are not covered yet. [TODO]
+The Verma module `M(c, h)` is built on the basis of ordered products `L_{-s₁} ⋯ L_{-s_k} v` (multisets of positive
+integers), the Virasoro relations are proved on every state, and its Shapovalov form is contravariant with
+`B(v, v) = 1`; so the level-2 Gram determinant of `M(c, h)` is `2(16h³ - 10h² + 2h²c + hc)` for every `c, h` in
+characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent [3] {1}. The Kac determinant at higher levels and
+the universality of the Virasoro extension (the second cohomology of the Witt algebra is one-dimensional) are not
+covered yet. [TODO]
 
 ## Lean References
 
@@ -28,6 +32,10 @@ The Verma module itself, the Kac determinant at higher levels and the universali
 2. Lightlike/CFT/KacDeterminant.lean - `Lightlike.CFT.IsHighestWeight`, `Lightlike.CFT.IsContravariant`,
    `Lightlike.CFT.gram_level_one`, `Lightlike.CFT.gram_level_two`, `Lightlike.CFT.det_gram_level_two`,
    `Lightlike.CFT.det_gram_level_two_factor`, `Lightlike.CFT.triv_highestWeight_contravariant`
+3. Lightlike/CFT/Verma.lean - `Lightlike.CFT.verma`, `Lightlike.CFT.rel_single`, `Lightlike.CFT.vL_comm`,
+   `Lightlike.CFT.rho`, `Lightlike.CFT.vermaVac_isHighestWeight`, `Lightlike.CFT.shap_contra_single`,
+   `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
+   `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`
 
 ## References
 
