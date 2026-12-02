@@ -139,6 +139,14 @@ and the change of its own factor add up to 2 [87]. So on a complex with an orien
 in two 4-simplices, the edge move keeps the weight whenever the numbers of triangles and of tetrahedra through the edge
 have an even sum, as for every edge whose link is a triangulated 2-sphere [88].
 
+The 9-vertex triangulation of CP² of Kühnel and Banchoff, with an orientation of signature +1, has Euler characteristic
+3; every tetrahedron lies in two 4-simplices and every edge in 7 triangles and 15 tetrahedra [89]. A colouring by
+{0, 1} with the theta parities is fixed by its colours on 29 triangles, and every choice extends [90]. The edge moves
+act on these 29 colours and keep the weight, and with one further class they form a basis, so the state sum at r = 3
+is 2⁻²⁷ · 2²⁸ (1 - i) = 2 - 2i, the closed form N^{χ/2} κ^{σ} of Crane, Kauffman and Yetter [2] at χ = 3 and σ = 1;
+the opposite orientation gives 2 + 2i [91]. The signature of the orientation is computed outside Lean, and other
+levels are not evaluated.
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -256,6 +264,11 @@ have an even sum, as for every edge whose link is a triangulated 2-sphere [88].
 87. Lightlike/TuraevViro/CraneYetterGaugeLocal.lean - `TV.vph3`, `TV.tph3`, `TV.kK`, `TV.vph3_gauge`, `TV.kK_pair`
 88. Lightlike/TuraevViro/CraneYetterGaugeThree.lean - `TV.gaugeCol`, `TV.cyPhase3`, `TV.craneYetterWeight_three_eq_phase`,
     `TV.vph3_gaugeCol`, `TV.cyPhase3_gaugeCol`, `TV.craneYetterWeight_three_gaugeCol`
+89. Lightlike/TuraevViro/CraneYetterCP2.lean - `TV.cp2_9`, `TV.oCP2`, `TV.isOrientation_oCP2`, `TV.euler4_cp2`,
+    `TV.star_cp2`, `TV.edge_cp2`
+90. Lightlike/TuraevViro/CraneYetterCP2Support.lean - `TV.extCol`, `TV.tetParity_extCol`, `TV.eq_extCol_of_tetParity`
+91. Lightlike/TuraevViro/CraneYetterCP2Sum.lean - `TV.craneYetter_three_cp2_eq_sum`, `TV.weight_extCol_gauge`,
+    `TV.sum_weight_cp2`, `TV.craneYetter_three_cp2`, `TV.craneYetter_three_cp2_neg`
 
 ## References
 
