@@ -517,6 +517,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Asymptotics.Lorentzian.lorAction`, `Asymptotics.Lorentzian.re_triAction_le_zero`, `Asymptotics.Lorentzian.lorVertex_suppressed`, `Asymptotics.Lorentzian.contDiffAt_triAction`
 - **Used in:** 13 files in 2 areas, 3 outside Asymptotics; e.g. `SpinFoam/VertexAsymptoticsHyp/LogCut.lean`, `SpinFoam/VertexAsymptoticsHyp/PhaseRotation.lean`, `Asymptotics/Lorentzian/HessianNode.lean`
 
+### Cardy's formula from a Tauberian estimate
+
+- **Area:** Asymptotics
+- **Does:** For a spectral measure with a modular-invariant Laplace transform and the spectral hypothesis `SpectralHyp` (vacuum term v = c/12, a gap), the counting function is F(Δ) = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})): Mukhametzhanov–Zhiboedov eq. (1.8) with its error term.
+- **Files:** `Asymptotics/Tauberian/CardyRelative.lean`
+- **Key declarations:** `Tauberian.cardy_mz`, `Tauberian.SpectralHyp`
+- **Used in:** 1 files in 1 areas, 0 outside Asymptotics; e.g. `Asymptotics/Tauberian/CardyExample.lean`
+- **Notes:** The counting (integrated) form, as in Mukhametzhanov–Zhiboedov eq. (1.8); the milestone CF5 (v2.0) states a pointwise log ρ(Δ), which differs (docs/tasks/v2-reuse.md).
+
 ## FieldTheory
 
 ### Gaussian measures and Gaussian integrals on ℝⁿ
@@ -648,6 +657,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `PL/PolygonJordan.lean`, `PL/PolygonSplit.lean`, `PL/PolygonBoundary.lean`, `PL/LoopErase.lean`, `PL/ArcDensity.lean`, `PL/ArcNotSeparating.lean`, `PL/Schoenflies/`
 - **Key declarations:** `PL.Polygon.signedCount_link`, `PL.crossesRay_symm`, `PL.exists_simple_sub`, `PL.arc_not_separating`
 - **Used in:** 9 files in 1 area, 0 outside PL; e.g. `PL/TestsArcNotSeparating.lean`, `PL/IndexTheta.lean`, `PL/Chain.lean`
+
+### The Jordan curve theorem in the plane
+
+- **Area:** PL
+- **Does:** A continuous injective image of the circle in ℝ² (or ℂ) splits the complement into at most two components, and the full Jordan curve theorem: exactly two, one bounded.
+- **Files:** `PL/JordanCurve.lean`
+- **Key declarations:** `PL.jordan_curve_theorem`, `PL.jordan_at_most_two`, `PL.jordan_at_most_two_prod`
+- **Used in:** 6 files in 1 areas, 0 outside PL; e.g. `PL/Schoenflies/FillHoles.lean`, `PL/Schoenflies/JordanClosure.lean`, `PL/Schoenflies/JordanIndex.lean`
+- **Notes:** LL-0125. The step of Poincaré–Bendixson (DS2, v2.0) that needs a separating curve can use it; Tau Ceti has only the intrinsic `IsJordanCurve` API, without the separation theorem.
 
 ## Surfaces
 
@@ -828,6 +846,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `twistorNorm_inc_eq_zero_iff`, `Spinor.hasFDerivAt_circleIntegral_twistorPt`, `Spinor.penroseNeg_isZrmNeg`
 - **Used in:** 1 file in 1 area, 0 outside GR; e.g. `GR/TwistorSpace.lean`
 
+### The Penrose transform by contour integrals
+
+- **Area:** GR
+- **Does:** Contour integrals over twistor lines of homogeneous twistor functions give zero-rest-mass fields of helicity −(n+1)/2, 0 and (n+1)/2, by differentiation under the integral sign, independent of the section for the right homogeneity.
+- **Files:** `GR/PenroseTransform.lean`, `GR/ZeroRestMass.lean`
+- **Key declarations:** `Spinor.penroseNeg_isZrmNeg`, `Spinor.penroseScalar_isZrmScalar`, `Spinor.penrosePos_isZrmPos`, `Spinor.IsZrmNeg`, `Spinor.IsZrmPos`
+- **Used in:** no other file imports it and names it
+- **Notes:** LL-0249 and LL-0247; Adamo's convention (homogeneity 2h−2, the opposite helicity sign to Penrose's). The main theorem of the milestone TW2 (v2.0).
+
 ## Cosmology
 
 ### FLRW spacetimes and Friedmann's equations
@@ -897,6 +924,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `Gauge/Connection/Basic.lean`, `Gauge/Connection/Transport.lean`, `Gauge/Connection/GaugeCovariance.lean`, `Gauge/Connection/PrincipalGlue.lean`, `Gauge/LieConnection/`
 - **Key declarations:** `Gauge.Connection`, `Gauge.curvature`, `Gauge.gaugeTransform`, `Gauge.curvature_gaugeTransform`, `Gauge.PrincipalCocycle`
 - **Used in:** 11 files in 2 areas, 1 outside Gauge; e.g. `Dirac/SpinorLichnerowicz.lean`, `Gauge/Connection/PrincipalAdjoint.lean`, `Gauge/Connection/SmallLoop.lean`
+
+### Holonomy of a small loop is the curvature
+
+- **Area:** Gauge
+- **Does:** The holonomy of a connection around a parallelogram with sides εξ, εη is 1 + ε² F(η, ξ) up to O(ε³), with the U(1) uniform-field case and the pure-gauge (flat) case.
+- **Files:** `Gauge/Connection/SmallLoop.lean`
+- **Key declarations:** `Gauge.squareHolonomy_eq`, `Gauge.squareHolonomy_uniformField`, `Gauge.squareHolonomy_pureGauge`
+- **Used in:** 1 files in 1 areas, 0 outside Gauge; e.g. `Gauge/Connection/Local.lean`
+- **Notes:** The main theorem of the milestone GC1 (v2.0); no docs/results.yaml entry yet. The flat case is stated for pure gauge only, not for every flat connection on a contractible loop.
 
 ## Bundles
 
@@ -1008,6 +1044,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `CausalSets/Basic.lean`, `CausalSets/Sprinkling.lean`, `CausalSets/Myrheim.lean`, `CausalSets/MyrheimGen.lean`, `CausalSets/IntervalVolume.lean`
 - **Key declarations:** `CausalSets.CausalSet`, `CausalSets.IsLink`, `CausalSets.diamond`, `CausalSets.phiD`
 - **Used in:** 9 files in 2 areas, 2 outside CausalSets; e.g. `Spacetime/Causal/TestsBasic.lean`, `Spacetime/Causal/MinkowskiGH.lean`, `CausalSets/PoissonProcessCounts/Minkowski.lean`
+
+### Poisson point processes of finite intensity: counts, independence, conditioning
+
+- **Area:** CausalSets
+- **Does:** A Poisson process of finite intensity λν, its counts on disjoint sets independent and Poisson, the process conditioned on its count a sample of independent points, and the binomial process shown to have dependent counts.
+- **Files:** `CausalSets/PoissonProcessCounts/`
+- **Key declarations:** `CausalSets.PoissonProcessCounts.cond_poissonProcess_count`, `CausalSets.PoissonProcessCounts.not_indepCount_sample`
+- **Used in:** no other file imports it and names it
+- **Notes:** Finite intensity only; Tau Ceti has σ-finite Poisson random measures (`IsPoissonRandomMeasure`, `PointProcess/Poisson/`). Covers much of the milestone RN1 (v2.0); `CausalSets/API-map.md` still says RN1 is not defined.
 
 ## QM
 
