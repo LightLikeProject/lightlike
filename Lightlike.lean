@@ -3327,6 +3327,7 @@ import Lightlike.QuantumGroups.UqSl2Rep
 import Lightlike.QuantumGroups.UqSl2Tests
 import Lightlike.TuraevViro.GlobalJoin
 import Lightlike.TuraevViro.GlobalJoinSlots
+import Lightlike.TuraevViro.GlobalJoinCut
 import Lightlike.TuraevViro.GlobalJoinOpen
 import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
