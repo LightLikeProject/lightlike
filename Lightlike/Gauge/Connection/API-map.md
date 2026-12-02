@@ -49,6 +49,10 @@ exists, is unique and multiplies along concatenations [17]. The small-loop estim
 compact set of base points [18], and from it a flat connection has trivial holonomy around every parallelogram and
 is path independent on triangles in a convex set where the curvature vanishes [19].
 
+The fine chord polygons of a null-homotopy have trivial transport, and a chord differs from the arc it spans by
+second order [20]; hence a connection flat on an open set has trivial holonomy on every piecewise `C¹` loop that is
+null-homotopic there, and a connection flat everywhere on every piecewise `C¹` loop [21].
+
 ## Lean References
 
 1. Lightlike/Gauge/Connection/Basic.lean - `Gauge.Connection`, `Gauge.curvature`, `Gauge.curvature_antisymm`,
@@ -112,6 +116,11 @@ is path independent on triangles in a convex set where the curvature vanishes [1
 19. Lightlike/Gauge/Connection/FlatParallelogram.lean - `Gauge.IsSegmentTransport.split`,
    `Gauge.IsSegmentTransport.rev_mul`, `Gauge.IsSegmentTransport.mul_rev`, `Gauge.grid_exchange`,
    `Gauge.holonomy_parallelogram_flat`, `Gauge.transport_triangle_flat`, `Gauge.transport_triangle_convex`
+
+20. Lightlike/Gauge/Connection/FlatHomotopy.lean - `Gauge.chordPolygon_eq_one`, `Gauge.chord_step`,
+   `Gauge.norm_sub_oprod_mul_le`
+21. Lightlike/Gauge/Connection/FlatHolonomy.lean - `Gauge.holonomy_eq_one_of_flat_nullHomotopic`,
+   `Gauge.holonomy_eq_one_of_flat`, `Gauge.piecePartition`
 
 ## References
 
