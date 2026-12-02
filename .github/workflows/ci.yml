@@ -224,7 +224,7 @@ jobs:
           && (github.event_name == 'workflow_dispatch' || !github.event.repository.private)
           && (needs.changes.result != 'success' || needs.changes.outputs.lean == 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350  # a cold build of the whole library can take over 4 h; GitHub-hosted jobs stop at 6 h
     defaults:
       run:
         shell: bash  # -eo pipefail, so `cmd | tee log` fails when cmd fails
