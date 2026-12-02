@@ -306,7 +306,7 @@ milestones:
       - id: p3
         kind: piece
         text: "On the round 2-sphere a₁ equals (4π)^{-1}∫R/6"
-        decls: [Lightlike.HeatKernel.sphere2_a1_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv, Lightlike.HeatKernel.scalarCurvature_stereo, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_geom]
+        decls: [Lightlike.HeatKernel.sphere2_a1_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv, Lightlike.HeatKernel.scalarCurvature_stereo, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_geom, Lightlike.HeatKernel.sphere2_a1_integral]
         hint: "Examples only (S², S³), V = 4π hard-coded."
       - id: t1
         kind: trust
@@ -1324,7 +1324,7 @@ milestones:
       - id: p4
         kind: piece
         text: "A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron or a triangle is a sequence of forward Pachner moves (2-3 and 1-4 only); at an edge the complex and its subdivision have a common forward descendant, and no edge subdivision is itself a forward descendant"
-        decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.commonForward_starAt_edge, Lightlike.PR.not_forwardMoves_starAt_edge]
+        decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.commonForward_starAt_edge, Lightlike.PR.not_forwardMoves_starAt_edge, Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold]
         hint: "Edge subdivisions are not forward: forward moves only add edges (Lightlike.PR.ForwardMoves.edges_subset) and the subdivision at an edge deletes it (Lightlike.PR.not_forwardMoves_starAt_edge, proved). Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions; reused move14, move23, edges_move23, edges_move14, CommonForward and SComplex.starAt from the library."
       - id: c1
         kind: catalogue
