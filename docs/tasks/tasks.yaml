@@ -532,7 +532,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "M"
@@ -559,7 +559,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "S"
@@ -579,7 +579,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "S"
@@ -599,7 +599,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "S"
@@ -618,7 +618,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "S"
@@ -638,7 +638,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "S"
@@ -658,7 +658,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "S"
@@ -678,7 +678,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154)"
+    source: "visser-2007, Section 9; carroll-1997, eq. (7.125); carroll-1997, eq. (7.126); carroll-1997, eq. (7.127); carroll-1997, eq. (7.117); carroll-1997, eq. (7.149); carroll-1997, eq. (7.152); carroll-1997, eq. (7.154); carroll-1997, eq. (7.142)"
     priority: 7
     priority_basis: "canonical"
     size: "M"
@@ -1824,7 +1824,7 @@ tasks:
     labels: ["milestone", "area: gauge-constrained", "size: L", "advanced"]
     checklist:
       - {"id": "p1", "kind": "piece", "text": "On the trivial bundle over ℝⁿ, a connection is a Lie-algebra-valued 1-form A, parallel transport along a path solves U′ = −A(γ′)U, and the curvature is F = dA + A ∧ A", "decls": [], "hint": "Ours: Lightlike/Gauge/Connection/ (IsSegmentTransport, curvature); Tau Ceti Geometry/Manifold/DifferentialForm/Gauge/Curvature.lean (gaugeCurvature, 237 lines) and FiberBundle/Principal/ for the bundle version"}
-      - {"id": "m1", "kind": "main", "text": "The holonomy around the parallelogram with sides εξ, εη at x is 1 + ε² F_x(η, ξ) + O(ε³)", "decls": ["Lightlike.Gauge.squareHolonomy_eq"], "hint": "On main (Lightlike/Gauge/Connection/SmallLoop.lean, after Svetlichny eq. (62)); no docs/results.yaml entry yet"}
+      - {"id": "m1", "kind": "main", "text": "The holonomy around the parallelogram with sides εξ, εη at x is 1 + ε² F_x(η, ξ) + O(ε³)", "decls": ["Lightlike.Gauge.squareHolonomy_eq"], "hint": "On main (Lightlike/Gauge/Connection/SmallLoop.lean, after Svetlichny eq. (62)); catalogue entry LL-0651, cited in the Gauge/Connection API map (entry 5)"}
       - {"id": "t1", "kind": "trust", "text": "The U(1) holonomy around a loop is exp(i · flux)", "decls": ["Lightlike.Gauge.squareHolonomy_uniformField"], "hint": "Covers a uniform field; the general loop is not stated"}
       - {"id": "t2", "kind": "trust", "text": "A flat connection has trivial holonomy on contractible loops", "decls": [], "hint": "Only the pure-gauge case is on main (squareHolonomy_pureGauge)"}
       - {"id": "r1", "kind": "review", "text": "The sign and ordering conventions of the holonomy and the curvature match Hamilton, Mathematical Gauge Theory, chapter 5", "review_evidence": null, "hint": "Book not read for the checklist (no open copy); comparison pending"}
