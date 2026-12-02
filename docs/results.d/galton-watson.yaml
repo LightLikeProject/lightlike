@@ -12,3 +12,16 @@
   review: kernel-checked
   note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. The comparison with Janson is pending: the author of this entry has not read the source."
   since: unreleased
+- id: LL-XXXX-b
+  title: "A subcritical Galton–Watson tree dies out, and is finite, almost surely"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/GaltonWatson/Extinction.lean
+  decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+  review: kernel-checked
+  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. The comparison with Janson is pending: the author of this entry has not read the source."
+  since: unreleased

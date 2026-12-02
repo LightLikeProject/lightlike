@@ -15,13 +15,18 @@ P(|T| = n) = (1/n) P(S_n = n − 1) [1] {1}.
 Plane trees and their Catalan count, with the square-root singularity of their generating function, are in
 `Lightlike/GFT/CatalanAsymptotics/`.
 
-**Missing.** The n^{−3/2} asymptotics of Z_n for a critical offspring law of finite variance (γ = 1/2) and the
-extinction of subcritical Galton–Watson trees are not yet formalized.
+A Galton–Watson tree with offspring law p is built from an array of independent offspring numbers; its generation
+sizes have means m^k, so for mean offspring m < 1 it dies out, and is finite, almost surely [2].
+
+**Missing.** The n^{−3/2} asymptotics of Z_n for a critical offspring law of finite variance (γ = 1/2) are not yet
+formalized.
 
 ## Lean References
 
 1. Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean - `RandomGeometry.forestSum_eq`,
    `RandomGeometry.partitionFunction_eq`, `RandomGeometry.mem_trees`
+2. Lightlike/RandomGeometry/GaltonWatson/Extinction.lean - `RandomGeometry.lintegral_gen`,
+   `RandomGeometry.ae_extinct`, `RandomGeometry.ae_totalProgeny_lt_top`
 
 ## References
 
