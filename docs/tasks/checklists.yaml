@@ -2356,17 +2356,17 @@ milestones:
       - id: m1
         kind: main
         text: "The BCFW recursion with three-point seeds gives the Parke–Taylor formula: every family of colour-ordered MHV amplitudes that satisfies the BCFW recursion with the three-point MHV amplitudes as seeds equals ⟨ij⟩⁴/(⟨12⟩⟨23⟩⋯⟨n1⟩) for every n ≥ 3, every pair i ≠ j of negative-helicity positions, and generic spinor kinematics"
-        decls: []
+        decls: [Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv', Lightlike.SpinorHelicity.isBCFWFamilyMHV_recFamily]
         hint: "On main: Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv' (GR/ParkeTaylorAll.lean:234, LL-0267): the recursion and the seeds are the fields of IsBCFWFamilyMHV, which is what the done-when assumes. Britto–Cachazo–Feng, arXiv:hep-th/0412308, §3.1 (read); BCFW, arXiv:hep-th/0501052 (registered)"
       - id: t1
         kind: trust
         text: "Agreement with the Feynman rules at n = 4 and n = 5: the colour-ordered Berends–Giele amplitude equals the Parke–Taylor formula on generic four-gluon kinematics, and on the five-gluon kinematics of an explicit nonempty closed class"
-        decls: []
+        decls: [Lightlike.SpinorHelicity.trueAmp_four, Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueAmp_five, Lightlike.SpinorHelicity.trueAmp_five_point]
         hint: "On main: trueAmp_four (GR/MHVFour.lean, LL-0508); Gen5_closed and trueKin_five (GR/MHVFive.lean, LL-0509)"
       - id: t2
         kind: trust
         text: "A shift with a boundary term at large z is shown to fail: for a shift under which the amplitude does not vanish at infinity, the residue sum misses the amplitude"
-        decls: []
+        decls: [Lightlike.SpinorHelicity.badShift_residue_misses]
         hint: "On main only as prose (docs/notes/g3-074-true-mhv-plan.md, line 17); it needs a named theorem"
       - id: r1
         kind: review
