@@ -38,7 +38,7 @@ lemma cutInv_involutive (Γ : LGraph n k) (h : Fin n) : Involutive (cutInv Γ h)
       rintro (e | e)
       · exact hx (Or.inr (by rw [← e, Γ.invol x]))
       · exact hx (Or.inl (Γ.invol.injective e))
-    simp only [hx, hy, if_false, Γ.invol x]
+    simp only [hx, hy, ↓reduceIte, Γ.invol x]
 
 /-- **The graph with the edge at `h` cut**: same vertices and attachment, `h` and `Γ.inv h` become legs. -/
 def cutEdge (Γ : LGraph n k) (h : Fin n) : LGraph n k := ⟨Γ.att, cutInv Γ h, cutInv_involutive Γ h⟩
@@ -59,12 +59,12 @@ theorem cutEdge_smul (g : Relabel n k) (Γ : LGraph n k) (h : Fin n) :
         rcases hx with e | e
         · exact Or.inl (by rw [← e, Equiv.apply_symm_apply])
         · exact Or.inr (by rw [← e, Equiv.apply_symm_apply])
-      rw [if_pos hx', if_pos hx, Equiv.apply_symm_apply]
+      simp only [hx', hx, ↓reduceIte, Equiv.apply_symm_apply]
     · have hx' : ¬(x = g.1 h ∨ x = g.1 (Γ.inv h)) := by
         rintro (e | e)
         · exact hx (Or.inl (by rw [e, Equiv.symm_apply_apply]))
         · exact hx (Or.inr (by rw [e, Equiv.symm_apply_apply]))
-      rw [if_neg hx', if_neg hx]
+      simp only [hx', hx, ↓reduceIte]
 
 /-- **Being 1PI is an invariant of the isomorphism class.** -/
 theorem isOnePI_smul (g : Relabel n k) (Γ : LGraph n k) : IsOnePI (g • Γ) ↔ IsOnePI Γ := by

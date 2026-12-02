@@ -14,8 +14,9 @@ alone:
   `2(16h³ - 10h² + 2h²c + hc) B(v, v)² = 2h(16h² + 2(c - 5)h + c) B(v, v)²` (`det_gram_level_two`).
 
 This is the computation of Ginsparg, *Applied conformal field theory*, §4.2, eq. (4.4b), for a highest-weight state with
-`⟨h|h⟩ = 1`; it holds in every module with a contravariant form (the Verma module of highest weight `(c, h)` with its
-Shapovalov form is one, not constructed here). Trust check: for real `c ≤ 1` the level-2 determinant factors as
+`⟨h|h⟩ = 1`; it holds in every module with a contravariant form. The Verma module of highest weight `(c, h)` with its
+Shapovalov form is one: it is constructed in `Lightlike.CFT.Verma`, which applies these results to it for every `c, h`
+(`verma_det_gram_level_two`). Trust check: for real `c ≤ 1` the level-2 determinant factors as
 `32 h (h - h₊)(h - h₋)` with `h± = (5 - c ± √((1 - c)(25 - c)))/16`, the weights `h₁,₂` and `h₂,₁` of the Kac table
 (`det_gram_level_two_factor`).
 -/
@@ -134,9 +135,10 @@ theorem det_gram_level_two_factor {c : ℝ} (hc : c ≤ 1) (h : ℝ) :
 abbrev virTriv (K : Type*) [Field K] := TrivialLieModule K (virasoro K) K
 
 omit [CharZero K] in
-/-- **Non-vacuity, at `c = h = 0` only**: in the trivial module, `1` is a highest-weight vector of central charge and
-weight `0`, and the product `B(x, y) = xy` is a contravariant form with `B(1, 1) = 1`. A model with `h ≠ 0` (the Verma
-module with its Shapovalov form) is not constructed here. -/
+/-- **Non-vacuity in the simplest module**: in the trivial module, `1` is a highest-weight vector of central charge and
+weight `0`, and the product `B(x, y) = xy` is a contravariant form with `B(1, 1) = 1`. The models for every `c, h` are
+the Verma modules with their Shapovalov forms, in `Lightlike.CFT.Verma` (`vermaVac_isHighestWeight`,
+`vermaShap_isContravariant`). -/
 theorem triv_highestWeight_contravariant :
     IsHighestWeight (V := virTriv K) ((TrivialLieModule.equiv K (virasoro K) K).symm 1) (0 : K) 0 ∧
       IsContravariant (V := virTriv K)

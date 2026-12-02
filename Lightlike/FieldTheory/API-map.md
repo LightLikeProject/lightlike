@@ -49,6 +49,8 @@ whose poles are exactly the points `2ν + 2j`, all simple [46]. The massive tadp
 poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of a hard cutoff by
 `π² m² (γ - 1 + log π)` [47]. The Feynman parametrisation is not covered yet. [TODO]
 
+Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling [48].
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -143,6 +145,7 @@ poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of
     `Lightlike.FieldTheory.DimReg.integral_tadpole_eq`, `Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole`,
     `Lightlike.FieldTheory.DimReg.analyticAt_tadpole`, `Lightlike.FieldTheory.DimReg.cutoffTadpole_eq`,
     `Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne`
+48. Lightlike/FieldTheory/ZeroDim/LegSource.lean - `FieldTheory.GraphAlg.legSourceEquiv`, `FieldTheory.GraphAlg.attach`, `FieldTheory.GraphAlg.detach`, `FieldTheory.GraphAlg.detach_attach`, `FieldTheory.GraphAlg.attach_detach`, `FieldTheory.GraphAlg.attach_relabel`
 
 ## References
 

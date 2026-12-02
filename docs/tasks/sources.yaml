@@ -1345,6 +1345,8 @@ milestones:
     class: sourced
     refs:
       - {ref: cky-1997, location: "Theorem 3.2", check: "invariant"}
+      - {ref: cky-1997, location: "Proposition 6.2, p. 38", check: "tortile"}
+      - {ref: cky-1997, location: "§5", check: "Chainmail"}
   QU3:
     class: sourced
     refs:
@@ -1519,6 +1521,9 @@ milestones:
   GC3:
     class: sourced
     refs:
+      - {ref: dunne-1999, location: "eq. (55)", check: "nonabelian"}
+      - {ref: dunne-1999, location: "eq. (58)", check: "gauge transformation"}
+      - {ref: dunne-1999, location: "eq. (59)", check: "winding number density"}
       - {ref: dunne-1999, location: "eq. (60)", check: "large gauge transformation"}
       - {ref: baez-2000, location: "Section 2", check: "F = 0"}
   GC4:
@@ -1872,6 +1877,8 @@ milestones:
     class: sourced
     refs:
       - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Theorem 14.5, p. 63", check: "Corollary 14.4"}
+      - {ref: janson-2011, location: "Theorem 17.11, p. 77", check: "local central limit"}
   RN4:
     class: sourced
     refs:
@@ -1922,6 +1929,8 @@ milestones:
     class: sourced
     refs:
       - {ref: delamotte-2007, location: "§2.5.3", check: "critical exponents"}
+      - {ref: teschl-2012, location: "Theorem 9.4, p. 259", check: "Stable manifold"}
+      - {ref: teschl-2012, location: "Theorem 9.5, p. 259", check: "hyperbolic fixed point"}
       - {ref: hohenberg-krekhov-2015, location: "eq. (5.50)", check: "Wilson-Fisher"}
       # levy-2026: a secondary cross-check for the explicit one-loop ν = 1/2 + ε/12 only; it states
       # the one-loop coefficient without proof (eqs. (12.94)-(12.97)).

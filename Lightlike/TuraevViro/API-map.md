@@ -132,6 +132,28 @@ subdivision [83] [84]. Computed on the complex the move is performed on, the two
 state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4 invariant, over the colours
 {0, 1, 2}, is not evaluated.
 
+At r = 3 the weight of a colouring by {0, 1} with the theta parities is a power of i [90]. The edge move of an edge
+adds 1 to the colours of the triangles through it. On a 4-simplex through the edge it changes the vertex phase by a sum
+of terms of its three tetrahedra through the edge, each reading only the tetrahedron [89]. The two terms of a tetrahedron
+and the change of its own factor add up to 2 [89]. So on a complex with an orientation in which every tetrahedron lies
+in two 4-simplices, the edge move keeps the weight whenever the numbers of triangles and of tetrahedra through the edge
+have an even sum, as for every edge whose link is a triangulated 2-sphere [90].
+
+The 9-vertex triangulation of CP² of Kühnel and Banchoff, with an orientation of signature +1, has Euler characteristic
+3; every tetrahedron lies in two 4-simplices and every edge in 7 triangles and 15 tetrahedra [91]. A colouring by
+{0, 1} with the theta parities is fixed by its colours on 29 triangles, and every choice extends [92] [93]. The edge moves
+act on these 29 colours and keep the weight, and with one further class they form a basis, so the state sum at r = 3
+is 2⁻²⁷ · 2²⁸ (1 - i) = 2 - 2i, the closed form N^{χ/2} κ^{σ} of Crane, Kauffman and Yetter [2] at χ = 3 and σ = 1;
+the opposite orientation gives 2 + 2i [94]. The signature of the orientation is computed outside Lean, and other
+levels are not evaluated.
+
+The state sum of a relabelled complex is a sum over the colourings of the original one, and an order-preserving
+relabelling keeps it [95]. Ordering independence for a fixed geometric orientation, on complexes in which every
+tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96]. For that case the
+tetrahedra through the edge of the two values change basis; when the matrices of the two 4-simplices through each such
+tetrahedron are orthogonal, the change does not alter the sum [97]. The local identity of the vertex under the
+transposition is not yet formalized. [TODO]
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -248,6 +270,20 @@ state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4
     `TV.cy3_locJ_of_parity`
 87. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
 88. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
+89. Lightlike/TuraevViro/CraneYetterGaugeLocal.lean - `TV.vph3`, `TV.tph3`, `TV.kK`, `TV.vph3_gauge`, `TV.kK_pair`
+90. Lightlike/TuraevViro/CraneYetterGaugeThree.lean - `TV.gaugeCol`, `TV.cyPhase3`, `TV.craneYetterWeight_three_eq_phase`,
+    `TV.vph3_gaugeCol`, `TV.cyPhase3_gaugeCol`, `TV.craneYetterWeight_three_gaugeCol`
+91. Lightlike/TuraevViro/CraneYetterCP2.lean - `TV.cp2_9`, `TV.oCP2`, `TV.isOrientation_oCP2`, `TV.euler4_cp2`,
+    `TV.star_cp2`, `TV.edge_cp2`
+92. Lightlike/TuraevViro/CraneYetterCP2Support.lean - `TV.extCol`, `TV.tetParity_extCol`, `TV.eq_extCol_of_tetParity`
+93. Lightlike/TuraevViro/CraneYetterCP2Data.lean - `TV.cp2Face`, `TV.cp2S`, `TV.cp2Cert_spec`, `TV.cp2S_tets`
+94. Lightlike/TuraevViro/CraneYetterCP2Sum.lean - `TV.craneYetter_three_cp2_eq_sum`, `TV.weight_extCol_gauge`,
+    `TV.sum_weight_cp2`, `TV.craneYetter_three_cp2`, `TV.craneYetter_three_cp2_neg`
+95. Lightlike/TuraevViro/CraneYetterRelabel.lean - `TV.pushCol`, `TV.craneYetter_relabel_eq_sum`,
+    `TV.craneYetter_relabel_of_strictMonoOn`
+96. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
+    `TV.craneYetter_relabel_of_swaps`
+97. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 
 ## References
 

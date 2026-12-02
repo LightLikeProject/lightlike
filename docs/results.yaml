@@ -8725,7 +8725,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Compared with Ginsparg (hep-th/9108028), §4.2, eqs. (4.4a) and (4.4b), read at the cited location (p. 26 of the arXiv PDF): the Gram matrix (4h + c/2, 6h; 6h, 4h(1 + 2h)) and its determinant agree, and det_gram_level_two_factor gives (4.4b)'s factorisation with h₁,₂, h₂,₁ = (5 − c)/16 ∓ √((1 − c)(25 − c))/16 for real c ≤ 1; the Virasoro relations used are Ginsparg's (3.8a) (p. 17). The location is not yet machine-verified (sources.py), hence source: pending. Differences from the source: the statement holds for every highest-weight vector with a contravariant form, not only in the Verma module with ⟨h|h⟩ = 1, and B(v,v) is kept as a factor; characteristic zero. Non-vacuity only at c = h = 0 (the trivial module): the Verma module and its Shapovalov form are not constructed. Independently cross-checked by a SymPy normal-ordering computation in the Verma module, with a wrong-input control (no central term gives 4h²(8h − 5))."
+  note: "Compared with Ginsparg (hep-th/9108028), §4.2, eqs. (4.4a) and (4.4b), read at the cited location (p. 26 of the arXiv PDF): the Gram matrix (4h + c/2, 6h; 6h, 4h(1 + 2h)) and its determinant agree, and det_gram_level_two_factor gives (4.4b)'s factorisation with h₁,₂, h₂,₁ = (5 − c)/16 ∓ √((1 − c)(25 − c))/16 for real c ≤ 1; the Virasoro relations used are Ginsparg's (3.8a) (p. 17). The location is not yet machine-verified (sources.py), hence source: pending. Differences from the source: the statement holds for every highest-weight vector with a contravariant form, not only in the Verma module with ⟨h|h⟩ = 1, and B(v,v) is kept as a factor; characteristic zero. Non-vacuity: at c = h = 0 in the trivial module (triv_highestWeight_contravariant), and for every c, h in the Verma module M(c, h) with its Shapovalov form, constructed in Lightlike/CFT/Verma.lean (LL-0684), where verma_det_gram_level_two applies det_gram_level_two. Independently cross-checked by a SymPy normal-ordering computation in the Verma module, with a wrong-input control (no central term gives 4h²(8h − 5))."
   since: unreleased
 - id: LL-0681
   title: "Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r"
@@ -8795,7 +8795,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Proved on every real normed space X, for f : X → EReal, with the conjugate on the dual X →L[ℝ] ℝ; ℝⁿ is the instance EuclideanSpace ℝ (Fin n) (fenchelMoreau_euclidean). Convexity of an extended-real function is convexity of its epigraph; proper means never ⊥ and not identically ⊤. For proper f, f** = f if and only if f is convex and lower semicontinuous (Clason, arXiv:1708.04180, §5.1, Theorem 5.1 (iii)). Trust checks: x²/2 on ℝ has conjugate (φ 1)²/2 and is its own biconjugate (the Gaussian W(J) = J²/2 gives Γ = φ²/2); a lower-semicontinuous non-convex function and the convex non-lower-semicontinuous indicator of (0, 1) differ from their biconjugates. Comparison with the source at a cited location pending."
+  note: "Proved on every real normed space X, for f : X → EReal, with the conjugate on the dual X →L[ℝ] ℝ; ℝⁿ is the instance EuclideanSpace ℝ (Fin n) (fenchelMoreau_euclidean). Convexity of an extended-real function is convexity of its epigraph; proper means never ⊥ and not identically ⊤. For proper f, f** = f if and only if f is convex and lower semicontinuous (Clason, arXiv:1708.04180, Theorem 5.1 (iii) (chapter 5, p. 44)). Trust checks: x²/2 on ℝ has conjugate (φ 1)²/2 and is its own biconjugate (the Gaussian W(J) = J²/2 gives Γ = φ²/2); a lower-semicontinuous non-convex function and the convex non-lower-semicontinuous indicator of (0, 1) differ from their biconjugates. Comparison with the source at a cited location pending."
   since: unreleased
 - id: LL-0687
   title: "The generating function of plane trees counted by edges satisfies T = 1 + zT², equals (1 − √(1 − 4z))/(2z) near 0, has its dominant singularity at z = 1/4 of square-root type, and its coefficients are the Catalan numbers, asymptotic to 4ⁿ n^{−3/2}/√π"
@@ -9343,4 +9343,64 @@
       - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
   review: kernel-checked
   note: "For a probability measure ν, n ≥ 1 and disjoint measurable A, B with ν(A), ν(B) > 0, the counts of the binomial process binomialMeasure n x = ∑_{i<n} δ_{x i} (n i.i.d. points with law ν, under sample ν) in A and B are not independent (not_indepFun_binomialMeasure; their covariance is −n ν(A) ν(B), not_indepCount_sample), so the binomial process is not a Poisson process for any intensity (not_isPoissonProcess_binomialMeasure). The RN1 trust check t2 in the language of random measures. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0731
+  title: "Lagrange inversion for weighted plane trees: the rooted partition function is (1/n) [x^(n−1)] Φ(x)^n"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean
+  decls: [Lightlike.RandomGeometry.partitionFunction_eq, Lightlike.RandomGeometry.forestSum_eq, Lightlike.RandomGeometry.mem_trees]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+  review: kernel-checked
+  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. The comparison with Janson is pending: the author of this entry has not read the source."
+  since: unreleased
+- id: LL-0732
+  title: "A subcritical Galton–Watson tree dies out, and is finite, almost surely"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/GaltonWatson/Extinction.lean
+  decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+  review: kernel-checked
+  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. The comparison with Janson is pending: the author of this entry has not read the source."
+  since: unreleased
+- id: LL-0733
+  title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/ZeroDim/LegSource.lean
+  decls: [Lightlike.FieldTheory.GraphAlg.legSourceEquiv, Lightlike.FieldTheory.GraphAlg.attach, Lightlike.FieldTheory.GraphAlg.detach, Lightlike.FieldTheory.GraphAlg.detach_attach, Lightlike.FieldTheory.GraphAlg.attach_detach, Lightlike.FieldTheory.GraphAlg.attach_relabel]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0734
+  title: "The Crane–Yetter invariant of CP² at r = 3 is the closed form of Crane, Kauffman and Yetter: for the 9-vertex triangulation of Kühnel and Banchoff with the orientation of signature +1 the state sum is N^{3/2} κ = 2 − 2i, and 2 + 2i = N^{3/2} κ⁻¹ for the opposite orientation"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterCP2Sum.lean
+  decls: [Lightlike.TV.craneYetter_three_cp2, Lightlike.TV.craneYetter_three_cp2_neg]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "QU2 t1 at r = 3. craneYetter 3 cp2_9 oCP2 = ckyValue 3 cp2_9.euler4 1 and craneYetter 3 cp2_9 oCP2neg = ckyValue 3 cp2_9.euler4 (−1), with ckyValue r χ σ = (√N)^χ κ^σ, cyN 3 = 2, euler4 cp2_9 = 3. Proof: the colourings of nonzero weight are fixed by 29 free triangle colours (certificates of theta relations); the edge moves keep the weight (edge-gauge invariance at r = 3) and with one class span ℤ/2²⁹; the two remaining weights are 1 and −i (kernel decide). Scope: r = 3 only (CP²₉ in Lean at r = 3); S⁴ at r = 3 is LL-0639; the source's closed form holds for all r ≥ 3 (Roberts' chain-mail); all r would need chain-mail or Kirby calculus from a triangulation and is not attempted. Numerics: S⁴ at r = 4 and CP²₉ at r = 3 agree with the closed form to 1e-14 (docs/notes/qu2-t1). σ = +1 (the complex orientation, as in CKY Prop. 6.2) is supplied as input: ckyValue takes σ as an argument, and the signature of cp2_9 is not computed in Lean; the choice of oCP2 is checked outside Lean by the cup square of a 2-cocycle (docs/notes/qu2-t1/cp2_signature.py). Controls: the value differs from the closed form at σ = −1 and from N^χ. Checked against cky-1997 pp. 20, 34, 36, 38 (normalisation, κ, the values) by a reader other than the author: match. Source pending until the locations 'Proposition 6.2, p. 38' and '§5' of cky-1997 are registered."
+  since: unreleased
+- id: LL-0735
+  title: "Edge-gauge invariance of the Crane–Yetter weight at r = 3: on a complex with an orientation in which every tetrahedron lies in two 4-simplices, the edge move of an edge through which an even number of triangles and tetrahedra pass keeps the weight of every colouring by {0, 1} with the theta parities"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterGaugeThree.lean
+  decls: [Lightlike.TV.craneYetterWeight_three_gaugeCol, Lightlike.TV.cyPhase3_gaugeCol, Lightlike.TV.craneYetterWeight_three_eq_phase]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "At r = 3 the weight of a colouring by {0, 1} with the theta parities is i^{cyPhase3}. The edge move adds 1 to the triangles through the edge; on each 4-simplex through it the vertex phase changes by a sum of terms of its three tetrahedra through the edge (vph3_gauge, 1280 cases by kernel decide), and the two terms of a tetrahedron and its own change add up to 2 (kK_pair). The parity hypothesis holds when the link of the edge is a triangulated 2-sphere. Comparison pending: no source was read for this statement."
   since: unreleased
