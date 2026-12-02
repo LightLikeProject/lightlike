@@ -8658,3 +8658,16 @@
   review: kernel-checked
   note: "For a continuous planar field f, a transversal Σ = B(x₀, δ) ∩ {φ = 0} on whose ball det2 (n, f) > 0, a point q of Σ, a speed bound M and ε > 0, there are ρ, T > 0 such that every solution with speed at most M on [t − T, t + T] and dist (γ t) q < ρ meets Σ at a time in [t − T, t + T] at a point within ε of q (exists_crossing_near); and on a time window [a, b] a solution meets the transversal of any radius δ' < δ only finitely often (finite_crossings). The smaller radius is needed: crossings of the open transversal could accumulate at its edge, where the rate may vanish. Steps towards the Poincaré–Bendixson theorem (DS2 m2), not the theorem."
   since: unreleased
+- id: LL-0677
+  title: A Klein–Gordon field with potential V violates the weak energy condition at a point exactly when V + ½ |g⁻¹(dφ, dφ)| < 0
+  area: Spacetime
+  file: Lightlike/Spacetime/EnergyConditionsScalar.lean
+  decls: [Lightlike.scalar_violates_weak_iff, Lightlike.scalar_zero_violates_weak_iff, Lightlike.rev_cs]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (4.72)", check: "weak energy condition"}
+  review: kernel-checked
+  note: "On a four-dimensional Lorentzian vector space (signature −+++) with the stress-energy T = dφ ⊗ dφ − (½ g⁻¹(dφ, dφ) + V) g of a scalar field at a point (scalarT, Lightlike/Spacetime/EnergyConditions.lean): ¬ WeakEC g T ↔ V + |tr_g(dφ ⊗ dφ)|/2 < 0 (scalar_violates_weak_iff). Necessity: T(v, v) ≥ −g(v, v)(V + ½|X|) for timelike v, X = g⁻¹(dφ, dφ), from the reverse Cauchy–Schwarz inequality (rev_cs). Sufficiency: explicit timelike v with T(v, v) < 0, along the dual of dφ (dφ timelike), with dφ(v) = 0 (dφ spacelike), and near the null direction of dφ (dφ null and nonzero: the infimum V is approached, not attained). This is the general form of the trust check scalar_negative_potential_violates_weak (LL-0180, the case dφ = 0, recovered as scalar_zero_violates_weak_iff). The weak energy condition is Carroll's (4.72), arXiv:gr-qc/9712019, p. 117 (read); the criterion itself is a derivation, not stated in the source."
+  since: unreleased
