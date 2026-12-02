@@ -162,9 +162,10 @@ licence (Tau Ceti: Apache 2.0), attribution and the maintainers' approval.
 
 ## 5. Dynamical systems: DS1–DS2
 
-- **DS1, partly.** `exists_norm_exp_smul_le_of_aeval_eq_zero` (exponential decay without symmetry)
-  and Tau Ceti `ExponentialDichotomy/Hyperbolic.lean` (400). No stability predicate; instability
-  absent. **Elsewhere:** a Lean ODE preprint, arXiv:2602.13247 (Picard–Lindelöf, Grönwall, integral
+- **DS1, partly, in Tau Ceti.** `exists_norm_exp_smul_le_of_aeval_eq_zero` (exponential decay
+  without symmetry; line 219, with a complex variant at line 159) is in Tau Ceti
+  `Analysis/ODE/ExponentialDichotomy/Hyperbolic.lean` (400 lines), not in this library. No stability
+  predicate; instability absent. **Elsewhere:** a Lean ODE preprint, arXiv:2602.13247 (Picard–Lindelöf, Grönwall, integral
   curves; from a search snippet).
 - **DS2, partly.** ω-limits: Mathlib `omegaLimit`, Tau Ceti `Dynamics/Flow/OmegaLimit.lean` (76);
   periodic orbits: Tau Ceti `Flow.ClosedOrbit` (`Dynamics/Flow/ClosedOrbit.lean`, 1158); Jordan
