@@ -1523,6 +1523,16 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** no other file imports it and names it
 - **Notes:** Finite intensity only; Tau Ceti has σ-finite Poisson random measures (`IsPoissonRandomMeasure`, `PointProcess/Poisson/`). Covers much of the milestone RN1 (v2.0); `CausalSets/API-map.md` still says RN1 is not defined.
 
+## Probability
+
+### Poisson point processes: existence by superposition, uniqueness from disjoint counts
+
+- **Area:** Probability
+- **Does:** Defines Poisson processes with an arbitrary intensity, builds one for every s-finite intensity, proves that the law of a random measure is determined by its disjoint counts, and conditions a Poisson process on its count in a set.
+- **Files:** `Probability/PoissonProcess/`
+- **Key declarations:** `Probability.IsPoissonProcess`, `Probability.exists_isPoissonProcess_of_sFinite`, `Probability.ext_of_map_disjoint`, `Probability.IsPoissonProcess.cond_restrict`, `Probability.iIndepFun_curry`
+- **Used in:** no other file imports it and names it
+
 ## QM
 
 ### Finite-dimensional quantum mechanics
