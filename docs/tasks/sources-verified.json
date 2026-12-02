@@ -1684,14 +1684,24 @@
   "citations_via": "OpenAlex"
  },
  "cky-1997": {
-  "checked": "2026-11-07",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "State-Sum Invariants of 4-Manifolds I",
   "locations": {
+   "Proposition 6.2, p. 38": {
+    "verified": true,
+    "snippet": "Proposition 6.2 If C is a semi-simple tortile category with trivial center, then C is 3- and 4-conformed, with N = b = x2 . Moreover, the generalized Broda invariant BC associated to C satisfies BC (W ) = y σ(W ) and the",
+    "why": null
+   },
    "Theorem 3.2": {
     "verified": true,
     "snippet": "Theorem 3.2 The state-sum X CYC (M ) = ≪λ≫ λ∈ΛCSB (T) is independent of the choice of ordered triangulation T, of representative simple objects S and of bases B. Thus for any semisimple tortile category C, CYC (−) is an",
+    "why": null
+   },
+   "§5": {
+    "verified": true,
+    "snippet": "5 TL translation of CY (W ) and Roberts’ Chainmail Method 5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invarian",
     "why": null
    }
   },
