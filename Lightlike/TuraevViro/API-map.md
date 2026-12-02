@@ -92,8 +92,9 @@ A wrong q breaks the invariance under the 1-5 move. At q = e^{iπ/4} every weigh
 theta parities is a signed monomial in √2 and ζ = e^{iπ/16} [40] [41] [42] [43], whose integer coordinates in the
 basis 1, ζ, …, ζ¹⁵ are summed by kernel decide [44]. The sum over the colours {0, 1} of level 3 with the weights at
 q = e^{iπ/4} and N = 3 [45] is 3⁻⁹ · 7835/4 for the boundary of the 5-simplex [46] and 3⁻¹³ · 903661/32 for its 1-5
-subdivision [47] [48], while at the level-3 q it is 2 = N; the level-4 invariant itself, over the colours {0, 1, 2},
-is not evaluated.
+subdivision [47] [48]. Computed on the complex the move is performed on, the two sides differ [49], while the level-3
+state sum itself, at the right q, is 2 on both sides [50] [51] [52]. The level-4 invariant, over the colours
+{0, 1, 2}, is not evaluated.
 
 ## Lean References
 
@@ -162,6 +163,12 @@ is not evaluated.
     `TV.tri_cone_of_parity`, `TV.sum_erase_even_of_parity`
 48. Lightlike/TuraevViro/CraneYetterSubFourSum.lean - `TV.isOrientation_sub7`, `TV.sub_sum_four`,
     `TV.craneYetterFourLow_sub7`, `TV.craneYetterFourLow_sphere6_ne_sub7`
+49. Lightlike/TuraevViro/CraneYetterBd7Sum.lean - `TV.bd7`, `TV.isMove_bd7`, `TV.sub7_eq_move_bd7`,
+    `TV.craneYetterFourLow_bd7`, `TV.craneYetterFourLow_move15_ne`
+50. Lightlike/TuraevViro/CraneYetterThreeModel.lean - `TV.vtx3Sg`, `TV.vtx3E`, `TV.cy3_bits`, `TV.cy3_of_parity`,
+    `TV.cy3_locJ_of_parity`
+51. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
+52. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
 
 ## References
 
