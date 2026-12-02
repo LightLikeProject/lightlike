@@ -1298,7 +1298,9 @@ import Lightlike.OperatorAlgebras.WeylAlgebra
 import Lightlike.OperatorAlgebras.TestsWeylAlgebra
 import Lightlike.PlanarDynamics.CrossingArc
 import Lightlike.PlanarDynamics.CrossingMonotone
+import Lightlike.PlanarDynamics.CrossingNear
 import Lightlike.PlanarDynamics.LoopCircle
+import Lightlike.PlanarDynamics.OmegaApproach
 import Lightlike.PlanarDynamics.LinearCentre
 import Lightlike.PlanarDynamics.LinearClassification
 import Lightlike.PlanarDynamics.Transversal

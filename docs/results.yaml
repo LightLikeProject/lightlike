@@ -8634,3 +8634,27 @@
   review: kernel-checked
   note: "For tr A = 0 and det A > 0 every solution of ẋ = Ax is periodic with period 2π/√det A (IsCentre.periodic), and no set is a limit cycle (IsCentre.not_isLimitCycle): a limit cycle is defined (IsLimitCycle) as the orbit of a non-constant periodic solution contained in the ω-limit or α-limit set of a solution not starting on it. A trust check of the Poincaré–Bendixson milestone, with IsSaddle.not_isAsymptoticallyStable (LL-0670). Comparison pending: Perko §3.7 was not read at a cited location for this entry."
   since: unreleased
+- id: LL-0675
+  title: A bounded forward orbit approaches its ω-limit set
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/OmegaApproach.lean
+  decls: [Lightlike.PlanarDynamics.tendsto_infDist_omegaSet]
+  status: proven
+  tier: established
+  kind: supporting
+  source: pending
+  review: kernel-checked
+  note: "For any curve γ in a finite-dimensional real normed space whose range on [0, ∞) is bounded, infDist (γ t) (omegaSet γ) → 0 as t → ∞ (tendsto_infDist_omegaSet); no differential equation is needed. This is the convergence part of the Poincaré–Bendixson theorem (DS2 m2), a step towards it, not the theorem."
+  since: unreleased
+- id: LL-0676
+  title: An orbit passing close to a point of a transversal crosses it nearby, and crosses a smaller transversal finitely often in bounded time
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/CrossingNear.lean
+  decls: [Lightlike.PlanarDynamics.exists_crossing_near, Lightlike.PlanarDynamics.finite_crossings]
+  status: proven
+  tier: established
+  kind: supporting
+  source: pending
+  review: kernel-checked
+  note: "For a continuous planar field f, a transversal Σ = B(x₀, δ) ∩ {φ = 0} on whose ball det2 (n, f) > 0, a point q of Σ, a speed bound M and ε > 0, there are ρ, T > 0 such that every solution with speed at most M on [t − T, t + T] and dist (γ t) q < ρ meets Σ at a time in [t − T, t + T] at a point within ε of q (exists_crossing_near); and on a time window [a, b] a solution meets the transversal of any radius δ' < δ only finitely often (finite_crossings). The smaller radius is needed: crossings of the open transversal could accumulate at its edge, where the rate may vanish. Steps towards the Poincaré–Bendixson theorem (DS2 m2), not the theorem."
+  since: unreleased
