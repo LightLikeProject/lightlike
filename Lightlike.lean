@@ -572,6 +572,7 @@ import Lightlike.GR.MHVChannelTwoJ2
 import Lightlike.GR.MHVBase
 import Lightlike.GR.MHVBrackets
 import Lightlike.GR.MHVFive
+import Lightlike.GR.MHVFiveAmplitude
 import Lightlike.GR.MHVFour
 import Lightlike.GR.MHVMax
 import Lightlike.GR.TestsMHVFive
