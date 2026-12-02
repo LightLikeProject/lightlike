@@ -11,6 +11,11 @@ The rectangular form of `closedVal_mid_band_eq_mtr`: for a costate `T` on `s + m
 `X : m → n` for every `Z` (`closedVal_mid_band_eq_mtr_rect`). The bundle crossing of the first `s` strands carries a
 word of the moving block through, cups and caps included (`bundleX_mul_sh_of_word`), which replaces the square
 naturality of `MidBandRoot`.
+
+The band is taken in the order its legs have in the network the lemma is applied to. The band operator of a second
+network therefore carries that network's leg order: using it as the cut word of a host at a different slot (a
+cross-slot pair, such as the tetrahedron `0124` of `01245` at `4̂` against `01234` at `3̂`) needs the two legs of each
+pair exchanged first.
 -/
 
 namespace Lightlike.TemperleyLieb
