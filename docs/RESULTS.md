@@ -2,7 +2,7 @@
 
 # Results
 
-626 proven results with stable IDs, 11 conditional results (proven under hypotheses that are named Lean propositions) and 1 [stated target](#stated-targets) (the statement is defined in Lean, the proof is open). An ID is never reused; a withdrawn result is kept as `retired`. Every declaration of the library, and so every proven result, depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+627 proven results with stable IDs, 11 conditional results (proven under hypotheses that are named Lean propositions) and 1 [stated target](#stated-targets) (the statement is defined in Lean, the proof is open). An ID is never reused; a withdrawn result is kept as `retired`. Every declaration of the library, and so every proven result, depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Tier: **established** (standard mathematics and physics that the frontier work needs; candidates for Mathlib or Physlib later); **frontier** (proposals published in the peer-reviewed literature, labelled as proposals); **exploratory** (new or unpublished models and conjectures, kept in `Exploratory/` folders that nothing else imports; promoted to frontier only after publication). Every result is about the mathematics of a model, not a claim that the model describes nature.
 
@@ -10,14 +10,14 @@ Review: every entry is **kernel-checked**: Lean's kernel verified the proof (for
 
 ## How to read the count
 
-The catalog has 638 entries. They are not 638 theorems of equal weight:
+The catalog has 639 entries. They are not 639 theorems of equal weight:
 
-- 620 are results in the sense of a paper's theorem (no `kind`).
+- 621 are results in the sense of a paper's theorem (no `kind`).
 - 13 are of kind `supporting`: a supporting lemma of another entry; under the rule that an entry is a result a paper or book would state as a theorem it would get no entry today.
 - 4 are of kind `elementary`: an elementary fact with a short standard proof.
 - 1 is of kind `wrapper`: a restatement of a result that Mathlib or Physlib already proves; the proof is theirs.
 - 12 of the entries are conditional (proven under hypotheses) or stated targets (proof open): the table below lists them with their hypotheses.
-- 104 entries still have the note "Comparison pending": the statement was not compared with the text of a source. 19 of them cite a source whose text at the cited location was not read against the statement; 85 cite no source (their `source` is `pending` or `structural`: no source is named, so there was nothing to compare with; many are textbook statements for which a source still has to be chosen and read). The kernel has checked their proofs; a person has not checked that the statement says what the literature says.
+- 105 entries still have the note "Comparison pending": the statement was not compared with the text of a source. 19 of them cite a source whose text at the cited location was not read against the statement; 86 cite no source (their `source` is `pending` or `structural`: no source is named, so there was nothing to compare with; many are textbook statements for which a source still has to be chosen and read). The kernel has checked their proofs; a person has not checked that the statement says what the literature says.
 - 95 entries state a limit (`Limits:`): the statement is narrower than the source (one chart, finitely many modes, a special family, and so on). The last table lists them.
 
 ### Conditional and stated results
@@ -987,6 +987,7 @@ API map: [Lightlike/TuraevViro/API-map.md](../Lightlike/TuraevViro/API-map.md)
 | LL-0638 | At r = 3 with colours 0 and 1, the weight of a Crane–Yetter colouring is an integer times a power of q^{1/2} (see note) | proven | established | `Lightlike.TV.craneYetterWeight_three` in [CraneYetterThreeWeight.lean](../Lightlike/TuraevViro/CraneYetterThreeWeight.lean) |
 | LL-0639 | The Crane–Yetter state sum of the boundary of the 5-simplex (a triangulated S⁴) at r = 3 is 2 = N (see note) | proven | established | `Lightlike.TV.craneYetter_sphere_three` in [CraneYetterSphereSum.lean](../Lightlike/TuraevViro/CraneYetterSphereSum.lean) |
 | LL-0640 | The Kauffman–Lins tetrahedral net is the quantum 6j symbol times the square roots of its four theta nets: Tet[A B E; C D F] = {A D E; C B F}_q √|θ(A,D,E) θ(B,C,E) θ(A,B,F) θ(C,D,F)| at q = e^{iπ/r}, for all colours (see note) | proven | established | `Lightlike.TV.qSixJ_eq_tlTet` in [CraneYetterBridge.lean](../Lightlike/TuraevViro/CraneYetterBridge.lean) |
+| LL-0641 | The closed form of the Crane–Yetter vertex is a sum over one middle channel of five quantum 6j symbols with quantum dimensions and signs (see note) | proven | established | `Lightlike.TV.cyVertexLoc_eq_sixJ` in [CraneYetterVertex.lean](../Lightlike/TuraevViro/CraneYetterVertex.lean) |
 
 Notes:
 
@@ -1014,6 +1015,7 @@ Notes:
 - **LL-0638.** For every Complex4 K, orientation o and colouring col with values in {0, 1}, craneYetterWeight 3 K o col is the integer (Π_triangles (-1)^col) (Π_tetrahedra tetEps3) (Π_4-simplices vertexEps3) times qHalf 3 to the sum of the vertex exponents vertexExp3 (craneYetterWeight_three). A supporting lemma for the value on S⁴ (LL-0639). Comparison pending: no source was read at a cited location for this entry.
 - **LL-0639.** craneYetter 3 sphere6 (relSign univ) = 2, for sphere6 the boundary of the 5-simplex on Fin 6 with the orientation relSign univ. The sum over the 2³⁵ colourings of triangles and tetrahedra by {0, 1} reduces to the 1024 cone colourings, each of weight 1, and N^{n₀ - n₁} = 2⁻⁹ with N = cyN 3 = 2. One level and one triangulation: this is not QU2's trust check t1, which asks for the known values on S⁴ and CP² (CP² is not triangulated in the library). Comparison pending: the value was not compared with the normalisation of Crane–Kauffman–Yetter (cky-1997) at a cited location.
 - **LL-0640.** For r ≥ 2 and all colours A, B, C, D, E, F: qSixJ r A D E C B F = tlTet r A B E C D F / √|tlTheta r A D E · tlTheta r B C E · tlTheta r A B F · tlTheta r C D F| (qSixJ_eq_tlTet, CraneYetterBridge.lean), and the product form tlTet = qSixJ · Π √|θ| is tlTet_eq_qSixJ_mul (CraneYetterVertex.lean); both sides vanish off the admissible colours. The absolute value is needed: the product of the four theta nets takes both signs. This relates the Kauffman–Lins evaluations of the Crane–Yetter weights to the square-root normalised quantum 6j symbol of the q-Biedenharn–Elliott identity. Comparison pending: no source (Kauffman–Lins, Temperley–Lieb recoupling theory) was read at a cited location for this entry.
+- **LL-0641.** For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex, cyVertexLoc r J I = cyVertexSixJ r J I: the sum over the middle channel x of Δ_x times the braiding eigenvalue Rbr times five quantum 6j symbols qSixJ with signs (-1)^((a_t + b_t + x)/2), times the x-independent square roots of the outer theta nets. Around the cycle of the five tetrahedra the square roots of the middle theta nets cancel to signs (prod_tlTet_div). This is a form of the vertex. It is not the statement that the vertex is the evaluation of the 15j network of Crane–Kauffman–Yetter, Fig. 23, which is checked numerically only. Comparison pending: cky-1997 was not read at a cited location for this entry.
 
 ## Saddle points of the 6j symbol
 
