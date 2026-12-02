@@ -2885,6 +2885,10 @@ import Lightlike.TuraevViro.Star33GlueCut1Inv
 import Lightlike.TuraevViro.Star33Twist0124
 import Lightlike.TuraevViro.Star33Glued012
 import Lightlike.TuraevViro.Star33Flip0124
+import Lightlike.TuraevViro.Star33SlotGlue
+import Lightlike.TuraevViro.Star33Cut34
+import Lightlike.TuraevViro.Star33Glue01245
+import Lightlike.TuraevViro.Star33ChannelSum
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
@@ -3416,3 +3420,4 @@ import Lightlike.Asymptotics.EPRL.Suppression15j
 import Lightlike.Lorentz.EPRLTwisted
 import Lightlike.Poincare.PauliLubanskiMasslessSq
 import Lightlike.SU2.UpstreamBridge
+import Lightlike.TuraevViro.Star33Flip1345
