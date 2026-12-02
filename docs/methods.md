@@ -928,6 +928,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `PL.ofComplex4`, `PL.ofComplex4_move`, `PL.isMove_of_isBistellar`, `PL.IsCombManifold4`
 - **Used in:** 7 files in 2 areas, 4 outside PL; e.g. `DynamicalTriangulations/Action.lean`, `DynamicalTriangulations/Causal.lean`, `DynamicalTriangulations/Ergodicity.lean`
 
+### Cyclic enumeration of a cycle graph
+
+- **Area:** PL
+- **Does:** Lists the vertices of a finite connected 2-regular graph (`CycleGraph`) in cyclic order `c 0, …, c (m + 2)`, all different, with `c (m + 3) = c 0` and the edges exactly `{c i, c (i + 1)}`; the form needed to index the tetrahedra around an edge or the triangles around a vertex.
+- **Files:** `PL/CycleEnum.lean`
+- **Key declarations:** `PL.CycleGraph.exists_enum`
+- **Used in:** 1 file in 1 area, 1 outside PL; e.g. `PonzanoRegge/TriangulationIndependence/StellarManifold.lean`
+- **Notes:** `PL.CycleGraph.isSphere1` (`PL/Cycle.lean`) gives the same graphs as combinatorial 1-spheres, without the order.
+
 ## Surfaces
 
 ### Classification of closed triangulated surfaces up to 2D bistellar moves

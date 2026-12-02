@@ -1332,6 +1332,7 @@ import Lightlike.PL.Complex
 import Lightlike.PL.Complex3
 import Lightlike.PL.Complex4
 import Lightlike.PL.ContK33
+import Lightlike.PL.CycleEnum
 import Lightlike.PL.Euler
 import Lightlike.PL.Exchange
 import Lightlike.PL.Image
@@ -1621,6 +1622,7 @@ import Lightlike.PonzanoRegge.SphereHomology
 import Lightlike.PonzanoRegge.SphereInvariants
 import Lightlike.PonzanoRegge.SphereRecognition
 import Lightlike.PonzanoRegge.TriangulationIndependence.Moves
+import Lightlike.PonzanoRegge.TriangulationIndependence.StellarManifold
 import Lightlike.PonzanoRegge.TriangulationIndependence.Values
 import Lightlike.PonzanoRegge.TriangulationIndependence.ForwardChain
 import Lightlike.PonzanoRegge.TriangulationIndependence.Main
