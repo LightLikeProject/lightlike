@@ -24,7 +24,12 @@ characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent, an
 algebra with trivial coefficients is a unique multiple of the Virasoro cocycle plus a coboundary, so the second
 cohomology is one-dimensional, spanned by the class of the Virasoro cocycle [4] {2}; a symmetric form
 such as `δ_{m+n,0}` is not even a 2-cochain [4]. The coboundary `m · δ_{m+n,0}` gives a split extension: it is
-isomorphic to the trivial one and has a Lie algebra section [4]. The Kac determinant at higher levels is not covered yet. [TODO]
+isomorphic to the trivial one and has a Lie algebra section [4]. The free boson: on the Fock module of momentum `p`
+(basis: multisets of positive integers) the modes satisfy the Heisenberg relations `[a_m, a_n] = m δ_{m+n,0}`, and the
+normal-ordered `Lₙ = ½ Σ_k :a_{n-k} a_k:` satisfy the Virasoro relations with central charge `c = 1` on the whole
+module, for all `m, n ∈ ℤ`, in characteristic zero; operators satisfying the relations give a Lie algebra homomorphism
+from the Virasoro algebra, and with `L₀` shifted by `ε ≠ 0` the central term becomes `(m³ - m)/12 - 2mε`, so no
+central charge fits [5] {1}. The Kac determinant at higher levels, and the bc and βγ systems, are not covered yet. [TODO]
 
 ## Lean References
 
@@ -44,6 +49,10 @@ isomorphic to the trivial one and has a Lie algebra section [4]. The Kac determi
    `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
    `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`,
    `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`
+5. Lightlike/CFT/FreeBoson.lean - `Lightlike.CFT.bosonA`, `Lightlike.CFT.bosonA_comm`, `Lightlike.CFT.bosonNord`,
+   `Lightlike.CFT.bosonL`, `Lightlike.CFT.bosonL_comm_bosonA`, `Lightlike.CFT.bosonL_zero_vac`,
+   `Lightlike.CFT.bosonL_comm`, `Lightlike.CFT.IsVirasoroRel`, `Lightlike.CFT.virasoroRep`, `Lightlike.CFT.bosonRep`,
+   `Lightlike.CFT.bosonLShift_comm`, `Lightlike.CFT.bosonLShift_not_virasoro`
 
 ## References
 
