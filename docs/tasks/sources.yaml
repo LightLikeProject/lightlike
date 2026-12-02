@@ -1479,6 +1479,9 @@ milestones:
   GC3:
     class: sourced
     refs:
+      - {ref: dunne-1999, location: "eq. (55)", check: "nonabelian"}
+      - {ref: dunne-1999, location: "eq. (58)", check: "gauge transformation"}
+      - {ref: dunne-1999, location: "eq. (59)", check: "winding number density"}
       - {ref: dunne-1999, location: "eq. (60)", check: "large gauge transformation"}
       - {ref: baez-2000, location: "Section 2", check: "F = 0"}
   GC4:
