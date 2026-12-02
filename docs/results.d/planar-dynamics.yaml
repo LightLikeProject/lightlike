@@ -39,3 +39,16 @@
   review: kernel-checked
   note: "For f : ℝ × ℝ → ℝ × ℝ of class C¹ and a forward solution γ of ẋ = f(x) (continuous on [0, ∞), the equation for t > 0) with bounded range on [0, ∞), if f has no zero on the ω-limit set ω(γ) = omegaSet γ (equal to Mathlib's omegaLimit atTop of the curve, omegaSet_eq_omegaLimit), then there is a non-constant periodic solution η on the whole line with range η = ω(γ), and infDist (γ t) ω(γ) → 0 (poincare_bendixson). The forward orbit of p is given as a forward solution γ with γ 0 = p, not as a flow φ_t(p); by uniqueness for C¹ fields these are the same orbit, and no global flow is assumed. Non-vacuity: the rotation field (x, y) ↦ (−y, x) with the solution (cos t, sin t) (poincare_bendixson_rotation). The comparison with Perko, chapter 3, is pending: there is no open copy."
   since: unreleased
+- id: LL-XXXX-d
+  title: The van der Pol oscillator has a limit cycle for every μ > 0
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/VanDerPol.lean
+  decls: [Lightlike.PlanarDynamics.vanDerPol_limit_cycle, Lightlike.PlanarDynamics.exists_vdpW_deriv_neg, Lightlike.PlanarDynamics.exists_norm_le_of_vdpW_le, Lightlike.PlanarDynamics.poincare_bendixson_fails_with_equilibrium]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For every μ > 0 the system ẋ = y, ẏ = μ (1 − x²) y − x has a limit cycle (vanDerPol_limit_cycle): a non-constant periodic solution η on the whole line and a forward solution γ with γ 0 not on the orbit of η and ω(γ) = range η, a limit cycle in the sense of a periodic orbit that is the ω-limit set of another trajectory. Proof by poincare_bendixson with two barriers: in Liénard coordinates u = x, v = y + μ (x³/3 − x), the function W = (u² + v²)/2 − μ⁻¹ v arctan u decreases along solutions wherever W > R (exists_vdpW_deriv_neg) and has bounded sublevel sets (exists_norm_le_of_vdpW_le); and x² + y² does not decrease while below 1, so ω(γ) avoids the origin, the only equilibrium. Trust control (poincare_bendixson_fails_with_equilibrium): for ẋ = −x the bounded orbit (e^(−t), 0) has ω-limit set {0}, an equilibrium, and no non-constant curve has range {0}, so the conclusion fails when the hypothesis does. Uniqueness of the limit cycle is not proved. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
