@@ -251,6 +251,7 @@ import Lightlike.Canonical.Tetrad
 import Lightlike.Canonical.TetradFieldEquations
 import Lightlike.Canonical.ConnectionEquation
 import Lightlike.Canonical.TetradVariation
+import Lightlike.Canonical.TetradFieldEquationsExplicit
 import Lightlike.Canonical.Holst
 import Lightlike.Canonical.AshtekarCanonical
 import Lightlike.Canonical.SpinVariation
