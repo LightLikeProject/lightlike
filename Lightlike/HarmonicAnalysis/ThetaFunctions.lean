@@ -97,7 +97,6 @@ theorem theta2_S {τ : ℂ} (hτ : 0 < τ.im) : theta2 (-1 / τ) = (-I * τ) ^ (
 theorem theta3_S {τ : ℂ} (hτ : 0 < τ.im) : theta3 (-1 / τ) = (-I * τ) ^ (1 / 2 : ℂ) * theta3 τ := by
   have := jacobiTheta_S_smul ⟨τ, hτ⟩
   rw [UpperHalfPlane.modular_S_smul] at this
-  simp only [UpperHalfPlane.coe_mk] at this
   rw [theta3_eq_jacobiTheta, theta3_eq_jacobiTheta, show (-1 / τ) = (-τ)⁻¹ by rw [neg_div, one_div, inv_neg]]
   exact this
 

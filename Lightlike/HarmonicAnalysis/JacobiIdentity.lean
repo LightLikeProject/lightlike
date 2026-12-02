@@ -57,9 +57,7 @@ def parityEquiv : (ℤ × ℤ) ⊕ (ℤ × ℤ) ≃ ℤ × ℤ :=
   Equiv.ofBijective (Sum.elim (fun p => (p.1 + p.2, p.1 - p.2)) (fun p => (p.1 + p.2 + 1, p.1 - p.2))) <| by
     constructor
     · rintro (⟨a, b⟩ | ⟨a, b⟩) (⟨c, d⟩ | ⟨c, d⟩) h <;> simp only [Sum.elim_inl, Sum.elim_inr, Prod.mk.injEq] at h <;>
-        first
-        | (obtain ⟨h1, h2⟩ := h; congr 1 <;> (try ext) <;> simp <;> omega)
-        | (exfalso; obtain ⟨h1, h2⟩ := h; omega)
+        obtain ⟨h1, h2⟩ := h <;> congr 1 <;> (try ext) <;> simp <;> omega
     · rintro ⟨m, n⟩
       rcases Int.even_or_odd (m + n) with ⟨k, hk⟩ | ⟨k, hk⟩
       · exact ⟨Sum.inl (k, m - k), by simp only [Sum.elim_inl, Prod.mk.injEq]; omega⟩
@@ -70,9 +68,7 @@ def parityEquiv' : (ℤ × ℤ) ⊕ (ℤ × ℤ) ≃ ℤ × ℤ :=
   Equiv.ofBijective (Sum.elim (fun p => (p.1 + p.2, p.1 - p.2 - 1)) (fun p => (p.1 + p.2, p.2 - p.1))) <| by
     constructor
     · rintro (⟨a, b⟩ | ⟨a, b⟩) (⟨c, d⟩ | ⟨c, d⟩) h <;> simp only [Sum.elim_inl, Sum.elim_inr, Prod.mk.injEq] at h <;>
-        first
-        | (obtain ⟨h1, h2⟩ := h; congr 1 <;> (try ext) <;> simp <;> omega)
-        | (exfalso; obtain ⟨h1, h2⟩ := h; omega)
+        obtain ⟨h1, h2⟩ := h <;> congr 1 <;> (try ext) <;> simp <;> omega
     · rintro ⟨m, n⟩
       rcases Int.even_or_odd (m + n) with ⟨k, hk⟩ | ⟨k, hk⟩
       · exact ⟨Sum.inr (m - k, k), by simp only [Sum.elim_inr, Prod.mk.injEq]; omega⟩

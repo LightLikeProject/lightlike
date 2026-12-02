@@ -151,7 +151,7 @@ variable {r : ℝ} {τ : ℂ}
 /-- The parameter `I Im τ/(2r²)` of the momentum sum as a `jacobiTheta₂`. -/
 def bT (r : ℝ) (τ : ℂ) : ℂ := I * τ.im / (2 * r ^ 2)
 
-lemma bT_im (hr : 0 < r) : (bT r τ).im = τ.im / (2 * r ^ 2) := by
+lemma bT_im : (bT r τ).im = τ.im / (2 * r ^ 2) := by
   unfold bT
   rw [show (2 * (r : ℂ) ^ 2) = ((2 * r ^ 2 : ℝ) : ℂ) by push_cast; ring, div_ofReal_im]; simp
 
@@ -204,13 +204,13 @@ lemma summable_gaussL (hr : 0 < r) (hτ : 0 < τ.im) : Summable (gaussL r τ) :=
   set C := ∑' m : ℤ, Real.exp (-(π * τ.im / (2 * r ^ 2)) * (m : ℝ) ^ 2)
   refine Summable.of_nonneg_of_le (fun n => tsum_nonneg fun k => h0 _) (fun n => ?_)
     ((summable_gauss (a := 2 * π * τ.im * r ^ 2) (by positivity)).mul_left (Real.sqrt (τ.im / (2 * r ^ 2)) * C))
-  have hT := (summable_jacobiTheta₂_term_iff (τ.re * n : ℂ) (bT r τ)).2 (by rw [bT_im hr]; positivity)
+  have hT := (summable_jacobiTheta₂_term_iff (τ.re * n : ℂ) (bT r τ)).2 (by rw [bT_im]; positivity)
   have hnorm := (summable_norm_iff (E := ℂ)).2 hT
   have hle : ‖jacobiTheta₂ (τ.re * n) (bT r τ)‖ ≤ C := by
     unfold jacobiTheta₂
     refine (norm_tsum_le_tsum_norm hnorm).trans (le_of_eq ?_)
     congr 1; funext m
-    rw [norm_jacobiTheta₂_term, bT_im hr]
+    rw [norm_jacobiTheta₂_term, bT_im]
     simp only [mul_im, ofReal_re, intCast_im, mul_zero, ofReal_im, intCast_re, zero_mul, add_zero]
     congr 1; ring
   have hsum := congrArg (‖·‖) (tsum_gaussL_inner hr hτ n)
