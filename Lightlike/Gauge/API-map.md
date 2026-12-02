@@ -34,6 +34,9 @@ the surface near `x₀` there is a gauge orbit, by Frobenius for a family involu
 
 Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r [11].
 
+The BF action `∫ tr(B ∧ F)` on an open set of ℝⁿ, for a matrix Lie algebra with nondegenerate trace pairing and `B` as
+the dual bivector density: its field equations under compactly supported variations are `F = 0` and `d_A B = 0` [12] {4}.
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -55,9 +58,12 @@ Constraint counting at a point: with m independent constraints whose bracket mat
 9. Lightlike/Gauge/Orbits/GaugeOrbits.lean - `Gauge.exists_gauge_orbit`
 10. Lightlike/Tests/Constraints.lean - `Gauge.circle_isSecondClass`, `Gauge.circle_wrong_count`
 11. Lightlike/Gauge/ConstraintCount.lean - `Gauge.finrank_reducedTangentSpace`, `Gauge.finrank_reducedTangentSpace_eq_reducedDim`, `Gauge.finrank_tangentSub`, `Gauge.finrank_radical`
+12. Lightlike/Gauge/ChernSimons/BF.lean - `Gauge.BF.bf_critical_iff`, `Gauge.BF.bfDensity`, `Gauge.BF.IsBFCritical`,
+    `Gauge.BF.bf_critical_const`, `Gauge.BF.not_bf_critical_shearA`
 
 ## References
 
 1. M. Henneaux, C. Teitelboim, *Quantization of Gauge Systems*, Princeton University Press (1992), Chapter 1.
 2. A. Wipf, *Hamilton's formalism for systems with constraints*, arXiv:hep-th/9312078, Sections 3.1, 3.3 and 5.2.
 3. A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764, Springer (2001), Lemma 23.3.
+4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
