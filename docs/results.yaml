@@ -8599,7 +8599,9 @@
   decls: [Lightlike.PlanarDynamics.omegaLimit_props, Lightlike.PlanarDynamics.omegaSet_eq_omegaLimit]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For f : E → E of class C¹ on a finite-dimensional real space E (the plane in particular) and a forward solution γ of ẋ = f(x) (continuous on [0, ∞), γ' = f(γ) for t > 0) with bounded range on [0, ∞): ω(γ) = ⋂_{T ≥ 0} closure γ[T, ∞) (Mathlib's omegaLimit atTop of the curve, omegaSet_eq_omegaLimit) is non-empty, compact, connected, and invariant: through every q ∈ ω(γ) there is a solution η on all of ℝ with η 0 = q and η t ∈ ω(γ) for all t. By uniqueness γ is the forward orbit of γ 0. Comparison pending: no source was read at a cited location for this entry (Perko, global theory chapter, is the intended source)."
   since: unreleased
@@ -8610,7 +8612,9 @@
   decls: [Lightlike.PlanarDynamics.exists_transversal, Lightlike.PlanarDynamics.eq_of_phi_eq_zero]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For a continuous f on ℝ × ℝ and f x₀ ≠ 0, with n = f x₀ turned by a right angle and φ x = det(n, x − x₀): det(n, f x) > 0 on a ball B(x₀, δ) (exists_transversal), so the segment x₀ + s n in the ball is a transversal crossed towards φ > 0; a solution that stays in the ball meets the line φ = 0 at most once, from φ < 0 to φ > 0 (eq_of_phi_eq_zero). Comparison pending: no source was read at a cited location for this entry."
   since: unreleased
@@ -8621,7 +8625,9 @@
   decls: [Lightlike.PlanarDynamics.crossings_monotone_or_antitone, Lightlike.PlanarDynamics.crossings_const_or_strictMono_or_strictAnti, Lightlike.PlanarDynamics.crossings_monotone]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For f : ℝ × ℝ → ℝ × ℝ of class C¹, a regular point x₀ and the transversal Σ = B(x₀, δ) ∩ {φ = 0} of exists_transversal, ordered by ψ x = det(x − x₀, f x₀): for successive crossing times u 0 < u 1 < ⋯ of any solution with Σ (it meets Σ at each u k and not in between), either all crossing points coincide (a closed orbit) or k ↦ ψ(γ(u k)) is strictly increasing or strictly decreasing (crossings_const_or_strictMono_or_strictAnti); in particular it is monotone or antitone (crossings_monotone_or_antitone). The proof goes through the Jordan curve theorem LL-0125: the orbit arc between two crossings and the segment back form a Jordan curve (exists_jordan). Comparison pending: Perko §3.7 and Hirsch–Smale were not read at a cited location for this entry."
   since: unreleased
@@ -8633,7 +8639,9 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For tr A = 0 and det A > 0 every solution of ẋ = Ax is periodic with period 2π/√det A (IsCentre.periodic), and no set is a limit cycle (IsCentre.not_isLimitCycle): a limit cycle is defined (IsLimitCycle) as the orbit of a non-constant periodic solution contained in the ω-limit or α-limit set of a solution not starting on it. A trust check of the Poincaré–Bendixson milestone, with IsSaddle.not_isAsymptoticallyStable (LL-0670). Comparison pending: Perko §3.7 was not read at a cited location for this entry."
   since: unreleased
@@ -8645,9 +8653,11 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
-  note: "For any curve γ in a finite-dimensional real normed space whose range on [0, ∞) is bounded, infDist (γ t) (omegaSet γ) → 0 as t → ∞ (tendsto_infDist_omegaSet); no differential equation is needed. This is the convergence part of the Poincaré–Bendixson theorem (DS2 m2), a step towards it, not the theorem."
+  note: "For any curve γ in a finite-dimensional real normed space whose range on [0, ∞) is bounded, infDist (γ t) (omegaSet γ) → 0 as t → ∞ (tendsto_infDist_omegaSet); no differential equation is needed. This is the convergence part of the Poincaré–Bendixson theorem (DS2 m2), a step towards it, not the theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
   since: unreleased
 - id: LL-0676
   title: An orbit passing close to a point of a transversal crosses it nearby, and crosses a smaller transversal finitely often in bounded time
@@ -8657,9 +8667,11 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
-  note: "For a continuous planar field f, a transversal Σ = B(x₀, δ) ∩ {φ = 0} on whose ball det2 (n, f) > 0, a point q of Σ, a speed bound M and ε > 0, there are ρ, T > 0 such that every solution with speed at most M on [t − T, t + T] and dist (γ t) q < ρ meets Σ at a time in [t − T, t + T] at a point within ε of q (exists_crossing_near); and on a time window [a, b] a solution meets the transversal of any radius δ' < δ only finitely often (finite_crossings). The smaller radius is needed: crossings of the open transversal could accumulate at its edge, where the rate may vanish. Steps towards the Poincaré–Bendixson theorem (DS2 m2), not the theorem."
+  note: "For a continuous planar field f, a transversal Σ = B(x₀, δ) ∩ {φ = 0} on whose ball det2 (n, f) > 0, a point q of Σ, a speed bound M and ε > 0, there are ρ, T > 0 such that every solution with speed at most M on [t − T, t + T] and dist (γ t) q < ρ meets Σ at a time in [t − T, t + T] at a point within ε of q (exists_crossing_near); and on a time window [a, b] a solution meets the transversal of any radius δ' < δ only finitely often (finite_crossings). The smaller radius is needed: crossings of the open transversal could accumulate at its edge, where the rate may vanish. Steps towards the Poincaré–Bendixson theorem (DS2 m2), not the theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
   since: unreleased
 - id: LL-0677
   title: A Klein–Gordon field with potential V violates the weak energy condition at a point exactly when V + ½ |g⁻¹(dφ, dφ)| < 0
