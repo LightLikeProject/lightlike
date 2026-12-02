@@ -2471,6 +2471,7 @@ import Lightlike.Tests.SphereInvariants
 import Lightlike.Tests.SphereRecognition
 import Lightlike.Tests.TreeDependence
 import Lightlike.TuraevViro.FMatrix
+import Lightlike.TuraevViro.FMatrixAll
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.CraneYetter
 import Lightlike.TuraevViro.CraneYetterRootFour
