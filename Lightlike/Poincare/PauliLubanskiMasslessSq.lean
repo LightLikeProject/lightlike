@@ -9,7 +9,8 @@ function `W^μ ψ` (`plMasslessAct n ψ μ`) is again differentiable in the char
 light cone `p⁰ = |p|` (`coord0_eq_sqrt_lightCone`) is smooth away from `p = 0`; so the generators act on it by the
 same formula, `W^μ (W^μ ψ) = (i (n/2) p^μ)² ψ` (`hasDerivAt_pauliLubanski_massless_twice`), and the Minkowski sum
 `Σ_μ η_{μμ} (i (n/2) p^μ)² ψ = −(n/2)² p² ψ` vanishes because `p² = 0` on the cone
-(`pauliLubanski_sq_massless`): **`W² = 0` from the generators**, on the chart `P₀₀ > 0`, which has full measure.
+(`pauliLubanski_sq_massless`): **`W² = 0` from the generators**, at every momentum of the chart `P₀₀ > 0`. The chart has
+full invariant measure, so the identity holds almost everywhere on the light cone: it is an identity in `L²`.
 -/
 
 open Matrix Lightlike.Lorentz

@@ -185,6 +185,12 @@ boosts along the first spatial axis [40]. Wigner's classification of irreducible
 unitary, positive-energy representations of the Poincaré group, stated as a precise proposition with a
 non-vacuity check (stated, not proven) [41].
 
+From the generators of the massive representation of spin n/2, the Pauli–Lubanski square is W_μW^μ = −m² s(s+1) at every momentum, in signature (+,−,−,−) [113].
+
+On the massless helicity representation the Pauli–Lubanski combination of the Lorentz generators acts as W^μ = i (n/2) p^μ, that is W = h P with h = n/2, from the generators [114].
+
+On the massless helicity representation W_μW^μ = 0 from the generators: the Pauli–Lubanski combination applied twice, summed with the Minkowski signs, vanishes because p² = 0 [115].
+
 ## Lean References
 
 1. Lightlike/Lorentz/SL2C.lean - `Lorentz.SL2C.isPerfect`,
@@ -457,6 +463,9 @@ non-vacuity check (stated, not proven) [41].
     `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`
 112. Lightlike/Lorentz/SL2RPlancherel/EvenBlockSurjective.lean - `Lorentz.SL2RPlancherel.blockL2_onto`,
     `Lorentz.SL2RPlancherel.blockL2N_onto`, `Lorentz.SL2RPlancherel.coshApproxIter`
+113. Lightlike/Poincare/PauliLubanskiGenerators.lean - `Poincare.pauliLubanski_sq_generators`, `Poincare.pauliLubanski_sq_apply`
+114. Lightlike/Poincare/PauliLubanskiMassless.lean - `Poincare.hasDerivAt_pauliLubanski_massless`, `Poincare.hasDerivAt_pauliLubanski_massless_lorCurve`
+115. Lightlike/Poincare/PauliLubanskiMasslessSq.lean - `Poincare.hasDerivAt_pauliLubanski_massless_twice`, `Poincare.pauliLubanski_sq_massless`
 
 ## References
 
