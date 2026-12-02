@@ -2971,7 +2971,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (8.2)", check: "maximally symmetric"}
   review: kernel-checked
   note: "Route (A) to the abstract form of G1-024. On R^3 the curved translations P_m = (1 - k|x|^2/4) e_m + (k/2) x_m x and the rotations R_ab are Killing for the space form delta/(1 + k|x|^2/4)^2 with explicit structure constants S_k ([P_m, P_n] = -k R_mn, [R_ab, P_m] = delta_mb P_a - delta_ma P_b, so(3)). For a C^1 family of fields Y near a point p of a Banach space, indexed like this algebra, Killing for a symmetric G near p, with brackets S_k near p and with the rotations vanishing at p, the orbit maps o(xi) = exp(T sum xi_e Y_e)(p) and o_2(xi) = exp(T sum xi_e P_e)(0) satisfy G(o xi)(Do zeta, Do zeta') = c * delta/(1 + k|x|^2/4)^2 (o_2 xi)(Do_2 zeta, Do_2 zeta') near 0, c = G(p)(P_0(p), P_0(p)); at 0, Do_2 is T times the identity on the translation directions. Proof: along the orbits, (Gram matrix, G(J, Y), G(J', Y), G(J, J')) of the flow derivative J solves a linear equation in the structure constants alone (orbit_comparison, on the differentiable flow of the library's ODE theory). Limits: the Killing algebra and its structure constants are hypotheses (not derived from an isometry group); the four-dimensional assembly of the slices is not proved. Lemmas it uses from other files: Lightlike.orbit_comparison (Lightlike/Spacetime/KillingOrbit.lean); Lightlike.SpaceForm.lieBracket_X, Lightlike.SpaceForm.killing_P, Lightlike.SpaceForm.killing_R (Lightlike/Spacetime/SpaceFormKilling.lean)."
   since: unreleased
@@ -4090,7 +4090,7 @@
     refs:
       - {ref: curiel-2014, location: "§2.1", check: "null"}
   review: kernel-checked
-  note: "For a symmetric bilinear form T and a Lorentzian form g in dimension four on a normed real vector space, with the conditions as in LL-0180: the dominant condition contains the weak one, the weak condition implies the null condition, the strong condition implies the null condition, hence the dominant condition implies the null one. The null conditions follow from the timelike ones by continuity: a null vector k is the limit of the timelike vectors k + eps w, with w timelike and g(k, w) <= 0, and the functions v -> T(v, v) and v -> (T - (1/2) tr_g T g)(v, v) are continuous. The comparison with Curiel, section 2.1, is pending: the implications are not read at that location. Limits: pointwise, dimension four; the strong condition does not imply the weak one and the weak does not imply the strong one (cosmo_energyConditions and the perfect-fluid equivalences of LL-0180), so no further implication is claimed. Trust check: dust satisfies the dominant condition, hence the null condition through the implication (the example at the end of the file)."
+  note: "For a symmetric bilinear form T and a Lorentzian form g in dimension four on a normed real vector space, with the conditions as in LL-0180: the dominant condition contains the weak one, the weak condition implies the null condition, the strong condition implies the null condition, hence the dominant condition implies the null one. The null conditions follow from the timelike ones by continuity: a null vector k is the limit of the timelike vectors k + eps w, with w timelike and g(k, w) <= 0, and the functions v -> T(v, v) and v -> (T - (1/2) tr_g T g)(v, v) are continuous. Compared with Curiel, A Primer on Energy Conditions (arXiv:1405.0403), section 2.1, read: the physical forms of the conditions (p. 6) and the implications 'the WEC implies the NEC' (p. 7), 'The SEC does, however, imply the NEC' and 'the DEC, which implies the WEC' (p. 8) match. Difference (representation): DominantEC is the conjunction of Curiel's two physical forms of the DEC (1: T(xi, xi) >= 0 and T^a_n xi^n causal; 2: T(xi, eta) >= 0 for co-oriented timelike xi, eta), so the hypothesis of weakEC_of_dominantEC is stronger than either form alone; the statement card is docs/cards/LL-0306-energy-condition-implications.md. Limits: pointwise, dimension four; the strong condition does not imply the weak one and the weak does not imply the strong one (cosmo_energyConditions and the perfect-fluid equivalences of LL-0180), so no further implication is claimed. Trust check: dust satisfies the dominant condition, hence the null condition through the implication (the example at the end of the file)."
   since: unreleased
 - id: LL-0307
   title: "The gauge-fixed Ooguri state sum depends on the gauge set only through its forcing closure: mutually forcing gauge sets give equal sums at every cutoff, and a gauge set whose closure is every triangle gives 1"
@@ -6196,7 +6196,9 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (3)", check: "resolution of the identity"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "coherent intertwiners"}
+      - {ref: livine-speziale-2007, location: "eq. (15)", check: "norm"}
       - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
   review: kernel-checked
   note: "For group elements g, h : Fin N → SU(2) and doubled spins J, ⟨ι(g), ι(h)⟩ = ∫_{SU(2)} Π_a ((g_aᴴ k h_a)₀₀)^{J_a} dk with the Haar probability measure (inner_cohInt), and Π_a (J_a + 1) ∫ |ι(g)⟩⟨ι(g)| dg = P, the orthogonal projection onto the invariant subspace, with the Haar probability measure on SU(2)^N (resolution_cohInt; it follows from the resolution of the identity of the single coherent states, LL-0039). These are the overlap formula and the resolution of the identity of the Livine–Speziale intertwiners; the formulas were derived here and compared with the abstract and the coherent-state chapter of Perelomov at that level only, not with an equation."
@@ -6211,7 +6213,9 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (3)", check: "resolution of the identity"}
+      - {ref: livine-speziale-2007, location: "eq. (8)", check: "Spin(4)"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "coherent intertwiners"}
   review: kernel-checked
   note: "For self-dual labels J, anti-self-dual labels K and group elements (g₊, g₋), cohInt4 J K g = ι⁺(g₊) ⊗ ι⁻(g₋) is invariant under the Spin(4) action ρ_J(h₊) ⊗ ρ_K(h₋) (cohInt4_invariant); the overlap is the product of the two SU(2) overlaps (inner_cohInt4); and Π_a (J_a + 1)(K_a + 1) ∫∫ |ι⁺ ⊗ ι⁻⟩⟨ι⁺ ⊗ ι⁻| = P_J ⊗ P_K for the product of the Haar measures (resolution_cohInt4). The statements are the Spin(4) form of LL-0472; compared at the abstract of Livine–Speziale only."
   since: unreleased
@@ -7195,7 +7199,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
   review: kernel-checked
   note: "The metrics 4 delta / (1 - |x|^2)^2 on the open unit ball of R^n, (L^2 / x_0^2) eta on x_0 < 0 and (L^2 / x_last^2) eta on x_last > 0 (L nonzero) are coordinate metrics on their domains. This is the definitional piece of GE12: it states that the three formulas define metrics, not that they are maximally symmetric or of constant curvature (+1/L^2, -1/L^2, -1), which is not proved here. The formulas are the standard conformally flat forms; the comparison of the curvature values with the cited section (Carroll, chapter 8, maximally symmetric spaces) is pending, and no source was read at a location for these charts. Limits: one chart each, with no global statement."
   since: unreleased
@@ -7364,7 +7368,8 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (5.44)", check: "maximally symmetric"}
   review: kernel-checked
   note: "For a smooth symmetric nondegenerate metric (any signature) on a manifold modelled on Fin n -> R (any model with corners): HasConstantCurvature g K says that every locally smooth Levi-Civita connection has R(X, Y) Z = K (g(Y, Z) X - g(X, Z) Y) at every point (the sign convention of curvatureAt); IsMaximallySymmetric g K adds n(n+1)/2 smooth Killing fields of leviCivita g that are linearly independent (at most n(n+1)/2 exist on a connected manifold, finrank_killingFieldSpace_le for the model of R^n). HasConstantCurvature.of_charts: if in every chart the coordinate Riemann tensor of the coordinate metric is R^rho_{sigma mu nu} = K (delta^rho_mu g_{sigma nu} - delta^rho_nu g_{sigma mu}), the manifold has constant curvature K (through riemann_coord_compW, the chart formula of the curvature). Non-vacuity: Minkowski space has constant curvature 0. Compared with Carroll, Lecture Notes on General Relativity (arXiv gr-qc/9712019), read at section 5, p. 140, before eq. (5.44): 'a maximally symmetric space is one which possesses the largest possible number of Killing vectors, which on an n-dimensional manifold is n(n + 1)/2' (the definition), and section 3, p. 85, eq. (3.106): the curvature of a maximally symmetric space satisfies R_rho sigma mu nu = a^-2 (g_rho mu g_sigma nu - g_rho nu g_sigma mu) (a stated property). IsMaximallySymmetric is the count of the definition (n(n+1)/2 linearly independent smooth Killing fields) with the curvature property (3.106) for a^-2 = K, which with Carroll's convention [nabla_mu, nabla_nu] V^rho = R^rho_sigma mu nu V^sigma is HasConstantCurvature's R(X, Y) Z = K (g(Y, Z) X - g(X, Z) Y): the same statement as Carroll's, with his property in addition; HasConstantCurvature quantifies over every locally smooth Levi-Civita connection, a generalization. The cited eq. (8.1) is the FLRW metric, where maximally symmetric slices enter (p. 218, eq. (8.2))."
   since: unreleased
@@ -7414,7 +7419,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (8.59)", check: "de Sitter"}
   review: kernel-checked
   note: "The manifold is the whole of R x S^m (Mathlib's product of the line and the unit sphere of R^(m+1), the model transported to Fin (m+1) -> R, time first), m any natural number and L any nonzero real. The metric is the pullback of the Minkowski form -ab + <x, y> of R x R^(m+1) by iota(tau, omega) = (L sinh tau, L cosh tau omega), whose image is the hyperboloid eta(x, x) = L^2 (dSForm_dSIncl_self); in the coordinates (tau, omega) it is L^2 (-dtau^2 + cosh^2 tau dOmega^2), the global form of de Sitter space. d iota is injective with image exactly the eta-orthogonal complement of the point (dι_dSIncl_injective, exists_dι_dSIncl_eq), so the metric is nondegenerate on every tangent space (deSitterSpaceMetric, through pullback_nondeg_of_quadric). MEASURED: the metric has Lorentzian signature (-, +, ..., +) at every point (isLorentzianForm_deSitterSpaceMetric), shown with an explicit eta-orthonormal frame, (1/L) d_tau and (L cosh tau)^(-1) times preimages of an orthonormal basis of the orthogonal complement of omega, and isLorentzianForm_of_frame (n eta-orthonormal vectors of an n-dimensional space form a basis); deSitterSpaceLorentzian is the resulting LorentzianMetric. Curvature and Killing fields are separate entries. Comparison with the cited section (Carroll, chapter 8, de Sitter space as a hyperboloid in Minkowski space) pending: no source was read at the location."
   since: unreleased
@@ -7427,7 +7432,8 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (5.44)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (8.59)", check: "de Sitter"}
   review: kernel-checked
   note: "On the whole manifold deSitterSpace m = R x S^m with the metric induced from the hyperboloid eta(x, x) = L^2 (L nonzero), every eta-skew endomorphism B of the ambient Minkowski space R x R^(m+1) gives a field dSField with d iota (dSField) = B o iota (it exists because B x is eta-orthogonal to x and the image of d iota is that orthogonal complement); it is smooth (contMDiff_dSField, through contMDiffAt_section_of_immersion) and a Killing field of the Levi-Civita connection at every point (isKillingAt_dSField, through isKillingAt_of_related). exists_killing_deSitterSpace: n(n+1)/2 such fields, n = m + 1 the dimension, smooth, Killing at every point and linearly independent, the images of a basis of the library's Lorentz algebra skewEta (m + 2) (dimension (m+2)(m+1)/2) transported by the coordinates of dSForm_eq_minkowski; independence because a linear map vanishing on the hyperboloid is zero (eq_zero_of_vanish_dSIncl). This is the Killing part of maximal symmetry; constant curvature is a separate entry. Comparison with the cited section (Carroll, chapter 8, the isometries of de Sitter space as the Lorentz group of the embedding space) pending: no source was read at the location."
   since: unreleased
@@ -7475,7 +7481,8 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (5.44)", check: "maximally symmetric"}
   review: kernel-checked
   note: "On the whole manifold deSitterSpace m = R x S^m (dimension m + 1, any m) with the metric induced from the hyperboloid eta(x, x) = L^2 of R x R^(m+1), L nonzero: every locally smooth Levi-Civita connection has constant curvature 1/L^2 at every point (hasConstantCurvature_deSitterSpace, an instance of hasConstantCurvature_of_quadric), and with the n(n+1)/2 linearly independent smooth Killing fields of exists_killing_deSitterSpace (n = m + 1) the metric is maximally symmetric in the sense of IsMaximallySymmetric (isMaximallySymmetric_deSitterSpace). The metric is Lorentzian at every point (isLorentzianForm_deSitterSpaceMetric). Compared with Carroll, Lecture Notes on General Relativity (arXiv gr-qc/9712019), read at section 5, p. 140, before eq. (5.44): 'a maximally symmetric space is one which possesses the largest possible number of Killing vectors, which on an n-dimensional manifold is n(n + 1)/2', and section 3, p. 85, eq. (3.106): in any dimension the curvature of a maximally symmetric space satisfies R_rho sigma mu nu = a^-2 (g_rho mu g_sigma nu - g_rho nu g_sigma mu), stated without proof. IsMaximallySymmetric is the count of (5.44), as n(n+1)/2 linearly independent smooth Killing fields (that no metric has more is a general bound, not part of the statement), together with the curvature form (3.106) with a^-2 = K: with Carroll's convention [nabla_mu, nabla_nu] V^rho = R^rho_sigma mu nu V^sigma, (3.106) is R(X, Y) Z = K (g(Y, Z) X - g(X, Z) Y), the form of HasConstantCurvature. So the theorem is Carroll's definition with his curvature property in addition, not a weaker statement; the curvature is stated for every locally smooth Levi-Civita connection, a generalization. The cited location eq. (8.1) is the FLRW metric, where the maximally symmetric slices are introduced (p. 218, eq. (8.2) the same curvature form in three dimensions)."
   since: unreleased
@@ -7488,9 +7495,10 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
+      - {ref: carroll-1997, location: "eq. (5.44)", check: "maximally symmetric"}
   review: kernel-checked
-  note: "The manifold is the whole open unit ball of R^n (hyperbolicDomain n as an open subset, model 𝓘(ℝ, Fin n → ℝ)), any n. Its metric poincareBallMetric n is the metric induced by iota(x) = ((1 + |x|^2)/(1 - |x|^2), 2x/(1 - |x|^2)), a map onto the upper sheet of the hyperboloid eta(x, x) = -1 of Minkowski space R^(1,n); the induced form is 4 <u, v>/(1 - |x|^2)^2 (poincareBallMetric_apply), so its components in the coordinates of R^n are exactly the library's hyperbolicMetric n x = 4 delta/(1 - |x|^2)^2 (poincareBallMetric_single): this is the Poincare ball model on which the catalogue defines H^n. MEASURED: positive definite at every point (poincareBallMetric_pos). Every locally smooth Levi-Civita connection has constant curvature -1 (hasConstantCurvature_poincareBall, hasConstantCurvature_of_quadric with c = -1; d iota is injective, and onto the eta-orthogonal complement of the point by dimension, exists_eq_of_injective_of_ker); a basis of the Lorentz algebra skewEta (n+1) gives n(n+1)/2 linearly independent smooth Killing fields (exists_killing_poincareBall, through isKillingAt_of_related and contMDiffAt_section_of_immersion); so the ball is maximally symmetric with K = -1 (isMaximallySymmetric_poincareBall). Compared with Carroll, Lecture Notes on General Relativity (arXiv gr-qc/9712019), read at section 5, p. 140, before eq. (5.44) ('a maximally symmetric space is one which possesses the largest possible number of Killing vectors, which on an n-dimensional manifold is n(n + 1)/2', the definition) and section 3, p. 85, eq. (3.106) (the curvature of a maximally symmetric space satisfies R_rho sigma mu nu = a^-2 (g_rho mu g_sigma nu - g_rho nu g_sigma mu)): IsMaximallySymmetric is that count with the curvature form (3.106), K = a^-2, which with Carroll's convention is HasConstantCurvature; the same statement with the property in addition, and the curvature is stated for every locally smooth Levi-Civita connection, a generalization. The cited eq. (8.1) is the FLRW metric, where maximally symmetric slices enter (p. 218)."
+  note: "The manifold is the whole open unit ball of R^n (hyperbolicDomain n as an open subset, model 𝓘(ℝ, Fin n → ℝ)), any n. Its metric poincareBallMetric n is the metric induced by iota(x) = ((1 + |x|^2)/(1 - |x|^2), 2x/(1 - |x|^2)), a map onto the upper sheet of the hyperboloid eta(x, x) = -1 of Minkowski space R^(1,n); the induced form is 4 <u, v>/(1 - |x|^2)^2 (poincareBallMetric_apply), so its components in the coordinates of R^n are exactly the library's hyperbolicMetric n x = 4 delta/(1 - |x|^2)^2 (poincareBallMetric_single): this is the Poincare ball model on which the catalogue defines H^n. MEASURED: positive definite at every point (poincareBallMetric_pos). Every locally smooth Levi-Civita connection has constant curvature -1 (hasConstantCurvature_poincareBall, hasConstantCurvature_of_quadric with c = -1; d iota is injective, and onto the eta-orthogonal complement of the point by dimension, exists_eq_of_injective_of_ker); a basis of the Lorentz algebra skewEta (n+1) gives n(n+1)/2 linearly independent smooth Killing fields (exists_killing_poincareBall, through isKillingAt_of_related and contMDiffAt_section_of_immersion); so the ball is maximally symmetric with K = -1 (isMaximallySymmetric_poincareBall). Compared with Carroll, Lecture Notes on General Relativity (arXiv gr-qc/9712019), read at section 5, p. 140, before eq. (5.44) ('a maximally symmetric space is one which possesses the largest possible number of Killing vectors, which on an n-dimensional manifold is n(n + 1)/2', the definition) and section 3, p. 85, eq. (3.106) (the curvature of a maximally symmetric space satisfies R_rho sigma mu nu = a^-2 (g_rho mu g_sigma nu - g_rho nu g_sigma mu)): IsMaximallySymmetric is that count with the curvature form (3.106), K = a^-2, which with Carroll's convention is HasConstantCurvature; the same statement with the property in addition, and the curvature is stated for every locally smooth Levi-Civita connection, a generalization."
   since: unreleased
 - id: LL-0582
   title: "Anti-de Sitter space as the whole manifold S^1 x R^m (the quadric -|a|^2 + |x|^2 = -L^2 in R^(2,m)) is a Lorentzian manifold of constant curvature -1/L^2 with n(n+1)/2 independent Killing fields: it is maximally symmetric"
@@ -8949,4 +8957,390 @@
       - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
   review: kernel-checked
   note: "For a, b, c in a convex set D on which the curvature of a C² connection vanishes, the transport along a → b followed by b → c is the transport along a → c (transport_triangle_convex); transport_triangle_flat asks flatness only on the triangle x + sξ + tη, 0 ≤ t ≤ s ≤ 1. The two sides are compared through the diagonal staircase of the grid (staircase_exchange) and the staircase against the diagonal at O(ε²) per step (two_steps_diag). A step toward GC1 t2 (LL-0697). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0700
+  title: "The bc system of weight λ: on the fermionic Fock module of its modes, {b_m, cₙ} = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :bₙ c_{m−n}: + λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = −2(6λ² − 6λ + 1) for every λ, so c = −26 at λ = 2"
+  area: CFT
+  file: Lightlike/CFT/BcSystem.lean
+  decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero; λ is any element of the field. The modes are integer for every λ (for half-integer λ this is the Ramond-sector moding), with one fixed vacuum (bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0); the central charge does not depend on the sector or the vacuum, only the constant λ(1 − λ)/2 of L₀ does. The relation is an operator identity on the whole module. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-0701
+  title: "The βγ system of weight λ: on the bosonic Fock module of its modes, [γ_m, βₙ] = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :βₙ γ_{m−n}: − λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = 2(6λ² − 6λ + 1) for every λ, so c = 11 at λ = 3/2"
+  area: CFT
+  file: Lightlike/CFT/BetaGamma.lean
+  decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero; λ is any element of the field. The sign of c is fixed by the bracket [γ_m, βₙ] = δ_{m+n,0}. Integer modes for every λ (for λ = 3/2 this is the Ramond-sector moding of the superconformal ghosts); the central charge does not depend on the sector or the vacuum. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-0702
+  title: "The Neveu–Schwarz Majorana fermion: on the fermionic Fock module of its modes ψ_r, r ∈ ℤ + ½, {ψ_r, ψ_s} = δ_{r+s,0}, and L_m = ½ Σ_r (r + m/2) :ψ_{m−r} ψ_r: satisfy the Virasoro relations with central charge c = 1/2"
+  area: CFT
+  file: Lightlike/CFT/Majorana.lean
+  decls: [Lightlike.CFT.majPsi, Lightlike.CFT.majPsi_anticomm, Lightlike.CFT.majL, Lightlike.CFT.majL_comm_majPsi, Lightlike.CFT.majL_isVirasoroRel, Lightlike.CFT.majRep]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero; the relation is an operator identity on the whole module, and the module is a Virasoro module with C acting as 1/2. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-0703
+  title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
+  area: CFT
+  file: Lightlike/CFT/FreeFieldCentralCharges.lean
+  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The cancellations are sums of the central charges of separate modules; the central charge of a tensor product of modules is not constructed. The 10 free fermions are Majorana fermions (c = 1/2 each). Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-0704
+  title: A family of MHV amplitudes with the three-point seeds and the single-diagram BCFW recursions exists, so the BCFW characterisation of the Parke–Taylor amplitudes is not vacuous
+  area: GR
+  file: Lightlike/GR/ParkeTaylorRecFamily.lean
+  decls: [Lightlike.SpinorHelicity.isBCFWFamilyMHV_recFamily, Lightlike.SpinorHelicity.recFamily]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "three-point"}
+  review: kernel-checked
+  note: "eq_parkeTaylor_of_bcfw_mhv' (LL-0267) characterises the Parke–Taylor family as the families satisfying IsBCFWFamilyMHV: the three-point MHV amplitudes (Elvang–Huang (2.77)) as seeds and the single-diagram BCFW recursions of the [0,1⟩ shift with the anti-MHV three-point factor, for all kinematics. The Parke–Taylor family itself does not satisfy these recursions at every degenerate kinematic point (for ⟨02⟩ = 0 the right side vanishes), so the hypothesis needs a witness. The right sides do not depend on the square spinors: with c = ⟨01⟩/⟨02⟩ the three-point factors divided by ⟨12⟩[12] are c³/⟨12⟩ and 1/(c⟨12⟩), for all spinors, also c = 0 or [12] = 0 (antiMHV3_one_all, antiMHV3_two_all, antiMHV3_far_all). The family recFamily defined by the recursions from the seeds therefore satisfies every field (isBCFWFamilyMHV_recFamily). Difference (representation, approved with the milestone): the recursion is the surviving-channel form of BCFW (Britto–Cachazo–Feng §3.1)."
+  since: unreleased
+- id: LL-0705
+  title: For five gluons on the closed class Gen5 the colour-ordered Berends–Giele amplitude is the Parke–Taylor amplitude, at an explicit rational point for every position of the second negative gluon
+  area: GR
+  file: Lightlike/GR/MHVFiveAmplitude.lean
+  decls: [Lightlike.SpinorHelicity.trueAmp_five, Lightlike.SpinorHelicity.trueAmp_five_point]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.80)", check: "Parke-Taylor"}
+  review: kernel-checked
+  note: "trueAmp_five: for five-gluon kinematics in the class Gen5 (generic five-gluon kinematics with nonzero three-particle propagators, distinct poles and the pole spinors of the channel [1,3]; closed under the reductions of the induction, Gen5_closed, LL-0509) and references with nonzero brackets, the colour-ordered Berends–Giele amplitude trueAmp 2 j equals ptN 2 j = ⟨0j⟩⁴/(⟨01⟩⋯⟨40⟩); it is trueAmp_eq_ptN (LL-0398) on this class. trueAmp_five_point: at the explicit rational point l5, lt5 of Gen5 (gen5_point) with the references (−6, −5), (−6, −6), the formula holds for every 1 ≤ j ≤ 4, so the class is nonempty and the statement is not vacuous. Labels from 0."
+  since: unreleased
+- id: LL-0706
+  title: A BCFW shift with a boundary term at large z misses the amplitude, while a good shift recovers it, for the four-gluon Parke–Taylor amplitude at an explicit point
+  area: GR
+  file: Lightlike/GR/BCFWBadShift.lean
+  decls: [Lightlike.SpinorHelicity.badShift_residue_misses, Lightlike.SpinorHelicity.goodShift_residue_recovers, Lightlike.SpinorHelicity.badAmp_eq, Lightlike.SpinorHelicity.goodAmp_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "large-z"}
+  review: kernel-checked
+  note: "The four-gluon Parke–Taylor amplitude ⟨01⟩⁴/(⟨01⟩⟨12⟩⟨23⟩⟨30⟩) (negative gluons 0, 1) at the angle spinors (1,0), (0,1), (1,1), (1,2). Under the bad [2,0⟩ shift |0̂⟩ = |0⟩ − z|2⟩ (a [+,−⟩ shift, Elvang–Huang (3.11)) it is (1 − z)³/(2 − z) for every z (badAmp_eq); badShift_residue_misses: ‖A(z)‖ ≥ 1 at points of arbitrarily large modulus, A(z)/z is holomorphic off {0, 2}, the residue at its only pole z = 2 ≠ 0 is 1/2 (the limit of (z − 2)A(z)/z over the punctured neighbourhood), and A(0) = 1/2 ≠ −1/2, so the residue sum of the BCFW recursion misses the amplitude. Control, goodShift_residue_recovers: under the good [1,2⟩ shift |2̂⟩ = |2⟩ − z|1⟩ ([−,+⟩) the amplitude is 1/(2(1 + z)) (goodAmp_eq), tends to 0, A(z)/z is holomorphic off {0, −1}, and the residue at z = −1 is −1/2 = −A(0). Numerical check before the proof (Python, exact fractions): bad A(0) + Res = 1, A(10⁶) ≈ 10¹²; good A(0) + Res = 0, A(10⁶) ≈ 5·10⁻⁷. One explicit point, not a statement for every bad shift."
+  since: unreleased
+- id: LL-0707
+  title: "The U(1) holonomy around a loop is exp(i · flux): for A = −i a with a real C¹ 1-form a and a loop that is the bottom side of a C² map of [0, 1]² constant on the other three sides, the transport around the loop is exp(i ∫∫ da)"
+  area: Gauge
+  file: Lightlike/Gauge/Connection/AbelianPath.lean
+  decls: [Lightlike.Gauge.holonomy_u1_eq_exp_flux, Lightlike.Gauge.circulation_eq_flux, Lightlike.Gauge.uniformField_circulation_eq_flux]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "GC1 t1. For a : E → (E →L[ℝ] ℝ) of class C¹ on a normed space, A = −i a (u1Conn), and Sg : ℝ² → E of class C² with Sg (x, 1) = Sg (0, y) = Sg (1, y) = Sg (0, 0) for x, y ∈ [0, 1], every transport U along the loop γ t = Sg (t, 0) satisfies U 1 = exp(i Φ), Φ = ∫₀¹∫₀¹ f(∂₁Sg, ∂₂Sg) with f(η, ξ) = ∂_η a(ξ) − ∂_ξ a(η) (fieldStrength); the flux is through the surface Sg, the loop's spanning surface. The proof: the abelian transport is exp(−∫ A(γ)γ') (IsPathTransport.eq_exp_of_primitive), and Green's theorem on the square (circulation_eq_flux, from Mathlib's divergence theorem on a box) turns the circulation into the integral of the curvature, which is −i f (curvature_u1Conn). Check: for the uniform field on the parallelogram Sg(s, t) = x + s a + t b' the flux is i b det(a, b'), the circulation that squareHolonomy_uniformField computes on the four legs (uniformField_circulation_eq_flux); for b = 1 on the unit square the flux is 1. Sign convention: uniformField b is A = −i a with the real potential a(y) = −(b/2) det(y, ·), whose field strength is −b dx₁ ∧ dx₂, so exp(i · flux) here is exp(−i b det(a, b')), the exp(−iΦ) of squareHolonomy_uniformField; the two forms differ only by the convention A = −i a between a U(1) connection and a real potential, not by a sign error. The loop is the bottom of a C² square map; a general spanning surface (a disc) is not treated. Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0708
+  title: The van der Pol oscillator has a limit cycle for every μ > 0
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/VanDerPol.lean
+  decls: [Lightlike.PlanarDynamics.vanDerPol_limit_cycle, Lightlike.PlanarDynamics.exists_vdpW_deriv_neg, Lightlike.PlanarDynamics.exists_norm_le_of_vdpW_le, Lightlike.PlanarDynamics.poincare_bendixson_fails_with_equilibrium]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For every μ > 0 the system ẋ = y, ẏ = μ (1 − x²) y − x has a limit cycle (vanDerPol_limit_cycle): a non-constant periodic solution η on the whole line and a forward solution γ with γ 0 not on the orbit of η and ω(γ) = range η, a limit cycle in the sense of a periodic orbit that is the ω-limit set of another trajectory. Proof by poincare_bendixson with two barriers: in Liénard coordinates u = x, v = y + μ (x³/3 − x), the function W = (u² + v²)/2 − μ⁻¹ v arctan u decreases along solutions wherever W > R (exists_vdpW_deriv_neg) and has bounded sublevel sets (exists_norm_le_of_vdpW_le); and x² + y² does not decrease while below 1, so ω(γ) avoids the origin, the only equilibrium. Trust control (poincare_bendixson_fails_with_equilibrium): for ẋ = −x the bounded orbit (e^(−t), 0) has ω-limit set {0}, an equilibrium, and no non-constant curve has range {0}, so the conclusion fails when the hypothesis does. Uniqueness of the limit cycle is not proved. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
+- id: LL-0709
+  title: Lyapunov, asymptotic and exponential stability of an equilibrium, and exponential implies asymptotic stability
+  area: ODE
+  file: Lightlike/ODE/LinearizedStability.lean
+  decls: [Lightlike.ODE.IsLyapunovStable, Lightlike.ODE.IsAsymptoticallyStable, Lightlike.ODE.IsExponentiallyStable, Lightlike.ODE.IsExponentiallyStable.isAsymptoticallyStable]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+  review: kernel-checked
+  note: "For ẋ = f(x) on a real normed space: Lyapunov stability quantifies over solutions on intervals [0, T] (starting within δ, they stay within ε); asymptotic stability adds that from every point near x₀ a solution on [0, ∞) exists and every such solution tends to x₀; exponential stability asks for the existence of solutions on [0, ∞) and ‖γ t − x₀‖ ≤ C e^{−αt} ‖γ 0 − x₀‖ for every solution on [0, T]. Exponential stability implies asymptotic stability (IsExponentiallyStable.isAsymptoticallyStable). Definitions for the linearized stability theorem; the comparison with the registered source is pending. These are the notions of stability in which Teschl states Theorem 6.10 (the linearization theorem, LL-0711); the comparison of the definitions with Teschl is pending."
+  since: unreleased
+- id: LL-0710
+  title: For a real square matrix whose eigenvalues all have negative real part, ‖e^{tA}‖ ≤ C e^{−αt}, with no symmetry assumption
+  area: ODE
+  file: Lightlike/ODE/LinearizedStability.lean
+  decls: [Lightlike.ODE.norm_exp_le_of_re_neg, Lightlike.ODE.exists_norm_exp_smul_le, Lightlike.ODE.exists_genEigen_decomposition]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+  review: kernel-checked
+  note: "For A a real n × n matrix (acting on ℝⁿ with the sup norm, matCLM A) whose complex eigenvalues (IsComplexEigenvalue: eigenvalues of A acting on ℂⁿ) all have negative real part, there are C, α > 0 with ‖e^{tA}‖ ≤ C e^{−αt} for all t ≥ 0 (norm_exp_le_of_re_neg); A need not be symmetric or normal. Over ℂ: a linear map of a finite-dimensional space decomposes the space into generalized eigenspaces with bounded projections (exists_genEigen_decomposition), and ‖e^{tB}‖ ≤ C e^{βt} for t ≥ 0 when every eigenvalue has real part < β (exists_norm_exp_smul_le); on the generalized eigenspace of μ the exponential is e^{tμ} times a finite exponential series of a nilpotent map. The real exponential is the restriction of the complex one by uniqueness for linear equations. Piece of the linearized stability theorem; the comparison with the registered source is pending. This is the linear case of Teschl, Theorem 6.10 (LL-0711), and the estimate its proof uses; the comparison with Teschl is pending."
+  since: unreleased
+- id: LL-0711
+  title: Linearized stability, if every eigenvalue of Df(x₀) has negative real part then x₀ is exponentially, hence asymptotically, stable
+  area: ODE
+  file: Lightlike/ODE/Linearization.lean
+  decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.norm_sub_exp_le]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+  review: kernel-checked
+  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
+  since: unreleased
+- id: LL-0712
+  title: Linearized instability, if some eigenvalue of Df(x₀) has positive real part then x₀ is not Lyapunov stable, whatever the other eigenvalues
+  area: ODE
+  file: Lightlike/ODE/Instability.lean
+  decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.exists_spectral_split, Lightlike.ODE.exists_spectral_gap]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: berglund-2001, location: "Corollary 2.2.11"}
+  review: kernel-checked
+  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
+  since: unreleased
+- id: LL-0713
+  title: "One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/ZeroDim/OnePI.lean
+  decls: [Lightlike.FieldTheory.GraphAlg.IsOnePI, Lightlike.FieldTheory.GraphAlg.cutEdge, Lightlike.FieldTheory.GraphAlg.cutEdge_smul, Lightlike.FieldTheory.GraphAlg.isOnePI_smul, Lightlike.FieldTheory.GraphAlg.melon_isOnePI, Lightlike.FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0714
+  title: "The Connes–Kreimer Hopf algebra of rooted forests over ℚ: the coproduct Δ(t) = Σ_C P^C(t) ⊗ R^C(t) over the admissible cuts (the empty and the total cut included) is a coassociative algebra map, with the counit vanishing on trees a bialgebra, and with the antipode S(t) = −t − Σ_C S(P^C(t)) R^C(t) over the proper admissible cuts a Hopf algebra"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Antipode.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts, Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes–Kreimer arXiv:hep-th/9808042v1 §2, eqs. (44)–(51), read from the arXiv PDF: (50) is the defining recursion and (51) the cut formula; that source is not yet in the registered source list, so the source field is pending. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
+  since: unreleased
+- id: LL-0715
+  title: "The Connes–Kreimer coproduct of rooted forests is coassociative, and with the counit that vanishes on every tree the algebra of rooted forests over ℚ is a bialgebra; the coproduct of a tree is the sum over its admissible cuts"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Bialgebra.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.comul_coassoc, Lightlike.FieldTheory.RootedTrees.instBialgebraForests]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Source as in the Hopf algebra entry (Connes–Kreimer arXiv:hep-th/9808042 §2, pending registration). No unproved hypothesis."
+  since: unreleased
+- id: LL-0716
+  title: "The coproduct of a rooted tree is the sum over its admissible cuts: Δ(t) = Σ_C P^C(t) ⊗ R^C(t), the empty cut giving 1 ⊗ t and the total cut t ⊗ 1"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Cuts.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT2 p1. The admissible cuts of node(t₁, …, tₙ) are defined recursively (cutsT, choices): the total cut, or for every child a cut of it, cutting the edge above a child being that child's total cut; this is Connes–Kreimer's 'at most one elementary cut on any path to the root' (arXiv:hep-th/9808042 §2, (47), (51)). empty_mem_cutsT and total_mem_cutsT give the two trivial terms. No unproved hypothesis."
+  since: unreleased
+- id: LL-0717
+  title: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T on a commutative ℚ-algebra A, every character φ of the Connes–Kreimer Hopf algebra of rooted forests factors as φ = φ₋^{*−1} ⋆ φ₊, with the counterterm character φ₋ = −T(φ̄) and φ₊ = (1 − T)φ̄ on the augmentation ideal, φ₋ in T(A) and φ₊ in (1 − T)(A)"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/Birkhoff.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
+  review: kernel-checked
+  note: "FT2 p2. A Rota–Baxter projection is T with T ∘ T = T and T(xy) + T(x)T(y) = T(T(x)y + xT(y)) (RotaBaxterProj); φ₋ (counterChar) is the character with φ₋(t) = −T(φ̄(t)) on trees, φ̄ the Bogoliubov preparation, φ̄(t) = φ(t) + Σ_C φ₋(P^C)φ(R^C) over the proper admissible cuts (prepMap_X_mk_eq_cuts); φ₊ = φ₋ ⋆ φ (renormChar); φ₋^{*−1} = φ₋ ∘ S, two-sided, in Mathlib's convolution monoid. The Rota–Baxter property enters through the closure of T(A) and (1 − T)(A) under products, which carries the recursion from trees to all forests of ker ε. Setting compared with Connes–Kreimer arXiv:hep-th/9912092 §III: (1) rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042, Kreimer arXiv:q-alg/9707029), not the Feynman-graph Hopf algebra, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U (24); (4) the plain coproduct with T in the target, as in arXiv:hep-th/9912092, not Kreimer's R-dependent coproduct (q-alg/9707029, (33)). No unproved hypothesis."
+  since: unreleased
+- id: LL-0718
+  title: "Minimal subtraction, the pole part of a formal Laurent series over a field of characteristic zero, is a Rota–Baxter projection that is neither zero nor the identity, and every character of the Connes–Kreimer Hopf algebra with values in Laurent series has its Birkhoff decomposition with pole-part counterterms and regular renormalized values"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/MinimalSubtraction.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.minimalSubtractionRB, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_zero, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_id, Lightlike.FieldTheory.RootedTrees.birkhoff_minimalSubtraction]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
+  review: kernel-checked
+  note: "FT2 p2. T = HahnSeries.truncLT 0 on LaurentSeries K; Rota–Baxter because the pole parts and the power series are both closed under products (RotaBaxterProj.ofSplit); T(z⁻¹) = z⁻¹ and T(1) = 0. Setting difference (3): formal Laurent series K((z)) at 0, T the pole part; the analytic statements of arXiv:hep-th/9912092 (γ₋ holomorphic on C₋, γ₋(∞) = 1, (50)) are not claimed. The ℚ-algebra structure used is Mathlib's coefficientwise HahnSeries.instAlgebra (a local instance; see the module docstring). Control: the projection of ℚ[X] onto ℚ·X is idempotent but not Rota–Baxter, and the counterterm leaves its image (projX_not_rotaBaxter, RootedTrees/BirkhoffTests.lean). No unproved hypothesis."
+  since: unreleased
+- id: LL-0719
+  title: "The Euclidean one-loop master integral: for ν > 0, q ∈ ℝ^d and M > |q|², in every integer dimension 0 < d < 2ν, (k² + 2k·q + M)^{−ν} is integrable and ∫ dᵈk (k² + 2k·q + M)^{−ν} = π^{d/2} Γ(ν − d/2)/Γ(ν) · (M − |q|²)^{d/2 − ν}"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/OneLoop.lean
+  decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop, Lightlike.FieldTheory.DimReg.lintegral_oneLoop, Lightlike.FieldTheory.DimReg.schwinger_rpow_neg]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  since: unreleased
+- id: LL-0720
+  title: "The master formula continued in the dimension: F(D) = π^{D/2} Γ(ν − D/2)/Γ(ν) · a^{D/2 − ν} is meromorphic on ℂ, equals the master integral at its integer dimensions, and its poles are exactly the points D = 2ν + 2j, j ∈ ℕ, all simple"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/Continuation.lean
+  decls: [Lightlike.FieldTheory.DimReg.dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster, Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For ν > 0 and a = M − |q|² > 0. Simple poles as meromorphicOrderAt = −1; analytic at every other point. The continuation is through the Gamma function, not an axiomatic D-dimensional integral. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  since: unreleased
+- id: LL-0721
+  title: "The massive tadpole π^{d/2} Γ(1 − d/2) m^{d−2}: the case ν = 1, q = 0, M = m² of the master integral, with simple poles at d = 2, 4, 6, …; at d = 4 its dimensionally regularised finite part π² m² (γ − 1 + log π + log m²) differs from the hard-cutoff finite part π² m² log m²"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/Tadpole.lean
+  decls: [Lightlike.FieldTheory.DimReg.tadpole, Lightlike.FieldTheory.DimReg.integral_tadpole_eq, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole, Lightlike.FieldTheory.DimReg.analyticAt_tadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole_eq, Lightlike.FieldTheory.DimReg.tendsto_cutoffTadpole_finitePart, Lightlike.FieldTheory.DimReg.tendsto_tadpole_finitePart, Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. Source pending: the tadpole value is to be registered with Weinzierl, arXiv:hep-ph/0604068, at a location its record confirms; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
+  since: unreleased
+- id: LL-0722
+  title: Trust checks of linearized stability, ẋ = −x stable and ẋ = x unstable, the centre outside both theorems, and a non-normal Jordan block stable
+  area: ODE
+  file: Lightlike/ODE/TestsStability.lean
+  decls: [Lightlike.ODE.neg_isAsymptoticallyStable, Lightlike.ODE.id_not_isLyapunovStable, Lightlike.ODE.centre_not_re_neg, Lightlike.ODE.centre_not_re_pos, Lightlike.ODE.jordan_symm_not_negDef, Lightlike.ODE.jordan_isAsymptoticallyStable]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 6.10"}
+      - {ref: berglund-2001, location: "Corollary 2.2.11"}
+  review: kernel-checked
+  note: "The trust checks of the DS1 milestone, each through the main theorems. On ℝ: ẋ = −x is exponentially and asymptotically stable (neg_isAsymptoticallyStable, by isExponentiallyStable_of_re_neg) and ẋ = x is not Lyapunov stable (id_not_isLyapunovStable, by not_isLyapunovStable_of_re_pos). The centre ẋ = (−y, x) has the eigenvalue i of real part 0, so the hypothesis of the stability theorem fails (centre_not_re_neg), and no eigenvalue has positive real part, so that of the instability theorem fails too (centre_not_re_pos). The Jordan block A with rows (−1, 100) and (0, −1) has a symmetric part that is not negative definite (vᵀAv = 98 for v = (1, 1), jordan_symm_not_negDef), yet ẋ = Ax is exponentially and asymptotically stable (jordan_isAsymptoticallyStable), since −1 is its only eigenvalue."
+  since: unreleased
+- id: LL-0723
+  title: "Poisson point processes with an arbitrary intensity measure"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Basic.lean
+  decls: [Lightlike.Probability.IsPoissonProcess]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "IsPoissonProcess P N λ: N : Ω → Measure α is measurable, N ω B ∈ ℕ ∪ {∞} for measurable B, N(B) has the law Po(λ(B)) whenever λ(B) < ∞, and for every k and pairwise disjoint measurable B₁, …, B_k the counts N(B₁), …, N(B_k) are independent (Last–Penrose, Definition 3.1). The clause of the source that N(B) = ∞ almost surely when λ(B) = ∞ is not part of the definition. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0724
+  title: "The counts of a Poisson number of independent points on finitely many disjoint sets are independent"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/FiniteIndependence.lean
+  decls: [Lightlike.Probability.integral_poissonProcess_exp_sum, Lightlike.Probability.iIndepFun_poissonProcess_ptCount]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For the finite-intensity process poissonProcess r ν (a Po(r) number of i.i.d. points with law ν) and pairwise disjoint measurable B₁, …, B_k, E exp(i ∑ tᵢ N(Bᵢ)) = exp(∑ r ν(Bᵢ)(e^{itᵢ} − 1)) (integral_poissonProcess_exp_sum), so the counts are independent (iIndepFun_poissonProcess_ptCount, by Mathlib iIndepFun_iff_charFun_pi). This extends the two-set result indepFun_poissonProcess_ptCount. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0725
+  title: "Poisson processes exist for every σ-finite intensity, and more generally for every s-finite intensity"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Existence.lean
+  decls: [Lightlike.Probability.exists_isPoissonProcess, Lightlike.Probability.exists_isPoissonProcess_of_sFinite, Lightlike.Probability.map_superN_apply, Lightlike.Probability.iIndepFun_superN]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For every s-finite measure λ on a measurable space α there are a probability space and a Poisson process with intensity λ on it (exists_isPoissonProcess_of_sFinite, Last–Penrose, Theorem 3.6), hence for every σ-finite λ (exists_isPoissonProcess, the RN1 main statement). The process is the superposition of independent finite-intensity processes of the pieces λⱼ of λ = ∑ⱼ λⱼ (Mathlib sfiniteSeq): N(B) is the sum of independent Po(λⱼ(B)) counts, with law Po(λ(B)) when λ(B) < ∞ (map_superN_apply), and the counts on disjoint sets are independent (iIndepFun_superN). The empty space is included. As in IsPoissonProcess, N(B) = ∞ a.s. for λ(B) = ∞ is not shown. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0726
+  title: "The law of a random measure is determined by its disjoint counts, so a Poisson process of finite intensity has a unique law"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Uniqueness.lean
+  decls: [Lightlike.Probability.ext_of_map_disjoint, Lightlike.Probability.IsPoissonProcess.map_counts, Lightlike.Probability.IsPoissonProcess.map_eq]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "Two probability measures on Measure α (Giry σ-algebra) that give every vector (m(D₁), …, m(D_k)) for pairwise disjoint measurable Dᵢ the same law are equal (ext_of_map_disjoint: cylinder sets form a generating π-system, and values on arbitrary sets are sums over the 2^k atoms). The joint law of disjoint counts of a Poisson process is the product of Poisson laws (IsPoissonProcess.map_counts), so two Poisson processes with the same finite intensity have the same law (IsPoissonProcess.map_eq; Last–Penrose, Proposition 3.2, for finite λ). The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0727
+  title: "Given its number of points in a set of finite positive intensity, a Poisson process restricted to that set is a sample of independent points"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Conditioning.lean
+  decls: [Lightlike.Probability.IsPoissonProcess.cond_restrict, Lightlike.Probability.IsPoissonProcess.restrict, Lightlike.Probability.isPoissonProcess_configMeasure]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For a Poisson process N with intensity λ (any measure) and a measurable B with 0 < λ(B) < ∞, the law of N|_B under P[· | N(B) = n] is the law of ∑_{i<n} δ_{Xᵢ} for X₁, …, Xₙ independent with law λ[|B] = λ(· ∩ B)/λ(B) (IsPoissonProcess.cond_restrict; Last–Penrose, Proposition 3.8, applied to the restriction). The proof: N|_B is a Poisson process with intensity λ|_B (IsPoissonProcess.restrict), and so is the counting measure of the finite process poissonProcess λ(B) λ[|B] (isPoissonProcess_configMeasure); uniqueness and cond_poissonProcess_count conclude. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0728
+  title: "The count of a set of finite intensity has mean and variance equal to the intensity"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Moments.lean
+  decls: [Lightlike.Probability.IsPoissonProcess.integral_count, Lightlike.Probability.IsPoissonProcess.variance_count, Lightlike.Probability.variance_poissonMeasure]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For a Poisson process N with intensity λ and a measurable B with λ(B) < ∞: E N(B) = λ(B) (IsPoissonProcess.integral_count) and Var N(B) = λ(B) (IsPoissonProcess.variance_count), with the real-valued count (N ω B).toReal; Var Po(r) = r (variance_poissonMeasure). The RN1 trust check t1. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0729
+  title: "Non-vacuity: a Poisson process with Lebesgue intensity on the line, with its count and conditioning on the unit interval"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Tests.lean
+  decls: [Lightlike.Probability.lebesgue_count_unit, Lightlike.Probability.lebesgue_cond_unit]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "Lebesgue measure on ℝ is σ-finite and infinite; the existence theorem gives a Poisson process with this intensity, whose count of [0, 1] has mean and variance 1 (lebesgue_count_unit), and for which, given N([0, 1]) = n, the points in [0, 1] are n independent uniform points (lebesgue_cond_unit). The hypotheses of the main theorems are therefore satisfiable."
+  since: unreleased
+- id: LL-0730
+  title: "A binomial process has dependent counts on disjoint sets, so it is not a Poisson process"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Binomial.lean
+  decls: [Lightlike.Probability.not_indepFun_binomialMeasure, Lightlike.Probability.not_isPoissonProcess_binomialMeasure]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For a probability measure ν, n ≥ 1 and disjoint measurable A, B with ν(A), ν(B) > 0, the counts of the binomial process binomialMeasure n x = ∑_{i<n} δ_{x i} (n i.i.d. points with law ν, under sample ν) in A and B are not independent (not_indepFun_binomialMeasure; their covariance is −n ν(A) ν(B), not_indepCount_sample), so the binomial process is not a Poisson process for any intensity (not_isPoissonProcess_binomialMeasure). The RN1 trust check t2 in the language of random measures. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
   since: unreleased

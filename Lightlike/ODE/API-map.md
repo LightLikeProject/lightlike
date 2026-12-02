@@ -1,0 +1,52 @@
+# Ordinary differential equations
+
+## Abstract (Alpha)
+
+This API collects results on autonomous ordinary differential equations on finite-dimensional real spaces that
+are used across the library. It defines the stability of an equilibrium and proves the exponential decay of the
+exponential of a real square matrix whose eigenvalues all have negative real part, the linear part of the
+linearized stability theorem, and the theorem itself: an equilibrium of a C¹ field at which every eigenvalue of the
+derivative has negative real part is exponentially stable; if some eigenvalue has positive real part, it is unstable.
+
+## Content (Alpha)
+
+An equilibrium of ẋ = f(x) is Lyapunov stable if solutions starting close to it stay close, asymptotically stable if
+moreover solutions from a neighbourhood exist for all time and tend to it, and exponentially stable if they do so at
+an exponential rate; exponential stability implies asymptotic stability [1].
+
+For a complex linear map of a finite-dimensional space the space is the direct sum of the generalized eigenspaces,
+with bounded projections, and the exponential of the map grows at most like e^{βt} for every β above the real parts
+of the eigenvalues [1]. For a real square matrix whose complex eigenvalues all have negative real part,
+‖e^{tA}‖ ≤ C e^{−αt} for t ≥ 0, with no symmetry assumption on A [1].
+
+Near an equilibrium a solution follows the linear flow: if f(x) is D(x − x₀) up to ε ‖x − x₀‖, the solution differs
+from x₀ + e^{tD}(x(0) − x₀) by at most ε ‖x(0) − x₀‖ t e^{(2‖D‖+1)t} while it stays near x₀ [2]. Hence the linearized
+stability theorem: for f : ℝⁿ → ℝⁿ of class C¹ with f(x₀) = 0, if every eigenvalue of Df(x₀) has negative real part,
+then x₀ is exponentially stable, and so asymptotically stable [2] {1}.
+
+For a complex linear map, the generalized eigenspaces whose eigenvalues have real part at least σ₊ and those with
+real part at most σ₋ < σ₊ give a splitting that commutes with e^{tB}, on which e^{tB} grows at least like e^{bt} and
+at most like e^{at} for any b < σ₊ and a > σ₋ [3]. Hence linearized instability: if some eigenvalue of Df(x₀) has
+positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues are, imaginary ones included [3] {2}.
+
+Trust checks: ẋ = −x is asymptotically stable and ẋ = x is not; the centre ẋ = (−y, x) satisfies the hypothesis of
+neither theorem; the Jordan block with rows (−1, 100) and (0, −1), whose symmetric part is not negative definite, is
+asymptotically stable [4].
+
+## Lean References
+
+1. Lightlike/ODE/LinearizedStability.lean - `ODE.IsLyapunovStable`, `ODE.IsAsymptoticallyStable`,
+   `ODE.IsExponentiallyStable`, `ODE.IsExponentiallyStable.isAsymptoticallyStable`,
+   `ODE.exists_genEigen_decomposition`, `ODE.exists_norm_exp_smul_le`, `ODE.norm_exp_le_of_re_neg`
+2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`
+3. Lightlike/ODE/Instability.lean - `ODE.exists_spectral_split`, `ODE.exists_spectral_gap`,
+   `ODE.not_isLyapunovStable_of_re_pos`
+4. Lightlike/ODE/TestsStability.lean - `ODE.neg_isAsymptoticallyStable`, `ODE.id_not_isLyapunovStable`,
+   `ODE.centre_not_re_neg`, `ODE.centre_not_re_pos`, `ODE.jordan_symm_not_negDef`,
+   `ODE.jordan_isAsymptoticallyStable`
+
+## References
+
+1. G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in Mathematics 140,
+   American Mathematical Society (2012).
+2. N. Berglund, *Geometrical Theory of Dynamical Systems*, lecture notes, ETH Zürich (2001), arXiv:math/0111177.

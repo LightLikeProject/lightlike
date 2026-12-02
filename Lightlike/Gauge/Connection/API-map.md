@@ -53,6 +53,11 @@ The fine chord polygons of a null-homotopy have trivial transport, and a chord d
 second order [20]; hence a connection flat on an open set has trivial holonomy on every piecewise `C¹` loop that is
 null-homotopic there, and a connection flat everywhere on every piecewise `C¹` loop [21].
 
+For an abelian connection the transport along a piecewise `C¹` path is the exponential of minus a primitive of
+`A(γ)(γ')`; Green's theorem on the square turns the circulation around the boundary of a `C²` map of `[0, 1]²` into
+the integral of the curvature, so the `U(1)` holonomy of `A = -i a` around a loop bounding such a square is
+`exp(i · flux)`, which agrees with the uniform field computed on the parallelogram [22].
+
 ## Lean References
 
 1. Lightlike/Gauge/Connection/Basic.lean - `Gauge.Connection`, `Gauge.curvature`, `Gauge.curvature_antisymm`,
@@ -121,6 +126,10 @@ null-homotopic there, and a connection flat everywhere on every piecewise `C¹` 
    `Gauge.norm_sub_oprod_mul_le`
 21. Lightlike/Gauge/Connection/FlatHolonomy.lean - `Gauge.holonomy_eq_one_of_flat_nullHomotopic`,
    `Gauge.holonomy_eq_one_of_flat`, `Gauge.piecePartition`
+
+22. Lightlike/Gauge/Connection/AbelianPath.lean - `Gauge.IsPathTransport.eq_exp_of_primitive`,
+   `Gauge.circulation_eq_flux`, `Gauge.u1Conn`, `Gauge.fieldStrength`, `Gauge.curvature_u1Conn`,
+   `Gauge.holonomy_u1_eq_exp_flux`, `Gauge.uniformField_circulation_eq_flux`
 
 ## References
 

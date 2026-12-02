@@ -2229,7 +2229,7 @@ milestones:
       - id: r1
         kind: review
         text: "The statements match Last–Penrose, Lectures on the Poisson Process, Definition 3.1, Theorem 3.6 and Proposition 3.8"
-        review_evidence: null
+        review_evidence: "Independent review (2 Dec 2026, a session that wrote none of the RN1 code) of IsPoissonProcess, exists_isPoissonProcess_of_sFinite, exists_isPoissonProcess, IsPoissonProcess.cond_restrict, integral_count and variance_count (Lightlike/Probability/PoissonProcess/) against Last–Penrose, Lectures on the Poisson Process (the authors' version of 21 August 2017), Definition 3.1, Theorem 3.6 and Proposition 3.8 (PDF pp. 31, 33, 35), read at those places. MATCH with named differences. IsPoissonProcess is Definition 3.1: an integer-valued random measure with Poisson counts and independent counts on pairwise disjoint sets; difference (scope, named in its docstring): the counts are required to be Poisson only when λ(B) < ∞, while the source's Po(λ(B)) includes λ(B) = ∞ with the convention P(η(B) = ∞) = 1 (Ch. 1). exists_isPoissonProcess_of_sFinite is Theorem 3.6 as stated, for s-finite λ; the RN1 main theorem exists_isPoissonProcess, for σ-finite λ, is its corollary, so the milestone's σ-finite form is weaker than the source's s-finite one and both are proved. IsPoissonProcess.cond_restrict is the second assertion of Proposition 3.8 applied to the restriction η|_B with 0 < λ(B) < ∞ (the source states it for the whole space with 0 < λ(X) < ∞): given N(B) = n, N|_B has the law of n independent points with law λ(· ∩ B)/λ(B); the first assertion (the mixed binomial form) is not stated as such. integral_count and variance_count (E N(B) = Var N(B) = λ(B) for λ(B) < ∞) are not among the three cited statements; they are the standard Poisson moments."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -2356,17 +2356,17 @@ milestones:
       - id: m1
         kind: main
         text: "The BCFW recursion with three-point seeds gives the Parke–Taylor formula: every family of colour-ordered MHV amplitudes that satisfies the BCFW recursion with the three-point MHV amplitudes as seeds equals ⟨ij⟩⁴/(⟨12⟩⟨23⟩⋯⟨n1⟩) for every n ≥ 3, every pair i ≠ j of negative-helicity positions, and generic spinor kinematics"
-        decls: []
+        decls: [Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv', Lightlike.SpinorHelicity.isBCFWFamilyMHV_recFamily]
         hint: "On main: Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv' (GR/ParkeTaylorAll.lean:234, LL-0267): the recursion and the seeds are the fields of IsBCFWFamilyMHV, which is what the done-when assumes. Britto–Cachazo–Feng, arXiv:hep-th/0412308, §3.1 (read); BCFW, arXiv:hep-th/0501052 (registered)"
       - id: t1
         kind: trust
         text: "Agreement with the Feynman rules at n = 4 and n = 5: the colour-ordered Berends–Giele amplitude equals the Parke–Taylor formula on generic four-gluon kinematics, and on the five-gluon kinematics of an explicit nonempty closed class"
-        decls: []
+        decls: [Lightlike.SpinorHelicity.trueAmp_four, Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueAmp_five, Lightlike.SpinorHelicity.trueAmp_five_point]
         hint: "On main: trueAmp_four (GR/MHVFour.lean, LL-0508); Gen5_closed and trueKin_five (GR/MHVFive.lean, LL-0509)"
       - id: t2
         kind: trust
         text: "A shift with a boundary term at large z is shown to fail: for a shift under which the amplitude does not vanish at infinity, the residue sum misses the amplitude"
-        decls: []
+        decls: [Lightlike.SpinorHelicity.badShift_residue_misses]
         hint: "On main only as prose (docs/notes/g3-074-true-mhv-plan.md, line 17); it needs a named theorem"
       - id: r1
         kind: review
@@ -2815,7 +2815,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The renormalization-group flow of finitely many couplings is an autonomous ODE, with fixed points and the linearized flow at a fixed point; the critical exponents are defined from the eigenvalues of the linearization"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.IsRGTrajectory, Lightlike.FieldTheory.RG.isFixedPoint_iff_const, Lightlike.FieldTheory.RG.linearization, Lightlike.FieldTheory.RG.hasFDerivAt_linearization, Lightlike.FieldTheory.RG.criticalExponents, Lightlike.FieldTheory.RG.mem_criticalExponents_iff, Lightlike.FieldTheory.RG.nuExponent, Lightlike.FieldTheory.RG.nuExponent_wilsonFisher, Lightlike.FieldTheory.RG.nuExponent_gaussian]
         hint: "DS1 for the stability statement; Tau Ceti ODE/ExponentialDichotomy/Hyperbolic.lean (400) and LyapunovPerron/VectorField.lean (516; exists_localStableGraph_of_contDiffAt) for the stable and unstable manifolds; our AS2 files (EH.field_eq_zero_iff) linearize one flow"
       - id: m1
         kind: main
@@ -2824,15 +2824,15 @@ milestones:
       - id: m2
         kind: main
         text: "The one-loop φ⁴ flow in 4 − ε dimensions has the Gaussian and the Wilson–Fisher fixed points, and the Wilson–Fisher point is hyperbolic for small ε > 0"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.oneLoopFlow_eq_zero_iff, Lightlike.FieldTheory.RG.hasFDerivAt_oneLoopFlow, Lightlike.FieldTheory.RG.wilsonFisher_hyperbolic]
       - id: t1
         kind: trust
         text: "At the Wilson–Fisher point, ν = 1/2 + ε/12 + O(ε²) at one loop for N = 1"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.nu_wilsonFisher_one, Lightlike.FieldTheory.RG.nu_wilsonFisher_one_isBigO, Lightlike.FieldTheory.RG.lamWF_isGreatest]
       - id: t2
         kind: trust
         text: "The Gaussian fixed point gives ν = 1/2"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.nu_gaussian]
       - id: r1
         kind: review
         text: "The flow, the fixed points and ν match the cited source"

@@ -18,7 +18,7 @@ The labelled strict partial orders on `0, 1, 2, 3, 4` elements number `1, 1, 3, 
 
 The Poisson form is formalized for a finite intensity: the Poisson point process of intensity `lam ν`, for a probability measure `ν`, is a Poisson number of independent points of law `ν` [13]; the count in a set has the Poisson law, with variance `lam ν(A)`, and given `n` points the points are independent with law `ν`, whatever `n` [14]; the counts in disjoint sets are independent [15]; and a Poisson sprinkling into a region of Minkowski space of finite positive volume has expected relation count `lam² p`, with `lam²/20` for the diamond in 3 + 1 dimensions [16]. A binomial process (a fixed number of independent points) has dependent counts on disjoint sets, so the Poisson number of points is needed for independence [17].
 
-**Missing.** Poisson point processes of infinite (σ-finite) intensity are not defined. The comparison of the statements with the sources is pending: the sources have not been read at the cited locations. The tasks T-CS2-P1 (the formula in every dimension), T-CS2-P2 (`1/20`) and T-CS2-P3 (the rectangle) state theorems proved in the library and are closed by those proofs.
+**Missing.** Poisson point processes of infinite (σ-finite, and s-finite) intensity are in `Lightlike/Probability/`, built from the finite process here; the causal-set results are not yet stated for them. The comparison of the statements with the sources is pending: the sources have not been read at the cited locations. The tasks T-CS2-P1 (the formula in every dimension), T-CS2-P2 (`1/20`) and T-CS2-P3 (the rectangle) state theorems proved in the library and are closed by those proofs.
 
 ## Lean References
 

@@ -215,9 +215,9 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** TemperleyLieb
 - **Does:** Defines the crossing and its inverse from the generators, proves the Kauffman skein relations and the twist eigenvalue of a vertex.
-- **Files:** `TemperleyLieb/Crossing.lean`, `TemperleyLieb/CrossingCup.lean`, `TemperleyLieb/BraidTrees.lean`, `TemperleyLieb/Naturality.lean`, `TemperleyLieb/Twist.lean`
-- **Key declarations:** `TemperleyLieb.cross`, `TemperleyLieb.crossInv`, `TemperleyLieb.cross_mul_crossInv`, `TemperleyLieb.twistEig`
-- **Used in:** 2 files in 1 area, 2 outside TemperleyLieb; e.g. `TuraevViro/QSixJHexLimit.lean`, `TuraevViro/QSixJGenericHex.lean`
+- **Files:** `TemperleyLieb/Crossing.lean`, `TemperleyLieb/CrossingCup.lean`, `TemperleyLieb/BraidTrees.lean`, `TemperleyLieb/Naturality.lean`, `TemperleyLieb/Twist.lean`, `TemperleyLieb/CrossingInverse.lean`, `TemperleyLieb/CrossingCapMoving.lean`
+- **Key declarations:** `TemperleyLieb.cross`, `TemperleyLieb.crossInv`, `TemperleyLieb.cross_mul_crossInv`, `TemperleyLieb.twistEig`, `TemperleyLieb.bundleX_inv_mul`, `TemperleyLieb.nestCap_bundleX_moving`
+- **Used in:** 34 files in 2 areas, 25 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15j.lean`, `TuraevViro/CraneYetterNet15jChannelRoot.lean`, `TuraevViro/CraneYetterNet15jLevel.lean`
 
 ### Jones conditional expectation and diagram reduction
 
@@ -240,9 +240,9 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** TemperleyLieb
 - **Does:** The value of a closed word (cups and caps in equal number) as the vacuum coefficient, the trace of a Jones–Wenzl projector and the theta net, and the weighted trace across windows with its cyclicity and the traces of the channel idempotents.
-- **Files:** `TemperleyLieb/Closed.lean`, `TemperleyLieb/WeightedTrace.lean`
-- **Key declarations:** `TemperleyLieb.closedVal`, `TemperleyLieb.closedVal_trace_jw`, `TemperleyLieb.closedVal_theta`, `TemperleyLieb.wtr_mul_swap`, `TemperleyLieb.mtr_Eop`
-- **Used in:** 38 files in 2 areas, 31 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterArcWord.lean`
+- **Files:** `TemperleyLieb/Closed.lean`, `TemperleyLieb/WeightedTrace.lean`, `TemperleyLieb/WordTrace.lean`
+- **Key declarations:** `TemperleyLieb.closedVal`, `TemperleyLieb.closedVal_trace_jw`, `TemperleyLieb.closedVal_theta`, `TemperleyLieb.wtr_mul_swap`, `TemperleyLieb.mtr_Eop`, `TemperleyLieb.mtr_mul_comm_word`
+- **Used in:** 51 files in 2 areas, 45 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterArcWord.lean`
 
 ### Moving generators in words: slides under rainbows, planar ordering and rotations
 
@@ -268,6 +268,30 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `TemperleyLieb/VertexBend.lean`
 - **Key declarations:** `TemperleyLieb.nestCap_mul_jwAt_slide`, `TemperleyLieb.nestCap_Vop_left`, `TemperleyLieb.nestCap_Vop_right`, `TemperleyLieb.jwAt_eq_sh`
 - **Used in:** 9 files in 2 areas, 5 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15jMarkov.lean`, `TuraevViro/CraneYetterNet15jPeel.lean`, `TuraevViro/CraneYetterNet15jPeelFifth.lean`
+
+### Mirror symmetry of the model and of the recoupling trees
+
+- **Area:** TemperleyLieb
+- **Does:** The reflection of the first N strands as an operator of the model, which maps each generator, cap, cup and Jones–Wenzl projector to its mirror image; on tree vectors it exchanges the two bracketings, so the recoupling matrices of (a, b, c) and (c, b, a) are inverse to each other.
+- **Files:** `TemperleyLieb/Mirror.lean`, `TemperleyLieb/MirrorTree.lean`
+- **Key declarations:** `TemperleyLieb.reflectOp`, `TemperleyLieb.jwAt_mirror`, `TemperleyLieb.reflect_capOp`, `TemperleyLieb.Fc_mirror_inv`
+- **Used in:** 9 files in 2 areas, 4 outside TemperleyLieb; e.g. `TuraevViro/GlobalJoinSpherical.lean`, `TuraevViro/HorizontalReflection.lean`, `TuraevViro/Star33Flip0124.lean`
+
+### Rungs of ladders on fused pairs of rails
+
+- **Area:** TemperleyLieb
+- **Does:** A rung joining two rails of a ladder, applied to the pair fused into one channel, is a combination of the vertices of the next pair with recoupling coefficients, and with a single channel when the total colour is fixed; variants for an empty rung or rail and the mirrored rung.
+- **Files:** `TemperleyLieb/RungRecoupling.lean`, `TemperleyLieb/RungRecouplingZero.lean`, `TemperleyLieb/RungRecouplingMirror.lean`
+- **Key declarations:** `TemperleyLieb.UL_eq_sum_UR`, `TemperleyLieb.rung_UL`, `TemperleyLieb.rung_UL_single`, `TemperleyLieb.rung_UL_single'`, `TemperleyLieb.rung_UR_single`
+- **Used in:** 3 files in 1 area, 3 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15jRungs.lean`, `TuraevViro/CraneYetterNet15jRungsMirror.lean`, `TuraevViro/CraneYetterNet15jZeroColour.lean`
+
+### The Hopf link on a band
+
+- **Area:** TemperleyLieb
+- **Does:** A loop of colour b around a band of colour m is a scalar on the band, (−1)^{m+b} [(m+1)(b+1)] / Δ_m times the projector, at generic q; this is the Hopf link that the ω-loops of the Crane–Yetter state sum kill.
+- **Files:** `TemperleyLieb/HopfLink.lean`
+- **Key declarations:** `TemperleyLieb.hopfOp`, `TemperleyLieb.hopfOp_eq`, `TemperleyLieb.hopf_sum`, `TemperleyLieb.hopfOp_eq_qb`
+- **Used in:** 1 file in 1 area, 1 outside TemperleyLieb; e.g. `TuraevViro/HopfLinkRoot.lean`
 
 ## SU2
 
@@ -1335,6 +1359,24 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Canonical.spinConn`, `Canonical.holstDensity`, `Canonical.palatiniDensity`
 - **Used in:** 2 files in 1 area, 0 outside Canonical; e.g. `Canonical/SpinVariation.lean`, `Canonical/AshtekarSymplectic.lean`
 
+### Jacobi's complementary-minor identity by a case split over increasing index pairs
+
+- **Area:** Canonical
+- **Does:** For every 4×4 real matrix, the ε-contracted 2×2 minors `Σ ε_IJKL ε_αβγδ A_Kγ A_Lδ` times `det A` are twice the 2×2 minors of the adjugate, and for invertible `A` twice `det A` times the 2×2 minors of `A⁻¹`.
+- **Files:** `Canonical/DegenerateTetrad.lean`
+- **Key declarations:** `Canonical.epsMinor`, `Canonical.epsMinor_mul_det`, `Canonical.epsMinor_eq`, `Canonical.epsMinor_swap12`, `Canonical.epsMinor_swap34`
+- **Used in:** 0 files in 0 areas, 0 outside Canonical
+- **Notes:** The proof shows antisymmetry in each index pair, proves the 36 cases `I < J`, `α < β` by `fin_cases`, the adjugate as `adjugate_fin_succ_eq_det_submatrix` with `det_succ_row_zero`, and `ring`, and extends to all indices by `lt_trichotomy`. The case lemma `epsMinor_mul_det_of_lt` takes about 70 s and needs between 1000000 and 2000000 heartbeats (measured; set to 4000000). Splitting the two ε sums first (`epsMinor_split`) keeps the expansion small; a variant through `det_fin_three` was slower. The same pattern fits other fixed-size determinant identities that have no Mathlib lemma.
+
+### Polynomial Palatini density and the bridge to the inverse-tetrad form
+
+- **Area:** Canonical
+- **Does:** The first-order Palatini density `¼ ε_IJKL ε^{αβγδ} e^K_γ e^L_δ F_αβ^{IJ}`, a polynomial of degree two in the tetrad and defined for every tetrad, equal to `palatiniDensity` wherever `det e ≠ 0`; the degenerate tetrad `e = 0` is a critical point of it for any smooth connection.
+- **Files:** `Canonical/DegenerateTetrad.lean`
+- **Key declarations:** `Canonical.palatiniPoly`, `Canonical.palatiniPolyAt`, `Canonical.palatiniPoly_eq`, `Canonical.palatiniPoly_critical_zero`, `Canonical.zero_tetrad_palatini`
+- **Used in:** 0 files in 0 areas, 0 outside Canonical
+- **Notes:** Use it where the inverse tetrad would give a Lean junk value (degenerate or vanishing tetrads). The criticality proof is reusable for any density that is a polynomial in `t` along the variation: the integral over a compact `T` is `t² (a + t b + t² c)` once each coefficient is continuous on `T` (`ContinuousOn.integrableOn_compact`), and its derivative at `0` is `0`.
+
 ### Projective limits of measures
 
 - **Area:** Canonical
@@ -1504,6 +1546,22 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `ODE.flowComp`
 - **Used in:** no other file imports it and names it
 
+### Comparison with the linear flow near an equilibrium, and bootstrap
+
+- **Area:** ODE
+- **Does:** Bounds the distance between a solution of ẋ = f(x) near an equilibrium and the linear flow of D = Df(x₀) on a time window, and keeps a solution inside a ball by a first-exit (bootstrap) argument.
+- **Files:** `ODE/Linearization.lean`
+- **Key declarations:** `ODE.norm_sub_exp_le`, `ODE.norm_le_of_deriv_le_near`, `ODE.lt_of_bootstrap`
+- **Used in:** no other file imports it and names it
+
+### Spectral splitting of a linear flow at a gap of the real parts
+
+- **Area:** ODE
+- **Does:** Splits a finite-dimensional complex space by the generalized eigenspaces of B above and below a gap of the real parts, with projections that commute with e^{tB} and growth (above) and decay (below) bounds for e^{tB}; the basis for cone and dichotomy arguments.
+- **Files:** `ODE/Instability.lean`, `ODE/LinearizedStability.lean`
+- **Key declarations:** `ODE.exists_spectral_split`, `ODE.exists_genEigen_decomposition`, `ODE.cone_step`
+- **Used in:** no other file imports it and names it
+
 ## CausalSets
 
 ### Causal sets, sprinkling and the Myrheim–Meyer relation count
@@ -1522,6 +1580,16 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `CausalSets.PoissonProcessCounts.cond_poissonProcess_count`, `CausalSets.PoissonProcessCounts.not_indepCount_sample`
 - **Used in:** no other file imports it and names it
 - **Notes:** Finite intensity only; Tau Ceti has σ-finite Poisson random measures (`IsPoissonRandomMeasure`, `PointProcess/Poisson/`). Covers much of the milestone RN1 (v2.0); `CausalSets/API-map.md` still says RN1 is not defined.
+
+## Probability
+
+### Poisson point processes: existence by superposition, uniqueness from disjoint counts
+
+- **Area:** Probability
+- **Does:** Defines Poisson processes with an arbitrary intensity, builds one for every s-finite intensity, proves that the law of a random measure is determined by its disjoint counts, and conditions a Poisson process on its count in a set.
+- **Files:** `Probability/PoissonProcess/`
+- **Key declarations:** `Probability.IsPoissonProcess`, `Probability.exists_isPoissonProcess_of_sFinite`, `Probability.ext_of_map_disjoint`, `Probability.IsPoissonProcess.cond_restrict`, `Probability.iIndepFun_curry`
+- **Used in:** no other file imports it and names it
 
 ## QM
 

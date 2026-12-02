@@ -79,10 +79,14 @@ vanishing at infinity has Â(0) = −Σ Res Â(z)/z, and with factorized residue
 recursion; for the shifted Parke–Taylor amplitude the single residue factorizes into lower-point
 amplitudes [31]. The Parke–Taylor formula ⟨ij⟩⁴/(⟨12⟩⋯⟨n1⟩) for any positions i ≠ j of the two
 negative-helicity gluons by BCFW recursion, conditional on the BCFW large-z falloff (3.11), taken as a
-hypothesis (conditional) [32]. For the colour-ordered Feynman-rule amplitude itself, the Parke–Taylor formula holds
+hypothesis (conditional) [32]; a family satisfying these recursions exists, the one they define from the three-point
+seeds [87]. For the colour-ordered Feynman-rule amplitude itself, the Parke–Taylor formula holds
 for every class of generic spinor kinematics closed under the reduction of the BCFW channel and under cyclic
 relabelling, by induction on the number of gluons [77], directly at four points [78], and the class of generic
-five-point kinematics is closed [79] (conditional on such a class for all n). First law of Kerr black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H
+five-point kinematics is closed [79] (conditional on such a class for all n); on it the Feynman-rule amplitude is the
+Parke–Taylor amplitude, at an explicit rational point for every position of the second negative gluon [88]. A shift
+with a boundary term at large z misses the amplitude: under the bad [+,−⟩ shift of the four-gluon amplitude the
+residue sum differs from A(0), while a good shift recovers it [89]. First law of Kerr black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H
 dJ, along any differentiable family of non-extremal Kerr black holes [33]. Smarr formula for Kerr, M = 2
 Omega_H J + kappa A/(4 pi), for 0 < M and a^2 <= M^2 [34]. The Lichnerowicz formula in a torsion-free
 skew frame on R^n: D^2 f = -sum of second covariant derivatives plus (s/4) f, with s the scalar
@@ -313,6 +317,11 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 86. Lightlike/GR/PenroseTransformDegree.lean - `Spinor.penroseScalar_wrongDegree_ne`,
     `Spinor.penroseScalar_wrongDegree_affine`, `Spinor.penroseScalar_wrongDegree_rescaled`,
     `Spinor.penroseScalar_rightDegree_eq`
+87. Lightlike/GR/ParkeTaylorRecFamily.lean - `SpinorHelicity.isBCFWFamilyMHV_recFamily`,
+    `SpinorHelicity.recFamily`
+88. Lightlike/GR/MHVFiveAmplitude.lean - `SpinorHelicity.trueAmp_five`, `SpinorHelicity.trueAmp_five_point`
+89. Lightlike/GR/BCFWBadShift.lean - `SpinorHelicity.badShift_residue_misses`,
+    `SpinorHelicity.goodShift_residue_recovers`, `SpinorHelicity.badAmp_eq`, `SpinorHelicity.goodAmp_eq`
 
 ## References
 

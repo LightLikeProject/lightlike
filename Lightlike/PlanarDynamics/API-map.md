@@ -39,7 +39,11 @@ periodic solution, and its orbit is the whole ω-limit set [11]. Together: the P
 forward orbit of a C¹ planar field whose ω-limit set contains no equilibrium has as ω-limit set the orbit of a
 non-constant periodic solution, and approaches it [12] {1}.
 
-The limit cycle of the van der Pol oscillator is not yet formalized. [TODO]
+For every μ > 0 the van der Pol oscillator ẋ = y, ẏ = μ (1 − x²) y − x has a limit cycle: a non-constant periodic
+solution whose orbit is the ω-limit set of a solution through a point off it [13] {1}. The proof applies the
+Poincaré–Bendixson theorem with two barriers, a Liénard function that decreases where it is large and the energy
+x² + y², which increases near the origin [13]. The hypothesis that the ω-limit set contains no equilibrium is needed:
+for ẋ = −x a bounded orbit has the equilibrium as ω-limit set, and the conclusion fails [13].
 
 ## Lean References
 
@@ -67,6 +71,9 @@ The limit cycle of the van der Pol oscillator is not yet formalized. [TODO]
    `PlanarDynamics.omegaSet_eq_range`
 12. Lightlike/PlanarDynamics/PoincareBendixson.lean - `PlanarDynamics.poincare_bendixson`,
    `PlanarDynamics.poincare_bendixson_rotation`
+13. Lightlike/PlanarDynamics/VanDerPol.lean - `PlanarDynamics.vanDerPol_limit_cycle`,
+   `PlanarDynamics.exists_vdpW_deriv_neg`, `PlanarDynamics.exists_norm_le_of_vdpW_le`,
+   `PlanarDynamics.poincare_bendixson_fails_with_equilibrium`
 
 ## References
 
