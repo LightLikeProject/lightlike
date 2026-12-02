@@ -1,0 +1,39 @@
+- id: LL-XXXX-c
+  title: A family of MHV amplitudes with the three-point seeds and the single-diagram BCFW recursions exists, so the BCFW characterisation of the Parke–Taylor amplitudes is not vacuous
+  area: GR
+  file: Lightlike/GR/ParkeTaylorRecFamily.lean
+  decls: [Lightlike.SpinorHelicity.isBCFWFamilyMHV_recFamily, Lightlike.SpinorHelicity.recFamily]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "three-point"}
+  review: kernel-checked
+  note: "eq_parkeTaylor_of_bcfw_mhv' (LL-0267) characterises the Parke–Taylor family as the families satisfying IsBCFWFamilyMHV: the three-point MHV amplitudes (Elvang–Huang (2.77)) as seeds and the single-diagram BCFW recursions of the [0,1⟩ shift with the anti-MHV three-point factor, for all kinematics. The Parke–Taylor family itself does not satisfy these recursions at every degenerate kinematic point (for ⟨02⟩ = 0 the right side vanishes), so the hypothesis needs a witness. The right sides do not depend on the square spinors: with c = ⟨01⟩/⟨02⟩ the three-point factors divided by ⟨12⟩[12] are c³/⟨12⟩ and 1/(c⟨12⟩), for all spinors, also c = 0 or [12] = 0 (antiMHV3_one_all, antiMHV3_two_all, antiMHV3_far_all). The family recFamily defined by the recursions from the seeds therefore satisfies every field (isBCFWFamilyMHV_recFamily). Difference (representation, approved with the milestone): the recursion is the surviving-channel form of BCFW (Britto–Cachazo–Feng §3.1)."
+  since: unreleased
+- id: LL-XXXX-d
+  title: For five gluons on the closed class Gen5 the colour-ordered Berends–Giele amplitude is the Parke–Taylor amplitude, at an explicit rational point for every position of the second negative gluon
+  area: GR
+  file: Lightlike/GR/MHVFiveAmplitude.lean
+  decls: [Lightlike.SpinorHelicity.trueAmp_five, Lightlike.SpinorHelicity.trueAmp_five_point]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.80)", check: "Parke-Taylor"}
+  review: kernel-checked
+  note: "trueAmp_five: for five-gluon kinematics in the class Gen5 (generic five-gluon kinematics with nonzero three-particle propagators, distinct poles and the pole spinors of the channel [1,3]; closed under the reductions of the induction, Gen5_closed, LL-0509) and references with nonzero brackets, the colour-ordered Berends–Giele amplitude trueAmp 2 j equals ptN 2 j = ⟨0j⟩⁴/(⟨01⟩⋯⟨40⟩); it is trueAmp_eq_ptN (LL-0398) on this class. trueAmp_five_point: at the explicit rational point l5, lt5 of Gen5 (gen5_point) with the references (−6, −5), (−6, −6), the formula holds for every 1 ≤ j ≤ 4, so the class is nonempty and the statement is not vacuous. Labels from 0."
+  since: unreleased
+- id: LL-XXXX-e
+  title: A BCFW shift with a boundary term at large z misses the amplitude, while a good shift recovers it, for the four-gluon Parke–Taylor amplitude at an explicit point
+  area: GR
+  file: Lightlike/GR/BCFWBadShift.lean
+  decls: [Lightlike.SpinorHelicity.badShift_residue_misses, Lightlike.SpinorHelicity.goodShift_residue_recovers, Lightlike.SpinorHelicity.badAmp_eq, Lightlike.SpinorHelicity.goodAmp_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "large-z"}
+  review: kernel-checked
+  note: "The four-gluon Parke–Taylor amplitude ⟨01⟩⁴/(⟨01⟩⟨12⟩⟨23⟩⟨30⟩) (negative gluons 0, 1) at the angle spinors (1,0), (0,1), (1,1), (1,2). Under the bad [2,0⟩ shift |0̂⟩ = |0⟩ − z|2⟩ (a [+,−⟩ shift, Elvang–Huang (3.11)) it is (1 − z)³/(2 − z) for every z (badAmp_eq); badShift_residue_misses: ‖A(z)‖ ≥ 1 at points of arbitrarily large modulus, A(z)/z is holomorphic off {0, 2}, the residue at its only pole z = 2 ≠ 0 is 1/2 (the limit of (z − 2)A(z)/z over the punctured neighbourhood), and A(0) = 1/2 ≠ −1/2, so the residue sum of the BCFW recursion misses the amplitude. Control, goodShift_residue_recovers: under the good [1,2⟩ shift |2̂⟩ = |2⟩ − z|1⟩ ([−,+⟩) the amplitude is 1/(2(1 + z)) (goodAmp_eq), tends to 0, A(z)/z is holomorphic off {0, −1}, and the residue at z = −1 is −1/2 = −A(0). Numerical check before the proof (Python, exact fractions): bad A(0) + Res = 1, A(10⁶) ≈ 10¹²; good A(0) + Res = 0, A(10⁶) ≈ 5·10⁻⁷. One explicit point, not a statement for every bad shift."
+  since: unreleased
