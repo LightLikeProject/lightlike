@@ -3208,7 +3208,7 @@
   title: The null cone of complexified Minkowski space is the set of rank-one spinor matrices; a point is a twistor line, determined by the point, every line off the plane at infinity is one, and two lines meet iff their points are null separated; the Plücker coordinates of a line lie on the Klein quadric and every point of the quadric is a line
   area: GR
   file: Lightlike/GR/ComplexMinkowski.lean
-  decls: [Lightlike.qC_eq_zero_iff, Lightlike.qC_eq_zero_iff_tmul, Lightlike.isHermitian_spinorMat_iff, Lightlike.twistorLine_injective, Lightlike.exists_twistorLine_eq, Lightlike.twistorLine_inf_ne_bot_iff, Lightlike.plucker_klein, Lightlike.klein_decomposable]
+  decls: [Lightlike.qC_eq_zero_iff, Lightlike.qC_eq_zero_iff_tmul, Lightlike.isHermitian_spinorMat_iff, Lightlike.finrank_twistorLine, Lightlike.twistorLine_injective, Lightlike.exists_twistorLine_eq, Lightlike.twistorLine_inf_ne_bot_iff, Lightlike.plucker_klein, Lightlike.klein_decomposable]
   status: proven
   tier: established
   source:
@@ -4244,9 +4244,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: tubaro-zanella-2025, location: "Theorem 2.19", check: "Isserlis"}
   review: kernel-checked
-  note: "Source check (27 Nov 2026): the registered source Borinsky (2018) does not state Wick's theorem for a multivariate Gaussian: Chapter 3 uses only the one-dimensional moment identity of the Gaussian kernel and calls it the zero-dimensional version of Wick's theorem, with a reference to Itzykson and Zuber (read). The docstring cites Tubaro and Zanella (Theorem 2), which is not registered and was not read. The statement is the classical Wick (Isserlis) theorem for a centred Gaussian vector, here with a positive semidefinite covariance. FT1. For positive definite S the same statement is moment_eq_pairSum (Gaussian/Wick.lean), proven from Isserlis' recursion; the semidefinite case is by approximation. Comparison pending: no source was read that states the semidefinite case; the Abstract of Borinsky (2018) is the recorded location and does not state it."
+  note: "Compared with Tubaro and Zanella, Theorem 2.19 (p. 9), read: for centred jointly Gaussian random variables ξ1, ..., ξn, E[ξ1 ⋯ ξn] is the sum over the partitions of {1, ..., n} into pairs of the products of the pair covariances, zero for odd n (Remark 2.20); their Gaussian vectors (§2.1) have any symmetric nonnegative semidefinite covariance. The Lean statement is that theorem for the coordinates x_{l_0}, ..., x_{l_{n-1}} of multivariateGaussian 0 S, repeated labels allowed; no difference found. Polyak's Theorem 2.8 is the positive definite special case. FT1. For positive definite S the same statement is moment_eq_pairSum (Gaussian/Wick.lean), proven from Isserlis' recursion; the semidefinite case is by approximation."
   since: unreleased
 - id: LL-0319
   title: "The coefficient of λ² in the formal integral of the quartic potential λx⁴/4! is 35/384"
@@ -4296,9 +4296,10 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: polyak-2004, location: "eq. (18)", check: "pairings"}
+      - {ref: polyak-2004, location: "Theorem 2.8", check: "Wick"}
   review: kernel-checked
-  note: "Source check (27 Nov 2026): the registered source Borinsky (2018) treats the integral of a potential against the Gaussian kernel by expanding the potential around the kernel and integrating term by term with the Gaussian moment identity (Chapter 3, read); it does not state the expansion of E[V^m] over the labellings of m vertices and the full Wick contractions of their legs for a homogeneous polynomial and a semidefinite covariance. The docstring cites Polyak eq. (18), which is not registered and was not read. FT1. The case of odd md, where both sides vanish, is integral_homogPoly_pow_of_odd; polynomial potentials are integral_polyPot_pow (FeynmanPoly.lean). Comparison pending: no source was read that states this expansion; the Abstract of Borinsky (2018) is the recorded location and does not state it."
+  note: "Compared with Polyak, §2.6 eq. (18) (p. 7) and Theorem 2.8 (§2.3), read: (18) is the case d = 3, m = 2, the coefficient of ħ² for a cubic potential as a sum over the pairings of the six legs, derived from Wick's theorem for a positive definite A with covariance A⁻¹. The Lean statement is more general (every degree d, every power m, a positive semidefinite covariance) and states the moment E[V^m]; Polyak's series coefficient adds the factor 1/m! and the normalisation Z₀. FT1. The case of odd md, where both sides vanish, is integral_homogPoly_pow_of_odd; polynomial potentials are integral_polyPot_pow (FeynmanPoly.lean)."
   since: unreleased
 - id: LL-0323
   title: "The Feynman expansion over graphs: E_S[(V/d!)^m]/m! is the sum over the isomorphism classes Γ of graphs with m vertices of valence d of graphWeight(Γ)/|Aut Γ|"
@@ -5424,9 +5425,9 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (3.91)", check: "Ricci"}
+      - {ref: carroll-1997, location: "eq. (3.90)", check: "Ricci"}
   review: kernel-checked
-  note: "For a locally smooth Levi-Civita connection of a nondegenerate metric on a manifold modelled on R^n (any model with corners, boundary included, derivatives within the range of the model), the components of the intrinsic curvature R(X,Y)Z = nabla_X nabla_Y Z - nabla_Y nabla_X Z - nabla_[X,Y] Z on the coordinate fields are the coordinate Riemann tensor of the chart metric at the chart image of the point, the intrinsic Ricci tensor Ric(Y,Z) = tr(X -> R(X,Y)Z) on coordinate fields is the coordinate Ricci tensor, and the intrinsic scalar curvature is the coordinate scalar curvature. Compared with Carroll, Lecture Notes on General Relativity, eq. (3.91) for the Ricci tensor, read at that location. KIND representation: in Carroll the coordinate formulas are the definitions; here the definitions are intrinsic (Connection.lean) and the theorems say they agree with the coordinate ones in every chart. This entry has no weaker difference: it holds for any model with corners (the boundaryless entry LL-0412 is the one restricted to models without boundary). The coordinate Riemann and scalar curvature formulas (3.67) and (3.92) are not recorded as verified locations in the registry, and the comparison with Wald, General Relativity, is pending. The hypotheses are a locally smooth connection with IsLeviCivita for the metric (existence and uniqueness: LL-0229); the metric may have any signature. The boundaryless version on Fin n -> R is Lightlike.riemann_coord_comp, ricciAt_coord and scalarCurvatureAt_coord, and the two agree (Corners/Bridge.lean)."
+  note: "For a locally smooth Levi-Civita connection of a nondegenerate metric on a manifold modelled on R^n (any model with corners, boundary included, derivatives within the range of the model), the components of the intrinsic curvature R(X,Y)Z = nabla_X nabla_Y Z - nabla_Y nabla_X Z - nabla_[X,Y] Z on the coordinate fields are the coordinate Riemann tensor of the chart metric at the chart image of the point, the intrinsic Ricci tensor Ric(Y,Z) = tr(X -> R(X,Y)Z) on coordinate fields is the coordinate Ricci tensor, and the intrinsic scalar curvature is the coordinate scalar curvature. Compared with Carroll, Lecture Notes on General Relativity, eq. (3.90) for the Ricci tensor, read at that location (the statement card is docs/cards/LL-0411-chart-curvature.md). KIND representation: in Carroll the coordinate formulas are the definitions; here the definitions are intrinsic (Connection.lean) and the theorems say they agree with the coordinate ones in every chart. This entry has no weaker difference: it holds for any model with corners (the boundaryless entry LL-0412 is the one restricted to models without boundary). The coordinate Riemann and scalar curvature formulas (3.67) and (3.92) are not recorded as verified locations in the registry, and the comparison with Wald, General Relativity, is pending. The hypotheses are a locally smooth connection with IsLeviCivita for the metric (existence and uniqueness: LL-0229); the metric may have any signature. The boundaryless version on Fin n -> R is Lightlike.riemann_coord_comp, ricciAt_coord and scalarCurvatureAt_coord, and the two agree (Corners/Bridge.lean)."
   since: unreleased
 
 - id: LL-0412
@@ -7350,9 +7351,9 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "eq. (3.91)", check: "Ricci"}
+      - {ref: carroll-1997, location: "eq. (3.90)", check: "Ricci"}
   review: kernel-checked
-  note: "GE11 m5. For a non-degenerate metric g on a C^2 manifold modelled with corners (boundary and corners allowed, no Hausdorff hypothesis) on any finite-dimensional real normed space E, a locally smooth connection that is the Levi-Civita connection of g, and a linear equivalence e : E -> Fin n -> R, the charts e after extChartAt are the charts of the transported model. In them the components of the intrinsic curvature on the coordinate vectors e^-1 d_nu are the coordinate Riemann tensor of the chart metric (riemann_coord_trans), the intrinsic Ricci tensor is the coordinate Ricci tensor (ricciAt_coord_trans), the intrinsic scalar curvature is the coordinate one (scalarCurvatureAt_coord_trans), and g satisfies the Einstein equations with constant Lambda iff the coordinate vacuum equations hold in every chart (satisfiesEinstein_iff_chart_trans). Compared with Carroll, Lecture Notes on General Relativity, eq. (3.91) for the Ricci tensor, read at that location. KIND representation: in Carroll the coordinate formulas are the definitions; here the definitions are intrinsic and the theorems say they agree with the coordinate ones in every chart. The proof transports the connection and the metric along e (Lightlike.transCov, transMetric) and applies the theorems of ChartAgreement.lean for Fin n -> R (LL-0411); the choice of e is the choice of coordinates on E. The comparison with Wald is pending: not read."
+  note: "GE11 m5. For a non-degenerate metric g on a C^2 manifold modelled with corners (boundary and corners allowed, no Hausdorff hypothesis) on any finite-dimensional real normed space E, a locally smooth connection that is the Levi-Civita connection of g, and a linear equivalence e : E -> Fin n -> R, the charts e after extChartAt are the charts of the transported model. In them the components of the intrinsic curvature on the coordinate vectors e^-1 d_nu are the coordinate Riemann tensor of the chart metric (riemann_coord_trans), the intrinsic Ricci tensor is the coordinate Ricci tensor (ricciAt_coord_trans), the intrinsic scalar curvature is the coordinate one (scalarCurvatureAt_coord_trans), and g satisfies the Einstein equations with constant Lambda iff the coordinate vacuum equations hold in every chart (satisfiesEinstein_iff_chart_trans). Compared with Carroll, Lecture Notes on General Relativity, eq. (3.90) for the Ricci tensor, read at that location. KIND representation: in Carroll the coordinate formulas are the definitions; here the definitions are intrinsic and the theorems say they agree with the coordinate ones in every chart. The proof transports the connection and the metric along e (Lightlike.transCov, transMetric) and applies the theorems of ChartAgreement.lean for Fin n -> R (LL-0411); the choice of e is the choice of coordinates on E. The comparison with Wald is pending: not read."
   since: unreleased
 - id: LL-0571
   title: Constant curvature and maximal symmetry of a pseudo-Riemannian manifold, and constant curvature from the coordinate curvature in every chart
@@ -8310,6 +8311,8 @@
   source:
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+      - {ref: kitaev-2017, location: "eq. (79)", check: "Plancherel"}
+      - {ref: kitaev-2017, location: "eq. (80)", check: "Plancherel"}
   review: kernel-checked
   note: "planT_tie (eight parts): (1)–(2) for f in L¹ ∩ L² and every K-type p, the even and odd principal components of planT are, almost everywhere in ρ > 0, √(ρ tanh πρ) ∫ f ⟨ê_a, π⁰_{-2ρ}(g) ê_b⟩ dμ and √(ρ coth πρ) ∫ f ⟨ê_a, π¹_{-2ρ}(g) ê_b⟩ dμ, with μ = haarN = haarR/(4π²); (3)–(4) for F in L² outside L¹ they are the unique continuous map agreeing with these coefficients on the smooth compactly supported functions (the integral itself need not converge there: L² ∖ L¹ is the continuous extension); (5)–(6) the discrete components are √(n/2 − 1/2) times ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dμ for every F in L²; (7) ‖planT F‖² = ∫ |F|² dμ; (8) planT is a bijection onto planH. No unimodular phase appears in any statement: every odd block is at the single parameter −2ρ; the phase of the ladder construction lives only inside the definition of the odd outputs. planT_tie_kitaev restates (1), (2), (5)–(7) in the labelling of Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80): the Haar measure haarR with the factor (2π)⁻² written out, the discrete series indexed by λ = kitaevLambda = n/2 ≥ 1 with weight √(λ − 1/2), the principal densities √(s tanh πs) and √(s coth πs) at s = ρ, and (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖²; every constant matches, with no adjustment. Kitaev's group is PSL(2,ℝ); every integrand of the formula is even under g ↦ −g, and for such integrands haarR equals his (sinh ξ) dξ dϕ dϑ over one PSL cell, so Eq. (80) is the even part and Eq. (79) at μ = 1/2 the odd part with the same (2π)⁻². HA3 m2. Numerical cross-check (not proof): ‖F‖² against the right-hand side for 20 K-finite test functions, worst relative error 4.2·10⁻¹³."
   since: unreleased
@@ -8596,7 +8599,9 @@
   decls: [Lightlike.PlanarDynamics.omegaLimit_props, Lightlike.PlanarDynamics.omegaSet_eq_omegaLimit]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For f : E → E of class C¹ on a finite-dimensional real space E (the plane in particular) and a forward solution γ of ẋ = f(x) (continuous on [0, ∞), γ' = f(γ) for t > 0) with bounded range on [0, ∞): ω(γ) = ⋂_{T ≥ 0} closure γ[T, ∞) (Mathlib's omegaLimit atTop of the curve, omegaSet_eq_omegaLimit) is non-empty, compact, connected, and invariant: through every q ∈ ω(γ) there is a solution η on all of ℝ with η 0 = q and η t ∈ ω(γ) for all t. By uniqueness γ is the forward orbit of γ 0. Comparison pending: no source was read at a cited location for this entry (Perko, global theory chapter, is the intended source)."
   since: unreleased
@@ -8607,7 +8612,9 @@
   decls: [Lightlike.PlanarDynamics.exists_transversal, Lightlike.PlanarDynamics.eq_of_phi_eq_zero]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For a continuous f on ℝ × ℝ and f x₀ ≠ 0, with n = f x₀ turned by a right angle and φ x = det(n, x − x₀): det(n, f x) > 0 on a ball B(x₀, δ) (exists_transversal), so the segment x₀ + s n in the ball is a transversal crossed towards φ > 0; a solution that stays in the ball meets the line φ = 0 at most once, from φ < 0 to φ > 0 (eq_of_phi_eq_zero). Comparison pending: no source was read at a cited location for this entry."
   since: unreleased
@@ -8618,7 +8625,9 @@
   decls: [Lightlike.PlanarDynamics.crossings_monotone_or_antitone, Lightlike.PlanarDynamics.crossings_const_or_strictMono_or_strictAnti, Lightlike.PlanarDynamics.crossings_monotone]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For f : ℝ × ℝ → ℝ × ℝ of class C¹, a regular point x₀ and the transversal Σ = B(x₀, δ) ∩ {φ = 0} of exists_transversal, ordered by ψ x = det(x − x₀, f x₀): for successive crossing times u 0 < u 1 < ⋯ of any solution with Σ (it meets Σ at each u k and not in between), either all crossing points coincide (a closed orbit) or k ↦ ψ(γ(u k)) is strictly increasing or strictly decreasing (crossings_const_or_strictMono_or_strictAnti); in particular it is monotone or antitone (crossings_monotone_or_antitone). The proof goes through the Jordan curve theorem LL-0125: the orbit arc between two crossings and the segment back form a Jordan curve (exists_jordan). Comparison pending: Perko §3.7 and Hirsch–Smale were not read at a cited location for this entry."
   since: unreleased
@@ -8630,7 +8639,9 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
   note: "For tr A = 0 and det A > 0 every solution of ẋ = Ax is periodic with period 2π/√det A (IsCentre.periodic), and no set is a limit cycle (IsCentre.not_isLimitCycle): a limit cycle is defined (IsLimitCycle) as the orbit of a non-constant periodic solution contained in the ω-limit or α-limit set of a solution not starting on it. A trust check of the Poincaré–Bendixson milestone, with IsSaddle.not_isAsymptoticallyStable (LL-0670). Comparison pending: Perko §3.7 was not read at a cited location for this entry."
   since: unreleased
@@ -8642,9 +8653,11 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
-  note: "For any curve γ in a finite-dimensional real normed space whose range on [0, ∞) is bounded, infDist (γ t) (omegaSet γ) → 0 as t → ∞ (tendsto_infDist_omegaSet); no differential equation is needed. This is the convergence part of the Poincaré–Bendixson theorem (DS2 m2), a step towards it, not the theorem."
+  note: "For any curve γ in a finite-dimensional real normed space whose range on [0, ∞) is bounded, infDist (γ t) (omegaSet γ) → 0 as t → ∞ (tendsto_infDist_omegaSet); no differential equation is needed. This is the convergence part of the Poincaré–Bendixson theorem (DS2 m2), a step towards it, not the theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
   since: unreleased
 - id: LL-0676
   title: An orbit passing close to a point of a transversal crosses it nearby, and crosses a smaller transversal finitely often in bounded time
@@ -8654,9 +8667,11 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   review: kernel-checked
-  note: "For a continuous planar field f, a transversal Σ = B(x₀, δ) ∩ {φ = 0} on whose ball det2 (n, f) > 0, a point q of Σ, a speed bound M and ε > 0, there are ρ, T > 0 such that every solution with speed at most M on [t − T, t + T] and dist (γ t) q < ρ meets Σ at a time in [t − T, t + T] at a point within ε of q (exists_crossing_near); and on a time window [a, b] a solution meets the transversal of any radius δ' < δ only finitely often (finite_crossings). The smaller radius is needed: crossings of the open transversal could accumulate at its edge, where the rate may vanish. Steps towards the Poincaré–Bendixson theorem (DS2 m2), not the theorem."
+  note: "For a continuous planar field f, a transversal Σ = B(x₀, δ) ∩ {φ = 0} on whose ball det2 (n, f) > 0, a point q of Σ, a speed bound M and ε > 0, there are ρ, T > 0 such that every solution with speed at most M on [t − T, t + T] and dist (γ t) q < ρ meets Σ at a time in [t − T, t + T] at a point within ε of q (exists_crossing_near); and on a time window [a, b] a solution meets the transversal of any radius δ' < δ only finitely often (finite_crossings). The smaller radius is needed: crossings of the open transversal could accumulate at its edge, where the rate may vanish. Steps towards the Poincaré–Bendixson theorem (DS2 m2), not the theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
   since: unreleased
 - id: LL-0677
   title: A Klein–Gordon field with potential V violates the weak energy condition at a point exactly when V + ½ |g⁻¹(dφ, dφ)| < 0
@@ -8784,4 +8799,154 @@
   source: pending
   review: kernel-checked
   note: "Over the complex numbers: the series converges absolutely for ‖z‖ < 1/4 and diverges for ‖z‖ > 1/4 (radius 1/4); the closed form holds on the punctured disc with the principal square root; near 1/4, T = A − B√(1 − 4z) with A, B analytic on a complex neighbourhood of 1/4 and B(1/4) ≠ 0, and T has no analytic extension to any neighbourhood of 1/4. Plane trees are rooted ordered trees (OrderedTree), counted through the first-child/next-sibling bijection with binary trees; the first counts are 1, 1, 2, 5, 14. The asymptotics is catalan_isEquivalent. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0688
+  title: "The Heisenberg algebra on its Fock module: the modes aₙ of momentum p on the basis of multisets of positive integers satisfy [aₘ, aₙ] = m δ_{m+n,0}, with the normal-ordered bilinears :aᵢ aⱼ: and Lₙ = ½ Σₖ :a_{n−k} aₖ: as finite sums on every state"
+  area: CFT
+  file: Lightlike/CFT/FreeBoson.lean
+  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-0689
+  title: "The free boson has central charge c = 1: on the whole Fock module, [Lₘ, Lₙ] = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} for all m, n ∈ ℤ, so the Fock module is a Virasoro module with C acting as 1; with L₀ shifted by ε ≠ 0 the central term becomes (m³ − m)/12 − 2mε and no central charge fits"
+  area: CFT
+  file: Lightlike/CFT/FreeBoson.lean
+  decls: [Lightlike.CFT.bosonL_comm, Lightlike.CFT.bosonL_zero_vac, Lightlike.CFT.IsVirasoroRel, Lightlike.CFT.virasoroRep, Lightlike.CFT.bosonRep, Lightlike.CFT.bosonRep_virL, Lightlike.CFT.bosonRep_virC, Lightlike.CFT.bosonLShift, Lightlike.CFT.bosonLShift_comm, Lightlike.CFT.bosonLShift_not_virasoro]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero, every momentum p. The relation is an operator identity on the whole module, not a statement about matrix elements. The trust check shifts L₀ by a constant (another normal-ordering constant). Comparison pending: the normalisation c = 1 is Ginsparg's (hep-th/9108028, §3.1), but the equation was not read at its cited location for this entry."
+  since: unreleased
+- id: LL-0690
+  title: Timelike-separated points of Minkowski space give skew twistor lines, and null-separated points give lines that meet
+  area: GR
+  file: Lightlike/GR/TwistorTimelike.lean
+  decls: [Lightlike.twistorLine_inf_eq_bot_of_timelike, Lightlike.qC_ofReal, Lightlike.twistorLine_inf_ne_bot_of_null]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: adamo-2018, location: "eq. (1.28)", check: "null separated"}
+  review: kernel-checked
+  note: "For real points a, b ∈ ℝ⁴ embedded in complexified Minkowski space ℂ⁴ by the inclusion ℝ ⊆ ℂ: the complex Minkowski form of the separation is minus its squared Minkowski length, qC(a − b) = −η(a − b, a − b) (qC_ofReal; qC has Adamo's signature (+, −, −, −), the library's η has (−, +, +, +)). Hence if η(a − b, a − b) < 0 (timelike), the twistor lines of a and b do not meet, twistorLine a ⊓ twistorLine b = ⊥ (twistorLine_inf_eq_bot_of_timelike): they are skew lines of CP³. The proof is twistorLine_inf_ne_bot_iff (LL-0242, Adamo (1.26)–(1.28): two lines meet iff their points are null separated), since a timelike separation has qC ≠ 0. Wrong-input control: if η(a − b, a − b) = 0 the lines meet (twistorLine_inf_ne_bot_of_null), e.g. for a − b = (1, 1, 0, 0) (twistorLine_meet_null_example), while a − b = (1, 0, 0, 0) gives skew lines (twistorLine_skew_timelike_example). Adamo, arXiv:1712.02196, eqs. (1.26)–(1.28), p. 10, was read for LL-0242; the comparison of this corollary with the source is pending. Spacelike separations also give skew lines (qC ≠ 0); the statement is for real points only, where timelike is defined."
+  since: unreleased
+- id: LL-0691
+  title: A twistor function of the wrong homogeneity degree gives a Penrose contour integral that depends on the section of the line, so it defines no field
+  area: GR
+  file: Lightlike/GR/PenroseTransformDegree.lean
+  decls: [Lightlike.Spinor.penroseScalar_wrongDegree_ne, Lightlike.Spinor.penroseScalar_wrongDegree_affine, Lightlike.Spinor.penroseScalar_wrongDegree_rescaled, Lightlike.Spinor.penroseScalar_rightDegree_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: adamo-2018, location: "eq. (3.40)", check: "integral formula"}
+  review: kernel-checked
+  note: "With the helicity-0 Penrose transform penroseScalar F λ c R x = ∮_{C(c, R)} ⟨λ dλ⟩ F(μ(x, λ), λ) of PenroseTransform.lean (LL-0249): the twistor function F(μ, λ) = 1/λ₀ is homogeneous of degree −1 (wrongDegreeF_homog), where helicity 0 needs −2. Along the affine section λ(z) = (1, z) over the unit circle its transform is 0 for every x (penroseScalar_wrongDegree_affine); along the rescaled section z⁻¹(1, z) = (1/z, 1), which has the same points in projective twistor space, it is −2πi for every x (penroseScalar_wrongDegree_rescaled, by penroseScalar_integrand_rescale: the integrand is multiplied by s^{d+2} = z⁻¹). So the two integrals differ (penroseScalar_wrongDegree_ne), and F defines no field. Control: the degree −2 function 1/λ₀² gives the same integral along both sections (penroseScalar_rightDegree_eq, from penroseScalar_rescale). Convention: the degree is Adamo's, homogeneity 2h − 2 for helicity h as in Adamo (3.15); the milestone's −2h − 2 is Penrose's convention, with the opposite sign of helicity, and at helicity 0 both are −2. One witness (one function, two sections) is given, not a statement for every wrong degree. The comparison with the source for this witness is pending; LL-0249 compares the transform with Adamo (3.39)–(3.40)."
+  since: unreleased
+- id: LL-0692
+  title: Any three crossings of an orbit with a transversal are ordered, and a transversal meets an ω-limit set at most once
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/CrossingOrder.lean
+  decls: [Lightlike.PlanarDynamics.crossings_between, Lightlike.PlanarDynamics.omegaSet_inter_transversal_subsingleton]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For a C¹ planar field and a transversal of radius δ' < δ at a regular point: for any crossing times a ≤ b ≤ c of a solution, ψ (γ b) lies weakly between ψ (γ a) and ψ (γ c) (crossings_between), the crossings in between being finitely many and successive triples being ordered by crossings_monotone; and the transversal meets the ω-limit set of a bounded forward solution in at most one point (omegaSet_inter_transversal_subsingleton). Steps of the Poincaré–Bendixson theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
+- id: LL-0693
+  title: Through every point of an ω-limit set free of equilibria runs a periodic solution whose orbit is the whole ω-limit set
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/OmegaPeriodic.lean
+  decls: [Lightlike.PlanarDynamics.exists_periodic_through, Lightlike.PlanarDynamics.omegaSet_eq_range, Lightlike.PlanarDynamics.periodic_of_eq, Lightlike.PlanarDynamics.eq_shift_of_eq]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For a C¹ planar field f, a bounded forward solution γ and f ≠ 0 on ω(γ): through every q ∈ ω(γ) runs a solution on the whole line inside ω(γ) that is periodic with a positive period (exists_periodic_through), and the orbit of any such periodic solution is all of ω(γ) (omegaSet_eq_range). A solution on the whole line that repeats a value is periodic (periodic_of_eq), and two solutions through one point are time shifts of each other (eq_shift_of_eq). Steps of the Poincaré–Bendixson theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
+- id: LL-0694
+  title: "Poincaré–Bendixson: a bounded forward orbit of a C¹ planar system whose ω-limit set contains no equilibrium approaches a periodic orbit, which is its ω-limit set"
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/PoincareBendixson.lean
+  decls: [Lightlike.PlanarDynamics.poincare_bendixson, Lightlike.PlanarDynamics.poincare_bendixson_rotation]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For f : ℝ × ℝ → ℝ × ℝ of class C¹ and a forward solution γ of ẋ = f(x) (continuous on [0, ∞), the equation for t > 0) with bounded range on [0, ∞), if f has no zero on the ω-limit set ω(γ) = omegaSet γ (equal to Mathlib's omegaLimit atTop of the curve, omegaSet_eq_omegaLimit), then there is a non-constant periodic solution η on the whole line with range η = ω(γ), and infDist (γ t) ω(γ) → 0 (poincare_bendixson). The forward orbit of p is given as a forward solution γ with γ 0 = p, not as a flow φ_t(p); by uniqueness for C¹ fields these are the same orbit, and no global flow is assumed. Non-vacuity: the rotation field (x, y) ↦ (−y, x) with the solution (cos t, sin t) (poincare_bendixson_rotation). The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
+- id: LL-0695
+  title: "The formal Legendre transform of a generating function W(J) with no one-point function and an invertible propagator: Γ(φ) = J(φ)φ − W(J(φ)) with Γ′ = J and Γ″(0) W″(0) = 1"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Legendre/FormalLegendre.lean
+  decls: [Lightlike.FieldTheory.legendre, Lightlike.FieldTheory.legendreSource, Lightlike.FieldTheory.legendreSource_spec, Lightlike.FieldTheory.legendreSource_unique, Lightlike.FieldTheory.derivative_legendre, Lightlike.FieldTheory.constantCoeff_legendre, Lightlike.FieldTheory.legendre_propagator]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over any commutative ℚ-algebra R (R = ℚ⟦g⟧ gives the expansion order by order in the coupling): W ∈ R⟦J⟧ with [J]W = 0 (the even case, no one-point function) and [J²]W a unit; J(φ) is the compositional inverse of W′ (Mathlib's substInvOfIsUnit), unique among series without constant term. The involution (the transform of Γ is W − W(0)) is not proved. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0696
+  title: "The order-g one-particle-irreducible vertices of the zero-dimensional quartic model: Γ = φ²/2 + g(φ⁴ + 6φ² + 3)/24, so the four-point vertex is g, the two-point function 1 + g/2 and the vacuum term g/8"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Legendre/FormalLegendre.lean
+  decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Computed exactly over the dual numbers ℚ[ε] (ε the coupling, ε² = 0) from W = J²/2 − ε(J⁴ + 6J² + 3)/24, the first order of log ∫ exp(−x²/2 − g x⁴/4! + Jx) normalised, through the formal Legendre transform. Cross-check with the graph series: the coefficients 1/24 (J⁴), 1/4 (J², the tadpole) and 1/8 (the vacuum figure-eight) are the connected graphs with one quartic vertex over |Aut|; the vacuum value 1/8 equals the one-vertex case of sum_inv_aut_connected by inspection, and the two leg counts are not linked to FT1's count. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0697
+  title: "A flat connection has trivial holonomy on contractible loops: on an open set D where the curvature of a C² connection vanishes, the parallel transport along every piecewise C¹ loop that is null-homotopic in D is 1; a connection flat everywhere has trivial holonomy on every piecewise C¹ loop"
+  area: Gauge
+  file: Lightlike/Gauge/Connection/FlatHolonomy.lean
+  decls: [Lightlike.Gauge.holonomy_eq_one_of_flat_nullHomotopic, Lightlike.Gauge.holonomy_eq_one_of_flat]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "GC1 t2. For A : E → (E →L[ℝ] 𝔄) of class C² on a normed space E with values in a complete normed algebra with ‖1‖ = 1, flat on an open D (curvature A x η ξ = 0 for x ∈ D), and γ piecewise C¹ on [0, 1] (PiecewiseC1: C¹ on each piece of a finite partition), with a continuous homotopy H : C(I × I, D) from γ to the constant loop with fixed ends, every transport U along γ (IsPathTransport: U 0 = 1, U continuous, U' = -A(γ t)(γ' t) U with right derivatives) has U 1 = 1. The homotopy is only continuous. The proof cuts the homotopy into cells inside flat convex balls, where the transport is path independent on triangles (transport_triangle_convex), and compares the transport along γ with its chord polygons (chord_step, O(h²) per step); flatness is used through the small-loop estimate uniform on compact sets (squareHolonomy_eq_unif). The connection is C² on all of E, the setting of a trivial bundle over the whole space; flatness and contractibility are only asked on D. The module docstrings follow Svetlichny, Preparation for Gauge Theory, arXiv:math-ph/9902027, p. 40 (curvature zero iff transport along homotopic paths agrees, stated there without proof; this is its 'if' direction for null-homotopic loops). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0698
+  title: A flat connection has trivial holonomy around every parallelogram
+  area: Gauge
+  file: Lightlike/Gauge/Connection/FlatParallelogram.lean
+  decls: [Lightlike.Gauge.holonomy_parallelogram_flat]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "If the curvature of a C² connection vanishes on the parallelogram x + sξ + tη (s, t ∈ [0, 1]), any transports along its four sides compose to 1, for any side lengths. The parallelogram is cut into N² cells, the corners of lattice paths are exchanged one cell at a time (grid_exchange), each exchange costs O(N⁻³) by the small-loop estimate uniform on compact sets (squareHolonomy_eq_unif), so the two halves of the boundary differ by O(N⁻¹). A step toward GC1 t2 (LL-0697). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0699
+  title: A flat connection is path independent on triangles in a convex set where its curvature vanishes
+  area: Gauge
+  file: Lightlike/Gauge/Connection/FlatParallelogram.lean
+  decls: [Lightlike.Gauge.transport_triangle_convex, Lightlike.Gauge.transport_triangle_flat]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "For a, b, c in a convex set D on which the curvature of a C² connection vanishes, the transport along a → b followed by b → c is the transport along a → c (transport_triangle_convex); transport_triangle_flat asks flatness only on the triangle x + sξ + tη, 0 ≤ t ≤ s ≤ 1. The two sides are compared through the diagonal staircase of the grid (staircase_exchange) and the staircase against the diagonal at O(ε²) per step (two_steps_diag). A step toward GC1 t2 (LL-0697). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
   since: unreleased

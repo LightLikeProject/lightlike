@@ -883,6 +883,21 @@
   "citations": 262,
   "citations_via": "Semantic Scholar"
  },
+ "berglund-2001": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Geometrical theory of dynamical systems",
+  "locations": {
+   "Corollary 2.2.11": {
+    "verified": true,
+    "snippet": "Corollary 2.2.11. Assume x⋆ is an equilibrium point such that A = ∂f ⋆ ∂x (x ) has at least ⋆ one eigenvalue with positive real part. Then x is unstable. Proof: Consider first the case of A having no purely imaginary eig",
+    "why": null
+   }
+  },
+  "citations": 18,
+  "citations_via": "Semantic Scholar"
+ },
  "bern-2015": {
   "checked": "2026-11-08",
   "exists": true,
@@ -1459,6 +1474,11 @@
     "snippet": "(3.88) This is known as the Bianchi identity. (Notice that for a general connection there would be additional terms involving the torsion tensor.) It is closely related to the Jacobi identity, since (as you can show) it",
     "why": null
    },
+   "eq. (3.90)": {
+    "verified": true,
+    "snippet": "(3.90) Notice that, for the curvature tensor formed from an arbitrary (not necessarily Christoffel) connection, there are a number of independent contractions to take. Our primary concern is with the Christoffel connecti",
+    "why": null
+   },
    "eq. (3.91)": {
     "verified": true,
     "snippet": "(3.91) as a consequence of the various symmetries of the Riemann tensor. Using the metric, we can take a further contraction to form the Ricci scalar: R = Rµ µ = g µν Rµν . (3.92) An especially useful form of the Bianchi",
@@ -1698,6 +1718,21 @@
   "citations": 172,
   "citations_via": "Semantic Scholar"
  },
+ "clason-2017": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Nonsmooth Analysis and Optimization",
+  "locations": {
+   "Theorem 5.1": {
+    "verified": true,
+    "snippet": "Theorem 5.1 (Fenchel–Moreau–Rockafellar). Let 𝐹 : 𝑋 → ℝ be proper. Then, (i) 𝐹 ∗∗ ≤ 𝐹 ; (ii) 𝐹 ∗∗ = 𝐹 Γ ; (iii) 𝐹 ∗∗ = 𝐹 if and only if 𝐹 is convex and lower semicontinuous. 44 5 fenchel duality Proof. For (i), we take t",
+    "why": null
+   }
+  },
+  "citations": 90,
+  "citations_via": "Semantic Scholar"
+ },
  "cms-1984": {
   "checked": "2026-11-18",
   "exists": true,
@@ -1727,6 +1762,21 @@
   },
   "citations": 288,
   "citations_via": "OpenAlex"
+ },
+ "connes-kreimer-1998": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Hopf Algebras, Renormalization and Noncommutative Geometry",
+  "locations": {
+   "eqs. (47)–(51)": {
+    "verified": true,
+    "snippet": "(47) i=1 Note that precisely one of these trees tji will contain the root of t. Let us denote this distinguished tree by RC (t). The monomial which is delivered by the n − 1 other factors is denoted by P C (t). The defin",
+    "why": null
+   }
+  },
+  "citations": 917,
+  "citations_via": "Semantic Scholar"
  },
  "connes-kreimer-2000": {
   "checked": "2026-11-08",
@@ -1829,14 +1879,14 @@
   "citations_via": "OpenAlex"
  },
  "delamotte-2007": {
-  "checked": "2026-11-18",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "An Introduction to the Nonperturbative Renormalization Group",
   "locations": {
-   "eq. (2.29)": {
+   "eq. (2.24)": {
     "verified": true,
-    "snippet": "(2.29) that is, it behaves as a functional Dirac delta. Therefore, Γ′k [M ] + Wk [B] = BM (2.24) Γk [M ] → H[φ = M ] as k → Λ (2.30) where the magnetization M (x) is, by definition the av- if the cut-off Rk is such that",
+    "snippet": "(2.24) Γk [M ] → H[φ = M ] as k → Λ (2.30) where the magnetization M (x) is, by definition the av- if the cut-off Rk is such that it diverges in this limit. If erage of φ(x) and is therefore : Rk does not diverge and is",
     "why": null
    },
    "§2.5.3": {
@@ -1845,7 +1895,7 @@
     "why": null
    }
   },
-  "citations": 375,
+  "citations": 376,
   "citations_via": "Semantic Scholar"
  },
  "delepouve-gurau-rivasseau-2016": {
@@ -2631,18 +2681,43 @@
   "citations_via": "OpenAlex"
  },
  "ginsparg-1988": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "Applied Conformal Field Theory",
   "locations": {
+   "eq. (3.8a)": {
+    "verified": true,
+    "snippet": "(3.8a) this freedom is exhausted by the we employ a procedure for making contact between local operator products and requirement that the subalgebra L−1 , L0 , L1 satisfy commutators of operator modes that will repeatedl",
+    "why": null
+   },
+   "eq. (4.4a)": {
+    "verified": true,
+    "snippet": "(4.4a) b −2 − 3 b 2−1 φ = 0 . hh|L2 L2−1 |hi hh|L21 L2−1 |hi 6h 4h(1 + 2h) L L 2(2h + 1) We can write the determinant of this matrix as By (3.27), correlation functions of such a field are annihilated by the differential",
+    "why": null
+   },
+   "eq. (4.4b)": {
+    "verified": true,
+    "snippet": "(4.4b) operator L−2 − 2(2h+1) L2−1 . To express this differential equation in a form that will prove useful later, we write L b −2 φ = −aL b 2 φ = −a ∂ 22 φ for a field φ 1 1 p −1 ∂z where h1,1 (c) = 0 and h1,2 , h2,1 =",
+    "why": null
+   },
+   "eq. (7.33)": {
+    "verified": true,
+    "snippet": "(7.33) • • • • • • • Similarly, from (7.29) we find that under τ → −1/τ , • • • • • • • • • • • • • • • • • • • • ϑ2 → (−iτ )1/2 ϑ4 ϑ4 → (−iτ )1/2 ϑ2 ϑ3 → (−iτ )1/2 ϑ3 . (7.34) Fig. 11. First three triagonal, square, and",
+    "why": null
+   },
+   "eq. (8.7)": {
+    "verified": true,
+    "snippet": "(8.7) Since under the modular transformation τ → −1/τ , we have τ2 → τ2 /|τ |2 , we ηη n,m=−∞ verify modular invariance of (8.5) from the modular transformation property (7.33) of η. Techniques identical to those used to",
+    "why": null
+   },
    "§4.2": {
     "verified": true,
     "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
     "why": null
    }
   },
-  "citations": 873,
+  "citations": 872,
   "citations_via": "Semantic Scholar"
  },
  "givental-1996": {
@@ -3162,6 +3237,21 @@
   "citations": 122,
   "citations_via": "Semantic Scholar"
  },
+ "hohenberg-krekhov-2015": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "An introduction to the Ginzburg-Landau theory of phase transitions and nonequilibrium patterns",
+  "locations": {
+   "eq. (5.50)": {
+    "verified": true,
+    "snippet": "(5.50) E. The ǫ-expansion dl with explicit expressions for ca and cb in terms of ǫ and n. Another major achievement (Wilson and Fisher) is the Let us now see if there is a self-consistent way of carrying ǫ-expansion, whi",
+    "why": null
+   }
+  },
+  "citations": 336,
+  "citations_via": "OpenAlex"
+ },
  "hollands-wald-2015": {
   "checked": "2026-11-08",
   "exists": true,
@@ -3183,14 +3273,29 @@
   "citations_via": "Semantic Scholar"
  },
  "holst-1996": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action",
   "locations": {
    "Abstract": {
     "verified": true,
     "snippet": "barbero recently suggested a modification of ashtekar s choice of canonical variables for general relativity although leading to a more complicated hamiltonian constraint this modified version in whic",
+    "why": null
+   },
+   "eq. (1)": {
+    "verified": true,
+    "snippet": "(1) 2 2 2 KL αβ Here eαI is the tetrad, e its determinant, Fαβ IJ the curvature considered as a function of the connection AαIJ , and α a (complex) parameter which will allow us to account for all the cases mentioned abo",
+    "why": null
+   },
+   "eq. (3)": {
+    "verified": true,
+    "snippet": "(3) Hence, if (1) is considered as a first order action it implies, exactly as the ordinary HP action does, that AαIJ is the Levi-Civita spin-connection. Before we perform the 3+1 decomposition of (1) we convince ourselv",
+    "why": null
+   },
+   "eq. (4)": {
+    "verified": true,
+    "snippet": "(4) Here Rαβγδ is the Riemann tensor, and (3) was used in the last step, meaning that this only is true when the evolution equations is used. But this is clearly equal to zero, since R[αβγ]δ = 0. Thus (1) differ from the",
     "why": null
    }
   },
@@ -3461,9 +3566,9 @@
   "citations_via": "OpenAlex"
  },
  "kitaev-2017": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "Notes on $\\widetilde{\\mathrm{SL}}(2,\\mathbb{R})$ representations",
   "locations": {
    "Section 4": {
@@ -3475,9 +3580,19 @@
     "verified": true,
     "snippet": "(15). The isomorphisms in 1 and 2 can be obtained in a unified fashion using the intertwiners Ξµ± µ µ λ : F1−λ → Fλ , Ξµ± ± λ f1−λ,m = bλ,m fλ,m for m ∈ µ + Z, (19) where Γ(λ + m) Γ(λ − m) b+ λ,m = if λ + m ∈ / Z, b− λ,m",
     "why": null
+   },
+   "eq. (79)": {
+    "verified": true,
+    "snippet": "(79) the irreps of G e (2π)−2  ds dµ, µ s > 0 for C1/4+s 2 cosh(2πs) + cos(2πµ) 14 These formulas can be specialized to the irreps of G ∼ = PSL(2, R), which are characterized by µ = 0. In particular, the discrete serie",
+    "why": null
+   },
+   "eq. (80)": {
+    "verified": true,
+    "snippet": "(80) the irreps of PSL(2, R) (2π)−2 tanh(πs) s ds for C1/4+s 0 2 5 Spinors on the hyperbolic plane and anti-de Sitter space 5.1 The spaces H2 , AdS2 , and their complex embeddings The hyperbolic plane H2 is the quotient",
+    "why": null
    }
   },
-  "citations": 124,
+  "citations": 125,
   "citations_via": "OpenAlex"
  },
  "klazar-2026": {
@@ -3733,6 +3848,21 @@
    }
   },
   "citations": 742,
+  "citations_via": "OpenAlex"
+ },
+ "levy-2026": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "From Qubit to Qubit: A Graduate Course in Quantum Mechanics",
+  "locations": {
+   "eq. (12.97)": {
+    "verified": true,
+    "snippet": "(12.97) yt 2 12 At ε = 0 (four dimensions), ν = 1/2: mean-field theory. At ε = 1 (three dimensions), ν ≈ 0.583, compared to the exact 3D Ising value ν = 0.630. The second eigenvalue yg = −ε is negative, confirming the fi",
+    "why": null
+   }
+  },
+  "citations": 1,
   "citations_via": "OpenAlex"
  },
  "lewkowycz-maldacena-2013": {
@@ -4458,6 +4588,26 @@
   "citations": 286,
   "citations_via": "Semantic Scholar"
  },
+ "polyak-2004": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Feynman diagrams for pedestrians and mathematicians",
+  "locations": {
+   "Theorem 2.8": {
+    "verified": true,
+    "snippet": "Theorem 2.8 (Wick). Let f1 (x), . . . , fm (x) be arbitrary linear functions of the co- ordinates xi . Then all m-point functions vanish for odd m. For m = 2n one has X (12) hf1 , . . . , fm i = hfi1 , fi2 i . . . hfim−1",
+    "why": null
+   },
+   "eq. (18)": {
+    "verified": true,
+    "snippet": "(18) Uijk Ui′ j ′ k′ ∂i ∂j ∂k ∂i′ ∂j ′ ∂k′ e 2 hb,A bi b=0 = 2! i,j,k i ,j ,k ′ ′ ′ Z0 X X X Uijk Ui′ j ′ k′ Ai1 i2 Ai3 i4 Ai5 i6 , 2! i,j,k i ,j ,k ′ ′ ′ where the last sum is over all pairings (i1 , i2 ), . . . ,(i5 ,",
+    "why": null
+   }
+  },
+  "citations": 55,
+  "citations_via": "Semantic Scholar"
+ },
  "rangamani-takayanagi-2016": {
   "checked": "2026-11-08",
   "exists": true,
@@ -4664,6 +4814,21 @@
   },
   "citations": 173,
   "citations_via": "OpenAlex"
+ },
+ "rosellen-2006": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "A Course in Vertex Algebra",
+  "locations": {
+   "§2.1.5, Lemma and Proposition": {
+    "verified": true,
+    "snippet": "2.1.5 Virasoro Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 2.1.6 Super Witt, Contact, and Special Lie Algebras . . . . . . .",
+    "why": null
+   }
+  },
+  "citations": 7,
+  "citations_via": "Semantic Scholar"
  },
  "rovelli-smolin-1995": {
   "checked": "2026-11-08",
@@ -4964,6 +5129,32 @@
    "why": null
   }
  },
+ "teschl-2012": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "Open Library",
+  "fetched_title": "Ordinary differential equations and dynamical systems",
+  "locations": {
+   "Theorem 6.10": {
+    "verified": true,
+    "snippet": "Theorem 6.10 (Exponential stability via linearization). Suppose f ∈ C 1 has a fixed point x0 and suppose that all eigenvalues of the Jacobian matrix at x0 have neg",
+    "why": null,
+    "page": 199
+   }
+  },
+  "citations": null,
+  "citations_via": "unavailable",
+  "fulltext": {
+   "url": "https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf",
+   "edition": "the author's preliminary online version of GSM 140 (AMS 2012); its page numbers are not the printed ones",
+   "sha256": "362433156525216abf596c17ce843204510e96d57afa4284a37c7aa5a9ffc36e",
+   "md5": "097ee2299727866a0e3d30392933fb4e",
+   "bytes": 4133331,
+   "page_offset": 11,
+   "pages_from": "printed page numbers (321 of 321 numbered pages)",
+   "why": null
+  }
+ },
  "thiemann-1998": {
   "checked": "2026-11-08",
   "exists": true,
@@ -5052,6 +5243,21 @@
   },
   "citations": 31,
   "citations_via": "Semantic Scholar"
+ },
+ "tubaro-zanella-2025": {
+  "checked": "2026-12-02",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "An introduction to Malliavin calculus",
+  "locations": {
+   "Theorem 2.19": {
+    "verified": true,
+    "snippet": "Theorem 2.19. [Isserlis formula or Wick product]. Let ξ1 , ..., ξn be centered jointly Gaussian random variables. Then XY (4) E [ξ1 · · · ξn ] = E [ξik ξjk ] , k where the sum is over all the partitions of {1, ..., n} in",
+    "why": null
+   }
+  },
+  "citations": 4,
+  "citations_via": "OpenAlex"
  },
  "turaev-1994": {
   "checked": "2026-11-08",

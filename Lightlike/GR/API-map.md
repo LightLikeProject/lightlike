@@ -48,7 +48,8 @@ Further results of this area in the results catalogue:
 The null cone of complexified Minkowski space is the set of rank-one spinor matrices; a point is a
 twistor line, determined by the point, every line off the plane at infinity is one, and two lines meet
 iff their points are null separated; the Plücker coordinates of a line lie on the Klein quadric and
-every point of the quadric is a line [20]. The twistor Hermitian form has signature (2,2); the twistor
+every point of the quadric is a line [20]. Timelike-separated real points have skew twistor lines, and
+null-separated ones lines that meet [85]. The twistor Hermitian form has signature (2,2); the twistor
 line of a point is null iff the point is real; the stabilizer of the infinity twistor in SU(2,2) is the
 Poincaré group SL(2,C) ⋉ {Hermitian translations} [21]. Projective twistor space CP^3 splits by the sign
 of the (++−−) form into PT+, PN, PT−, each nonempty; the line of a point lies in PN iff the point is
@@ -62,7 +63,8 @@ field solve the wave equation; the momentum eigenstates p_{α1}⋯p_{α2|h|} e^{
 symmetric (the Weyl spinor decomposition) [25]. The Penrose transform by contour integrals is a
 zero-rest-mass field of helicity −(n+1)/2, 0 and (n+1)/2 (differentiation under the integral sign), and
 for twistor functions of homogeneity 2h−2 it does not depend on the section of the line; the elementary
-solution 2πi/det x [26]. A complex momentum is null iff its bispinor is −λλ̃ᵀ, the factorization is
+solution 2πi/det x [26]. For a function of another degree it depends on the section: `1/λ₀`, of degree −1, gives
+0 and −2πi along two sections with the same points [86]. A complex momentum is null iff its bispinor is −λλ̃ᵀ, the factorization is
 unique up to little-group scaling; ⟨pq⟩[pq] = 2p·q, s_ij = ⟨ij⟩[ji], and the Schouten identities [27].
 Three-particle special kinematics (all angle or all square brackets vanish), and three-point amplitudes
 fixed by little-group scaling, x_12 = h_3 − h_1 − h_2, with the mass-dimension selection between angle
@@ -189,7 +191,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `frontier_kruskal_past_of_infinity`
 19. Lightlike/GR/KruskalOrientation.lean - `kruskalOrientation`, `kruskal_timeOrientable`
 20. Lightlike/GR/ComplexMinkowski.lean - `qC_eq_zero_iff`, `qC_eq_zero_iff_tmul`,
-    `isHermitian_spinorMat_iff`, `twistorLine_injective`, `exists_twistorLine_eq`,
+    `isHermitian_spinorMat_iff`, `twistorLine`, `finrank_twistorLine`, `twistorLine_injective`, `exists_twistorLine_eq`,
     `twistorLine_inf_ne_bot_iff`, `plucker_klein`, `klein_decomposable`
 21. Lightlike/GR/TwistorConformal.lean - `twistorNorm_inc_eq_zero_iff`, `twistorLine_null_iff`,
     `isSU22_and_fixesInfinity_iff`
@@ -306,6 +308,11 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 83. Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean - `kerrNondeg`, `kerr_coordField_killing`, `kerr_chi_isKilling`
 84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`,
     `kerr_surfaceGravity_extremal`, `kerrChiNorm_ext`
+85. Lightlike/GR/TwistorTimelike.lean - `twistorLine_inf_eq_bot_of_timelike`, `qC_ofReal`,
+    `twistorLine_inf_ne_bot_of_null`
+86. Lightlike/GR/PenroseTransformDegree.lean - `Spinor.penroseScalar_wrongDegree_ne`,
+    `Spinor.penroseScalar_wrongDegree_affine`, `Spinor.penroseScalar_wrongDegree_rescaled`,
+    `Spinor.penroseScalar_rightDegree_eq`
 
 ## References
 
