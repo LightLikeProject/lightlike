@@ -2003,8 +2003,7 @@ milestones:
       - id: m1
         kind: main
         text: "The expansion of ∫ e^{−x²/2 − g x⁴/4!} dx, as a formal power series in g, equals the sum over Feynman graphs with symmetry factors"
-        decls: []
-        hint: "On main, order by order and for any homogeneous potential and covariance: Lightlike.FieldTheory.integral_homogPoly_pow_graphs (FieldTheory/Gaussian/FeynmanGraphs.lean, LL-0323); the formal series with the sign (−1)^m is the sum of these coefficients. Source: Borinsky, arXiv:1807.02046, Proposition 2.2.2 and Corollary 2.3.1"
+        decls: [Lightlike.FieldTheory.quartic_expansion_eq_graphs, Lightlike.FieldTheory.gaussianSeries_eq_graphSeries]
       - id: t1
         kind: trust
         text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
@@ -2016,7 +2015,7 @@ milestones:
       - id: r1
         kind: review
         text: "The expansion and the symmetry factors match Borinsky, arXiv:1807.02046, Proposition 2.3.1 and Corollary 2.3.1"
-        review_evidence: null
+        review_evidence: "Read Borinsky, arXiv:1807.02046v1, in the arXiv PDF (text extracted): Proposition 2.2.2 (eq. (2.2.2)), Proposition 2.3.1 (eq. (2.3.2)), Corollary 2.3.1 (eq. (2.3.3)), Definition 3.1.1 (eq. (3.1.2)) and the vacuum form (3.1.3)-(3.1.4), and compared them with quartic_expansion_eq_graphs, gaussianSeries_eq_graphSeries, integral_homogPoly_pow_graphs and formalIntegral. Match, with the differences recorded in docs/cards/feynman-graph-expansion.md section 3: the library carries the normalisation √(2π) of ∫ e^{-x²/2} dx (Borinsky normalises without it); Corollary 2.3.1 is read at a = 1, λ₄ = -g, so the sign (-1)^m is λ₄^m; Proposition 2.3.1 is orbit-stabilizer for the group P_{m,k} of all half-edge and vertex relabellings, the library uses the leg permutations S_d ≀ S_m on pairings of fixed legs, and both stabilizers are Aut Γ, so the symmetry factor 1/|Aut Γ| is the same; Definition 3.1.1 is formalIntegral, with Borinsky (3.1.8) = 35/384 = formalIntegral_quartic_two."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"

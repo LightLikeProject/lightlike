@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: "The expansion of ∫ e^{−x²/2 − g x⁴/4!} dx as a formal power series in g equals √(2π) times the series of the vacuum Feynman graphs with quartic vertices and symmetry factors 1/|Aut Γ|; for any homogeneous potential and covariance, the formal expansion of E_S[e^{−g V/d!}] is the Feynman graph series"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean
+  decls: [Lightlike.FieldTheory.quartic_expansion_eq_graphs, Lightlike.FieldTheory.gaussianSeries_eq_graphSeries]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: borinsky-2018, location: "Abstract", check: "zero-dimensional"}
+  review: kernel-checked
+  note: "FT1, the main theorem as one identity of formal power series, not order by order. gaussianSeries S c has the coefficients (-1)^m E_S[(V/d!)^m]/m!, the termwise expansion of the exponential; graphSeries S c has the coefficients (-1)^m Σ_Γ W(Γ)/|Aut Γ| over the orbits of leg pairings under S_d ≀ S_m; they agree for a positive semidefinite symmetric S and a symmetric coefficient tensor (gaussianSeries_eq_graphSeries, from integral_homogPoly_pow_graphs, LL-0323). For S = 1 and V = x⁴ the expectation is (2π)^{-1/2} ∫ e^{-x²/2}, which gives quartic_expansion_eq_graphs with the factor √(2π). Compared with Borinsky (arXiv:1807.02046v1) Proposition 2.3.1, Corollary 2.3.1 and (3.1.4); the differences (normalisation √(2π), the acting group P_{m,k} versus S_d ≀ S_m with the same stabilizers Aut Γ) are in docs/cards/feynman-graph-expansion.md section 3. A formal identity: nothing is claimed about convergence."
+  since: unreleased

@@ -28,8 +28,12 @@ theorem integral_homogPoly_pow_graphs {S : Matrix ι ι ℝ} (hS : S.PosSemidef)
 
 | Source | Lean | Remark |
 |---|---|---|
-| the formal expansion of ∫ e^{−x²/2 − g x⁴/4!} | the coefficient of g^m, ±E[(V/4!)^m]/m!, for every m | The library states the identity order by order, for any homogeneous potential and covariance S; the formal series is the sum of these coefficients with the sign (−1)^m. |
-| 1/\|Aut Γ\| | 1/`Nat.card (stabilizer …)` | The stabilizer of a leg pairing under S_d ≀ S_m is Aut Γ (orbit-stabilizer, as in Proposition 2.3.1). |
+| the formal expansion of ∫ e^{−x²/2 − g x⁴/4!} | `quartic_expansion_eq_graphs` (`FieldTheory/Gaussian/FeynmanSeries.lean`): one identity of formal power series in g, the series with coefficients (−1)^m/m! ∫ e^{−x²/2}(x⁴/4!)^m dx equals √(2π) times the graph series; in general `gaussianSeries_eq_graphSeries` (any homogeneous potential and covariance S, the expectation E_S in place of ∫ dx) | Order by order this is `integral_homogPoly_pow_graphs`. The factor √(2π) is the normalisation of ∫ e^{−x²/2} dx; Borinsky's (3.1.4) and Definition 3.1.1 are normalised without it (√a in place of √(2πa)). |
+| Corollary 2.3.1 and its vacuum form (3.1.4), a = 1, λ₄ = −g, λ_d = 0 otherwise | the coefficient of g^m of `graphSeries`, (−1)^m Σ_Γ W(Γ)/\|Aut Γ\| with W(Γ) = 1 for S = 1, c = 1 | Same graphs (vacuum, all vertices quartic), same weights; the sign (−1)^m is λ₄^m = (−g)^m. |
+| 1/\|Aut Γ\| | 1/`Nat.card (stabilizer …)` | Proposition 2.3.1 is orbit-stabilizer for the group P_{m,k} (order m!k!) permuting all half-edge and vertex labels of a labelled graph; the library uses the vertex-preserving leg permutations S_d ≀ S_m acting on the pairings of a fixed set of legs. Both stabilizers are Aut Γ, so the factor 1/\|Aut Γ\| is the same. |
+| Definition 3.1.1, F[S](ħ) = √a Σ (aħ)^n (2n−1)!! [x^{2n}] e^{V/ħ} | `formalIntegral` (`FieldTheory/ZeroDim/FormalIntegral.lean`) | Same formula; the order-ħ² value 35/384 (Borinsky (3.1.8)) is `formalIntegral_quartic_two`, and a wrong symmetry factor fails (`formalIntegral_quartic_two_ne_wrong_sunset`). |
+
+Review (r1): Borinsky, arXiv:1807.02046v1, read from the arXiv PDF (text extracted): Proposition 2.2.2 (eq. (2.2.2)), Proposition 2.3.1 (eq. (2.3.2)), Corollary 2.3.1 (eq. (2.3.3)), Definition 3.1.1 (eq. (3.1.2)) and the vacuum specialisation (3.1.3)–(3.1.4). The expansion and the symmetry factors of the library match the source, with the differences in the rows above (normalisation √(2π), the acting group).
 
 The comparison of the 35/384 check with the source is on `main` (LL-0319, LL-0320).
 

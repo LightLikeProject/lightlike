@@ -2855,6 +2855,7 @@ import Lightlike.FieldTheory.Borel.Transform
 import Lightlike.FieldTheory.Gaussian.Density
 import Lightlike.FieldTheory.Gaussian.FeynmanExpansion
 import Lightlike.FieldTheory.Gaussian.FeynmanGraphs
+import Lightlike.FieldTheory.Gaussian.FeynmanSeries
 import Lightlike.FieldTheory.Gaussian.FeynmanGraphsPoly
 import Lightlike.FieldTheory.Gaussian.FeynmanPoly
 import Lightlike.FieldTheory.Gaussian.Ibp
