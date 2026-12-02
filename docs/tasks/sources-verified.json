@@ -4344,7 +4344,7 @@
   "citations_via": "OpenAlex"
  },
  "perko-2001": {
-  "checked": "2026-11-17",
+  "checked": "2026-12-02",
   "exists": true,
   "via": "Crossref",
   "fetched_title": "Differential Equations and Dynamical Systems ",
@@ -4354,13 +4354,18 @@
     "snippet": "Linear Systems ",
     "why": null
    },
+   "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3": {
+    "verified": true,
+    "snippet": "Nonlinear Systems: Global Theory ",
+    "why": null
+   },
    "Chapter: Nonlinear Systems: Local Theory|10.1007/978-1-4613-0003-8_2": {
     "verified": true,
     "snippet": "Nonlinear Systems: Local Theory ",
     "why": null
    }
   },
-  "citations": 2736,
+  "citations": 2648,
   "citations_via": "OpenAlex"
  },
  "pinamonti-2011": {
