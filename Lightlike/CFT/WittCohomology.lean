@@ -5,8 +5,9 @@ import Lightlike.CFT.Virasoro
 
 Over a field of characteristic zero, every 2-cocycle of the Witt algebra with values in the trivial module is a
 multiple of the Virasoro cocycle `(m³ - m)/12 · δ_{m+n,0}` plus a coboundary (`witt_twoCocycle_eq`), and the multiple is
-unique (`witt_twoCocycle_unique`, since the Virasoro cocycle is not a coboundary): the second cohomology is
-one-dimensional, spanned by the Virasoro class. This is the Lemma of Rosellen, *A Course in Vertex Algebra*,
+unique (`witt_twoCocycle_unique`, since the Virasoro cocycle is not a coboundary, `virasoroCocycle_not_coboundary`):
+the second cohomology is one-dimensional, spanned by the Virasoro class. Over `ℂ`: `witt_twoCocycle_complex`,
+`virasoroCocycle_not_coboundary_complex`. This is the Lemma of Rosellen, *A Course in Vertex Algebra*,
 §2.1.5, whose universal cocycle `n³ δ_{n+m,0}` differs from ours by the coboundary `n δ_{n+m,0}` (`shiftCochain_eq_d₁₂`)
 and the factor `12`.
 
@@ -221,5 +222,21 @@ theorem symmDelta_not_twoCochain :
     map_zero] at this
   change deltaForm₀ (fun _ => (1 : K)) (Finsupp.single 0 1) (Finsupp.single 0 1) = 0 at this
   simp at this
+
+/-! ### Over `ℂ` -/
+
+/-- **The second cohomology of the Witt algebra over `ℂ` is one-dimensional**: every 2-cocycle with values in `ℂ` is
+a unique multiple of the Virasoro cocycle plus a coboundary. -/
+theorem witt_twoCocycle_complex {ω : twoCochain ℂ (witt ℂ) (wittTriv ℂ)}
+    (hω : ω ∈ twoCocycle ℂ (witt ℂ) (wittTriv ℂ)) :
+    ∃! A : ℂ, ∃ f : witt ℂ →ₗ[ℂ] wittTriv ℂ,
+      ω = A • (virasoroCocycle ℂ : twoCochain ℂ (witt ℂ) (wittTriv ℂ)) + d₁₂ ℂ (witt ℂ) (wittTriv ℂ) f := by
+  obtain ⟨A, f, hf⟩ := witt_twoCocycle_eq hω
+  refine ⟨A, ⟨f, hf⟩, fun A' ⟨f', hf'⟩ => (witt_twoCocycle_unique (hf.symm.trans hf')).symm⟩
+
+/-- **The Virasoro cocycle over `ℂ` is not a coboundary.** -/
+theorem virasoroCocycle_not_coboundary_complex (f : witt ℂ →ₗ[ℂ] wittTriv ℂ) :
+    (virasoroCocycle ℂ : twoCochain ℂ (witt ℂ) (wittTriv ℂ)) ≠ d₁₂ ℂ (witt ℂ) (wittTriv ℂ) f :=
+  virasoroCocycle_not_coboundary f
 
 end Lightlike.CFT

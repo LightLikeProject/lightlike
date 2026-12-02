@@ -40,6 +40,7 @@ such as `δ_{m+n,0}` is not even a 2-cochain [4]. The Kac determinant at higher 
    `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`,
    `Lightlike.CFT.verma_gram_level_one`, `Lightlike.CFT.verma_det_gram_level_two_ising`
 4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,
+   `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
    `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`
 
 ## References
