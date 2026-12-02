@@ -2335,12 +2335,12 @@ milestones:
       - id: m1
         kind: main
         text: "Points of complexified Minkowski space are lines in ℙ³ (the incidence relation µ^α̇ = x^{αα̇} λ_α), and two points are null separated iff their lines meet"
-        decls: []
+        decls: [Lightlike.twistorLine, Lightlike.finrank_twistorLine, Lightlike.twistorLine_injective, Lightlike.twistorLine_inf_ne_bot_iff]
         hint: "On main: Lightlike.twistorLine (GR/ComplexMinkowski.lean) and Lightlike.twistorLine_inf_ne_bot_iff (LL-0242), with kleinEquiv (GR/TwistorKlein.lean). Source: Adamo, arXiv:1712.02196, eq. (1.23) and (1.26)–(1.28)"
       - id: t1
         kind: trust
         text: "Timelike-separated points give skew lines"
-        decls: []
+        decls: [Lightlike.twistorLine_inf_eq_bot_of_timelike]
         hint: "Not a separate lemma on main: a corollary of twistorLine_inf_ne_bot_iff once a timelike separation is shown to have qC ≠ 0"
       - id: r1
         kind: review

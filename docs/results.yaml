@@ -3208,7 +3208,7 @@
   title: The null cone of complexified Minkowski space is the set of rank-one spinor matrices; a point is a twistor line, determined by the point, every line off the plane at infinity is one, and two lines meet iff their points are null separated; the Plücker coordinates of a line lie on the Klein quadric and every point of the quadric is a line
   area: GR
   file: Lightlike/GR/ComplexMinkowski.lean
-  decls: [Lightlike.qC_eq_zero_iff, Lightlike.qC_eq_zero_iff_tmul, Lightlike.isHermitian_spinorMat_iff, Lightlike.twistorLine_injective, Lightlike.exists_twistorLine_eq, Lightlike.twistorLine_inf_ne_bot_iff, Lightlike.plucker_klein, Lightlike.klein_decomposable]
+  decls: [Lightlike.qC_eq_zero_iff, Lightlike.qC_eq_zero_iff_tmul, Lightlike.isHermitian_spinorMat_iff, Lightlike.finrank_twistorLine, Lightlike.twistorLine_injective, Lightlike.exists_twistorLine_eq, Lightlike.twistorLine_inf_ne_bot_iff, Lightlike.plucker_klein, Lightlike.klein_decomposable]
   status: proven
   tier: established
   source:
