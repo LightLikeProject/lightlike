@@ -643,4 +643,82 @@ theorem klCoef_root_Fcoef {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀)
   · rw [← klCoef_qE_neg]; exact key
   · exact key
 
+/-- `κ` of an in-level channel does not vanish at either root. -/
+lemma kapRec_ne_rootAngle {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {i a b : ℕ} (hia : i ≤ a)
+    (hib : i ≤ b) (ha : a ≤ r - 2) (hb : b ≤ r - 2) (hl : a + b - i ≤ r - 2) : kapRec (qE θ₀) a b i ≠ 0 := by
+  rcases hθ₀ with rfl | rfl
+  · exact kapRec_ne_root hr i a b hia hib ha hb hl
+  · rw [kapRec_qE_neg]; exact kapRec_ne_root hr i a b hia hib ha hb hl
+
+/-- **The F-move in a slot at a root of unity.** Inside a closed word, the first-bracketing tree vector of the blocks
+`a, b, c` (inner colour `E = a + b - 2e`, total `D = E + c - 2d`) is the sum, over the colours `F` of the blocks `b, c`
+with both new triads within the level, of the F-move coefficient times the second-bracketing tree vector. -/
+theorem closedVal_slot_fmove {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {s t a b c e d : ℕ}
+    (hb : 1 ≤ b) (hc : 1 ≤ c) (he : e ≤ min a b) (hdm : d ≤ min (a + b - 2 * e) c)
+    (hab : qAdm r a b (a + b - 2 * e)) (hEc : qAdm r (a + b - 2 * e) c (a + b - 2 * e + c - 2 * d))
+    {T B : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hT : ∀ θ, IsTLWord (qE θ) (s + (a + b + c) + t) 0 (T θ))
+    (hB : ∀ θ, IsTLWord (qE θ) 0 (s + (a + b - 2 * e + c - 2 * d) + t) (B θ))
+    (hTc : ∀ w, EntryCont (s + (a + b + c) + t + w) w T θ₀)
+    (hBc : ∀ w, EntryCont w (s + (a + b - 2 * e + c - 2 * d) + t + w) B θ₀) :
+    closedVal (T θ₀ * sh s (UL (qE θ₀) a b c e d) * B θ₀) =
+      ∑ F ∈ (Finset.range (r - 1)).filter (fun F => qAdm r b c F ∧ qAdm r a F (a + b - 2 * e + c - 2 * d)),
+        (Fcoef r a b c (a + b - 2 * e) (a + b - 2 * e + c - 2 * d) F : ℂ) *
+          closedVal (T θ₀ * sh s (UR (qE θ₀) a b c ((b + c - F) / 2) ((a + F - (a + b - 2 * e + c - 2 * d)) / 2)) *
+            B θ₀) := by
+  have hTab := hab.1
+  have hTEc := hEc.1
+  unfold Lightlike.Pentagon.Tri at hTab hTEc
+  have hab2 := hab.2
+  have hEc2 := hEc.2
+  rw [closedVal_UL_complete_root hθ₀ hr hb hc he hdm hab hEc hT hB hTc hBc]
+  -- each channel: the F-move coefficient on the in-level ones, zero on the others
+  rw [sum_congr rfl (g := fun f => if qAdm r a (b + c - 2 * f) (a + b - 2 * e + c - 2 * d) then
+      (Fcoef r a b c (a + b - 2 * e) (a + b - 2 * e + c - 2 * d) (b + c - 2 * f) : ℂ) *
+        closedVal (T θ₀ * sh s (UR (qE θ₀) a b c f ((a + (b + c - 2 * f) - (a + b - 2 * e + c - 2 * d)) / 2)) *
+          B θ₀) else 0) ?_]
+  · rw [← sum_filter]
+    refine sum_nbij' (fun f => b + c - 2 * f) (fun F => (b + c - F) / 2) ?_ ?_ ?_ ?_ ?_
+    · intro f hf
+      simp only [mem_filter, mem_range] at hf ⊢
+      obtain ⟨⟨hf1, hf2⟩, hf3⟩ := hf
+      have := min_le_left b c
+      have := min_le_right b c
+      refine ⟨by omega, ⟨by unfold Lightlike.Pentagon.Tri; omega, by omega⟩, hf3⟩
+    · intro F hF
+      simp only [mem_filter, mem_range] at hF ⊢
+      obtain ⟨hF1, ⟨hF2, hF3⟩, hF4⟩ := hF
+      unfold Lightlike.Pentagon.Tri at hF2
+      refine ⟨⟨Nat.lt_succ_of_le (le_min (by omega) (by omega)), by omega⟩, ?_⟩
+      rw [show b + c - 2 * ((b + c - F) / 2) = F by omega]; exact hF4
+    · intro f hf
+      simp only [mem_filter, mem_range] at hf
+      have := min_le_left b c
+      omega
+    · intro F hF
+      simp only [mem_filter, mem_range] at hF
+      have := hF.2.1.1
+      unfold Lightlike.Pentagon.Tri at this
+      omega
+    · intro f hf
+      simp only [mem_filter, mem_range] at hf
+      have := min_le_left b c
+      have := min_le_right b c
+      rw [show (b + c - (b + c - 2 * f)) / 2 = f by omega]
+  · intro f hf
+    rw [mem_filter, mem_range] at hf
+    obtain ⟨hf1, hf2⟩ := hf
+    have hfm : f ≤ min b c := Nat.lt_succ_iff.1 hf1
+    have hbcF : qAdm r b c (b + c - 2 * f) := by
+      have := min_le_left b c
+      have := min_le_right b c
+      exact ⟨by unfold Lightlike.Pentagon.Tri; omega, by omega⟩
+    split_ifs with haFD
+    · rw [closedVal_VW_UL_root hθ₀ hr hb hc he hdm hfm hab hEc hbcF haFD (hTc 0) (hBc 0),
+        klCoef_root_Fcoef hθ₀ hr he hdm hfm hab hEc hbcF haFD]
+      have hk := kapRec_ne_rootAngle hθ₀ hr (i := f) (a := b) (b := c) (hfm.trans (min_le_left _ _))
+        (hfm.trans (min_le_right _ _)) (by omega) (by omega) hf2
+      field_simp
+    · rw [closedVal_VW_UL_root_out hθ₀ hr hb hc he hdm hfm hab hEc hbcF haFD hT hB hTc hBc, mul_zero]
+
 end Lightlike.TV
