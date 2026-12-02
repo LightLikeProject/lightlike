@@ -343,6 +343,8 @@ import Lightlike.Dirac.SpinPrincipalEquiv
 import Lightlike.Dirac.SpinLiftSmooth
 import Lightlike.Dirac.SpinorBundle
 import Lightlike.Dirac.SpinorLichnerowicz
+import Lightlike.Errata.AdamoSpinors
+import Lightlike.Errata.DerezinskiZeroSpace
 import Lightlike.FourD.Boundary
 import Lightlike.FourD.Complex
 import Lightlike.FourD.Orientation
