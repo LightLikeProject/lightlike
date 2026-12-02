@@ -2815,7 +2815,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The renormalization-group flow of finitely many couplings is an autonomous ODE, with fixed points and the linearized flow at a fixed point; the critical exponents are defined from the eigenvalues of the linearization"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.IsRGTrajectory, Lightlike.FieldTheory.RG.isFixedPoint_iff_const, Lightlike.FieldTheory.RG.linearization, Lightlike.FieldTheory.RG.hasFDerivAt_linearization, Lightlike.FieldTheory.RG.criticalExponents, Lightlike.FieldTheory.RG.mem_criticalExponents_iff, Lightlike.FieldTheory.RG.nuExponent, Lightlike.FieldTheory.RG.nuExponent_wilsonFisher, Lightlike.FieldTheory.RG.nuExponent_gaussian]
         hint: "DS1 for the stability statement; Tau Ceti ODE/ExponentialDichotomy/Hyperbolic.lean (400) and LyapunovPerron/VectorField.lean (516; exists_localStableGraph_of_contDiffAt) for the stable and unstable manifolds; our AS2 files (EH.field_eq_zero_iff) linearize one flow"
       - id: m1
         kind: main
