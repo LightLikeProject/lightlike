@@ -1434,8 +1434,8 @@ milestones:
     items:
       - id: m1
         kind: main
-        text: "The gauge-fixed Ponzano–Regge amplitude is unchanged along every chain of 2-3, 3-2, 1-4 and 4-1 moves, also with a maximal tree as gauge set"
-        decls: [Lightlike.PR.amplitudeGF_eqvGen, Lightlike.PR.amplitudeGF_eqvGen_tree]
+        text: "The gauge-fixed Ponzano–Regge amplitude is unchanged along every chain of forward moves, and chains of inverse moves that satisfy the cutoff conditions, also with a maximal tree as gauge set"
+        decls: [Lightlike.PR.amplitudeGF_eqvGen, Lightlike.PR.amplitudeGF_eqvGen_tree, Lightlike.PR.amplitudeGF_forward_chain]
       - id: p1
         kind: piece
         text: "The 1-4 move changes the amplitude by the factor Σ(d+1)² of the new edge (weight and summed amplitude)"
