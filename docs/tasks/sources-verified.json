@@ -1399,9 +1399,9 @@
   "citations_via": "Semantic Scholar"
  },
  "carroll-1997": {
-  "checked": "2026-11-26",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "Lecture Notes on General Relativity",
   "locations": {
    "Chapter 3": {
@@ -1544,6 +1544,11 @@
     "snippet": "(7.127) while the outer event horizon is given by (r+ − GM)2 = G2 M 2 − a2 . (7.128) There is thus a region in between these two surfaces, known as the ergosphere. Inside the ergosphere, you must move in the direction of",
     "why": null
    },
+   "eq. (7.142)": {
+    "verified": true,
+    "snippet": "(7.142) On the outer horizon χµ is null and tangent to the horizon. (This can be seen from ζ µ = ∂t , η µ = ∂φ , and the definition (7.134) of ΩH .) The statement that the particle with momentum p(2)µ crosses the event h",
+    "why": null
+   },
    "eq. (7.149)": {
     "verified": true,
     "snippet": "(7.149) 2 We can differentiate to obtain, after a bit of work, a δMirr = √ 2 2 2 (Ω−1 H δM − δJ) . (7.150) 4G G M − a Mirr (I think I have the factors of G right, but it wouldn’t hurt to check.) Then our limit (7.147) be",
@@ -1590,7 +1595,7 @@
     "why": null
    }
   },
-  "citations": 431,
+  "citations": 433,
   "citations_via": "Semantic Scholar"
  },
  "carrozza-oriti-rivasseau-2014": {
