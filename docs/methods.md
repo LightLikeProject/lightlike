@@ -89,6 +89,42 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 5 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/HexagonRoot.lean`, `TuraevViro/CraneYetterThree.lean`, `TuraevViro/CraneYetterBridge.lean`
 - **Notes:** Invariance under the 4D Pachner moves is not formalized (see the area API map).
 
+### Sphericality of the closed value for every Temperley–Lieb element
+
+- **Area:** TuraevViro
+- **Does:** The left closure of any element of the Temperley–Lieb algebra on n ≥ 1 strands equals its Markov trace (right closure), so an arc of a closed network can be taken over the point at infinity whatever operator it closes.
+- **Files:** `TuraevViro/GlobalJoinSpherical.lean`
+- **Key declarations:** `TV.closedVal_left_eq_mtr_of_mem`, `TV.closedVal_left_eq_mtr_reflect`, `TV.reflect_mem_and_sh`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces the projector form `TV.closedVal_left_eq_mtr` (which needs a Jones–Wenzl projector absorbing the operator) and the network-specific sphere moves such as `TV.closedVal_net15j_eq_rot`. Applies to every rotation of a band or arc over infinity in the Turaev–Viro and Crane–Yetter networks. The proof goes through the quantum group action of `TemperleyLieb/QuantumSymmetry.lean`.
+
+### Opening a network at a slot in any position
+
+- **Area:** TuraevViro
+- **Does:** `PassesAt n n' Z` (Z maps its first n strands to n' and passes the others), stable under products, shifts and added strands and true for cups, caps, vertices and bundle crossings; an operator at any position p of the output of a creation operator is moved to the left end by two zigzags, with no hypothesis on p beyond the width.
+- **Files:** `TuraevViro/GlobalJoinOpen.lean`
+- **Key declarations:** `TemperleyLieb.PassesAt`, `TemperleyLieb.sh_mul_eq_rotInv`, `TemperleyLieb.closedVal_sh_eq_rotInv`, `TemperleyLieb.passesAt_zero_iff`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces per-word creation lemmas such as `TV.isCreation_net15jRotBase` and per-slot openings of the lower half. Applies to cutting or gluing a network at any slot (the 3-3, 2-4 and 1-5 stars, 6j gluings). The upper half needs the dual rotation for annihilation operators, which is not formalized.
+
+### The 15j network with its five dumbbells as slots
+
+- **Area:** TuraevViro
+- **Does:** Writes the 15j network as one word with an operator in the slot of each tetrahedron (the dumbbells give back the network), and splits the word with any operator in the slot of any tetrahedron as A * sh p X * B by one argument for all five slots.
+- **Files:** `TuraevViro/GlobalJoinSlots.lean`
+- **Key declarations:** `TV.net15jD`, `TV.net15jDumb`, `TV.net15j_eq_net15jD`, `TV.net15jD_update`, `TV.slotPos`, `TV.slotLow`, `TV.slotUp`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces the per-slot host words `TV.net15jCut0`, `TV.net15jCut1`, `TV.net15jCut3` on the host side of a gluing. Applies to the host network of every gluing of 4-simplices along a tetrahedron, for every vertex ordering.
+
+### The local sum of a Pachner move from its star
+
+- **Area:** TuraevViro
+- **Does:** The local sum of a 4D Pachner move depends on the complex only through the faces containing σ; `cyStarLocal` defines it from σ and τ alone. On six ordered vertices, `star33Sum` is the local sum of the 3-3 star with a given core, oriented by the faces of the boundary of the 5-simplex.
+- **Files:** `TuraevViro/GlobalJoin.lean`
+- **Key declarations:** `TV.cyStarLocal`, `TV.cyLocal_eq_cyStarLocal`, `TV.star33Sum`, `TV.cyLocal_eq_star33Sum`, `TV.starFaces`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Turns the hypotheses of `TV.craneYetter_move_of_local` and its variants into statements about σ and τ only. Applies to the 3-3, 2-4 and 1-5 moves alike.
+
 ## TemperleyLieb
 
 ### The Temperley–Lieb algebra by generators and relations
@@ -155,6 +191,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `TemperleyLieb/Jones.lean`, `TemperleyLieb/Reduction.lean`, `TemperleyLieb/Gram.lean`, `TemperleyLieb/Slide.lean`
 - **Key declarations:** `TemperleyLieb.tlSub`, `TemperleyLieb.midSpan`, `TemperleyLieb.comm_tlSub`, `TemperleyLieb.gramMid`
 - **Used in:** 7 files in 1 area, 0 outside TemperleyLieb; e.g. `TemperleyLieb/GramVanish.lean`, `TemperleyLieb/Window.lean`, `TemperleyLieb/Iterated.lean`
+
+### Quantum group symmetry of the model and the two weighted traces
+
+- **Area:** TemperleyLieb
+- **Does:** The generators E, F, K, K⁻¹ of U_q(sl₂) acting on the first n positions of the model through the coproduct, with (q − q⁻¹)(EF − FE) = K − K⁻¹, commuting with every Temperley–Lieb element; hence K − K⁻¹ has trace zero against every Temperley–Lieb element on the window, and the weighted traces with inverse weights agree.
+- **Files:** `TemperleyLieb/QuantumSymmetry.lean`
+- **Key declarations:** `TemperleyLieb.qE`, `TemperleyLieb.qF`, `TemperleyLieb.qK`, `TemperleyLieb.qE_qF_comm`, `TemperleyLieb.mem_CSub_comm_qE_qF`, `TemperleyLieb.wTrace_qK_sub_qKi`, `TemperleyLieb.wtr_eq_sum_seqWtL`, `TemperleyLieb.siteOp`
+- **Used in:** 0 files in 0 areas, 0 outside TemperleyLieb
+- **Notes:** The model's link to `QuantumGroups/UqSl2Rep.lean` (which acts on the fundamental representation only). Applies to quantum traces, weight-space arguments and the sphericality of closed networks.
 
 ## SU2
 
@@ -517,6 +562,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Asymptotics.Lorentzian.lorAction`, `Asymptotics.Lorentzian.re_triAction_le_zero`, `Asymptotics.Lorentzian.lorVertex_suppressed`, `Asymptotics.Lorentzian.contDiffAt_triAction`
 - **Used in:** 13 files in 2 areas, 3 outside Asymptotics; e.g. `SpinFoam/VertexAsymptoticsHyp/LogCut.lean`, `SpinFoam/VertexAsymptoticsHyp/PhaseRotation.lean`, `Asymptotics/Lorentzian/HessianNode.lean`
 
+### Cardy's formula from a Tauberian estimate
+
+- **Area:** Asymptotics
+- **Does:** For a spectral measure with a modular-invariant Laplace transform and the spectral hypothesis `SpectralHyp` (vacuum term v = c/12, a gap), the counting function is F(Δ) = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})): Mukhametzhanov–Zhiboedov eq. (1.8) with its error term.
+- **Files:** `Asymptotics/Tauberian/CardyRelative.lean`
+- **Key declarations:** `Tauberian.cardy_mz`, `Tauberian.SpectralHyp`
+- **Used in:** 1 files in 1 areas, 0 outside Asymptotics; e.g. `Asymptotics/Tauberian/CardyExample.lean`
+- **Notes:** The counting (integrated) form, as in Mukhametzhanov–Zhiboedov eq. (1.8); the milestone CF5 (v2.0) states a pointwise log ρ(Δ), which differs (docs/tasks/v2-reuse.md).
+
 ## FieldTheory
 
 ### Gaussian measures and Gaussian integrals on ℝⁿ
@@ -648,6 +702,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `PL/PolygonJordan.lean`, `PL/PolygonSplit.lean`, `PL/PolygonBoundary.lean`, `PL/LoopErase.lean`, `PL/ArcDensity.lean`, `PL/ArcNotSeparating.lean`, `PL/Schoenflies/`
 - **Key declarations:** `PL.Polygon.signedCount_link`, `PL.crossesRay_symm`, `PL.exists_simple_sub`, `PL.arc_not_separating`
 - **Used in:** 9 files in 1 area, 0 outside PL; e.g. `PL/TestsArcNotSeparating.lean`, `PL/IndexTheta.lean`, `PL/Chain.lean`
+
+### The Jordan curve theorem in the plane
+
+- **Area:** PL
+- **Does:** A continuous injective image of the circle in ℝ² (or ℂ) splits the complement into at most two components, and the full Jordan curve theorem: exactly two, one bounded.
+- **Files:** `PL/JordanCurve.lean`
+- **Key declarations:** `PL.jordan_curve_theorem`, `PL.jordan_at_most_two`, `PL.jordan_at_most_two_prod`
+- **Used in:** 6 files in 1 areas, 0 outside PL; e.g. `PL/Schoenflies/FillHoles.lean`, `PL/Schoenflies/JordanClosure.lean`, `PL/Schoenflies/JordanIndex.lean`
+- **Notes:** LL-0125. The step of Poincaré–Bendixson (DS2, v2.0) that needs a separating curve can use it; Tau Ceti has only the intrinsic `IsJordanCurve` API, without the separation theorem.
 
 ## Surfaces
 
@@ -828,6 +891,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `twistorNorm_inc_eq_zero_iff`, `Spinor.hasFDerivAt_circleIntegral_twistorPt`, `Spinor.penroseNeg_isZrmNeg`
 - **Used in:** 1 file in 1 area, 0 outside GR; e.g. `GR/TwistorSpace.lean`
 
+### The Penrose transform by contour integrals
+
+- **Area:** GR
+- **Does:** Contour integrals over twistor lines of homogeneous twistor functions give zero-rest-mass fields of helicity −(n+1)/2, 0 and (n+1)/2, by differentiation under the integral sign, independent of the section for the right homogeneity.
+- **Files:** `GR/PenroseTransform.lean`, `GR/ZeroRestMass.lean`
+- **Key declarations:** `Spinor.penroseNeg_isZrmNeg`, `Spinor.penroseScalar_isZrmScalar`, `Spinor.penrosePos_isZrmPos`, `Spinor.IsZrmNeg`, `Spinor.IsZrmPos`
+- **Used in:** no other file imports it and names it
+- **Notes:** LL-0249 and LL-0247; Adamo's convention (homogeneity 2h−2, the opposite helicity sign to Penrose's). The main theorem of the milestone TW2 (v2.0).
+
 ## Cosmology
 
 ### FLRW spacetimes and Friedmann's equations
@@ -897,6 +969,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `Gauge/Connection/Basic.lean`, `Gauge/Connection/Transport.lean`, `Gauge/Connection/GaugeCovariance.lean`, `Gauge/Connection/PrincipalGlue.lean`, `Gauge/LieConnection/`
 - **Key declarations:** `Gauge.Connection`, `Gauge.curvature`, `Gauge.gaugeTransform`, `Gauge.curvature_gaugeTransform`, `Gauge.PrincipalCocycle`
 - **Used in:** 11 files in 2 areas, 1 outside Gauge; e.g. `Dirac/SpinorLichnerowicz.lean`, `Gauge/Connection/PrincipalAdjoint.lean`, `Gauge/Connection/SmallLoop.lean`
+
+### Holonomy of a small loop is the curvature
+
+- **Area:** Gauge
+- **Does:** The holonomy of a connection around a parallelogram with sides εξ, εη is 1 + ε² F(η, ξ) up to O(ε³), with the U(1) uniform-field case and the pure-gauge (flat) case.
+- **Files:** `Gauge/Connection/SmallLoop.lean`
+- **Key declarations:** `Gauge.squareHolonomy_eq`, `Gauge.squareHolonomy_uniformField`, `Gauge.squareHolonomy_pureGauge`
+- **Used in:** 1 files in 1 areas, 0 outside Gauge; e.g. `Gauge/Connection/Local.lean`
+- **Notes:** The main theorem of the milestone GC1 (v2.0); no docs/results.yaml entry yet. The flat case is stated for pure gauge only, not for every flat connection on a contractible loop.
 
 ## Bundles
 
@@ -1008,6 +1089,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `CausalSets/Basic.lean`, `CausalSets/Sprinkling.lean`, `CausalSets/Myrheim.lean`, `CausalSets/MyrheimGen.lean`, `CausalSets/IntervalVolume.lean`
 - **Key declarations:** `CausalSets.CausalSet`, `CausalSets.IsLink`, `CausalSets.diamond`, `CausalSets.phiD`
 - **Used in:** 9 files in 2 areas, 2 outside CausalSets; e.g. `Spacetime/Causal/TestsBasic.lean`, `Spacetime/Causal/MinkowskiGH.lean`, `CausalSets/PoissonProcessCounts/Minkowski.lean`
+
+### Poisson point processes of finite intensity: counts, independence, conditioning
+
+- **Area:** CausalSets
+- **Does:** A Poisson process of finite intensity λν, its counts on disjoint sets independent and Poisson, the process conditioned on its count a sample of independent points, and the binomial process shown to have dependent counts.
+- **Files:** `CausalSets/PoissonProcessCounts/`
+- **Key declarations:** `CausalSets.PoissonProcessCounts.cond_poissonProcess_count`, `CausalSets.PoissonProcessCounts.not_indepCount_sample`
+- **Used in:** no other file imports it and names it
+- **Notes:** Finite intensity only; Tau Ceti has σ-finite Poisson random measures (`IsPoissonRandomMeasure`, `PointProcess/Poisson/`). Covers much of the milestone RN1 (v2.0); `CausalSets/API-map.md` still says RN1 is not defined.
 
 ## QM
 

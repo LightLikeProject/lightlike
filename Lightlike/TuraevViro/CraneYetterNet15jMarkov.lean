@@ -115,6 +115,8 @@ noncomputable def net15j₅Bot : Module.End k (ModelSpace k) :=
   sh f024 (Wop q f124 f014 (arms f124 f014 (I 3))) *
   nestCup q (f024 + f124) f014 * nestCup q (f024 + 2 * f124) f234 * nestCup q f024 f124 * nestCup q 0 f024
 
+/-- **The cut at the slice**: `net15j₅` is the costate `net15j₅Top` above the slice times the state `net15j₅Bot` below
+it. -/
 theorem net15j₅_eq_top_mul_bot :
     (net15j₅ a J I : Module.End k (ModelSpace k)) = net15j₅Top a J I * net15j₅Bot a J I := by
   simp only [net15j₅, net15j₅Top, net15j₅Bot, mul_assoc]
