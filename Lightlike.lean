@@ -1312,6 +1312,7 @@ import Lightlike.PlanarDynamics.LoopCircle
 import Lightlike.PlanarDynamics.OmegaApproach
 import Lightlike.PlanarDynamics.Transversal
 import Lightlike.Probability.PoissonProcess.Basic
+import Lightlike.Probability.PoissonProcess.Existence
 import Lightlike.Probability.PoissonProcess.FiniteIndependence
 import Lightlike.Probability.PoissonProcess.Superposition
 import Lightlike.PlanarDynamics.OmegaLimit
