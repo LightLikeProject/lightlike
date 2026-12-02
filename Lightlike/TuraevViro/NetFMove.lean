@@ -365,4 +365,38 @@ theorem closedVal_UL_complete_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle
   refine sum_congr rfl fun f _ => ?_
   rw [e1]
 
+/-- **The projector on the blocks `a, F` is absorbed** by the channel `f` of the first-bracketing tree vector, at
+generic `q`. -/
+theorem Qab_mul_shW_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d f : ℕ} (hb : 1 ≤ b) (hc : 1 ≤ c)
+    (hd : ∀ j, j ≤ a + b + c + 1 → chebD (loopVal q) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + c + 1 → (q : k) ^ (2 * j) ≠ 1)
+    (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c) (hdA : d ≤ a + b - 2 * e) (hfb : f ≤ b) (hfc : f ≤ c) :
+    Qab q a (b + c - 2 * f) * (sh a (Wop q b c f) * UL q a b c e d) = sh a (Wop q b c f) * UL q a b c e d := by
+  rw [shW_mul_UL q hδ hb hc hd hq2 hea heb hdc hdA hfb hfc, mul_sum]
+  refine sum_congr rfl fun h _ => ?_
+  rw [mul_smul_comm, Qab_mul_Vop q a (b + c - 2 * f) (fun j hj => hd j (by omega))]
+
+/-- **Only the channel of the total survives** on the blocks `a, F`: a dual vertex of another channel kills the
+channel `f` of the first-bracketing tree vector, at generic `q`. -/
+theorem Wop_mul_shW_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d f g : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hc : 1 ≤ c) (hF : 1 ≤ b + c - 2 * f)
+    (hd : ∀ j, j ≤ a + b + c + 1 → chebD (loopVal q) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + c + 1 → (q : k) ^ (2 * j) ≠ 1)
+    (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c) (hdA : d ≤ a + b - 2 * e) (hfb : f ≤ b) (hfc : f ≤ c)
+    (hga : g ≤ a) (hgF : g ≤ b + c - 2 * f) (hne : a + (b + c - 2 * f) - 2 * g ≠ a + b - 2 * e + c - 2 * d) :
+    Wop q a (b + c - 2 * f) g * (sh a (Wop q b c f) * UL q a b c e d) = 0 := by
+  rw [shW_mul_UL q hδ hb hc hd hq2 hea heb hdc hdA hfb hfc, mul_sum]
+  refine sum_eq_zero fun h _ => ?_
+  rw [mul_smul_comm]
+  have hlt := h.isLt
+  by_cases hhg : (h : ℕ) = g
+  · have h0 : Fc q c b a f h e d = 0 := by
+      by_contra hF0
+      have := Fc_total q hδ c b a f h e d (by omega) (fun j hj => hd j (by omega)) heb hea hdc (by omega) hF0
+      exact hne (by omega)
+    rw [h0, zero_mul, zero_smul]
+  · rw [channel_orth q a (b + c - 2 * f) g h ha hF hga hgF (by omega) (by omega) (fun t ht => hd t (by omega))
+      (lamRec_ne q a _ g h hga hgF (by omega) (by omega) (Ne.symm hhg) fun m h1 h2 => hq2 m h1 (by omega)),
+      smul_zero]
+
 end Lightlike.TV
