@@ -268,6 +268,8 @@ def compute(ms, tasks, data, v1, aud, cat, main_sha, main, streams, now):
         e = entries.get(mid) or {}
         st = dict(id=mid, title=m["title"], area=m["area"], size=m["size"], v1=mid in v1,
                   ranking=e.get("ranking"), issue=e.get("issue"), done_when=m["done_when"],
+                  conjecture=((m.get("src") or {}).get("reason") or "a conjecture")
+                  if (m.get("src") or {}).get("cls") == "conjecture" else None,
                   trust=m["trust"], needs=m["needs"],
                   proof_tasks=[t["id"] for t in tasks if t.get("kind") == "proof" and t.get("milestone") == mid],
                   claimed_by=[s["stream"] for s in streams if s["milestone"] == mid and fresh(s, now)],
@@ -340,6 +342,10 @@ def body(st, repo_sha, date, outside=None, issue_of=None):
          + (f"v1.0" + (f" · ranking {st['ranking']}" if st.get("ranking") else "") if st["v1"]
             else "not scheduled: open to outside contributors, not worked on by the project's streams"),
          "", f"**Done when:** {st['done_when']}"]
+    if st.get("conjecture"):
+        L += ["", "**Conjecture** (docs/tasks/milestones.md, Conjectures): " + st["conjecture"].rstrip(". ")
+              + ". It gets a truth check, numerics on small cases and a literature search, before work in "
+              "Lean starts."]
     if st["trust"]:
         L += ["", "**Trust checks:** " + "; ".join(st["trust"])]
     if st["needs"]:
