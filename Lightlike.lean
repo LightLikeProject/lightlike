@@ -1308,6 +1308,7 @@ import Lightlike.PlanarDynamics.LinearCentre
 import Lightlike.PlanarDynamics.LinearClassification
 import Lightlike.PlanarDynamics.Transversal
 import Lightlike.PlanarDynamics.OmegaLimit
+import Lightlike.RandomGeometry.GaltonWatson.Lagrange
 import Lightlike.QM.PageEntropy.PageValue
 import Lightlike.QM.PageEntropy.Ensemble
 import Lightlike.QM.PageEntropy.Measurable

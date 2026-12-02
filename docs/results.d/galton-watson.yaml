@@ -1,0 +1,14 @@
+- id: LL-XXXX-a
+  title: "Lagrange inversion for weighted plane trees: the rooted partition function is (1/n) [x^(n−1)] Φ(x)^n"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean
+  decls: [Lightlike.RandomGeometry.partitionFunction_eq, Lightlike.RandomGeometry.forestSum_eq, Lightlike.RandomGeometry.mem_trees]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+  review: kernel-checked
+  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. The comparison with Janson is pending: the author of this entry has not read the source."
+  since: unreleased
