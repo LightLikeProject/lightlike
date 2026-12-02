@@ -1,0 +1,44 @@
+- id: LL-XXXX-h
+  title: "The bc system of weight λ: on the fermionic Fock module of its modes, {b_m, cₙ} = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :bₙ c_{m−n}: + λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = −2(6λ² − 6λ + 1) for every λ, so c = −26 at λ = 2"
+  area: CFT
+  file: Lightlike/CFT/BcSystem.lean
+  decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero; λ is any element of the field. The modes are integer for every λ (for half-integer λ this is the Ramond-sector moding), with one fixed vacuum (bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0); the central charge does not depend on the sector or the vacuum, only the constant λ(1 − λ)/2 of L₀ does. The relation is an operator identity on the whole module. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-XXXX-i
+  title: "The βγ system of weight λ: on the bosonic Fock module of its modes, [γ_m, βₙ] = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :βₙ γ_{m−n}: − λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = 2(6λ² − 6λ + 1) for every λ, so c = 11 at λ = 3/2"
+  area: CFT
+  file: Lightlike/CFT/BetaGamma.lean
+  decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero; λ is any element of the field. The sign of c is fixed by the bracket [γ_m, βₙ] = δ_{m+n,0}. Integer modes for every λ (for λ = 3/2 this is the Ramond-sector moding of the superconformal ghosts); the central charge does not depend on the sector or the vacuum. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-XXXX-j
+  title: "The Neveu–Schwarz Majorana fermion: on the fermionic Fock module of its modes ψ_r, r ∈ ℤ + ½, {ψ_r, ψ_s} = δ_{r+s,0}, and L_m = ½ Σ_r (r + m/2) :ψ_{m−r} ψ_r: satisfy the Virasoro relations with central charge c = 1/2"
+  area: CFT
+  file: Lightlike/CFT/Majorana.lean
+  decls: [Lightlike.CFT.majPsi, Lightlike.CFT.majPsi_anticomm, Lightlike.CFT.majL, Lightlike.CFT.majL_comm_majPsi, Lightlike.CFT.majL_isVirasoroRel, Lightlike.CFT.majRep]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field of characteristic zero; the relation is an operator identity on the whole module, and the module is a Virasoro module with C acting as 1/2. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-XXXX-k
+  title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
+  area: CFT
+  file: Lightlike/CFT/FreeFieldCentralCharges.lean
+  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The cancellations are sums of the central charges of separate modules; the central charge of a tensor product of modules is not constructed. The 10 free fermions are Majorana fermions (c = 1/2 each). Comparison pending: no source location was read for this entry."
+  since: unreleased

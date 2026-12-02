@@ -29,7 +29,14 @@ isomorphic to the trivial one and has a Lie algebra section [4]. The free boson:
 normal-ordered `Lₙ = ½ Σ_k :a_{n-k} a_k:` satisfy the Virasoro relations with central charge `c = 1` on the whole
 module, for all `m, n ∈ ℤ`, in characteristic zero; operators satisfying the relations give a Lie algebra homomorphism
 from the Virasoro algebra, and with `L₀` shifted by `ε ≠ 0` the central term becomes `(m³ - m)/12 - 2mε`, so no
-central charge fits [5] {1}. The Kac determinant at higher levels, and the bc and βγ systems, are not covered yet. [TODO]
+central charge fits [5] {1}. On fermionic Fock modules (finite sets of modes, with the canonical
+anticommutation relations) the bc system of weight `λ` satisfies the Virasoro relations with `c = -2(6λ² - 6λ + 1)`
+for every `λ`, `-26` at `λ = 2` [6] {1}, and the Neveu–Schwarz Majorana fermion with `c = 1/2` [7]; on bosonic Fock
+modules (multisets of modes) the βγ system with `[γ_m, βₙ] = δ_{m+n,0}` satisfies them with `c = 2(6λ² - 6λ + 1)`,
+`11` at `λ = 3/2` [8] {1}. The modes are integer for every `λ`; the central charge does not depend on the sector. The
+central charge of a nontrivial module is unique, and the ghost central charges cancel against free fields:
+`-26 + 26 · 1 = 0` and `-26 + 11 + 10 · 1 + 10 · ½ = 0`, as sums of central charges of separate modules [9]. The Kac
+determinant at higher levels and tensor products of modules are not covered yet. [TODO]
 
 ## Lean References
 
@@ -53,6 +60,19 @@ central charge fits [5] {1}. The Kac determinant at higher levels, and the bc an
    `Lightlike.CFT.bosonL`, `Lightlike.CFT.bosonL_comm_bosonA`, `Lightlike.CFT.bosonL_zero_vac`,
    `Lightlike.CFT.bosonL_comm`, `Lightlike.CFT.IsVirasoroRel`, `Lightlike.CFT.virasoroRep`, `Lightlike.CFT.bosonRep`,
    `Lightlike.CFT.bosonLShift_comm`, `Lightlike.CFT.bosonLShift_not_virasoro`
+6. Lightlike/CFT/BcSystem.lean - `Lightlike.CFT.carCre`, `Lightlike.CFT.carAnn`, `Lightlike.CFT.carAnn_cre_self`,
+   `Lightlike.CFT.carAnn_cre_ne`, `Lightlike.CFT.carCre_cre`, `Lightlike.CFT.carAnn_ann`, `Lightlike.CFT.bcB`,
+   `Lightlike.CFT.bcC`, `Lightlike.CFT.bcB_bcC`, `Lightlike.CFT.bcNord`, `Lightlike.CFT.bcL`,
+   `Lightlike.CFT.bcL_comm_bcB`, `Lightlike.CFT.bcL_comm_bcC`, `Lightlike.CFT.bcL_isVirasoroRel`,
+   `Lightlike.CFT.bcL_two_isVirasoroRel`
+7. Lightlike/CFT/Majorana.lean - `Lightlike.CFT.majPsi`, `Lightlike.CFT.majPsi_anticomm`, `Lightlike.CFT.majL`,
+   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`
+8. Lightlike/CFT/BetaGamma.lean - `Lightlike.CFT.ccrCre`, `Lightlike.CFT.ccrAnn`, `Lightlike.CFT.ccrAnn_cre`,
+   `Lightlike.CFT.bgB`, `Lightlike.CFT.bgG`, `Lightlike.CFT.bgG_bgB`, `Lightlike.CFT.bgNord`, `Lightlike.CFT.bgL`,
+   `Lightlike.CFT.bgL_isVirasoroRel`, `Lightlike.CFT.bgL_three_halves_isVirasoroRel`
+9. Lightlike/CFT/FreeFieldCentralCharges.lean - `Lightlike.CFT.IsVirasoroRel.unique`,
+   `Lightlike.CFT.free_field_ghost_cancellation`, `Lightlike.CFT.bcL_centralCharge_unique`,
+   `Lightlike.CFT.bgL_centralCharge_unique`
 
 ## References
 
