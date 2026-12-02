@@ -120,7 +120,8 @@ def schema_problems(ms, data, v1):
 def v2_ids(ms, data):
     """The v2.0 milestones: the areas and sizes under `v2.0:` of docs/tasks/checklists.yaml, minus
     its `later:` (owner, 2 Dec 2026). Planning only: v2.0 checklists are checked for their format
-    here, but not computed or ticked, and tasks.py still treats these milestones as not scheduled."""
+    here and computed like v1.0 (owner, 2 Dec 2026: the board counts them, and their issues say the
+    project works on them, not open for /claim); tasks.py still lists them as not scheduled."""
     v2 = data.get("v2.0")
     return {m["id"] for m in ms.values() if T.in_v1(m, v2)} if v2 else set()
 
@@ -260,13 +261,13 @@ def read_streams(folder):
 
 # --- Status --------------------------------------------------------------------------------------
 
-def compute(ms, tasks, data, v1, aud, cat, main_sha, main, streams, now):
+def compute(ms, tasks, data, v1, aud, cat, main_sha, main, streams, now, v2=frozenset()):
     proven, other, cited = cat
     entries = data.get("milestones") or {}
     out = {}
     for mid, m in ms.items():
         e = entries.get(mid) or {}
-        st = dict(id=mid, title=m["title"], area=m["area"], size=m["size"], v1=mid in v1,
+        st = dict(id=mid, title=m["title"], area=m["area"], size=m["size"], v1=mid in v1, v2=mid in v2,
                   ranking=e.get("ranking"), issue=e.get("issue"), done_when=m["done_when"],
                   conjecture=((m.get("src") or {}).get("reason") or "a conjecture")
                   if (m.get("src") or {}).get("cls") == "conjecture" else None,
@@ -277,7 +278,7 @@ def compute(ms, tasks, data, v1, aud, cat, main_sha, main, streams, now):
                   last_step=max((s for s in streams if s["milestone"] == mid),
                                 key=lambda s: s.get("updated_at") or "", default=None))
         items = []
-        if mid in v1:
+        if mid in v1 or mid in v2:
             # A catalogue item without decls covers the theorems of the main and piece items
             # (definitions are documented, but they are not entries of the catalogue).
             core = [d for it in e.get("items") or [] if it.get("kind") in ("main", "piece")
@@ -340,6 +341,7 @@ def body(st, repo_sha, date, outside=None, issue_of=None):
          f"**{st['id']}: {st['title']}**", "",
          f"Area {st['area']} · size {st['size']} · "
          + (f"v1.0" + (f" · ranking {st['ranking']}" if st.get("ranking") else "") if st["v1"]
+            else "v2.0: worked on by the project's streams, not open for `/claim`" if st.get("v2")
             else "not scheduled: open to outside contributors, not worked on by the project's streams"),
          "", f"**Done when:** {st['done_when']}"]
     if st.get("conjecture"):
@@ -350,7 +352,7 @@ def body(st, repo_sha, date, outside=None, issue_of=None):
         L += ["", "**Trust checks:** " + "; ".join(st["trust"])]
     if st["needs"]:
         L += ["", "**Needs:** " + ", ".join(st["needs"])]
-    if st["v1"]:
+    if st["v1"] or st.get("v2"):
         L += ["", f"### Checklist: {st['ticked']} of {st['total']} ticked", ""]
         for it in st["items"]:
             L.append(f"- [{'x' if it['ticked'] else ' '}] **{KIND_TITLE[it['kind']]}** ({it['id']}). {it['text']}")
@@ -367,6 +369,8 @@ def body(st, repo_sha, date, outside=None, issue_of=None):
         L.append("- **Claimed by:** " + ", ".join(f"@{u}" for u in outside) + " (claim on this issue)")
     elif st["v1"]:
         L.append("- **Claimed by:** nobody: free to take")
+    elif st.get("v2"):
+        L.append("- **Claimed by:** nobody: worked on by the project, not open for `/claim`")
     else:
         L.append("- **Claimed by:** nobody: comment `/claim` on this issue to take it")
     if st.get("stale_claims"):
@@ -498,25 +502,29 @@ def cmd_schema(root=ROOT):
 
 def cmd_compute(a):
     ms, tasks, data, v1 = load_plan(ROOT)
+    v2 = v2_ids(ms, data)
     main = pathlib.Path(a.main).resolve()
     if a.only:
         keep = set(a.only.split(","))
         ms = {k: v for k, v in ms.items() if k in keep}
-    names = {d for mid in ms if mid in v1 for it in ((data.get("milestones") or {}).get(mid) or {}).get("items") or []
+    names = {d for mid in ms if mid in v1 or mid in v2 for it in ((data.get("milestones") or {}).get(mid) or {}).get("items") or []
              for d in it.get("decls") or []}
     aud = audit(main, names, a.lake, a.decls)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=main, capture_output=True, text=True).stdout.strip()
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    res = compute(ms, tasks, data, v1, aud, catalogue_index(main), sha, main, read_streams(a.streams), now)
+    res = compute(ms, tasks, data, v1, aud, catalogue_index(main), sha, main, read_streams(a.streams), now, v2)
     out = pathlib.Path(a.out)
     (out / "bodies").mkdir(parents=True, exist_ok=True)
     (out / "status.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
     for mid, st in res["milestones"].items():
         (out / "bodies" / f"{mid}.md").write_text(body(st, sha, now[:10]))
     v = [s for s in res["milestones"].values() if s["v1"]]
+    w = [s for s in res["milestones"].values() if s.get("v2")]
     print(f"milestone_status: main {sha[:7]}; {len(res['milestones'])} milestones, {len(v)} of v1.0: "
           f"{sum(s['done'] for s in v)} done; "
-          f"items {sum(s['ticked'] for s in v)} of {sum(s['total'] for s in v)} ticked; wrote {out}")
+          f"items {sum(s['ticked'] for s in v)} of {sum(s['total'] for s in v)} ticked; "
+          f"{len(w)} of v2.0: {sum(s['done'] for s in w)} done; "
+          f"items {sum(s['ticked'] for s in w)} of {sum(s['total'] for s in w)} ticked; wrote {out}")
     return 0
 
 
