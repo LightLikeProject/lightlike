@@ -32,13 +32,8 @@ open Real Finset Filter Topology
 namespace Lightlike.Regge.Linear3
 open Lightlike.Regge Lightlike.Regge.Conv3
 
-theorem valid_hbase (h : Fin 6) : Valid (hbase h) := by
-  fin_cases h <;> simp [Valid, hbase, Pp, cosSq, Nn] <;> norm_num
-  all_goals (
-    have h2 : (1 : ℝ) < √2 := by
-      rw [Real.lt_sqrt (by norm_num)]; norm_num
-    rw [abs_of_pos (by positivity)]
-    exact inv_lt_one_of_one_lt₀ h2)
+/-- Alias of `Regge.Conv3.valid_hbase`, the same statement. -/
+alias valid_hbase := Lightlike.Regge.Conv3.valid_hbase
 
 
 variable (n : ℕ) [NeZero n]

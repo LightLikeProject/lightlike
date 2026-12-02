@@ -23,8 +23,8 @@ namespace Lightlike.Canonical
 
 variable {n : ℕ}
 
-/-- A **flux field** (electric field): a matrix-valued vector density on the chart `ℝ³`. -/
-abbrev Fl (n : ℕ) := (Fin 3 → ℝ) → Fin 3 → Matrix (Fin n) (Fin n) ℂ
+/-- Alias of `Canonical.MatConn`, the same statement. -/
+alias Fl := Lightlike.Canonical.MatConn
 
 /-- The Jacobian matrix `(∂_b φ^a)(x)` of a map of the chart. -/
 def jac (φ : (Fin 3 → ℝ) → Fin 3 → ℝ) (x : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=

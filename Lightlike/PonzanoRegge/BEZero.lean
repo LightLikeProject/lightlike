@@ -305,10 +305,8 @@ lemma sj_swap23 (j₁ j₂ j₃ j₄ j₅ j₆ : ℕ) :
   have := sixJSym_perm (permOf ![0, 1, 3, 2] (by decide)) j₁ j₂ j₃ j₄ j₅ j₆
   simpa [permOf, edgeM] using this
 
-lemma sj_flipswap (j₁ j₂ j₃ j₄ j₅ j₆ : ℕ) :
-    sixJSym j₅ j₄ j₃ j₂ j₁ j₆ = sixJSym j₁ j₂ j₃ j₄ j₅ j₆ := by
-  have := sixJSym_perm (permOf ![3, 1, 2, 0] (by decide)) j₁ j₂ j₃ j₄ j₅ j₆
-  simpa [permOf, edgeM] using this
+/-- Alias of `Pentagon.sixJSym_v3`, the same statement. -/
+alias sj_flipswap := Lightlike.Pentagon.sixJSym_v3
 
 lemma sj_swap13 (j₁ j₂ j₃ j₄ j₅ j₆ : ℕ) :
     sixJSym j₃ j₂ j₁ j₆ j₅ j₄ = sixJSym j₁ j₂ j₃ j₄ j₅ j₆ := by

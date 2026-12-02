@@ -20,7 +20,7 @@ is a matrix coefficient. This recovers a predual element from its values on rank
 
 ## ii. Key results
 
-- `trace_rankOne_formula` : the trace of a rank-one operator times a trace-class operator.
+- `Lightlike.OperatorAlgebras.TraceClass.TraceClass.trace_rankOne` : the trace of a rank-one operator times a trace-class operator.
 - `TraceClass.tracePairing_rankOne_left` : the trace pairing with a rank-one operator.
 
 ## iii. Table of contents
@@ -51,19 +51,6 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 -/
 
-lemma trace_rankOne_formula (x y : H) :
-    trace (InnerProductSpace.rankOne ℂ x y) (isTraceClass_rankOne x y) =
-      ⟪y, x⟫_ℂ := by
-  obtain ⟨w, b, _⟩ := exists_hilbertBasis ℂ H
-  rw [trace_eq_of_hilbertBasis (isTraceClass_rankOne x y) b]
-  have hsum := b.hasSum_inner_mul_inner y x
-  have hterm : (fun i : w =>
-      ⟪b i, (InnerProductSpace.rankOne ℂ x y) (b i)⟫_ℂ) =
-      (fun i : w => ⟪y, b i⟫_ℂ * ⟪b i, x⟫_ℂ) := by
-    funext i
-    simp only [InnerProductSpace.rankOne_apply, inner_smul_right]
-  rw [hterm]
-  exact hsum.tsum_eq
 
 /-!
 
@@ -84,7 +71,7 @@ lemma tracePairing_rankOne_left (T : TraceClass H) (x y : H) :
       congr 1
       change T.1 ∘L InnerProductSpace.rankOne ℂ x y = _
       exact InnerProductSpace.comp_rankOne x y T.1
-    _ = ⟪y, T.1 x⟫_ℂ := trace_rankOne_formula (T.1 x) y
+    _ = ⟪y, T.1 x⟫_ℂ := Lightlike.OperatorAlgebras.TraceClass.TraceClass.trace_rankOne (T.1 x) y
 
 end TraceClass
 

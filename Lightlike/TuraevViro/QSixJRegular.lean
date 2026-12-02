@@ -464,15 +464,7 @@ lemma reflAt_base {r : ℕ} (hr : 2 ≤ r) {a1 a2 a3 a4 b1 b2 b3 : ℤ}
 
 /-! ## The degenerate base: `a = d`, `b = c`, `p = 2` -/
 
-lemma invQFact_one {r : ℕ} (hr : 2 ≤ r) : invQFact r 1 = 1 := by
-  have := invQFact_nat r 1
-  simp only [Nat.cast_one] at this
-  rw [this]; simp [qfact, qnum_one hr]
 
-lemma invQFact_zero (r : ℕ) : invQFact r 0 = 1 := by
-  have := invQFact_nat r 0
-  simp only [Nat.cast_zero] at this
-  rw [this]; simp [qfact]
 
 /-- A box inside `{z₀, z₀ + 1}` (`α₂ = α₃ = z₀`, `β₂ = β₃ = z₀ + 1`): the sum in closed form, a common
 factor times the bracket `[z₀+1-α₁][z₀+1-α₄] - [z₀+2][β₁-z₀]`. -/
@@ -497,7 +489,7 @@ lemma SRg_pair {r : ℕ} (hr : 2 ≤ r) (a1 a4 b1 : ℤ) (z0 : ℕ) (hz : (r : �
   unfold regTerm
   push_cast
   rw [show (z0 : ℤ) - z0 = 0 by ring, show (z0 : ℤ) + 1 - z0 = 1 by ring,
-    show (z0 : ℤ) + 1 - ((z0 : ℤ) + 1) = 0 by ring, invQFact_zero, invQFact_one hr,
+    show (z0 : ℤ) + 1 - ((z0 : ℤ) + 1) = 0 by ring, Lightlike.TV.Refl.invQ_zero, Lightlike.TV.Refl.invQ_one hr,
     show (z0 : ℤ) + 1 + 1 = (z0 : ℤ) + 1 + 1 from rfl,
     PnReg_step ((z0 : ℤ) + 1) (by omega) (by omega),
     invQFact_step hr ((z0 : ℤ) - a1) h1, invQFact_step hr ((z0 : ℤ) - a4) h4,

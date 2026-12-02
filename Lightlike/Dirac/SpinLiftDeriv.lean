@@ -62,15 +62,8 @@ lemma mvfderiv_eq_chartB {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] 
       fderiv ℝ (g ∘ (extChartAt I p).symm) (extChartAt I p p) (mfderiv I 𝓘(ℝ, Fin n → ℝ) (extChartAt I p) p u) := by
   rw [mvfderiv_eq_chartW g p hg u, I.range_eq_univ, fderivWithin_univ]
 
-/-- Eventually equal functions have the same derivative. -/
-lemma mvfderiv_congr_nhds' {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f₁ f₂ : M → F}
-    {x : M} (h : f₁ =ᶠ[𝓝 x] f₂) :
-    mvfderiv I f₁ x = mvfderiv I f₂ x := by
-  unfold mvfderiv
-  rw [h.mfderiv_eq]
-  ext v
-  simp [tangentSpaceCast, NormedSpace.fromTangentSpace]
-  rfl
+/-- Alias of `mvfderiv_congrW`, the same statement. -/
+alias mvfderiv_congr_nhds' := Lightlike.mvfderiv_congrW
 
 /-- The frame change as a matrix of pairings: `rmat i j y a b = g(F_j a, F_i b)`.  On the overlap
 it is the matrix `Rot i j y` of the frame change (`SpinStructure.rot_eq_rmat`), and unlike `Rot`

@@ -166,9 +166,8 @@ density without the volume weights. -/
 noncomputable def wrongDens (H : Fin 3 → Fin 3 → ℝ) (dd : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) : ℝ :=
   ∑ σ : Fin 6, ∑ h : Fin 6, (-(qf H (hvec σ h)) / 2) * dth h (lenR dd σ h)
 
-/-- The squared hinge lengths are positive. -/
-theorem hbase_pos (h : Fin 6) : 0 < hbase h 0 := by
-  fin_cases h <;> simp [hbase]
+/-- Alias of `Regge.Conv3.hbase_pos`, the same statement. -/
+alias hbase_pos := Lightlike.Regge.Conv3.hbase_pos
 
 /-- The matrix with `c` at `(1, 2)` and `(2, 1)`. -/
 def Htest (c : ℝ) (i j : Fin 3) : ℝ := if mk12 i j then c else 0

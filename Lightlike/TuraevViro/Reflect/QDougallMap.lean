@@ -343,18 +343,11 @@ lemma qZ_neg (r : ℕ) (m : ℤ) : qZ r (-m) = - qZ r m := by
   simp only [qZ]; push_cast
   rw [show (-(m : ℝ)) * Real.pi / r = -((m : ℝ) * Real.pi / r) by ring, Real.sin_neg]; ring
 
-/-- `u - u⁻¹ ≠ 0` at the root of unity. -/
-lemma uC_sub_inv_ne {r : ℕ} (hr : 2 ≤ r) : uC r - (uC r)⁻¹ ≠ 0 := by
-  have := bk_uC_ne hr (m := 1) (by
-    intro h
-    have : (r : ℤ) ≤ 1 := Int.le_of_dvd (by norm_num) h
-    omega)
-  simpa [bk] using this
 
 /-- Each factor of Jackson's series is a quantum integer: `1 - Q^m = - u^m (u - u⁻¹) [m]`. -/
 lemma one_sub_Q_qZ {r : ℕ} (hr : 2 ≤ r) (m : ℤ) :
     1 - (uC r ^ 2) ^ m = - uC r ^ m * (uC r - (uC r)⁻¹) * ((qZ r m : ℝ) : ℂ) := by
-  have h := (div_eq_iff (uC_sub_inv_ne hr)).1 (bk_uC_div hr m)
+  have h := (div_eq_iff (Lightlike.TV.Refl.uC_sub_ne hr)).1 (bk_uC_div hr m)
   rw [one_sub_Q_zpow, h]; ring
 
 /-- The ratio factor of consecutive Jackson summands (`Tj_succ`) at `Q`-power parameters. -/
@@ -420,7 +413,7 @@ theorem rhoT_eq {r : ℕ} (hr : 2 ≤ r) {d j2 n j5 k ec : ℕ} (hec : ec + j5 =
     show ((d + 1 : ℕ) : ℤ) + 1 - ec + k = ((k + j5 - n + 1 : ℕ) : ℤ) by push_cast; omega,
     show (k : ℤ) - n = -((n - k : ℕ) : ℤ) by push_cast; omega]
   simp only [one_sub_Q_qZ hr, qZ_neg, qZ_natCast]
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have qp : ∀ m : ℕ, 0 < m → m < r → ((qnum r m : ℝ) : ℂ) ≠ 0 := fun m h0 h1 =>
     Complex.ofReal_ne_zero.2 (qnum_pos hr h0 h1).ne'
   have a1 := qp (d + 2 * k + 3) (by omega) (by omega)
@@ -712,7 +705,7 @@ theorem jacksonRhs_val {r : ℕ} (hr : 2 ≤ r) {d j2 n j5 ec : ℕ} (hec : ec +
     have h1 : (ec : ℤ) = d + n + 1 - j5 := by omega
     have h2 : (((j5 - n + 1 : ℕ)) : ℤ) = j5 - n + 1 := by omega
     rw [h1, h2]; ring
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have hX : (-(uC r - (uC r)⁻¹)) ^ n ≠ 0 := pow_ne_zero n (neg_ne_zero.2 ht)
   have hzp : ∀ z : ℤ, uC r ^ z ≠ 0 := fun z => zpow_ne_zero z hu
   have pos : ∀ m : ℕ, m < r → (0 : ℝ) < qfact r m := fun m h => qfact_pos hr h
@@ -962,7 +955,7 @@ theorem sDeg_val {r : ℕ} (hr : 2 ≤ r) {d n j5 ec : ℕ} (hec : ec + j5 = d +
     have h2' : ((j5 - n : ℕ) : ℤ) = j5 - n := by omega
     push_cast
     rw [h1, h2']; ring
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have hX : (-(uC r - (uC r)⁻¹)) ^ n ≠ 0 := pow_ne_zero n (neg_ne_zero.2 ht)
   have hzp : ∀ z : ℤ, uC r ^ z ≠ 0 := fun z => zpow_ne_zero z hu
   have pos : ∀ m : ℕ, m < r → (0 : ℝ) < qfact r m := fun m h => qfact_pos hr h
@@ -1432,7 +1425,7 @@ theorem rhoT_gen {r : ℕ} (hr : 2 ≤ r) {d j2 n k ec : ℕ} (hec0 : 0 < ec) (h
     show ((d + 1 : ℕ) : ℤ) + 1 - ec + k = ((d + 2 + k - ec : ℕ) : ℤ) by push_cast; omega,
     show (k : ℤ) - n = -((n - k : ℕ) : ℤ) by push_cast; omega]
   simp only [one_sub_Q_qZ hr, qZ_neg, qZ_natCast]
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have qp : ∀ m : ℕ, 0 < m → m < r → ((qnum r m : ℝ) : ℂ) ≠ 0 := fun m h0 h1 =>
     Complex.ofReal_ne_zero.2 (qnum_pos hr h0 h1).ne'
   have a1 := qp (d + 2 * k + 3) (by omega) (by omega)
@@ -1567,7 +1560,7 @@ theorem jacksonRhs_gen {r : ℕ} (hr : 2 ≤ r) {d j2 n ec : ℕ} (hec1 : ec ≤
     rw [hsum, hsum, hsum, hsum]
     have h2 : (((d + 1 - ec + 1 : ℕ)) : ℤ) = d + 1 - ec + 1 := by omega
     rw [h2]; ring
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have hX : (-(uC r - (uC r)⁻¹)) ^ n ≠ 0 := pow_ne_zero n (neg_ne_zero.2 ht)
   have hzp : ∀ z : ℤ, uC r ^ z ≠ 0 := fun z => zpow_ne_zero z hu
   have pos : ∀ m : ℕ, m < r → (0 : ℝ) < qfact r m := fun m h => qfact_pos hr h
@@ -2088,7 +2081,7 @@ theorem pk_ratio_pos {r : ℕ} (hr : 2 ≤ r) {e1 e2 e3 e4 K : ℕ} (h1 : 1 ≤ 
     rw [hsum, hsum, hsum, hsum]
     have : (e1 : ℤ) + e2 = e3 + e4 := by exact_mod_cast hbal
     linear_combination (K : ℤ) * this
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have hX : (-(uC r - (uC r)⁻¹)) ^ K ≠ 0 := pow_ne_zero K (neg_ne_zero.2 ht)
   have hzp : ∀ z : ℤ, uC r ^ z ≠ 0 := fun z => zpow_ne_zero z hu
   have c1 := (pf (e1 - 1 + K) b1).ne'
@@ -2341,7 +2334,7 @@ theorem sDeg_gen {r : ℕ} (hr : 2 ≤ r) {d n ec : ℕ} (hec1 : ec ≤ d + 1) (
     have h2' : ((d + 1 - ec : ℕ) : ℤ) = d + 1 - ec := by omega
     push_cast
     rw [h2']; ring
-  have ht := uC_sub_inv_ne hr
+  have ht := Lightlike.TV.Refl.uC_sub_ne hr
   have hX : (-(uC r - (uC r)⁻¹)) ^ n ≠ 0 := pow_ne_zero n (neg_ne_zero.2 ht)
   have hzp : ∀ z : ℤ, uC r ^ z ≠ 0 := fun z => zpow_ne_zero z hu
   have pos : ∀ m : ℕ, m < r → (0 : ℝ) < qfact r m := fun m h => qfact_pos hr h
