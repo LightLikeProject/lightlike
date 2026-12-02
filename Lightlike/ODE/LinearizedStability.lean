@@ -162,11 +162,16 @@ lemma pow_div_factorial_le_exp {t c ε : ℝ} (ht : 0 ≤ t) (hc : 0 ≤ c) (hε
 
 /-- **Generalized eigenspace decomposition with bounded projections.** For a complex linear map `B` of a
 finite-dimensional space, indexed by its eigenvalues, there are linear projections `P μ` onto the generalized
-eigenspaces with `y = ∑ μ, P μ y` and `‖P μ y‖ ≤ K ‖y‖`. -/
+eigenspaces with `y = ∑ μ, P μ y` and `‖P μ y‖ ≤ K ‖y‖`. Every eigenvalue has an index, `P i` is the identity on the
+`i`-th generalized eigenspace and vanishes on the others. -/
 theorem exists_genEigen_decomposition (B : F →L[ℂ] F) :
     ∃ (ι : Type) (_ : Fintype ι) (μ : ι → ℂ) (P : ι → F →L[ℂ] F) (K : ℝ),
       (∀ i, Module.End.HasEigenvalue (B : F →ₗ[ℂ] F) (μ i)) ∧ (∀ y, y = ∑ i, P i y) ∧
-      (∀ i y, ((B - μ i • (1 : F →L[ℂ] F)) ^ finrank ℂ F) (P i y) = 0) ∧ (∀ i y, ‖P i y‖ ≤ K * ‖y‖) := by
+      (∀ i y, ((B - μ i • (1 : F →L[ℂ] F)) ^ finrank ℂ F) (P i y) = 0) ∧ (∀ i y, ‖P i y‖ ≤ K * ‖y‖) ∧
+      (∀ ν, Module.End.HasEigenvalue (B : F →ₗ[ℂ] F) ν → ∃ i, μ i = ν) ∧
+      (∀ i x, ((B - μ i • (1 : F →L[ℂ] F)) ^ finrank ℂ F) x = 0 → P i x = x) ∧
+      (∀ i j x, j ≠ i → ((B - μ i • (1 : F →L[ℂ] F)) ^ finrank ℂ F) x = 0 → P j x = 0) := by
+  classical
   set f : End ℂ F := (B : F →ₗ[ℂ] F)
   set ι := {μ : ℂ // f.HasEigenvalue μ}
   haveI : Fintype ι := f.finite_hasEigenvalue.fintype
@@ -189,8 +194,25 @@ theorem exists_genEigen_decomposition (B : F →L[ℂ] F) :
   set e := LinearEquiv.ofBijective (DirectSum.coeLinearMap W) hint
   set Q : F →ₗ[ℂ] (∀ i, W i) := (DirectSum.linearEquivFunOnFintype ℂ ι fun i => W i).toLinearMap ∘ₗ e.symm.toLinearMap
   set Qc : F →L[ℂ] (∀ i, W i) := LinearMap.toContinuousLinearMap Q
+  have hco' : ∀ ν : ℂ, ((B - ν • (1 : F →L[ℂ] F) : F →L[ℂ] F) : F →ₗ[ℂ] F) = f - algebraMap ℂ (End ℂ F) ν := by
+    intro ν; ext v; simp [f, Algebra.algebraMap_eq_smul_one]
+  have hmem : ∀ (i : ι) (x : F), ((B - (i.1 : ℂ) • (1 : F →L[ℂ] F)) ^ finrank ℂ F) x = 0 → x ∈ W i := by
+    intro i x hx
+    show x ∈ f.maxGenEigenspace i.1
+    rw [f.maxGenEigenspace_eq_genEigenspace_finrank, Module.End.mem_genEigenspace_nat]
+    rw [← ContinuousLinearMap.coe_coe, ContinuousLinearMap.toLinearMap_pow, hco'] at hx
+    exact hx
+  have hQ : ∀ (i : ι) (x : F) (hx : x ∈ W i), Q x = Pi.single i ⟨x, hx⟩ := by
+    intro i x hx
+    have he : e.symm x = DirectSum.of (fun i => W i) i ⟨x, hx⟩ := by
+      rw [LinearEquiv.symm_apply_eq]
+      show x = DirectSum.coeLinearMap W (DirectSum.of (fun i => W i) i ⟨x, hx⟩)
+      rw [DirectSum.coeLinearMap_of]
+    simp only [Q, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he]
+    rw [← DirectSum.lof_eq_of ℂ, DirectSum.linearEquivFunOnFintype_lof]
   refine ⟨ι, inferInstance, fun i => i.1, fun i => (W i).subtypeL.comp ((ContinuousLinearMap.proj i).comp Qc),
-    ‖Qc‖, fun i => i.2, fun y => ?_, fun i y => ?_, fun i y => ?_⟩
+    ‖Qc‖, fun i => i.2, fun y => ?_, fun i y => ?_, fun i y => ?_, fun ν hν => ⟨⟨ν, hν⟩, rfl⟩,
+    fun i x hx => ?_, fun i j x hji hx => ?_⟩
   · have hy : y = DirectSum.coeLinearMap W (e.symm y) := (e.apply_symm_apply y).symm
     conv_lhs => rw [hy, ← DirectSum.sum_univ_of (e.symm y)]
     simp only [map_sum, DirectSum.coeLinearMap_of]
@@ -205,13 +227,18 @@ theorem exists_genEigen_decomposition (B : F →L[ℂ] F) :
   · show ‖((Qc y) i : F)‖ ≤ ‖Qc‖ * ‖y‖
     rw [Submodule.norm_coe]
     exact (norm_le_pi_norm (Qc y) i).trans (Qc.le_opNorm y)
+  · show ((Q x) i : F) = x
+    rw [hQ i x (hmem i x hx), Pi.single_eq_same]
+  · show ((Q x) j : F) = 0
+    rw [hQ i x (hmem i x hx), Pi.single_eq_of_ne hji]
+    rfl
 
 /-- **Exponential growth bound over `ℂ`.** If every eigenvalue of `B` has real part `< β`, then
 `‖e^{tB}‖ ≤ C e^{β t}` for `t ≥ 0`. -/
 theorem exists_norm_exp_smul_le (B : F →L[ℂ] F) {β : ℝ}
     (hβ : ∀ μ, Module.End.HasEigenvalue (B : F →ₗ[ℂ] F) μ → μ.re < β) :
     ∃ C, 0 ≤ C ∧ ∀ t : ℝ, 0 ≤ t → ‖NormedSpace.exp (t • B)‖ ≤ C * Real.exp (β * t) := by
-  obtain ⟨ι, _, μ, P, K, hev, hsum, hker, hP⟩ := exists_genEigen_decomposition B
+  obtain ⟨ι, _, μ, P, K, hev, hsum, hker, hP, -⟩ := exists_genEigen_decomposition B
   set d := finrank ℂ F
   set N : ι → F →L[ℂ] F := fun i => B - μ i • (1 : F →L[ℂ] F)
   set ε : ι → ℝ := fun i => β - (μ i).re
