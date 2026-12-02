@@ -781,7 +781,7 @@ milestones:
       - id: m2
         kind: main
         text: "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0"
-        decls: [Lightlike.Lorentz.Poincare.wigner_massless]
+        decls: [Lightlike.Lorentz.Poincare.wigner_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
       - id: m3
         kind: main
         text: "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement"
