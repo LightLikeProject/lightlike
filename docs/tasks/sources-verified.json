@@ -2193,18 +2193,33 @@
   "citations_via": "Semantic Scholar"
  },
  "dunne-1999": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "Aspects of Chern-Simons Theory",
   "locations": {
+   "eq. (55)": {
+    "verified": true,
+    "snippet": "(55) 3 The gauge field Aµ takes values in a finite dimensional representation of the (semi-simple) gauge Lie algebra G. In these lectures we take G = su(N ). In an abelian theory, the gauge fields Aµ commute, and so the",
+    "why": null
+   },
+   "eq. (58)": {
+    "verified": true,
+    "snippet": "(58) 3 We recognize, as in the abelian case, a total space-time derivative term, which vanishes in the action with suitable boundary conditions. However, in the nonabelian case there is a new term in (58), known as the w",
+    "why": null
+   },
+   "eq. (59)": {
+    "verified": true,
+    "snippet": "(59) 24π 2 With appropriate boundary conditions, the integral of w(g) is an integer - see Exercise 2.6.3. Thus, the Chern-Simons action changes by an additive constant under a large gauge transformation (i.e., one with n",
+    "why": null
+   },
    "eq. (60)": {
     "verified": true,
     "snippet": "(60) This has important implications for the development of a quantum nonabelian Chern-Simons theory. To ensure that the quantum amplitude exp(i S) remains gauge invariant, the Chern-Simons coupling parameter κ must assu",
     "why": null
    }
   },
-  "citations": 341,
+  "citations": 346,
   "citations_via": "Semantic Scholar"
  },
  "duplantier-sheffield-2011": {
