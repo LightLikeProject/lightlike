@@ -1,0 +1,26 @@
+- id: LL-XXXX-a
+  title: "On the round unit 2-sphere, any expansion of the heat trace has a₁ = (4π)^{-1} ∫ R/6, with R the scalar curvature of the round metric at every point and the integral over the sphere with its Riemannian measure (total scalar curvature 8π, area 4π)"
+  area: GR
+  file: Lightlike/Geometry/HeatKernel/SphereIntegral.lean
+  decls: [Lightlike.HeatKernel.sphere2_a1_integral, Lightlike.HeatKernel.sphere2Measure, Lightlike.HeatKernel.sphere2Measure_univ, Lightlike.HeatKernel.sphere2Measure_univ_eq_toSphere, Lightlike.HeatKernel.integral_scalarCurvature_sphere2]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: vassilevich-2003, location: "eq. (4.27)", check: "6E"}
+  review: kernel-checked
+  note: "The round unit 2-sphere is described by its stereographic chart from the north pole, which covers the sphere minus one point, a null set; in it the round metric is g = f·δ with f = 4/(1 + |y|²)², and the Riemannian measure is √(det g) dy (sphere2Measure). Its total mass is 4π, equal to Mathlib's surface measure of the unit sphere of ℝ³ (Measure.toSphere), an independent check of the density; the flat measure of the chart has infinite mass (volume_univ_chart_eq_top). The integrand is the scalar curvature computed by Lightlike's scalarCurvature at every point of the chart (scalarCurvature_stereo_two_everywhere, R = 2), so ∫R = 8π = 4πχ(S²) and a₁ = (4π)^{-1}·8π/6 = 1/3. The heat-coefficient formula a₁ = (4π)^{-n/2} ∫R/6 is the one compared with Vassilevich (2003), arXiv:hep-th/0306138, eq. (4.27), in LL-0298; that comparison was made there, not repeated here. Supersedes the hard-coded V·R(0) form of LL-0298 for the 2-sphere."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "The scalar curvature of the round unit 2-sphere is 2 at every point of the stereographic chart"
+  area: GR
+  file: Lightlike/Geometry/HeatKernel/SphereCurvatureEverywhere.lean
+  decls: [Lightlike.HeatKernel.scalarCurvature_stereo_two_everywhere, Lightlike.HeatKernel.scalarCurvature_conf_two, Lightlike.HeatKernel.pd_christoffel_conf_gen]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
+  review: kernel-checked
+  note: "Computed with Lightlike's coordinate scalarCurvature of the conformally flat metric f·δ at a general point (pd_christoffel_conf_gen; in dimension 2, R = (|∇f|² - f Δf)/f³, scalarCurvature_conf_two), for f = 4/(1 + |y|²)². Dimension 2 only: the general n(n-1) at every point is not claimed (LL-0299 is at the chart origin). The value 2 = n(n-1) is the one read off Carroll, gr-qc/9712019, eq. (3.106), in LL-0299 (the contraction is the reader's step there); the comparison was made in LL-0299, not repeated here."
+  since: unreleased

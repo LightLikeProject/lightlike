@@ -94,7 +94,8 @@ trace of the unit 2-sphere, Σ(2l+1)e^{-t l(l+1)}, has the expansion 1/t + 1/3 +
 t^{-n/2} with every other coefficient zero, in particular no t⁰ term [41]. On the round 2-sphere and
 3-sphere, any expansion of the heat trace has a₁ = (4π)^{-n/2} V R/6, with R the scalar curvature of the
 round metric computed by Lightlike's scalarCurvature (R = n(n-1)) [42]. The scalar curvature of the
-round unit n-sphere in stereographic coordinates is n(n-1) [43]. The coefficients of an asymptotic expansion of a heat trace are unique, to any finite order [57]; the
+round unit n-sphere in stereographic coordinates is n(n-1) [43]. On the round 2-sphere the scalar curvature is 2 at every point of the chart [77], and a₁ = (4π)^{-1} ∫R/6
+with the integral over the sphere with its Riemannian measure, of area 4π, the surface measure of the unit sphere of ℝ³ [78]. The coefficients of an asymptotic expansion of a heat trace are unique, to any finite order [57]; the
 expansion of the unit 2-sphere heat trace has the coefficients of the Seeley–DeWitt formulas with
 `V = 4π`, `R = 2`, `|Ric|² = 2` and `|Riem|² = 4` [58]. On a non-empty compact Riemannian manifold of dimension `n > 0` the
 Laplace–Beltrami eigenvalues, counted with multiplicity, form a sequence `0 = λ₀ ≤ λ₁ ≤ … → ∞` with smooth
@@ -289,6 +290,11 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `Dirac.mem_eigenSections`
 75. Lightlike/Geometry/Riemannian/HeatTrace.lean - `Riemannian.heatTrace_hasHeatExpansion`
 76. Lightlike/Geometry/Riemannian/HeatTraceGeneral.lean - `Riemannian.heatTrace_hasHeatExpansion_general`
+77. Lightlike/Geometry/HeatKernel/SphereCurvatureEverywhere.lean - `HeatKernel.scalarCurvature_stereo_two_everywhere`,
+    `HeatKernel.scalarCurvature_conf_two`, `HeatKernel.pd_christoffel_conf_gen`
+78. Lightlike/Geometry/HeatKernel/SphereIntegral.lean - `HeatKernel.sphere2_a1_integral`, `HeatKernel.sphere2Measure`,
+    `HeatKernel.sphere2Measure_univ`, `HeatKernel.sphere2Measure_univ_eq_toSphere`,
+    `HeatKernel.integral_scalarCurvature_sphere2`
 
 ## References
 
