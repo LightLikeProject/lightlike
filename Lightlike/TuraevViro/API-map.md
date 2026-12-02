@@ -154,6 +154,10 @@ tetrahedra through the edge of the two values change basis; when the matrices of
 tetrahedron are orthogonal, the change does not alter the sum [97]. The local identity of the vertex under the
 transposition is not yet formalized. [TODO]
 
+At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
+colours F of the blocks b, c with both new triads within the level of the F-move coefficient
+Δ_F Tet / (θ θ) times the tree vector bracketed as a (b c) [98]; channels whose triad with a leaves the level vanish.
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -284,6 +288,8 @@ transposition is not yet formalized. [TODO]
 96. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
     `TV.craneYetter_relabel_of_swaps`
 97. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
+98. Lightlike/TuraevViro/NetFMove.lean - `TV.closedVal_slot_fmove`, `TV.Fcoef`, `TV.klCoef_root_Fcoef`,
+    `TV.closedVal_UL_complete_root`, `TV.closedVal_VW_UL_root`, `TV.closedVal_VW_UL_root_out`, `TV.UL_expand_UR`
 
 ## References
 
