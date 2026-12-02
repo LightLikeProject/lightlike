@@ -1346,6 +1346,7 @@ milestones:
       - {ref: carroll-1997, location: "eq. (7.149)", check: "irreducible mass"}
       - {ref: carroll-1997, location: "eq. (7.152)", check: "irreducible"}
       - {ref: carroll-1997, location: "eq. (7.154)", check: "surface gravity"}
+      - {ref: carroll-1997, location: "eq. (7.142)", check: "Killing"}
   GE7:
     class: sourced
     refs:
