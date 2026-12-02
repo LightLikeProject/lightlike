@@ -1,0 +1,14 @@
+- id: LL-XXXX
+  title: "The full q-orthogonality of the 6j symbol at every level r ≥ 2: Σ_x [x+1][q+1]{B A x; E F q}{B A x; E F q'} = δ_{qq'} for q admissible with A, E and with B, F, and 0 otherwise"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/Reflect/OrthFull.lean
+  decls: [Lightlike.TV.Refl.qSixJ_orth_all, Lightlike.TV.Refl.qSixJ_orth_offdiag]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.1)", check: "q-Racah"}
+      - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.2)", check: "orthogonality"}
+  review: kernel-checked
+  note: "The q-analogue of the classical sixJSym_orth_all (LL-0019), diagonal and off-diagonal, with no hypothesis beyond 2 ≤ r. The diagonal q = q' is qOrthogonality_proved (LL-0075, LL-0104). For q ≠ q' (qSixJ_orth_offdiag) the normalisation qDelta of the 6j symbol is taken out of the sum and the remaining q-Racah sums are orthogonal for the weight jOmega by the Jacobi recurrence in the third colour (sixj_offdiag), whose endpoint rows are proved; the sum over all third colours is reduced to the admissible progression. A sixth colour that is not admissible with B, F and E, A gives a zero column. The sum runs over the third colours x < r - 1 at q = e^{iπ/r}, as in qOrthogonality."
+  since: unreleased
