@@ -1282,6 +1282,7 @@ import Lightlike.OperatorAlgebras.TestsVonNeumann
 import Lightlike.OperatorAlgebras.EntropyBell
 import Lightlike.OperatorAlgebras.WeylAlgebra
 import Lightlike.OperatorAlgebras.TestsWeylAlgebra
+import Lightlike.PlanarDynamics.OmegaLimit
 import Lightlike.QM.PageEntropy.PageValue
 import Lightlike.QM.PageEntropy.Ensemble
 import Lightlike.QM.PageEntropy.Measurable
