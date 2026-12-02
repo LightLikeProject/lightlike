@@ -12,8 +12,14 @@ absolutely convergent integral of its contracted integrand (`eprlAmplitude_eq_in
 `integrable_eprlAmplitude_integrand`, `lintegral_enorm_eprlAmplitude_integrand_lt_top`): **the EPRL amplitude itself is
 finite** for every Immirzi parameter, all spins and every coefficient array.
 
-The sign convention of `ε` is the one of that module docstring; it is not compared with Engle–Pereira here, and the
-finiteness does not depend on it.
+Why it is finite: the finiteness theorem `integrable_eprlIntegrand` holds for **every** coefficient array, and the twist
+maps an array to an array (`eprlTwist J ι`), so the twisted amplitude is a case of it.
+
+Source of the convention: the sign `(-1)^m` and the reflection `m ↦ J − m` are the ones described in the module
+docstring of `Lightlike/Lorentz/EPRL.lean`. Neither Engle–Pereira–Rovelli–Livine, arXiv:0711.0146 (Section IV, the
+Lorentzian theory, eqs. (38)–(41), where the amplitude is written with the 15j symbol of SL(2,ℂ)), nor
+Engle–Pereira–Rovelli, arXiv:0705.2388, defines a structure map `ε` (both read); so the convention is not matched against
+a source here, and the finiteness does not depend on it.
 -/
 
 open MeasureTheory
@@ -31,7 +37,8 @@ the twisted coefficients. -/
 noncomputable def eprlAmplitude (γ : ℝ) (J : Sym2 (Fin 5) → ℕ) (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) : ℂ :=
   eprlVertex γ J (eprlTwist J ι)
 
-/-- The twisted amplitude is the integral of its contracted integrand. -/
+/-- The twisted amplitude is the integral of its contracted integrand: the untwisted results apply because they hold
+for every coefficient array and `eprlTwist J ι` is one. -/
 theorem eprlAmplitude_eq_integral (γ : ℝ) (J : Sym2 (Fin 5) → ℕ) (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) :
     eprlAmplitude γ J ι = ∫ x, eprlIntegrand γ J (eprlTwist J ι) x ∂haar4 :=
   eprlVertex_eq_integral γ J (eprlTwist J ι)

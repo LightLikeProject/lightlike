@@ -1933,7 +1933,7 @@ milestones:
         kind: main
         text: "The Lorentzian EPRL vertex amplitude (ρ = γ(j+1), k = j) is defined as an integral over four copies of SL(2,ℂ) and is finite for every Immirzi parameter, all spins and all coefficient arrays"
         decls: [Lightlike.Lorentz.eprlVertex, Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
-        hint: "The definition has no ε twist on the bra legs (see r1), so finiteness is for this definition, which is not claimed to equal the Engle–Pereira amplitude."
+        hint: "eprlVertex has no ε twist on the bra legs; eprlAmplitude applies it (ε: e_m ↦ (-1)^m e_{J-m} on the legs b > a, moved onto the coefficients by eprlTwist) and is finite because the untwisted finiteness holds for every coefficient array. The convention follows the module docstring of Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41), SL(2,C) 15j) and arXiv:0705.2388 do not define ε, so it is not matched against a source."
       - id: p1
         kind: piece
         text: "The labels ρ = γ(j+1) and k = j, the EPRL vector and the EPRL matrix coefficient"
