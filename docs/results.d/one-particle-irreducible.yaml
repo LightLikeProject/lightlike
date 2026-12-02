@@ -1,0 +1,11 @@
+- id: LL-XXXX-a
+  title: "One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/ZeroDim/OnePI.lean
+  decls: [Lightlike.FieldTheory.GraphAlg.IsOnePI, Lightlike.FieldTheory.GraphAlg.cutEdge, Lightlike.FieldTheory.GraphAlg.cutEdge_smul, Lightlike.FieldTheory.GraphAlg.isOnePI_smul, Lightlike.FieldTheory.GraphAlg.melon_isOnePI, Lightlike.FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
+  since: unreleased
