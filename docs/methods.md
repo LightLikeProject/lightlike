@@ -125,6 +125,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 0 files in 0 areas, 0 outside TuraevViro
 - **Notes:** Turns the hypotheses of `TV.craneYetter_move_of_local` and its variants into statements about σ and τ only. Applies to the 3-3, 2-4 and 1-5 moves alike.
 
+### Proof by reflection for Laurent polynomial identities
+
+- **Area:** TuraevViro
+- **Does:** A computable normaliser for sparse Laurent polynomials over ℤ in eight variables with soundness in any field, so polynomial identities are checked by `decide +kernel` with no extra axiom.
+- **Files:** `TuraevViro/Reflect/Poly.lean`
+- **Key declarations:** `TV.Refl.eval_add`, `TV.Refl.eval_mul`, `TV.Refl.eval_neg`, `TV.Refl.eval_scale`
+- **Used in:** 10 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/Reflect/RacahAssemble.lean`, `TuraevViro/Reflect/RacahCert0.lean`, `TuraevViro/Reflect/RacahCert10.lean`
+
 ## TemperleyLieb
 
 ### The Temperley–Lieb algebra by generators and relations
@@ -226,6 +234,23 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `TemperleyLieb.nestCap_mul_e_slide`, `TemperleyLieb.nestCap_mul_bundleX_slide`, `TemperleyLieb.order_cup_cap`, `TemperleyLieb.IsCreation`, `TemperleyLieb.rotInv_rot`
 - **Used in:** 14 files in 2 areas, 12 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterNet15jClosure.lean`
 
+### Reflection invariance of closed words
+
+- **Area:** TemperleyLieb
+- **Does:** The reflection of a word in cups, caps, vertices and bundle crossings (reversed, with cups and caps and the two vertices exchanged) has the same closed value as the word; the rainbow closure of a reflected word likewise.
+- **Files:** `TemperleyLieb/Reflection.lean`
+- **Key declarations:** `TemperleyLieb.closedVal_evalWord_refl`, `TemperleyLieb.closedVal_rainbow_refl`, `TemperleyLieb.wordRefl`, `TemperleyLieb.evalWord`, `TemperleyLieb.Gen`
+- **Used in:** 1 files in 1 area, 1 outside TemperleyLieb; e.g. `TuraevViro/HorizontalReflection.lean`
+- **Notes:** The transposition tool for network words: an identity proved for a word gives the one for its reflection. Used by the horizontal reflection of the Turaev–Viro networks.
+
+### Bending the legs of a vertex under a rainbow
+
+- **Area:** TemperleyLieb
+- **Does:** A Jones–Wenzl projector under a rainbow of caps slides to the mirror strands, and a trivalent vertex under a rainbow bends its legs to the other side.
+- **Files:** `TemperleyLieb/VertexBend.lean`
+- **Key declarations:** `TemperleyLieb.nestCap_mul_jwAt_slide`, `TemperleyLieb.nestCap_Vop_left`, `TemperleyLieb.nestCap_Vop_right`, `TemperleyLieb.jwAt_eq_sh`
+- **Used in:** 9 files in 2 areas, 5 outside TemperleyLieb; e.g. `TuraevViro/CraneYetterNet15jMarkov.lean`, `TuraevViro/CraneYetterNet15jPeel.lean`, `TuraevViro/CraneYetterNet15jPeelFifth.lean`
+
 ## SU2
 
 ### Spin representations of SU(2) and their completeness
@@ -312,6 +337,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `Recoupling/FifteenJ.lean`, `Recoupling/Simplex.lean`, `Recoupling/Orthogonality.lean`, `Recoupling/NineJ.lean`, `Recoupling/NineJSwap.lean`, `Recoupling/Network.lean`, `Recoupling/Ladder.lean`
 - **Key declarations:** `Recoupling.fifteenJ`, `Recoupling.fifteenJSimplex`, `Recoupling.nineJSym_eq_sum_threeJ`
 - **Used in:** 20 files in 3 areas, 19 outside Recoupling; e.g. `Spin4/Vertex.lean`, `SpinFoam/Tests.lean`, `Recoupling/Tests.lean`
+
+### Internal tetrahedra and internal triangles when a spin foam is cut open
+
+- **Area:** Recoupling
+- **Does:** Reversal of all projections changes an intertwiner by a sign, the sum of the intertwiner projectors over an internal tetrahedron, and the loop value of an internal triangle.
+- **Files:** `Recoupling/Loop.lean`
+- **Key declarations:** `Recoupling.fourJ_neg`, `Recoupling.sum_fourJT_mul_perm`, `Recoupling.isInv_fourJP`, `Recoupling.loop_fourJ`
+- **Used in:** 3 files in 1 area, 3 outside Recoupling; e.g. `SpinFoam/EPRLStateSum/NetworkCovariance.lean`, `SpinFoam/EPRLStateSum/RelabelAmplitude.lean`, `SpinFoam/SNet.lean`
 
 ## QuantumGroups
 
@@ -503,6 +536,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 1 file in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/PlancherelRep.lean`
 - **Notes:** The right action is the left action of the conjugate matrices on the exchanged indices. The matrix lemmas it uses (`hbMatrix_hasSum`, `tsum_norm_sq_hbMatrix`, `hbMatrix_comp`) are in `Lorentz/SL2ROddPlancherel/PlancherelAction.lean`.
 
+### Ladder operators of the radial K-type equations of SL(2,ℝ)
+
+- **Area:** Lorentz
+- **Does:** The raising and lowering operators on functions of the hyperbolic distance of a K-type, the radial Casimir and the ladder coefficients.
+- **Files:** `Lorentz/SL2RPlancherel/Ladder.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.ladUp`, `Lorentz.SL2RPlancherel.ladDown`, `Lorentz.SL2RPlancherel.radialCasimir`, `Lorentz.SL2RPlancherel.ladDown_ladUp`
+- **Used in:** 44 files in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/OddBlockClaims.lean`, `Lorentz/SL2ROddPlancherel/OddBlockDefs.lean`, `Lorentz/SL2ROddPlancherel/OddCasimir.lean`
+
 ## OperatorAlgebras
 
 ### Strongly continuous unitary groups and Stone's theorem
@@ -639,6 +680,23 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Asymptotics.Lorentzian.fixDomain`, `Asymptotics.Lorentzian.isOpen_fixDomain`, `Asymptotics.Lorentzian.fixVertexChart_group_contDiffOn`, `Asymptotics.Lorentzian.lorChartAction_fixVertexChart_contDiffOn`
 - **Used in:** 5 files in 2 areas, 4 outside Asymptotics; e.g. `SpinFoam/VertexAsymptoticsHyp/DefectAssemble.lean`, `SpinFoam/VertexAsymptoticsHyp/FarCompact.lean`, `SpinFoam/VertexAsymptoticsHyp/HessianAssemble.lean`
 
+### Smooth extension of a function smooth on an open set
+
+- **Area:** Asymptotics
+- **Does:** A real function smooth on an open subset of a finite-dimensional space agrees near any compact subset with a function smooth everywhere.
+- **Files:** `Asymptotics/SmoothExtension.lean`
+- **Key declarations:** `exists_contDiff_eqOn_nhds`
+- **Used in:** 3 files in 2 areas, 2 outside Asymptotics; e.g. `Geometry/HeatKernel/HeatCoeffZero.lean`, `Geometry/HeatKernel/ShiftedParametrix.lean`, `Asymptotics/SmoothExtensionTests.lean`
+
+### The Gaussian integral on ℝⁿ
+
+- **Area:** Asymptotics
+- **Does:** ∫ exp(−b Σ yᵢ²) dy = (π/b)^{n/2} for b > 0 on Fin n → ℝ, at any centre, with integrability, and the change of variables by a matrix of determinant ±1.
+- **Files:** `Asymptotics/GaussianIntegralPi.lean`
+- **Key declarations:** `integral_exp_neg_mul_sum_sq`, `integral_exp_neg_mul_sum_sq_sub`, `integrable_exp_neg_mul_sum_sq_sub`, `integral_exp_neg_mul_quadForm`
+- **Used in:** 6 files in 2 areas, 5 outside Asymptotics; e.g. `Geometry/HeatKernel/ChartDelta.lean`, `Geometry/HeatKernel/ChartOperatorBound.lean`, `Geometry/HeatKernel/ChartParametrix.lean`
+- **Notes:** One of several Gaussian integrals in the library; the complex quadratic form version is in Oscillatory.
+
 ## FieldTheory
 
 ### Gaussian measures and Gaussian integrals on ℝⁿ
@@ -672,6 +730,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `FieldTheory/Borel/Transform.lean`, `GFT/Borel/Laplace.lean`, `GFT/Borel/Exists.lean`
 - **Key declarations:** `FieldTheory.Borel.SokalHyp`, `FieldTheory.Borel.borelT`
 - **Used in:** 9 files in 2 areas, 8 outside FieldTheory; e.g. `GFT/Borel/Continuation.lean`, `GFT/Borel/Deriv.lean`, `FieldTheory/Borel/Strip.lean`
+
+### The Sokal strip and the local Borel transforms
+
+- **Area:** FieldTheory
+- **Does:** The strip around the positive half-line, the Taylor remainder, the derivatives b_m and the local Borel transforms used for the Nevanlinna–Sokal theorem.
+- **Files:** `FieldTheory/Borel/Strip.lean`
+- **Key declarations:** `FieldTheory.Borel.sokalStrip`, `FieldTheory.Borel.taylorRem`, `FieldTheory.Borel.borelDeriv`, `FieldTheory.Borel.borelLocal`
+- **Used in:** 9 files in 1 area, 9 outside FieldTheory; e.g. `GFT/Borel/Continuation.lean`, `GFT/Borel/Deriv.lean`, `GFT/Borel/Exists.lean`
 
 ## Spin4
 
@@ -715,6 +781,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Spin4.dSpin_E_apply`, `Spin4.dSpin_F_apply`, `Spin4.dSpin_H_apply`, `Spin4.casimir_eq`
 - **Used in:** 5 files in 3 areas, 4 outside Spin4; e.g. `Canonical/AreaOperator/Casimir.lean`, `Canonical/VolumeOperator/SpinHalf.lean`, `Canonical/VolumeOperator/SpinOps.lean`
 
+### Two-valent coherent intertwiners and the closure condition
+
+- **Area:** Spin4
+- **Does:** The norm of the coherent intertwiner of two links of spin j as an explicit function of the two normals, largest exactly when the normals close.
+- **Files:** `Spin4/CoherentTwoValent.lean`
+- **Key declarations:** `Spin4.norm_sq_cohInt_two`, `Spin4.cohInt_two_closed`, `Spin4.cohInt_two_parallel`, `Spin4.bloch_dot_bounds`
+- **Used in:** 2 files in 2 areas, 1 outside Spin4; e.g. `Asymptotics/EPRL/Gluing.lean`, `Spin4/CoherentTests.lean`
+
 ## SpinFoam
 
 ### Ooguri state sum, gauge fixing and 4D Pachner-move invariance
@@ -756,6 +830,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `SpinFoam/Tetrahedron.lean`
 - **Key declarations:** `SpinFoam.exists_vecMulVec_of_trace_one`, `SpinFoam.avgP_three_rank_one`, `SpinFoam.tetraInt`, `SpinFoam.tetraInt_eq`
 - **Used in:** 3 files in 1 area, 0 outside SpinFoam; e.g. `SpinFoam/TetrahedronCutoff.lean`, `SpinFoam/TetrahedronSixJ.lean`, `SpinFoam/TetrahedronTests.lean`
+
+### The Ooguri state sum
+
+- **Area:** SpinFoam
+- **Does:** The 4D SU(2) BF state sum of a 4-complex: spins on triangles, intertwiners on tetrahedra, 15j vertex amplitudes and triangle dimensions, its weight and amplitude, gauge fixing and the forcing of colours.
+- **Files:** `SpinFoam/Ooguri.lean`
+- **Key declarations:** `SpinFoam.weight`, `SpinFoam.amplitude`, `SpinFoam.amplitudeGF`, `SpinFoam.IsGauge.card_eq`, `SpinFoam.Forces`
+- **Used in:** 61 files in 2 areas, 15 outside SpinFoam; e.g. `TuraevViro/CraneYetter.lean`, `TuraevViro/CraneYetterMoves.lean`, `TuraevViro/CraneYetterNet15j.lean`
+- **Notes:** The move invariance is in the entry "Ooguri state sum, gauge fixing and 4D Pachner-move invariance".
 
 ## PonzanoRegge
 
@@ -930,6 +1013,22 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Geodesic.accel`, `Geodesic.geodField`, `Geodesic.IsGeodesicOn`, `Geodesic.IsGeodesicOn.scale`, `Geodesic.contDiffOn_geodField`
 - **Used in:** 74 files in 4 areas, 60 outside Regge; e.g. `GR/EFConstants.lean`, `GR/EFNullGeodesic.lean`, `GR/KruskalGeodesic.lean`
 
+### Riemannian metrics in a chart: lengths, energies and distance
+
+- **Area:** Regge
+- **Does:** Positive definite coordinate metrics on an open set, the length and energy of curves and the induced distance, with continuity and positivity of the norm.
+- **Files:** `Regge/Geodesic/Metric.lean`
+- **Key declarations:** `Geodesic.IsRiemMetric`, `Geodesic.length`, `Geodesic.energy`, `Geodesic.normSq`
+- **Used in:** 111 files in 5 areas, 30 outside Regge; e.g. `GR/EFConstants.lean`, `GR/KruskalGeodesicBound.lean`, `Geodesic/Gauss.lean`
+
+### The algebraic core of the Kuhn triangulation
+
+- **Area:** Regge
+- **Does:** The six orthoschemes of the Kuhn triangulation of the cube grid, the seven edge classes and the incidence identities behind the convergence of the Regge action on it.
+- **Files:** `Regge/Conv3/KuhnCore.lean`
+- **Key declarations:** `Regge.Conv3.hbase`, `Regge.Conv3.perms`, `Regge.Conv3.kuhn_regge_core`, `Regge.Conv3.star_angle_sum`
+- **Used in:** 32 files in 1 area, 0 outside Regge; e.g. `Regge/Conv3/ChartBase.lean`, `Regge/Conv3/ChartCases0.lean`, `Regge/Conv3/ChartCases1.lean`
+
 ## Geodesic
 
 ### Exponential map, Gauss lemma and normal charts
@@ -1073,6 +1172,62 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `Spacetime/NondegMetricBase.lean`, `Spacetime/NondegMetric.lean`
 - **Key declarations:** `NondegMetric.ofLorentzian`, `NondegMetric.ofRiemannian`, `NondegMetric.ofRiemannian_coordMetric_posDef`, `NondegMetric.ofRiemannian_abs_det`
 - **Used in:** 76 files in 4 areas, 70 outside Spacetime; e.g. `Canonical/Hypersurface.lean`, `Geometry/FlatTorusRiemannian.lean`, `Geometry/HeatKernel/DiagCoeffOne.lean`
+
+### Conserved momenta of cyclic coordinates along geodesics
+
+- **Area:** Spacetime
+- **Does:** If the metric components do not depend on a coordinate along a geodesic, the conjugate momentum is constant along it (energy and angular momentum for static or axisymmetric metrics).
+- **Files:** `Spacetime/GeodesicMomentum.lean`
+- **Key declarations:** `Geodesic.IsGeodesicOn.hasDerivAt_momentum`, `Geodesic.IsGeodesicOn.hasDerivAt_noether`, `Geodesic.IsGeodesicOn.hasDerivAt_momentum_general`
+- **Used in:** 2 files in 1 area, 2 outside Spacetime; e.g. `GR/EFConstants.lean`, `GR/KruskalGeodesic.lean`
+
+### Symmetries of the curvature of a Levi-Civita connection (manifolds with corners)
+
+- **Area:** Spacetime
+- **Does:** The curvature of a smooth connection on a manifold with corners as ∇_X∇_Y − ∇_Y∇_X − ∇_{[X,Y]}, the first Bianchi identity, the pair symmetry of the lowered Riemann tensor and the symmetry of the Ricci tensor.
+- **Files:** `Spacetime/Corners/CurvatureSymmetries.lean`
+- **Key declarations:** `curvatureAt_apply_eventuallyW`, `bianchi_first_provedW`, `riemannLowerAt_pair_symmW`, `ricciAt_symm_provedW`
+- **Used in:** 11 files in 2 areas, 1 outside Spacetime; e.g. `Dirac/SpinLichnerowicz.lean`, `Spacetime/Corners/BianchiSecond.lean`, `Spacetime/Corners/BoundaryExample.lean`
+
+### Pullback of a bilinear form by a smooth map
+
+- **Area:** Spacetime
+- **Does:** The pullback p ↦ L(dι_p ·, dι_p ·) of a continuous bilinear form by a smooth map into a normed space is a smooth section; with the inner product it is the induced metric of an immersion.
+- **Files:** `Spacetime/PullbackForm.lean`
+- **Key declarations:** `pullbackForm`, `pullbackForm_apply`, `contMDiff_pullbackForm`, `pullbackForm_symm`
+- **Used in:** 12 files in 3 areas, 3 outside Spacetime; e.g. `Dirac/SphereSpin.lean`, `Geometry/FlatTorusMetric.lean`, `Geometry/FlatTorusRiemannian.lean`
+
+### Energy conditions of a stress-energy tensor
+
+- **Area:** Spacetime
+- **Does:** The null, weak, strong and dominant energy conditions of a symmetric bilinear form on a Lorentzian vector space, their relations, and the examples of a perfect fluid, a scalar field and a cosmological constant.
+- **Files:** `Spacetime/EnergyConditions.lean`
+- **Key declarations:** `NullEC`, `WeakEC`, `StrongEC`, `DominantEC`, `traceG`
+- **Used in:** 14 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/Corners/ScalarCurvatureFrame.lean`, `Spacetime/EnergyConditionsEM.lean`, `Spacetime/EnergyConditionsField.lean`
+
+### C¹ timelike curves have a margin
+
+- **Area:** Spacetime
+- **Does:** A C¹ curve with future-directed timelike velocity on a compact interval stays in a closed cone strictly inside the future cone, so it is a future timelike curve in the sense of the causal ladder.
+- **Files:** `Spacetime/Causal/CurveMargin.lean`
+- **Key declarations:** `Causal.isFutureTimelikeCurve_of_contMDiffOn`, `Causal.exists_margin_of_contMDiffOn`, `Causal.isLocallyLipschitzOn_of_contMDiffOn`
+- **Used in:** 9 files in 2 areas, 1 outside Spacetime; e.g. `Geodesic/LocalCausalityManifold.lean`, `Spacetime/Causal/IntegralCurves.lean`, `Spacetime/Causal/OpenSegment.lean`
+
+### Coordinate components of a metric on a manifold with corners
+
+- **Area:** Spacetime
+- **Does:** The matrix of components of a smooth metric in the chart at a point of a manifold modelled with corners, and that it is a coordinate metric on the chart's target.
+- **Files:** `Spacetime/Corners/Coordinates.lean`, `Spacetime/Corners/Curvature.lean`
+- **Key declarations:** `NondegMetric.coordMetricW`, `NondegMetric.isCoordMetricW_coordMetric`, `coordBasisW`, `chartTrivW`
+- **Used in:** 14 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/ConstantCurvature.lean`, `Spacetime/Corners/Bridge.lean`, `Spacetime/Corners/ChartAgreement.lean`
+
+### The Levi-Civita connection in a chart
+
+- **Area:** Spacetime
+- **Does:** The coordinate vector fields of a chart commute, and the Levi-Civita connection of a Lorentzian metric acts on them by the Christoffel symbols of the coordinate components.
+- **Files:** `Spacetime/ChartConnection.lean`
+- **Key declarations:** `coordField`, `leviCivita_coordField`, `g_coordField`, `mdiffAt_coordField`
+- **Used in:** 18 files in 2 areas, 1 outside Spacetime; e.g. `Tests/Killing.lean`, `Spacetime/ChartAgreement.lean`, `Spacetime/ChartTensor.lean`
 
 ## GR
 
