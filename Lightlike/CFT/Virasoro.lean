@@ -197,6 +197,7 @@ def DeltaCocycleCond (φ : ℤ → K) : Prop :=
 lemma witt_lie_toFinsupp (x y : witt K) :
     witt.toFinsupp K ⁅x, y⁆ = wittBracket K (witt.toFinsupp K x) (witt.toFinsupp K y) := rfl
 
+/-- **The cochain `φ(m) δ_{m+n,0}` is a 2-cocycle** when `φ` satisfies the basis condition `DeltaCocycleCond`. -/
 theorem deltaCochain_mem_twoCocycle (φ : ℤ → K) (hφ : ∀ m, φ (-m) = -φ m) (h0 : φ 0 = 0)
     (hc : DeltaCocycleCond φ) : deltaCochain φ hφ h0 ∈ twoCocycle K (witt K) (wittTriv K) := by
   rw [mem_twoCocycle_iff_of_trivial]
