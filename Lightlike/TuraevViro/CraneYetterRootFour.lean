@@ -67,6 +67,7 @@ def zeta32 : ℂ := Complex.exp (Complex.I * Real.pi / 16)
 lemma zeta32_pow (k : ℕ) : zeta32 ^ k = Complex.exp (Complex.I * Real.pi * k / 16) := by
   rw [zeta32, ← Complex.exp_nat_mul]; congr 1; ring
 
+/-- `ζ¹⁶ = -1`: `ζ = e^{iπ/16}` is a primitive 32nd root of unity. -/
 lemma zeta32_pow_sixteen : zeta32 ^ 16 = -1 := by
   rw [zeta32_pow]
   have : Complex.I * Real.pi * ((16 : ℕ) : ℂ) / 16 = Real.pi * Complex.I := by push_cast; ring

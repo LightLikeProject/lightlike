@@ -89,6 +89,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 5 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/HexagonRoot.lean`, `TuraevViro/CraneYetterThree.lean`, `TuraevViro/CraneYetterBridge.lean`
 - **Notes:** Invariance under the 4D Pachner moves is not formalized (see the area API map).
 
+### Exact Crane–Yetter sums at q = e^{iπ/4} by integer certificates in the basis of ζ = e^{iπ/16}
+
+- **Area:** TuraevViro
+- **Does:** Evaluates finite sums of Crane–Yetter weights at q = e^{iπ/4} on colourings by {0, 1} exactly: every weight of a colouring with the theta parities is a monomial sign · √2^n · ζ^b, whose integer coefficient vector in the basis 1, ζ, …, ζ¹⁵ is summed by kernel `decide` in chunks; gives the sums for ∂Δ⁵ and its 1-5 subdivision.
+- **Files:** `TuraevViro/CraneYetterWeightFourGlobal.lean`, `TuraevViro/CraneYetterVertexFourModel.lean`, `TuraevViro/CraneYetterZetaVec.lean`, `TuraevViro/CraneYetterSubFourCoord.lean`, `TuraevViro/CraneYetterSphereFourSum.lean`, `TuraevViro/CraneYetterSubFourSum.lean`
+- **Key declarations:** `TV.craneYetterWeight_four_eq`, `TV.cyVertexAt_four_of_parity`, `TV.zvEval_mono`, `TV.zvEval_sum`, `TV.tri_cone_of_parity`, `TV.craneYetterFourLow_sphere6`, `TV.craneYetterFourLow_sub7`
+- **Used in:** 2 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/CraneYetterSphereFourCoord.lean`, `TuraevViro/CraneYetterSubFourBridge.lean`
+- **Notes:** The local vertex values are closed by ring normalisation modulo ζ¹⁶ = -1 (`CraneYetterVertexFour.lean`), not by the `Reflect/Poly.lean` Laurent-polynomial normaliser, which has no reduction modulo a cyclotomic polynomial; for a large complex, compute face colours as bit expressions of a code (`CraneYetterSubFourFlat.lean`, generated) so that the kernel evaluates integers only.
+
 ### Sphericality of the closed value for every Temperley–Lieb element
 
 - **Area:** TuraevViro

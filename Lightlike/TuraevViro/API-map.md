@@ -124,6 +124,14 @@ kernel evaluation [71]. A colouring whose tetrahedron weights do not vanish is t
 ten triangles through one vertex [72]. Each of the 1024 cone colourings has weight 1, by kernel evaluation in sixteen
 pieces [73]. Other levels, CP², and the comparison of the value with {2} are not yet formalized. [TODO]
 
+A wrong q breaks the invariance under the 1-5 move. At q = e^{iπ/4} every weight of a colouring by {0, 1} with the
+theta parities is a signed monomial in √2 and ζ = e^{iπ/16} [76] [77] [78] [79], whose integer coordinates in the
+basis 1, ζ, …, ζ¹⁵ are summed by kernel decide [80]. The sum over the colours {0, 1} of level 3 with the weights at
+q = e^{iπ/4} and N = 3 [81] is 3⁻⁹ · 7835/4 for the boundary of the 5-simplex [82] and 3⁻¹³ · 903661/32 for its 1-5
+subdivision [83] [84]. Computed on the complex the move is performed on, the two sides differ [85], while the level-3
+state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4 invariant, over the colours
+{0, 1, 2}, is not evaluated.
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -219,6 +227,27 @@ pieces [73]. Other levels, CP², and the comparison of the value with {2} are no
 73. Lightlike/TuraevViro/CraneYetterSphereCheck.lean - `TV.sphere_weight_one`
 74. Lightlike/TuraevViro/Reflect/OrthFull.lean - `TV.Refl.qSixJ_orth_all`, `TV.Refl.qSixJ_orth_offdiag`
 75. Lightlike/TuraevViro/FMatrixAll.lean - `TV.fMat_pentagon_all`
+76. Lightlike/TuraevViro/CraneYetterRootFour.lean - `TV.tet_parity_of_weight_ne_zero`, `TV.zeta32`,
+    `TV.zeta32_pow_sixteen`, `TV.qHalf_four`, `TV.sqrt_two_eq_zeta32`, `TV.Rbr_four`
+77. Lightlike/TuraevViro/CraneYetterVertexFourModel.lean - `TV.cyVertexLoc_four_bits`,
+    `TV.cyVertexLoc_four_of_parity`, `TV.cyVertexAt_four_of_parity`
+78. Lightlike/TuraevViro/CraneYetterWeightFour.lean - `TV.tlDelta_four_le_one`, `TV.tlTheta_four_le_one`,
+    `TV.cyTetWeight_four`, `TV.conj_zeta32`
+79. Lightlike/TuraevViro/CraneYetterWeightFourGlobal.lean - `TV.TetParity`, `TV.craneYetterWeight_four_eq`
+80. Lightlike/TuraevViro/CraneYetterZetaVec.lean - `TV.zvMono`, `TV.zvEval`, `TV.zvEval_mono`, `TV.zvEval_sum`
+81. Lightlike/TuraevViro/CraneYetterFourLow.lean - `TV.craneYetterFourLow` (the sum over the colours {0, 1} with
+    the weights at q = e^{iπ/4}, N = 3; not `TV.craneYetter 4`)
+82. Lightlike/TuraevViro/CraneYetterSphereFourSum.lean - `TV.sphere_sum_four`, `TV.craneYetterFourLow_sphere6`
+83. Lightlike/TuraevViro/CraneYetterSubFourCoord.lean - `TV.sub7`, `TV.isMove_sub7`, `TV.o7`,
+    `TV.tri_cone_of_parity`, `TV.sum_erase_even_of_parity`
+84. Lightlike/TuraevViro/CraneYetterSubFourSum.lean - `TV.isOrientation_sub7`, `TV.sub_sum_four`,
+    `TV.craneYetterFourLow_sub7`, `TV.craneYetterFourLow_sphere6_ne_sub7`
+85. Lightlike/TuraevViro/CraneYetterBd7Sum.lean - `TV.bd7`, `TV.isMove_bd7`, `TV.sub7_eq_move_bd7`,
+    `TV.craneYetterFourLow_bd7`, `TV.craneYetterFourLow_move15_ne`
+86. Lightlike/TuraevViro/CraneYetterThreeModel.lean - `TV.vtx3Sg`, `TV.vtx3E`, `TV.cy3_bits`, `TV.cy3_of_parity`,
+    `TV.cy3_locJ_of_parity`
+87. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
+88. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
 
 ## References
 
