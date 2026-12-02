@@ -8435,3 +8435,14 @@
   review: kernel-checked
   note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Comparison pending: the statement card of CF4 cites Di Francesco–Mathieu–Sénéchal (no open copy) and Ginsparg §8.1 was not re-read for this identity."
   since: unreleased
+- id: LL-0658
+  title: "The gauge-fixed Ponzano–Regge amplitude is unchanged along every chain of 2-3 and 1-4 moves, from any gauge set and cutoff, once the cutoffs of the new edges are chosen: the gauge set grows and the cutoffs of the old edges are kept"
+  area: PonzanoRegge
+  file: Lightlike/PonzanoRegge/TriangulationIndependence/ForwardChain.lean
+  decls: [Lightlike.PR.amplitudeGF_forward_chain]
+  status: proven
+  tier: frontier
+  source: pending
+  review: kernel-checked
+  note: "QU5, the forward half of the move invariance. For a chain of forward moves K to K' (ForwardMoves) and any gauge set T ⊆ K.edges and cutoff cut there are T' ⊇ T and cut' with cut' = cut on every summed edge of K and amplitudeGF K' T' cut' = amplitudeGF K T cut. Each move is preceded by a change of the cutoffs of the edges it creates (DE for a 2-3 move, the edges through the new vertex for a 1-4 move), so the cutoff inequalities of GFStep hold and amplitudeGF_eqvGen applies. The inverse moves (3-2, 4-1) are not covered: they need the cutoff inequalities on edges that already exist. Comparison pending: a statement about this library's regularised amplitude. No unproved hypothesis."
+  since: unreleased

@@ -1622,6 +1622,7 @@ import Lightlike.PonzanoRegge.SphereInvariants
 import Lightlike.PonzanoRegge.SphereRecognition
 import Lightlike.PonzanoRegge.TriangulationIndependence.Moves
 import Lightlike.PonzanoRegge.TriangulationIndependence.Values
+import Lightlike.PonzanoRegge.TriangulationIndependence.ForwardChain
 import Lightlike.PonzanoRegge.TriangulationIndependence.Main
 import Lightlike.PonzanoRegge.TriangulationIndependence.StellarForward
 import Lightlike.PonzanoRegge.TriangulationIndependence.Relabel
