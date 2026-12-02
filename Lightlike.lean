@@ -759,6 +759,7 @@ import Lightlike.Lorentz.SL2ROddPlancherel.OddProfile
 import Lightlike.Lorentz.SL2ROddPlancherel.OddClaimStep
 import Lightlike.Lorentz.SL2ROddPlancherel.OddBlockClaims
 import Lightlike.Lorentz.SL2ROddPlancherel.OddBlockL2
+import Lightlike.Lorentz.SL2ROddPlancherel.OddBlockSurjective
 import Lightlike.Lorentz.SL2ROddPlancherel.OddSurjective
 import Lightlike.Lorentz.SL2ROddPlancherel.OddSameBlock
 import Lightlike.Lorentz.SL2ROddPlancherel.OddCoeffDeriv
@@ -784,6 +785,8 @@ import Lightlike.Lorentz.SL2ROddPlancherel.OddKType
 import Lightlike.Lorentz.SL2ROddPlancherel.OddSum
 import Lightlike.Lorentz.SL2ROddPlancherel.OddInt
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelAll
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelEquivariant
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelEquivariantL2
 import Lightlike.Lorentz.SL2RPlancherel.L2Dense
 import Lightlike.Lorentz.SL2RPlancherel.DiscreteBarWeights
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelL2
@@ -805,6 +808,11 @@ import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelTie
 import Lightlike.Lorentz.SL2ROddPlancherel.TieCompact
 import Lightlike.Lorentz.SL2ROddPlancherel.WeightNorm
 import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelNormalized
+import Lightlike.Lorentz.SL2ROddPlancherel.UnitaryField
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelAction
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelTransform
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelOnto
+import Lightlike.Lorentz.SL2ROddPlancherel.PlancherelSurjective
 import Lightlike.Lorentz.SL2ROddPlancherel.OddFForm
 import Lightlike.Lorentz.SL2ROddPlancherel.BaseCoefficient
 import Lightlike.Lorentz.SL2ROddPlancherel.ComplexFourier
@@ -912,6 +920,7 @@ import Lightlike.Lorentz.SL2RPlancherel.PhiRangeComplex
 import Lightlike.Lorentz.SL2RPlancherel.PhiCutoff
 import Lightlike.Lorentz.SL2RPlancherel.PhiSobolev
 import Lightlike.Lorentz.SL2RPlancherel.BlockSameSurjective
+import Lightlike.Lorentz.SL2RPlancherel.EvenBlockSurjective
 import Lightlike.Lorentz.SL2RPlancherel.SphericalSurjective
 import Lightlike.Lorentz.SL2RPlancherel.Test
 import Lightlike.Lorentz.SL2RPlancherel.TorusParseval
@@ -1313,6 +1322,7 @@ import Lightlike.PL.Links
 import Lightlike.PL.JordanComponents
 import Lightlike.PL.LoopErase
 import Lightlike.PL.Manifold
+import Lightlike.PL.MathlibBridge
 import Lightlike.PL.Pachner
 import Lightlike.PL.PachnerMain
 import Lightlike.PL.PachnerMoves

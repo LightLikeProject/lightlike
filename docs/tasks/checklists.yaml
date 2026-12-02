@@ -2039,6 +2039,7 @@ milestones:
   DS1:
     issue: 186
   PL7c:
+    # conjecture: its done-when is not a published theorem (docs/tasks/milestones.md, Conjectures)
     issue: 436
   GE16:
     issue: 439

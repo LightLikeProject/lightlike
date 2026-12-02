@@ -49,6 +49,19 @@ checklist), and do not block individual contributions.
 5. **Recorded.** Its results are entered in `docs/results.yaml`, from which
    [RESULTS.md](../RESULTS.md) is generated, and in the API map of its folder.
 
+## Conjectures
+
+A milestone whose done-when is not a published theorem is marked here as a **conjecture**: its
+done-when claims a result that none of its cited sources states, as a theorem or as an explicit
+result. Before any work in Lean starts on it, it gets a truth check: numerics on small cases and a
+literature search, written up in `docs/notes/`. The mark changes nothing else: the done-when, size
+and checklist stay as they are. The criterion, and the audit of every milestone against it, are in
+[docs/notes/conjecture-audit.md](../notes/conjecture-audit.md).
+
+| ID | Why it is a conjecture | Truth check |
+|---|---|---|
+| PL7c | `PachnerForwardHyp` (two triangulations of one closed combinatorial 3-manifold have a common descendant under forward 2-3 and 1-4 moves) is stated in no cited source; Adiprasito–Pak, Theorems 1.1 and 1.3, give common stellar subdivisions, which are not chains of forward Pachner moves | done: false as restated, by two counterexamples proven on paper and confirmed numerically ([docs/notes/pl7c-bridge.md](../notes/pl7c-bridge.md)) |
+
 ## Gravity and cosmology
 
 ### Lorentzian and Riemannian geometry

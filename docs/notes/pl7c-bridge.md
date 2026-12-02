@@ -279,6 +279,96 @@ joined (PROXY: the earlier convention is inferred from that phrase).
   `Y_{f'}` are isomorphic (the octahedron's symmetries act transitively on its faces), and so are `X`
   and `φX`.
 
+### Novelty check (2 December 2026)
+
+The question: is it known that 2-3 and 1-4 moves alone are not confluent, or that linking numbers or
+the Wu invariant obstruct a common forward descendant? **Nothing found.** No source read or seen in a
+search states G1, G2, their failure, or an obstruction of this kind. What exists, nearest first:
+
+- **Up to isomorphism, increasing moves suffice in related settings.** Burton–He, arXiv:2012.02398
+  (v3, 2025; earlier titles say "monotonic"): any two one-vertex (generalised) triangulations of a
+  3-manifold, each with at least two tetrahedra, are joined by a *unimodal* sequence of 2-3 and 2-0
+  moves, first only increasing, then only decreasing. Read: the abstract, the introduction and §2.1
+  verbatim, through a fetch. They credit Makovetskii (*Math. Notes* 65 (1999) 295–301,
+  doi:10.1007/BF02675070, not read) with the ordering "2-3 and 0-2 moves before 3-2 and 2-0" for
+  special spines. They leave open the version with 2-3 and 3-2 moves only (their Conjecture 8, quoted
+  below). Reversing the descent turns a unimodal sequence into a
+  common descendant under increasing moves, *up to isomorphism*. The obstructions of §§2–3 vanish up
+  to isomorphism, so these results are consistent with them. They concern generalised one-vertex
+  triangulations and the 0-2 move, not simplicial complexes with named vertices and the 1-4 move.
+- **Common refinement exists for stellar subdivisions.** Adiprasito–Pak, arXiv:2404.05930,
+  Theorems 1.1 and 1.3 (read verbatim): any two triangulations of a geometric complex, and any two PL
+  homeomorphic simplicial complexes, have a common stellar subdivision (combinatorially isomorphic in
+  1.3). The introduction read verbatim does not mention bistellar or Pachner moves; §§6–7 were
+  only summarised. A stellar subdivision of an edge or a triangle removes that simplex, so it is not
+  a forward Pachner move in the sense of §1, where old edges stay (Lemma A).
+- **Connectivity, both directions.** Rubinstein–Segerman–Tillmann, arXiv:1812.02806 (*L'Enseignement
+  Math.*), Theorems 1.1–1.4 (read verbatim): Pachner and Matveev–Piergallini connectivity, with
+  inverse moves. Their triangulations are singular and "really statements about triangulations up
+  to isotopy". No increasing-only statement was found in the part read (the first quarter, verbatim).
+- **Knotted edges.** Hachimori–Ziegler (a 3-sphere with a knot made of three edges is not
+  constructible), Lutz, and Benedetti–Lutz, arXiv:1303.2070 (to keep a knot under bistellar flips,
+  "exclude the knot edges as pivot edges"). These use the 1-skeleton as a knot or graph in the
+  sphere. They are leads from search snippets, not read, and none is about forward moves or labels.
+- **Geometric flips.** Joe (*SIAM J. Sci. Stat. Comput.* 10 (1989) 718–741) and Edelsbrunner–Shah
+  (*Algorithmica* 1996) study 2-3 and 3-2 flips on point sets in ℝ³ towards Delaunay or regular
+  triangulations. That is a different question (a fixed point set, a target triangulation), seen in
+  search snippets only.
+
+Searched (2 December 2026; WebSearch, standard and extended, and fetches of the three arXiv papers
+above): "unimodal sequences of Pachner moves"; 2-3 and 1-4 moves only, common refinement without
+inverse moves; Matveev–Piergallini T-moves increasing first; Makovetskii 1999; bistellar flips on
+labelled triangulations, linking number of the 1-skeleton; Pachner moves as a confluent rewriting
+system; knotted edges, Wu invariant, Conway–Gordon in triangulations; Joe and Edelsbrunner–Shah
+flips.
+
+A second pass read the full texts. **None states, special-cases or contradicts G1 or G2, and every
+one works up to simplicial isomorphism.**
+
+- Lickorish (1999), arXiv:math/9911256, read in full. On p. 311 is the nearest statement: "It is a
+  classic conjecture, which the author believes to be still unsolved, that if two complexes are
+  piecewise linearly homeomorphic (that is, they have isomorphic subdivisions) then they have
+  isomorphic subdivisions each obtained by a sequence of stellar subdivisions (with no welds being
+  used)." This is forward-only confluence for stellar moves, up to isomorphism, and it is no longer
+  open: Adiprasito–Pak prove it ("former Alexander's conjecture": Theorem 1.3 of arXiv v2, 2024;
+  Theorem 1.4 of the final version, 2026). Their Theorem 1.1 is the literal version for geometric
+  complexes in ℝᵈ. On p. 314: "any κ(A,B) is the composition
+  of a stellar subdivision and a weld", so a 2-3 move is not forward in the stellar sense. A 1-4
+  move is the stellar subdivision of a tetrahedron.
+- Burton–He, arXiv:2012.02398, §3, Conjecture 8, verbatim: "For any two triangulations T and U of a
+  3-manifold M, subject to Notation 6, there is a unimodal sequence of 2-3 and 3-2 moves relating T
+  to U." The authors add: "This conjecture remains open." A unimodal path from T to U is a common
+  2-3 descendant up to isomorphism. The obstructions of §§2–3 vanish up to isomorphism, so they do
+  not contradict it. G1 and G2 are its labelled counterparts, not counterexamples to it.
+- Mijatović (*Pacific J. Math.* 208 (2003); 219 (2005); *Math. Ann.* (2004)) works up to isomorphism
+  and uses all four moves. Even his subdivision step uses a 3-2 move: subdividing an edge deletes it.
+  Izmestiev–Joswig (arXiv:math/0108202) studies branched coverings; its linking number is that of
+  loops with a branch set. Burton's two Pachner-graph papers (arXiv:1011.4169, 1110.6080) have
+  isomorphism classes as nodes and undirected arcs, and the 2011 paper sets labelled
+  triangulations aside explicitly.
+- Lutz–Nevo, "Stellar theory for flag complexes", *Math. Scand.* 118 (2016), arXiv:1302.5197,
+  Conjecture 1.4: "Two simplicial complexes ∆ and ∆′ are PL homeomorphic if and only if they have a
+  common refinement by a sequence of edge subdivisions from each of them." This is open as far as
+  read. It is forward-only, but by edge subdivisions, which delete edges.
+- Pachner (1987, *Abh. Math. Sem. Hamburg* 57) and Pachner (1991, *Europ. J. Combin.* 12) were
+  **not read in the original**. No openly available copy was found. They are covered only through
+  secondary statements of their theorems (Lickorish Thm 5.9, Izmestiev–Klee–Novik
+  arXiv:1512.04384 Thms 2.2 and 2.4, Capitelli–Minian arXiv:1108.4955), all of which allow
+  isomorphisms and both directions.
+
+In short: forward stellar confluence holds (Adiprasito–Pak, up to isomorphism, and literally for
+geometric complexes). Forward 2-3 and 1-4 confluence fails on labelled complexes (§§2–3). The 2-3
+analogue up to isomorphism (Burton–He, Conjecture 8) and the edge-subdivision version (Lutz–Nevo,
+Conjecture 1.4) are open.
+
+Nothing known means none was found; it is not proven that none exists.
+
+Two remarks for whoever writes this up. (1) The 1-skeleton of `C₃ ⋆ C₃` is `K₆`, the
+Conway–Gordon–Sachs graph: every embedding of `K₆` in `S³` contains a pair of disjoint triangles
+with odd linking number (Conway–Gordon 1983, Sachs 1983; cited from memory, not reread). §3 uses that this pair is unique in `X` and that the relabelling `(0 3)`
+moves it. (2) Lemma A (forward moves keep every old edge, up to isotopy rel vertices) is the step
+that turns a combinatorial question into one about spatial graphs. No source stating it was found.
+
 ## Limitations
 
 - §§2–3 are proofs in ordinary PL topology, not Lean. Lemma A uses that a ball with a given boundary

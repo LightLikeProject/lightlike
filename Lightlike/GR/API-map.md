@@ -99,7 +99,9 @@ expansion of the unit 2-sphere heat trace has the coefficients of the Seeley–D
 `V = 4π`, `R = 2`, `|Ric|² = 2` and `|Riem|² = 4` [58]. On a non-empty compact Riemannian manifold of dimension `n > 0` the
 Laplace–Beltrami eigenvalues, counted with multiplicity, form a sequence `0 = λ₀ ≤ λ₁ ≤ … → ∞` with smooth
 eigenfunctions, the heat kernel is smooth on `(0, ∞) × M × M`, and the heat trace has the small-time expansion with
-`a₀ = (4π)^{-n/2} vol(M)` and `a₁ = (4π)^{-n/2} ∫ R/6` [75]. Induced gravity from the heat kernel:
+`a₀ = (4π)^{-n/2} vol(M)` and `a₁ = (4π)^{-n/2} ∫ R/6` [75]. The expansion with the same `a₀` and `a₁` holds for every
+dimension `n ≥ 0` and for `M` possibly empty, with an orthonormal basis of eigenfunctions indexed by a countable type
+(finite for `n = 0` or `M` empty) [76]. Induced gravity from the heat kernel:
 for D = -Δ + ξR the coefficient a₁ is proportional to (1-6ξ), it vanishes for the conformal coupling in
 n = 4 and not in other dimensions, and the induced inverse Newton constant is (1-6ξ)/(12πε) with
 proper-time cutoff ε [44]. Poisson summation with a real shift: Σ_n e^{-πa(n+s)²} = a^{-1/2} Σ_n e^{-πn²/a} e^{2πins}, and the sum differs from a^{-1/2} by at most a^{-1/2} times the Gaussian tail Σ_{n≠0} e^{-πn²/a} [52]. The on-shell recursion for the colour-ordered Feynman amplitudes of
@@ -286,6 +288,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 74. Lightlike/Dirac/SphereSpectrumSections.lean - `Dirac.sphere_dirac_spectrum_sections`, `Dirac.eigenSections`,
     `Dirac.mem_eigenSections`
 75. Lightlike/Geometry/Riemannian/HeatTrace.lean - `Riemannian.heatTrace_hasHeatExpansion`
+76. Lightlike/Geometry/Riemannian/HeatTraceGeneral.lean - `Riemannian.heatTrace_hasHeatExpansion_general`
 
 ## References
 
