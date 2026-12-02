@@ -22,7 +22,7 @@ suprema.)
 * **Fenchel–Moreau** (`fenchelBiconj_eq`, `fenchelBiconj_eq_iff`): a proper convex lower-semicontinuous function equals
   its biconjugate; for a proper `f`, `f** = f` if and only if `f` is convex and lower semicontinuous
   (`fenchelMoreau_euclidean` states it on `ℝⁿ`). This is
-  C. Clason, *Nonsmooth Analysis and Optimization*, arXiv:1708.04180, §5.1, Theorem 5.1 (i) and (iii). The space
+  C. Clason, *Nonsmooth Analysis and Optimization*, arXiv:1708.04180, Theorem 5.1 (i) and (iii) (chapter 5, p. 44). The space
   `ℝⁿ` is the case `X = EuclideanSpace ℝ (Fin n)`.
 
 The proof separates a point `(x₀, t)` below the graph from the closed convex epigraph in `X × ℝ`
