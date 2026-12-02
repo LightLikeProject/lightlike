@@ -38,6 +38,13 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 
 Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate [33].
 
+One-loop integrals in dimensional regularisation: the Euclidean master integral `∫ dᵈk (k² + 2k·q + M)^{-ν}` equals
+`π^{d/2} Γ(ν - d/2)/Γ(ν) · (M - |q|²)^{d/2 - ν}` in every integer dimension `0 < d < 2ν` (Schwinger's representation,
+Tonelli and the Gaussian integral) [34]; as a function of the dimension it continues to a meromorphic function on `ℂ`
+whose poles are exactly the points `2ν + 2j`, all simple [35]. The massive tadpole `π^{d/2} Γ(1 - d/2) m^{d-2}` has its
+poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of a hard cutoff by
+`π² m² (γ - 1 + log π)` [36]. The Feynman parametrisation is not covered yet. [TODO]
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -105,6 +112,16 @@ Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is co
 32. Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean - `FieldTheory.gaussianSeries`, `FieldTheory.graphSeries`,
     `FieldTheory.gaussianSeries_eq_graphSeries`, `FieldTheory.quartic_expansion_eq_graphs`
 33. Lightlike/FieldTheory/Legendre/FenchelMoreau.lean - `FieldTheory.fenchelMoreau_euclidean`, `FieldTheory.fenchelBiconj_eq_iff`, `FieldTheory.fenchelBiconj_eq`, `FieldTheory.fenchelBiconj_le`, `FieldTheory.fenchelConj_econvex'`, `FieldTheory.fenchelConj_lowerSemicontinuous'`, `FieldTheory.fenchelConj_half_sq`, `FieldTheory.fenchelBiconj_half_sq`, `FieldTheory.fenchelBiconj_ne_of_not_convex`, `FieldTheory.fenchelBiconj_ne_of_not_lsc`
+
+34. Lightlike/FieldTheory/DimReg/OneLoop.lean - `Lightlike.FieldTheory.DimReg.schwinger_rpow_neg`,
+    `Lightlike.FieldTheory.DimReg.lintegral_oneLoop`, `Lightlike.FieldTheory.DimReg.integral_oneLoop`
+35. Lightlike/FieldTheory/DimReg/Continuation.lean - `Lightlike.FieldTheory.DimReg.dimRegMaster`,
+    `Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster`, `Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster`,
+    `Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster`, `Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster`
+36. Lightlike/FieldTheory/DimReg/Tadpole.lean - `Lightlike.FieldTheory.DimReg.tadpole`,
+    `Lightlike.FieldTheory.DimReg.integral_tadpole_eq`, `Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole`,
+    `Lightlike.FieldTheory.DimReg.analyticAt_tadpole`, `Lightlike.FieldTheory.DimReg.cutoffTadpole_eq`,
+    `Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne`
 
 ## References
 
