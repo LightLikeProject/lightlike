@@ -63,7 +63,7 @@ homeomorphic [56] [21].
 The 3-complexes of the Ponzano–Regge API generate simplicial complexes, and its closed
 combinatorial 3-manifolds are closed combinatorial 3-manifolds in this sense [6]. Pachner's theorem holds for the 3- and 4-complexes given by their top simplices, with their moves, on copies with new vertices [68]. In dimension two, a connected graph with two
 edges at every vertex is reached from the boundary of a triangle by subdividing edges, and so
-generates a PL 1-sphere [54]; this identifies the vertex links of the closed surfaces of
+generates a PL 1-sphere [54], and its vertices can be listed in cyclic order [76]; this identifies the vertex links of the closed surfaces of
 the surface API as PL 1-spheres. The same
 construction applies to the 4-complexes of the four-dimensional API, with closed combinatorial
 4-manifolds defined by their vertex links [7].
@@ -243,6 +243,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 75. Lightlike/PL/LickorishEquiv.lean - `PL.SComplex.LickorishStep`, `PL.SComplex.LickorishEquiv`,
     `PL.SComplex.LickorishEquiv.stellarEquiv`, `PL.SComplex.lickorishEquiv_iff_bistellarEquiv`,
     `PL.SComplex.pachner_lickorish`, `PL.SComplex.lickorishEquiv_iff_plHomeomorphic`
+76. Lightlike/PL/CycleEnum.lean - `PL.CycleGraph.exists_enum`
 
 ## References
 

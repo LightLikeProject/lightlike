@@ -1,0 +1,22 @@
+- id: LL-XXXX-a
+  title: The stellar subdivision of a closed combinatorial 3-manifold at any triangle is reached by forward moves, and at any edge has a common forward descendant with the complex
+  area: PonzanoRegge
+  file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarManifold.lean
+  decls: [Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold, Lightlike.PR.edgeData_of_isCombManifold]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For every closed combinatorial 3-manifold K (IsCombManifold: every vertex link is a combinatorial 2-sphere) and a fresh vertex: at every triangle ABC of K, a 1-4 move and a 2-3 move give the stellar subdivision (ForwardMoves.exists_starAt_triangle_of_isCombManifold); at every edge AB of K, the edge star realises the stellar subdivision and has a common forward descendant with K (commonForward_starAt_edge_of_isCombManifold). These are ForwardMoves.exists_starAt_triangle (LL-0585) and commonForward_starAt_edge (LL-0586) with their hypotheses on the star derived from the manifold condition: the triangle lies in exactly two tetrahedra because every edge of the 2-sphere link of A lies in exactly two triangles (IsSphere2.closed), and the tetrahedra around AB form one cycle (edgeData_of_isCombManifold) because the link of B in the link of A is 2-regular and connected (IsSurfaceSphere.link), hence a cycle (PL.CycleGraph.exists_enum). Non-vacuity: the boundary of the 4-simplex (isCombManifold_bdry4), with both theorems applied to it. Piece p4 of PL7a."
+  since: unreleased
+- id: LL-XXXX-b
+  title: A finite connected 2-regular graph is a cycle, its vertices listed in cyclic order
+  area: PL
+  file: Lightlike/PL/CycleEnum.lean
+  decls: [Lightlike.PL.CycleGraph.exists_enum]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For a cycle graph G (CycleGraph: non-empty, edges of two vertices, every vertex in exactly two edges, connected) there are m and c with c 0, …, c (m + 2) all different, c (m + 3) = c 0, every pair {c i, c (i + 1)} an edge and every edge such a pair; so the graph has at least three vertices. CycleGraph.isSphere1 shows the same graphs are combinatorial 1-spheres without giving the order. Used for the cycle of tetrahedra around an edge of a closed combinatorial 3-manifold (LL-XXXX-a)."
+  since: unreleased
