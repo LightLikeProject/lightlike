@@ -210,7 +210,7 @@ milestones:
       - id: m2
         kind: main
         text: "The surface gravity κ = √(M²−a²)/(2Mr₊) and the horizon angular velocity Ω_H = a/(2Mr₊) of Kerr are computed"
-        decls: [Lightlike.kerrKappa_eq, Lightlike.kerrKappa, Lightlike.kerrOmega, Lightlike.kerr_chi_isKilling, Lightlike.kerr_surfaceGravity]
+        decls: [Lightlike.kerrKappa_eq, Lightlike.kerrKappa, Lightlike.kerrOmega, Lightlike.kerr_chi_isKilling, Lightlike.kerr_surfaceGravity_of_le]
         hint: "kerrKappa and kerrOmega are defined by formula (Δ'(r₊)/(2(r₊²+a²)) and a/(2Mr₊)), not derived from the Killing field."
       - id: p1
         kind: piece
