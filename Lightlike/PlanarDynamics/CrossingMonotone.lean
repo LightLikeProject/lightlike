@@ -965,4 +965,92 @@ theorem crossings_strictMono_or_strictAnti {f : ℝ × ℝ → ℝ × ℝ} {x₀
     have : 0 < d k := by nlinarith
     simp only [d] at this; linarith
 
+/-- **Uniqueness forward in time** for a `C¹` field on the plane: two solutions on `[a, b]` with the same value at `a`
+agree on `[a, b]`. -/
+lemma eqOn_of_eq_left {f : ℝ × ℝ → ℝ × ℝ} (hf : ContDiff ℝ 1 f) {γ η : ℝ → ℝ × ℝ} {a b : ℝ}
+    (hγ : ∀ t ∈ Icc a b, HasDerivAt γ (f (γ t)) t) (hη : ∀ t ∈ Icc a b, HasDerivAt η (f (η t)) t)
+    (ha : γ a = η a) : EqOn γ η (Icc a b) := by
+  rcases lt_or_ge b a with hab | hab
+  · intro t ht; exact absurd (ht.1.trans ht.2) (not_le.2 hab)
+  have hcγ : ContinuousOn γ (Icc a b) := fun t ht => (hγ t ht).continuousAt.continuousWithinAt
+  have hcη : ContinuousOn η (Icc a b) := fun t ht => (hη t ht).continuousAt.continuousWithinAt
+  obtain ⟨R₁, hR₁⟩ := ((isCompact_Icc.image_of_continuousOn hcγ).isBounded).subset_closedBall 0
+  obtain ⟨R₂, hR₂⟩ := ((isCompact_Icc.image_of_continuousOn hcη).isBounded).subset_closedBall 0
+  obtain ⟨g, K, L, hK, -, hgf⟩ := exists_cutoff hf (max R₁ R₂)
+  have hγg : ∀ t ∈ Icc a b, γ t ∈ closedBall (0 : ℝ × ℝ) (max R₁ R₂) := fun t ht =>
+    closedBall_subset_closedBall (le_max_left _ _) (hR₁ ⟨t, ht, rfl⟩)
+  have hηg : ∀ t ∈ Icc a b, η t ∈ closedBall (0 : ℝ × ℝ) (max R₁ R₂) := fun t ht =>
+    closedBall_subset_closedBall (le_max_right _ _) (hR₂ ⟨t, ht, rfl⟩)
+  refine ODE_solution_unique_of_mem_Icc_right (v := fun _ => g) (s := fun _ => univ) (K := K)
+    (fun _ _ => hK.lipschitzOnWith) hcγ (fun t ht => ?_) (fun _ _ => mem_univ _) hcη (fun t ht => ?_)
+    (fun _ _ => mem_univ _) ha
+  · have ht' : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
+    rw [hgf _ (hγg t ht')]; exact (hγ t ht').hasDerivWithinAt
+  · have ht' : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
+    rw [hgf _ (hηg t ht')]; exact (hη t ht').hasDerivWithinAt
+
+/-- **Every orbit crosses a transversal monotonically**: for successive crossing times `u 0 < u 1 < ⋯` of any
+solution with `Σ`, the crossing points are all the same point (a closed orbit, met once per period), or their
+positions `ψ (γ (u k))` on `Σ` are strictly increasing, or strictly decreasing. -/
+theorem crossings_const_or_strictMono_or_strictAnti {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {δ : ℝ}
+    (hf : ContDiff ℝ 1 f) (hx₀ : f x₀ ≠ 0) (hδ : ∀ x ∈ ball x₀ δ, 0 < det2 (transDir f x₀) (f x))
+    {γ : ℝ → ℝ × ℝ} {u : ℕ → ℝ} (hu : StrictMono u) (hγ : ∀ t, u 0 ≤ t → HasDerivAt γ (f (γ t)) t)
+    (hS : ∀ k, γ (u k) ∈ transversal f x₀ δ) (hb : ∀ k, ∀ t ∈ Ioo (u k) (u (k + 1)), γ t ∉ transversal f x₀ δ) :
+    (∀ k, γ (u k) = γ (u 0)) ∨ StrictMono (fun k => psi f x₀ (γ (u k))) ∨
+      StrictAnti (fun k => psi f x₀ (γ (u k))) := by
+  by_cases hne : γ (u 0) = γ (u 1)
+  · left
+    -- if one step repeats the point, the orbit is periodic and the next step repeats it too
+    have step : ∀ k, γ (u k) = γ (u (k + 1)) → γ (u (k + 1)) = γ (u (k + 2)) := by
+      intro k hk
+      set P := u (k + 1) - u k with hPdef
+      have hP : 0 < P := sub_pos.2 (hu (Nat.lt_succ_self k))
+      have hu0k : u 0 ≤ u k := hu.monotone (Nat.zero_le k)
+      have hper : ∀ t, u k ≤ t → γ (t + P) = γ t := by
+        intro t ht
+        refine eqOn_of_eq_left hf (a := u k) (b := t) (γ := fun s => γ (s + P)) (η := γ)
+          (fun s hs => ?_) (fun s hs => hγ s (hu0k.trans hs.1)) ?_ ⟨ht, le_rfl⟩
+        · have := (hγ (s + P) (by linarith [hs.1])).comp_add_const s P
+          simpa using this
+        · show γ (u k + P) = γ (u k)
+          rw [show u k + P = u (k + 1) by simp [P]]; exact hk.symm
+      set c := u (k + 1) + P
+      have hc : γ c = γ (u (k + 1)) := hper _ (hu.monotone (Nat.le_succ k))
+      have hcS : γ c ∈ transversal f x₀ δ := hc ▸ hS (k + 1)
+      have h2 : u (k + 2) = c := by
+        rcases lt_trichotomy (u (k + 2)) c with h | h | h
+        · exfalso
+          have hlt : u (k + 1) < u (k + 2) := hu (Nat.lt_succ_self (k + 1))
+          have hmem : u (k + 2) - P ∈ Ioo (u k) (u (k + 1)) := ⟨by simp only [P] at h ⊢; linarith,
+            by simp only [c] at h; linarith⟩
+          have e : γ (u (k + 2)) = γ (u (k + 2) - P) := by
+            rw [← hper (u (k + 2) - P) hmem.1.le]; congr 1; ring
+          exact hb k _ hmem (e ▸ hS (k + 2))
+        · exact h
+        · exfalso
+          exact hb (k + 1) c ⟨by simp only [c]; linarith, h⟩ hcS
+      rw [h2, hc]
+    have hall : ∀ k, γ (u k) = γ (u (k + 1)) := by
+      intro k
+      induction k with
+      | zero => exact hne
+      | succ k ih => exact step k ih
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [← hall k, ih]
+  · right
+    exact crossings_strictMono_or_strictAnti hf hx₀ hδ hu hγ hS hb hne
+
+/-- **The crossings of every orbit with a transversal form a monotone sequence** on it. -/
+theorem crossings_monotone_or_antitone {f : ℝ × ℝ → ℝ × ℝ} {x₀ : ℝ × ℝ} {δ : ℝ}
+    (hf : ContDiff ℝ 1 f) (hx₀ : f x₀ ≠ 0) (hδ : ∀ x ∈ ball x₀ δ, 0 < det2 (transDir f x₀) (f x))
+    {γ : ℝ → ℝ × ℝ} {u : ℕ → ℝ} (hu : StrictMono u) (hγ : ∀ t, u 0 ≤ t → HasDerivAt γ (f (γ t)) t)
+    (hS : ∀ k, γ (u k) ∈ transversal f x₀ δ) (hb : ∀ k, ∀ t ∈ Ioo (u k) (u (k + 1)), γ t ∉ transversal f x₀ δ) :
+    Monotone (fun k => psi f x₀ (γ (u k))) ∨ Antitone (fun k => psi f x₀ (γ (u k))) := by
+  rcases crossings_const_or_strictMono_or_strictAnti hf hx₀ hδ hu hγ hS hb with h | h | h
+  · left; intro a b _; simp only [h a, h b, le_refl]
+  · exact Or.inl h.monotone
+  · exact Or.inr h.antitone
+
 end Lightlike.PlanarDynamics
