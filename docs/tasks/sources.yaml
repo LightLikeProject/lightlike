@@ -783,6 +783,14 @@ references:
     cite: "Edward Witten, Notes on Some Entanglement Properties of Quantum Field Theory, Rev. Mod. Phys. 90, 45003 (2018)"
     title: "Notes on Some Entanglement Properties of Quantum Field Theory"
     arxiv: "1803.04993"
+  tubaro-zanella-2025:
+    cite: "L. Tubaro and M. Zanella, An introduction to Malliavin calculus, lecture notes, arXiv:2502.07941 (2025)"
+    title: "An introduction to Malliavin calculus"
+    arxiv: "2502.07941"
+  polyak-2004:
+    cite: "M. Polyak, Feynman diagrams for pedestrians and mathematicians, arXiv:math/0406251 (2004)"
+    title: "Feynman diagrams for pedestrians and mathematicians"
+    arxiv: "math/0406251"
   borinsky-2018:
     cite: "Michael Borinsky, Graphs in perturbation theory: Algebraic structure and asymptotics, Humboldt-Universität zu Berlin, Mathematisch-Naturwissenschaftliche Fakultät, 2018"
     title: "Graphs in perturbation theory: Algebraic structure and asymptotics"
@@ -791,6 +799,10 @@ references:
     cite: "Alain Connes and Dirk Kreimer, Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem, Commun.Math.Phys. 210 (2000) 249-273"
     title: "Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem"
     arxiv: "hep-th/9912092"
+  connes-kreimer-1998:
+    cite: "A. Connes and D. Kreimer, Hopf algebras, renormalization and noncommutative geometry, Commun. Math. Phys. 199 (1998) 203-242, arXiv:hep-th/9808042"
+    title: "Hopf algebras, renormalization and noncommutative geometry"
+    arxiv: "hep-th/9808042"
   kreimer-1998:
     cite: "Dirk Kreimer, On the Hopf algebra structure of perturbative quantum field theories, Adv.Theor.Math.Phys.2:303-334,1998"
     title: "On the Hopf algebra structure of perturbative quantum field theories"
@@ -803,6 +815,18 @@ references:
     cite: "Bertrand Delamotte, An Introduction to the Nonperturbative Renormalization Group, arXiv:cond-mat/0702365 (2007)"
     title: "An Introduction to the Nonperturbative Renormalization Group"
     arxiv: "cond-mat/0702365"
+  hohenberg-krekhov-2015:
+    cite: "P. C. Hohenberg and A. P. Krekhov, An introduction to the Ginzburg-Landau theory of phase transitions and nonequilibrium patterns, Phys. Rep. 572 (2015) 1-42, arXiv:1410.7285"
+    title: "An introduction to the Ginzburg-Landau theory of phase transitions and nonequilibrium patterns"
+    arxiv: "1410.7285"
+  levy-2026:
+    cite: "J. Levy, From Qubit to Qubit: A Graduate Course in Quantum Mechanics, arXiv:2605.01585 (2026)"
+    title: "From Qubit to Qubit: A Graduate Course in Quantum Mechanics"
+    arxiv: "2605.01585"
+  clason-2017:
+    cite: "C. Clason, Nonsmooth Analysis and Optimization, lecture notes, arXiv:1708.04180"
+    title: "Nonsmooth Analysis and Optimization"
+    arxiv: "1708.04180"
   ginsparg-1988:
     cite: "Paul Ginsparg, Applied Conformal Field Theory, Fields, Strings and Critical Phenomena, (Les Houches, Session XLIX, 1988) ed. by E. Brézin and J. Zinn Justin, 1989"
     title: "Applied Conformal Field Theory"
@@ -1003,6 +1027,10 @@ references:
     cite: "P. Di Francesco, P. Mathieu and D. Sénéchal, Conformal Field Theory, Graduate Texts in Contemporary Physics, Springer (1997)"
     title: "Conformal Field Theory"
     doi: 10.1007/978-1-4612-2256-9
+  rosellen-2006:
+    cite: "M. Rosellen, A Course in Vertex Algebra, arXiv:math/0607270 (2006)"
+    title: "A Course in Vertex Algebra"
+    arxiv: math/0607270
   schottenloher-2008:
     cite: "M. Schottenloher, A Mathematical Introduction to Conformal Field Theory, 2nd ed., Lecture Notes in Physics 759, Springer (2008)"
     title: "A Mathematical Introduction to Conformal Field Theory"
@@ -1109,6 +1137,17 @@ references:
     cite: "W. Huang, R. Wang, Y. Wu, D. Meng, Exact Endpoint Asymptotics and Almost-Sure Limits for Uniform Empirical Measures in Two Dimensions (2026), arXiv:2610.21070"
     title: "Exact Endpoint Asymptotics and Almost-Sure Limits for Uniform Empirical Measures in Two Dimensions"
     arxiv: "2610.21070"
+  teschl-2012:
+    cite: "G. Teschl, Ordinary Differential Equations and Dynamical Systems, Graduate Studies in Mathematics 140, American Mathematical Society (2012)"
+    title: "Ordinary Differential Equations and Dynamical Systems"
+    isbn: "9780821883280"
+    fulltext: https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf
+    edition: "the author's preliminary online version of GSM 140 (AMS 2012); its page numbers are not the printed ones"
+    sha256: 362433156525216abf596c17ce843204510e96d57afa4284a37c7aa5a9ffc36e
+  berglund-2001:
+    cite: "N. Berglund, Geometrical Theory of Dynamical Systems, lecture notes, ETH Zürich (2001), arXiv:math/0111177"
+    title: "Geometrical Theory of Dynamical Systems"
+    arxiv: math/0111177
   teschl-2009:
     cite: "G. Teschl, Mathematical Methods in Quantum Mechanics, With Applications to Schrödinger Operators, Graduate Studies in Mathematics 99, American Mathematical Society (2009)"
     title: "Mathematical Methods in Quantum Mechanics"
@@ -1229,7 +1268,8 @@ milestones:
   FT6:
     class: sourced
     refs:
-      - {ref: delamotte-2007, location: "eq. (2.29)", check: "Legendre"}
+      - {ref: clason-2017, location: "Theorem 5.1", check: "Fenchel"}
+      - {ref: delamotte-2007, location: "eq. (2.24)", check: "Legendre"}
   PG8:
     class: sourced
     refs:
@@ -1490,6 +1530,7 @@ milestones:
     class: sourced
     refs:
       - {ref: holst-1996, location: "Abstract", check: "Barbero"}
+      - {ref: holst-1996, location: "eq. (3)", check: "first order"}
       - {ref: barbero-1995, location: "Abstract", check: "real"}
   CA1:
     class: sourced
@@ -1869,6 +1910,7 @@ milestones:
     refs:
       - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
       - {ref: kreimer-1998, location: "Abstract", check: "Hopf algebra"}
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
   FT3:
     class: sourced
     refs:
@@ -1877,6 +1919,10 @@ milestones:
     class: sourced
     refs:
       - {ref: delamotte-2007, location: "§2.5.3", check: "critical exponents"}
+      - {ref: hohenberg-krekhov-2015, location: "eq. (5.50)", check: "Wilson-Fisher"}
+      # levy-2026: a secondary cross-check for the explicit one-loop ν = 1/2 + ε/12 only; it states
+      # the one-loop coefficient without proof (eqs. (12.94)-(12.97)).
+      - {ref: levy-2026, location: "eq. (12.97)", check: "Wilson-Fisher"}
   FT5:
     class: sourced
     refs:
@@ -1887,6 +1933,10 @@ milestones:
     refs:
       - {ref: schottenloher-2008, location: "Chapter: The Virasoro Algebra|10.1007/978-3-540-68628-6_5"}
       - {ref: ginsparg-1988, location: "§4.2", check: "Kac determinant"}
+      - {ref: ginsparg-1988, location: "eq. (3.8a)"}
+      - {ref: ginsparg-1988, location: "eq. (4.4a)"}
+      - {ref: ginsparg-1988, location: "eq. (4.4b)"}
+      - {ref: rosellen-2006, location: "§2.1.5, Lemma and Proposition"}
   CF2:
     class: sourced
     refs:
@@ -1900,6 +1950,8 @@ milestones:
     class: sourced
     refs:
       - {ref: dms-1997, location: "Chapter: Modular Invariance|10.1007/978-1-4612-2256-9_10"}
+      - {ref: ginsparg-1988, location: "eq. (7.33)"}
+      - {ref: ginsparg-1988, location: "eq. (8.7)"}
   CF5:
     class: sourced
     refs:
@@ -2125,6 +2177,8 @@ milestones:
     class: sourced
     refs:
       - {ref: perko-2001, location: "Chapter: Linear Systems in R^n|10.1007/978-1-4613-0003-8_1"}
+      - {ref: teschl-2012, location: "Theorem 6.10", check: "linearization"}
+      - {ref: berglund-2001, location: "Corollary 2.2.11", check: "unstable"}
   DS2:
     class: sourced
     refs:
