@@ -9237,3 +9237,97 @@
   review: kernel-checked
   note: "The trust checks of the DS1 milestone, each through the main theorems. On ℝ: ẋ = −x is exponentially and asymptotically stable (neg_isAsymptoticallyStable, by isExponentiallyStable_of_re_neg) and ẋ = x is not Lyapunov stable (id_not_isLyapunovStable, by not_isLyapunovStable_of_re_pos). The centre ẋ = (−y, x) has the eigenvalue i of real part 0, so the hypothesis of the stability theorem fails (centre_not_re_neg), and no eigenvalue has positive real part, so that of the instability theorem fails too (centre_not_re_pos). The Jordan block A with rows (−1, 100) and (0, −1) has a symmetric part that is not negative definite (vᵀAv = 98 for v = (1, 1), jordan_symm_not_negDef), yet ẋ = Ax is exponentially and asymptotically stable (jordan_isAsymptoticallyStable), since −1 is its only eigenvalue."
   since: unreleased
+- id: LL-0723
+  title: "Poisson point processes with an arbitrary intensity measure"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Basic.lean
+  decls: [Lightlike.Probability.IsPoissonProcess]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "IsPoissonProcess P N λ: N : Ω → Measure α is measurable, N ω B ∈ ℕ ∪ {∞} for measurable B, N(B) has the law Po(λ(B)) whenever λ(B) < ∞, and for every k and pairwise disjoint measurable B₁, …, B_k the counts N(B₁), …, N(B_k) are independent (Last–Penrose, Definition 3.1). The clause of the source that N(B) = ∞ almost surely when λ(B) = ∞ is not part of the definition. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0724
+  title: "The counts of a Poisson number of independent points on finitely many disjoint sets are independent"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/FiniteIndependence.lean
+  decls: [Lightlike.Probability.integral_poissonProcess_exp_sum, Lightlike.Probability.iIndepFun_poissonProcess_ptCount]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For the finite-intensity process poissonProcess r ν (a Po(r) number of i.i.d. points with law ν) and pairwise disjoint measurable B₁, …, B_k, E exp(i ∑ tᵢ N(Bᵢ)) = exp(∑ r ν(Bᵢ)(e^{itᵢ} − 1)) (integral_poissonProcess_exp_sum), so the counts are independent (iIndepFun_poissonProcess_ptCount, by Mathlib iIndepFun_iff_charFun_pi). This extends the two-set result indepFun_poissonProcess_ptCount. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0725
+  title: "Poisson processes exist for every σ-finite intensity, and more generally for every s-finite intensity"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Existence.lean
+  decls: [Lightlike.Probability.exists_isPoissonProcess, Lightlike.Probability.exists_isPoissonProcess_of_sFinite, Lightlike.Probability.map_superN_apply, Lightlike.Probability.iIndepFun_superN]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For every s-finite measure λ on a measurable space α there are a probability space and a Poisson process with intensity λ on it (exists_isPoissonProcess_of_sFinite, Last–Penrose, Theorem 3.6), hence for every σ-finite λ (exists_isPoissonProcess, the RN1 main statement). The process is the superposition of independent finite-intensity processes of the pieces λⱼ of λ = ∑ⱼ λⱼ (Mathlib sfiniteSeq): N(B) is the sum of independent Po(λⱼ(B)) counts, with law Po(λ(B)) when λ(B) < ∞ (map_superN_apply), and the counts on disjoint sets are independent (iIndepFun_superN). The empty space is included. As in IsPoissonProcess, N(B) = ∞ a.s. for λ(B) = ∞ is not shown. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0726
+  title: "The law of a random measure is determined by its disjoint counts, so a Poisson process of finite intensity has a unique law"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Uniqueness.lean
+  decls: [Lightlike.Probability.ext_of_map_disjoint, Lightlike.Probability.IsPoissonProcess.map_counts, Lightlike.Probability.IsPoissonProcess.map_eq]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "Two probability measures on Measure α (Giry σ-algebra) that give every vector (m(D₁), …, m(D_k)) for pairwise disjoint measurable Dᵢ the same law are equal (ext_of_map_disjoint: cylinder sets form a generating π-system, and values on arbitrary sets are sums over the 2^k atoms). The joint law of disjoint counts of a Poisson process is the product of Poisson laws (IsPoissonProcess.map_counts), so two Poisson processes with the same finite intensity have the same law (IsPoissonProcess.map_eq; Last–Penrose, Proposition 3.2, for finite λ). The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0727
+  title: "Given its number of points in a set of finite positive intensity, a Poisson process restricted to that set is a sample of independent points"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Conditioning.lean
+  decls: [Lightlike.Probability.IsPoissonProcess.cond_restrict, Lightlike.Probability.IsPoissonProcess.restrict, Lightlike.Probability.isPoissonProcess_configMeasure]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For a Poisson process N with intensity λ (any measure) and a measurable B with 0 < λ(B) < ∞, the law of N|_B under P[· | N(B) = n] is the law of ∑_{i<n} δ_{Xᵢ} for X₁, …, Xₙ independent with law λ[|B] = λ(· ∩ B)/λ(B) (IsPoissonProcess.cond_restrict; Last–Penrose, Proposition 3.8, applied to the restriction). The proof: N|_B is a Poisson process with intensity λ|_B (IsPoissonProcess.restrict), and so is the counting measure of the finite process poissonProcess λ(B) λ[|B] (isPoissonProcess_configMeasure); uniqueness and cond_poissonProcess_count conclude. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0728
+  title: "The count of a set of finite intensity has mean and variance equal to the intensity"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Moments.lean
+  decls: [Lightlike.Probability.IsPoissonProcess.integral_count, Lightlike.Probability.IsPoissonProcess.variance_count, Lightlike.Probability.variance_poissonMeasure]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "For a Poisson process N with intensity λ and a measurable B with λ(B) < ∞: E N(B) = λ(B) (IsPoissonProcess.integral_count) and Var N(B) = λ(B) (IsPoissonProcess.variance_count), with the real-valued count (N ω B).toReal; Var Po(r) = r (variance_poissonMeasure). The RN1 trust check t1. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  since: unreleased
+- id: LL-0729
+  title: "Non-vacuity: a Poisson process with Lebesgue intensity on the line, with its count and conditioning on the unit interval"
+  area: Probability
+  file: Lightlike/Probability/PoissonProcess/Tests.lean
+  decls: [Lightlike.Probability.lebesgue_count_unit, Lightlike.Probability.lebesgue_cond_unit]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
+  review: kernel-checked
+  note: "Lebesgue measure on ℝ is σ-finite and infinite; the existence theorem gives a Poisson process with this intensity, whose count of [0, 1] has mean and variance 1 (lebesgue_count_unit), and for which, given N([0, 1]) = n, the points in [0, 1] are n independent uniform points (lebesgue_cond_unit). The hypotheses of the main theorems are therefore satisfiable."
+  since: unreleased
