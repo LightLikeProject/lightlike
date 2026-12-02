@@ -343,6 +343,8 @@ import Lightlike.Dirac.SpinPrincipalEquiv
 import Lightlike.Dirac.SpinLiftSmooth
 import Lightlike.Dirac.SpinorBundle
 import Lightlike.Dirac.SpinorLichnerowicz
+import Lightlike.Errata.AdamoSpinors
+import Lightlike.Errata.DerezinskiZeroSpace
 import Lightlike.FourD.Boundary
 import Lightlike.FourD.Complex
 import Lightlike.FourD.Orientation
@@ -2451,6 +2453,12 @@ import Lightlike.TuraevViro.CraneYetterVertexFour
 import Lightlike.TuraevViro.CraneYetterVertexFourModel
 import Lightlike.TuraevViro.CraneYetterSphereFour
 import Lightlike.TuraevViro.CraneYetterWeightFour
+import Lightlike.TuraevViro.CraneYetterWeightFourGlobal
+import Lightlike.TuraevViro.CraneYetterZetaVec
+import Lightlike.TuraevViro.CraneYetterSphereFourCoord
+import Lightlike.TuraevViro.CraneYetterSphereFourCheck
+import Lightlike.TuraevViro.CraneYetterFourLow
+import Lightlike.TuraevViro.CraneYetterSphereFourSum
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
@@ -2476,6 +2484,7 @@ import Lightlike.TuraevViro.Star33Cut1Root
 import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.Star33GlueRoot
 import Lightlike.TuraevViro.Star33GlueSchur
+import Lightlike.TuraevViro.Star33InvertedCut
 import Lightlike.TuraevViro.OutOfLevelCut
 import Lightlike.TuraevViro.CraneYetterNet15jOutOfLevel
 import Lightlike.TuraevViro.CraneYetterNet15jPeel

@@ -1,0 +1,33 @@
+# Statement card: plane trees, their generating function singularity, and γ = 1/2 for branched polymers (RN3)
+
+| | |
+|---|---|
+| Result | partly on `main`: `catalan_isEquivalent`; the milestone RN3 (v2.0), whose checklist is to be written. Elsewhere (cite only): Tau Ceti `IsGaltonWatson`, `extinctionProb_eq_one_iff` |
+| Source | S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and condensation*, arXiv:1112.0510 (cited at the Abstract), Theorem 17.11 |
+| Card written | 2 Dec 2026, from the arXiv PDF (text extracted; Theorem 17.11 read) |
+
+## 1. The source, word for word
+
+Theorem 17.11: "Let w = (w_k), τ and σ² be as in Theorem 7.1, and let d := span(w). If ν ⩾ 1 and σ² < ∞, then, for
+n ≡ 1 (mod d), Z_n ∼ d · c(Φ, τ) · Φ(τ)ⁿ τ^{1−n} n^{−3/2}". The text extraction shows Φ(τ)ⁿ τ^{1−n} n^{−3/2} and a
+square-root prefactor; the prefactor c(Φ, τ) is to be read on the rendered page when the statement is written. The text before it: "in the critical case this probability
+decreases as n^{−3/2} provided σ² < ∞".
+
+## 2. The intended Lean statements
+
+- m1: the generating function T(z) of plane trees (T = z/(1 − T), so T(z) = (1 − √(1 − 4z))/2) has its dominant
+  singularity at z = 1/4, of square-root type, and the number of plane trees with n edges is the Catalan number,
+  ∼ 4ⁿ n^{−3/2}/√π.
+- m2: for a simply generated family with a weight sequence of the stated type (ν ≥ 1, σ² < ∞), Z_n ∼ C μⁿ n^{−3/2},
+  so the string susceptibility exponent is γ = 1/2, in the convention Z_n ∼ C μⁿ n^{γ−2} (rooted).
+- t2: a subcritical Galton–Watson tree is finite almost surely (Tau Ceti has `extinctionProb_eq_one_iff`).
+
+## 3. Differences
+
+"Exponent γ = 1/2" is the physicists' string susceptibility. It equals the n^{−3/2} law only in the rooted
+convention Z_n ∼ μⁿ n^{γ−2}; the statement must fix the convention. This is ASSUMPTION about the milestone's intent,
+and the review item checks it.
+
+## 4. Conjecture check
+
+Not a conjecture: Janson, Theorem 17.11, read (Otter; Meir–Moon; Kolchin; Drmota).

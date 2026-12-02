@@ -668,8 +668,7 @@ milestones:
       - id: m2
         kind: main
         text: "The Plancherel formula for L2(SL(2,R)): principal series with density rho tanh(pi rho), discrete series, all K-types"
-        decls: []
-        hint: "Only the spherical (K-biinvariant) part is on main: Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph. Missing: non-spherical K-types, discrete-series weights (n - 1/2), the statement tying the abstract decomposition of L2(SL(2,R)) to the density."
+        decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_tie, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie_kitaev, Lightlike.Lorentz.SL2ROddPlancherel.planT_bijective, Lightlike.Lorentz.SL2ROddPlancherel.norm_sq_planT, Lightlike.Lorentz.SL2ROddPlancherel.planT_onto, Lightlike.Lorentz.SL2ROddPlancherel.planT_regRep, Lightlike.Lorentz.SL2ROddPlancherel.planT_regRepR]
       - id: m3
         kind: main
         text: "The principal series (even and odd) and the discrete series of SL(2,R) are irreducible; the statement excludes only the known reducible point, the odd principal series at rho = 0"
@@ -2308,7 +2307,7 @@ milestones:
         kind: review
         text: "The hypotheses and the mode of convergence match Anderson–Guionnet–Zeitouni, §2.1 (Theorem 2.1.1, Lemmas 2.1.6 and 2.1.7)"
         review_evidence: null
-        hint: "Book not read for the checklist (the authors' PDF was unreachable); comparison pending"
+        hint: "Read for the statement card (docs/cards/wigner-moments.md): the authors' PDF, (2.1.1)-(2.1.2), Theorem 2.1.1 and Lemma 2.1.6 (expected moments) match the done-when"
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
