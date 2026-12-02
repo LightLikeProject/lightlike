@@ -38,6 +38,8 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 
 One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class [33].
 
+Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling [34].
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -106,6 +108,7 @@ One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and 
 32. Lightlike/FieldTheory/Gaussian/FeynmanSeries.lean - `FieldTheory.gaussianSeries`, `FieldTheory.graphSeries`,
     `FieldTheory.gaussianSeries_eq_graphSeries`, `FieldTheory.quartic_expansion_eq_graphs`
 33. Lightlike/FieldTheory/ZeroDim/OnePI.lean - `FieldTheory.GraphAlg.IsOnePI`, `FieldTheory.GraphAlg.cutEdge`, `FieldTheory.GraphAlg.cutEdge_smul`, `FieldTheory.GraphAlg.isOnePI_smul`, `FieldTheory.GraphAlg.melon_isOnePI`, `FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI`
+34. Lightlike/FieldTheory/ZeroDim/LegSource.lean - `FieldTheory.GraphAlg.legSourceEquiv`, `FieldTheory.GraphAlg.attach`, `FieldTheory.GraphAlg.detach`, `FieldTheory.GraphAlg.detach_attach`, `FieldTheory.GraphAlg.attach_detach`, `FieldTheory.GraphAlg.attach_relabel`
 
 ## References
 

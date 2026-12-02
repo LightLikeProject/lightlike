@@ -1,0 +1,11 @@
+- id: LL-XXXX-b
+  title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/ZeroDim/LegSource.lean
+  decls: [Lightlike.FieldTheory.GraphAlg.legSourceEquiv, Lightlike.FieldTheory.GraphAlg.attach, Lightlike.FieldTheory.GraphAlg.detach, Lightlike.FieldTheory.GraphAlg.detach_attach, Lightlike.FieldTheory.GraphAlg.attach_detach, Lightlike.FieldTheory.GraphAlg.attach_relabel]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. Comparison with the source at a cited location pending."
+  since: unreleased
