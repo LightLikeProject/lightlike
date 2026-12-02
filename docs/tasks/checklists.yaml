@@ -2002,32 +2002,32 @@ milestones:
       - id: p1
         kind: piece
         text: "The Witt algebra (basis L_n, n ∈ ℤ, [L_m, L_n] = (m − n) L_{m+n}) and the Virasoro algebra as its central extension by the 2-cocycle (c/12)(m³ − m) δ_{m+n,0} are defined"
-        decls: []
+        decls: [Lightlike.CFT.witt, Lightlike.CFT.lie_wittL, Lightlike.CFT.virasoroCocycle, Lightlike.CFT.virasoro, Lightlike.CFT.lie_virL]
         hint: "Mathlib Mathlib/Algebra/Lie/Extension.lean: LieAlgebra.Extension, LieAlgebra.ofTwoCocycle. Elsewhere (cite, not importable): Kytölä, Virasoro algebra and Sugawara constructions formally in Lean, arXiv:2510.21741"
       - id: m1
         kind: main
         text: "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary"
-        decls: []
+        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex]
         hint: "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"
       - id: p2
         kind: piece
         text: "The Verma module M(c, h) of the Virasoro algebra and its Shapovalov (Gram) form on each level are defined"
-        decls: []
+        decls: [Lightlike.CFT.verma, Lightlike.CFT.vermaShap, Lightlike.CFT.vermaShap_isContravariant]
         hint: "Tau Ceti Algebra/Lie/KacMoody/Verma.lean and HighestWeight/Verma.lean are Verma modules of Kac–Moody algebras, not of Virasoro (cite)"
       - id: m2
         kind: main
         text: "The Kac determinant at levels 1 and 2: the Gram matrix of M(c, h) at level 1 has determinant 2h, and at level 2 has determinant 2h(16h² + 2(c − 5)h + c)"
-        decls: []
+        decls: [Lightlike.CFT.verma_gram_level_one, Lightlike.CFT.verma_det_gram_level_two]
         hint: "Ginsparg, arXiv:hep-th/9108028, §4.2, eq. (4.4b), with the level-2 Gram matrix [[4h + c/2, 6h], [6h, 4h(1 + 2h)]] (read)"
       - id: t1
         kind: trust
         text: "At c = 1/2 the level-2 Gram determinant vanishes exactly at h = 0, h = 1/16 and h = 1/2"
-        decls: []
+        decls: [Lightlike.CFT.verma_det_gram_level_two_ising]
         hint: "16h² − 9h + 1/2 = 16(h − 1/16)(h − 1/2): the Ising values (known special case)"
       - id: t2
         kind: trust
         text: "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension"
-        decls: []
+        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂]
         hint: "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"
       - id: r1
         kind: review
@@ -2043,22 +2043,22 @@ milestones:
       - id: p1
         kind: piece
         text: "For a finite graph with edge set E and vertex set V, the gauge average P = ∫_{SU(2)^V} gauge(g) dg is the orthogonal projection of L²(SU(2)^E) onto the gauge-invariant functions"
-        decls: []
+        decls: [Lightlike.Canonical.SpinNetworkBasis.gaugeAvg, Lightlike.Canonical.SpinNetworkBasis.gaugeAvg_eq_starProjection]
         hint: "Here: Lightlike/Canonical/SpinNetworkBasis/ (gauge, gaugeInv, Wn, gauge_mem_Wn). Tau Ceti RepresentationTheory/Compact/Invariants.lean (haarAverageMap; cite)"
       - id: m1
         kind: main
         text: "For every finite graph, the gauge-invariant functions in L²(SU(2)^E) are the closed span of the spin-network functions (colourings of the edges by spins and invariant vectors at the vertices)"
-        decls: []
+        decls: [Lightlike.Canonical.SpinNetworkBasis.spinNetwork, Lightlike.Canonical.SpinNetworkBasis.spinNetwork_mem_gaugeInv, Lightlike.Canonical.SpinNetworkBasis.gaugeInv_eq_closure_spinNetwork]
         hint: "Baez, arXiv:gr-qc/9411007, Lemma 3 (read): L²(A/G) ≅ ⊕_ρ ⊗_v Inv(v, ρ), spanned by spin network states. Peter–Weyl on main: LL-0284 (Lightlike/HarmonicAnalysis/), and phiHilbertBasis (Canonical/SpinNetworkBasis/)"
       - id: t1
         kind: trust
         text: "On the theta graph (two vertices, three edges), the invariant space at each vertex for spins (j₁, j₂, j₃) has dimension 1 when the triple is admissible and 0 otherwise"
-        decls: []
+        decls: [Lightlike.Canonical.SpinNetworkBasis.finrank_vertexIntSpace_theta]
         hint: "Tau Ceti RepresentationTheory/Compact/Intertwiner/Dimension.lean (cite); Clebsch–Gordan"
       - id: t2
         kind: trust
         text: "A non-invariant function (one edge, the spin-1/2 matrix element of the edge holonomy) is shown not to be in the span"
-        decls: []
+        decls: [Lightlike.Canonical.SpinNetworkBasis.halfElement_not_mem_closure_spinNetwork]
         hint: "Its gauge average is 0"
       - id: r1
         kind: review
@@ -2138,22 +2138,22 @@ milestones:
       - id: m1
         kind: main
         text: "For ν > 0, q ∈ ℝ^d and M > |q|², the Euclidean one-loop integral ∫ d^d k (k² + 2k·q + M)^{−ν} equals π^{d/2} Γ(ν − d/2)/Γ(ν) · (M − |q|²)^{d/2 − ν} for every integer dimension 0 < d < 2ν"
-        decls: []
+        decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop]
         hint: "Weinzierl, arXiv:hep-ph/0604068, §2.2, (2.13)–(2.17) (read); the shift k ↦ k − q and the radial integral (MeasureTheory.integral_fun_norm_addHaar) reduce it to the Beta integral"
       - id: m2
         kind: main
         text: "The right-hand side, as a function of the dimension d, extends to a meromorphic function on ℂ whose poles are exactly the points d = 2ν + 2j, j ∈ ℕ, all simple"
-        decls: []
+        decls: [Lightlike.FieldTheory.DimReg.dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster, Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster]
         hint: "Mathlib Meromorphic.Gamma (Mathlib/Analysis/Meromorphic/Complex.lean), differentiableAt_Gamma; Tau Ceti Analysis/SpecialFunctions/Gamma/Residue.lean (cite). Weinzierl §2.4.5 (read): Γ and B continue the results in D"
       - id: t1
         kind: trust
         text: "The massive tadpole (ν = 1, q = 0, M = m²) is π^{d/2} Γ(1 − d/2) m^{d−2}, with simple poles at d = 2, 4, 6, …"
-        decls: []
+        decls: [Lightlike.FieldTheory.DimReg.integral_tadpole_eq, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole, Lightlike.FieldTheory.DimReg.analyticAt_tadpole]
         hint: "The special case of m1 and m2"
       - id: t2
         kind: trust
         text: "A hard-cutoff scheme (|k| ≤ Λ) gives a different finite part of the tadpole at d = 4 than the dimensionally regularised value"
-        decls: []
+        decls: [Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne]
         hint: "Compare the Λ-expansion of the cutoff integral with the Laurent expansion of t1 at d = 4 − 2ε"
       - id: r1
         kind: review
@@ -2209,22 +2209,22 @@ milestones:
       - id: m1
         kind: main
         text: "For every σ-finite measure λ on a measurable space there is a Poisson point process with intensity λ: a random counting measure N with N(B) Poisson of mean λ(B) for every B with λ(B) < ∞, and N(B₁), …, N(B_k) independent for pairwise disjoint B₁, …, B_k"
-        decls: []
+        decls: [Lightlike.Probability.exists_isPoissonProcess]
         hint: "Last–Penrose, Lectures on the Poisson Process, Definition 3.1 and Theorem 3.6 (read in the authors' preliminary edition; stated there for s-finite λ, which is more general: prove the s-finite version and derive this item). On main, finite intensity: Lightlike/CausalSets/PoissonProcessCounts/ (cond_poissonProcess_count, indepFun_poissonProcess_ptCount). Tau Ceti Probability/PointProcess/Poisson/Construction.lean (isPoissonRandomMeasure_poissonLaw, σ-finite; cite)"
       - id: m2
         kind: main
         text: "Conditioning on the count: for 0 < λ(B) < ∞, given N(B) = n, the restriction of N to B has the law of n independent points with distribution λ(· ∩ B)/λ(B)"
-        decls: []
+        decls: [Lightlike.Probability.IsPoissonProcess.cond_restrict]
         hint: "Last–Penrose, Proposition 3.8 (read), applied to the restriction of N to B. On main for finite intensity: cond_poissonProcess_count (CausalSets/PoissonProcessCounts/Conditioning.lean)"
       - id: t1
         kind: trust
         text: "For λ(B) < ∞, E N(B) = Var N(B) = λ(B)"
-        decls: []
+        decls: [Lightlike.Probability.IsPoissonProcess.integral_count, Lightlike.Probability.IsPoissonProcess.variance_count]
         hint: "On main for finite intensity: variance_poissonProcess_ptCount (Conditioning.lean)"
       - id: t2
         kind: trust
         text: "A binomial process (a fixed number of independent points) is shown to have dependent counts on disjoint sets of positive measure"
-        decls: []
+        decls: [Lightlike.Probability.not_indepFun_binomialMeasure]
         hint: "On main: not_indepCount_sample (CausalSets/PoissonProcessCounts/Binomial.lean)"
       - id: r1
         kind: review
@@ -2386,37 +2386,37 @@ milestones:
       - id: p1
         kind: piece
         text: "Lyapunov stability, asymptotic stability and exponential stability of an equilibrium of ẋ = f(x), for f of class C¹ on a finite-dimensional real space, are defined"
-        decls: []
+        decls: [Lightlike.ODE.IsLyapunovStable, Lightlike.ODE.IsAsymptoticallyStable, Lightlike.ODE.IsExponentiallyStable]
         hint: "Mathlib Mathlib/Analysis/ODE/PicardLindelof.lean (IsPicardLindelof), Mathlib/Analysis/ODE/Basic.lean (IsIntegralCurve); no stability predicate in Mathlib"
       - id: p2
         kind: piece
         text: "For every real square matrix A whose eigenvalues all have negative real part, ‖e^{tA}‖ ≤ C e^{−αt} for some C, α > 0 and all t ≥ 0, with no symmetry assumption on A"
-        decls: []
+        decls: [Lightlike.ODE.norm_exp_le_of_re_neg]
         hint: "Tau Ceti Analysis/ODE/ExponentialDichotomy/Hyperbolic.lean, exists_norm_exp_smul_le_of_aeval_eq_zero, line 219 (cite)"
       - id: m1
         kind: main
         text: "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate"
-        decls: []
+        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg]
         hint: "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"
       - id: m2
         kind: main
         text: "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable"
-        decls: []
+        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos]
         hint: "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"
       - id: t1
         kind: trust
         text: "ẋ = −x is asymptotically stable and ẋ = x is unstable"
-        decls: []
+        decls: [Lightlike.ODE.neg_isAsymptoticallyStable, Lightlike.ODE.id_not_isLyapunovStable]
         hint: "The milestone's trust check"
       - id: t2
         kind: trust
         text: "The centre ẋ = (−y, x) has purely imaginary eigenvalues, so neither m1 nor m2 applies to it"
-        decls: []
+        decls: [Lightlike.ODE.centre_not_re_neg, Lightlike.ODE.centre_not_re_pos]
         hint: "The milestone's trust check (outside both hypotheses)"
       - id: t3
         kind: trust
         text: "The non-normal Jordan-block example ẋ = Ax, A = [[−1, 100], [0, −1]], is asymptotically stable although its symmetric part is not negative definite"
-        decls: []
+        decls: [Lightlike.ODE.jordan_symm_not_negDef, Lightlike.ODE.jordan_isAsymptoticallyStable]
         hint: "The milestone's trust check for the non-symmetric case"
       - id: r1
         kind: review
@@ -2442,29 +2442,29 @@ milestones:
       - id: p1
         kind: piece
         text: "The Heisenberg mode algebra [a_m, a_n] = m δ_{m+n,0} and its Fock module are defined, with normal ordering of bilinears in the modes"
-        decls: []
+        decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord]
         hint: "Tau Ceti TauCeti/Algebra/Lie/Heisenberg/Fock.lean (HeisenbergFockSpace.modeOperator_commutator, 483 lines) and Current/NormalOrder.lean (497 lines); Mathlib LieAlgebra.ofTwoCocycle for the central extension"
       - id: p2
         kind: piece
         text: "The bc system (anticommuting modes) and the βγ system (commuting modes) of weight λ are defined, with their normal-ordered stress tensors L_n"
-        decls: []
+        decls: [Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcL, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgL]
         hint: "Absent in Mathlib, Physlib and Tau Ceti; LeanVOA (github.com/Fedor-Popov/Lean_VOA) has the βγ system as a vertex superalgebra (not checked in its code)"
       - id: m1
         kind: main
         text: "The normal-ordered L_n of the free boson satisfy the Virasoro relations with central charge c = 1"
-        decls: []
+        decls: [Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_comm]
       - id: m2
         kind: main
         text: "The L_n of the bc system satisfy the Virasoro relations with c = −2(6λ² − 6λ + 1), and those of the βγ system with c = +2(6λ² − 6λ + 1)"
-        decls: []
+        decls: [Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bgL_isVirasoroRel]
       - id: t1
         kind: trust
         text: "The bc system at λ = 2 has c = −26 and the βγ system at λ = 3/2 has c = 11, so 26 free bosons cancel the first and 10 bosons with 10 free fermions the sum of both"
-        decls: []
+        decls: [Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_two_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
       - id: t2
         kind: trust
         text: "A shifted normal-ordering constant in L_0 changes the central term of [L_m, L_n], so the stated c is not obtained"
-        decls: []
+        decls: [Lightlike.CFT.bosonLShift_not_virasoro]
       - id: r1
         kind: review
         text: "The central charges and their sign conventions match Di Francesco–Mathieu–Sénéchal, chapter 'The Operator Formalism', at the equations used"
@@ -2518,7 +2518,7 @@ milestones:
       - id: m1
         kind: main
         text: "The partition function of the compact boson of radius R, with the momentum and winding sum, is invariant under τ ↦ τ + 1 and τ ↦ −1/τ"
-        decls: []
+        decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S]
         hint: "Poisson summation is in Mathlib; Tau Ceti ThetaSeries/Inversion.lean (195); no compact-boson code anywhere"
       - id: m2
         kind: main
@@ -2528,11 +2528,11 @@ milestones:
       - id: t1
         kind: trust
         text: "The partition function is invariant under R ↔ 1/R in the stated units"
-        decls: []
+        decls: [Lightlike.HarmonicAnalysis.compactBosonZ_dual]
       - id: t2
         kind: trust
         text: "The partition function without the winding sum is shown not to be invariant under τ ↦ −1/τ"
-        decls: []
+        decls: [Lightlike.HarmonicAnalysis.bosonMomentumZ, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S]
       - id: r1
         kind: review
         text: "The partition function and its units match Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance'"
@@ -2581,16 +2581,16 @@ milestones:
       - id: m1
         kind: main
         text: "A hyperbolic equilibrium of a planar linear system is classified by the trace and determinant of its matrix as a node, a saddle or a spiral, with its stability"
-        decls: []
+        decls: [Lightlike.PlanarDynamics.isHyperbolic_iff, Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus, Lightlike.PlanarDynamics.isAsymptoticallyStable_iff]
       - id: p1
         kind: piece
         text: "The ω-limit set of a bounded forward orbit of a C¹ planar flow is non-empty, compact, connected and invariant"
-        decls: []
+        decls: [Lightlike.PlanarDynamics.omegaLimit_props]
         hint: "Mathlib omegaLimit (Mathlib/Dynamics/OmegaLimit.lean); Tau Ceti Dynamics/Flow/OmegaLimit.lean (76) and Flow.ClosedOrbit (Dynamics/Flow/ClosedOrbit.lean, 1158)"
       - id: p2
         kind: piece
         text: "Transversal sections exist at regular points, and an orbit crosses a transversal monotonically (the step that uses the Jordan curve theorem)"
-        decls: []
+        decls: [Lightlike.PlanarDynamics.exists_transversal]
         hint: "Our Jordan curve theorem LL-0125 (Lightlike.PL.jordan_curve_theorem, Lightlike/PL/JordanCurve.lean); Isabelle/HOL has Poincaré–Bendixson (Immler–Tan, CPP 2020) as a model"
       - id: m2
         kind: main
@@ -2604,7 +2604,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A linear centre has no limit cycle, and a saddle is excluded from the stable cases"
-        decls: []
+        decls: [Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle]
       - id: r1
         kind: review
         text: "The classification and Poincaré–Bendixson match Perko, Differential Equations and Dynamical Systems, chapters 2 and 3, in their hypotheses"
@@ -2678,7 +2678,7 @@ milestones:
       - id: p1
         kind: piece
         text: "On the trivial bundle over ℝⁿ, a connection is a Lie-algebra-valued 1-form A, parallel transport along a path solves U′ = −A(γ′)U, and the curvature is F = dA + A ∧ A"
-        decls: []
+        decls: [Lightlike.Gauge.IsSegmentTransport, Lightlike.Gauge.exists_segmentTransport]
         hint: "Ours: Lightlike/Gauge/Connection/ (IsSegmentTransport, curvature); Tau Ceti Geometry/Manifold/DifferentialForm/Gauge/Curvature.lean (gaugeCurvature, 237 lines) and FiberBundle/Principal/ for the bundle version"
       - id: m1
         kind: main
@@ -2693,7 +2693,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A flat connection has trivial holonomy on contractible loops"
-        decls: []
+        decls: [Lightlike.Gauge.holonomy_eq_one_of_flat_nullHomotopic]
         hint: "Only the pure-gauge case is on main (squareHolonomy_pureGauge)"
       - id: r1
         kind: review
@@ -2746,7 +2746,7 @@ milestones:
       - id: p1
         kind: piece
         text: "Tetrads, the spin connection and its curvature, and the Palatini and Holst actions with Barbero–Immirzi parameter γ are defined"
-        decls: []
+        decls: [Lightlike.Canonical.IsTetrad, Lightlike.Canonical.palatiniDensity, Lightlike.Canonical.holstDensity]
         hint: "Ours: Lightlike/Canonical/Holst.lean (palatiniDensity, holstDensity, IsTetrad, tetradConn)"
       - id: p2
         kind: piece
@@ -2760,15 +2760,15 @@ milestones:
       - id: m1
         kind: main
         text: "For non-degenerate tetrads, the field equations of the Palatini action, and those of the Holst action for every γ, are equivalent to the vacuum Einstein equations of g = eᵀηe"
-        decls: []
+        decls: [Lightlike.Canonical.palatini_critical_iff_vacuum, Lightlike.Canonical.holst_critical_iff_vacuum]
       - id: t1
         kind: trust
         text: "The Schwarzschild tetrad with its spin connection solves the Palatini and Holst equations"
-        decls: []
+        decls: [Lightlike.Canonical.sch_palatini_critical, Lightlike.Canonical.sch_holst_critical]
       - id: t2
         kind: trust
         text: "The degenerate tetrad e = 0 solves the Palatini equations without defining a metric"
-        decls: []
+        decls: [Lightlike.Canonical.zero_tetrad_palatini]
       - id: r1
         kind: review
         text: "The statement matches Holst, arXiv:gr-qc/9511026, eqs. (1)–(4), and Barbero, arXiv:gr-qc/9410014"
@@ -2791,7 +2791,7 @@ milestones:
       - id: m1
         kind: main
         text: "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one"
-        decls: []
+        decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul]
         hint: "Accepted difference (maintainers, 2 Dec 2026): the counterterm is the antipode twisted by the renormalization map, as in the sources (Kreimer q-alg/9707029: 'the antipode S[R[X]] coincides with the counterterm Z[X]'; Connes–Kreimer hep-th/9912092, eqs. (25)–(29) and (48)); the done-when's 'the antipode as the BPHZ counterterm map' is read in that sense"
       - id: t1
         kind: trust
@@ -2847,7 +2847,7 @@ milestones:
       - id: m1
         kind: main
         text: "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate"
-        decls: []
+        decls: [Lightlike.FieldTheory.fenchelMoreau_euclidean, Lightlike.FieldTheory.fenchelBiconj_eq_iff]
         hint: "EXISTS in Tau Ceti: TauCeti.fenchelConjugate_flip_fenchelConjugate_eq (TauCeti/Analysis/Convex/FenchelMoreau.lean:212, locally convex spaces, Apache 2.0); Conjugate.lean 371, FenchelMoreau.lean 388, Legendre.lean 117, about 2190 lines with their dependencies; Mathlib's 1000.yaml lists the theorem as not formalized"
       - id: m2
         kind: main
@@ -2857,16 +2857,16 @@ milestones:
       - id: t1
         kind: trust
         text: "The Gaussian W(J) = J²/2 gives Γ(φ) = φ²/2"
-        decls: []
+        decls: [Lightlike.FieldTheory.fenchelConj_half_sq, Lightlike.FieldTheory.fenchelBiconj_half_sq]
         hint: "Tau Ceti legendreTransformToReal_norm_sq_div_two (Legendre.lean)"
       - id: t2
         kind: trust
         text: "The order-g one-particle-irreducible vertex of the quartic model is computed"
-        decls: []
+        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
       - id: t3
         kind: trust
         text: "A non-convex function is shown to differ from its biconjugate"
-        decls: []
+        decls: [Lightlike.FieldTheory.fenchelBiconj_ne_of_not_convex]
       - id: r1
         kind: review
         text: "The statements match the cited sources"
