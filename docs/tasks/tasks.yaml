@@ -1624,6 +1624,15 @@ tasks:
     release: "not-scheduled"
     issue: 12
     labels: ["milestone", "area: cft", "size: M", "intermediate"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "The Witt algebra (basis L_n, n ∈ ℤ, [L_m, L_n] = (m − n) L_{m+n}) and the Virasoro algebra as its central extension by the 2-cocycle (c/12)(m³ − m) δ_{m+n,0} are defined", "decls": [], "hint": "Mathlib Mathlib/Algebra/Lie/Extension.lean: LieAlgebra.Extension, LieAlgebra.ofTwoCocycle. Elsewhere (cite, not importable): Kytölä, Virasoro algebra and Sugawara constructions formally in Lean, arXiv:2510.21741"}
+      - {"id": "m1", "kind": "main", "text": "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary", "decls": [], "hint": "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"}
+      - {"id": "p2", "kind": "piece", "text": "The Verma module M(c, h) of the Virasoro algebra and its Shapovalov (Gram) form on each level are defined", "decls": [], "hint": "Tau Ceti Algebra/Lie/KacMoody/Verma.lean and HighestWeight/Verma.lean are Verma modules of Kac–Moody algebras, not of Virasoro (cite)"}
+      - {"id": "m2", "kind": "main", "text": "The Kac determinant at levels 1 and 2: the Gram matrix of M(c, h) at level 1 has determinant 2h, and at level 2 has determinant 2h(16h² + 2(c − 5)h + c)", "decls": [], "hint": "Ginsparg, arXiv:hep-th/9108028, §4.2, eq. (4.4b), with the level-2 Gram matrix [[4h + c/2, 6h], [6h, 4h(1 + 2h)]] (read)"}
+      - {"id": "t1", "kind": "trust", "text": "At c = 1/2 the level-2 Gram determinant vanishes exactly at h = 0, h = 1/16 and h = 1/2", "decls": [], "hint": "16h² − 9h + 1/2 = 16(h − 1/16)(h − 1/2): the Ising values (known special case)"}
+      - {"id": "t2", "kind": "trust", "text": "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension", "decls": [], "hint": "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"}
+      - {"id": "r1", "kind": "review", "text": "The level-2 determinant matches Ginsparg, arXiv:hep-th/9108028, §4.2, eq. (4.4b), and universality matches Schottenloher, A Mathematical Introduction to Conformal Field Theory, chapter 5", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-CF2"
     kind: "milestone"
     title: "Free fields and central charges: free boson, bc and βγ systems"
@@ -1743,6 +1752,16 @@ tasks:
     release: "not-scheduled"
     issue: 186
     labels: ["milestone", "area: dynamics", "size: L", "advanced"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "Lyapunov stability, asymptotic stability and exponential stability of an equilibrium of ẋ = f(x), for f of class C¹ on a finite-dimensional real space, are defined", "decls": [], "hint": "Mathlib Mathlib/Analysis/ODE/PicardLindelof.lean (IsPicardLindelof), Mathlib/Analysis/ODE/Basic.lean (IsIntegralCurve); no stability predicate in Mathlib"}
+      - {"id": "p2", "kind": "piece", "text": "For every real square matrix A whose eigenvalues all have negative real part, ‖e^{tA}‖ ≤ C e^{−αt} for some C, α > 0 and all t ≥ 0, with no symmetry assumption on A", "decls": [], "hint": "Tau Ceti Analysis/ODE/ExponentialDichotomy/Hyperbolic.lean, exists_norm_exp_smul_le_of_aeval_eq_zero, line 219 (cite)"}
+      - {"id": "m1", "kind": "main", "text": "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate", "decls": [], "hint": "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"}
+      - {"id": "m2", "kind": "main", "text": "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable", "decls": [], "hint": "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"}
+      - {"id": "t1", "kind": "trust", "text": "ẋ = −x is asymptotically stable and ẋ = x is unstable", "decls": [], "hint": "The milestone's trust check"}
+      - {"id": "t2", "kind": "trust", "text": "The centre ẋ = (−y, x) has purely imaginary eigenvalues, so neither m1 nor m2 applies to it", "decls": [], "hint": "The milestone's trust check (outside both hypotheses)"}
+      - {"id": "t3", "kind": "trust", "text": "The non-normal Jordan-block example ẋ = Ax, A = [[−1, 100], [0, −1]], is asymptotically stable although its symmetric part is not negative definite", "decls": [], "hint": "The milestone's trust check for the non-symmetric case"}
+      - {"id": "r1", "kind": "review", "text": "The statements match Perko, Differential Equations and Dynamical Systems, chapters 1–2 (the registered source)", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-DS2"
     kind: "milestone"
     title: "Planar systems: classification of hyperbolic equilibria and the Poincaré–Bendixson theorem"
@@ -1828,6 +1847,13 @@ tasks:
     release: "not-scheduled"
     issue: 13
     labels: ["milestone", "area: gauge-constrained", "size: M", "intermediate"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "For a finite graph with edge set E and vertex set V, the gauge average P = ∫_{SU(2)^V} gauge(g) dg is the orthogonal projection of L²(SU(2)^E) onto the gauge-invariant functions", "decls": [], "hint": "Here: Lightlike/Canonical/SpinNetworkBasis/ (gauge, gaugeInv, Wn, gauge_mem_Wn). Tau Ceti RepresentationTheory/Compact/Invariants.lean (haarAverageMap; cite)"}
+      - {"id": "m1", "kind": "main", "text": "For every finite graph, the gauge-invariant functions in L²(SU(2)^E) are the closed span of the spin-network functions (colourings of the edges by spins and invariant vectors at the vertices)", "decls": [], "hint": "Baez, arXiv:gr-qc/9411007, Lemma 3 (read): L²(A/G) ≅ ⊕_ρ ⊗_v Inv(v, ρ), spanned by spin network states. Peter–Weyl on main: LL-0284 (Lightlike/HarmonicAnalysis/), and phiHilbertBasis (Canonical/SpinNetworkBasis/)"}
+      - {"id": "t1", "kind": "trust", "text": "On the theta graph (two vertices, three edges), the invariant space at each vertex for spins (j₁, j₂, j₃) has dimension 1 when the triple is admissible and 0 otherwise", "decls": [], "hint": "Tau Ceti RepresentationTheory/Compact/Intertwiner/Dimension.lean (cite); Clebsch–Gordan"}
+      - {"id": "t2", "kind": "trust", "text": "A non-invariant function (one edge, the spin-1/2 matrix element of the edge holonomy) is shown not to be in the span", "decls": [], "hint": "Its gauge average is 0"}
+      - {"id": "r1", "kind": "review", "text": "The statement matches Baez, arXiv:gr-qc/9411007, Lemma 3, and Ashtekar–Lewandowski, arXiv:gr-qc/0404018, Section IV", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-GC3"
     kind: "milestone"
     title: "Chern–Simons and BF functionals"
@@ -1872,6 +1898,14 @@ tasks:
     release: "not-scheduled"
     issue: 14
     labels: ["milestone", "area: gauge-constrained", "size: L", "advanced"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "The quotient of a smooth manifold by a free proper smooth action of a Lie group is a smooth manifold, and the projection is a principal bundle", "decls": [], "hint": "Tau Ceti Geometry/Manifold/GroupAction/Quotient.lean (ProperSMul.instIsManifoldOrbitRelQuotient, 1416 lines; cite, import closure about 930 files)"}
+      - {"id": "p2", "kind": "piece", "text": "At a regular value 0 of an equivariant moment map µ, µ⁻¹(0) is a submanifold, and at p ∈ µ⁻¹(0) the tangent space T_p µ⁻¹(0) is the ω-orthogonal of the tangent space of the orbit", "decls": [], "hint": "Marsden–Weinstein 1974, Lemma (ii) after Theorem 1 (read, scanned PDF from CaltechAUTHORS). The linear step is on main: reducedForm_isAlt, reducedForm_nondegenerate (LL-0352)"}
+      - {"id": "m1", "kind": "main", "text": "Marsden–Weinstein reduction: for a Hamiltonian action of a Lie group G on a symplectic manifold (M, ω) with equivariant moment map µ, 0 a regular value, and G acting freely and properly on µ⁻¹(0), the quotient µ⁻¹(0)/G is a smooth manifold and carries a unique symplectic form ω_red with π*ω_red = i*ω", "decls": [], "hint": "Marsden–Weinstein, Rep. Math. Phys. 5 (1974) 121, Theorem 1, p. 123 (read): for a weakly regular value µ, with G_µ acting freely and properly on ψ⁻¹(µ), a unique symplectic structure Ω_µ on P_µ with π*Ω_µ = i*Ω; the done-when is the case µ = 0 at a regular value. Tau Ceti Geometry/Symplectic/Hamiltonian/Reduction/ReducedSpace.lean (existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback; cite). Cannas da Silva, Theorem 23.1, is the compact case"}
+      - {"id": "t1", "kind": "trust", "text": "The particle on a circle: the constraints |q|² − 1 and ⟨p, q⟩ on T*ℝ² are second class and the reduced space has dimension 2", "decls": [], "hint": "On main: circle_isSecondClass (Lightlike/Tests/Constraints.lean). The dimension is on main only as arithmetic on reducedDim (title audit, LL-0348); this item needs the dimension of an actual reduced space"}
+      - {"id": "t2", "kind": "trust", "text": "Treating a second-class constraint as first class gives the wrong count of degrees of freedom", "decls": [], "hint": "On main circle_wrong_count is decide on the definitions reducedDim and reducedDimAllFirstClass (LL-0348); it needs to be restated for the reduced space of m1 to count"}
+      - {"id": "r1", "kind": "review", "text": "The statement matches Marsden–Weinstein (1974), Theorem 1, and Cannas da Silva, Lectures on Symplectic Geometry, Theorem 23.1", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-GC5"
     kind: "milestone"
     title: "First-order gravity: Palatini and Holst actions, Ashtekar–Barbero variables"
@@ -2683,6 +2717,12 @@ tasks:
     release: "not-scheduled"
     issue: 23
     labels: ["milestone", "area: qft-rg", "size: M", "intermediate"]
+    checklist:
+      - {"id": "m1", "kind": "main", "text": "The expansion of ∫ e^{−x²/2 − g x⁴/4!} dx, as a formal power series in g, equals the sum over Feynman graphs with symmetry factors", "decls": [], "hint": "On main, order by order and for any homogeneous potential and covariance: Lightlike.FieldTheory.integral_homogPoly_pow_graphs (FieldTheory/Gaussian/FeynmanGraphs.lean, LL-0323); the formal series with the sign (−1)^m is the sum of these coefficients. Source: Borinsky, arXiv:1807.02046, Proposition 2.2.2 and Corollary 2.3.1"}
+      - {"id": "t1", "kind": "trust", "text": "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs", "decls": ["Lightlike.FieldTheory.formalIntegral_quartic_two", "Lightlike.FieldTheory.vacuum_graphs_two", "Lightlike.FieldTheory.sum_inv_aut_two"]}
+      - {"id": "t2", "kind": "trust", "text": "A wrong symmetry factor is shown to fail", "decls": ["Lightlike.FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset"]}
+      - {"id": "r1", "kind": "review", "text": "The expansion and the symmetry factors match Borinsky, arXiv:1807.02046, Proposition 2.3.1 and Corollary 2.3.1", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT2"
     kind: "milestone"
     title: "Renormalization of graphs: BPHZ forests, the Connes–Kreimer Hopf algebra (1998–2000), Birkhoff decomposition"
@@ -2726,6 +2766,14 @@ tasks:
     release: "not-scheduled"
     issue: 24
     labels: ["milestone", "area: qft-rg", "size: M", "intermediate"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "Feynman parametrisation: for A₁, …, A_N > 0 and ν₁, …, ν_N > 0, Π A_i^{−ν_i} = Γ(Σν_i)/Π Γ(ν_i) · ∫ over the simplex of Π x_i^{ν_i − 1} (Σ x_i A_i)^{−Σν_i}, reducing every Euclidean one-loop integral to the master integral of m1", "decls": [], "hint": "Mathlib Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean (the Beta integral)"}
+      - {"id": "m1", "kind": "main", "text": "For ν > 0, q ∈ ℝ^d and M > |q|², the Euclidean one-loop integral ∫ d^d k (k² + 2k·q + M)^{−ν} equals π^{d/2} Γ(ν − d/2)/Γ(ν) · (M − |q|²)^{d/2 − ν} for every integer dimension 0 < d < 2ν", "decls": [], "hint": "Weinzierl, arXiv:hep-ph/0604068, §2.2, (2.13)–(2.17) (read); the shift k ↦ k − q and the radial integral (MeasureTheory.integral_fun_norm_addHaar) reduce it to the Beta integral"}
+      - {"id": "m2", "kind": "main", "text": "The right-hand side, as a function of the dimension d, extends to a meromorphic function on ℂ whose poles are exactly the points d = 2ν + 2j, j ∈ ℕ, all simple", "decls": [], "hint": "Mathlib Meromorphic.Gamma (Mathlib/Analysis/Meromorphic/Complex.lean), differentiableAt_Gamma; Tau Ceti Analysis/SpecialFunctions/Gamma/Residue.lean (cite). Weinzierl §2.4.5 (read): Γ and B continue the results in D"}
+      - {"id": "t1", "kind": "trust", "text": "The massive tadpole (ν = 1, q = 0, M = m²) is π^{d/2} Γ(1 − d/2) m^{d−2}, with simple poles at d = 2, 4, 6, …", "decls": [], "hint": "The special case of m1 and m2"}
+      - {"id": "t2", "kind": "trust", "text": "A hard-cutoff scheme (|k| ≤ Λ) gives a different finite part of the tadpole at d = 4 than the dimensionally regularised value", "decls": [], "hint": "Compare the Λ-expansion of the cutoff integral with the Laurent expansion of t1 at d = 4 − 2ε"}
+      - {"id": "r1", "kind": "review", "text": "The master formula and its poles match Weinzierl, arXiv:hep-ph/0604068, §2.2 and §2.4.5", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT4"
     kind: "milestone"
     title: "The renormalization group for finitely many couplings: flows, fixed points, linearization, critical exponents"
@@ -2769,6 +2817,14 @@ tasks:
     release: "not-scheduled"
     issue: 25
     labels: ["milestone", "area: qft-rg", "size: M", "intermediate"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "For a Hamiltonian action of a Lie group with moment map µ and 0 a regular value, the Koszul complex of the components of µ is a resolution of the smooth functions on µ⁻¹(0)", "decls": [], "hint": "Figueroa-O'Farrill–Kimura, Homological approach to symplectic reduction (the author's PDF), Corollary 2.14 (read). Tau Ceti RingTheory/KoszulComplex/Basic.lean and Regular.lean (acyclic for regular sequences; cite)"}
+      - {"id": "p2", "kind": "piece", "text": "The Chevalley–Eilenberg complex of the Lie algebra of G with values in a module, and the classical BRST complex as the total complex of the Koszul and Chevalley–Eilenberg complexes, with a differential D satisfying D² = 0", "decls": [], "hint": "Tau Ceti Algebra/Lie/Cohomology/ChevalleyEilenberg.lean (cite)"}
+      - {"id": "m1", "kind": "main", "text": "For a Hamiltonian action of a compact Lie group G on a finite-dimensional symplectic manifold, free on the constraint set µ⁻¹(0) with 0 a regular value of the moment map, the classical BRST cohomology in degree 0 is isomorphic, as an algebra, to the G-invariant smooth functions on µ⁻¹(0)", "decls": [], "hint": "The Hamiltonian action and 0 regular are implicit in the done-when (the constraints are the components of µ; the Koszul resolution needs a regular value); they are stated, not added (card docs/cards/brst-degree-zero.md, §3). Figueroa-O'Farrill–Kimura, Theorem 4.19 (H⁰_D ≅ H⁰_V(M₀), the functions constant on the leaves; read). Henneaux–Teitelboim chapters 14 and 17 (registered, not read)"}
+      - {"id": "t1", "kind": "trust", "text": "For U(1) acting on ℝ² by rotations with µ(x) = |x|²/2 − c, c > 0, the degree-0 BRST cohomology is the constant functions (the invariant functions on the circle µ⁻¹(0))", "decls": [], "hint": "The milestone's trust check"}
+      - {"id": "t2", "kind": "trust", "text": "A non-nilpotent differential is shown to fail: dropping the ghost term of D gives D² ≠ 0", "decls": [], "hint": "The milestone's trust check (the wrong model)"}
+      - {"id": "r1", "kind": "review", "text": "The statement matches Henneaux–Teitelboim, chapter 14 (the classical BRST cohomology in degree 0)", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT6"
     kind: "milestone"
     title: "The Legendre–Fenchel transform and the one-particle-irreducible effective action"
@@ -3242,6 +3298,13 @@ tasks:
     release: "not-scheduled"
     issue: 42
     labels: ["milestone", "area: random-geometry", "size: M", "intermediate"]
+    checklist:
+      - {"id": "m1", "kind": "main", "text": "For every σ-finite measure λ on a measurable space there is a Poisson point process with intensity λ: a random counting measure N with N(B) Poisson of mean λ(B) for every B with λ(B) < ∞, and N(B₁), …, N(B_k) independent for pairwise disjoint B₁, …, B_k", "decls": [], "hint": "Last–Penrose, Lectures on the Poisson Process, Definition 3.1 and Theorem 3.6 (read in the authors' preliminary edition; stated there for s-finite λ, which is more general: prove the s-finite version and derive this item). On main, finite intensity: Lightlike/CausalSets/PoissonProcessCounts/ (cond_poissonProcess_count, indepFun_poissonProcess_ptCount). Tau Ceti Probability/PointProcess/Poisson/Construction.lean (isPoissonRandomMeasure_poissonLaw, σ-finite; cite)"}
+      - {"id": "m2", "kind": "main", "text": "Conditioning on the count: for 0 < λ(B) < ∞, given N(B) = n, the restriction of N to B has the law of n independent points with distribution λ(· ∩ B)/λ(B)", "decls": [], "hint": "Last–Penrose, Proposition 3.8 (read), applied to the restriction of N to B. On main for finite intensity: cond_poissonProcess_count (CausalSets/PoissonProcessCounts/Conditioning.lean)"}
+      - {"id": "t1", "kind": "trust", "text": "For λ(B) < ∞, E N(B) = Var N(B) = λ(B)", "decls": [], "hint": "On main for finite intensity: variance_poissonProcess_ptCount (Conditioning.lean)"}
+      - {"id": "t2", "kind": "trust", "text": "A binomial process (a fixed number of independent points) is shown to have dependent counts on disjoint sets of positive measure", "decls": [], "hint": "On main: not_indepCount_sample (CausalSets/PoissonProcessCounts/Binomial.lean)"}
+      - {"id": "r1", "kind": "review", "text": "The statements match Last–Penrose, Lectures on the Poisson Process, Definition 3.1, Theorem 3.6 and Proposition 3.8", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-RN2"
     kind: "milestone"
     title: "Planar maps as permutation triples; Tutte's count; the Cori–Vauquelin–Schaeffer bijection"
@@ -3260,6 +3323,14 @@ tasks:
     release: "not-scheduled"
     issue: 43
     labels: ["milestone", "area: random-geometry", "size: L", "advanced"]
+    checklist:
+      - {"id": "p1", "kind": "piece", "text": "Rooted planar maps with n edges as connected permutation triples (σ, α, φ) on 2n half-edges with α a fixed-point-free involution, σαφ = 1 and genus 0, up to rooted isomorphism", "decls": [], "hint": "Tau Ceti Combinatorics/PermutationTriple/ (Basic, IsoClass, EulerCharacteristic: genus, ConnectedTriple, MarkedIsoClass; cite)"}
+      - {"id": "p2", "kind": "piece", "text": "The Cori–Vauquelin–Schaeffer bijection: rooted planar quadrangulations with n faces correspond to well-labelled trees with n edges (labels up to a sign), and rooted planar maps with n edges to rooted quadrangulations with n faces", "decls": [], "hint": "Le Gall–Miermont, arXiv:1101.4856, §5.4, Theorem 5.5 (read)"}
+      - {"id": "m1", "kind": "main", "text": "The number of rooted planar maps with n edges is 2·3ⁿ(2n)!/(n!(n+2)!)", "decls": [], "hint": "Le Gall–Miermont, arXiv:1101.4856, Corollary 5.6 (read): #M_n = #Q_n = (2/(n+2)) 3ⁿ Cat_n; Tutte (1963). Mathlib Nat.catalan (Mathlib/Combinatorics/Enumerative/Catalan/Basic.lean)"}
+      - {"id": "t1", "kind": "trust", "text": "For n = 1, 2, 3 the counts are 2, 9 and 54", "decls": [], "hint": "By enumeration of permutation triples (kernel decide on a finite type, no native_decide)"}
+      - {"id": "t2", "kind": "trust", "text": "Dropping connectivity is shown to overcount: the number of genus-0 permutation triples on 2n half-edges without the connectivity condition, up to rooted isomorphism, exceeds the formula for some n", "decls": [], "hint": "The milestone's wrong model"}
+      - {"id": "r1", "kind": "review", "text": "The count matches Le Gall–Miermont, arXiv:1101.4856, Corollary 5.6, and the bijection Theorem 5.5", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-RN3"
     kind: "milestone"
     title: "Galton–Watson trees and branched polymers"
@@ -3278,6 +3349,13 @@ tasks:
     release: "not-scheduled"
     issue: 44
     labels: ["milestone", "area: random-geometry", "size: M", "intermediate"]
+    checklist:
+      - {"id": "m1", "kind": "main", "text": "The generating function T(z) of plane trees counted by edges satisfies T = 1 + zT², equals (1 − √(1 − 4z))/(2z) near 0, has its dominant singularity at z = 1/4 of square-root type, and its coefficients are the Catalan numbers, asymptotic to 4ⁿ n^{−3/2}/√π", "decls": [], "hint": "Mathlib Nat.catalan, catalan_eq_centralBinom_div; on main catalan_isEquivalent (the asymptotics); Stirling (Stirling.factorial_isEquivalent_stirling)"}
+      - {"id": "m2", "kind": "main", "text": "Exponent γ = 1/2 for branched polymers: for a critical Galton–Watson tree with finite positive offspring variance (the generic branched-polymer ensemble), the rooted partition function satisfies Z_n ∼ C μⁿ n^{γ−2} with γ = 1/2, i.e. Z_n ∼ C μⁿ n^{−3/2}", "decls": [], "hint": "Janson, arXiv:1112.0510, Theorem 17.11 (read): Z_n ∼ d·c·Φ(τ)ⁿ τ^{1−n} n^{−3/2}. Convention: γ is the string susceptibility exponent of the rooted ensemble (card docs/cards/galton-watson-branched-polymers.md flags it to be confirmed against the physics source). Tau Ceti Probability/GaltonWatson/ (IsGaltonWatson; cite)"}
+      - {"id": "t1", "kind": "trust", "text": "The Catalan counts: plane trees with n edges number 1, 1, 2, 5, 14 for n = 0, …, 4", "decls": [], "hint": "Nat.catalan"}
+      - {"id": "t2", "kind": "trust", "text": "A subcritical Galton–Watson tree (mean offspring < 1) is shown to be finite almost surely", "decls": [], "hint": "Tau Ceti extinctionProb_eq_one_iff (cite)"}
+      - {"id": "r1", "kind": "review", "text": "The asymptotics match Janson, arXiv:1112.0510, Theorem 17.11", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-RN4"
     kind: "milestone"
     title: "Wigner's semicircle law by moments"
@@ -5504,6 +5582,11 @@ tasks:
     release: "not-scheduled"
     issue: 83
     labels: ["milestone", "area: twistors", "size: M", "intermediate"]
+    checklist:
+      - {"id": "m1", "kind": "main", "text": "Points of complexified Minkowski space are lines in ℙ³ (the incidence relation µ^α̇ = x^{αα̇} λ_α), and two points are null separated iff their lines meet", "decls": [], "hint": "On main: Lightlike.twistorLine (GR/ComplexMinkowski.lean) and Lightlike.twistorLine_inf_ne_bot_iff (LL-0242), with kleinEquiv (GR/TwistorKlein.lean). Source: Adamo, arXiv:1712.02196, eq. (1.23) and (1.26)–(1.28)"}
+      - {"id": "t1", "kind": "trust", "text": "Timelike-separated points give skew lines", "decls": [], "hint": "Not a separate lemma on main: a corollary of twistorLine_inf_ne_bot_iff once a timelike separation is shown to have qC ≠ 0"}
+      - {"id": "r1", "kind": "review", "text": "The incidence relation and the null-separation criterion match Adamo, arXiv:1712.02196, eq. (1.23) and (1.26)–(1.28)", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-TW2"
     kind: "milestone"
     title: "The Penrose transform for zero-rest-mass fields, by contour integrals (Eastwood–Penrose–Wells 1981 for the cohomological form)"
@@ -5562,6 +5645,12 @@ tasks:
     release: "not-scheduled"
     issue: 84
     labels: ["milestone", "area: twistors", "size: L", "advanced"]
+    checklist:
+      - {"id": "m1", "kind": "main", "text": "The BCFW recursion with three-point seeds gives the Parke–Taylor formula: every family of colour-ordered MHV amplitudes that satisfies the BCFW recursion with the three-point MHV amplitudes as seeds equals ⟨ij⟩⁴/(⟨12⟩⟨23⟩⋯⟨n1⟩) for every n ≥ 3, every pair i ≠ j of negative-helicity positions, and generic spinor kinematics", "decls": [], "hint": "On main: Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv' (GR/ParkeTaylorAll.lean:234, LL-0267): the recursion and the seeds are the fields of IsBCFWFamilyMHV, which is what the done-when assumes. Britto–Cachazo–Feng, arXiv:hep-th/0412308, §3.1 (read); BCFW, arXiv:hep-th/0501052 (registered)"}
+      - {"id": "t1", "kind": "trust", "text": "Agreement with the Feynman rules at n = 4 and n = 5: the colour-ordered Berends–Giele amplitude equals the Parke–Taylor formula on generic four-gluon kinematics, and on the five-gluon kinematics of an explicit nonempty closed class", "decls": [], "hint": "On main: trueAmp_four (GR/MHVFour.lean, LL-0508); Gen5_closed and trueKin_five (GR/MHVFive.lean, LL-0509)"}
+      - {"id": "t2", "kind": "trust", "text": "A shift with a boundary term at large z is shown to fail: for a shift under which the amplitude does not vanish at infinity, the residue sum misses the amplitude", "decls": [], "hint": "On main only as prose (docs/notes/g3-074-true-mhv-plan.md, line 17); it needs a named theorem"}
+      - {"id": "r1", "kind": "review", "text": "The statement matches Britto–Cachazo–Feng–Witten, arXiv:hep-th/0501052, and Britto–Cachazo–Feng, arXiv:hep-th/0412308, §3.1", "review_evidence": null}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-TW5"
     kind: "milestone"
     title: "Hodges' formula (2012) for MHV graviton amplitudes"
