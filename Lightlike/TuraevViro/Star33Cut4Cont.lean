@@ -1,0 +1,78 @@
+import Lightlike.TuraevViro.Star33Cut4Words
+import Lightlike.TuraevViro.Star33Cut4Lower
+import Lightlike.TuraevViro.WordContinuity
+import Lightlike.TuraevViro.HopfLinkRoot
+import Lightlike.TuraevViro.FusionRootGlue
+
+/-!
+# The pieces of the host at `4̂` have continuous entries in the angle
+
+The caps above the slot of `4̂` (`entryCont_net15jCutTop4`), the middle part (`entryCont_net15jCutMid4`), and the network below the slot (`entryCont_net15jCutBot4`).
+-/
+
+open Lightlike.TemperleyLieb
+
+namespace Lightlike.TV
+
+section cont
+
+variable (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (θ₀ : ℝ) {N : ℕ}
+
+theorem entryCont_net15jCutTop4 (w : ℕ) :
+    EntryCont (J {0, 1, 2} + 2 * J {0, 1, 3} + 2 * J {0, 3, 4} + (J {0, 1, 2} + J {0, 2, 3}) + J {0, 2, 3} + w) w
+      (fun θ => (net15jCutTop4 (aHalf θ) J : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  set A := J {0, 1, 2}; set B := J {0, 1, 3}; set D := J {0, 3, 4}; set G := J {0, 2, 3}
+  have c1 := (entryCont_nestCap' (l := A + B) (m := 2 * A + 2 * B + 2 * G + w) (by omega) θ₀ D).cast_counts
+    (n' := A + 2 * B + 2 * D + (A + G) + G + w) (by omega) rfl
+  have c2 := (entryCont_nestCap' (l := A) (m := 2 * A + 2 * G + w) (by omega) θ₀ B).cast_counts
+    (n' := 2 * A + 2 * B + 2 * G + w) (by omega) rfl
+  have c3 := (entryCont_nestCap' (l := 2 * A) (m := 2 * A + w) (by omega) θ₀ G).cast_counts
+    (n' := 2 * A + 2 * G + w) (by omega) rfl
+  have c4 := (entryCont_nestCap' (l := 0) (m := w) (by omega) θ₀ A).cast_counts (n' := 2 * A + w) (by omega) rfl
+  refine (((c4.mul c3).mul c2).mul c1).congr fun θ => ?_
+  simp only [net15jCutTop4, aHalf_sq]
+  rfl
+
+theorem entryCont_net15jCutMid4 (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (hJ : ∀ s, J s ≤ N)
+    (hI : ∀ m, I m ≤ N) (h2b : IsTriad (J {0, 1, 4}) (J {1, 3, 4}) (I 2))
+    (h2t : IsTriad (J {0, 1, 3}) (J {0, 3, 4}) (I 2)) (w : ℕ) :
+    EntryCont (J {0, 1, 2} + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} + J {0, 3, 4} + J {0, 2, 3} + w)
+      (J {0, 1, 2} + 2 * J {0, 1, 3} + 2 * J {0, 3, 4} + (J {0, 1, 3} + J {1, 2, 3}) + J {0, 2, 3} + w)
+      (fun θ => (net15jCutMid4 (aHalf θ) J I : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  obtain ⟨_, _, _, _⟩ := h2b; obtain ⟨_, _, _, _⟩ := h2t
+  have := hJ {0, 1, 3}; have := hJ {0, 3, 4}; have := hJ {0, 1, 4}; have := hJ {1, 3, 4}; have := hI 2
+  set A := J {0, 1, 2}; set c := J {0, 1, 4}; set E := J {1, 2, 3}; set F := J {1, 3, 4}; set D := J {0, 3, 4}
+  set G := J {0, 2, 3}; set B := J {0, 1, 3}
+  set I2 := I 2
+  have x1 := entryCont_bundleX (N := A + c + E + F + D + G + w) θ₀ (A + c) E F (by omega)
+  have x2 := entryCont_bundleX (N := A + c + E + F + D + G + w) θ₀ (A + c + F) E D (by omega)
+  have u := entryCont_nestCup (l := A + c + F + D) (c := A + c + E + F + D + G + w) (by omega) θ₀ B
+  have w2 := (entryCont_sh_Wop (p := A) (x := c) (y := F) (f := (c + F - I2) / 2)
+    (m := A + I2 + D + 2 * B + E + G + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts (n' := A + c + E + F + D + G + w + 2 * B) (by omega) rfl
+  have v2 := (entryCont_sh_Vop (p := A) (x := B) (y := D) (f := (B + D - I2) / 2)
+    (m := A + I2 + D + 2 * B + E + G + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts (m' := A + 2 * B + 2 * D + (B + E) + G + w) rfl (by omega)
+  refine ((((v2.mul w2).mul u).mul x2).mul x1).congr fun θ => ?_
+  simp only [net15jCutMid4, bandCross, aHalf_sq]
+  rfl
+
+theorem entryCont_net15jCutBot4 (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (hJ : ∀ s, J s ≤ N)
+    (hI : ∀ m, I m ≤ N) (hT : Net15jAdmissible J I) (w : ℕ) :
+    EntryCont w
+      (J {0, 1, 2} + 2 * J {0, 1, 3} + 2 * J {0, 3, 4} + (J {0, 1, 3} + J {1, 2, 3}) + J {0, 2, 3} + w)
+      (fun θ => (net15jCutBot4 (aHalf θ) J I : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  obtain ⟨h4t, h2t, h4b, h2b, h1t, h0t, h3t, h1b, h0b, h3b⟩ := hT
+  set K := J {0, 1, 2} + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} + J {0, 3, 4} + J {0, 2, 3} with hK
+  have hM := entryCont_net15jCutMid4 J I θ₀ hd hJ hI h2b h2t w
+  have hL := (entryCont_net15jLower J I θ₀ hd hJ hI h3b h0b h1b h3t h0t h1t w).sh (J {0, 2, 4})
+  have cu := entryCont_nestCup (l := 0) (c := w) (Nat.zero_le _) θ₀ (J {0, 2, 4})
+  have ca := entryCont_nestCap' (l := 0) (m := K + w) (Nat.zero_le _) θ₀ (J {0, 2, 4})
+  have hL' := hL.cast_counts (n' := w + 2 * J {0, 2, 4}) (m' := K + w + 2 * J {0, 2, 4}) (by omega) (by omega)
+  refine (hM.mul ((ca.mul hL').mul cu)).congr
+    fun θ => ?_
+  rw [net15jCutBot4_eq, aHalf_sq]
+
+end cont
+
+end Lightlike.TV
