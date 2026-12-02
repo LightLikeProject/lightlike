@@ -12,6 +12,12 @@ angle. So the projector pairs of the lower legs `(124, 234)` and of the upper le
 root of unity (`closedVal_net15jCut0_Qab_root`, `closedVal_net15jCut0_Qcd_root`, by `closedVal_mid_band_Qab_root`),
 and the gluing along `0̂` holds at the root with Schur discharged (`closedVal_net15jCut0_glue_root`,
 `closedVal_net15jCut0_glue_root_schur`).
+
+The gluing theorems hold for any family of words `X` in the slot, taken in the host's own leg order `(124, 234)` →
+`(123, 134)`. The instance `closedVal_net15jCut0_glue_root_cut1RH` inserts the mirrored cut word of `1̂` of a second
+colouring, whose legs `(024, 234)` → `(023, 034)` are those of the host leg by leg for the tetrahedron `1345` of `01345`
+against `12345` (checked numerically). A cut word of another slot (a cross-slot pair) may need the two legs of each pair
+exchanged before it is inserted.
 -/
 
 open Lightlike.TemperleyLieb
