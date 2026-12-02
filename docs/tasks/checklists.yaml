@@ -2820,7 +2820,7 @@ milestones:
       - id: m1
         kind: main
         text: "Near a hyperbolic fixed point the flow is governed by its linearization: the relevant directions are the eigenvectors with positive eigenvalues, and ν is the inverse of the largest positive one"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.flow_near_hyperbolic_fixedPoint, Lightlike.FieldTheory.RG.nuExponent_eq_inv_sSup_unstable, Lightlike.ODE.hyperbolic_local_manifolds, Lightlike.ODE.eigenvector_mem_iff]
       - id: m2
         kind: main
         text: "The one-loop φ⁴ flow in 4 − ε dimensions has the Gaussian and the Wilson–Fisher fixed points, and the Wilson–Fisher point is hyperbolic for small ε > 0"
