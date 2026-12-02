@@ -2548,6 +2548,10 @@ import Lightlike.TuraevViro.CraneYetterBd7ThreeSum
 import Lightlike.TuraevViro.CraneYetterCKY
 import Lightlike.TuraevViro.CraneYetterGaugeLocal
 import Lightlike.TuraevViro.CraneYetterGaugeThree
+import Lightlike.TuraevViro.CraneYetterCP2
+import Lightlike.TuraevViro.CraneYetterCP2Data
+import Lightlike.TuraevViro.CraneYetterCP2Support
+import Lightlike.TuraevViro.CraneYetterCP2Sum
 import Lightlike.TuraevViro.CraneYetterNet15j
 import Lightlike.TuraevViro.Star33Words
 import Lightlike.TuraevViro.Star33Cut
