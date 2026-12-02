@@ -7785,7 +7785,7 @@
     refs:
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
   review: kernel-checked
-  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L² (hsMinus_eq_discreteSeries, hsPlus_eq_discreteSeriesMinus). tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure (formalDegree_eq_half_weight). Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral). Comparison with the source: pending; Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement. The ingredients tieOutEven_ae_of_integrable and tieOutOdd_ae_of_integrable (TieCompact.lean), tieOutEven_unique and tieOutOdd_unique (TieExtension.lean), hsMinus_eq_discreteSeries and formalDegree_eq_half_weight (DiscreteTie.lean) and hsPlus_eq_discreteSeriesMinus (DiscreteMinusTie.lean), all in Lightlike/Lorentz/SL2ROddPlancherel/, are cited in the Lorentz API map. The identification of the even block with the even principal series is proved as `Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae` in Lightlike/Lorentz/SL2ROddPlancherel/EvenTieOut.lean."
+  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L² (hsMinus_eq_discreteSeries, hsPlus_eq_discreteSeriesMinus). tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure (formalDegree_eq_half_weight). Surjectivity of the transform (the unitary equivalence onto the direct integral) is proved for the normalised transform planT: planT_onto and planT_bijective (LL-0648), with the Plancherel identity norm_sq_planT (LL-0649) and the intertwining of the regular representations (LL-0650). Comparison with the source: done for the normalised form in LL-0647 (Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80), every constant matched); Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement. The ingredients tieOutEven_ae_of_integrable and tieOutOdd_ae_of_integrable (TieCompact.lean), tieOutEven_unique and tieOutOdd_unique (TieExtension.lean), hsMinus_eq_discreteSeries and formalDegree_eq_half_weight (DiscreteTie.lean) and hsPlus_eq_discreteSeriesMinus (DiscreteMinusTie.lean), all in Lightlike/Lorentz/SL2ROddPlancherel/, are cited in the Lorentz API map. The identification of the even block with the even principal series is proved as `Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae` in Lightlike/Lorentz/SL2ROddPlancherel/EvenTieOut.lean."
   since: unreleased
 - id: LL-0607
   title: "A curve with timelike velocity almost everywhere, without a margin, still joins its endpoints in the timelike future"
@@ -8297,4 +8297,56 @@
       - {ref: carroll-1997, location: "eq. (5.46)", check: "commutator"}
   review: kernel-checked
   note: "IsKillingNear.add and IsKillingNear.smul: for vector fields smooth near x and Killing near x (the Lie derivative of the metric vanishes near x), X + Y and c • X are Killing near x, for a metric of any signature. They were listed in LL-0555 (KillingLieAlgebra.lean) and have their own entry because they are declared in KillingAlgebra.lean. Comparison with a source for the linear structure is pending, as in LL-0555."
+  since: unreleased
+- id: LL-0647
+  title: "The Plancherel transform of SL(2,ℝ) tied to the library's series: for every K-type its even and odd principal components are √(ρ tanh πρ) and √(ρ coth πρ) times the matrix coefficients ∫ F(g) ⟨ê_a, π_{-2ρ}(g) ê_b⟩ dμ of the even and odd principal series at the single parameter −2ρ (the literal integral for F in L¹ ∩ L², almost every ρ > 0, and the unique continuous extension on L²), its discrete components are √(n/2 − 1/2) times the coefficients of D_n^± for every F in L², it satisfies ‖planT F‖² = ∫ |F|² dμ with μ = Haar/(4π²) and it is a bijection onto the direct sum of the principal blocks and the discrete series; the same statement in Kitaev's labelling (Haar measure with (2π)⁻² written out, λ = n/2, weights λ − 1/2, densities s tanh(πs) and s coth(πs))"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTieOne.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_tie, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie_kitaev]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "planT_tie (eight parts): (1)–(2) for f in L¹ ∩ L² and every K-type p, the even and odd principal components of planT are, almost everywhere in ρ > 0, √(ρ tanh πρ) ∫ f ⟨ê_a, π⁰_{-2ρ}(g) ê_b⟩ dμ and √(ρ coth πρ) ∫ f ⟨ê_a, π¹_{-2ρ}(g) ê_b⟩ dμ, with μ = haarN = haarR/(4π²); (3)–(4) for F in L² outside L¹ they are the unique continuous map agreeing with these coefficients on the smooth compactly supported functions (the integral itself need not converge there: L² ∖ L¹ is the continuous extension); (5)–(6) the discrete components are √(n/2 − 1/2) times ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dμ for every F in L²; (7) ‖planT F‖² = ∫ |F|² dμ; (8) planT is a bijection onto planH. No unimodular phase appears in any statement: every odd block is at the single parameter −2ρ; the phase of the ladder construction lives only inside the definition of the odd outputs. planT_tie_kitaev restates (1), (2), (5)–(7) in the labelling of Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80): the Haar measure haarR with the factor (2π)⁻² written out, the discrete series indexed by λ = kitaevLambda = n/2 ≥ 1 with weight √(λ − 1/2), the principal densities √(s tanh πs) and √(s coth πs) at s = ρ, and (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖²; every constant matches, with no adjustment. Kitaev's group is PSL(2,ℝ); every integrand of the formula is even under g ↦ −g, and for such integrands haarR equals his (sinh ξ) dξ dϕ dϑ over one PSL cell, so Eq. (80) is the even part and Eq. (79) at μ = 1/2 the odd part with the same (2π)⁻². HA3 m2. Numerical cross-check (not proof): ‖F‖² against the right-hand side for 20 K-finite test functions, worst relative error 4.2·10⁻¹³."
+  since: unreleased
+- id: LL-0648
+  title: "The Plancherel transform of SL(2,ℝ) is onto, and a bijection from L²(SL(2,ℝ)) onto the direct sum of the even and odd principal blocks ℓ²(ℤ²; L²(0,∞)) and the discrete series D_n^± (ℓ²(ℕ³)), with no hypothesis"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelSurjective.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_onto, Lightlike.Lorentz.SL2ROddPlancherel.planT_bijective]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "planT_onto: Function.Surjective planT, no hypothesis; planT_bijective: injective by the Plancherel identity (norm_sq_planT, LL-0649) and onto. Together with LL-0647 and LL-0650 this is the Plancherel theorem as a unitary equivalence of L²(SL(2,ℝ)) with the direct integral of the principal series and the direct sum of the discrete series. HA3 m2."
+  since: unreleased
+- id: LL-0649
+  title: "The Plancherel identity for the transform of SL(2,ℝ): ‖planT F‖² = ∫ |F|² dμ for every F in L²(SL(2,ℝ)), with μ = Haar/(4π²)"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTransform.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.norm_sq_planT]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "norm_sq_planT: for every F in L²(haarR), ‖planT F‖² = ∫ ‖F g‖² dhaarN, haarN = haarR/(4π²); in Kitaev's labelling (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖² (planT_tie_kitaev, LL-0647). HA3 m2."
+  since: unreleased
+- id: LL-0650
+  title: "The Plancherel transform of SL(2,ℝ) intertwines the left and the right regular representations with unitary representations on its target: planT (L_h F) = planU h (planT F) and planT (R_h F) = planUR h (planT F) for every F in L² and every h, with no hypothesis"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelRegular.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_regRep, Lightlike.Lorentz.SL2ROddPlancherel.planT_regRepR]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "planT_regRep and planT_regRepR: for every h in SL(2,ℝ) and every F in L²(haarR); planU and planUR are unitary representations of SL(2,ℝ) on planH (PlancherelRep.lean: planU_mul, planUR_mul), acting by the principal series at −2ρ and by D_n^± on the blocks, with no phase in their statements. HA3 m2."
   since: unreleased
