@@ -71,7 +71,7 @@ Norm one of the q-6j matrix at every level r ≥ 2 [29]. q-orthogonality of the 
 ≥ 2 [30]. The boundary evaluation QDougall holds for the lowest sixth colours j1 - j5 and j4 - j2 with
 third colours from j1 - j2 up to j4 + j5 (respectively j1 + j2), by Jackson's sum and its degenerate
 case [31]. The boundary evaluation QDougallAll holds at every level r ≥ 2, and with it the
-q-orthogonality of the 6j symbol [30]. The Turaev–Viro state sum at r = 3 is an invariant of closed
+q-orthogonality of the 6j symbol [30]. The full q-orthogonality, off-diagonal included, Σ_x [x+1][q+1]{B A x; E F q}{B A x; E F q'} = δ_{qq'} for admissible q, holds at every level r ≥ 2 [74]. The Turaev–Viro state sum at r = 3 is an invariant of closed
 combinatorial 3-manifolds up to PL homeomorphism [32]. The fusion ring of SU(2) at level r - 2: the
 coefficients N_ab^c = 1 for admissible triples are symmetric, 0 is the unit, the quantum dimension [a+1]
 is multiplicative, and the ring is associative for r = 3, 4, 5, 6 [33]. The S matrix of SU(2) at level r
@@ -217,6 +217,7 @@ pieces [73]. Other levels, CP², and the comparison of the value with {2} are no
 71. Lightlike/TuraevViro/CraneYetterSphere.lean - `TV.craneYetterWeight_three_sphere6`
 72. Lightlike/TuraevViro/CraneYetterSphereSupport.lean - `TV.cone_of_ne_zero`
 73. Lightlike/TuraevViro/CraneYetterSphereCheck.lean - `TV.sphere_weight_one`
+74. Lightlike/TuraevViro/Reflect/OrthFull.lean - `TV.Refl.qSixJ_orth_all`, `TV.Refl.qSixJ_orth_offdiag`
 
 ## References
 

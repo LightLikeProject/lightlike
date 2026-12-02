@@ -1342,7 +1342,7 @@ milestones:
       - id: m2
         kind: main
         text: "The q-orthogonality identity (Lightlike.TV.qOrthogonality hr) holds for every level r ≥ 4, as a theorem with no hypothesis"
-        decls: [Lightlike.TV.Refl.qOrthogonality_proved]
+        decls: [Lightlike.TV.Refl.qOrthogonality_proved, Lightlike.TV.Refl.qSixJ_orth_all]
         hint: "qOrthogonality_proved holds for all r ≥ 2 (hypothesis 2 ≤ r only), so it covers r ≥ 4."
       - id: p1
         kind: piece
