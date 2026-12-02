@@ -2923,6 +2923,8 @@ import Lightlike.FieldTheory.ZeroDim.Ties
 import Lightlike.FieldTheory.RootedTrees.Basic
 import Lightlike.FieldTheory.RootedTrees.Coproduct
 import Lightlike.FieldTheory.RootedTrees.Cuts
+import Lightlike.FieldTheory.RootedTrees.Bialgebra
+import Lightlike.FieldTheory.RootedTrees.Tests
 import Lightlike.GFT.Borel.Deriv
 import Lightlike.GFT.Borel.NormBound
 import Lightlike.GFT.Borel.Local
