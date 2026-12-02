@@ -61,7 +61,7 @@ extrinsic curvature is symmetric [25] {5}. In four dimensions the spin connectio
 of the Christoffel connection by the frame, and its curvature is the Riemann tensor in the frame [26] {6}. The Holst
 action density adds to the Palatini term the dual term weighted by `1/γ`; on the tetrad connection the dual term
 vanishes by the first Bianchi identity and the Palatini term is `det e · R`, so the Holst density is the
-Einstein–Hilbert density for every `γ` [27] {5} {6}; the dual term of a constant rotation connection is not zero [27]. The densitized triad contracted with the variation of
+Einstein–Hilbert density for every `γ` [27] {5} {6}; the dual term of a constant rotation connection is not zero [27]. The field equations of a tetrad action are its critical points under compactly supported variations of the tetrad and Lorentz-valued variations of the connection; the metric of a non-degenerate tetrad is a coordinate metric, the tetrad connection is Lorentz-valued, and the connection equation `D_α(det e · e^{α[I} e^{βJ]}) = 0` holds for the flat tetrad with the zero connection and fails for a constant rotation connection [39] {6}. The densitized triad contracted with the variation of
 the spin connection is a divergence, so `∫ E δΓ = 0` and the functional derivative of `∫ Γ E` is `Γ`, the fact behind
 the canonical transformation to the Ashtekar–Barbero variables [28] {6}; the derivative of the spin connection along a
 path of co-triads satisfies the linearised compatibility, so this holds for the actual variation of `Γ` [29]. So on the
