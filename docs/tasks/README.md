@@ -303,7 +303,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#perturbative-qft
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
 | [`T-FT5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT5%22) | BRST and BV formalism in finite dimensions | henneaux-teitelboim-1992 | M | intermediate |  |
-| [`T-FT4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT4%22) | The renormalization group for finitely many couplings: flows, fixed points, linearization, critical exponents | delamotte-2007, hohenberg-krekhov-2015, levy-2026 | M | intermediate | FT1 |
+| [`T-FT4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT4%22) | The renormalization group for finitely many couplings: flows, fixed points, linearization, critical exponents | delamotte-2007, teschl-2012, hohenberg-krekhov-2015, … | M | intermediate | FT1 |
 | [`T-FT2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT2%22) | Renormalization of graphs: BPHZ forests, the Connes–Kreimer Hopf algebra (1998–2000), Birkhoff decomposition | connes-kreimer-2000, kreimer-1998, connes-kreimer-1998 | L | advanced | FT1 |
 | [`T-FT6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT6%22) | The Legendre–Fenchel transform and the one-particle-irreducible effective action | clason-2017, delamotte-2007 | M | intermediate | FT1 |
 | [`T-FT1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT1%22) | Gaussian integrals, Wick's theorem, Feynman graphs; zero-dimensional QFT as formal power series | borinsky-2018 | M | intermediate |  |
