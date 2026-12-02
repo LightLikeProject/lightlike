@@ -63,7 +63,8 @@ field solve the wave equation; the momentum eigenstates p_{α1}⋯p_{α2|h|} e^{
 symmetric (the Weyl spinor decomposition) [25]. The Penrose transform by contour integrals is a
 zero-rest-mass field of helicity −(n+1)/2, 0 and (n+1)/2 (differentiation under the integral sign), and
 for twistor functions of homogeneity 2h−2 it does not depend on the section of the line; the elementary
-solution 2πi/det x [26]. A complex momentum is null iff its bispinor is −λλ̃ᵀ, the factorization is
+solution 2πi/det x [26]. For a function of another degree it depends on the section: `1/λ₀`, of degree −1, gives
+0 and −2πi along two sections with the same points [86]. A complex momentum is null iff its bispinor is −λλ̃ᵀ, the factorization is
 unique up to little-group scaling; ⟨pq⟩[pq] = 2p·q, s_ij = ⟨ij⟩[ji], and the Schouten identities [27].
 Three-particle special kinematics (all angle or all square brackets vanish), and three-point amplitudes
 fixed by little-group scaling, x_12 = h_3 − h_1 − h_2, with the mass-dimension selection between angle
@@ -309,6 +310,9 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `kerr_surfaceGravity_extremal`, `kerrChiNorm_ext`
 85. Lightlike/GR/TwistorTimelike.lean - `twistorLine_inf_eq_bot_of_timelike`, `qC_ofReal`,
     `twistorLine_inf_ne_bot_of_null`
+86. Lightlike/GR/PenroseTransformDegree.lean - `Spinor.penroseScalar_wrongDegree_ne`,
+    `Spinor.penroseScalar_wrongDegree_affine`, `Spinor.penroseScalar_wrongDegree_rescaled`,
+    `Spinor.penroseScalar_rightDegree_eq`
 
 ## References
 

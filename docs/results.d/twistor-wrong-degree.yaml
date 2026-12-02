@@ -1,0 +1,13 @@
+- id: LL-XXXX-b
+  title: A twistor function of the wrong homogeneity degree gives a Penrose contour integral that depends on the section of the line, so it defines no field
+  area: GR
+  file: Lightlike/GR/PenroseTransformDegree.lean
+  decls: [Lightlike.Spinor.penroseScalar_wrongDegree_ne, Lightlike.Spinor.penroseScalar_wrongDegree_affine, Lightlike.Spinor.penroseScalar_wrongDegree_rescaled, Lightlike.Spinor.penroseScalar_rightDegree_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: adamo-2018, location: "eq. (3.40)", check: "integral formula"}
+  review: kernel-checked
+  note: "With the helicity-0 Penrose transform penroseScalar F λ c R x = ∮_{C(c, R)} ⟨λ dλ⟩ F(μ(x, λ), λ) of PenroseTransform.lean (LL-0249): the twistor function F(μ, λ) = 1/λ₀ is homogeneous of degree −1 (wrongDegreeF_homog), where helicity 0 needs −2. Along the affine section λ(z) = (1, z) over the unit circle its transform is 0 for every x (penroseScalar_wrongDegree_affine); along the rescaled section z⁻¹(1, z) = (1/z, 1), which has the same points in projective twistor space, it is −2πi for every x (penroseScalar_wrongDegree_rescaled, by penroseScalar_integrand_rescale: the integrand is multiplied by s^{d+2} = z⁻¹). So the two integrals differ (penroseScalar_wrongDegree_ne), and F defines no field. Control: the degree −2 function 1/λ₀² gives the same integral along both sections (penroseScalar_rightDegree_eq, from penroseScalar_rescale). Convention: the degree is Adamo's, homogeneity 2h − 2 for helicity h as in Adamo (3.15); the milestone's −2h − 2 is Penrose's convention, with the opposite sign of helicity, and at helicity 0 both are −2. One witness (one function, two sections) is given, not a statement for every wrong degree. The comparison with the source for this witness is pending; LL-0249 compares the transform with Adamo (3.39)–(3.40)."
+  since: unreleased

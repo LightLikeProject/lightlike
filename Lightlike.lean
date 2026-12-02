@@ -598,6 +598,7 @@ import Lightlike.GR.KLTBCJRelations.BCJ
 import Lightlike.GR.KLTBCJRelations.KLT
 import Lightlike.GR.KLTBCJRelations.Tests
 import Lightlike.GR.PenroseTransform
+import Lightlike.GR.PenroseTransformDegree
 import Lightlike.GR.WeylSpinor
 import Lightlike.GR.ZeroRestMass
 import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravity

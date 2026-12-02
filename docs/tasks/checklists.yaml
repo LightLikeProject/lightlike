@@ -2661,7 +2661,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A twistor function of the wrong homogeneity degree gives an integral that depends on the section, so no field is defined"
-        decls: []
+        decls: [Lightlike.Spinor.penroseScalar_wrongDegree_ne]
         hint: "Absent: the rescale lemmas (penroseScalar_rescale and the like) show only that the right degree works"
       - id: r1
         kind: review
