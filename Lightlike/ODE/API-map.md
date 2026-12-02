@@ -30,7 +30,7 @@ at most like e^{at} for any b < σ₊ and a > σ₋ [3]. Hence linearized instab
 positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues are, imaginary ones included [3] {2}.
 
 Trust checks: ẋ = −x is asymptotically stable and ẋ = x is not; the centre ẋ = (−y, x) satisfies the hypothesis of
-neither theorem; the Jordan block [[−1, 100], [0, −1]], whose symmetric part is not negative definite, is
+neither theorem; the Jordan block with rows (−1, 100) and (0, −1), whose symmetric part is not negative definite, is
 asymptotically stable [4].
 
 ## Lean References
