@@ -1097,17 +1097,17 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** Spacetime
 - **Does:** Existence and uniqueness of the Levi-Civita connection by the Koszul formula, in charts and on the manifold, and its smoothness.
-- **Files:** `Spacetime/LeviCivita.lean`, `Spacetime/LeviCivitaSmooth.lean`, `Spacetime/ChartCurvature.lean`, `Spacetime/Corners/ChartCovariant.lean`
-- **Key declarations:** `koszul`, `leviOf`, `contMDiffAt_gamHat_leviCivita`, `gamHat`
-- **Used in:** 12 files in 2 areas, 2 outside Spacetime; e.g. `Dirac/SphereDirac.lean`, `Dirac/SpinManifold.lean`, `Spacetime/ChartAgreement.lean`
+- **Files:** `Spacetime/LeviCivita.lean`, `Spacetime/LeviCivitaSmooth.lean`, `Spacetime/ChartCurvature.lean`, `Spacetime/Corners/ChartCovariant.lean`, `Spacetime/FlatConnection.lean`
+- **Key declarations:** `koszul`, `leviOf`, `contMDiffAt_gamHat_leviCivita`, `gamHat`, `flat_isCov`, `flat_curvatureAt`, `minkowski_satisfiesEinstein_proved`
+- **Used in:** 14 files in 2 areas, 2 outside Spacetime; e.g. `Dirac/SphereDirac.lean`, `Dirac/SpinManifold.lean`, `Spacetime/ChartAgreement.lean`
 
 ### Causal structure of Lorentzian manifolds and the causal ladder
 
 - **Area:** Spacetime
 - **Does:** Time orientation, causal curves, chronological and causal futures, the causal ladder up to global hyperbolicity and Cauchy surfaces, with checks on Minkowski space.
-- **Files:** `Spacetime/Causal/BasicRelations.lean`, `Spacetime/Causal/Ladder.lean`, `Spacetime/Causal/CurveOps.lean`
-- **Key declarations:** `Causal.IsChronological`, `Causal.IsCausal`, `Causal.IsStronglyCausal`, `Causal.IsTimeFunction`
-- **Used in:** 5 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/CausalLadder/TimeFunctionAssembly.lean`, `Spacetime/CausalLadder/CausalOpen.lean`, `Spacetime/Causal/MinkowskiGH.lean`
+- **Files:** `Spacetime/Causal/BasicRelations.lean`, `Spacetime/Causal/Ladder.lean`, `Spacetime/Causal/CurveOps.lean`, `Spacetime/CausalLadder/ChartCurve.lean`
+- **Key declarations:** `Causal.IsChronological`, `Causal.IsCausal`, `Causal.IsStronglyCausal`, `Causal.IsTimeFunction`, `Causal.mdifferentiableWithinAt_chart_symm`
+- **Used in:** 17 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/Causal/MinkowskiGH.lean`, `Spacetime/Causal/TimeCylinder.lean`, `Spacetime/CausalLadder/CausalOpen.lean`
 
 ### Lie derivative of a metric and Killing fields
 
@@ -1129,9 +1129,9 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** Spacetime
 - **Does:** The Palatini identity in coordinates, the variation of the Einstein–Hilbert action, and the identification of its critical points with the vacuum Einstein equations.
-- **Files:** `Spacetime/PalatiniCoord.lean`, `Spacetime/VariationCritical.lean`, `Spacetime/EHManifold/GHYBoundary.lean`
-- **Key declarations:** `palatini_coord`, `IsEHCritical`, `einsteinUp`
-- **Used in:** 14 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/EHManifold/ManifoldStationary.lean`, `Spacetime/EHManifold/BallCriticalConverse.lean`, `Spacetime/EHManifold/MatterEinstein.lean`
+- **Files:** `Spacetime/PalatiniCoord.lean`, `Spacetime/VariationCritical.lean`, `Spacetime/EHManifold/GHYBoundary.lean`, `Spacetime/VariationIntegral.lean`
+- **Key declarations:** `palatini_coord`, `IsEHCritical`, `einsteinUp`, `eh_first_variation`, `hasDerivAt_integral_family`
+- **Used in:** 19 files in 2 areas, 1 outside Spacetime; e.g. `Canonical/TetradFieldEquationsExplicit.lean`, `Spacetime/EHManifold/BallCritical.lean`, `Spacetime/EHManifold/BallCriticalConverse.lean`
 
 ### Coordinate Laplace–Beltrami operator with product and chain rules
 
@@ -1179,26 +1179,26 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** Spacetime
 - **Does:** A time orientation as a continuous timelike vector field with future-directed causal and timelike vectors, and the algebraic fact that a causal vector orthogonal to a timelike one is zero.
-- **Files:** `Spacetime/Causal/TimeOrientation.lean`, `Spacetime/CausalLadder/ConeAlgebra.lean`
-- **Key declarations:** `Causal.TimeOrientation`, `Causal.TimeOrientation.IsFutureCausal`, `Causal.TimeOrientation.IsFutureTimelike`, `IsLorentzianForm.eq_zero_of_orthogonal_timelike`
-- **Used in:** 97 files in 4 areas, 7 outside Spacetime; e.g. `Canonical/FoliationSpacelike.lean`, `GR/AdSTwo.lean`, `GR/KruskalOrientation.lean`
+- **Files:** `Spacetime/Causal/TimeOrientation.lean`, `Spacetime/CausalLadder/ConeAlgebra.lean`, `Spacetime/Causal/SmoothOrientation.lean`
+- **Key declarations:** `Causal.TimeOrientation`, `Causal.TimeOrientation.IsFutureCausal`, `Causal.TimeOrientation.IsFutureTimelike`, `IsLorentzianForm.eq_zero_of_orthogonal_timelike`, `Causal.exists_smooth_field`
+- **Used in:** 96 files in 4 areas, 7 outside Spacetime; e.g. `Canonical/FoliationSpacelike.lean`, `GR/AdSTwo.lean`, `GR/KruskalOrientation.lean`
 
 ### Jacobi's formula and the variation of the volume density
 
 - **Area:** Spacetime
 - **Does:** The derivative of det(G + tH) and of √|det(G + tH)| at t = 0 for invertible G, and the derivative of the matrix inverse, entrywise.
-- **Files:** `Spacetime/VariationDet.lean`
-- **Key declarations:** `hasDerivAt_det_add_smul`, `hasDerivAt_sqrt_abs_det_add_smul`, `hasDerivAt_inv_add_smul`, `differentiableAt_inv_entry`
-- **Used in:** 7 files in 3 areas, 2 outside Spacetime; e.g. `Canonical/AshtekarSymplectic.lean`, `Geometry/HeatKernel/CoordDensityDeriv.lean`, `Spacetime/EHManifold/FRVariation.lean`
+- **Files:** `Spacetime/VariationDet.lean`, `Spacetime/VariationInverse.lean`
+- **Key declarations:** `hasDerivAt_det_add_smul`, `hasDerivAt_sqrt_abs_det_add_smul`, `hasDerivAt_inv_add_smul`, `differentiableAt_inv_entry`, `pd_inv_eq`, `pd_sqrt_abs_det`
+- **Used in:** 13 files in 3 areas, 5 outside Spacetime; e.g. `Canonical/AshtekarSymplectic.lean`, `Canonical/ConnectionEquation.lean`, `Canonical/HolstFieldEquations.lean`
 - **Notes:** The derivative of the inverse is also proved in `Gauge/MatrixInverse.lean` (`Gauge.differentiableAt_inv_entry`) and in `Spacetime/PenroseSingularity/JacobiRiccati.lean`.
 
 ### Nondegenerate metrics of any signature
 
 - **Area:** Spacetime
 - **Does:** Smooth symmetric nondegenerate bilinear fields on a manifold, with Lorentzian metrics and Mathlib's Riemannian metrics as instances, and the positivity of the coordinate matrix in the Riemannian case.
-- **Files:** `Spacetime/NondegMetricBase.lean`, `Spacetime/NondegMetric.lean`
-- **Key declarations:** `NondegMetric.ofLorentzian`, `NondegMetric.ofRiemannian`, `NondegMetric.ofRiemannian_coordMetric_posDef`, `NondegMetric.ofRiemannian_abs_det`
-- **Used in:** 76 files in 4 areas, 70 outside Spacetime; e.g. `Canonical/Hypersurface.lean`, `Geometry/FlatTorusRiemannian.lean`, `Geometry/HeatKernel/DiagCoeffOne.lean`
+- **Files:** `Spacetime/NondegMetricBase.lean`, `Spacetime/NondegMetric.lean`, `Spacetime/EHManifold/Perturbation.lean`
+- **Key declarations:** `NondegMetric.ofLorentzian`, `NondegMetric.ofRiemannian`, `NondegMetric.ofRiemannian_coordMetric_posDef`, `NondegMetric.ofRiemannian_abs_det`, `SymBilinField`, `NondegMetric.addSmul`
+- **Used in:** 104 files in 4 areas, 70 outside Spacetime; e.g. `Canonical/Hypersurface.lean`, `Geometry/FlatTorusRiemannian.lean`, `Geometry/HeatKernel/DiagCoeffOne.lean`
 
 ### Conserved momenta of cyclic coordinates along geodesics
 
