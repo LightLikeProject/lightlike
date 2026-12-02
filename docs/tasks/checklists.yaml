@@ -2683,7 +2683,7 @@ milestones:
         kind: main
         text: "The holonomy around the parallelogram with sides εξ, εη at x is 1 + ε² F_x(η, ξ) + O(ε³)"
         decls: [Lightlike.Gauge.squareHolonomy_eq]
-        hint: "On main (Lightlike/Gauge/Connection/SmallLoop.lean, after Svetlichny eq. (62)); no docs/results.yaml entry yet"
+        hint: "On main (Lightlike/Gauge/Connection/SmallLoop.lean, after Svetlichny eq. (62)); catalogue entry LL-0651, cited in the Gauge/Connection API map (entry 5)"
       - id: t1
         kind: trust
         text: "The U(1) holonomy around a loop is exp(i · flux)"
