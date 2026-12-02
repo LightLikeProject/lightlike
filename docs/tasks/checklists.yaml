@@ -2727,11 +2727,11 @@ milestones:
       - id: t1
         kind: trust
         text: "The basic SU(2) map of winding number 1 changes the action by −2πk"
-        decls: []
+        decls: [Lightlike.Gauge.ChernSimons.integral_windingDensity_basicMap, Lightlike.Gauge.ChernSimons.chernSimons_gaugeTr_basicMap]
       - id: t2
         kind: trust
         text: "A wrong normalisation of κ gives changes that are not integer multiples of 2π"
-        decls: []
+        decls: [Lightlike.Gauge.ChernSimons.exp_chernSimons_basicMap_iff, Lightlike.Gauge.ChernSimons.exp_chernSimons_basicMap_wrong]
       - id: r1
         kind: review
         text: "The statements match Dunne, arXiv:hep-th/9902115, eqs. (55)–(61), and Baez, arXiv:gr-qc/9905087, §2"
