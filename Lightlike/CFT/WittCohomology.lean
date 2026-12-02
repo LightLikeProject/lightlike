@@ -16,6 +16,10 @@ the cocycle condition at `(L₀, L_m, Lₙ)` gives `(m + n) ω(L_m, Lₙ) = 0` (
 the recursion `(m + 2) c_m = (m - 1) c_{m+1} + (2m + 1) c₁` for `c_m = ω(L_m, L_{-m})`, whose solutions are
 `A (m³ - m)/12 + B m` (`cv_diag`). Control: a symmetric form such as `δ_{m+n,0}` is not even a 2-cochain
 (`symmDelta_not_twoCochain`).
+
+The cocycle `m δ_{m+n,0}` (`shiftCocycle`) is the coboundary of `L₀ ↦ -1/2` (`shiftCochain_eq_d₁₂`), so its extension
+splits: it is isomorphic to the trivial extension by the translation by the coboundary (`shiftCocycle_split`, Mathlib's
+`LieEquiv.ofCoboundary`), and it has a Lie algebra section of the projection (`shiftCocycle_section`).
 -/
 
 namespace Lightlike.CFT
@@ -239,4 +243,45 @@ theorem virasoroCocycle_not_coboundary_complex (f : witt ℂ →ₗ[ℂ] wittTri
     (virasoroCocycle ℂ : twoCochain ℂ (witt ℂ) (wittTriv ℂ)) ≠ d₁₂ ℂ (witt ℂ) (wittTriv ℂ) f :=
   virasoroCocycle_not_coboundary f
 
+/-! ### The coboundary `m δ_{m+n,0}` gives a split extension -/
+
+/-- The 1-cochain `L₀ ↦ -1/2` (`Lₙ ↦ 0` for `n ≠ 0`), whose coboundary is `m δ_{m+n,0}`. -/
+noncomputable def shiftPrimitive : witt K →ₗ[K] wittTriv K :=
+  (TrivialLieModule.equiv K (witt K) K).symm.toLinearMap ∘ₗ ((-1 / 2 : K) • Finsupp.lapply 0) ∘ₗ
+    (witt.toFinsupp K).toLinearMap
+
+/-- The cocycle `m δ_{m+n,0}`, a coboundary. -/
+noncomputable def shiftCocycle : twoCocycle K (witt K) (wittTriv K) :=
+  ⟨shiftCochain, by
+    rw [show (shiftCochain : twoCochain K (witt K) (wittTriv K)) = d₁₂ K (witt K) (wittTriv K) shiftPrimitive from
+      shiftCochain_eq_d₁₂]
+    exact d₁₂_mem_twoCocycle _⟩
+
+/-- **The extension by `m δ_{m+n,0}` is split**: it is isomorphic, as an extension, to the trivial extension
+(the cocycle `0`), by the translation by the coboundary (Mathlib's `LieEquiv.ofCoboundary`). -/
+noncomputable def shiftCocycle_split :
+    LieAlgebra.ofTwoCocycle (0 : twoCocycle K (witt K) (wittTriv K)) ≃ₗ⁅K⁆
+      LieAlgebra.ofTwoCocycle (shiftCocycle (K := K)) :=
+  LieEquiv.ofCoboundary (0 : twoCocycle K (witt K) (wittTriv K)) (shiftCocycle (K := K)) shiftPrimitive (by
+    rw [ZeroMemClass.coe_zero, zero_add]
+    exact shiftCochain_eq_d₁₂)
+
+/-- The section `x ↦ (x, 0)` of the trivial extension is a Lie algebra morphism. -/
+noncomputable def trivSection : witt K →ₗ⁅K⁆ LieAlgebra.ofTwoCocycle (0 : twoCocycle K (witt K) (wittTriv K)) where
+  toFun x := LieAlgebra.ofProd _ (x, 0)
+  map_add' x y := by rw [← LieAlgebra.of_add]; simp
+  map_smul' r x := by rw [← LieAlgebra.of_smul]; simp
+  map_lie' {x y} := by
+    rw [LieAlgebra.bracket_ofTwoCocycle]
+    simp
+
+/-- **The extension by `m δ_{m+n,0}` has a Lie algebra section**: a morphism `s` from the Witt algebra with
+`proj ∘ s = id`, so the extension splits. -/
+theorem shiftCocycle_section :
+    ∃ s : witt K →ₗ⁅K⁆ LieAlgebra.ofTwoCocycle (shiftCocycle (K := K)),
+      ∀ x, ((LieAlgebra.ofProd (shiftCocycle (K := K))).symm (s x)).1 = x :=
+  ⟨(shiftCocycle_split (K := K)).toLieHom.comp trivSection, fun x => by
+    simp [shiftCocycle_split, trivSection]⟩
+
 end Lightlike.CFT
+
