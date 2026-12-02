@@ -60,7 +60,7 @@ noncomputable def net15jCut01 (X₀ X₁ : Module.End k (ModelSpace k)) : Module
 
 /-- The cups and the bottom vertex of `3̂` below the slot of `0̂` are a state on `024 + I3 + 014 + 124 + 2·234 + 024`
 strands. -/
-theorem isTLWord_net15jCutBot0 (h3b : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) :
+theorem isTLWord_net15jCutBot0_triad (h3b : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) :
     IsTLWord (a ^ 2) 0 (J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4} + 2 * J {2, 3, 4} + J {0, 2, 4})
       (net15jCutBot0 a J I : Module.End k (ModelSpace k)) := by
   obtain ⟨_, _, _⟩ := h3b.arms
@@ -137,7 +137,7 @@ theorem isTLWord_net15jCut01 (hT : Net15jAdmissible J I) {X₀ X₁ : Module.End
     IsTLWord (a ^ 2) 0 0 (net15jCut01 a J I X₀ X₁) := by
   have hTop := isTLWord_net15jCutTop01 (k := k) a J I hT
   obtain ⟨_, _, _, _, _, _, _, _, _, t3'⟩ := hT
-  have hB := isTLWord_net15jCutBot0 (k := k) a J I t3'
+  have hB := isTLWord_net15jCutBot0_triad (k := k) a J I t3'
   set q := a ^ 2
   set h := J {0, 2, 4}; set c := J {0, 1, 4}; set D := J {0, 3, 4}
   set E := J {1, 2, 3}; set F := J {1, 3, 4}; set G := J {0, 2, 3}; set i := J {1, 2, 4}; set j := J {2, 3, 4}
