@@ -5395,12 +5395,12 @@
   title: "The Spin(4) representation (j₊, j₋) = (n/2, m/2) is irreducible over the complex numbers, for every n, m: the external tensor product of two irreducible representations of SU(2) is an irreducible representation of SU(2) x SU(2)"
   area: Spin4
   file: Lightlike/Spin4/Rep.lean
-  decls: [Lightlike.Spin4.spin4Tensor_isIrreducible, Lightlike.Spin4.spin4Representation_isIrreducible, Lightlike.Spin4.isInvariant_eq_bot_or_eq_top, Lightlike.Spin4.isIrreducible_extTprod]
+  decls: [Lightlike.Spin4.spin4Tensor_isIrreducible, Lightlike.Spin4.spin4Representation_isIrreducible, Lightlike.Spin4.isInvariant_eq_bot_or_eq_top]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). The general statement isIrreducible_extTprod (Lightlike/Spin4/Burnside.lean) is the external tensor product of irreducible representations of two groups over an algebraically closed field, proved with Burnside's theorem; the SU(2) spin representations are irreducible by spinRepresentation_isIrreducible. The converse (these are all the irreducible representations) is Lightlike.Spin4.spin4Rep_complete (Completeness.lean). No hypotheses."
+  note: "Comparison pending (no source was read at a cited location). The general statement isIrreducible_extTprod (Lightlike/Spin4/Burnside.lean) is the external tensor product of irreducible representations of two groups over an algebraically closed field, proved with Burnside's theorem; the SU(2) spin representations are irreducible by spinRepresentation_isIrreducible. The converse (these are all the irreducible representations) is Lightlike.Spin4.spin4Rep_complete (Completeness.lean). No hypotheses. isIrreducible_extTprod (the external tensor product of irreducible representations is irreducible) is declared in Lightlike/Spin4/Burnside.lean and has its own entry."
   since: unreleased
 - id: LL-0410
   title: "The dimension of the Spin(4) representation (j₊, j₋) = (n/2, m/2) is (2j₊+1)(2j₋+1) = (n+1)(m+1), for the abstract tensor space and for the matrix space"
@@ -5771,14 +5771,14 @@
   title: Stellar equivalence and bistellar equivalence agree for closed combinatorial manifolds, in both directions, inside an infinite vertex type
   area: PL
   file: Lightlike/PL/PachnerMain.lean
-  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn, Lightlike.PL.SComplex.BistellarEquiv.stellarEquiv]
+  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn]
   status: proven
   tier: established
   source:
     refs:
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
-  note: "The two directions of Pachner's theorem, stellar version, the pieces of LL-0023. A bistellar equivalence implies a stellar equivalence for any complexes (BistellarEquiv.stellarEquiv, in Lightlike/PL/Pachner.lean). A stellar equivalence inside an infinite vertex type, from a closed combinatorial n-manifold K (IsMfdIn false n K), implies a bistellar equivalence inside it (StellarEquivIn.bistellarEquivIn), by induction on the stellar moves using that stellar equivalence preserves being a closed combinatorial manifold and that the stellar move at a face of a manifold is a chain of bistellar moves (bistellarEquivIn_starAt). KIND representation: Lickorish's Theorem 5.9 (Newman, Pachner), read at that location in the registry, states the equivalence for PL homeomorphic complexes; the statements here are about stellar equivalence, and the PL homeomorphism form is pachner_plHomeomorphic (LL-0065, from Newman's theorem), as the docstring says. The vertex type must be infinite (unlimited supply of new vertices), which the final statement SComplex.pachner removes by working with BistellarEquiv."
+  note: "The two directions of Pachner's theorem, stellar version, the pieces of LL-0023. A bistellar equivalence implies a stellar equivalence for any complexes (BistellarEquiv.stellarEquiv, in Lightlike/PL/Pachner.lean). A stellar equivalence inside an infinite vertex type, from a closed combinatorial n-manifold K (IsMfdIn false n K), implies a bistellar equivalence inside it (StellarEquivIn.bistellarEquivIn), by induction on the stellar moves using that stellar equivalence preserves being a closed combinatorial manifold and that the stellar move at a face of a manifold is a chain of bistellar moves (bistellarEquivIn_starAt). KIND representation: Lickorish's Theorem 5.9 (Newman, Pachner), read at that location in the registry, states the equivalence for PL homeomorphic complexes; the statements here are about stellar equivalence, and the PL homeomorphism form is pachner_plHomeomorphic (LL-0065, from Newman's theorem), as the docstring says. The vertex type must be infinite (unlimited supply of new vertices), which the final statement SComplex.pachner removes by working with BistellarEquiv. BistellarEquiv.stellarEquiv is declared in Lightlike/PL/Pachner.lean and has its own entry."
   since: unreleased
 
 - id: LL-0441
@@ -5940,12 +5940,12 @@
   title: "Shale's criterion for the CCR: in a Fock representation of the Weyl relations over a complex Hilbert space h, a Bogoliubov transformation T (a continuous real-linear bijection preserving the symplectic form Im⟪·,·⟫) is implemented by a unitary U with U W(f) = W(Tf) U if and only if its antilinear part is Hilbert-Schmidt; necessity and sufficiency are separate theorems"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/ShaleSufficiency.lean
-  decls: [Lightlike.OperatorAlgebras.shale_criterion, Lightlike.OperatorAlgebras.shale_necessity_of_implements, Lightlike.OperatorAlgebras.shale_sufficiency_of_hilbertSchmidt]
+  decls: [Lightlike.OperatorAlgebras.shale_criterion, Lightlike.OperatorAlgebras.shale_sufficiency_of_hilbertSchmidt]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending for this statement: Shale's own paper (1962) was not read, and the statement for a general symplectic transformation was not compared with Derezinski at a cited location (the comparison made for LL-0205 is for a unitary r of the one-particle space, Theorem 24, p. 27). The proofs are this library's own: necessity (ShaleNecessity.lean) from the Gaussian vacuum overlaps and the uncertainty matrix, sufficiency (ShaleSufficiency.lean) from the vacuum projections of finitely many modes, without a polar decomposition. Hypotheses, stated in the Lean theorems: h is a complex inner product space and the space K of the Fock representation is complete (the Lean statements also assume CompleteSpace h); T is a Bogoliubov transformation of h as defined in Weyl.lean; Implements is existence of a unitary of K with the intertwining relation. No unproved hypothesis."
+  note: "Comparison pending for this statement: Shale's own paper (1962) was not read, and the statement for a general symplectic transformation was not compared with Derezinski at a cited location (the comparison made for LL-0205 is for a unitary r of the one-particle space, Theorem 24, p. 27). The proofs are this library's own: necessity (ShaleNecessity.lean) from the Gaussian vacuum overlaps and the uncertainty matrix, sufficiency (ShaleSufficiency.lean) from the vacuum projections of finitely many modes, without a polar decomposition. Hypotheses, stated in the Lean theorems: h is a complex inner product space and the space K of the Fock representation is complete (the Lean statements also assume CompleteSpace h); T is a Bogoliubov transformation of h as defined in Weyl.lean; Implements is existence of a unitary of K with the intertwining relation. No unproved hypothesis. The necessity direction shale_necessity_of_implements is declared in Lightlike/OperatorAlgebras/ShaleNecessity.lean and has its own entry."
   since: unreleased
 - id: LL-0454
   title: "Peter–Weyl (Hilbert sum form) for the normalised Haar measure: for every compact Hausdorff group, L²(G, μ) with μ the Haar measure normalised on the whole group (Measure.haarMeasure ⊤) is the Hilbert direct sum of the isotypic components of the irreducible unitary representation classes, with no hypothesis on the measure"
@@ -6042,12 +6042,12 @@
   title: "The standard models of closed surfaces are fixed by orientability and Euler characteristic: the sphere with g handles has χ = 2 − 2g, the connected sum of k + 1 projective planes has χ = 1 − k, and two standard models of the same orientability and the same Euler characteristic are equal"
   area: Surfaces
   file: Lightlike/Surfaces/Classify.lean
-  decls: [Lightlike.Surfaces.stdModel_eq_of_inv, Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
+  decls: [Lightlike.Surfaces.stdModel_eq_of_inv]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis."
+  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis. euler2_stdModel_true and euler2_stdModel_false are declared in Lightlike/Surfaces/Models.lean and have their own entry."
   since: unreleased
 - id: LL-0462
   title: The Lorentzian discrete Einstein equations - for non-degenerate squared edge lengths, the Lorentzian Regge action is stationary under every variation of the squared lengths that fixes the boundary lengths exactly when the sum over the interior triangles at each interior edge of the derivative of the triangle area with respect to the squared edge length times the Lorentzian deficit vanishes
@@ -7173,14 +7173,14 @@
   title: The smooth Killing fields of a metric of any signature are closed under sums and real multiples and form a real Lie algebra under the bracket of vector fields
   area: Spacetime
   file: Lightlike/Spacetime/KillingLieAlgebra.lean
-  decls: [Lightlike.IsKillingNear.add, Lightlike.IsKillingNear.smul, Lightlike.killingSubmodule, Lightlike.instLieRingKilling, Lightlike.instLieAlgebraKilling]
+  decls: [Lightlike.killingSubmodule, Lightlike.instLieRingKilling, Lightlike.instLieAlgebraKilling]
   status: proven
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (5.46)", check: "commutator"}
   review: kernel-checked
-  note: "The smooth fields that are Killing near a point (the Lie derivative of g vanishes near the point on all smooth fields) are closed under sums and real multiples (IsKillingNear.add, .smul, from the additivity of the Lie derivative in the field) and, with the bracket of LL-0172, form a real vector space killingSubmodule with a LieRing and LieAlgebra structure; the Jacobi identity is Mathlib's mlieBracket_jacobi. Carroll states only that the commutator of Killing fields is Killing (p. 141, after eq. (5.46)), not the linear structure or the Jacobi identity, which are the standard properties of the bracket. Limits: the carrier is the smooth fields that are Killing near the given point (germs are not identified), so it is a Lie algebra of fields defined on a neighbourhood of that point; it is not a statement about global Killing fields or the dimension bound. Comparison with a source for the Lie algebra structure is pending."
+  note: "The smooth fields that are Killing near a point (the Lie derivative of g vanishes near the point on all smooth fields) are closed under sums and real multiples (IsKillingNear.add, .smul, from the additivity of the Lie derivative in the field) and, with the bracket of LL-0172, form a real vector space killingSubmodule with a LieRing and LieAlgebra structure; the Jacobi identity is Mathlib's mlieBracket_jacobi. Carroll states only that the commutator of Killing fields is Killing (p. 141, after eq. (5.46)), not the linear structure or the Jacobi identity, which are the standard properties of the bracket. Limits: the carrier is the smooth fields that are Killing near the given point (germs are not identified), so it is a Lie algebra of fields defined on a neighbourhood of that point; it is not a statement about global Killing fields or the dimension bound. Comparison with a source for the Lie algebra structure is pending. IsKillingNear.add and IsKillingNear.smul are declared in Lightlike/Spacetime/KillingAlgebra.lean and have their own entry."
   since: unreleased
 - id: LL-0556
   title: The Poincare ball model of hyperbolic space, the conformal-time chart of de Sitter space and the Poincare patch of anti-de Sitter space are coordinate metrics (smooth, symmetric, invertible) on their open domains
@@ -7514,12 +7514,12 @@
   title: "The Dirac spectrum of the round unit 2-sphere on the sections of its spinor bundle: for a Clifford module of real dimension 4 and the spin structure of the 2-sphere, a nonzero smooth section σ of the spinor bundle with Dσ = λσ exists exactly for λ = ±(k+1), k a natural number, and these eigenvalues have real multiplicity 4(k+1), i.e. complex multiplicity 2(k+1)"
   area: GR
   file: Lightlike/Dirac/SphereSpectrumSections.lean
-  decls: [Lightlike.Dirac.sphere_dirac_spectrum_sections, Lightlike.Dirac.eigenSections, Lightlike.Dirac.mem_eigenSections, Lightlike.Dirac.sphereSpinStructure]
+  decls: [Lightlike.Dirac.sphere_dirac_spectrum_sections, Lightlike.Dirac.eigenSections, Lightlike.Dirac.mem_eigenSections]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). The manifold is the library's S2 (Mathlib's unit sphere of ℝ³, model I2) with the round metric; sphereSpinStructure has two orthonormal frames from explicit stereographic projections from the north and the south pole, the frame change a rotation and its Spin(2) lift ι(y/|y|)ι(e₁) (Lightlike/Dirac/SphereSpin.lean). eigenSections ρ λ = {σ | σ.dirac = λ • σ} (mem_eigenSections). The proof identifies the eigensections with the two-chart eigenspinors of sphere_spectrum through the north chart: the spin-connection coefficients of the north frame are y_c δ_ab − y_b δ_ac (connForm_sphere_north, Koszul formula), so the Dirac operator in the north frame is the chart operator diracF ρ stereoF stereoOmega (dirac_sphere_north), and the south frame gives the transfer of the two-chart model (transfer_identity). Non-vacuity: the quaternions as the Cl₂-module (SphereSpectrumTests)."
+  note: "Comparison pending (no source was read at a cited location). The manifold is the library's S2 (Mathlib's unit sphere of ℝ³, model I2) with the round metric; sphereSpinStructure has two orthonormal frames from explicit stereographic projections from the north and the south pole, the frame change a rotation and its Spin(2) lift ι(y/|y|)ι(e₁) (Lightlike/Dirac/SphereSpin.lean). eigenSections ρ λ = {σ | σ.dirac = λ • σ} (mem_eigenSections). The proof identifies the eigensections with the two-chart eigenspinors of sphere_spectrum through the north chart: the spin-connection coefficients of the north frame are y_c δ_ab − y_b δ_ac (connForm_sphere_north, Koszul formula), so the Dirac operator in the north frame is the chart operator diracF ρ stereoF stereoOmega (dirac_sphere_north), and the south frame gives the transfer of the two-chart model (transfer_identity). Non-vacuity: the quaternions as the Cl₂-module (SphereSpectrumTests). The spin structure sphereSpinStructure used here is a definition of Lightlike/Dirac/SphereSpin.lean."
   since: unreleased
 - id: LL-0585
   title: Stellar subdivisions of a closed combinatorial 3-manifold at a tetrahedron or a triangle are forward Pachner moves, and no edge subdivision is a forward descendant
@@ -7777,14 +7777,14 @@
   title: The Plancherel formula of SL(2,ℝ) for every F in L²(SL(2,ℝ)) in terms of the library's even and odd principal series and the discrete series D_n^+ and D_n^-, over all K-types, with the densities ρ tanh(πρ) and ρ coth(πρ) and the formal degrees (n − 1)/(8π²)
   area: Lorentz
   file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTie.lean
-  decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_tie, Lightlike.Lorentz.SL2ROddPlancherel.hsSeries, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityE, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityO, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae_of_integrable, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_ae_of_integrable, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_unique, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_unique, Lightlike.Lorentz.SL2ROddPlancherel.hsMinus_eq_discreteSeries, Lightlike.Lorentz.SL2ROddPlancherel.hsPlus_eq_discreteSeriesMinus, Lightlike.Lorentz.SL2ROddPlancherel.formalDegree_eq_half_weight]
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_tie, Lightlike.Lorentz.SL2ROddPlancherel.hsSeries, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityE, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityO]
   status: proven
   tier: established
   source:
     refs:
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
   review: kernel-checked
-  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L² (hsMinus_eq_discreteSeries, hsPlus_eq_discreteSeriesMinus). tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure (formalDegree_eq_half_weight). Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral). Comparison with the source: pending; Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement."
+  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L² (hsMinus_eq_discreteSeries, hsPlus_eq_discreteSeriesMinus). tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure (formalDegree_eq_half_weight). Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral). Comparison with the source: pending; Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement. The ingredients tieOutEven_ae_of_integrable and tieOutOdd_ae_of_integrable (TieCompact.lean), tieOutEven_unique and tieOutOdd_unique (TieExtension.lean), hsMinus_eq_discreteSeries and formalDegree_eq_half_weight (DiscreteTie.lean) and hsPlus_eq_discreteSeriesMinus (DiscreteMinusTie.lean), all in Lightlike/Lorentz/SL2ROddPlancherel/, are cited in the Lorentz API map."
   since: unreleased
 - id: LL-0607
   title: "A curve with timelike velocity almost everywhere, without a margin, still joins its endpoints in the timelike future"
@@ -8234,4 +8234,66 @@
   source: pending
   review: kernel-checked
   note: "For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex, cyVertexLoc r J I = cyVertexSixJ r J I: the sum over the middle channel x of Δ_x times the braiding eigenvalue Rbr times five quantum 6j symbols qSixJ with signs (-1)^((a_t + b_t + x)/2), times the x-independent square roots of the outer theta nets. Around the cycle of the five tetrahedra the square roots of the middle theta nets cancel to signs (prod_tlTet_div). This is a form of the vertex. It is not the statement that the vertex is the evaluation of the 15j network of Crane–Kauffman–Yetter, Fig. 23, which is checked numerically only. Comparison pending: cky-1997 was not read at a cited location for this entry."
+  since: unreleased
+- id: LL-0642
+  title: The external tensor product of two irreducible finite-dimensional representations over an algebraically closed field is irreducible
+  area: Spin4
+  file: Lightlike/Spin4/Burnside.lean
+  decls: [Lightlike.Spin4.isIrreducible_extTprod]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "isIrreducible_extTprod: for irreducible representations ρ of G on V and σ of H on W, finite-dimensional over an algebraically closed field, the external tensor product is an irreducible representation of G × H. By Burnside's theorem the operators ρ g ⊗ 1 and 1 ⊗ σ h generate all of End (V ⊗ W). It was listed in LL-0409 (Rep.lean), which applies it to Spin(4). It has its own entry because it is declared in Burnside.lean. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-0643
+  title: Bistellar equivalence implies stellar equivalence, for all complexes
+  area: PL
+  file: Lightlike/PL/Pachner.lean
+  decls: [Lightlike.PL.SComplex.BistellarEquiv.stellarEquiv]
+  status: proven
+  tier: established
+  kind: elementary
+  source:
+    refs:
+      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+  review: kernel-checked
+  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean."
+  since: unreleased
+- id: LL-0644
+  title: "Shale's criterion, necessity: a Bogoliubov transformation implemented in a Fock representation of the CCR has a Hilbert–Schmidt antilinear part"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/ShaleNecessity.lean
+  decls: [Lightlike.OperatorAlgebras.shale_necessity_of_implements]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "shale_necessity_of_implements: if a Bogoliubov transformation T of a complex Hilbert space h is implemented by a unitary in a Fock representation R, then the antilinear part of T is Hilbert–Schmidt. It is the necessity half of Shale's criterion, LL-0453 (ShaleSufficiency.lean), where it was listed. It has its own entry because it is declared in ShaleNecessity.lean. No unproved hypothesis. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-0645
+  title: "The Euler characteristics of the standard surface models: χ = 2 − 2g for the orientable model of genus g, χ = 1 − k for the non-orientable model with k + 1 cross-caps"
+  area: Surfaces
+  file: Lightlike/Surfaces/Models.lean
+  decls: [Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "euler2 (stdModel true g) = 2 − 2g and euler2 (stdModel false k) = 1 − k, for the standard models of Models.lean: the tetrahedron boundary with g tori, resp. k + 1 projective planes, attached. They were listed in LL-0461 (Classify.lean) and have their own entry because they are declared in Models.lean. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-0646
+  title: Smooth fields that are Killing near a point are closed under sums and real multiples
+  area: Spacetime
+  file: Lightlike/Spacetime/KillingAlgebra.lean
+  decls: [Lightlike.IsKillingNear.add, Lightlike.IsKillingNear.smul]
+  status: proven
+  tier: established
+  kind: elementary
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (5.46)", check: "commutator"}
+  review: kernel-checked
+  note: "IsKillingNear.add and IsKillingNear.smul: for vector fields smooth near x and Killing near x (the Lie derivative of the metric vanishes near x), X + Y and c • X are Killing near x, for a metric of any signature. They were listed in LL-0555 (KillingLieAlgebra.lean) and have their own entry because they are declared in KillingAlgebra.lean. Comparison with a source for the linear structure is pending, as in LL-0555."
   since: unreleased
