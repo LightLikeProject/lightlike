@@ -356,6 +356,7 @@ import Lightlike.Errata.DerezinskiZeroSpace
 import Lightlike.FourD.Boundary
 import Lightlike.FourD.Complex
 import Lightlike.FourD.Orientation
+import Lightlike.FourD.Relabel
 import Lightlike.FourD.Pachner
 import Lightlike.FourD.Tests
 import Lightlike.FourD.ComplexProjectivePlane
@@ -2613,6 +2614,9 @@ import Lightlike.TuraevViro.CraneYetterSphereCheck
 import Lightlike.TuraevViro.CraneYetterSphereSupport
 import Lightlike.TuraevViro.CraneYetterSphereSum
 import Lightlike.TuraevViro.CraneYetterMoves
+import Lightlike.TuraevViro.CraneYetterOrder
+import Lightlike.TuraevViro.CraneYetterRelabel
+import Lightlike.TuraevViro.RecoupleSum
 import Lightlike.TuraevViro.CraneYetterDims
 import Lightlike.TuraevViro.CraneYetterTests
 import Lightlike.TuraevViro.LevelOne

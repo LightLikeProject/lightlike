@@ -147,6 +147,13 @@ is 2⁻²⁷ · 2²⁸ (1 - i) = 2 - 2i, the closed form N^{χ/2} κ^{σ} of Cra
 the opposite orientation gives 2 + 2i [94]. The signature of the orientation is computed outside Lean, and other
 levels are not evaluated.
 
+The state sum of a relabelled complex is a sum over the colourings of the original one, and an order-preserving
+relabelling keeps it [95]. Ordering independence for a fixed geometric orientation, on complexes in which every
+tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96]. For that case the
+tetrahedra through the edge of the two values change basis; when the matrices of the two 4-simplices through each such
+tetrahedron are orthogonal, the change does not alter the sum [97]. The local identity of the vertex under the
+transposition is not yet formalized. [TODO]
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -272,6 +279,11 @@ levels are not evaluated.
 93. Lightlike/TuraevViro/CraneYetterCP2Data.lean - `TV.cp2Face`, `TV.cp2S`, `TV.cp2Cert_spec`, `TV.cp2S_tets`
 94. Lightlike/TuraevViro/CraneYetterCP2Sum.lean - `TV.craneYetter_three_cp2_eq_sum`, `TV.weight_extCol_gauge`,
     `TV.sum_weight_cp2`, `TV.craneYetter_three_cp2`, `TV.craneYetter_three_cp2_neg`
+95. Lightlike/TuraevViro/CraneYetterRelabel.lean - `TV.pushCol`, `TV.craneYetter_relabel_eq_sum`,
+    `TV.craneYetter_relabel_of_strictMonoOn`
+96. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
+    `TV.craneYetter_relabel_of_swaps`
+97. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 
 ## References
 
