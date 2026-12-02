@@ -185,6 +185,7 @@ def detach (Γ : LGraph (n + l) (k + l)) (hΓ : IsSourceForm Γ) : LegGraph n k 
 
 /-! ### The bijection -/
 
+/-- Detaching the attached sources gives back the graph with its leg list. -/
 theorem detach_attach (L : LegGraph n k l) : detach (attach L) (isSourceForm_attach L) = L := by
   refine LegGraph.ext' (LGraph.ext (funext fun i => ?_) (funext fun i => ?_)) ?_
   · exact leftOf_eq_iff.mpr (show attS (attach L) (Sum.inl i) = Sum.inl (L.Γ.att i) by rw [attS_attach]; rfl)
@@ -200,6 +201,7 @@ theorem detach_attach (L : LegGraph n k l) : detach (attach L) (isSourceForm_att
   · funext j
     exact leftOf_eq_iff.mpr (by rw [invS_attach, attachInvS_src])
 
+/-- Attaching sources to the detached graph gives back a graph in source form. -/
 theorem attach_detach (Γ : LGraph (n + l) (k + l)) (hΓ : IsSourceForm Γ) : attach (detach Γ hΓ) = Γ := by
   have hatt : attS (attach (detach Γ hΓ)) = attS Γ := by
     rw [attS_attach]
