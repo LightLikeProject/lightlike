@@ -2811,6 +2811,7 @@ import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.WordProjector
 import Lightlike.TemperleyLieb.WordTrace
 import Lightlike.TuraevViro.MidBandRoot
+import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.Rotation
