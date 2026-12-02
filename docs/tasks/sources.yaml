@@ -1345,6 +1345,8 @@ milestones:
     class: sourced
     refs:
       - {ref: cky-1997, location: "Theorem 3.2", check: "invariant"}
+      - {ref: cky-1997, location: "Proposition 6.2, p. 38", check: "tortile"}
+      - {ref: cky-1997, location: "§5", check: "Chainmail"}
   QU3:
     class: sourced
     refs:
