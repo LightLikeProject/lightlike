@@ -75,11 +75,13 @@ def load_plan(root=ROOT):
 def schema_problems(ms, data, v1):
     probs = []
     for k in data:
-        if k not in ("v1.0", "milestones"):
+        if k not in ("v1.0", "v2.0", "milestones"):
             probs.append(f"unknown top-level key {k!r}")
     want = (data.get("v1.0") or {}).get("count")
     if want is not None and len(v1) != want:
         probs.append(f"v1.0: the areas and sizes give {len(v1)} milestones, not {want}")
+    v2 = v2_ids(ms, data)
+    probs += v2_problems(data.get("v2.0"), v2, v1)
     entries = data.get("milestones") or {}
     rankings, issues = {}, {}
     for mid, e in entries.items():
@@ -88,10 +90,11 @@ def schema_problems(ms, data, v1):
             probs.append(f"{where}: not a milestone of milestones.md")
             continue
         e = e or {}
-        allowed = {"issue", "ranking", "items"} if mid in v1 else {"issue"}
+        allowed = {"issue", "ranking", "items"} if mid in v1 else {"issue", "items"} if mid in v2 else {"issue"}
         for k in e:
             if k not in allowed:
-                probs.append(f"{where}: key {k!r} is not allowed" + ("" if mid in v1 else " (not a v1.0 milestone)"))
+                probs.append(f"{where}: key {k!r} is not allowed" + ("" if mid in v1 or mid in v2
+                                                                      else " (not a v1.0 or v2.0 milestone)"))
         if e.get("issue") is not None and not (isinstance(e["issue"], int) and e["issue"] > 0):
             probs.append(f"{where}: issue must be a positive number")
         elif e.get("issue") is not None:
@@ -106,11 +109,34 @@ def schema_problems(ms, data, v1):
                 probs.append(f"{where}: ranking {r} is also that of {rankings[r]}")
             else:
                 rankings[r] = mid
-        if mid in v1:
+        if mid in v1 or mid in v2:
             probs += item_problems(where, e.get("items"))
     for mid in sorted(v1, key=T.natural):
         if mid not in entries or not (entries[mid] or {}).get("items"):
             probs.append(f"{CHECKLISTS}: v1.0 milestone {mid} has no checklist")
+    return probs
+
+
+def v2_ids(ms, data):
+    """The v2.0 milestones: the areas and sizes under `v2.0:` of docs/tasks/checklists.yaml, minus
+    its `later:` (owner, 2 Dec 2026). Planning only: v2.0 checklists are checked for their format
+    here, but not computed or ticked, and tasks.py still treats these milestones as not scheduled."""
+    v2 = data.get("v2.0")
+    return {m["id"] for m in ms.values() if T.in_v1(m, v2)} if v2 else set()
+
+
+def v2_problems(v2, ids, v1):
+    """`v2.0:` must give exactly its `count` and its explicit list `milestones`, none of them in v1.0."""
+    if not v2:
+        return []
+    probs, listed = [], set(v2.get("milestones") or [])
+    if v2.get("count") is not None and len(ids) != v2["count"]:
+        probs.append(f"v2.0: the areas and sizes give {len(ids)} milestones, not {v2['count']}")
+    if listed != ids:
+        probs.append("v2.0: the list `milestones` differs from the areas and sizes: "
+                     + ", ".join(sorted(listed ^ ids, key=T.natural)))
+    if ids & v1:
+        probs.append("v2.0: also in v1.0: " + ", ".join(sorted(ids & v1, key=T.natural)))
     return probs
 
 
@@ -525,6 +551,15 @@ def selftest():
                               dict(id="p1", kind="review", text="t", decls=[])])
     if len(bad) < 3:
         fails.append(f"schema: planted bad items gave only {bad}")
+    ms2 = {"A1": dict(id="A1", area="a", size="M"), "A2": dict(id="A2", area="a", size="R"),
+           "A3": dict(id="A3", area="a", size="L")}
+    good = {"areas": ["a"], "sizes": ["S", "M", "L"], "count": 1, "later": ["A3"], "milestones": ["A1"]}
+    ids2 = v2_ids(ms2, {"v2.0": good})
+    if ids2 != {"A1"} or v2_problems(good, ids2, set()):
+        fails.append(f"v2.0: a consistent block gave {ids2} and {v2_problems(good, ids2, set())}")
+    bad2 = dict(good, count=2, milestones=["A1", "A2"])
+    if len(v2_problems(bad2, ids2, {"A1"})) != 3:
+        fails.append(f"v2.0: a planted bad block gave {v2_problems(bad2, ids2, {'A1'})}")
     mk = lambda needs, kinds: dict(v1=True, needs=needs, items=[dict(kind=k, ticked=False) for k in kinds])  # noqa: E731
     order = rank({"A": mk([], ["main"]), "B": mk(["A"], []), "C": mk(["B"], []), "D": mk([], []),
                   "E": mk([], ["main", "main"]), "F": mk(["E"], []), "X": dict(v1=False, needs=[], items=[])})[0]
