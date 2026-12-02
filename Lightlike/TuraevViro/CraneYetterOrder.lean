@@ -148,8 +148,9 @@ lemma posMap_strictMonoOn {S : Finset V} {m : ℕ} (h : #S = m + 1) : StrictMono
 lemma posMap_injOn {S : Finset V} {m : ℕ} (h : #S = m + 1) : Set.InjOn (posMap h) S :=
   (posMap_strictMonoOn h).injOn
 
-/-- **Ordering independence for a fixed geometric orientation**, from the swap step: the state sum of a closed oriented
-4-complex does not change under a relabelling of its vertices with the transported orientation. -/
+/-- **Ordering independence for a fixed geometric orientation**, from the swap step: the state sum of an oriented
+4-complex in which every tetrahedron lies in exactly two 4-simplices does not change under a relabelling of its vertices,
+injective on the vertices, with the transported orientation. -/
 theorem craneYetter_relabel_of_swaps (r : ℕ) (hsw : SwapInvariance r) (K : Complex4 V) {o : Finset V → ℤ}
     (ho : K.IsOrientation o) (hcl : ∀ t ∈ K.tets, #(K.star t) = 2) {f : V → W} (hf : Set.InjOn f K.verts) :
     craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o := by
