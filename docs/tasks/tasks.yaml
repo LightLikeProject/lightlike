@@ -2,13 +2,13 @@
 # Do not edit by hand.
 # The plan only: who works on a task, and whether it is done, is on its GitHub issue.
 summary:
-  tasks: 306
-  by_kind: {"milestone": 218, "proof": 65, "upstream": 23}
-  by_size: {"S": 23, "M": 122, "L": 112, "R": 48}
-  by_difficulty: {"intermediate": 145, "advanced": 81, "research-level": 80}
-  by_area: {"geometry": 51, "cosmology": 29, "semiclassical": 9, "cft": 5, "dynamics": 3, "gauge-constrained": 5, "harmonic-analysis": 17, "operator-algebras": 22, "asymptotics": 5, "qft-rg": 6, "pl-topology": 13, "quantum-groups": 10, "random-geometry": 5, "asymptotic-safety": 4, "canonical-qg": 16, "causal-sets": 12, "dynamical-triangulations": 5, "gft-tensor": 8, "holography": 8, "low-dim-gravity": 7, "matrix-models": 5, "ncg": 6, "perturbative-qg": 8, "regge": 6, "spin-foams": 20, "string-theory": 11, "twistors": 6, "other": 4}
-  by_source_class: {"sourced": 282, "structural": 23, "conjecture": 1}
-  by_priority_basis: {"canonical": 134, "highly cited": 83, "unlocks many": 5, "recent": 13, "other": 48}
+  tasks: 307
+  by_kind: {"milestone": 219, "proof": 65, "upstream": 23}
+  by_size: {"S": 23, "M": 122, "L": 112, "R": 49}
+  by_difficulty: {"intermediate": 145, "advanced": 81, "research-level": 81}
+  by_area: {"geometry": 51, "cosmology": 29, "semiclassical": 9, "cft": 5, "dynamics": 3, "gauge-constrained": 5, "harmonic-analysis": 17, "operator-algebras": 22, "asymptotics": 5, "qft-rg": 6, "pl-topology": 14, "quantum-groups": 10, "random-geometry": 5, "asymptotic-safety": 4, "canonical-qg": 16, "causal-sets": 12, "dynamical-triangulations": 5, "gft-tensor": 8, "holography": 8, "low-dim-gravity": 7, "matrix-models": 5, "ncg": 6, "perturbative-qg": 8, "regge": 6, "spin-foams": 20, "string-theory": 11, "twistors": 6, "other": 4}
+  by_source_class: {"sourced": 281, "structural": 23, "conjecture": 3}
+  by_priority_basis: {"canonical": 134, "highly cited": 83, "unlocks many": 5, "recent": 13, "other": 49}
 tasks:
   - id: "T-GE1"
     kind: "milestone"
@@ -546,7 +546,7 @@ tasks:
     labels: ["milestone", "area: geometry", "size: M", "intermediate"]
     checklist:
       - {"id": "m1", "kind": "main", "text": "The Kerr metric in Boyer-Lindquist coordinates is a vacuum solution of the Einstein equations", "decls": ["Lightlike.kerr_isVacuumSolution"]}
-      - {"id": "m2", "kind": "main", "text": "The surface gravity κ = √(M²−a²)/(2Mr₊) and the horizon angular velocity Ω_H = a/(2Mr₊) of Kerr are computed", "decls": ["Lightlike.kerrKappa_eq", "Lightlike.kerrKappa", "Lightlike.kerrOmega"], "hint": "kerrKappa and kerrOmega are defined by formula (Δ'(r₊)/(2(r₊²+a²)) and a/(2Mr₊)), not derived from the Killing field."}
+      - {"id": "m2", "kind": "main", "text": "The surface gravity κ = √(M²−a²)/(2Mr₊) and the horizon angular velocity Ω_H = a/(2Mr₊) of Kerr are computed", "decls": ["Lightlike.kerrKappa_eq", "Lightlike.kerrKappa", "Lightlike.kerrOmega", "Lightlike.kerr_chi_isKilling", "Lightlike.kerr_surfaceGravity"], "hint": "kerrKappa and kerrOmega are defined by formula (Δ'(r₊)/(2(r₊²+a²)) and a/(2Mr₊)), not derived from the Killing field."}
       - {"id": "p1", "kind": "piece", "text": "The Kerr metric in Boyer-Lindquist coordinates is defined on its domain and is a coordinate metric", "decls": ["Lightlike.kerrMetric", "Lightlike.kerrU", "Lightlike.isCoordMetric_kerr"]}
       - {"id": "p2", "kind": "piece", "text": "The Killing vector χ = ∂_t + Ω_H ∂_φ is null on r = r₊", "decls": ["Lightlike.kerr_chi_null", "Lightlike.kerrChiNorm_eq"], "hint": "Not stated: ∂_t, ∂_φ, χ are Killing fields, ∇_χ χ = κχ, r = r₊ is a Killing horizon."}
       - {"id": "t1", "kind": "trust", "text": "With a = 0 Kerr is Schwarzschild with κ = 1/(4M)", "decls": ["Lightlike.kerrMetric_zero", "Lightlike.kerr_schwarzschild_limit"]}
@@ -739,10 +739,10 @@ tasks:
     ranking: 42
     labels: ["milestone", "area: geometry", "size: L", "advanced"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "The heat trace of a Laplace-type operator on a compact Riemannian manifold has an asymptotic expansion whose a₁ is (4π)^{-n/2}∫R/6", "decls": ["Lightlike.Riemannian.heatTrace_hasHeatExpansion_general"], "hint": "Proven for the scalar Laplace–Beltrami operator of a compact Riemannian n-manifold (any n ≥ 0, M possibly empty): a complex orthonormal eigenbasis of L²(M, vol_g), the heat trace Θ(t) = Σ e^{-tλ_k}, and its expansion for every K with a₀ = (4π)^{-n/2} vol and a₁ = (4π)^{-n/2} ∫R/6. The ordered spectrum 0 = λ₀ ≤ λ₁ ≤ … → ∞ is Lightlike.Riemannian.heatTrace_hasHeatExpansion (M non-empty, n > 0)."}
+      - {"id": "m1", "kind": "main", "text": "The heat trace of the Laplace–Beltrami operator on a compact Riemannian manifold has an asymptotic expansion whose a₁ is (4π)^{-n/2}∫R/6", "decls": ["Lightlike.Riemannian.heatTrace_hasHeatExpansion_general"], "hint": "Proven for the scalar Laplace–Beltrami operator of a compact Riemannian n-manifold (any n ≥ 0, M possibly empty): a complex orthonormal eigenbasis of L²(M, vol_g), the heat trace Θ(t) = Σ e^{-tλ_k}, and its expansion for every K with a₀ = (4π)^{-n/2} vol and a₁ = (4π)^{-n/2} ∫R/6. The ordered spectrum 0 = λ₀ ≤ λ₁ ≤ … → ∞ is Lightlike.Riemannian.heatTrace_hasHeatExpansion (M non-empty, n > 0)."}
       - {"id": "p1", "kind": "piece", "text": "The asymptotic heat expansion and the uniqueness of its coefficients", "decls": ["Lightlike.HeatKernel.HasHeatExpansionTo", "Lightlike.HeatKernel.HasHeatExpansionTo.coeff_unique", "Lightlike.HeatKernel.HasHeatExpansion.coeff_unique"]}
       - {"id": "p2", "kind": "piece", "text": "The Seeley-DeWitt coefficients a₀, a₁, a₂ in terms of volume and curvature are defined", "decls": ["Lightlike.HeatKernel.heatCoeffs", "Lightlike.HeatKernel.heatCoeffsE"], "hint": "A definition of formulas, not derived from an operator."}
-      - {"id": "p3", "kind": "piece", "text": "On the round 2-sphere a₁ equals (4π)^{-1}∫R/6", "decls": ["Lightlike.HeatKernel.sphere2_a1_curv", "Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv", "Lightlike.HeatKernel.scalarCurvature_stereo", "Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_geom"], "hint": "Examples only (S², S³), V = 4π hard-coded."}
+      - {"id": "p3", "kind": "piece", "text": "On the round 2-sphere a₁ equals (4π)^{-1}∫R/6", "decls": ["Lightlike.HeatKernel.sphere2_a1_curv", "Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv", "Lightlike.HeatKernel.scalarCurvature_stereo", "Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_geom", "Lightlike.HeatKernel.sphere2_a1_integral"], "hint": "Examples only (S², S³), V = 4π hard-coded."}
       - {"id": "t1", "kind": "trust", "text": "On the unit 2-sphere, Σ(2l+1)e^{−t l(l+1)} = 1/t + 1/3 + t/15 + O(t²)", "decls": ["Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace"]}
       - {"id": "t2", "kind": "trust", "text": "The flat torus has no t⁰ term in its heat trace", "decls": ["Lightlike.HeatKernel.hasHeatExpansion_torusTrace", "Lightlike.HeatKernel.hasHeatExpansion_torusTrace_geom"], "hint": "The torus is the explicit lattice sum, not an operator on a manifold."}
       - {"id": "r1", "kind": "review", "text": "The source of LL-0299 (the scalar curvature of the round unit n-sphere is n(n-1)) is a location that states it: Vassilevich (2003) eq. (4.27) is the a₂ coefficient; the right location is read and recorded in docs/results.yaml", "review_evidence": "Read Carroll, Lecture Notes on General Relativity (gr-qc/9712019), eq. (3.106): in any number of dimensions a maximally symmetric space has R_{rho sigma mu nu} = a^-2 (g_{rho mu} g_{sigma nu} - g_{rho nu} g_{sigma mu}). The round unit n-sphere is maximally symmetric with a = 1; one contraction gives R_{sigma nu} = (n-1) g_{sigma nu}, two give R = n(n-1), the value of scalarCurvature_stereo (LL-0299), positive on spheres as in Lightlike.scalarCurvature. The contraction is not printed in the source (the reader's step). LL-0299 now cites carroll-1997 eq. (3.106) (location verified in the source registry) for the value; Vassilevich eq. (4.27), the a_2 coefficient, stays cited only for the a_1 formula and the note says so. No difference from the source."}
@@ -1408,8 +1408,8 @@ tasks:
     milestone: "CO27"
     area: "cosmology"
     tier: "established"
-    source_class: "sourced"
-    source: "hindmarsh-kibble-1995, eq. (3.19)"
+    source_class: "conjecture"
+    source: "conjecture: the source calls cusps generic only in a loose sense, and the genericity clause is false in the open-dense sense: a loop with a′ and −b′ curves 0.30 apart has no cusp, nor has any loop near it (docs/tasks/milestones.md, Conjectures); hindmarsh-kibble-1995, eq. (3.19)"
     priority: 19
     priority_basis: "highly cited"
     size: "M"
@@ -1716,7 +1716,7 @@ tasks:
     area: "cft"
     tier: "established"
     source_class: "sourced"
-    source: "mukhametzhanov-zhiboedov-2019"
+    source: "mukhametzhanov-zhiboedov-2019; mukhametzhanov-zhiboedov-2019, eq. (1.8)"
     priority: 5
     priority_basis: "recent"
     size: "L"
@@ -1727,12 +1727,12 @@ tasks:
     release: "not-scheduled"
     labels: ["milestone", "area: cft", "size: L", "advanced"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "For a modular-invariant spectrum with c_L = c_R = c, log ρ(Δ) ∼ 2π√(cΔ/3) with the Tauberian error control of Mukhametzhanov–Zhiboedov", "decls": [], "hint": "Source difference, for the maintainers: Mukhametzhanov–Zhiboedov eq. (1.8) is about the integrated count F_ρ(Δ) = ∫₀^Δ ρ, with error O(Δ^{−1/2}), and their entropy S_δ(Δ) is the log of the count in a window of width 2δ; ρ is a sum of delta functions, so log ρ(Δ) pointwise is not what they prove. The counting form, eq. (1.8) with its error, is on main: Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean)"}
-      - {"id": "m2", "kind": "main", "text": "For one chiral half, log ρ(h) ∼ 2π√(ch/6)", "decls": [], "hint": "Source difference, for the maintainers: no chiral statement in Mukhametzhanov–Zhiboedov (their chiral Monster example is treated as (12, 12) at zero angular potential); needs another source or a derivation. Our free_boson_growth covers c = 1 in log form"}
+      - {"id": "m1", "kind": "main", "text": "For a modular-invariant partition function at zero angular potential with c_L = c_R = c, positive spectral density and a gap above the vacuum, the integrated count is F_ρ(Δ) = ∫₀^Δ ρ = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})) (Mukhametzhanov–Zhiboedov eq. (1.8))", "decls": [], "hint": "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"}
+      - {"id": "m2", "kind": "main", "text": "Under the same hypotheses, the microcanonical entropy in a window, S_δ(Δ) = log ∫_{Δ−δ}^{Δ+δ} ρ, is 2π√(cΔ/3) + O(log Δ) for each fixed δ above δ_gap (Mukhametzhanov–Zhiboedov (1.4)–(1.5))", "decls": [], "hint": "Restated by the maintainers (2 Dec 2026): the chiral form 2π√(ch/6), which Mukhametzhanov–Zhiboedov do not state, is in docs/notes/cardy-pointwise-chiral.md as a conjecture"}
       - {"id": "p1", "kind": "piece", "text": "The vacuum-dominance estimate Z(β) = e^{π²c/(3β)}(1 + O(e^{−4π²Δ₁/β})) follows from modular invariance with a gap Δ₁ > 0", "decls": []}
       - {"id": "t1", "kind": "trust", "text": "The chiral free boson (c = 1) agrees with Hardy–Ramanujan p(n) ∼ e^{π√(2n/3)}/(4n√3)", "decls": [], "hint": "The exact Hardy–Ramanujan asymptotic is absent everywhere searched"}
       - {"id": "t2", "kind": "trust", "text": "A spectrum that is not modular invariant is shown to violate the asymptotic", "decls": []}
-      - {"id": "r1", "kind": "review", "text": "The statements match Mukhametzhanov–Zhiboedov, arXiv:1904.06359, eq. (1.8) and §1.1, in their hypotheses (unitarity, positive density, modular invariance at zero angular potential, a gap above the vacuum)", "review_evidence": null, "hint": "Read for the checklist (eq. (1.8), §§1.1–2); the differences under m1 and m2 wait on the maintainers"}
+      - {"id": "r1", "kind": "review", "text": "The statements match Mukhametzhanov–Zhiboedov, arXiv:1904.06359, eq. (1.8) and §1.1, in their hypotheses (unitarity, positive density, modular invariance at zero angular potential, a gap above the vacuum)", "review_evidence": null, "hint": "Read for the checklist (eq. (1.8), §§1.1–2); m1 and m2 were restated by the maintainers (2 Dec 2026) to eq. (1.8) and (1.4)–(1.5), so no difference remains"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-DS1"
     kind: "milestone"
@@ -2091,7 +2091,7 @@ tasks:
     labels: ["milestone", "area: harmonic-analysis", "size: L", "advanced"]
     checklist:
       - {"id": "m1", "kind": "main", "text": "The massive one-particle representation of spin n/2 is constructed by induction from SU(2) (double cover of SO(3)), preserves the L2 norm, has P^2 = m^2 and W^2 = -m^2 s(s+1) in signature (+,-,-,-)", "decls": ["Lightlike.Lorentz.Poincare.wigner_massive"]}
-      - {"id": "m2", "kind": "main", "text": "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0", "decls": ["Lightlike.Lorentz.Poincare.wigner_massless"]}
+      - {"id": "m2", "kind": "main", "text": "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0", "decls": ["Lightlike.Lorentz.Poincare.wigner_massless", "Lightlike.Poincare.hasDerivAt_pauliLubanski_massless", "Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice", "Lightlike.Poincare.pauliLubanski_sq_massless"]}
       - {"id": "m3", "kind": "main", "text": "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement", "decls": ["Lightlike.Lorentz.Poincare.WignerClassification", "Lightlike.Lorentz.Poincare.trivialRep_classified"], "hint": "Stated only, not proven, by design (registry LL-0313 status stated). trivialRep_classified is a non-vacuity check."}
       - {"id": "p1", "kind": "piece", "text": "The induced representations of the Poincare group (massive and massless) are defined", "decls": ["Lightlike.Lorentz.Poincare.inducedRep", "Lightlike.Lorentz.Poincare.poincareRep", "Lightlike.Lorentz.Poincare.lightInducedRep", "Lightlike.Lorentz.Poincare.lightPoincareRep"]}
       - {"id": "p2", "kind": "piece", "text": "The Pauli-Lubanski vector is defined and its square is -m^2 s(s+1) on the massive representation", "decls": ["Lightlike.Lorentz.Poincare.pauliLubanski", "Lightlike.Lorentz.Poincare.pauliLubanski_square", "Lightlike.Lorentz.Poincare.spinJ_casimir"]}
@@ -2743,10 +2743,10 @@ tasks:
     checklist:
       - {"id": "p1", "kind": "piece", "text": "The Connes–Kreimer Hopf algebra of rooted forests is defined: the coproduct by admissible cuts, coassociative, with counit and antipode", "decls": [], "hint": "Mathlib Mathlib/RingTheory/HopfAlgebra/Convolution.lean: HopfAlgebra.ofAntipodeOfAdjoin, eq_antipode_of_convMul_id_eq_one, AlgHom.convGroup (needs a bialgebra on the target); Connes–Kreimer itself is absent everywhere searched"}
       - {"id": "p2", "kind": "piece", "text": "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T (the minimal-subtraction projection on Laurent series), every character φ factors as φ = φ₋^{*−1} * φ₊ with φ₋ = −T(φ̄) recursively", "decls": []}
-      - {"id": "m1", "kind": "main", "text": "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one", "decls": [], "hint": "Source difference, for the maintainers: the done-when says 'the antipode as the BPHZ counterterm map'; the sources make the counterterm the antipode twisted by the renormalization map (Kreimer q-alg/9707029: 'the antipode S[R[X]] coincides with the counterterm Z[X]'; Connes–Kreimer hep-th/9912092, eqs. (25)–(29) and (48))"}
+      - {"id": "m1", "kind": "main", "text": "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one", "decls": [], "hint": "Accepted difference (maintainers, 2 Dec 2026): the counterterm is the antipode twisted by the renormalization map, as in the sources (Kreimer q-alg/9707029: 'the antipode S[R[X]] coincides with the counterterm Z[X]'; Connes–Kreimer hep-th/9912092, eqs. (25)–(29) and (48)); the done-when's 'the antipode as the BPHZ counterterm map' is read in that sense"}
       - {"id": "t1", "kind": "trust", "text": "The coproduct and the antipode of the rooted trees with at most three vertices are computed and match the published values", "decls": []}
       - {"id": "t2", "kind": "trust", "text": "A coproduct that is not coassociative is shown to fail the Hopf axioms", "decls": []}
-      - {"id": "r1", "kind": "review", "text": "The statement matches Connes–Kreimer, hep-th/9912092, eqs. (21)–(29) and (48), and Kreimer, q-alg/9707029", "review_evidence": null, "hint": "Both read for the checklist at those places; the difference under m1 waits on the maintainers"}
+      - {"id": "r1", "kind": "review", "text": "The statement matches Connes–Kreimer, hep-th/9912092, eqs. (21)–(29) and (48), and Kreimer, q-alg/9707029", "review_evidence": null, "hint": "Both read for the checklist at those places; the difference under m1 (the twisted antipode) was accepted by the maintainers on 2 Dec 2026"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT3"
     kind: "milestone"
@@ -3017,7 +3017,7 @@ tasks:
       - {"id": "p1", "kind": "piece", "text": "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices", "decls": ["Lightlike.TV.turaevViro3_move32", "Lightlike.TV.turaevViro3_move41", "Lightlike.TV.turaevViro3_moveEquiv3"]}
       - {"id": "p2", "kind": "piece", "text": "The inputs from PL2 and PL4: Pachner's theorem on Complex3 and Newman's theorem", "decls": ["Lightlike.PL.pachner3", "Lightlike.PL.SComplex.StellarEquiv.of_plHomeomorphic"]}
       - {"id": "r1", "kind": "review", "text": "The statement of the Ponzano–Regge invariance (docs/notes/pl7a-ponzano-regge.md and the PLInvariance docstring) says exactly which invariance up to PL homeomorphism follows, and matches the declarations of m2; the prose is not a Lean theorem, so a reviewer checks it", "review_evidence": "Compared docs/notes/pl7a-ponzano-regge.md (read in full, 50 lines) and the module docstrings of Lightlike/TuraevViro/PLInvariance.lean and Lightlike/PonzanoRegge/TriangulationIndependence/Main.lean with the Lean statements on main (dd1c19ca3): triangulation_independence_of_pachner (hypothesis PachnerForwardHyp Same; Same K K' gives K'' with ampValues K ⊆ ampValues K'' and ampValues K' ⊆ ampValues K''), ampValues_mono_forward (ForwardMoves K K' gives ampValues K ⊆ ampValues K'), ampValues_move32_subset and ampValues_move41_subset (the smaller complex has the smaller value set), and CommonForward.ampValues_subset, whose statement is the text of m2 and which the first theorem applies. Result: the note says that no equality and no unconditional invariance follows, only the inclusion along forward moves under PachnerForwardHyp; the PLInvariance docstring says the same ('Nothing here concerns the Ponzano–Regge amplitude: its regularised values are only included in one another along forward moves'); both match the declarations. Two differences found and recorded: (1) the decls of m2 name triangulation_independence_of_pachner, the hypothesis form, while the item text is the statement of CommonForward.ampValues_subset, which is unconditional and not listed; (2) the note's backlog called PachnerForwardHyp an open question; after the maintainers' decision of 27 Nov it points to the milestone PL7c, which carries the unconditional version. Not checked here: the comparison of turaevViro3_plHomeomorphic with Turaev, Chapter VII, which the PLInvariance docstring states as pending."}
-      - {"id": "p4", "kind": "piece", "text": "A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron or a triangle is a sequence of forward Pachner moves (2-3 and 1-4 only); at an edge the complex and its subdivision have a common forward descendant, and no edge subdivision is itself a forward descendant", "decls": ["Lightlike.PR.ofComplex3_move14_eq_starAt", "Lightlike.PR.ForwardMoves.exists_starAt_triangle", "Lightlike.PR.commonForward_starAt_edge", "Lightlike.PR.not_forwardMoves_starAt_edge"], "hint": "Edge subdivisions are not forward: forward moves only add edges (Lightlike.PR.ForwardMoves.edges_subset) and the subdivision at an edge deletes it (Lightlike.PR.not_forwardMoves_starAt_edge, proved). Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions; reused move14, move23, edges_move23, edges_move14, CommonForward and SComplex.starAt from the library."}
+      - {"id": "p4", "kind": "piece", "text": "A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron or a triangle is a sequence of forward Pachner moves (2-3 and 1-4 only); at an edge the complex and its subdivision have a common forward descendant, and no edge subdivision is itself a forward descendant", "decls": ["Lightlike.PR.ofComplex3_move14_eq_starAt", "Lightlike.PR.ForwardMoves.exists_starAt_triangle", "Lightlike.PR.commonForward_starAt_edge", "Lightlike.PR.not_forwardMoves_starAt_edge", "Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold", "Lightlike.PR.commonForward_starAt_edge_of_isCombManifold"], "hint": "Edge subdivisions are not forward: forward moves only add edges (Lightlike.PR.ForwardMoves.edges_subset) and the subdivision at an edge deletes it (Lightlike.PR.not_forwardMoves_starAt_edge, proved). Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions; reused move14, move23, edges_move23, edges_move14, CommonForward and SComplex.starAt from the library."}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-PL7b"
     kind: "milestone"
@@ -3053,6 +3053,23 @@ tasks:
     checks: ["an explicit common forward descendant of two different triangulations of S³", "the edge case of PL7a's p4 (an edge subdivision is not itself a forward descendant)"]
     release: "not-scheduled"
     issue: 436
+    labels: ["milestone", "area: pl-topology", "size: R", "research-level"]
+  - id: "T-PL7d"
+    kind: "milestone"
+    title: "The value sets of the gauge-fixed Ponzano–Regge amplitude at each cutoff are unchanged by the four 3D Pachner moves"
+    milestone: "PL7d"
+    area: "pl-topology"
+    tier: "established"
+    source_class: "conjecture"
+    source: "conjecture: its done-when (the value sets at each cutoff are unchanged by all four 3D Pachner moves) is stated in no cited source; the backward inclusion has numerical support only (docs/tasks/milestones.md, Conjectures); freidel-louapre-2003, Section IV"
+    priority: 10
+    priority_basis: "other"
+    size: "R"
+    difficulty: "research-level"
+    mode: "exclusive"
+    deps: []
+    checks: ["the two value sets computed and equal in a small case where states are truncated on the new edge", "a deliberately wrong comparison (the cut-offs `L` and `L + 1`) shown to differ"]
+    release: "not-scheduled"
     labels: ["milestone", "area: pl-topology", "size: R", "research-level"]
   - id: "T-QU1"
     kind: "milestone"
@@ -5200,7 +5217,7 @@ tasks:
     ranking: 39
     labels: ["milestone", "area: spin-foams", "size: L", "advanced"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "The Lorentzian EPRL vertex amplitude (ρ = γ(j+1), k = j) is defined as an integral over four copies of SL(2,ℂ) and is finite for every Immirzi parameter, all spins and all coefficient arrays", "decls": ["Lightlike.Lorentz.eprlVertex", "Lightlike.Lorentz.integrable_eprlIntegrand", "Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top"], "hint": "The definition has no ε twist on the bra legs (see r1), so finiteness is for this definition, which is not claimed to equal the Engle–Pereira amplitude."}
+      - {"id": "m1", "kind": "main", "text": "The Lorentzian EPRL vertex amplitude (ρ = γ(j+1), k = j) is defined as an integral over four copies of SL(2,ℂ) and is finite for every Immirzi parameter, all spins and all coefficient arrays", "decls": ["Lightlike.Lorentz.eprlVertex", "Lightlike.Lorentz.integrable_eprlIntegrand", "Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top", "Lightlike.Lorentz.eprlAmplitude", "Lightlike.Lorentz.integrable_eprlAmplitude_integrand", "Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top"], "hint": "eprlVertex has no ε twist on the bra legs; eprlAmplitude applies it (ε: e_m ↦ (-1)^m e_{J-m} on the legs b > a, moved onto the coefficients by eprlTwist) and is finite because the untwisted finiteness holds for every coefficient array. The convention follows the module docstring of Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41), SL(2,C) 15j) and arXiv:0705.2388 do not define ε, so it is not matched against a source."}
       - {"id": "p1", "kind": "piece", "text": "The labels ρ = γ(j+1) and k = j, the EPRL vector and the EPRL matrix coefficient", "decls": ["Lightlike.Lorentz.eprlRho", "Lightlike.Lorentz.eprlVec", "Lightlike.Lorentz.eprlCoeff"]}
       - {"id": "p2", "kind": "piece", "text": "The vertex amplitude is the absolutely convergent integral of the contracted integrand (not the junk value 0)", "decls": ["Lightlike.Lorentz.eprlVertex_eq_integral"]}
       - {"id": "r1", "kind": "review", "text": "The vertex amplitude is compared with the source (Engle–Pereira–Rovelli–Livine 2008, Engle–Pereira 2009) and the ε twist on the bra legs is present, or its absence is justified", "review_evidence": "Read Engle-Pereira, arXiv:0805.4696, eq. (22): the regularised amplitude is the integral over four copies of SL(2,C) of the product of the ten matrix coefficients with arguments V_a^-1 V_b (V5 dropped, since the integrand does not depend on it), contracted with the intertwiner i_t at each tetrahedron; eq. (23): A_reg_v(j, i) = A_v[2j, 2 gamma j; j, i]. Compared with Lightlike/Lorentz/EPRL.lean: eprlVertex has the same structure (four free copies, V4 = 1, ten coefficients of the principal series at k = j, contracted with arbitrary coefficient arrays iota), and eprlVertex_eq_integral says it is the absolutely convergent integral of the contracted integrand. Two differences, both documented in the module docstring and in the catalogue note of the finiteness entry: (1) the rho label is gamma (j+1) (Ding-Rovelli) instead of Engle-Pereira gamma j, which the finiteness theorem does not depend on (integrable_linkProd_inner holds for all labels); (2) the epsilon twist (the structure map e_m to +-e_{J-m} identifying the dual of spin j with spin j) on the bra legs is NOT applied: the coefficients are arbitrary arrays, and the twisted array of an SU(2)-invariant intertwiner is again an array, so the finiteness statement is unaffected, but eprlVertex is not claimed to equal the Engle-Pereira amplitude on invariant intertwiners. The absence of the twist is therefore justified for the milestone (finiteness for every coefficient array) and not for equality with the source amplitude. For coherent product arrays eprlVertex is a constant (the fourth power of the Haar scalar factor) times the coherent vertex lorVertex (eprlVertex_eq_lorVertex), which narrows but does not close the gap to the Engle-Pereira amplitude. Only eqs. (22) and (23) of Engle-Pereira were read; the EPRL 2008 paper (0711.0146) was not compared at an equation."}

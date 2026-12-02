@@ -197,7 +197,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#cosmology).
 | [`T-CO23`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO23%22) | Swampland conjectures as explicit hypotheses (Obied–Ooguri–Spodyneiko–Vafa 2018; Ooguri–Vafa 2006; Palti 2019) | obied-2018, ooguri-vafa-2006 | M | intermediate | CO9, CO17 |
 | [`T-CO25`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO25%22) | Existence of the radial vortex profile (Nielsen–Olesen ansatz) | hindmarsh-kibble-1995 | L | advanced | CO24 |
 | [`T-CO26`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO26%22) | The conical metric of a straight string (Vilenkin 1981; Hiscock 1985; Garfinkle 1985) | hindmarsh-kibble-1995 | M | intermediate | GE1 |
-| [`T-CO27`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO27%22) | Nambu–Goto strings in Minkowski space: general solution and cusps (Goto 1971; Kibble–Turok 1982) | hindmarsh-kibble-1995 | M | intermediate | ST1 |
+| [`T-CO27`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO27%22) | Nambu–Goto strings in Minkowski space: general solution and cusps (Goto 1971; Kibble–Turok 1982) | conjecture | M | intermediate | ST1 |
 | [`T-CO21`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO21%22) | Kaluza–Klein reduction on a circle (Overduin–Wesson 1997) | overduin-wesson-1997 | L | advanced | GE1 |
 | [`T-CO22`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO22%22) | The cosmological constant problem: Weinberg's no-go theorem (Weinberg 1989; reviewed in Padilla 2015) | padilla-2015 | M | intermediate | CO1, CO17 |
 | [`T-CO3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CO3%22) | Hawking's cosmological singularity theorem (Hawking 1967) | frs-2023 | L | advanced | GE2, GE3, GE4, CO2 |
@@ -324,6 +324,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#pl-topology).
 | [`T-PL7b`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7b%22) | Assembly up to homeomorphism: homeomorphic closed 3-manifolds have triangulations related by the moves on … | turaev-1994, lickorish-1999 | R | research-level | PL7a, PL6 |
 | [`T-PL3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL3%22) | The classification of closed combinatorial surfaces up to 2D bistellar moves | lickorish-1999, moise-1977 | L | advanced |  |
 | [`T-PL7c`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7c%22) | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an … | conjecture | R | research-level | PL2, PL4, PL7a |
+| [`T-PL7d`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7d%22) | The value sets of the gauge-fixed Ponzano–Regge amplitude at each cutoff are unchanged by the four 3D Pachner … | conjecture | R | research-level |  |
 
 ### Quantum groups and state-sum TQFTs
 
