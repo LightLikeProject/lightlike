@@ -2844,6 +2844,7 @@ import Lightlike.TuraevViro.Star33Cut34
 import Lightlike.TuraevViro.Star33Glue01245
 import Lightlike.TuraevViro.Star33ChannelSum
 import Lightlike.TuraevViro.Star33Before012
+import Lightlike.TuraevViro.Star33Before012CY
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
