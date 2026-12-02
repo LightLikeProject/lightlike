@@ -1769,7 +1769,7 @@ tasks:
     area: "dynamics"
     tier: "established"
     source_class: "sourced"
-    source: "perko-2001, Chapter: Nonlinear Systems: Local Theory"
+    source: "perko-2001, Chapter: Nonlinear Systems: Local Theory; perko-2001, Chapter: Nonlinear Systems: Global Theory"
     priority: 3
     priority_basis: "canonical"
     size: "L"
@@ -2741,11 +2741,11 @@ tasks:
     release: "not-scheduled"
     labels: ["milestone", "area: qft-rg", "size: L", "advanced"]
     checklist:
-      - {"id": "p1", "kind": "piece", "text": "The Connes–Kreimer Hopf algebra of rooted forests is defined: the coproduct by admissible cuts, coassociative, with counit and antipode", "decls": [], "hint": "Mathlib Mathlib/RingTheory/HopfAlgebra/Convolution.lean: HopfAlgebra.ofAntipodeOfAdjoin, eq_antipode_of_convMul_id_eq_one, AlgHom.convGroup (needs a bialgebra on the target); Connes–Kreimer itself is absent everywhere searched"}
+      - {"id": "p1", "kind": "piece", "text": "The Connes–Kreimer Hopf algebra of rooted forests is defined: the coproduct by admissible cuts, coassociative, with counit and antipode", "decls": ["Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts", "Lightlike.FieldTheory.RootedTrees.comul_coassoc", "Lightlike.FieldTheory.RootedTrees.instBialgebraForests", "Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts", "Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests"]}
       - {"id": "p2", "kind": "piece", "text": "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T (the minimal-subtraction projection on Laurent series), every character φ factors as φ = φ₋^{*−1} * φ₊ with φ₋ = −T(φ̄) recursively", "decls": []}
       - {"id": "m1", "kind": "main", "text": "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one", "decls": [], "hint": "Accepted difference (maintainers, 2 Dec 2026): the counterterm is the antipode twisted by the renormalization map, as in the sources (Kreimer q-alg/9707029: 'the antipode S[R[X]] coincides with the counterterm Z[X]'; Connes–Kreimer hep-th/9912092, eqs. (25)–(29) and (48)); the done-when's 'the antipode as the BPHZ counterterm map' is read in that sense"}
-      - {"id": "t1", "kind": "trust", "text": "The coproduct and the antipode of the rooted trees with at most three vertices are computed and match the published values", "decls": []}
-      - {"id": "t2", "kind": "trust", "text": "A coproduct that is not coassociative is shown to fail the Hopf axioms", "decls": []}
+      - {"id": "t1", "kind": "trust", "text": "The coproduct and the antipode of the rooted trees with at most three vertices are computed and match the published values", "decls": ["Lightlike.FieldTheory.RootedTrees.comul_t₁", "Lightlike.FieldTheory.RootedTrees.comul_t₂", "Lightlike.FieldTheory.RootedTrees.comul_t₃₁", "Lightlike.FieldTheory.RootedTrees.comul_t₃₂", "Lightlike.FieldTheory.RootedTrees.comul_delta_three", "Lightlike.FieldTheory.RootedTrees.antipode_t₁", "Lightlike.FieldTheory.RootedTrees.antipode_t₂", "Lightlike.FieldTheory.RootedTrees.antipode_t₃₁", "Lightlike.FieldTheory.RootedTrees.antipode_t₃₂"]}
+      - {"id": "t2", "kind": "trust", "text": "A coproduct that is not coassociative is shown to fail the Hopf axioms", "decls": ["Lightlike.FieldTheory.RootedTrees.wrongComul_not_coassoc"]}
       - {"id": "r1", "kind": "review", "text": "The statement matches Connes–Kreimer, hep-th/9912092, eqs. (21)–(29) and (48), and Kreimer, q-alg/9707029", "review_evidence": null, "hint": "Both read for the checklist at those places; the difference under m1 (the twisted antipode) was accepted by the maintainers on 2 Dec 2026"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT3"
@@ -3223,7 +3223,7 @@ tasks:
       - {"id": "p2", "kind": "piece", "text": "The quantum 15j symbol at q = e^{iπ/r} is defined, as the sum over one spin of five quantum 6j symbols weighted by a quantum dimension", "decls": ["Lightlike.TV.qFifteenJ"], "hint": "Also Lightlike.TV.qFifteenJ_zero (all spins zero gives 1 for r ≥ 2). The closure convention and the sum range are not compared with Crane–Kauffman–Yetter (the docstring says so)."}
       - {"id": "p3", "kind": "piece", "text": "The Crane–Yetter state sum of m1 does not depend on the ordering of the vertices of the complex, for the same complexes and the same q = e^{iπ/r} as m1", "decls": [], "hint": "Numerical evidence at r = 4 (the boundary of the 5-simplex and its 1-5 subdivision, eight vertex orders, phases included): the state sum takes one value in every order, and an orientation that is not transported between orders changes it"}
       - {"id": "t1", "kind": "trust", "text": "The invariant of S⁴ and of CP² agrees with the known values (Crane–Kauffman–Yetter, J. Knot Theory Ramif. 6 (1997) 177)", "decls": [], "hint": "Missing: no triangulation of S⁴ or CP² and no evaluation of the state sum."}
-      - {"id": "t2", "kind": "trust", "text": "A wrong q breaks invariance of the state sum under a 4D Pachner move", "decls": [], "hint": "Missing."}
+      - {"id": "t2", "kind": "trust", "text": "A wrong q breaks invariance of the state sum under a 4D Pachner move", "decls": ["Lightlike.TV.craneYetterFourLow_move15_ne", "Lightlike.TV.craneYetter_three_move15"], "hint": "The level-3 state sum (colours {0, 1}) with every weight at q = e^{iπ/4} and N = 3 (Lightlike.TV.craneYetterFourLow) is 3^-9 * 7835/4 on the boundary of the 5-simplex and 3^-13 * 903661/32 after one 1-5 move (Lightlike.TV.sub7 = bd7.move); at the right q = e^{iπ/3} the state sum craneYetter 3 is 2 on both (craneYetter_three_move15). Equality at the wrong q would need N^4 = 903661/62680, so N = 2, 3, 4 all break it."}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-QU3"
     kind: "milestone"
