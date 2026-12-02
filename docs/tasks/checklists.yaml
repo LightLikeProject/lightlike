@@ -777,7 +777,7 @@ milestones:
       - id: m1
         kind: main
         text: "The massive one-particle representation of spin n/2 is constructed by induction from SU(2) (double cover of SO(3)), preserves the L2 norm, has P^2 = m^2 and W^2 = -m^2 s(s+1) in signature (+,-,-,-)"
-        decls: [Lightlike.Lorentz.Poincare.wigner_massive]
+        decls: [Lightlike.Lorentz.Poincare.wigner_massive, Lightlike.Poincare.pauliLubanski_sq_generators, Lightlike.Poincare.pauliLubanski_sq_apply]
       - id: m2
         kind: main
         text: "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0"
