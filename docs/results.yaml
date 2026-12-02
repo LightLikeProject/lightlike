@@ -8554,3 +8554,14 @@
   review: kernel-checked
   note: "For 0 < M, a² ≤ M² and 0 < θ < π: (g^rr (∂_r N)² + g^θθ (∂_θ N)²)/(−4N) → kerrKappa² as r ↓ r₊ (kerr_surfaceGravity_of_le), combining the non-extremal case (kerr_surfaceGravity, LL-0666) with the extremal case a² = M² (kerr_surfaceGravity_extremal), where r₊ = M, κ = 0 and N = (r − M)² R with R = (r s + M s + 2M − M s²)(r s + M s² + M s − 2M)/(4M² Σ), s = sin θ (kerrChiNorm_ext). The quotient is −(r − M)²((2R + (r − M)∂_r R)² + (∂_θ R)²)/(4ΣR): where R(M, θ) ≠ 0 it tends to 0 by continuity; where R(M, θ) = 0 (sin²θ + 2 sin θ − 2 = 0, cos²θ = 2√3 − 3) the second factor is sin θ (r − M), so R = (r − M) S with S(M, θ) > 0 and the quotient again tends to 0. Numerical check (SymPy, M = a = 1, measured before the proof): ∂_r R(1, θ₀) = 0.36602540, and the quotient at θ₀ is −6.5·10⁻³, −6.5·10⁻⁵, −6.5·10⁻⁷ at r − 1 = 10⁻², 10⁻⁴, 10⁻⁶. Compared with Carroll, arXiv:gr-qc/9712019, p. 216, eqs. (7.154)-(7.155) (read): κ = √(G²M² − a²)/(2GM(GM + √(G²M² − a²))) is 0 at a² = G²M². Differences as for LL-0666: one-sided limit outside the Boyer–Lindquist domain, 0 < θ < π."
   since: unreleased
+- id: LL-0668
+  title: "The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite for every Immirzi parameter, all spins and every coefficient array"
+  area: Lorentz
+  file: Lightlike/Lorentz/EPRLTwisted.lean
+  decls: [Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.eprlAmplitude_eq_integral, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
+  status: proven
+  tier: frontier
+  source: pending
+  review: kernel-checked
+  note: "The twist ε: e_m ↦ (-1)^m e_{J−m} on the legs b > a is moved onto the coefficients (eprlTwist), so the twisted amplitude is the untwisted vertex of another coefficient array, and the finiteness of LL-0046, which holds for every array, applies. The convention follows the module docstring of Lightlike/Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41)) and arXiv:0705.2388 were read and do not define ε, so the convention is not matched against a source. Finiteness does not depend on the convention."
+  since: unreleased

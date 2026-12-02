@@ -3326,5 +3326,6 @@ import Lightlike.TuraevViro.GlobalJoinSlots
 import Lightlike.TuraevViro.GlobalJoinOpen
 import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
+import Lightlike.Lorentz.EPRLTwisted
 import Lightlike.Poincare.PauliLubanskiMasslessSq
 import Lightlike.SU2.UpstreamBridge

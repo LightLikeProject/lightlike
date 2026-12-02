@@ -191,6 +191,8 @@ On the massless helicity representation the Pauli–Lubanski combination of the 
 
 On the massless helicity representation W_μW^μ = 0 from the generators: the Pauli–Lubanski combination applied twice, summed with the Minkowski signs, vanishes because p² = 0 [119].
 
+The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite for every Immirzi parameter, all spins and every coefficient array [120].
+
 ## Lean References
 
 1. Lightlike/Lorentz/SL2C.lean - `Lorentz.SL2C.isPerfect`,
@@ -472,6 +474,7 @@ On the massless helicity representation W_μW^μ = 0 from the generators: the Pa
 117. Lightlike/Poincare/PauliLubanskiGenerators.lean - `Poincare.pauliLubanski_sq_generators`, `Poincare.pauliLubanski_sq_apply`
 118. Lightlike/Poincare/PauliLubanskiMassless.lean - `Poincare.hasDerivAt_pauliLubanski_massless`, `Poincare.hasDerivAt_pauliLubanski_massless_lorCurve`
 119. Lightlike/Poincare/PauliLubanskiMasslessSq.lean - `Poincare.hasDerivAt_pauliLubanski_massless_twice`, `Poincare.pauliLubanski_sq_massless`
+120. Lightlike/Lorentz/EPRLTwisted.lean - `Lorentz.eprlAmplitude`, `Lorentz.eprlAmplitude_eq_integral`, `Lorentz.integrable_eprlAmplitude_integrand`, `Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top`
 
 ## References
 
