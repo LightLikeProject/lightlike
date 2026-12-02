@@ -1323,6 +1323,7 @@ import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
 import Lightlike.Probability.PoissonProcess.Basic
+import Lightlike.Probability.PoissonProcess.Binomial
 import Lightlike.Probability.PoissonProcess.Conditioning
 import Lightlike.Probability.PoissonProcess.Existence
 import Lightlike.Probability.PoissonProcess.FiniteIndependence
