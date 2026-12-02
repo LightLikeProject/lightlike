@@ -1,0 +1,22 @@
+- id: LL-XXXX-a
+  title: "The Witt algebra: the free module on Lₙ, n ∈ ℤ, with ⁅Lₘ, Lₙ⁆ = (m − n)Lₘ₊ₙ, is a Lie algebra over any commutative ring"
+  area: CFT
+  file: Lightlike/CFT/Virasoro.lean
+  decls: [Lightlike.CFT.witt, Lightlike.CFT.lie_wittL]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Defined on ℤ →₀ R by its structure constants (antisymmetry and the Jacobi identity checked on the basis), not as the derivations of the Laurent polynomials. Comparison pending: no source location was read for this entry."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "The Virasoro algebra as the central extension of the Witt algebra by the 2-cocycle (m³ − m)/12 · δ_{m+n,0}: ⁅Lₘ, Lₙ⁆ = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} C with C central; the cocycle is not a coboundary, while m · δ_{m+n,0} is one"
+  area: CFT
+  file: Lightlike/CFT/Virasoro.lean
+  decls: [Lightlike.CFT.virasoroCocycle, Lightlike.CFT.virasoro, Lightlike.CFT.lie_virL, Lightlike.CFT.lie_virC, Lightlike.CFT.virasoroCocycle_not_coboundary, Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.quintic_not_cocycle]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over a field; the factor 1/12 is Lean's junk value 0 in characteristic 2 or 3, and the two coboundary statements assume characteristic zero. The extension is Mathlib's LieAlgebra.ofTwoCocycle with the trivial module K. Universality (H² of the Witt algebra is one-dimensional) is not part of this entry. Comparison pending: the normalisation (m³ − m)/12 is Ginsparg's (hep-th/9108028), but the equation was not read at its cited location for this entry."
+  since: unreleased
