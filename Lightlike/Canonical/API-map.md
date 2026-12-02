@@ -166,6 +166,9 @@ the momentum constraint of the structure function.
 38. Lightlike/Canonical/HolonomyCommon.lean - `Lightlike.Canonical.ALGraph.common`, `Lightlike.Canonical.ALGraph.directed`,
     `Lightlike.Canonical.ALGraph.le_common_left`, `Lightlike.Canonical.ALGraph.le_common_right`,
     `Lightlike.Canonical.ALGraph.seg_classify`, `Lightlike.Canonical.ALGraph.exists_common_hol`
+39. Lightlike/Canonical/TetradFieldEquations.lean - `Lightlike.Canonical.IsLorentzConn`, `Lightlike.Canonical.connEq`,
+    `Lightlike.Canonical.IsActionCritical`, `Lightlike.Canonical.isCoordMetric_tetradMetric`,
+    `Lightlike.Canonical.tetradConn_isLorentzConn`, `Lightlike.Canonical.connEq_flat_rotL12`
 
 ## References
 

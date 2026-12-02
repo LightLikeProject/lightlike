@@ -248,6 +248,7 @@ import Lightlike.Canonical.FoliationSmooth
 import Lightlike.Canonical.Triad
 import Lightlike.Canonical.SpinConnection
 import Lightlike.Canonical.Tetrad
+import Lightlike.Canonical.TetradFieldEquations
 import Lightlike.Canonical.Holst
 import Lightlike.Canonical.AshtekarCanonical
 import Lightlike.Canonical.SpinVariation
