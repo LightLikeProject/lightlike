@@ -16,7 +16,8 @@ homomorphism onto SO(4) [1] whose kernel is `{(1, 1), (−1, −1)}` [1]. This m
 Mathlib, is isomorphic to Spin(4) [2].
 
 The representation with labels `(j₊, j₋)` is the tensor product of two SU(2) spin
-representations. It is unitary, irreducible, and of dimension `(2j₊+1)(2j₋+1)` [3], and every
+representations. It is unitary, irreducible, and of dimension `(2j₊+1)(2j₋+1)` [3], irreducible
+because the external tensor product of irreducible representations is irreducible (Burnside) [14], and every
 continuous irreducible finite-dimensional representation of Spin(4) is equivalent to one of them
 [4]. Restricted to the diagonal SU(2), it decomposes by the Clebsch–Gordan rule [5].
 
@@ -52,7 +53,7 @@ equality of that integral with this vertex is not yet formalized. [TODO]
 3. Lightlike/Spin4/Rep.lean - `Spin4.spin4Rep`, `Spin4.spin4Mat_mem_unitaryGroup`,
    `Spin4.continuous_spin4Rep`, `Spin4.inner_spin4Unitary`,
    `Spin4.spin4Tensor_isIrreducible`, `Spin4.spin4Representation_isIrreducible`,
-   `Spin4.isInvariant_eq_bot_or_eq_top`, `Spin4.isIrreducible_extTprod` (Burnside.lean),
+   `Spin4.isInvariant_eq_bot_or_eq_top`,
    `Spin4.finrank_tensorSpace`, `Spin4.finrank_idx`
 4. Lightlike/Spin4/Completeness.lean - `Spin4.spin4Rep_complete`
 5. Lightlike/Spin4/ClebschGordan.lean - `Spin4.spin4_diag_clebschGordan`
@@ -81,6 +82,7 @@ equality of that integral with this vertex is not yet formalized. [TODO]
 13. Lightlike/Spin4/VertexTests.lean - `Spin4.VertexTests.eprlVertex_cycle_selfDual`,
     `Spin4.VertexTests.eprlVertex_cycle_third`, `Spin4.VertexTests.vertexNineJ_wrong_simplicity`,
     `Spin4.VertexTests.eprlVertex_ne_wrong_simplicity`
+14. Lightlike/Spin4/Burnside.lean - `Spin4.isIrreducible_extTprod`
 
 ## References
 

@@ -85,15 +85,51 @@ tetrahedron, the signed dimensions (-1)^n [n+1], the theta-graph factors of the 
 braided vertex given by the evaluation of the ribbon graph of Fig. 23 of {2} (a closed form with the braiding
 eigenvalue of Rbr, complex conjugated on the other orientation), times a power of N = -2r/(q - q^{-1})^2. The zero
 colouring has weight 1 on every complex, for either orientation, and the vertex of the reversed orientation is the
-complex conjugate [37]. The invariance under the 4D Pachner moves and the values on the 4-sphere and on CP² are not yet
-formalized (the closed form is checked numerically only). [TODO]
+complex conjugate [37]. The quantum 15j symbol, a sum over one spin of five quantum 6j symbols weighted by a quantum
+dimension, is defined [40]. The ω-loop around a strand of colour j gives N δ_{j0}, and Σ_i Δ_i² = N [41]. The state sum is
+the sum over the colourings away from the star of a move of the outer weight times a local sum of the star, so each 4D
+Pachner move (3-3, 2-4, 4-2, 1-5, 5-1) leaves it unchanged once the local sums agree, up to the powers of N the move
+changes [42]; the local identities themselves are hypotheses there. At r = 3 with colours 0, 1 the weight of a colouring
+is an integer times a power of q^{1/2} [43], and the state sum of the boundary of the 5-simplex is 2 = N [44]. On the
+3-3 move of the boundary of the 5-simplex at r = 3 the two local sums agree on a boundary colouring, and with the
+quantum dimensions taken at a wrong q they differ [45]. The invariance under the 4D Pachner moves (the local
+identities) and the values on CP² and the comparison of the value on S⁴ with {2} are not yet formalized (the closed form
+of the vertex is checked numerically only). [TODO]
+
+Towards the vertex as the evaluation of the 15j network of Fig. 23 of {2}, the following steps are proven; they do
+not yet give the equality of the network with the closed form, and they are not the invariance under the moves.
+Bridge: the Kauffman–Lins tetrahedral net is the quantum 6j symbol times the square root of the absolute value of its
+four theta nets, for all colours, with no hypothesis beyond r ≥ 2 [46]. Vertex: the closed form of the vertex is a sum
+over one middle channel of five quantum 6j symbols with quantum dimensions and signs, with no hypothesis beyond r ≥ 2
+[47]. Reversal: the closed form is its prefactor times a ladder sum, and on the reversed colouring the ladder sum of
+the rotated network is that ladder sum, channel by channel [48]; the reversal keeps the ten triads of the network, and
+for admissible colourings the prefactor is the twist phase of the reversed colouring at a = A⁻¹ [49]. 15j network: the
+network is defined as a word of the Temperley–Lieb model, with value 1 on the zero colouring [50]; five isotopy moves
+remove its crossings up to twist eigenvalues [51] [52] [53] [54], and at a root angle, for colourings within the level
+whose ten vertices are admissible, its closed value is the twist phase times that of the crossing-reduced network [55];
+that network is a Markov trace on one level of the Möbius ladder [56], and the network opened at the arc of 024 is a
+Temperley–Lieb word, so the rotation over the point at infinity keeps the closed value [57]; the opened network has
+continuous entries in the angle [58], and at a root angle its closed value is a sum over the channels of one level pair
+within the level [59]; the opened network is the ladder of five rungs [60] [61] [62] [63] [64], each rung keeps the
+channel up to a recoupling coefficient [65] [66], the closure is the inverse crossing [67], a closed channel is the
+product of the coefficients, an inverse twist and a theta value at generic q [68], and that identity passes to the
+root of unity when every vertex triad and every rail-pair triad is within the level [69]. The admissibility and level
+conditions are hypotheses of these theorems. Still open: the closed value of the network equals the closed form of
+the vertex (checked numerically at r = 3, …, 6), and the local identities of the moves. [TODO]
+
+The value on the boundary of the 5-simplex at r = 3 [44] rests on four steps, all for colours 0 and 1 only (r = 3,
+level 1). The vertex on every such local colouring is an integer times a power of q^{1/2}, with the values -1 and i on
+two nonzero colourings [70]. The weight of a colouring of the boundary of the 5-simplex is written in coordinates for
+kernel evaluation [71]. A colouring whose tetrahedron weights do not vanish is the cone colouring of its values on the
+ten triangles through one vertex [72]. Each of the 1024 cone colourings has weight 1, by kernel evaluation in sixteen
+pieces [73]. Other levels, CP², and the comparison of the value with {2} are not yet formalized. [TODO]
 
 A wrong q breaks the invariance under the 1-5 move. At q = e^{iπ/4} every weight of a colouring by {0, 1} with the
-theta parities is a signed monomial in √2 and ζ = e^{iπ/16} [40] [41] [42] [43], whose integer coordinates in the
-basis 1, ζ, …, ζ¹⁵ are summed by kernel decide [44]. The sum over the colours {0, 1} of level 3 with the weights at
-q = e^{iπ/4} and N = 3 [45] is 3⁻⁹ · 7835/4 for the boundary of the 5-simplex [46] and 3⁻¹³ · 903661/32 for its 1-5
-subdivision [47] [48]. Computed on the complex the move is performed on, the two sides differ [49], while the level-3
-state sum itself, at the right q, is 2 on both sides [50] [51] [52]. The level-4 invariant, over the colours
+theta parities is a signed monomial in √2 and ζ = e^{iπ/16} [74] [75] [76] [77], whose integer coordinates in the
+basis 1, ζ, …, ζ¹⁵ are summed by kernel decide [78]. The sum over the colours {0, 1} of level 3 with the weights at
+q = e^{iπ/4} and N = 3 [79] is 3⁻⁹ · 7835/4 for the boundary of the 5-simplex [80] and 3⁻¹³ · 903661/32 for its 1-5
+subdivision [81] [82]. Computed on the complex the move is performed on, the two sides differ [83], while the level-3
+state sum itself, at the right q, is 2 on both sides [84] [85] [86]. The level-4 invariant, over the colours
 {0, 1, 2}, is not evaluated.
 
 ## Lean References
@@ -148,27 +184,68 @@ state sum itself, at the right q, is 2 on both sides [50] [51] [52]. The level-4
     `TV.craneYetterWeight_zero`
 38. Lightlike/TuraevViro/QBiedenharnElliott.lean - `TV.qBiedenharnElliott_all`
 39. Lightlike/TuraevViro/TuraevViroMoves.lean - `TV.turaevViro_move23_all`, `TV.turaevViro_move14_all`
-40. Lightlike/TuraevViro/CraneYetterRootFour.lean - `TV.tet_parity_of_weight_ne_zero`, `TV.zeta32`,
+40. Lightlike/TuraevViro/QFifteenJ.lean - `TV.qFifteenJ`, `TV.qFifteenJ_zero`
+41. Lightlike/TuraevViro/CraneYetterDims.lean - `TV.sum_tlDelta_hopf`, `TV.sum_tlDelta_sq`
+42. Lightlike/TuraevViro/CraneYetterMoves.lean - `TV.craneYetter_eq_outer_sum`, `TV.craneYetter_move_of_local`,
+    `TV.craneYetter_move33_of_local`, `TV.craneYetter_move24_of_local`, `TV.craneYetter_move15_of_local`,
+    `TV.craneYetter_move_of_locals`
+43. Lightlike/TuraevViro/CraneYetterThreeWeight.lean - `TV.craneYetterWeight_three`
+44. Lightlike/TuraevViro/CraneYetterSphereSum.lean - `TV.craneYetter_sphere_three`
+45. Lightlike/TuraevViro/CraneYetterTests.lean - `TV.Test.move33_local_three`, `TV.Test.move33_wrong_q`
+46. Lightlike/TuraevViro/CraneYetterBridge.lean - `TV.qSixJ_eq_tlTet`, `TV.qRacahSum_eq_tet`, `TV.tlTheta_abs`
+47. Lightlike/TuraevViro/CraneYetterVertex.lean - `TV.tlTet_eq_qSixJ_mul`, `TV.prod_tlTet_div`, `TV.cyVertexSixJ`
+48. Lightlike/TuraevViro/CraneYetterLadderRev.lean - `TV.cyVertexLoc_eq_cyPrefactor_mul_cySum`, `TV.rotSum_rev`
+49. Lightlike/TuraevViro/CraneYetterPrefactorTwist.lean - `TV.net15jAdmissible_rev`,
+    `TV.cyPrefactor_eq_net15jTwist_rev`
+50. Lightlike/TuraevViro/CraneYetterNet15j.lean - `TV.net15j`
+51. Lightlike/TuraevViro/CraneYetterNet15jSteps.lean - `TV.net15j_eq_twist`
+52. Lightlike/TuraevViro/CraneYetterNet15jMove.lean - `TV.net15j₁_eq_twist`
+53. Lightlike/TuraevViro/CraneYetterNet15jMove4.lean - `TV.net15j₂_eq_net15j₃`, `TV.net15j₃_eq_twist`
+54. Lightlike/TuraevViro/CraneYetterNet15jLevel.lean - `TV.net15j₄_eq_twist`
+55. Lightlike/TuraevViro/CraneYetterNet15jTwistRoot.lean - `TV.net15j_eq_twist_net15j₅`,
+    `TV.closedVal_net15j_root_twist`
+56. Lightlike/TuraevViro/CraneYetterNet15jMarkov.lean - `TV.closedVal_net15j₅_eq_markov`
+57. Lightlike/TuraevViro/CraneYetterArcWord.lean - `TV.isTLWord_net15jArc`, `TV.closedVal_net15j_eq_rot_of_triads`
+58. Lightlike/TuraevViro/CraneYetterNet15jCont.lean - `TV.entryCont_net15j₅Open`
+59. Lightlike/TuraevViro/CraneYetterNet15jRoot.lean - `TV.closedVal_net15j₅_root`
+60. Lightlike/TuraevViro/CraneYetterNet15jPeel.lean - `TV.net15j₅Open_peel₀`
+61. Lightlike/TuraevViro/CraneYetterNet15jPeelSecond.lean - `TV.net15j₅Open₁_peel₁`
+62. Lightlike/TuraevViro/CraneYetterNet15jPeelThird.lean - `TV.net15j₅Open₂_peel₂`
+63. Lightlike/TuraevViro/CraneYetterNet15jPeelFourth.lean - `TV.net15j₅Open₃_peel₃`
+64. Lightlike/TuraevViro/CraneYetterNet15jPeelFifth.lean - `TV.net15j₅Open₄_peel₄`
+65. Lightlike/TuraevViro/CraneYetterNet15jRungs.lean - `TV.rung_apply`, `TV.net15jRung₀_Vop`, `TV.net15jRung₁_Vop`,
+    `TV.net15jRung₃_Vop`
+66. Lightlike/TuraevViro/CraneYetterNet15jRungsMirror.lean - `TV.rung_apply_mirror`, `TV.net15jRung₂_Vop`,
+    `TV.net15jRung₄_Vop`
+67. Lightlike/TuraevViro/CraneYetterNet15jClosure.lean - `TV.closure_bandCross`, `TV.net15j₅Open₅_eq`
+68. Lightlike/TuraevViro/CraneYetterNet15jTheta.lean - `TV.closedVal_net15j₅_channel`
+69. Lightlike/TuraevViro/CraneYetterNet15jChannelRoot.lean - `TV.continuousAt_net15j₅Channel`, `TV.net15j₅Channel_root`
+70. Lightlike/TuraevViro/CraneYetterThree.lean - `TV.cyVertexLoc_three`, `TV.cyVertexLoc_three_J1`,
+    `TV.cyVertexLoc_three_J2`
+71. Lightlike/TuraevViro/CraneYetterSphere.lean - `TV.craneYetterWeight_three_sphere6`
+72. Lightlike/TuraevViro/CraneYetterSphereSupport.lean - `TV.cone_of_ne_zero`
+73. Lightlike/TuraevViro/CraneYetterSphereCheck.lean - `TV.sphere_weight_one`
+74. Lightlike/TuraevViro/CraneYetterRootFour.lean - `TV.tet_parity_of_weight_ne_zero`, `TV.zeta32`,
     `TV.zeta32_pow_sixteen`, `TV.qHalf_four`, `TV.sqrt_two_eq_zeta32`, `TV.Rbr_four`
-41. Lightlike/TuraevViro/CraneYetterVertexFourModel.lean - `TV.cyVertexLoc_four_bits`,
+75. Lightlike/TuraevViro/CraneYetterVertexFourModel.lean - `TV.cyVertexLoc_four_bits`,
     `TV.cyVertexLoc_four_of_parity`, `TV.cyVertexAt_four_of_parity`
-42. Lightlike/TuraevViro/CraneYetterWeightFour.lean - `TV.tlDelta_four_le_one`, `TV.tlTheta_four_le_one`,
+76. Lightlike/TuraevViro/CraneYetterWeightFour.lean - `TV.tlDelta_four_le_one`, `TV.tlTheta_four_le_one`,
     `TV.cyTetWeight_four`, `TV.conj_zeta32`
-43. Lightlike/TuraevViro/CraneYetterWeightFourGlobal.lean - `TV.TetParity`, `TV.craneYetterWeight_four_eq`
-44. Lightlike/TuraevViro/CraneYetterZetaVec.lean - `TV.zvMono`, `TV.zvEval`, `TV.zvEval_mono`, `TV.zvEval_sum`
-45. Lightlike/TuraevViro/CraneYetterFourLow.lean - `TV.craneYetterFourLow` (the sum over the colours {0, 1} with
+77. Lightlike/TuraevViro/CraneYetterWeightFourGlobal.lean - `TV.TetParity`, `TV.craneYetterWeight_four_eq`
+78. Lightlike/TuraevViro/CraneYetterZetaVec.lean - `TV.zvMono`, `TV.zvEval`, `TV.zvEval_mono`, `TV.zvEval_sum`
+79. Lightlike/TuraevViro/CraneYetterFourLow.lean - `TV.craneYetterFourLow` (the sum over the colours {0, 1} with
     the weights at q = e^{iπ/4}, N = 3; not `TV.craneYetter 4`)
-46. Lightlike/TuraevViro/CraneYetterSphereFourSum.lean - `TV.sphere_sum_four`, `TV.craneYetterFourLow_sphere6`
-47. Lightlike/TuraevViro/CraneYetterSubFourCoord.lean - `TV.sub7`, `TV.isMove_sub7`, `TV.o7`,
+80. Lightlike/TuraevViro/CraneYetterSphereFourSum.lean - `TV.sphere_sum_four`, `TV.craneYetterFourLow_sphere6`
+81. Lightlike/TuraevViro/CraneYetterSubFourCoord.lean - `TV.sub7`, `TV.isMove_sub7`, `TV.o7`,
     `TV.tri_cone_of_parity`, `TV.sum_erase_even_of_parity`
-48. Lightlike/TuraevViro/CraneYetterSubFourSum.lean - `TV.isOrientation_sub7`, `TV.sub_sum_four`,
+82. Lightlike/TuraevViro/CraneYetterSubFourSum.lean - `TV.isOrientation_sub7`, `TV.sub_sum_four`,
     `TV.craneYetterFourLow_sub7`, `TV.craneYetterFourLow_sphere6_ne_sub7`
-49. Lightlike/TuraevViro/CraneYetterBd7Sum.lean - `TV.bd7`, `TV.isMove_bd7`, `TV.sub7_eq_move_bd7`,
+83. Lightlike/TuraevViro/CraneYetterBd7Sum.lean - `TV.bd7`, `TV.isMove_bd7`, `TV.sub7_eq_move_bd7`,
     `TV.craneYetterFourLow_bd7`, `TV.craneYetterFourLow_move15_ne`
-50. Lightlike/TuraevViro/CraneYetterThreeModel.lean - `TV.vtx3Sg`, `TV.vtx3E`, `TV.cy3_bits`, `TV.cy3_of_parity`,
+84. Lightlike/TuraevViro/CraneYetterThreeModel.lean - `TV.vtx3Sg`, `TV.vtx3E`, `TV.cy3_bits`, `TV.cy3_of_parity`,
     `TV.cy3_locJ_of_parity`
-51. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
-52. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
+85. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
+86. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
 
 ## References
 

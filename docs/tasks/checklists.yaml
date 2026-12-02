@@ -12,7 +12,7 @@
 #             the issue, so a second run never opens a second one. Never edited by hand.
 #   ranking:  v1.0 only: its place in the order in which the streams take milestones (1 = first),
 #             kept by the maintainers (milestones that unblock others come first).
-#   items:    v1.0 only: the checklist, built from the done-when and the trust checks. Each item:
+#   items:    v1.0 and v2.0 only: the checklist, built from the done-when and the trust checks. Each item:
 #     id:              unique within the milestone (m = main theorem, p = piece, t = trust check,
 #                      c = catalogue, r = review), e.g. m1, p2, t3
 #     kind:            main | piece | trust | catalogue | review
@@ -36,6 +36,20 @@ v1.0:
   count: 55
   # Milestones in these areas and sizes that are scheduled after v1.0, not part of it (owner, 27 Nov 2026).
   later: [GE16]
+
+# v2.0 (owner decision, 2 Dec 2026): the Tier 2 foundations, worked when v1.0 closes: the S, M and L
+# milestones of the six areas that v1.0 does not feed (CFT; QFT and RG; gauge and constrained
+# systems; random geometry; dynamical systems; twistor foundations). Planning only for now:
+# scripts/milestone_status.py checks this block and the format of these milestones' checklists, but
+# computes and ticks only v1.0, and scripts/tasks.py still lists them as not scheduled.
+v2.0:
+  areas: [cft, qft-rg, gauge-constrained, random-geometry, dynamics, twistors]
+  sizes: [S, M, L]
+  count: 25
+  # In these areas and sizes but not in v2.0: Hodges' formula is not a twistor foundation.
+  later: [TW5]
+  milestones: [CF1, CF2, CF3, CF4, CF5, FT1, FT2, FT3, FT4, FT5, FT6, GC1, GC2, GC3, GC4, GC5,
+               RN1, RN2, RN3, RN4, DS1, DS2, TW1, TW2, TW4]
 
 milestones:
   GE1:
@@ -654,8 +668,7 @@ milestones:
       - id: m2
         kind: main
         text: "The Plancherel formula for L2(SL(2,R)): principal series with density rho tanh(pi rho), discrete series, all K-types"
-        decls: []
-        hint: "Only the spherical (K-biinvariant) part is on main: Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph. Missing: non-spherical K-types, discrete-series weights (n - 1/2), the statement tying the abstract decomposition of L2(SL(2,R)) to the density."
+        decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_tie, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie_kitaev, Lightlike.Lorentz.SL2ROddPlancherel.planT_bijective, Lightlike.Lorentz.SL2ROddPlancherel.norm_sq_planT, Lightlike.Lorentz.SL2ROddPlancherel.planT_onto, Lightlike.Lorentz.SL2ROddPlancherel.planT_regRep, Lightlike.Lorentz.SL2ROddPlancherel.planT_regRepR]
       - id: m3
         kind: main
         text: "The principal series (even and odd) and the discrete series of SL(2,R) are irreducible; the statement excludes only the known reducible point, the odd principal series at rho = 0"
@@ -2039,6 +2052,449 @@ milestones:
   DS1:
     issue: 186
   PL7c:
+    # conjecture: its done-when is not a published theorem (docs/tasks/milestones.md, Conjectures)
     issue: 436
   GE16:
     issue: 439
+  # v2.0 checklists (owner, 2 Dec 2026), written from the done-when, the trust checks and the reuse
+  # check of docs/tasks/v2-reuse.md. Not computed or ticked until v2.0 starts.
+  CF2:
+    items:
+      - id: p1
+        kind: piece
+        text: "The Heisenberg mode algebra [a_m, a_n] = m δ_{m+n,0} and its Fock module are defined, with normal ordering of bilinears in the modes"
+        decls: []
+        hint: "Tau Ceti TauCeti/Algebra/Lie/Heisenberg/Fock.lean (HeisenbergFockSpace.modeOperator_commutator, 483 lines) and Current/NormalOrder.lean (497 lines); Mathlib LieAlgebra.ofTwoCocycle for the central extension"
+      - id: p2
+        kind: piece
+        text: "The bc system (anticommuting modes) and the βγ system (commuting modes) of weight λ are defined, with their normal-ordered stress tensors L_n"
+        decls: []
+        hint: "Absent in Mathlib, Physlib and Tau Ceti; LeanVOA (github.com/Fedor-Popov/Lean_VOA) has the βγ system as a vertex superalgebra (not checked in its code)"
+      - id: m1
+        kind: main
+        text: "The normal-ordered L_n of the free boson satisfy the Virasoro relations with central charge c = 1"
+        decls: []
+      - id: m2
+        kind: main
+        text: "The L_n of the bc system satisfy the Virasoro relations with c = −2(6λ² − 6λ + 1), and those of the βγ system with c = +2(6λ² − 6λ + 1)"
+        decls: []
+      - id: t1
+        kind: trust
+        text: "The bc system at λ = 2 has c = −26 and the βγ system at λ = 3/2 has c = 11, so 26 free bosons cancel the first and 10 bosons with 10 free fermions the sum of both"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "A shifted normal-ordering constant in L_0 changes the central term of [L_m, L_n], so the stated c is not obtained"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The central charges and their sign conventions match Di Francesco–Mathieu–Sénéchal, chapter 'The Operator Formalism', at the equations used"
+        review_evidence: null
+        hint: "Book not read for the checklist (no open copy); comparison pending"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  CF3:
+    items:
+      - id: p1
+        kind: piece
+        text: "A vertex operator algebra is defined (vacuum, translation, locality or the Borcherds identity, conformal vector and grading), on Mathlib's VertexOperator"
+        decls: []
+        hint: "Mathlib Mathlib/Algebra/Vertex/ has VertexOperator and HVertexOperator only, no axioms; Tau Ceti TauCeti/Algebra/Vertex/ has the axioms (Axioms.lean 244, VertexOperator.lean 265, Reconstruction.lean 398; folder 6016 lines); LeanVOA has VOA.VertexOperatorAlgebra"
+      - id: m1
+        kind: main
+        text: "The Heisenberg (free boson) VOA satisfies the VOA axioms"
+        decls: []
+        hint: "Tau Ceti TauCeti/Algebra/Lie/Heisenberg/VertexAlgebra.lean (formalVertexAxioms, isLocalOfOrder_bosonField; 289 lines) gives the vertex algebra without the conformal vector; LeanVOA VOA.heisenbergVOA"
+      - id: m2
+        kind: main
+        text: "For a positive-definite even lattice L, the lattice VOA V_L satisfies the VOA axioms"
+        decls: []
+        hint: "Absent in Mathlib, Physlib and Tau Ceti; LeanVOA VOA.LatGen.latticeVOAGen (Lean v4.35.0-rc3, Apache-2.0)"
+      - id: t1
+        kind: trust
+        text: "The character of the Heisenberg VOA is ∏_{n ≥ 1} (1 − qⁿ)^{−1}"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "A field with a wrong locality order is shown not to satisfy locality"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The axioms and both constructions match Lepowsky–Li, chapter 6, and Frenkel–Ben-Zvi, chapter 2, in their hypotheses"
+        review_evidence: null
+        hint: "Books not read for the checklist (no open copy); comparison pending"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  CF4:
+    items:
+      - id: p1
+        kind: piece
+        text: "The Dedekind η and the theta functions θ₂, θ₃, θ₄ are defined with their transformations under τ ↦ τ + 1 and τ ↦ −1/τ"
+        decls: []
+        hint: "Mathlib ModularForm.eta and eta_comp_eq_csqrt_I_inv, jacobiTheta and jacobiTheta_S_smul; Tau Ceti JacobiTheta/Basic.lean (407), JacobiTheta/Periodicity.lean (285), DedekindEta/Transformation.lean (468)"
+      - id: m1
+        kind: main
+        text: "The partition function of the compact boson of radius R, with the momentum and winding sum, is invariant under τ ↦ τ + 1 and τ ↦ −1/τ"
+        decls: []
+        hint: "Poisson summation is in Mathlib; Tau Ceti ThetaSeries/Inversion.lean (195); no compact-boson code anywhere"
+      - id: m2
+        kind: main
+        text: "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ holds on the upper half-plane"
+        decls: []
+        hint: "Tau Ceti siegelFunction_pow_four_add_add (SiegelFunction/GammaTwo.lean, 281) is an equivalent eta-quotient form (Weber's identity)"
+      - id: t1
+        kind: trust
+        text: "The partition function is invariant under R ↔ 1/R in the stated units"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "The partition function without the winding sum is shown not to be invariant under τ ↦ −1/τ"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The partition function and its units match Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance'"
+        review_evidence: null
+        hint: "Book not read for the checklist (no open copy); comparison pending"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  CF5:
+    items:
+      - id: m1
+        kind: main
+        text: "For a modular-invariant spectrum with c_L = c_R = c, log ρ(Δ) ∼ 2π√(cΔ/3) with the Tauberian error control of Mukhametzhanov–Zhiboedov"
+        decls: []
+        hint: "Source difference, for the maintainers: Mukhametzhanov–Zhiboedov eq. (1.8) is about the integrated count F_ρ(Δ) = ∫₀^Δ ρ, with error O(Δ^{−1/2}), and their entropy S_δ(Δ) is the log of the count in a window of width 2δ; ρ is a sum of delta functions, so log ρ(Δ) pointwise is not what they prove. The counting form, eq. (1.8) with its error, is on main: Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean)"
+      - id: m2
+        kind: main
+        text: "For one chiral half, log ρ(h) ∼ 2π√(ch/6)"
+        decls: []
+        hint: "Source difference, for the maintainers: no chiral statement in Mukhametzhanov–Zhiboedov (their chiral Monster example is treated as (12, 12) at zero angular potential); needs another source or a derivation. Our free_boson_growth covers c = 1 in log form"
+      - id: p1
+        kind: piece
+        text: "The vacuum-dominance estimate Z(β) = e^{π²c/(3β)}(1 + O(e^{−4π²Δ₁/β})) follows from modular invariance with a gap Δ₁ > 0"
+        decls: []
+      - id: t1
+        kind: trust
+        text: "The chiral free boson (c = 1) agrees with Hardy–Ramanujan p(n) ∼ e^{π√(2n/3)}/(4n√3)"
+        decls: []
+        hint: "The exact Hardy–Ramanujan asymptotic is absent everywhere searched"
+      - id: t2
+        kind: trust
+        text: "A spectrum that is not modular invariant is shown to violate the asymptotic"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The statements match Mukhametzhanov–Zhiboedov, arXiv:1904.06359, eq. (1.8) and §1.1, in their hypotheses (unitarity, positive density, modular invariance at zero angular potential, a gap above the vacuum)"
+        review_evidence: null
+        hint: "Read for the checklist (eq. (1.8), §§1.1–2); the differences under m1 and m2 wait on the maintainers"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  DS2:
+    items:
+      - id: m1
+        kind: main
+        text: "A hyperbolic equilibrium of a planar linear system is classified by the trace and determinant of its matrix as a node, a saddle or a spiral, with its stability"
+        decls: []
+      - id: p1
+        kind: piece
+        text: "The ω-limit set of a bounded forward orbit of a C¹ planar flow is non-empty, compact, connected and invariant"
+        decls: []
+        hint: "Mathlib omegaLimit (Mathlib/Dynamics/OmegaLimit.lean); Tau Ceti Dynamics/Flow/OmegaLimit.lean (76) and Flow.ClosedOrbit (Dynamics/Flow/ClosedOrbit.lean, 1158)"
+      - id: p2
+        kind: piece
+        text: "Transversal sections exist at regular points, and an orbit crosses a transversal monotonically (the step that uses the Jordan curve theorem)"
+        decls: []
+        hint: "Our Jordan curve theorem LL-0125 (Lightlike.PL.jordan_curve_theorem, Lightlike/PL/JordanCurve.lean); Isabelle/HOL has Poincaré–Bendixson (Immler–Tan, CPP 2020) as a model"
+      - id: m2
+        kind: main
+        text: "Poincaré–Bendixson: a bounded forward orbit of a C¹ planar system whose ω-limit set contains no equilibrium approaches a periodic orbit"
+        decls: []
+        hint: "Absent in Mathlib, Physlib and Tau Ceti; lean-lang.org/eval lists it as a problem statement only"
+      - id: t1
+        kind: trust
+        text: "The van der Pol oscillator has a limit cycle"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "A linear centre has no limit cycle, and a saddle is excluded from the stable cases"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The classification and Poincaré–Bendixson match Perko, Differential Equations and Dynamical Systems, chapters 2 and 3, in their hypotheses"
+        review_evidence: null
+        hint: "Book not read for the checklist (no open copy); the cited location is chapter 2 'Nonlinear Systems: Local Theory', while Poincaré–Bendixson is in Perko's chapter on global theory (ASSUMPTION, from memory): the location needs checking"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  RN4:
+    items:
+      - id: p1
+        kind: piece
+        text: "Wigner matrices are defined: real symmetric or Hermitian, with independent centred entries above the diagonal of variance 1 and bounded moments, scaled by 1/√N"
+        decls: []
+      - id: p2
+        kind: piece
+        text: "The k-th moment is a sum over closed walks of length k, and the leading walks are counted by rooted plane trees (Dyck paths)"
+        decls: []
+        hint: "Mathlib Nat.catalan and catalan_eq_centralBinom_div; our catalan_isEquivalent"
+      - id: m1
+        kind: main
+        text: "The expected moments (1/N) E tr (X_N/√N)^k converge to the Catalan number C_{k/2} for even k and to 0 for odd k"
+        decls: []
+        hint: "EXISTS in Tau Ceti: tendsto_integral_integral_pow_spectralMeasure_wignerMatrix' (TauCeti/Probability/RandomMatrix/SpectralMoment/Expected.lean:312, triangular arrays, uniformly bounded moments) and integral_pow_two_mul_semicircleMeasure; import closure about 120k lines, so cite it rather than port it. FredRaj3/SemicircleLaw is another Lean project on it"
+      - id: t1
+        kind: trust
+        text: "The moments 1, 2, 5, 14 at k = 2, 4, 6, 8"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "Wishart matrices have the Narayana moments of Marchenko–Pastur, which differ from the Catalan numbers"
+        decls: []
+        hint: "Tau Ceti integral_pow_succ_marchenkoPastur_eq_sum_range"
+      - id: r1
+        kind: review
+        text: "The hypotheses and the mode of convergence match Anderson–Guionnet–Zeitouni, §2.1 (Theorem 2.1.1, Lemmas 2.1.6 and 2.1.7)"
+        review_evidence: null
+        hint: "Read for the statement card (docs/cards/wigner-moments.md): the authors' PDF, (2.1.1)-(2.1.2), Theorem 2.1.1 and Lemma 2.1.6 (expected moments) match the done-when"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  TW2:
+    items:
+      - id: m1
+        kind: main
+        text: "Contour integrals of homogeneous twistor functions of degree −2h−2 solve the zero-rest-mass equations of helicity h"
+        decls: [Lightlike.Spinor.penroseNeg_isZrmNeg, Lightlike.Spinor.penroseScalar_isZrmScalar, Lightlike.Spinor.penrosePos_isZrmPos]
+        hint: "On main already (LL-0249, Lightlike/GR/PenroseTransform.lean), in Adamo's convention: homogeneity 2h−2 with the opposite sign of helicity (the file's docstring, line 47). The milestone's −2h−2 is Penrose's sign; the review item names the convention"
+      - id: t1
+        kind: trust
+        text: "Helicity 0 gives the wave equation"
+        decls: [Lightlike.Spinor.penroseScalar_isZrmScalar]
+      - id: t2
+        kind: trust
+        text: "A twistor function of the wrong homogeneity degree gives an integral that depends on the section, so no field is defined"
+        decls: []
+        hint: "Absent: the rescale lemmas (penroseScalar_rescale and the like) show only that the right degree works"
+      - id: r1
+        kind: review
+        text: "The statement matches Huggett–Tod, chapter 'Solving the Zero Rest Mass Equations I', with the helicity and homogeneity conventions named"
+        review_evidence: null
+        hint: "Book not read for the checklist (no open copy); the library compares with Adamo and Atiyah–Dunajski–Mason instead"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  GC1:
+    items:
+      - id: p1
+        kind: piece
+        text: "On the trivial bundle over ℝⁿ, a connection is a Lie-algebra-valued 1-form A, parallel transport along a path solves U′ = −A(γ′)U, and the curvature is F = dA + A ∧ A"
+        decls: []
+        hint: "Ours: Lightlike/Gauge/Connection/ (IsSegmentTransport, curvature); Tau Ceti Geometry/Manifold/DifferentialForm/Gauge/Curvature.lean (gaugeCurvature, 237 lines) and FiberBundle/Principal/ for the bundle version"
+      - id: m1
+        kind: main
+        text: "The holonomy around the parallelogram with sides εξ, εη at x is 1 + ε² F_x(η, ξ) + O(ε³)"
+        decls: [Lightlike.Gauge.squareHolonomy_eq]
+        hint: "On main (Lightlike/Gauge/Connection/SmallLoop.lean, after Svetlichny eq. (62)); no docs/results.yaml entry yet"
+      - id: t1
+        kind: trust
+        text: "The U(1) holonomy around a loop is exp(i · flux)"
+        decls: [Lightlike.Gauge.squareHolonomy_uniformField]
+        hint: "Covers a uniform field; the general loop is not stated"
+      - id: t2
+        kind: trust
+        text: "A flat connection has trivial holonomy on contractible loops"
+        decls: []
+        hint: "Only the pure-gauge case is on main (squareHolonomy_pureGauge)"
+      - id: r1
+        kind: review
+        text: "The sign and ordering conventions of the holonomy and the curvature match Hamilton, Mathematical Gauge Theory, chapter 5"
+        review_evidence: null
+        hint: "Book not read for the checklist (no open copy); comparison pending"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  GC3:
+    items:
+      - id: p1
+        kind: piece
+        text: "The Chern–Simons functional S = κ ∫ tr(A ∧ dA + (2/3) A ∧ A ∧ A) of a matrix-valued 1-form on ℝ³ and its change under a gauge transformation g (Dunne eq. (58)) are defined and computed"
+        decls: []
+      - id: p2
+        kind: piece
+        text: "The winding number ∫ w(g) of g : ℝ³ → SU(2) with g → 1 at infinity (Dunne eq. (59)) is an integer, the degree of the induced map S³ → SU(2)"
+        decls: []
+        hint: "Tau Ceti Geometry/Manifold/Degree/Integral.lean (∫ f*φ = deg · ∫ φ, 380 lines) and Degree/Global.lean (291); import closures about 100k and 266k lines"
+      - id: m1
+        kind: main
+        text: "Under a large gauge transformation of winding number N, the Chern–Simons action changes by −8π²κN, i.e. by −2πkN for k = 4πκ"
+        decls: []
+        hint: "Absent everywhere searched; Physlib lists Chern–Simons and BF as [TODO] (Physlib/QFT/TopologicalFieldTheory/API-map.md, lines 54–58)"
+      - id: m2
+        kind: main
+        text: "The field equations of the BF action ∫ tr(B ∧ F) are F = 0 and d_A B = 0"
+        decls: []
+      - id: t1
+        kind: trust
+        text: "The basic SU(2) map of winding number 1 changes the action by −2πk"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "A wrong normalisation of κ gives changes that are not integer multiples of 2π"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The statements match Dunne, arXiv:hep-th/9902115, eqs. (55)–(61), and Baez, arXiv:gr-qc/9905087, §2"
+        review_evidence: null
+        hint: "Read for the checklist: Dunne eq. (60) is S → S − 8π²κN with κ = integer/(4π) (eq. (61)), on ℝ³ with boundary conditions at infinity; Baez §2 writes the BF field E and gets F = 0, d_A E = 0. The done-when's 2πk·N is that change up to its sign"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  GC5:
+    items:
+      - id: p1
+        kind: piece
+        text: "Tetrads, the spin connection and its curvature, and the Palatini and Holst actions with Barbero–Immirzi parameter γ are defined"
+        decls: []
+        hint: "Ours: Lightlike/Canonical/Holst.lean (palatiniDensity, holstDensity, IsTetrad, tetradConn)"
+      - id: p2
+        kind: piece
+        text: "For a non-degenerate tetrad, the connection equation D(e e^{[I} e^{J]}) = 0 holds exactly when the connection is the tetrad (Levi-Civita) spin connection"
+        decls: []
+      - id: p3
+        kind: piece
+        text: "On the tetrad connection the Holst term vanishes, by the cyclic identity of the Riemann tensor, for every γ"
+        decls: [Lightlike.Canonical.holstDensity_tetradConn]
+        hint: "On main: the Holst density equals ½ det e · R on the tetrad connection"
+      - id: m1
+        kind: main
+        text: "For non-degenerate tetrads, the field equations of the Palatini action, and those of the Holst action for every γ, are equivalent to the vacuum Einstein equations of g = eᵀηe"
+        decls: []
+      - id: t1
+        kind: trust
+        text: "The Schwarzschild tetrad with its spin connection solves the Palatini and Holst equations"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "The degenerate tetrad e = 0 solves the Palatini equations without defining a metric"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The statement matches Holst, arXiv:gr-qc/9511026, eqs. (1)–(4), and Barbero, arXiv:gr-qc/9410014"
+        review_evidence: null
+        hint: "Holst read for the checklist: the action e e^α_I e^β_J (F − α ∗F), the connection equation and eq. (4) argue that it gives general relativity 'for all complex values of α'; non-degeneracy is implicit (the inverse tetrad is used). Barbero not read beyond the title page"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  FT2:
+    items:
+      - id: p1
+        kind: piece
+        text: "The Connes–Kreimer Hopf algebra of rooted forests is defined: the coproduct by admissible cuts, coassociative, with counit and antipode"
+        decls: []
+        hint: "Mathlib Mathlib/RingTheory/HopfAlgebra/Convolution.lean: HopfAlgebra.ofAntipodeOfAdjoin, eq_antipode_of_convMul_id_eq_one, AlgHom.convGroup (needs a bialgebra on the target); Connes–Kreimer itself is absent everywhere searched"
+      - id: p2
+        kind: piece
+        text: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T (the minimal-subtraction projection on Laurent series), every character φ factors as φ = φ₋^{*−1} * φ₊ with φ₋ = −T(φ̄) recursively"
+        decls: []
+      - id: m1
+        kind: main
+        text: "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one"
+        decls: []
+        hint: "Source difference, for the maintainers: the done-when says 'the antipode as the BPHZ counterterm map'; the sources make the counterterm the antipode twisted by the renormalization map (Kreimer q-alg/9707029: 'the antipode S[R[X]] coincides with the counterterm Z[X]'; Connes–Kreimer hep-th/9912092, eqs. (25)–(29) and (48))"
+      - id: t1
+        kind: trust
+        text: "The coproduct and the antipode of the rooted trees with at most three vertices are computed and match the published values"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "A coproduct that is not coassociative is shown to fail the Hopf axioms"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The statement matches Connes–Kreimer, hep-th/9912092, eqs. (21)–(29) and (48), and Kreimer, q-alg/9707029"
+        review_evidence: null
+        hint: "Both read for the checklist at those places; the difference under m1 waits on the maintainers"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  FT4:
+    items:
+      - id: p1
+        kind: piece
+        text: "The renormalization-group flow of finitely many couplings is an autonomous ODE, with fixed points and the linearized flow at a fixed point; the critical exponents are defined from the eigenvalues of the linearization"
+        decls: []
+        hint: "DS1 for the stability statement; Tau Ceti ODE/ExponentialDichotomy/Hyperbolic.lean (400) and LyapunovPerron/VectorField.lean (516; exists_localStableGraph_of_contDiffAt) for the stable and unstable manifolds; our AS2 files (EH.field_eq_zero_iff) linearize one flow"
+      - id: m1
+        kind: main
+        text: "Near a hyperbolic fixed point the flow is governed by its linearization: the relevant directions are the eigenvectors with positive eigenvalues, and ν is the inverse of the largest positive one"
+        decls: []
+      - id: m2
+        kind: main
+        text: "The one-loop φ⁴ flow in 4 − ε dimensions has the Gaussian and the Wilson–Fisher fixed points, and the Wilson–Fisher point is hyperbolic for small ε > 0"
+        decls: []
+      - id: t1
+        kind: trust
+        text: "At the Wilson–Fisher point, ν = 1/2 + ε/12 + O(ε²) at one loop for N = 1"
+        decls: []
+      - id: t2
+        kind: trust
+        text: "The Gaussian fixed point gives ν = 1/2"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The flow, the fixed points and ν match the cited source"
+        review_evidence: null
+        hint: "Source difference, for the maintainers: the cited location, Delamotte cond-mat/0702365 §2.5.3 (read), treats exponents in the local potential approximation of the non-perturbative RG and does not state the one-loop flow or ν = 1/2 + ε/12; another location or source is needed"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  FT6:
+    items:
+      - id: m1
+        kind: main
+        text: "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate"
+        decls: []
+        hint: "EXISTS in Tau Ceti: TauCeti.fenchelConjugate_flip_fenchelConjugate_eq (TauCeti/Analysis/Convex/FenchelMoreau.lean:212, locally convex spaces, Apache 2.0); Conjugate.lean 371, FenchelMoreau.lean 388, Legendre.lean 117, about 2190 lines with their dependencies; Mathlib's 1000.yaml lists the theorem as not formalized"
+      - id: m2
+        kind: main
+        text: "In zero dimensions the Legendre transform of W = log Z generates the one-particle-irreducible graphs of FT1's expansion"
+        decls: []
+        hint: "FT1's graph expansion is on main: Lightlike.FieldTheory.integral_homogPoly_pow_graphs (LL-0323)"
+      - id: t1
+        kind: trust
+        text: "The Gaussian W(J) = J²/2 gives Γ(φ) = φ²/2"
+        decls: []
+        hint: "Tau Ceti legendreTransformToReal_norm_sq_div_two (Legendre.lean)"
+      - id: t2
+        kind: trust
+        text: "The order-g one-particle-irreducible vertex of the quartic model is computed"
+        decls: []
+      - id: t3
+        kind: trust
+        text: "A non-convex function is shown to differ from its biconjugate"
+        decls: []
+      - id: r1
+        kind: review
+        text: "The statements match the cited sources"
+        review_evidence: null
+        hint: "Source difference, for the maintainers: the cited location, Delamotte cond-mat/0702365 eq. (2.29) (read), is the delta-function limit of the regulator; the Legendre transform is eq. (2.24), where Γ is called the generating functional of the 1PI functions; Fenchel–Moreau is not in Delamotte (a convex-analysis source is needed, e.g. Rockafellar)"
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []

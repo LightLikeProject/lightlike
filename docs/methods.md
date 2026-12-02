@@ -98,6 +98,42 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 2 files in 1 area, 0 outside TuraevViro; e.g. `TuraevViro/CraneYetterSphereFourCoord.lean`, `TuraevViro/CraneYetterSubFourBridge.lean`
 - **Notes:** The local vertex values are closed by ring normalisation modulo ζ¹⁶ = -1 (`CraneYetterVertexFour.lean`), not by the `Reflect/Poly.lean` Laurent-polynomial normaliser, which has no reduction modulo a cyclotomic polynomial; for a large complex, compute face colours as bit expressions of a code (`CraneYetterSubFourFlat.lean`, generated) so that the kernel evaluates integers only.
 
+### Sphericality of the closed value for every Temperley–Lieb element
+
+- **Area:** TuraevViro
+- **Does:** The left closure of any element of the Temperley–Lieb algebra on n ≥ 1 strands equals its Markov trace (right closure), so an arc of a closed network can be taken over the point at infinity whatever operator it closes.
+- **Files:** `TuraevViro/GlobalJoinSpherical.lean`
+- **Key declarations:** `TV.closedVal_left_eq_mtr_of_mem`, `TV.closedVal_left_eq_mtr_reflect`, `TV.reflect_mem_and_sh`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces the projector form `TV.closedVal_left_eq_mtr` (which needs a Jones–Wenzl projector absorbing the operator) and the network-specific sphere moves such as `TV.closedVal_net15j_eq_rot`. Applies to every rotation of a band or arc over infinity in the Turaev–Viro and Crane–Yetter networks. The proof goes through the quantum group action of `TemperleyLieb/QuantumSymmetry.lean`.
+
+### Opening a network at a slot in any position
+
+- **Area:** TuraevViro
+- **Does:** `PassesAt n n' Z` (Z maps its first n strands to n' and passes the others), stable under products, shifts and added strands and true for cups, caps, vertices and bundle crossings; an operator at any position p of the output of a creation operator is moved to the left end by two zigzags, with no hypothesis on p beyond the width.
+- **Files:** `TuraevViro/GlobalJoinOpen.lean`
+- **Key declarations:** `TemperleyLieb.PassesAt`, `TemperleyLieb.sh_mul_eq_rotInv`, `TemperleyLieb.closedVal_sh_eq_rotInv`, `TemperleyLieb.passesAt_zero_iff`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces per-word creation lemmas such as `TV.isCreation_net15jRotBase` and per-slot openings of the lower half. Applies to cutting or gluing a network at any slot (the 3-3, 2-4 and 1-5 stars, 6j gluings). The upper half needs the dual rotation for annihilation operators, which is not formalized.
+
+### The 15j network with its five dumbbells as slots
+
+- **Area:** TuraevViro
+- **Does:** Writes the 15j network as one word with an operator in the slot of each tetrahedron (the dumbbells give back the network), and splits the word with any operator in the slot of any tetrahedron as A * sh p X * B by one argument for all five slots.
+- **Files:** `TuraevViro/GlobalJoinSlots.lean`
+- **Key declarations:** `TV.net15jD`, `TV.net15jDumb`, `TV.net15j_eq_net15jD`, `TV.net15jD_update`, `TV.slotPos`, `TV.slotLow`, `TV.slotUp`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Replaces the per-slot host words `TV.net15jCut0`, `TV.net15jCut1`, `TV.net15jCut3` on the host side of a gluing. Applies to the host network of every gluing of 4-simplices along a tetrahedron, for every vertex ordering.
+
+### The local sum of a Pachner move from its star
+
+- **Area:** TuraevViro
+- **Does:** The local sum of a 4D Pachner move depends on the complex only through the faces containing σ; `cyStarLocal` defines it from σ and τ alone. On six ordered vertices, `star33Sum` is the local sum of the 3-3 star with a given core, oriented by the faces of the boundary of the 5-simplex.
+- **Files:** `TuraevViro/GlobalJoin.lean`
+- **Key declarations:** `TV.cyStarLocal`, `TV.cyLocal_eq_cyStarLocal`, `TV.star33Sum`, `TV.cyLocal_eq_star33Sum`, `TV.starFaces`
+- **Used in:** 0 files in 0 areas, 0 outside TuraevViro
+- **Notes:** Turns the hypotheses of `TV.craneYetter_move_of_local` and its variants into statements about σ and τ only. Applies to the 3-3, 2-4 and 1-5 moves alike.
+
 ## TemperleyLieb
 
 ### The Temperley–Lieb algebra by generators and relations
@@ -115,6 +151,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `TemperleyLieb/Model.lean`, `TemperleyLieb/Window.lean`, `TemperleyLieb/CupCap.lean`, `TemperleyLieb/Shift.lean`, `TemperleyLieb/Natural.lean`
 - **Key declarations:** `TemperleyLieb.ModelSpace`, `TemperleyLieb.modelE`, `TemperleyLieb.Win`, `TemperleyLieb.tailZero`, `TemperleyLieb.capOp`
 - **Used in:** 27 files in 1 area, 0 outside TemperleyLieb; e.g. `TemperleyLieb/FusionIdentity.lean`, `TemperleyLieb/Iterated.lean`, `TemperleyLieb/Recoupling.lean`
+
+### Words of the model are Temperley–Lieb elements
+
+- **Area:** TemperleyLieb
+- **Does:** A word of cups, caps and Temperley–Lieb elements acting within the strands present at each stage, from n strands to n strands, lies in the Temperley–Lieb subalgebra on those strands, with membership rules for the vertices and bundle crossings.
+- **Files:** `TemperleyLieb/WordMembership.lean`
+- **Key declarations:** `TemperleyLieb.IsTLWord`, `TemperleyLieb.IsTLWord.mem_CSub`, `TemperleyLieb.isTLWord_sh_Vop`, `TemperleyLieb.isTLWord_sh_Wop`, `TemperleyLieb.isTLWord_bundleX`
+- **Used in:** 19 files in 2 areas, 17 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterArcWord.lean`
+- **Notes:** Discharges the membership hypotheses of the Markov-trace lemmas (`TemperleyLieb.mtr_mul_comm`, `TemperleyLieb.mtr_eq_wtr`) for concrete network words.
 
 ### Jones–Wenzl projectors and their uniqueness
 
@@ -164,6 +209,31 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `TemperleyLieb/Jones.lean`, `TemperleyLieb/Reduction.lean`, `TemperleyLieb/Gram.lean`, `TemperleyLieb/Slide.lean`
 - **Key declarations:** `TemperleyLieb.tlSub`, `TemperleyLieb.midSpan`, `TemperleyLieb.comm_tlSub`, `TemperleyLieb.gramMid`
 - **Used in:** 7 files in 1 area, 0 outside TemperleyLieb; e.g. `TemperleyLieb/GramVanish.lean`, `TemperleyLieb/Window.lean`, `TemperleyLieb/Iterated.lean`
+
+### Quantum group symmetry of the model and the two weighted traces
+
+- **Area:** TemperleyLieb
+- **Does:** The generators E, F, K, K⁻¹ of U_q(sl₂) acting on the first n positions of the model through the coproduct, with (q − q⁻¹)(EF − FE) = K − K⁻¹, commuting with every Temperley–Lieb element; hence K − K⁻¹ has trace zero against every Temperley–Lieb element on the window, and the weighted traces with inverse weights agree.
+- **Files:** `TemperleyLieb/QuantumSymmetry.lean`
+- **Key declarations:** `TemperleyLieb.qE`, `TemperleyLieb.qF`, `TemperleyLieb.qK`, `TemperleyLieb.qE_qF_comm`, `TemperleyLieb.mem_CSub_comm_qE_qF`, `TemperleyLieb.wTrace_qK_sub_qKi`, `TemperleyLieb.wtr_eq_sum_seqWtL`, `TemperleyLieb.siteOp`
+- **Used in:** 0 files in 0 areas, 0 outside TemperleyLieb
+- **Notes:** The model's link to `QuantumGroups/UqSl2Rep.lean` (which acts on the fundamental representation only). Applies to quantum traces, weight-space arguments and the sphericality of closed networks.
+
+### Closed values and weighted traces of model words
+
+- **Area:** TemperleyLieb
+- **Does:** The value of a closed word (cups and caps in equal number) as the vacuum coefficient, the trace of a Jones–Wenzl projector and the theta net, and the weighted trace across windows with its cyclicity and the traces of the channel idempotents.
+- **Files:** `TemperleyLieb/Closed.lean`, `TemperleyLieb/WeightedTrace.lean`
+- **Key declarations:** `TemperleyLieb.closedVal`, `TemperleyLieb.closedVal_trace_jw`, `TemperleyLieb.closedVal_theta`, `TemperleyLieb.wtr_mul_swap`, `TemperleyLieb.mtr_Eop`
+- **Used in:** 38 files in 2 areas, 31 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterArcWord.lean`
+
+### Moving generators in words: slides under rainbows, planar ordering and rotations
+
+- **Area:** TemperleyLieb
+- **Does:** Rewrite rules that move a generator, crossing or bundle crossing under a rainbow of caps to its mirror legs, order generators by position with the shift in width, and rotate a creation operator's strands from one end to the other (invertibly).
+- **Files:** `TemperleyLieb/RainbowCross.lean`, `TemperleyLieb/CrossingPushPlanar.lean`, `TemperleyLieb/Rotation.lean`
+- **Key declarations:** `TemperleyLieb.nestCap_mul_e_slide`, `TemperleyLieb.nestCap_mul_bundleX_slide`, `TemperleyLieb.order_cup_cap`, `TemperleyLieb.IsCreation`, `TemperleyLieb.rotInv_rot`
+- **Used in:** 14 files in 2 areas, 12 outside TemperleyLieb; e.g. `TuraevViro/BandRotation.lean`, `TuraevViro/BandSlotRoot.lean`, `TuraevViro/CraneYetterNet15jClosure.lean`
 
 ## SU2
 
@@ -225,6 +295,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `HarmonicAnalysis/SU2Conjugacy.lean`, `HarmonicAnalysis/SU2ConjClasses.lean`, `HarmonicAnalysis/WeylIntegrationSU2.lean`, `HarmonicAnalysis/SU2PeterWeyl.lean`
 - **Key declarations:** `HarmonicAnalysis.su2HalfTr`, `HarmonicAnalysis.su2_trace`
 - **Used in:** 1 file in 1 area, 0 outside HarmonicAnalysis; e.g. `HarmonicAnalysis/SU2Complete.lean`
+
+### Schur and character orthogonality for SU(2)
+
+- **Area:** HarmonicAnalysis
+- **Does:** The spin representations of SU(2) as irreducible, pairwise inequivalent unitary matrix representations of the Peter–Weyl files, hence Schur orthogonality of their matrix coefficients and orthogonality of characters for a Haar probability measure.
+- **Files:** `HarmonicAnalysis/PeterWeylSU2.lean`
+- **Key declarations:** `HarmonicAnalysis.su2Spin`, `HarmonicAnalysis.su2Spin_isIrreducible`, `HarmonicAnalysis.su2_schur_orthogonality`, `HarmonicAnalysis.su2_character_orthogonality`
+- **Used in:** 11 files in 3 areas, 4 outside HarmonicAnalysis; e.g. `Canonical/AreaOperator/Multiplier.lean`, `Canonical/SpinNetworkBasis/Maschke.lean`, `Canonical/SpinNetworkBasis/Orthonormal.lean`
 
 ## Recoupling
 
@@ -372,6 +450,68 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 0 files in 0 areas, 0 outside Lorentz
 - **Notes:** The arguments only use that the space is locally compact and σ-compact with a measure finite on compacts; they are stated for `haarR`.
 
+### Polynomially weighted bounds for the weighted Fourier transform Φ and cutoffs in every Hᵏ
+
+- **Area:** Lorentz
+- **Does:** Turns derivatives of a Schwartz function into powers of the spectral variable under the weighted Fourier transform `Φ g (ρ) = √(ρ tanh πρ)/(2π) ĝ(ρ/2π)`, bounds `∫_0^∞ (1 + ρ²)ᴺ |Φ g|²` by the L² norms of the first `N + 1` derivatives, and approximates an even Schwartz function by its even compactly supported cutoffs `χ(t/R) h` in every Hᵏ.
+- **Files:** `Lorentz/SL2RPlancherel/PhiSobolev.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.phi_dS`, `Lorentz.SL2RPlancherel.integral_weight_phi_le`, `Lorentz.SL2RPlancherel.exists_cutoff_approx_iter`, `Lorentz.SL2RPlancherel.norm_iteratedDeriv_cut_le`, `Lorentz.SL2RPlancherel.dS`
+- **Used in:** 1 files in 1 areas, 0 outside Lorentz (`Lorentz/SL2RPlancherel/BlockSameSurjective.lean`)
+- **Notes:** The cutoff estimate is the pointwise Leibniz bound `norm_iteratedFDeriv_smul_le` with the derivatives of `1 - χ(t/R)` bounded uniformly for `R ≥ 1`; nothing in it is specific to SL(2,ℝ).
+
+### Surjectivity of a K-type block Plancherel isometry by weighted density
+
+- **Area:** Lorentz
+- **Does:** Shows that an isometry of L²(0, ∞) defined by extension from radial test functions is onto when its targets are a positive polynomial weight `√W` times the weighted Fourier transform of the Abel transform: weighted bound, approximation of an even Schwartz function by Abel transforms in H^M (cutoff, then the Cᵏ cosh approximation of real and imaginary parts), closure step, and the fundamental lemma of the calculus of variations.
+- **Files:** `Lorentz/SL2RPlancherel/BlockSameSurjective.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.blockL2_surjective`, `Lorentz.SL2RPlancherel.blockL2N_surjective`, `Lorentz.SL2RPlancherel.exists_abel_approx`, `Lorentz.SL2RPlancherel.wPhi_mem_range_of_approx`, `Lorentz.SL2RPlancherel.blockTgt_eq_phi`, `Lorentz.SL2RPlancherel.CoshApproxIter`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** `exists_abel_approx` is generic in the block and can serve any block whose targets factor through `Φ(𝒜G)`. Dead ends checked before this route, each of which reduces to the same density of the test-function images in L²(W dρ): a resolvent built through the spherical unitary, Casimir invariance with a moment argument, factoring `√W = |∏(ρ − i(k + ½))|` into a phase and a polynomial, and Mathlib's tempered distributions (no density of compactly supported functions in the Schwartz space there).
+
+### Cartan-coordinate test functions with a single K × K component
+
+- **Area:** Lorentz
+- **Does:** Builds, for integers `s, d` and a test function `φ` on (0, ∞), a continuous square-integrable function on SL(2,ℝ) whose only K × K component is `(s + d, s − d)`, equal to `φ`; from it, the K × K decomposition of L²(SL(2,ℝ)) is onto the square-summable families with `m₀ − m₁` even.
+- **Files:** `Lorentz/SL2RPlancherel/KKSurjective.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.kkIso_surjective`, `Lorentz.SL2RPlancherel.kkTest`, `Lorentz.SL2RPlancherel.kkCoeff_kkTest`, `Lorentz.SL2RPlancherel.cartanZ_kak`, `Lorentz.SL2RPlancherel.cartanW_kak`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** The coordinates `z = (a + d) + i(b − c)` and `w = (a − d) − i(b + c)` are `2 cosh(ξ/2) e^{i(α+θ)}` and `2 sinh(ξ/2) e^{i(α−θ)}` on `k_α a(ξ) k_θ`, so `(z/|z|)^s (w/|w|)^d` is an explicit continuous K × K character away from `w = 0`, and avoids inverting the Cartan decomposition.
+
+### The discrete part of L²(SL(2,ℝ)) as ℓ² of the matrix coefficients
+
+- **Area:** Lorentz
+- **Does:** Gives the discrete part of L²(SL(2,ℝ)) the Hilbert basis of the normalised discrete-series matrix coefficients, with coordinates the inner products with them, so that any square-summable family of discrete coefficients is attained.
+- **Files:** `Lorentz/SL2RPlancherel/DiscreteOnto.lean`
+- **Key declarations:** `Lorentz.SL2RPlancherel.discreteBasis`, `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`, `Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+
+### Regular representations of SL(2,ℝ), the operator π(F), and equivariance of the Plancherel transform
+
+- **Area:** Lorentz
+- **Does:** The left and right regular representations `F ↦ F(h⁻¹ ·)`, `F ↦ F(· h)` on L²(SL(2,ℝ)) as unitary representations, the operator π(F) = ∫ F(g) π(g) dμ(g) of a continuous unitary representation as a literal Bochner integral with π(L_h F) = π(h) π(F) and π(R_h F) = π(F) π(h)⁻¹, the matching product formulas for the matrix entries in any Hilbert basis (Parseval), and the extension of these identities from L¹ ∩ L² to all of L² for the Plancherel transform, ending in `planT (L_h F) = planU h (planT F)` and `planT (R_h F) = planUR h (planT F)`.
+- **Files:** `Lorentz/SL2ROddPlancherel/PlancherelEquivariant.lean`, `Lorentz/SL2ROddPlancherel/PlancherelEquivariantL2.lean`, `Lorentz/SL2ROddPlancherel/PlancherelRegular.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.regRep`, `Lorentz.SL2ROddPlancherel.regRepR`, `Lorentz.SL2ROddPlancherel.repInt`, `Lorentz.SL2ROddPlancherel.repInt_regular`, `Lorentz.SL2ROddPlancherel.repInt_regularR`, `Lorentz.SL2ROddPlancherel.hasSum_coeff_regular`, `Lorentz.SL2ROddPlancherel.hasSum_coeff_regularR`, `Lorentz.SL2ROddPlancherel.eHatBasis`, `Lorentz.SL2ROddPlancherel.oHatBasis`, `Lorentz.SL2ROddPlancherel.ae_hasSum_of_dense`, `Lorentz.SL2ROddPlancherel.hasSum_of_dense`, `Lorentz.SL2ROddPlancherel.planT_regRep`, `Lorentz.SL2ROddPlancherel.planT_regRepR`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** `repInt_regular`, `hasSum_coeff_regular` and their right-hand versions hold for any continuous unitary representation of SL(2,ℝ) on a Hilbert space and any Hilbert basis. `ae_hasSum_of_dense` is generic: an almost-everywhere series identity `∑_c m(ρ, c) Φ F c (ρ) = Ψ F (ρ)` with `Φ F c ∈ L²(0, ∞)`, `∑_c ‖Φ F c‖² ≤ C ‖F‖²`, `∑_c |m(ρ, c)|² ≤ 1` and `Ψ` continuous extends from a dense set to every `F` (approximants with summable errors, Borel–Cantelli, Cauchy–Schwarz). `HarmonicAnalysis.leftTr` is the same translation for compact groups only.
+
+### Surjectivity of the odd K-type block isometries of SL(2,ℝ)
+
+- **Area:** Lorentz
+- **Does:** For a continuous weight `W > 0` of polynomial growth, the odd block targets `√(ρ coth(πρ) W)/2 · ĥ[G]` of the generators are dense in L²(0, ∞); hence the same-sign and opposite-sign odd block isometries are onto, given the `C^k` cosh approximation. Includes the approximation of an even Schwartz function in every `H^M` by `2cosh(t/2) 𝒜G(t)` and the bound of the weighted Fourier norm `∫_0^∞ (1 + ρ²)ᴺ |∫ e^{iρt} k|²` by Sobolev norms.
+- **Files:** `Lorentz/SL2ROddPlancherel/OddBlockSurjective.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.denseRange_blockF_odd`, `Lorentz.SL2ROddPlancherel.sameBlockIso_surjective`, `Lorentz.SL2ROddPlancherel.oppBlockIso_surjective`, `Lorentz.SL2ROddPlancherel.exists_coshAbel_approx`, `Lorentz.SL2ROddPlancherel.integral_weight_ftC_le`, `Lorentz.SL2ROddPlancherel.coshAbelSchwartz`
+- **Used in:** 1 file in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/PlancherelSurjective.lean`
+- **Notes:** The odd counterpart of `blockL2_surjective` (`Lorentz/SL2RPlancherel/BlockSameSurjective.lean`). There is no odd inverse Abel transform: the odd transform of an Abel transform is the Fourier transform of `2cosh(t/2) 𝒜G` (`integral_two_cosh_half`), and the even inverse `exists_abelTransform_eq` is used after dividing by `2cosh(t/2)`. The weight bound uses `ρ coth(πρ) ≤ 1 + ρ²` (`rhoCothR_le`) and Plancherel, not the tanh-weighted bound of the even blocks.
+
+### Left and right actions of SL(2,ℝ) on the discrete part of the Plancherel target
+
+- **Area:** Lorentz
+- **Does:** On ℓ²(ℕ × ℕ × ℕ) (the K-type matrices of the discrete series D_{ν+2}), the actions of a continuous unitary family D_n on the first matrix index by D(g) and on the second by D(g⁻¹), as linear isometric equivalences and representations; built from isometric families of matrices acting on one index (`matOpL`).
+- **Files:** `Lorentz/SL2ROddPlancherel/PlancherelActionDisc.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.IsIsoMatFam`, `Lorentz.SL2ROddPlancherel.matOpL`, `Lorentz.SL2ROddPlancherel.swapD`, `Lorentz.SL2ROddPlancherel.discEquiv`, `Lorentz.SL2ROddPlancherel.discREquiv`
+- **Used in:** 1 file in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/PlancherelRep.lean`
+- **Notes:** The right action is the left action of the conjugate matrices on the exchanged indices. The matrix lemmas it uses (`hbMatrix_hasSum`, `tsum_norm_sq_hbMatrix`, `hbMatrix_comp`) are in `Lorentz/SL2ROddPlancherel/PlancherelAction.lean`.
+
 ## OperatorAlgebras
 
 ### Strongly continuous unitary groups and Stone's theorem
@@ -491,6 +631,23 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Asymptotics.Lorentzian.lorAction`, `Asymptotics.Lorentzian.re_triAction_le_zero`, `Asymptotics.Lorentzian.lorVertex_suppressed`, `Asymptotics.Lorentzian.contDiffAt_triAction`
 - **Used in:** 13 files in 2 areas, 3 outside Asymptotics; e.g. `SpinFoam/VertexAsymptoticsHyp/LogCut.lean`, `SpinFoam/VertexAsymptoticsHyp/PhaseRotation.lean`, `Asymptotics/Lorentzian/HessianNode.lean`
 
+### Cardy's formula from a Tauberian estimate
+
+- **Area:** Asymptotics
+- **Does:** For a spectral measure with a modular-invariant Laplace transform and the spectral hypothesis `SpectralHyp` (vacuum term v = c/12, a gap), the counting function is F(Δ) = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})): Mukhametzhanov–Zhiboedov eq. (1.8) with its error term.
+- **Files:** `Asymptotics/Tauberian/CardyRelative.lean`
+- **Key declarations:** `Tauberian.cardy_mz`, `Tauberian.SpectralHyp`
+- **Used in:** 1 files in 1 areas, 0 outside Asymptotics; e.g. `Asymptotics/Tauberian/CardyExample.lean`
+- **Notes:** The counting (integrated) form, as in Mukhametzhanov–Zhiboedov eq. (1.8); the milestone CF5 (v2.0) states a pointwise log ρ(Δ), which differs (docs/tasks/v2-reuse.md).
+
+### Smoothness of the Lorentzian vertex in the fixed charts
+
+- **Area:** Asymptotics
+- **Does:** The open set of the fixed Haar charts of the Lorentzian vertex where the charts are nonzero, smoothness of the vertex chart there, and smoothness of the pulled-back action off the cut of the logarithm.
+- **Files:** `Asymptotics/Lorentzian/VertexFixChart.lean`
+- **Key declarations:** `Asymptotics.Lorentzian.fixDomain`, `Asymptotics.Lorentzian.isOpen_fixDomain`, `Asymptotics.Lorentzian.fixVertexChart_group_contDiffOn`, `Asymptotics.Lorentzian.lorChartAction_fixVertexChart_contDiffOn`
+- **Used in:** 5 files in 2 areas, 4 outside Asymptotics; e.g. `SpinFoam/VertexAsymptoticsHyp/DefectAssemble.lean`, `SpinFoam/VertexAsymptoticsHyp/FarCompact.lean`, `SpinFoam/VertexAsymptoticsHyp/HessianAssemble.lean`
+
 ## FieldTheory
 
 ### Gaussian measures and Gaussian integrals on ℝⁿ
@@ -543,6 +700,30 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Spin4.IsEPRLLabel`, `Spin4.eprlIntertwiner`, `Spin4.fusion`, `Spin4.k5Contract`
 - **Used in:** 11 files in 3 areas, 8 outside Spin4; e.g. `Asymptotics/EPRL/HaarNode.lean`, `Asymptotics/EPRL/EprlCoherentIntertwiner.lean`, `Spin4/EPRLTests.lean`
 
+### Haar measure of SU(2) and Schur averaging
+
+- **Area:** Spin4
+- **Does:** The normalised Haar measure of SU(2), integrability of continuous functions, entrywise integration of matrix-valued functions, and Schur averaging ∫ D(g) A D(g)ᴴ dg = (tr A/(n+1)) · 1.
+- **Files:** `Spin4/Haar.lean`
+- **Key declarations:** `Spin4.haarSU2`, `Spin4.matInt`, `Spin4.matInt_spinMat_conj`, `Spin4.integrable_of_continuous`
+- **Used in:** 20 files in 4 areas, 16 outside Spin4; e.g. `Asymptotics/EPRL/EPRLFormula.lean`, `Asymptotics/EPRL/EprlHighNode.lean`, `Asymptotics/EPRL/EprlHighProj.lean`
+
+### Livine–Speziale coherent intertwiners
+
+- **Area:** Spin4
+- **Does:** The diagonal action on a node of N links, group averaging as the orthogonal projection onto the invariant subspace, and the coherent intertwiner of N group elements with its invariance.
+- **Files:** `Spin4/CoherentIntertwiner.lean`
+- **Key declarations:** `Spin4.cohInt`, `Spin4.rhoN`, `Spin4.avgP`, `Spin4.haarN`, `Spin4.cohInt_isInvariantN`
+- **Used in:** 28 files in 3 areas, 25 outside Spin4; e.g. `Asymptotics/EPRL/Amplitude.lean`, `Asymptotics/EPRL/Decay.lean`, `Asymptotics/EPRL/EPRLFormula.lean`
+
+### Ladder operators of the spin representations
+
+- **Area:** Spin4
+- **Does:** The matrices of E, F, H of sl₂(ℂ) in the spin-n/2 representation in the standard basis, sums against them, and the Casimir as a scalar.
+- **Files:** `Spin4/Ladder.lean`
+- **Key declarations:** `Spin4.dSpin_E_apply`, `Spin4.dSpin_F_apply`, `Spin4.dSpin_H_apply`, `Spin4.casimir_eq`
+- **Used in:** 5 files in 3 areas, 4 outside Spin4; e.g. `Canonical/AreaOperator/Casimir.lean`, `Canonical/VolumeOperator/SpinHalf.lean`, `Canonical/VolumeOperator/SpinOps.lean`
+
 ## SpinFoam
 
 ### Ooguri state sum, gauge fixing and 4D Pachner-move invariance
@@ -577,6 +758,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `SpinFoam.matInt_spinMat_cross`, `SpinFoam.integral_spinChar_mul_star`
 - **Used in:** 1 file in 1 area, 0 outside SpinFoam; e.g. `SpinFoam/IntertwinerCount.lean`
 
+### Rank-one projectors and the invariant of three spins
+
+- **Area:** SpinFoam
+- **Does:** A Hermitian idempotent of trace one is u uᴴ for a unit vector u; applied to the group average of three spins, the invariant space is one-dimensional for a triad and zero otherwise; the tetrahedral integral built from it.
+- **Files:** `SpinFoam/Tetrahedron.lean`
+- **Key declarations:** `SpinFoam.exists_vecMulVec_of_trace_one`, `SpinFoam.avgP_three_rank_one`, `SpinFoam.tetraInt`, `SpinFoam.tetraInt_eq`
+- **Used in:** 3 files in 1 area, 0 outside SpinFoam; e.g. `SpinFoam/TetrahedronCutoff.lean`, `SpinFoam/TetrahedronSixJ.lean`, `SpinFoam/TetrahedronTests.lean`
+
 ## PonzanoRegge
 
 ### Ponzano–Regge model, 3D Pachner moves and gauge-fixed amplitude
@@ -596,6 +785,31 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Used in:** 16 files in 5 areas, 12 outside PonzanoRegge; e.g. `Tests/Manifold.lean`, `DynamicalTriangulations/Ergodicity3.lean`, `PonzanoRegge/TriangulationIndependence/Moves.lean`
 - **Notes:** `SphereRecognition` and `SphereHomology` re-derive parts of `Surfaces/Local` and `Surfaces/Homology` for a different surface notion; check these two files before proving anything new about surface triangulations.
 
+### Biedenharn–Elliott identity for all spins (classical 6j symbols)
+
+- **Area:** PonzanoRegge
+- **Does:** The classical Biedenharn–Elliott identity for every spin, with the closed forms of the 3j and 6j symbols with a zero spin from Physlib's definitions.
+- **Files:** `PonzanoRegge/BEZero.lean`
+- **Key declarations:** `Pentagon.biedenharnElliott`, `Pentagon.sixJSym_zero_left`, `Pentagon.threeJ_zero_left`, `Pentagon.sum_Icc_neg`
+- **Used in:** 21 files in 6 areas, 18 outside PonzanoRegge; e.g. `Asymptotics/Racah.lean`, `Asymptotics/RacahBE.lean`, `Asymptotics/RacahSaddles/RacahZeroSpin.lean`
+- **Notes:** The quantum identity is in the Turaev–Viro entries (`TV.qBiedenharnElliott`).
+
+### Tetrahedron geometry from spins: lengths, dihedral angles and the Regge action
+
+- **Area:** PonzanoRegge
+- **Does:** Edge lengths j + ½ from spins, the Cayley–Menger volume, cosines of dihedral angles, exterior angles and the Regge action of the tetrahedron, and the statement of the Ponzano–Regge formula.
+- **Files:** `PonzanoRegge/Asymptotics.lean`
+- **Key declarations:** `PR.lengths`, `PR.dihedral`, `PR.cosDihedral`, `PR.reggeAction`, `PR.PonzanoReggeFormula`
+- **Used in:** 120 files in 2 areas, 120 outside PonzanoRegge; e.g. `Asymptotics/Assembly.lean`, `Asymptotics/Contour.lean`, `Asymptotics/EPRL/CriticalValue.lean`
+
+### Combinatorial 2-spheres: the intrinsic characterisation
+
+- **Area:** PonzanoRegge
+- **Does:** A triangulated surface obtained from the boundary of a tetrahedron by bistellar moves is exactly a closed connected surface of Euler characteristic 2 whose vertex links are connected.
+- **Files:** `PonzanoRegge/SphereConverse.lean`
+- **Key declarations:** `PR.IsSurfaceSphere`, `PR.IsSphere2.isSurfaceSphere`, `PR.IsTri2`, `PR.IsConnEdges`
+- **Used in:** 25 files in 6 areas, 23 outside PonzanoRegge; e.g. `GFT/DualSurface.lean`, `PL/Complex3.lean`, `PL/Cycle.lean`
+
 ## PL
 
 ### Abstract simplicial complexes, links, stars and stellar subdivisions
@@ -605,6 +819,7 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `PL/Complex.lean`, `PL/Complex3.lean`, `PL/PachnerMoves.lean`, `PL/SliceSubdiv.lean`, `PL/Barycentric.lean`
 - **Key declarations:** `PL.SComplex`, `PL.SComplex.link`, `PL.ofComplex3`, `PL.isBistellar_move23`, `PL.pachner4`
 - **Used in:** 89 files in 5 areas, 12 outside PL; e.g. `PonzanoRegge/TriangulationIndependence/LinkSplit.lean`, `PonzanoRegge/TriangulationIndependence/StellarEdge.lean`, `PL/Collar.lean`
+- **Notes:** Bridge to Mathlib both ways: `PL.SComplex.toPreAbstract` and `PL.SComplex.toAbstract` go to Mathlib's `PreAbstractSimplicialComplex` and `AbstractSimplicialComplex`; `PL.SComplex.ofPreAbstract` and `PL.SComplex.ofAbstract` come back from finite ones, adding the empty face. Pachner's theorem for Mathlib's complexes is in `PL/MathlibBridge.lean`.
 
 ### Pachner's theorem in stellar form and Euler-characteristic obstructions
 
@@ -621,6 +836,23 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `PL/PolygonJordan.lean`, `PL/PolygonSplit.lean`, `PL/PolygonBoundary.lean`, `PL/LoopErase.lean`, `PL/ArcDensity.lean`, `PL/ArcNotSeparating.lean`, `PL/Schoenflies/`
 - **Key declarations:** `PL.Polygon.signedCount_link`, `PL.crossesRay_symm`, `PL.exists_simple_sub`, `PL.arc_not_separating`
 - **Used in:** 9 files in 1 area, 0 outside PL; e.g. `PL/TestsArcNotSeparating.lean`, `PL/IndexTheta.lean`, `PL/Chain.lean`
+
+### The Jordan curve theorem in the plane
+
+- **Area:** PL
+- **Does:** A continuous injective image of the circle in ℝ² (or ℂ) splits the complement into at most two components, and the full Jordan curve theorem: exactly two, one bounded.
+- **Files:** `PL/JordanCurve.lean`
+- **Key declarations:** `PL.jordan_curve_theorem`, `PL.jordan_at_most_two`, `PL.jordan_at_most_two_prod`
+- **Used in:** 6 files in 1 areas, 0 outside PL; e.g. `PL/Schoenflies/FillHoles.lean`, `PL/Schoenflies/JordanClosure.lean`, `PL/Schoenflies/JordanIndex.lean`
+- **Notes:** LL-0125. The step of Poincaré–Bendixson (DS2, v2.0) that needs a separating curve can use it; Tau Ceti has only the intrinsic `IsJordanCurve` API, without the separation theorem.
+
+### The 4D Pachner moves as bistellar moves
+
+- **Area:** PL
+- **Does:** The simplicial complex generated by the 4-simplices of a `FourD.Complex4`, every 4D Pachner move as a bistellar move on it and conversely, so results on stellar equivalence of `PL/` apply to 4-complexes.
+- **Files:** `PL/Complex4.lean`
+- **Key declarations:** `PL.ofComplex4`, `PL.ofComplex4_move`, `PL.isMove_of_isBistellar`, `PL.IsCombManifold4`
+- **Used in:** 7 files in 2 areas, 4 outside PL; e.g. `DynamicalTriangulations/Action.lean`, `DynamicalTriangulations/Causal.lean`, `DynamicalTriangulations/Ergodicity.lean`
 
 ## Surfaces
 
@@ -689,6 +921,23 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Regge.Conv3.lattice_sum_converges`, `Regge.Conv3.riemann_sum_lipschitz`, `Regge.Conv3.quad_fan`, `Regge.Conv3.hex_fan`, `Regge.Linear3.regge_second_order`
 - **Used in:** 4 files in 1 area, 0 outside Regge; e.g. `Regge/Conv3/ChartChangeClasses.lean`, `Regge/Linear3/TorusComplex.lean`, `Regge/CMS4/Plucker4.lean`
 - **Notes:** `Conv3/ChartCases0..5` are six near-identical case files, one per chart pair; a parametric lemma could replace them.
+
+### Partial derivatives of coordinate metrics and curvature from the second-order jet
+
+- **Area:** Regge
+- **Does:** Calculus rules for coordinate partial derivatives (sums, products, constants, inverses) and the Christoffel symbols and Riemann tensor of a coordinate metric at a point as explicit expressions in its second-order jet.
+- **Files:** `Regge/Conv3/JetCurvature.lean`
+- **Key declarations:** `Regge.Conv3.pd_mul`, `Regge.Conv3.pd_add`, `Regge.Conv3.pd_sum`, `Regge.Conv3.pd_inv`, `Regge.Conv3.pd_christoffel`
+- **Used in:** 7 files in 1 area, 7 outside Regge; e.g. `Geometry/HeatKernel/CoordDensityDeriv.lean`, `Geometry/HeatKernel/FourthJet.lean`, `Geometry/HeatKernel/HeatCoeffOneDiagValue.lean`
+- **Notes:** Several areas restate the same partial-derivative rules locally; import these instead.
+
+### The geodesic equation in a chart
+
+- **Area:** Regge
+- **Does:** The geodesic equation of a coordinate metric as the flow of the smooth geodesic vector field, the predicate of being a geodesic on an interval, its reparametrisations, and local existence by Picard–Lindelöf.
+- **Files:** `Regge/Geodesic/Equation.lean`
+- **Key declarations:** `Geodesic.accel`, `Geodesic.geodField`, `Geodesic.IsGeodesicOn`, `Geodesic.IsGeodesicOn.scale`, `Geodesic.contDiffOn_geodField`
+- **Used in:** 74 files in 4 areas, 60 outside Regge; e.g. `GR/EFConstants.lean`, `GR/EFNullGeodesic.lean`, `GR/KruskalGeodesic.lean`
 
 ## Geodesic
 
@@ -767,6 +1016,73 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `palatini_coord`, `IsEHCritical`, `einsteinUp`
 - **Used in:** 14 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/EHManifold/ManifoldStationary.lean`, `Spacetime/EHManifold/BallCriticalConverse.lean`, `Spacetime/EHManifold/MatterEinstein.lean`
 
+### Coordinate Laplace–Beltrami operator with product and chain rules
+
+- **Area:** Spacetime
+- **Does:** The Laplace–Beltrami operator, the gradient pairing, the flux and the density of a coordinate metric on an open set of ℝⁿ, with their regularity and the product and chain rules.
+- **Files:** `Spacetime/LaplaceBeltrami/CoordCalculus.lean`
+- **Key declarations:** `coordLaplacian`, `coordGradPair`, `coordFlux`, `coordDensity`, `IsCoordMetric.coordLaplacian_mul`
+- **Used in:** 44 files in 2 areas, 43 outside Spacetime; e.g. `Geometry/HeatKernel/ChartHeatErrorDeriv.lean`, `Geometry/HeatKernel/ChartHeatErrorDerivTests.lean`, `Geometry/HeatKernel/ChartHeatErrorJoint.lean`
+
+### Volume measure of a metric: chart form, finiteness and positivity
+
+- **Area:** Spacetime
+- **Does:** The volume measure of a smooth nondegenerate metric in any signature: its chart form √|det g| dy on the domain of every chart, local finiteness and positivity on open sets.
+- **Files:** `Spacetime/VolumeMeasureFinite.lean`
+- **Key declarations:** `NondegMetric.volumeMeasure_restrict_source`, `NondegMetric.integral_chart`, `NondegMetric.isFiniteMeasure_volumeMeasure`, `NondegMetric.isOpenPosMeasure_volumeMeasure`
+- **Used in:** 39 files in 3 areas, 36 outside Spacetime; e.g. `Geometry/HeatKernel/DuhamelFTC.lean`, `Geometry/HeatKernel/DuhamelLaplacian.lean`, `Geometry/HeatKernel/DuhamelTime.lean`
+
+### Minkowski space and proper time
+
+- **Area:** Spacetime
+- **Does:** Minkowski space as the manifold ℝⁿ with the constant Lorentzian metric, future timelike vectors, proper time along inertial worldlines and its invariance under reparametrisation, and the reverse Cauchy–Schwarz inequality.
+- **Files:** `Spacetime/Minkowski.lean`
+- **Key declarations:** `minkowskiForm`, `minkowskiMetric`, `IsFutureTimelike`, `properTime_inertial`, `properTime_reparam`
+- **Used in:** 32 files in 8 areas, 11 outside Spacetime; e.g. `Canonical/TestsFoliation.lean`, `Canonical/TestsFoliationChart.lean`, `CausalSets/ConeOrder.lean`
+
+### The Schwarzschild metric on the manifold layer
+
+- **Area:** Spacetime
+- **Does:** The exterior Schwarzschild metric as a smooth Lorentzian metric on an open subset of ℝ⁴ whose chart components are the coordinate metric, with the congruence lemmas that carry coordinate curvature results to the manifold, and the vacuum Einstein equation there.
+- **Files:** `Spacetime/SchwarzschildManifold.lean`
+- **Key declarations:** `schwarzschildMetric`, `schwarzschild_coordMetric`, `schwarzschild_satisfiesEinstein`, `ricci_congr_on`, `christoffel_congr_on`
+- **Used in:** 7 files in 2 areas, 4 outside Spacetime; e.g. `GR/EddingtonFinkelstein.lean`, `GR/EuclideanCigar.lean`, `GR/KruskalManifoldCurvature.lean`
+- **Notes:** The coordinate solution is in the GR entry on exact solutions (`GR/Schwarzschild.lean`).
+
+### Curvature of a connection in a chart (manifolds with corners)
+
+- **Area:** Spacetime
+- **Does:** For a smooth connection on a manifold modelled with corners, its Christoffel tensor in the chart trivialisation, the component formula of the covariant derivative and of the bracket, and the curvature in components.
+- **Files:** `Spacetime/Corners/ChartCurvature.lean`
+- **Key declarations:** `gamHatW`, `hat_covW`, `hv_bracketW`, `curvature_hatW`, `eventually_extendW`
+- **Used in:** 10 files in 1 area, 0 outside Spacetime; e.g. `Spacetime/Corners/BianchiSecond.lean`, `Spacetime/Corners/ChartAgreement.lean`, `Spacetime/Corners/ChartTensor.lean`
+- **Notes:** Companion of `Spacetime/Corners/ChartCovariant.lean` in the Levi-Civita entry.
+
+### Time orientation and the algebra of causal vectors
+
+- **Area:** Spacetime
+- **Does:** A time orientation as a continuous timelike vector field with future-directed causal and timelike vectors, and the algebraic fact that a causal vector orthogonal to a timelike one is zero.
+- **Files:** `Spacetime/Causal/TimeOrientation.lean`, `Spacetime/CausalLadder/ConeAlgebra.lean`
+- **Key declarations:** `Causal.TimeOrientation`, `Causal.TimeOrientation.IsFutureCausal`, `Causal.TimeOrientation.IsFutureTimelike`, `IsLorentzianForm.eq_zero_of_orthogonal_timelike`
+- **Used in:** 97 files in 4 areas, 7 outside Spacetime; e.g. `Canonical/FoliationSpacelike.lean`, `GR/AdSTwo.lean`, `GR/KruskalOrientation.lean`
+
+### Jacobi's formula and the variation of the volume density
+
+- **Area:** Spacetime
+- **Does:** The derivative of det(G + tH) and of √|det(G + tH)| at t = 0 for invertible G, and the derivative of the matrix inverse, entrywise.
+- **Files:** `Spacetime/VariationDet.lean`
+- **Key declarations:** `hasDerivAt_det_add_smul`, `hasDerivAt_sqrt_abs_det_add_smul`, `hasDerivAt_inv_add_smul`, `differentiableAt_inv_entry`
+- **Used in:** 7 files in 3 areas, 2 outside Spacetime; e.g. `Canonical/AshtekarSymplectic.lean`, `Geometry/HeatKernel/CoordDensityDeriv.lean`, `Spacetime/EHManifold/FRVariation.lean`
+- **Notes:** The derivative of the inverse is also proved in `Gauge/MatrixInverse.lean` (`Gauge.differentiableAt_inv_entry`) and in `Spacetime/PenroseSingularity/JacobiRiccati.lean`.
+
+### Nondegenerate metrics of any signature
+
+- **Area:** Spacetime
+- **Does:** Smooth symmetric nondegenerate bilinear fields on a manifold, with Lorentzian metrics and Mathlib's Riemannian metrics as instances, and the positivity of the coordinate matrix in the Riemannian case.
+- **Files:** `Spacetime/NondegMetricBase.lean`, `Spacetime/NondegMetric.lean`
+- **Key declarations:** `NondegMetric.ofLorentzian`, `NondegMetric.ofRiemannian`, `NondegMetric.ofRiemannian_coordMetric_posDef`, `NondegMetric.ofRiemannian_abs_det`
+- **Used in:** 76 files in 4 areas, 70 outside Spacetime; e.g. `Canonical/Hypersurface.lean`, `Geometry/FlatTorusRiemannian.lean`, `Geometry/HeatKernel/DiagCoeffOne.lean`
+
 ## GR
 
 ### Vacuum Einstein equations and exact solutions: Minkowski and Schwarzschild
@@ -800,6 +1116,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `GR/TwistorConformal.lean`, `GR/PenroseTransform.lean`, `GR/ZeroRestMass.lean`
 - **Key declarations:** `twistorNorm_inc_eq_zero_iff`, `Spinor.hasFDerivAt_circleIntegral_twistorPt`, `Spinor.penroseNeg_isZrmNeg`
 - **Used in:** 1 file in 1 area, 0 outside GR; e.g. `GR/TwistorSpace.lean`
+
+### The Penrose transform by contour integrals
+
+- **Area:** GR
+- **Does:** Contour integrals over twistor lines of homogeneous twistor functions give zero-rest-mass fields of helicity −(n+1)/2, 0 and (n+1)/2, by differentiation under the integral sign, independent of the section for the right homogeneity.
+- **Files:** `GR/PenroseTransform.lean`, `GR/ZeroRestMass.lean`
+- **Key declarations:** `Spinor.penroseNeg_isZrmNeg`, `Spinor.penroseScalar_isZrmScalar`, `Spinor.penrosePos_isZrmPos`, `Spinor.IsZrmNeg`, `Spinor.IsZrmPos`
+- **Used in:** no other file imports it and names it
+- **Notes:** LL-0249 and LL-0247; Adamo's convention (homogeneity 2h−2, the opposite helicity sign to Penrose's). The main theorem of the milestone TW2 (v2.0).
 
 ## Cosmology
 
@@ -845,6 +1170,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Canonical.ProjectiveLimitMeasure.IsProjSystem`, `Canonical.ProjectiveLimitMeasure.IsLimit`
 - **Used in:** 9 files in 1 area, 0 outside Canonical; e.g. `Canonical/ProjectiveLimitMeasure/Extension.lean`, `Canonical/ProjectiveLimitMeasure/Cylinder.lean`, `Canonical/ProjectiveLimitMeasure/Closure.lean`
 
+### Smooth determinant and inverse of a matrix-valued function
+
+- **Area:** Canonical
+- **Does:** A matrix-valued function with smooth entries has a smooth determinant and a smooth inverse where the determinant does not vanish (Cramer's rule).
+- **Files:** `Canonical/MatrixSmooth.lean`
+- **Key declarations:** `Canonical.contDiffAt_inv_entry`, `Canonical.contDiffAt_det`
+- **Used in:** 7 files in 2 areas, 2 outside Canonical; e.g. `Spacetime/HypersurfaceNormal.lean`, `Spacetime/PenroseSingularity/JacobiMatrix.lean`, `Canonical/HamiltonianBracket.lean`
+
 ## Gauge
 
 ### Constrained Hamiltonian systems: Dirac brackets and the consistency algorithm
@@ -871,6 +1204,24 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Gauge.Connection`, `Gauge.curvature`, `Gauge.gaugeTransform`, `Gauge.curvature_gaugeTransform`, `Gauge.PrincipalCocycle`
 - **Used in:** 11 files in 2 areas, 1 outside Gauge; e.g. `Dirac/SpinorLichnerowicz.lean`, `Gauge/Connection/PrincipalAdjoint.lean`, `Gauge/Connection/SmallLoop.lean`
 
+### Holonomy of a small loop is the curvature
+
+- **Area:** Gauge
+- **Does:** The holonomy of a connection around a parallelogram with sides εξ, εη is 1 + ε² F(η, ξ) up to O(ε³), with the U(1) uniform-field case and the pure-gauge (flat) case.
+- **Files:** `Gauge/Connection/SmallLoop.lean`
+- **Key declarations:** `Gauge.squareHolonomy_eq`, `Gauge.squareHolonomy_uniformField`, `Gauge.squareHolonomy_pureGauge`
+- **Used in:** 1 files in 1 areas, 0 outside Gauge; e.g. `Gauge/Connection/Local.lean`
+- **Notes:** The main theorem of the milestone GC1 (v2.0); no docs/results.yaml entry yet. The flat case is stated for pure gauge only, not for every flat connection on a contractible loop.
+
+### Derivative of the inverse of a matrix-valued function
+
+- **Area:** Gauge
+- **Does:** Entrywise differentiability of the inverse and the determinant of a matrix-valued function and the formula d(M⁻¹) = −M⁻¹ (dM) M⁻¹, without a norm on matrices.
+- **Files:** `Gauge/MatrixInverse.lean`
+- **Key declarations:** `Gauge.differentiableAt_inv_entry`, `Gauge.fderiv_inv_entry`, `Gauge.differentiableAt_det`
+- **Used in:** 7 files in 2 areas, 5 outside Gauge; e.g. `Canonical/CurvatureJet.lean`, `Canonical/DensityDeriv.lean`, `Canonical/FirstOrderPotential.lean`
+- **Notes:** Proved again in `Spacetime/VariationDet.lean` and `Spacetime/PenroseSingularity/JacobiRiccati.lean`; the smooth version is `Canonical.contDiffAt_inv_entry`.
+
 ## Bundles
 
 ### Fibre bundles from group cocycles, trivializations and pullbacks
@@ -888,6 +1239,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Files:** `Bundles/Principal/Basic.lean`, `Bundles/VectorBundle/OrthonormalFrame/Basic.lean`, `Bundles/VectorBundle/OrthonormalFrame/Lift/Basic.lean`, `Bundles/Manifold/VectorBundle/GramSchmidt.lean`
 - **Key declarations:** `PrincipalBundle`, `OrthonormalFrameBundle`, `Bundle.Trivialization.orthonormalFrame`
 - **Used in:** 4 files in 2 areas, 1 outside Bundles; e.g. `Dirac/SpinPrincipal.lean`, `Bundles/VectorBundle/OrthonormalFrame/Isometry.lean`, `Bundles/VectorBundle/OrthonormalFrame/Pullback.lean`
+
+### Spin(n) as a topological group and its vector representation
+
+- **Area:** Bundles
+- **Does:** Mathlib's spin group with the subspace topology of the Clifford algebra as a topological group, its representation on the Clifford algebra by conjugation and the action on vectors.
+- **Files:** `Bundles/SpinGroup.lean`
+- **Key declarations:** `Dirac.spinRep`, `Dirac.continuous_spinRep`, `Dirac.vectorAction`, `Dirac.continuous_spinGroup_iff`
+- **Used in:** 5 files in 2 areas, 4 outside Bundles; e.g. `Dirac/SpinLiftSmooth.lean`, `Dirac/SpinPrincipal.lean`, `Dirac/SpinPrincipalEquiv.lean`
 
 ## Dirac
 
@@ -982,6 +1341,15 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `CausalSets.CausalSet`, `CausalSets.IsLink`, `CausalSets.diamond`, `CausalSets.phiD`
 - **Used in:** 9 files in 2 areas, 2 outside CausalSets; e.g. `Spacetime/Causal/TestsBasic.lean`, `Spacetime/Causal/MinkowskiGH.lean`, `CausalSets/PoissonProcessCounts/Minkowski.lean`
 
+### Poisson point processes of finite intensity: counts, independence, conditioning
+
+- **Area:** CausalSets
+- **Does:** A Poisson process of finite intensity λν, its counts on disjoint sets independent and Poisson, the process conditioned on its count a sample of independent points, and the binomial process shown to have dependent counts.
+- **Files:** `CausalSets/PoissonProcessCounts/`
+- **Key declarations:** `CausalSets.PoissonProcessCounts.cond_poissonProcess_count`, `CausalSets.PoissonProcessCounts.not_indepCount_sample`
+- **Used in:** no other file imports it and names it
+- **Notes:** Finite intensity only; Tau Ceti has σ-finite Poisson random measures (`IsPoissonRandomMeasure`, `PointProcess/Poisson/`). Covers much of the milestone RN1 (v2.0); `CausalSets/API-map.md` still says RN1 is not defined.
+
 ## QM
 
 ### Finite-dimensional quantum mechanics
@@ -1027,3 +1395,12 @@ reason, and what would have to change to reopen them.
 - **Key declarations:** `TV.cyVertexLoc`
 - **Used in:** not applicable (no Lean code; numerical probes only)
 - **Notes:** Measured for the transposition of local vertices 3, 4 (the three tetrahedra omitting 0, 1, 2 change their pairing). Each tetrahedron alone fits a braid recoupling law `N · R^{±1} · N` with twists `q^{±n(n+2)/2}` to 1e-15. The joint law, the tensor product of the per-tetrahedron laws times a global scalar, does not fit: the best projective residual is 0.20 in a first run and 0.255 in a second (r = 5, 13 colourings non-zero before and after the swap, 10³ choices of exponents and twists). Reason: the change of vertex order moves crossings between strands of different tetrahedra (the projection of the 15j network, Crane–Kauffman–Yetter, hep-th/9409167, Fig. 23), so the change is not a tensor product over the tetrahedra. To reopen: a law that includes the crossings between tetrahedra, derived from the change of projection, or a global argument (the blob lemma of hep-th/9409167, §3) instead of adjacent swaps.
+
+### Local 3-3 identity of the Crane–Yetter state sum by 6j algebra from the vertex closed form
+
+- **Area:** TuraevViro
+- **Does:** Dead end as a uniform route. The approach: prove the 3-3 Pachner identity of the Crane–Yetter state sum (sum over the inner face and the three inner tetrahedra before and after the move) algebraically, from the ladder closed form of the vertex `cyVertexLoc` with the q-Biedenharn–Elliott identity, orthogonality and a braiding (hexagon) relation of the q-6j symbols, one derivation for all vertex orderings.
+- **Files:** `TuraevViro/CraneYetter.lean`
+- **Key declarations:** `TV.cyVertexLoc`, `TV.craneYetter`
+- **Used in:** not applicable (no Lean code; numerical probes only)
+- **Notes:** Measured on the 20 choices of the core S of the 3-3 move (the placements of the move in the vertex order): the end identity itself holds numerically for every placement at r = 3, 4, 5 (largest relative difference 4.3e-15), but the positions of the inner face and the two inner tetrahedra of each vertex in the ladder closed form give 20 distinct patterns (10 up to S ↔ Sᶜ). Only S = 012 (and its complement 345) is aligned on both sides; for every other core the face sits on a rung of the ladder for at least one vertex, so the ladders must first be rotated and the derivation differs per core. No term-by-term chain of Biedenharn–Elliott, orthogonality and hexagon steps was constructed. A braiding (hexagon) lemma for the q-6j symbols is not in the library (estimated 1–2 parts), and the per-ordering chain was estimated at 3–8 parts (one hexagon step per crossing slide). Reason: the algebraic route translates the isotopy of the network into one 6j step per crossing slide, ordering by ordering, so it does not remove the per-ordering work. To reopen: a uniform normal form of the ladder (one rotation lemma that aligns every core to the S = 012 pattern), or the global route that proves the identity for one network with S as a variable (Crane–Kauffman–Yetter, arXiv:hep-th/9409167, Lemma 3.5), which needs only a hexagon lemma for the crossings shared by both routes.

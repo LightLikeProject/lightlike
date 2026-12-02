@@ -131,6 +131,9 @@ noncomputable def cyVertexSixJ (r : ℕ) (J : Finset (Fin 5) → ℕ) (I : Fin 5
             qSixJ r (a t.castSucc) (b t.castSucc) x (b t.succ) (a t.succ) (c t)) : ℝ) : ℂ)
       else 0)
 
+/-- **The Crane–Yetter vertex in 6j form**: for `r ≥ 2` and every colouring, the closed form `cyVertexLoc` equals
+`cyVertexSixJ`, the sum over the middle channel `x` of five quantum 6j symbols with the quantum dimension `Δ_x`, the
+braiding eigenvalue and signs, times the `x`-independent square roots of the outer theta nets. -/
 theorem cyVertexLoc_eq_sixJ {r : ℕ} (hr : 2 ≤ r) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) :
     cyVertexLoc r J I = cyVertexSixJ r J I := by
   unfold cyVertexLoc cyVertexSixJ
