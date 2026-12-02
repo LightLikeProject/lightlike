@@ -4,6 +4,7 @@ import Lightlike.TuraevViro.Star33Cut0Root
 import Lightlike.TuraevViro.Star33Flip0124
 import Lightlike.TuraevViro.Star33MidX1QCont
 import Lightlike.TuraevViro.Star33GlueCut1Inv
+import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 
 /-!
 # The 15j network with its dumbbells of `0̂` and `1̂` both cut
@@ -21,6 +22,11 @@ Schur coefficients of the two inserted words. This is the host `01345` of the st
 (`0345` at `1̂`, `1345` at `0̂`). With the two guests in place (`closedVal_net15jCut01_glue_root_star`): `12345`
 flipped at `0̂` (`schurCoef_flip1345_root`) and `02345` with its crossings inverted at `1̂` (`schurCoef_midX1Q_inv`), the
 Schur coefficients become the two 15j networks over the quantum dimensions.
+
+The same host is the star before the move in the reversed labels of the Crane–Yetter vertex (`revJ`, `revI`), with the
+host `01245`, the tetrahedron `0124` at `0̂` and `0125` at `1̂`: `closedVal_net15jCut01_glue_root_rev` glues `01234`
+flipped into `0̂` and `01235` with its crossings inverted into `1̂`, each cut at its own `1̂`. The leg orders follow from
+the shared faces (`revJ_locCol_star33_shared`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -519,6 +525,90 @@ example : True :=
     (by unfold Net15jAdmissible IsTriad; norm_num) rfl rfl rfl rfl
     (fun _ => 2) (fun _ => 2) (fun _ => by norm_num) (fun _ => by norm_num)
     (by unfold Net15jAdmissible IsTriad; norm_num) (θ₀ := Real.pi / (5 : ℕ)) rfl rfl rfl rfl
+
+/-! ### The star before the 3-3 move in the reversed labels -/
+
+/-- The faces shared by the host `01245` and its guests in the reversed labels (`0 ↔ 4`, `1 ↔ 3` of each 4-simplex):
+`01234` meets the slot `0̂` (the tetrahedron `0124`) with both leg pairs reversed, `01235` meets the slot `1̂` (the
+tetrahedron `0125`) with the leg order of the slot. -/
+lemma revJ_locCol_star33_shared (c : Finset (Fin 6) → ℕ) :
+    revJ (locCol v01234 c) {0, 2, 4} = revJ (locCol v01245 c) {1, 2, 4} ∧
+    revJ (locCol v01234 c) {2, 3, 4} = revJ (locCol v01245 c) {2, 3, 4} ∧
+    revJ (locCol v01234 c) {0, 2, 3} = revJ (locCol v01245 c) {1, 2, 3} ∧
+    revJ (locCol v01234 c) {0, 3, 4} = revJ (locCol v01245 c) {1, 3, 4} ∧
+    revJ (locCol v01235 c) {2, 3, 4} = revJ (locCol v01245 c) {2, 3, 4} ∧
+    revJ (locCol v01235 c) {0, 2, 4} = revJ (locCol v01245 c) {0, 2, 4} ∧
+    revJ (locCol v01235 c) {0, 3, 4} = revJ (locCol v01245 c) {0, 3, 4} ∧
+    revJ (locCol v01235 c) {0, 2, 3} = revJ (locCol v01245 c) {0, 2, 3} := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [revJ, locCol] <;> congr 1
+
+/-- **The star of `σ = 012` before the 3-3 move, in the reversed labels, both guests glued at a root of unity.** The
+host `01245` and the guests `01234`, `01235` are coloured by the reversed local colourings (`revJ`, `revI`) of a global
+colouring `c`, the labels of the Crane–Yetter vertex. In these labels the tetrahedron `0124` is the slot `0̂` of the
+host and `0125` the slot `1̂`, and each guest is cut at its own `1̂`. The guest `01234` is glued into `0̂` with its band
+operator (`midX1Q`, crossing coefficient `a`) flipped: its legs meet the slot reversed (`revJ_locCol_star33_shared`).
+The guest `01235` is glued into `1̂` with the leg order of the slot and all crossings inverted (`midX1Q` with
+coefficient `a⁻¹`). The closed glued network is the double channel sum of the host closed with the two channels,
+weighted by the bubble coefficients and by the 15j networks of `01235` (at `a⁻¹`) and of `01234` (at `a`) with the
+channel on the shared tetrahedron, over the quantum dimensions. The flips are forced by the shared faces; the crossing
+coefficients are not (the statement holds for either choice). The choice made here, `a` at `0̂` and `a⁻¹` at `1̂`, is the
+one under which the glued network agrees with the Crane–Yetter vertex `cyVertexLoc` in a numerical evaluation over 20
+colourings and 16 held-out ones (to about `10⁻¹⁴`; the other conjugation patterns differ by about 2): numerical evidence,
+not a proof. -/
+theorem closedVal_net15jCut01_glue_root_rev (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (c : Finset (Fin 6) → ℕ)
+    (hc : ∀ s, c s ≤ r - 2) (hT : Net15jAdmissible (revJ (locCol v01245 c)) (revI (locTet v01245 c)))
+    (hT' : Net15jAdmissible (revJ (locCol v01234 c)) (revI (locTet v01234 c)))
+    (hT'' : Net15jAdmissible (revJ (locCol v01235 c)) (revI (locTet v01235 c)))
+    (h234 : 1 ≤ (revJ (locCol v01245 c)) {2, 3, 4}) (h024 : 1 ≤ (revJ (locCol v01245 c)) {0, 2, 4})
+    (h034 : 1 ≤ (revJ (locCol v01245 c)) {0, 3, 4}) (h023 : 1 ≤ (revJ (locCol v01245 c)) {0, 2, 3})
+    (h124 : 1 ≤ (revJ (locCol v01245 c)) {1, 2, 4}) (h123 : 1 ≤ (revJ (locCol v01245 c)) {1, 2, 3})
+    (h134 : 1 ≤ (revJ (locCol v01245 c)) {1, 3, 4}) :
+    closedVal (net15jCut01 (aHalf θ₀) (revJ (locCol v01245 c)) (revI (locTet v01245 c))
+        (Qab (qE θ₀) (revJ (locCol v01245 c) {1, 2, 3}) (revJ (locCol v01245 c) {1, 3, 4}) *
+          (reflectOp ℂ (revJ (locCol v01245 c) {1, 2, 3} + (revJ (locCol v01245 c)) {1, 3, 4}) * midX1Q (aHalf θ₀) ((aHalf θ₀ : ℂˣ) : ℂ) (revJ (locCol v01234 c)) (revI (locTet v01234 c)) *
+            reflectOp ℂ (revJ (locCol v01245 c) {1, 2, 4} + (revJ (locCol v01245 c)) {2, 3, 4})) *
+          Qab (qE θ₀) (revJ (locCol v01245 c) {1, 2, 4}) (revJ (locCol v01245 c) {2, 3, 4}))
+        (Qab (qE θ₀) (revJ (locCol v01245 c) {0, 3, 4}) (revJ (locCol v01245 c) {0, 2, 3}) * midX1Q (aHalf θ₀) ((aHalf θ₀ : ℂ))⁻¹ (revJ (locCol v01235 c)) (revI (locTet v01235 c)) *
+          Qab (qE θ₀) (revJ (locCol v01245 c) {2, 3, 4}) (revJ (locCol v01245 c) {0, 2, 4}))) =
+      ∑ i ∈ (Finset.range (min (revJ (locCol v01245 c) {2, 3, 4}) (revJ (locCol v01245 c) {0, 2, 4}) + 1)).filter
+          (fun i => (revJ (locCol v01245 c)) {2, 3, 4} + (revJ (locCol v01245 c)) {0, 2, 4} - i ≤ r - 2),
+        ∑ j ∈ (Finset.range (min (revJ (locCol v01245 c) {0, 3, 4}) (revJ (locCol v01245 c) {0, 2, 3}) + 1)).filter
+          (fun j => (revJ (locCol v01245 c)) {0, 3, 4} + (revJ (locCol v01245 c)) {0, 2, 3} - j ≤ r - 2),
+          if (revJ (locCol v01245 c)) {2, 3, 4} + (revJ (locCol v01245 c)) {0, 2, 4} - 2 * i = (revJ (locCol v01245 c)) {0, 3, 4} + (revJ (locCol v01245 c)) {0, 2, 3} - 2 * j then
+            (kapRec (qE θ₀) (revJ (locCol v01245 c) {0, 3, 4}) (revJ (locCol v01245 c) {0, 2, 3}) j)⁻¹ * (kapRec (qE θ₀) (revJ (locCol v01245 c) {2, 3, 4}) (revJ (locCol v01245 c) {0, 2, 4}) i)⁻¹ *
+              (closedVal (net15j (aHalf θ₀)⁻¹ (revJ (locCol v01235 c)) (Function.update (revI (locTet v01235 c)) 1 (revJ (locCol v01245 c) {2, 3, 4} + (revJ (locCol v01245 c)) {0, 2, 4} - 2 * i)) :
+                  Module.End ℂ (ModelSpace ℂ)) /
+                chebD (loopVal (qE θ₀)) (revJ (locCol v01245 c) {2, 3, 4} + (revJ (locCol v01245 c)) {0, 2, 4} - 2 * i)) *
+              ∑ i' ∈ (Finset.range (min (revJ (locCol v01245 c) {1, 2, 4}) (revJ (locCol v01245 c) {2, 3, 4}) + 1)).filter
+                  (fun i' => (revJ (locCol v01245 c)) {1, 2, 4} + (revJ (locCol v01245 c)) {2, 3, 4} - i' ≤ r - 2),
+                ∑ j' ∈ (Finset.range (min (revJ (locCol v01245 c) {1, 2, 3}) (revJ (locCol v01245 c) {1, 3, 4}) + 1)).filter
+                  (fun j' => (revJ (locCol v01245 c)) {1, 2, 3} + (revJ (locCol v01245 c)) {1, 3, 4} - j' ≤ r - 2),
+                  if (revJ (locCol v01245 c)) {1, 2, 4} + (revJ (locCol v01245 c)) {2, 3, 4} - 2 * i' = (revJ (locCol v01245 c)) {1, 2, 3} + (revJ (locCol v01245 c)) {1, 3, 4} - 2 * j' then
+                    (kapRec (qE θ₀) (revJ (locCol v01245 c) {1, 2, 3}) (revJ (locCol v01245 c) {1, 3, 4}) j')⁻¹ *
+                      (kapRec (qE θ₀) (revJ (locCol v01245 c) {1, 2, 4}) (revJ (locCol v01245 c) {2, 3, 4}) i')⁻¹ *
+                      (closedVal (net15j (aHalf θ₀) (revJ (locCol v01234 c)) (Function.update (revI (locTet v01234 c)) 1 (revJ (locCol v01245 c) {1, 2, 4} + (revJ (locCol v01245 c)) {2, 3, 4} - 2 * i')) :
+                          Module.End ℂ (ModelSpace ℂ)) /
+                        chebD (loopVal (qE θ₀)) (revJ (locCol v01245 c) {1, 2, 4} + (revJ (locCol v01245 c)) {2, 3, 4} - 2 * i')) *
+                      closedVal (net15jCut01 (aHalf θ₀) (revJ (locCol v01245 c)) (revI (locTet v01245 c))
+                        (Vop (qE θ₀) (revJ (locCol v01245 c) {1, 2, 3}) (revJ (locCol v01245 c) {1, 3, 4}) j' * Wop (qE θ₀) (revJ (locCol v01245 c) {1, 2, 4}) (revJ (locCol v01245 c) {2, 3, 4}) i')
+                        (Vop (qE θ₀) (revJ (locCol v01245 c) {0, 3, 4}) (revJ (locCol v01245 c) {0, 2, 3}) j * Wop (qE θ₀) (revJ (locCol v01245 c) {2, 3, 4}) (revJ (locCol v01245 c) {0, 2, 4}) i))
+                  else 0
+          else 0 := by
+  obtain ⟨e₁, e₂, e₃, e₄, f₁, f₂, f₃, f₄⟩ := revJ_locCol_star33_shared c
+  exact closedVal_net15jCut01_glue_root_star hθ₀ hr _ _ (fun _ => hc _) (fun _ => hc _) hT h234 h024 h034 h023 h124
+    h123 h134 _ _ (fun _ => hc _) (fun _ => hc _) hT' e₁ e₂ e₃ e₄ _ _ (fun _ => hc _) (fun _ => hc _) hT'' f₁ f₂ f₃ f₄
+
+/-- **Non-vacuity of the reversed instance**: level `r = 5`, `θ₀ = π/5`, every face and tetrahedron colour `2`. -/
+example : True :=
+  (fun _ => trivial) <|
+  closedVal_net15jCut01_glue_root_rev (r := 5) (θ₀ := Real.pi / (5 : ℕ)) (Or.inl rfl) (by norm_num) (fun _ => 2)
+    (fun _ => by norm_num)
+    (by unfold Net15jAdmissible IsTriad revJ revI locCol locTet; norm_num)
+    (by unfold Net15jAdmissible IsTriad revJ revI locCol locTet; norm_num)
+    (by unfold Net15jAdmissible IsTriad revJ revI locCol locTet; norm_num)
+    (by unfold revJ locCol; norm_num) (by unfold revJ locCol; norm_num) (by unfold revJ locCol; norm_num)
+    (by unfold revJ locCol; norm_num) (by unfold revJ locCol; norm_num) (by unfold revJ locCol; norm_num)
+    (by unfold revJ locCol; norm_num)
 
 end star
 
