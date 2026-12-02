@@ -23,7 +23,8 @@ characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent, an
 `c = 1/2` the level-2 determinant vanishes exactly at the Ising weights `h ∈ {0, 1/16, 1/2}` [3]. In characteristic zero every 2-cocycle of the Witt
 algebra with trivial coefficients is a unique multiple of the Virasoro cocycle plus a coboundary, so the second
 cohomology is one-dimensional, spanned by the class of the Virasoro cocycle [4] {2}; a symmetric form
-such as `δ_{m+n,0}` is not even a 2-cochain [4]. The Kac determinant at higher levels is not covered yet. [TODO]
+such as `δ_{m+n,0}` is not even a 2-cochain [4]. The coboundary `m · δ_{m+n,0}` gives a split extension: it is
+isomorphic to the trivial one and has a Lie algebra section [4]. The Kac determinant at higher levels is not covered yet. [TODO]
 
 ## Lean References
 
@@ -41,7 +42,8 @@ such as `δ_{m+n,0}` is not even a 2-cochain [4]. The Kac determinant at higher 
    `Lightlike.CFT.verma_gram_level_one`, `Lightlike.CFT.verma_det_gram_level_two_ising`
 4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,
    `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
-   `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`
+   `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`,
+   `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`
 
 ## References
 
