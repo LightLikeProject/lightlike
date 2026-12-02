@@ -3346,3 +3346,4 @@ import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
 import Lightlike.Poincare.PauliLubanskiMasslessSq
 import Lightlike.SU2.UpstreamBridge
+import Lightlike.TuraevViro.Star33Flip1345
