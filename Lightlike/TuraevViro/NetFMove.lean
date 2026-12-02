@@ -4,6 +4,8 @@ import Lightlike.TuraevViro.WordContinuity
 import Lightlike.TuraevViro.FusionRootLimit
 import Lightlike.TuraevViro.MidBandRoot
 import Lightlike.TuraevViro.KLContinuityRoot
+import Lightlike.TuraevViro.LadderCoefTL
+import Lightlike.TuraevViro.HexagonRoot
 
 /-!
 # The F-move in a slot of a closed word
@@ -596,5 +598,49 @@ theorem closedVal_VW_UL_root_out {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r
         Module.End ℂ (ModelSpace ℂ)))
       (c := fun _ => (0 : ℂ)) (hTc 0) (hBc 0) hX hX continuousAt_const hev
     rw [this, zero_mul]
+
+/-- **The F-move coefficient** at the level `r`: `Δ_F · Tet[b c E; D a F] / (θ(b, c, F) θ(a, F, D))`. -/
+noncomputable def Fcoef (r a b c E D F : ℕ) : ℝ :=
+  tlDelta r F * tlTet r b c E D a F / (tlTheta r b c F * tlTheta r a F D)
+
+/-- **The recoupling coefficient at the root is the F-move coefficient**, on four triads within the level. -/
+theorem klCoef_root_Fcoef {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {a b c e d f : ℕ}
+    (he : e ≤ min a b) (hdm : d ≤ min (a + b - 2 * e) c) (hf : f ≤ min b c)
+    (hab : qAdm r a b (a + b - 2 * e)) (hEc : qAdm r (a + b - 2 * e) c (a + b - 2 * e + c - 2 * d))
+    (hbcF : qAdm r b c (b + c - 2 * f)) (haFD : qAdm r a (b + c - 2 * f) (a + b - 2 * e + c - 2 * d)) :
+    klCoef (qE θ₀) c b a f ((a + (b + c - 2 * f) - (a + b - 2 * e + c - 2 * d)) / 2) e d =
+      (Fcoef r a b c (a + b - 2 * e) (a + b - 2 * e + c - 2 * d) (b + c - 2 * f) : ℂ) := by
+  have hTa := haFD.1
+  have hTb := hEc.1
+  have hTc := hbcF.1
+  have hTd := hab.1
+  unfold Lightlike.Pentagon.Tri at hTa hTb hTc hTd
+  have hea : e ≤ a := he.trans (min_le_left _ _)
+  have heb : e ≤ b := he.trans (min_le_right _ _)
+  have hdc : d ≤ c := hdm.trans (min_le_right _ _)
+  have hdA : d ≤ a + b - 2 * e := hdm.trans (min_le_left _ _)
+  have hfb : f ≤ b := hf.trans (min_le_left _ _)
+  have hfc : f ≤ c := hf.trans (min_le_right _ _)
+  generalize hE : a + b - 2 * e = E at *
+  generalize hD : E + c - 2 * d = D at *
+  generalize hF : b + c - 2 * f = F at *
+  have hadm : KLAdm c b a f ((a + F - D) / 2) e d := by
+    unfold KLAdm; refine ⟨le_min hfc hfb, le_min (by omega) (by omega), le_min heb hea, le_min hdc (by omega), ?_⟩
+    omega
+  have key : klCoef (qE (-(Real.pi / r))) c b a f ((a + F - D) / 2) e d = (Fcoef r a b c E D F : ℂ) := by
+    unfold klCoef
+    simp only [hadm, ite_true]
+    have e1 : c + b - 2 * f = F := by omega
+    have e2 : F + a - 2 * ((a + F - D) / 2) = D := by omega
+    have e3 : b + a - 2 * e = E := by omega
+    rw [e1, e2, e3]
+    rw [tetKL_root_tl (qAdm_swap12 hbcF) (qAdm_swap12 haFD) (qAdm_swap12 hab) (qAdm_swap12 hEc),
+      deltaKL_root_tl, thetaKL_root_tl (qAdm_swap12 hbcF), thetaKL_root_tl (qAdm_swap12 haFD),
+      tlTet_perm_beadfc hr, tlTet_perm_cedafb hr, tlTheta_swap12, tlTheta_swap12 r a F D, Fcoef]
+    push_cast
+    ring
+  rcases hθ₀ with rfl | rfl
+  · rw [← klCoef_qE_neg]; exact key
+  · exact key
 
 end Lightlike.TV
