@@ -38,6 +38,8 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 
 Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate [32].
 
+The formal Legendre transform of a generating function W(J) with no one-point function and an invertible propagator: Γ(φ) = J(φ)φ − W(J(φ)) with Γ′ = J and Γ″(0) W″(0) = 1 [33].
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -103,6 +105,7 @@ Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is co
 31. Lightlike/GFT/Borel/Tests.lean - `FieldTheory.quartic_coeff_factorial_bound`,
     `FieldTheory.not_sokalHyp_of_superfactorial`, `FieldTheory.quartic_borelSum_vs_series`
 32. Lightlike/FieldTheory/Legendre/FenchelMoreau.lean - `FieldTheory.fenchelMoreau_euclidean`, `FieldTheory.fenchelBiconj_eq_iff`, `FieldTheory.fenchelBiconj_eq`, `FieldTheory.fenchelBiconj_le`, `FieldTheory.fenchelConj_econvex'`, `FieldTheory.fenchelConj_lowerSemicontinuous'`, `FieldTheory.fenchelConj_half_sq`, `FieldTheory.fenchelBiconj_half_sq`, `FieldTheory.fenchelBiconj_ne_of_not_convex`, `FieldTheory.fenchelBiconj_ne_of_not_lsc`
+33. Lightlike/FieldTheory/Legendre/FormalLegendre.lean - `FieldTheory.legendre`, `FieldTheory.legendreSource`, `FieldTheory.legendreSource_spec`, `FieldTheory.legendreSource_unique`, `FieldTheory.derivative_legendre`, `FieldTheory.constantCoeff_legendre`, `FieldTheory.legendre_propagator`, `FieldTheory.legendre_quartic`, `FieldTheory.legendre_quartic_vertices`
 
 ## References
 

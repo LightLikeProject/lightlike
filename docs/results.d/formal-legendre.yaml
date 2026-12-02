@@ -1,0 +1,22 @@
+- id: LL-XXXX-b
+  title: "The formal Legendre transform of a generating function W(J) with no one-point function and an invertible propagator: Γ(φ) = J(φ)φ − W(J(φ)) with Γ′ = J and Γ″(0) W″(0) = 1"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Legendre/FormalLegendre.lean
+  decls: [Lightlike.FieldTheory.legendre, Lightlike.FieldTheory.legendreSource, Lightlike.FieldTheory.legendreSource_spec, Lightlike.FieldTheory.legendreSource_unique, Lightlike.FieldTheory.derivative_legendre, Lightlike.FieldTheory.constantCoeff_legendre, Lightlike.FieldTheory.legendre_propagator]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Over any commutative ℚ-algebra R (R = ℚ⟦g⟧ gives the expansion order by order in the coupling): W ∈ R⟦J⟧ with [J]W = 0 (the even case, no one-point function) and [J²]W a unit; J(φ) is the compositional inverse of W′ (Mathlib's substInvOfIsUnit), unique among series without constant term. The involution (the transform of Γ is W − W(0)) is not proved. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-XXXX-c
+  title: "The order-g one-particle-irreducible vertices of the zero-dimensional quartic model: Γ = φ²/2 + g(φ⁴ + 6φ² + 3)/24, so the four-point vertex is g, the two-point function 1 + g/2 and the vacuum term g/8"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/Legendre/FormalLegendre.lean
+  decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Computed exactly over the dual numbers ℚ[ε] (ε the coupling, ε² = 0) from W = J²/2 − ε(J⁴ + 6J² + 3)/24, the first order of log ∫ exp(−x²/2 − g x⁴/4! + Jx) normalised, through the formal Legendre transform. Cross-check with the graph series: the coefficients 1/24 (J⁴), 1/4 (J², the tadpole) and 1/8 (the vacuum figure-eight) are the connected graphs with one quartic vertex over |Aut|; the vacuum value 1/8 equals the one-vertex case of sum_inv_aut_connected by inspection, and the two leg counts are not linked to FT1's count. Comparison with the source at a cited location pending."
+  since: unreleased
