@@ -136,6 +136,52 @@ def maxwellEquiv : {F : Bispinor2 // IsAntisymm F} ≃
     obtain ⟨h1, h2⟩ := parts_ofParts p.1.2 p.2.2
     exact Prod.ext (Subtype.ext h1) (Subtype.ext h2)
 
+/-- The 2-forms (antisymmetric bispinors), a complex subspace. -/
+def antisymmSubmodule : Submodule ℂ Bispinor2 where
+  carrier := {F | IsAntisymm F}
+  add_mem' {F G} hF hG a a' b b' := by
+    simp only [Pi.add_apply]; rw [hF a a' b b', hG a a' b b']; ring
+  zero_mem' a a' b b' := by simp
+  smul_mem' c F hF a a' b b' := by
+    simp only [Pi.smul_apply, smul_eq_mul]; rw [hF a a' b b']; ring
+
+/-- The symmetric spinors `φ_{αβ}`, a complex subspace. -/
+def symmSubmodule : Submodule ℂ (Fin 2 → Fin 2 → ℂ) where
+  carrier := {φ | IsSymm φ}
+  add_mem' {φ ψ} hφ hψ a b := by simp only [Pi.add_apply]; rw [hφ a b, hψ a b]
+  zero_mem' a b := by simp
+  smul_mem' c φ hφ a b := by simp only [Pi.smul_apply, smul_eq_mul]; rw [hφ a b]
+
+/-- **The Maxwell decomposition is a linear equivalence**: the 2-forms are the pairs of symmetric spinors, by
+`F ↦ (F_{αβ}, F̃_{α̇β̇})` with inverse `(φ, φ̃) ↦ ε φ̃ + ε̄ φ` (`maxwellEquiv` as a linear map). -/
+def maxwellLinearEquiv : antisymmSubmodule ≃ₗ[ℂ] symmSubmodule × symmSubmodule where
+  toFun F := (⟨asdPart F.1, asdPart_symm F.2⟩, ⟨sdPart F.1, sdPart_symm F.2⟩)
+  map_add' F G := Prod.ext
+    (Subtype.ext (funext fun a => funext fun b => by
+      simp only [Submodule.coe_add, asdPart, Pi.add_apply, mul_add, Finset.sum_add_distrib]; rfl))
+    (Subtype.ext (funext fun a => funext fun b => by
+      simp only [Submodule.coe_add, sdPart, Pi.add_apply, mul_add, Finset.sum_add_distrib]; rfl))
+  map_smul' c F := Prod.ext
+    (Subtype.ext (funext fun a => funext fun b => by
+      simp only [Submodule.coe_smul, asdPart, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, RingHom.id_apply]
+      show _ = c * ((1 / 2) * ∑ γ, ∑ δ, eps γ δ * F.1 a γ b δ)
+      rw [Finset.mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun γ _ => ?_
+      rw [Finset.mul_sum, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun δ _ => by ring))
+    (Subtype.ext (funext fun a => funext fun b => by
+      simp only [Submodule.coe_smul, sdPart, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, RingHom.id_apply]
+      show _ = c * ((1 / 2) * ∑ γ, ∑ δ, eps γ δ * F.1 γ a δ b)
+      rw [Finset.mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun γ _ => ?_
+      rw [Finset.mul_sum, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun δ _ => by ring))
+  invFun p := ⟨ofParts p.1.1 p.2.1, ofParts_antisymm p.1.2 p.2.2⟩
+  left_inv F := Subtype.ext (maxwell_decomposition F.2).symm
+  right_inv p := by
+    obtain ⟨h1, h2⟩ := parts_ofParts p.1.2 p.2.2
+    exact Prod.ext (Subtype.ext h1) (Subtype.ext h2)
+
 /-! ## Maxwell's equations and the spin-1 zero-rest-mass equations, pointwise
 
 `D c c' = ∂_{cc'} F` is the derivative of a 2-form field at a point, antisymmetric in its last two

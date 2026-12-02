@@ -279,16 +279,19 @@ lemma penroseSign_sumElim (ω π : Fin 2 → ℂ) :
 lemma sumElim_ne_zero {ω π : Fin 2 → ℂ} (h : π ≠ 0) : (Sum.elim ω π : Fin 2 ⊕ Fin 2 → ℂ) ≠ 0 := by
   intro h0; apply h; funext i; exact congrFun h0 (Sum.inr i)
 
+/-- **`PT⁺` is nonempty**: the twistor `(ω, π) = ((1, 0), (1, 0))` has positive norm. -/
 theorem PTplus_nonempty : PTplus.Nonempty := by
   refine ⟨Projectivization.mk ℂ (Sum.elim ![1, 0] ![1, 0]) (sumElim_ne_zero (by simp)), ?_⟩
   rw [mem_PTplus_mk, penroseSign_sumElim]
   norm_num
 
+/-- **`PT⁻` is nonempty**: the twistor `(ω, π) = ((-1, 0), (1, 0))` has negative norm. -/
 theorem PTminus_nonempty : PTminus.Nonempty := by
   refine ⟨Projectivization.mk ℂ (Sum.elim ![-1, 0] ![1, 0]) (sumElim_ne_zero (by simp)), ?_⟩
   rw [mem_PTminus_mk, penroseSign_sumElim]
   norm_num
 
+/-- **`PN` is nonempty**: the twistor `(ω, π) = ((0, 0), (1, 0))` is null. -/
 theorem PN_nonempty : PN.Nonempty := by
   refine ⟨Projectivization.mk ℂ (Sum.elim ![0, 0] ![1, 0]) (sumElim_ne_zero (by simp)), ?_⟩
   rw [mem_PN_mk, penroseSign_sumElim]

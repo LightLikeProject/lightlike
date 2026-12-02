@@ -153,56 +153,77 @@ theorem smoothNear_gradField (g : NondegMetric 𝓘(ℝ, E) M) {φ : M → ℝ} 
       exact contMDiffAt_mfderiv_field hy (hfy j)
   exact hsum
 
-/-- **A non-null gradient gives a unit normal** (GE13): if `φ` is smooth near `x₀` and its gradient at `x₀` (a vector `ξ` with
-`g(ξ, ·) = dφ`) is not null, the level sets of `φ` near `x₀` have a unit normal field `n = |g(∇φ, ∇φ)|^{-1/2} ∇φ` with
-`g(n, n) = ε = ±1`. -/
-theorem exists_isUnitNormal (g : NondegMetric 𝓘(ℝ, E) M) {φ : M → ℝ} {x₀ : M}
+/-- **A non-null gradient gives a unit normal, explicitly** (GE13): if `φ` is smooth near `x₀` and its gradient at `x₀`
+(a vector `ξ` with `g(ξ, ·) = dφ`) is not null, then near `x₀` the field `n = |g(∇φ, ∇φ)|^{-1/2} ∇φ` is a smooth unit
+normal to the level sets of `φ`, with `g(n, n) = ε` for `ε = sign g(∇φ, ∇φ)(x₀) = ±1`. -/
+theorem isUnitNormal_gradField (g : NondegMetric 𝓘(ℝ, E) M) {φ : M → ℝ} {x₀ : M}
     (hφ : ∀ᶠ y in 𝓝 x₀, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ φ y)
     (hnn : ∀ ξ : TangentSpace 𝓘(ℝ, E) x₀, (∀ v, g.g x₀ ξ v = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) φ x₀ v) → g.g x₀ ξ ξ ≠ 0) :
-    ∃ (n : Π y : M, TangentSpace 𝓘(ℝ, E) y) (ε : ℝ), IsUnitNormal g φ n ε x₀ := by
+    IsUnitNormal g φ
+      (fun y => (Real.sqrt |g.g y (gradField g φ x₀ y) (gradField g φ x₀ y)|)⁻¹ • gradField g φ x₀ y)
+      (Real.sign (g.g x₀ (gradField g φ x₀ x₀) (gradField g φ x₀ x₀))) x₀ := by
   set N := gradField g φ x₀ with hNdef
   have hN : SmoothNear N x₀ := smoothNear_gradField g hφ
   have hbase : ∀ᶠ y in 𝓝 x₀, y ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet :=
     (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' x₀)
   set q : M → ℝ := fun y => g.g y (N y) (N y) with hqdef
   have hq0 : q x₀ ≠ 0 := hnn (N x₀) fun v => gradField_spec g φ x₀ hbase.self_of_nhds v
-  set ε : ℝ := if 0 < q x₀ then 1 else -1 with hεdef
-  have hε : ε = 1 ∨ ε = -1 := by by_cases h : 0 < q x₀ <;> simp [hεdef, h]
+  set ε : ℝ := Real.sign (q x₀) with hεdef
+  have hε : ε = 1 ∨ ε = -1 := by
+    rcases lt_or_gt_of_ne hq0 with h | h
+    · right; exact Real.sign_of_neg h
+    · left; exact Real.sign_of_pos h
   have hε2 : ε * ε = 1 := by rcases hε with h | h <;> rw [h] <;> norm_num
   have hεq : 0 < ε * q x₀ := by
-    by_cases h : 0 < q x₀
-    · simp [hεdef, h]
-    · have : q x₀ < 0 := lt_of_le_of_ne (not_lt.1 h) hq0
-      simp [hεdef, h]; linarith
+    rcases lt_or_gt_of_ne hq0 with h | h
+    · rw [hεdef, Real.sign_of_neg h]; linarith
+    · rw [hεdef, Real.sign_of_pos h]; linarith
   have hqs : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ q x₀ := contMDiffAt_gpair g hN.self_of_nhds hN.self_of_nhds
   have hpos : ∀ᶠ y in 𝓝 x₀, 0 < ε * q y :=
     ((continuousAt_const.mul hqs.continuousAt).eventually (lt_mem_nhds hεq))
+  -- where `ε q > 0`, `|q| = ε q`
+  have habs : ∀ {y}, 0 < ε * q y → |q y| = ε * q y := fun {y} hy => by
+    rcases hε with h | h <;> rw [h] at hy ⊢
+    · rw [abs_of_pos (by linarith)]; ring
+    · rw [abs_of_neg (by linarith)]; ring
   set c : M → ℝ := fun y => (Real.sqrt (ε * q y))⁻¹ with hcdef
-  refine ⟨fun y => c y • N y, ε, hε, hφ, ?_, ?_, ?_⟩
-  · filter_upwards [hN, hpos] with y hNy hy
+  have hcn : ∀ {y}, 0 < ε * q y → (Real.sqrt |q y|)⁻¹ = c y := fun hy => by rw [habs hy]
+  refine ⟨hε, hφ, ?_, ?_, ?_⟩
+  · filter_upwards [hN, hpos.eventually_nhds] with y hNy hy
     have hqy : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun z => ε * q z) y :=
       contMDiffAt_const.mul (contMDiffAt_gpair g hNy hNy)
     have hsq : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun z => Real.sqrt (ε * q z)) y :=
       ContDiffAt.comp_contMDiffAt (g := fun r : ℝ => Real.sqrt r) (f := fun z => ε * q z) (x := y)
-        (Real.contDiffAt_sqrt hy.ne') hqy
-    have hc : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ c y := hsq.inv₀ (Real.sqrt_pos.2 hy).ne'
-    exact hc.smul_section hNy
+        (Real.contDiffAt_sqrt hy.self_of_nhds.ne') hqy
+    have hc : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ c y := hsq.inv₀ (Real.sqrt_pos.2 hy.self_of_nhds).ne'
+    have hc' : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun z => (Real.sqrt |q z|)⁻¹) y :=
+      hc.congr_of_eventuallyEq (hy.mono fun z hz => hcn hz)
+    exact hc'.smul_section hNy
   · filter_upwards [hpos] with y hy
     simp only [map_smul, smul_apply, smul_eq_mul]
+    have hqy : g.g y (N y) (N y) = q y := rfl
+    rw [hqy, hcn hy]
     have hs : Real.sqrt (ε * q y) ^ 2 = ε * q y := Real.sq_sqrt hy.le
     have hs0 : Real.sqrt (ε * q y) ≠ 0 := (Real.sqrt_pos.2 hy).ne'
-    have hqy : g.g y (N y) (N y) = q y := rfl
-    rw [hqy]
     simp only [hcdef]
     field_simp
     rw [hs]
     linear_combination (-q y) * hε2
   · filter_upwards [hpos, hbase] with y hy hyb v
     have hspec := gradField_spec g φ x₀ hyb v
-    have hc0 : c y ≠ 0 := inv_ne_zero (Real.sqrt_pos.2 hy).ne'
+    have hc0 : (Real.sqrt |q y|)⁻¹ ≠ 0 := by rw [hcn hy]; exact inv_ne_zero (Real.sqrt_pos.2 hy).ne'
     simp only [map_smul, smul_apply, smul_eq_mul]
-    change dφ φ y v = 0 ↔ c y * g.g y (N y) v = 0
+    change dφ φ y v = 0 ↔ (Real.sqrt |q y|)⁻¹ * g.g y (N y) v = 0
     rw [hspec, mul_eq_zero, or_iff_right hc0]
+
+/-- **A non-null gradient gives a unit normal** (GE13): if `φ` is smooth near `x₀` and its gradient at `x₀` (a vector `ξ` with
+`g(ξ, ·) = dφ`) is not null, the level sets of `φ` near `x₀` have a unit normal field `n = |g(∇φ, ∇φ)|^{-1/2} ∇φ` with
+`g(n, n) = ε = ±1` (`isUnitNormal_gradField`). -/
+theorem exists_isUnitNormal (g : NondegMetric 𝓘(ℝ, E) M) {φ : M → ℝ} {x₀ : M}
+    (hφ : ∀ᶠ y in 𝓝 x₀, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ φ y)
+    (hnn : ∀ ξ : TangentSpace 𝓘(ℝ, E) x₀, (∀ v, g.g x₀ ξ v = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) φ x₀ v) → g.g x₀ ξ ξ ≠ 0) :
+    ∃ (n : Π y : M, TangentSpace 𝓘(ℝ, E) y) (ε : ℝ), IsUnitNormal g φ n ε x₀ :=
+  ⟨_, _, isUnitNormal_gradField g hφ hnn⟩
 
 end Hypersurface
 end Lightlike

@@ -420,16 +420,15 @@
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at level r
   area: TuraevViro
   file: Lightlike/TuraevViro/TuraevViro.lean
-  decls: [Lightlike.TV.turaevViro_move23, Lightlike.TV.turaevViro_move14]
-  status: conditional
+  decls: [Lightlike.TV.turaevViro_move23, Lightlike.TV.turaevViro_move14, Lightlike.TV.turaevViro_move23_all, Lightlike.TV.turaevViro_move14_all]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: turaev-1994, location: "Chapter: Chapter VII. Simplicial state sums on 3-manifolds|10.1515/9783110883275-008"}
       - {ref: turaev-1994, location: "Chapter: Chapter VI. 6j-symbols|10.1515/9783110883275-007"}
   review: kernel-checked
-  hypotheses: [Lightlike.TV.qBiedenharnElliott, Lightlike.TV.qOrthogonality]
-  note: "Both moves leave the state sum unchanged, given the q-Biedenharn–Elliott identity and q-orthogonality at level r. q-orthogonality is now proved at every level (LL-0075): turaevViro_move14_of_BE and turaevViro_move23_of_BE in Lightlike/TuraevViro/TuraevViroMoves.lean state both moves with q-Biedenharn–Elliott as their only hypothesis. That identity is proved at r = 3 (LL-0032), and at r = 4 and r = 5 in the proof-task files Tasks/QU/T_QU1_P2.lean (Lightlike.TV.qBiedenharnElliott_four) and Tasks/QU/T_QU1_P4.lean (Lightlike.TV.qBiedenharnElliott_five), so the moves follow at r = 4 and 5 from turaevViro_move14_of_BE and turaevViro_move23_of_BE; it is now proved at every level r ≥ 2 (qBiedenharnElliott_all), so the unconditional statements turaevViro_move23_all and turaevViro_move14_all hold at every level r ≥ 2 (Lightlike/TuraevViro/TuraevViroMoves.lean); the statements of this entry keep their hypotheses and are the conditional forms they are built from."
+  note: "Both moves leave the state sum unchanged at every level r ≥ 2 (turaevViro_move23_all, turaevViro_move14_all: the q-Biedenharn–Elliott identity is qBiedenharnElliott_all, LL-0592, and q-orthogonality is qOrthogonality_proved, LL-0075). The original statements take them as hypotheses: given the q-Biedenharn–Elliott identity and q-orthogonality at level r. q-orthogonality is now proved at every level (LL-0075): turaevViro_move14_of_BE and turaevViro_move23_of_BE in Lightlike/TuraevViro/TuraevViroMoves.lean state both moves with q-Biedenharn–Elliott as their only hypothesis. That identity is proved at r = 3 (LL-0032), and at r = 4 and r = 5 in the proof-task files Tasks/QU/T_QU1_P2.lean (Lightlike.TV.qBiedenharnElliott_four) and Tasks/QU/T_QU1_P4.lean (Lightlike.TV.qBiedenharnElliott_five), so the moves follow at r = 4 and 5 from turaevViro_move14_of_BE and turaevViro_move23_of_BE; it is now proved at every level r ≥ 2 (qBiedenharnElliott_all), so the unconditional statements turaevViro_move23_all and turaevViro_move14_all hold at every level r ≥ 2 (Lightlike/TuraevViro/TuraevViroMoves.lean); the statements of this entry keep their hypotheses and are the conditional forms they are built from."
   since: 0.1.0
 - id: LL-0032
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at r = 3
@@ -1571,7 +1570,7 @@
   title: The coherent 15j integral decays faster than every power of the spin scale when its finitely many maxima are noncritical
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/Suppression.lean
-  decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max]
+  decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max, Lightlike.Asymptotics.EPRL.coh15j_suppression]
   status: proven
   tier: frontier
   source:
@@ -3237,7 +3236,7 @@
   title: Projective twistor space CP^3 splits by the sign of the (++−−) form into PT+, PN, PT−, each nonempty; the line of a point lies in PN iff the point is real
   area: GR
   file: Lightlike/GR/TwistorSpace.lean
-  decls: [Lightlike.penroseHerm_signature, Lightlike.penroseNorm_incidence_eq_zero_iff, Lightlike.cp3_partition, Lightlike.mk_incidencePenrose_mem]
+  decls: [Lightlike.penroseHerm_signature, Lightlike.penroseNorm_incidence_eq_zero_iff, Lightlike.cp3_partition, Lightlike.mk_incidencePenrose_mem, Lightlike.PTplus_nonempty, Lightlike.PTminus_nonempty, Lightlike.PN_nonempty]
   status: proven
   tier: established
   source:
@@ -3264,7 +3263,7 @@
   title: A bispinor 2-form is ε F̃ + ε̄ F with symmetric SD and ASD parts (a linear equivalence), and Maxwell's equations hold iff the parts satisfy the spin-1 zero-rest-mass equations
   area: GR
   file: Lightlike/GR/ZeroRestMass.lean
-  decls: [Lightlike.Spinor.maxwell_decomposition, Lightlike.Spinor.maxwellEquiv, Lightlike.Spinor.maxwell_iff_zrm_D, Lightlike.Spinor.maxwell_iff_zrm]
+  decls: [Lightlike.Spinor.maxwell_decomposition, Lightlike.Spinor.maxwellEquiv, Lightlike.Spinor.maxwell_iff_zrm_D, Lightlike.Spinor.maxwell_iff_zrm, Lightlike.Spinor.maxwellLinearEquiv]
   status: proven
   tier: established
   source:
@@ -6031,7 +6030,7 @@
   title: The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) = -log 2 is negative, so the classical inequality S(AB) >= S(A) fails
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/EntropyBell.lean
-  decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
+  decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg, Lightlike.OperatorAlgebras.bell_conditional_entropy]
   status: proven
   tier: established
   source: pending
@@ -6333,7 +6332,7 @@
   title: "A non-null gradient gives a unit normal: if φ is smooth near x₀ and its gradient at x₀ is not null, the level sets of φ near x₀ have a smooth unit normal field n = |g(∇φ, ∇φ)|^{-1/2} ∇φ with g(n, n) = ε = ±1, the sign of g(∇φ, ∇φ)"
   area: Spacetime
   file: Lightlike/Spacetime/HypersurfaceNormal.lean
-  decls: [Lightlike.Hypersurface.exists_isUnitNormal]
+  decls: [Lightlike.Hypersurface.exists_isUnitNormal, Lightlike.Hypersurface.isUnitNormal_gradField]
   status: proven
   tier: established
   source: pending
