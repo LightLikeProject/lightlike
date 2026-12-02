@@ -38,3 +38,16 @@
   review: kernel-checked
   note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
+- id: LL-XXXX-d
+  title: Linearized instability, if some eigenvalue of Df(x₀) has positive real part then x₀ is not Lyapunov stable, whatever the other eigenvalues
+  area: ODE
+  file: Lightlike/ODE/Instability.lean
+  decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.exists_spectral_split, Lightlike.ODE.exists_spectral_gap]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: berglund-2001, location: "Corollary 2.2.11"}
+  review: kernel-checked
+  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
+  since: unreleased

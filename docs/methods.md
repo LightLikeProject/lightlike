@@ -1503,6 +1503,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `ODE.norm_sub_exp_le`, `ODE.norm_le_of_deriv_le_near`, `ODE.lt_of_bootstrap`
 - **Used in:** no other file imports it and names it
 
+### Spectral splitting of a linear flow at a gap of the real parts
+
+- **Area:** ODE
+- **Does:** Splits a finite-dimensional complex space by the generalized eigenspaces of B above and below a gap of the real parts, with projections that commute with e^{tB} and growth (above) and decay (below) bounds for e^{tB}; the basis for cone and dichotomy arguments.
+- **Files:** `ODE/Instability.lean`, `ODE/LinearizedStability.lean`
+- **Key declarations:** `ODE.exists_spectral_split`, `ODE.exists_genEigen_decomposition`, `ODE.cone_step`
+- **Used in:** no other file imports it and names it
+
 ## CausalSets
 
 ### Causal sets, sprinkling and the Myrheim–Meyer relation count

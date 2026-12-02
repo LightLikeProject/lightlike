@@ -6,7 +6,7 @@ This API collects results on autonomous ordinary differential equations on finit
 are used across the library. It defines the stability of an equilibrium and proves the exponential decay of the
 exponential of a real square matrix whose eigenvalues all have negative real part, the linear part of the
 linearized stability theorem, and the theorem itself: an equilibrium of a C¹ field at which every eigenvalue of the
-derivative has negative real part is exponentially stable.
+derivative has negative real part is exponentially stable; if some eigenvalue has positive real part, it is unstable.
 
 ## Content (Alpha)
 
@@ -24,14 +24,22 @@ from x₀ + e^{tD}(x(0) − x₀) by at most ε ‖x(0) − x₀‖ t e^{(2‖D�
 stability theorem: for f : ℝⁿ → ℝⁿ of class C¹ with f(x₀) = 0, if every eigenvalue of Df(x₀) has negative real part,
 then x₀ is exponentially stable, and so asymptotically stable [2] {1}.
 
+For a complex linear map, the generalized eigenspaces whose eigenvalues have real part at least σ₊ and those with
+real part at most σ₋ < σ₊ give a splitting that commutes with e^{tB}, on which e^{tB} grows at least like e^{bt} and
+at most like e^{at} for any b < σ₊ and a > σ₋ [3]. Hence linearized instability: if some eigenvalue of Df(x₀) has
+positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues are, imaginary ones included [3] {2}.
+
 ## Lean References
 
 1. Lightlike/ODE/LinearizedStability.lean - `ODE.IsLyapunovStable`, `ODE.IsAsymptoticallyStable`,
    `ODE.IsExponentiallyStable`, `ODE.IsExponentiallyStable.isAsymptoticallyStable`,
    `ODE.exists_genEigen_decomposition`, `ODE.exists_norm_exp_smul_le`, `ODE.norm_exp_le_of_re_neg`
 2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`
+3. Lightlike/ODE/Instability.lean - `ODE.exists_spectral_split`, `ODE.exists_spectral_gap`,
+   `ODE.not_isLyapunovStable_of_re_pos`
 
 ## References
 
 1. G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in Mathematics 140,
    American Mathematical Society (2012).
+2. N. Berglund, *Geometrical Theory of Dynamical Systems*, lecture notes, ETH Zürich (2001), arXiv:math/0111177.
