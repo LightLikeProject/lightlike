@@ -25,6 +25,8 @@ lemma tlTheta_four_le_one {a b c : ℕ} (ha : a ≤ 1) (hb : b ≤ 1) (hc : c �
     tlTheta 4 a b c = (-Real.sqrt 2) ^ (if a + b + c = 0 then 0 else 1) := by
   interval_cases a <;> interval_cases b <;> interval_cases c <;> (try norm_num at hp) <;>
     norm_num [tlTheta, qAdm, Lightlike.Pentagon.Tri, qfact_four_zero, qfact_four_one, qfact_four_two]
+
+/-- The complex conjugate of `ζ = e^{iπ/16}` is `ζ³¹ = ζ⁻¹`. -/
 lemma conj_zeta32 : (starRingEnd ℂ) zeta32 = zeta32 ^ 31 := by
   have h32 : zeta32 ^ 32 = 1 := by rw [show 32 = 16 * 2 by norm_num, pow_mul, zeta32_pow_sixteen]; norm_num
   rw [zeta32, ← Complex.exp_conj]

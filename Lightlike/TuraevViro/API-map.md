@@ -88,6 +88,13 @@ colouring has weight 1 on every complex, for either orientation, and the vertex 
 complex conjugate [37]. The invariance under the 4D Pachner moves and the values on the 4-sphere and on CP² are not yet
 formalized (the closed form is checked numerically only). [TODO]
 
+A wrong q breaks the invariance under the 1-5 move. At q = e^{iπ/4} every weight of a colouring by {0, 1} with the
+theta parities is a signed monomial in √2 and ζ = e^{iπ/16} [40] [41] [42] [43], whose integer coordinates in the
+basis 1, ζ, …, ζ¹⁵ are summed by kernel decide [44]. The sum over the colours {0, 1} of level 3 with the weights at
+q = e^{iπ/4} and N = 3 [45] is 3⁻⁹ · 7835/4 for the boundary of the 5-simplex [46] and 3⁻¹³ · 903661/32 for its 1-5
+subdivision [47] [48], while at the level-3 q it is 2 = N; the level-4 invariant itself, over the colours {0, 1, 2},
+is not evaluated.
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
