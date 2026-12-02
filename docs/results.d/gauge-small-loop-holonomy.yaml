@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: "The holonomy of a connection around a small parallelogram is the curvature to second order: for a C² connection A, the transport around x → x + εξ → x + εξ + εη → x + εη → x is 1 + ε² F(η, ξ) up to O(ε³)"
+  area: Gauge
+  file: Lightlike/Gauge/Connection/SmallLoop.lean
+  decls: [Lightlike.Gauge.squareHolonomy_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "For A : E → (E →L[ℝ] 𝔄) of class C² with values in a normed algebra and F(η, ξ) = dA(η, ξ) + [A(η), A(ξ)] (curvature), any transports U₁, …, U₄ along the four legs satisfy ‖U₄ U₃ U₂ U₁ − (1 + ε² F(η, ξ))‖ ≤ C ε³ for small ε. The module docstring follows Svetlichny, Preparation for Gauge Theory, arXiv:math-ph/9902027, p. 42, eq. (62). The trust checks are squareHolonomy_uniformField (Abelian.lean: a uniform U(1) field) and squareHolonomy_pureGauge (PureGauge.lean: trivial holonomy for a pure gauge). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
