@@ -3,18 +3,17 @@ import Lightlike.TuraevViro.Star33GlueCut3Inv
 import Lightlike.TuraevViro.Star33Flip0124
 
 /-!
-# The glued host `01245` before the 3-3 move around `012`
+# The host cut at `3̂` and `4̂` with an inverted and a flipped guest
 
-Before the move the host `01245` carries the 4-simplices `01235` at its tetrahedron `3̂ = 0125` and `01234` at
-`4̂ = 0124`. By the orientation statuses and leg orders of the two slots, the guest `01235` enters with all its
-crossings inverted and its legs in the order of the slot (`midX3Q a a⁻¹`), and the guest `01234` flipped (its band
-operator between the reversals of its legs, `reflectOp · midX3 · reflectOp`), since its leg pairs are reversed against
-the slot. The Schur coefficients of the two guests are their closed networks with the channel colour over the quantum
-dimension: the inverted one is `net15j a⁻¹` (`schurCoef_midX3Q_inv`), the flipped one `net15j a`
-(`schurCoef_flip_midX3`). With the two-slot gluing (`closedVal_net15jCut34_glue2`) and the exact closure of the host
-(`net15jCut34_Vop_mul_Wop`), the closed glued host is the double sum over the channels of both slots of the bubble
-coefficients, the two guests over the quantum dimensions, and the host `net15j` with the two channel colours
-(`closedVal_net15jCut34_glue2_before`).
+The host `net15jCut34` with, in its slot of `3̂`, a guest whose legs are in the order of the slot and whose orientation
+status is opposite to the host's, so that it enters with all crossings inverted (`midX3Q a a⁻¹`), and, in its slot of
+`4̂`, a guest whose leg pairs are both reversed against the slot, so that it enters flipped (its band operator between
+the reversals of its legs, `reflectOp · midX3 · reflectOp`). The Schur coefficients of the two guests are their closed
+networks with the channel colour over the quantum dimension: the inverted one is `net15j a⁻¹`
+(`schurCoef_midX3Q_inv`), the flipped one `net15j a` (`schurCoef_flip_midX3`). With the two-slot gluing
+(`closedVal_net15jCut34_glue2`) and the exact closure of the host (`net15jCut34_Vop_mul_Wop`), the closed glued host is
+the double sum over the channels of both slots of the bubble coefficients, the two guests over the quantum dimensions,
+and the host `net15j` with the two channel colours (`closedVal_net15jCut34_glue2_invflip`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -68,12 +67,12 @@ theorem schurCoef_flip_midX3 (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (J : 
   rw [hm]
 
 set_option maxHeartbeats 400000 in
-/-- **The glued host `01245` before the move**: the host cut at `3̂` and `4̂` with the guest `J_B, I_B` (crossings
+/-- **The host cut at `3̂` and `4̂` with an inverted and a flipped guest**: the host cut at `3̂` and `4̂` with the guest `J_B, I_B` (crossings
 inverted, legs of the slot) between the projectors of the slot of `3̂` and the guest `J_C, I_C` (flipped, legs reversed)
 between those of the slot of `4̂` is the double sum over the matching channels of both slots of the bubble
 coefficients, the inverted guest `net15j a⁻¹ J_B` and the guest `net15j a J_C` with the channel colours over the
 quantum dimensions, and the host `net15j a J` with `I 3`, `I 4` the channel colours. -/
-theorem closedVal_net15jCut34_glue2_before (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+theorem closedVal_net15jCut34_glue2_invflip (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (hJ : ∀ s, J s ≤ r - 2) (hI : ∀ m, I m ≤ r - 2)
     (hT : Net15jAdmissible J I) (h124 : 1 ≤ J {1, 2, 4}) (h014 : 1 ≤ J {0, 1, 4}) (h024 : 1 ≤ J {0, 2, 4})
     (h012 : 1 ≤ J {0, 1, 2}) (h013 : 1 ≤ J {0, 1, 3}) (h123 : 1 ≤ J {1, 2, 3}) (h023 : 1 ≤ J {0, 2, 3})

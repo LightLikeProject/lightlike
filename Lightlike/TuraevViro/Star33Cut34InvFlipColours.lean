@@ -1,18 +1,19 @@
-import Lightlike.TuraevViro.Star33Before012
+import Lightlike.TuraevViro.Star33Cut34InvFlip
 import Lightlike.TuraevViro.Star33ChannelSum
 import Lightlike.TuraevViro.LadderCoefRoot
 import Lightlike.TuraevViro.KLContinuityRoot
 
 /-!
-# The glued host `01245` as a sum over the tetrahedron colours
+# The host cut at `3̂` and `4̂` with an inverted and a flipped guest, over the tetrahedron colours
 
 At a root of unity the bubble coefficient of a channel is a theta net over the quantum dimension (`kapRec_root`), and
 the quantum dimension of the model is the loop value `Δ` (`chebD_root_eq_deltaKL`). So in a gluing the two bubble
 coefficients of a matching channel of colour `e`, over the quantum dimension, are `Δ_e / (θ θ')`, the weight of the
 glued tetrahedron (`glue_weight_root`). With the double channel sums of a gluing as sums over the common colours
-(`sum_glue_channels`), the glued host `01245` before the move (`closedVal_net15jCut34_glue2_before`) is the sum over the
-colours `e` of `0125` and `e'` of `0124` admissible with their faces, of the two tetrahedron weights, the two guests and
-the host with those colours (`closedVal_net15jCut34_glue2_before_colours`).
+(`sum_glue_channels`), the host cut at `3̂` and `4̂` with an inverted and a flipped guest
+(`closedVal_net15jCut34_glue2_invflip`) is the sum over the colours `e` of `3̂` and `e'` of `4̂` admissible with their
+faces, of the two tetrahedron weights, the two guests and the host with those colours
+(`closedVal_net15jCut34_glue2_invflip_colours`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -53,11 +54,11 @@ theorem glue_weight_root (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {a b c d 
   field_simp
 
 set_option maxHeartbeats 400000 in
-/-- **The glued host `01245` before the move, over the tetrahedron colours**: the closed glued host is the sum over the
-colours `e` of `0125` and `e'` of `0124` admissible within the level with the faces of their slots, of the weights
+/-- **The host cut at `3̂` and `4̂` with an inverted and a flipped guest, over the tetrahedron colours**: the closed
+glued host is the sum over the colours `e` of `3̂` and `e'` of `4̂` admissible within the level with the faces of their slots, of the weights
 `Δ_e / (θ θ')` of the two glued tetrahedra, the inverted guest `net15j a⁻¹ J_B` and the flipped guest `net15j a J_C`
 with those colours, and the host `net15j a J` with `I 3 = e`, `I 4 = e'`. -/
-theorem closedVal_net15jCut34_glue2_before_colours (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+theorem closedVal_net15jCut34_glue2_invflip_colours (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (hJ : ∀ s, J s ≤ r - 2) (hI : ∀ m, I m ≤ r - 2)
     (hT : Net15jAdmissible J I) (h124 : 1 ≤ J {1, 2, 4}) (h014 : 1 ≤ J {0, 1, 4}) (h024 : 1 ≤ J {0, 2, 4})
     (h012 : 1 ≤ J {0, 1, 2}) (h013 : 1 ≤ J {0, 1, 3}) (h123 : 1 ≤ J {1, 2, 3}) (h023 : 1 ≤ J {0, 2, 3})
@@ -88,7 +89,7 @@ theorem closedVal_net15jCut34_glue2_before_colours (hθ₀ : IsRootAngle r θ₀
                   Module.End ℂ (ModelSpace ℂ))
             else 0
         else 0 := by
-  rw [closedVal_net15jCut34_glue2_before hθ₀ hr J I hJ hI hT h124 h014 h024 h012 h013 h123 h023 JB IB hJB hIB hTB
+  rw [closedVal_net15jCut34_glue2_invflip hθ₀ hr J I hJ hI hT h124 h014 h024 h012 h013 h123 h023 JB IB hJB hIB hTB
     b₁ b₂ b₃ b₄ JC IC hJC hIC hTC c₁ c₂ c₃ c₄, sum_glue_channels hr]
   refine Finset.sum_congr rfl fun e _ => ?_
   split_ifs with h
