@@ -1272,6 +1272,11 @@ milestones:
     refs:
       - {ref: adiprasito-pak-2024, location: "Theorem 1.1", check: "stellar"}
       - {ref: adiprasito-pak-2024, location: "Theorem 1.3", check: "stellar"}
+  PL7d:
+    class: conjecture
+    reason: "its done-when (the value sets at each cutoff are unchanged by all four 3D Pachner moves) is stated in no cited source; the backward inclusion has numerical support only (docs/tasks/milestones.md, Conjectures)"
+    refs:
+      - {ref: freidel-louapre-2003, location: "Section IV"}
   SP1:
     class: sourced
     refs:
@@ -1898,6 +1903,7 @@ milestones:
     class: sourced
     refs:
       - {ref: mukhametzhanov-zhiboedov-2019, location: "Abstract", check: "Cardy"}
+      - {ref: mukhametzhanov-zhiboedov-2019, location: "eq. (1.8)"}
   DT1:
     class: sourced
     refs:
@@ -2098,7 +2104,8 @@ milestones:
     refs:
       - {ref: hindmarsh-kibble-1995, location: "eq. (6.1)", check: "deficit angle"}
   CO27:
-    class: sourced
+    class: conjecture
+    reason: "the source calls cusps generic only in a loose sense, and the genericity clause is false in the open-dense sense: a loop with a′ and −b′ curves 0.30 apart has no cusp, nor has any loop near it (docs/tasks/milestones.md, Conjectures)"
     refs:
       - {ref: hindmarsh-kibble-1995, location: "eq. (3.19)", check: "cusp"}
   CO28:
