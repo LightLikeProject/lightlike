@@ -35,6 +35,7 @@ import argparse
 import collections
 import datetime
 import hashlib
+import html
 import json
 import re
 import subprocess
@@ -97,13 +98,54 @@ def get(url, accept=None, tries=4):
     return None
 
 
+ABS_DELAY = 15  # seconds between uncached arXiv abs-page fetches
+
+
+def arxiv_abs(aid, cache=None):
+    """Fallback for the export API: the arXiv abs page's citation_* meta tags, cached, one fetch per ABS_DELAY seconds.
+
+    Stops (raises) on the first 403 or 429 instead of retrying."""
+    d = (cache or CACHE) / "abs"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / (aid.replace("/", "_") + ".html")
+    if not f.exists():
+        time.sleep(ABS_DELAY)
+        req = urllib.request.Request(f"https://arxiv.org/abs/{aid}", headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                f.write_bytes(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if e.code in (403, 429):
+                raise SystemExit(f"arXiv abs page {aid}: HTTP {e.code}; stopping (no retry)")
+            raise
+    page = f.read_text(errors="ignore")
+
+    def metas(name):
+        return [html.unescape(m) for m in re.findall(
+            r'<meta\s+name="' + name + r'"\s+content="([^"]*)"', page)]
+
+    title = " ".join((metas("citation_title") or [""])[0].split())
+    if not title:
+        return None
+    date = (metas("citation_date") or metas("citation_online_date") or [""])[0]
+    return {"title": title, "authors": metas("citation_author"), "year": date[:4],
+            "abstract": " ".join((metas("citation_abstract") or [""])[0].split()), "via": "arXiv abs page"}
+
+
 def arxiv_meta(ids):
+    """Metadata from the arXiv export API; ids it does not return (API error, rate limit) come from the abs pages."""
     out = {}
     ids = sorted(set(ids))
     for k in range(0, len(ids), 50):
         chunk = ids[k:k + 50]
         q = urllib.parse.urlencode({"id_list": ",".join(chunk), "max_results": len(chunk)})
-        root = ET.fromstring(get("https://export.arxiv.org/api/query?" + q))
+        try:
+            root = ET.fromstring(get("https://export.arxiv.org/api/query?" + q, tries=1) or b"<feed/>")
+        except (urllib.error.URLError, TimeoutError, ET.ParseError) as e:
+            print(f"arXiv export API failed ({e}); using abs pages", file=sys.stderr)
+            root = ET.fromstring("<feed/>")
         for e in root.findall(ATOM + "entry"):
             aid = (e.findtext(ATOM + "id") or "").split("/abs/")[-1]
             aid = re.sub(r"v\d+$", "", aid)
@@ -113,6 +155,11 @@ def arxiv_meta(ids):
                             "year": (e.findtext(ATOM + "published") or "")[:4],
                             "abstract": " ".join((e.findtext(ATOM + "summary") or "").split())}
         time.sleep(3)
+    for aid in ids:
+        if aid not in out:
+            got = arxiv_abs(aid)
+            if got:
+                out[aid] = got
     return out
 
 
@@ -482,7 +529,8 @@ def cmd_verify(keys):
         rec = {"checked": today, "exists": False, "via": None, "fetched_title": None, "locations": {}}
         got = None
         if r.get("arxiv"):
-            got, rec["via"] = meta.get(r["arxiv"]), "arXiv API"
+            got = meta.get(r["arxiv"])
+            rec["via"] = (got or {}).get("via", "arXiv API")
         if not got and r.get("doi"):
             got, rec["via"] = crossref(r["doi"]), "Crossref"
         if not got and r.get("isbn"):
