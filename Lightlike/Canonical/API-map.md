@@ -183,6 +183,12 @@ the momentum constraint of the structure function.
 43. Lightlike/Canonical/HolstTermVariation.lean - `Lightlike.Canonical.tetradEL_star_tetradConn`,
     `Lightlike.Canonical.tetradEL_eq`, `Lightlike.Canonical.omega4`, `Lightlike.Canonical.istar`,
     `Lightlike.Canonical.istar_istar`, `Lightlike.Canonical.eq_zero_of_sub_istar`
+44. Lightlike/Canonical/HolstFieldEquations.lean - `Lightlike.Canonical.holst_critical_iff`,
+    `Lightlike.Canonical.palatini_critical_iff`, `Lightlike.Canonical.palatini_critical_iff_holst_critical`,
+    `Lightlike.Canonical.holst_critical_iff_vacuum`, `Lightlike.Canonical.palatini_critical_iff_vacuum`,
+    `Lightlike.Canonical.connEL_holst_eq`, `Lightlike.Canonical.connEL_holst_eq_zero_iff`,
+    `Lightlike.Canonical.tetradEL_pal_tetradConn`, `Lightlike.Canonical.holst_critical_flat`,
+    `Lightlike.Canonical.not_holst_critical_flat_rot`
 
 ## References
 
