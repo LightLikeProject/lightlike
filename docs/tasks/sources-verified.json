@@ -5227,18 +5227,28 @@
   "citations_via": "OpenAlex"
  },
  "weinzierl-2006": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "The Art of Computing Loop Integrals",
   "locations": {
+   "eq. (2.63)": {
+    "verified": true,
+    "snippet": "(2.63) iπ m−ε [−Uk 2 + F ] Γ(m − ε) Γ(ν) F ν−m−a+ε The functions U and F depend usually on the Feynman parameters and the external momenta and are obtained after Feynman parametrisation from completing the square. In eq.",
+    "why": null
+   },
    "§2.2": {
     "verified": true,
     "snippet": "2.2 Regularisation. Before we start with the actual calculation of loop inte- grals, I should mention one complication: Loop integrals are often divergent ! Let us first look at the simple example of a scalar two-p",
     "why": null
+   },
+   "§2.4.5": {
+    "verified": true,
+    "snippet": "2.4.5 Euler’s Gamma and Beta function. It is now the appropriate place to introduce two special functions, Euler’s Gamma and Beta function, which are used within dimensional regularisation to continue the results fro",
+    "why": null
    }
   },
-  "citations": 36,
+  "citations": 35,
   "citations_via": "Semantic Scholar"
  },
  "wetterich-1993": {
