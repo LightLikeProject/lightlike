@@ -1,6 +1,7 @@
 import Mathlib
 import Lightlike.TuraevViro.CraneYetterWeightFour
 import Lightlike.TuraevViro.CraneYetterVertexFourModel
+import Lightlike.TuraevViro.CraneYetterThreeWeight
 
 /-!
 # The Crane–Yetter weight at `q = e^{iπ/4}` of a colouring by `{0, 1}` as one monomial
@@ -18,12 +19,6 @@ noncomputable section
 namespace Lightlike.TV
 
 variable {V : Type*} [LinearOrder V]
-
-lemma prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℤ) {a : ℂ} (ha : a ≠ 0) :
-    ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons j s hj ih => rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add₀ ha]
 
 /-- The exponents `e₁, e₂ ∈ {0, 1}` of the two theta graphs of a tetrahedron. -/
 def tetE (col : Finset V → ℕ) (t : Finset V) (k l : Fin 4) : ℤ :=
@@ -129,7 +124,7 @@ theorem craneYetterWeight_four_eq (K : Complex4 V) (o : Finset V → ℤ) (col :
           zeta32 ^ ((if o s = 1 then 1 else 31) * vtx4B (simpBits col s))) :=
     Finset.prod_congr rfl fun s hs => vertex_factor hc hpar hs (o s)
   rw [e1, e2, e3]
-  simp only [Finset.prod_mul_distrib, prod_zpow_eq_zpow_sum _ _ hs2, Finset.prod_pow_eq_pow_sum]
+  simp only [Finset.prod_mul_distrib, prod_zpow_eq_zpow_sum _ hs2, Finset.prod_pow_eq_pow_sum]
   unfold wSign wN wB
   push_cast
   rw [zpow_add₀ hs2, zpow_add₀ hs2]
