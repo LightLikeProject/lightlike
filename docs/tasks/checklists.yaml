@@ -2404,8 +2404,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The Connes–Kreimer Hopf algebra of rooted forests is defined: the coproduct by admissible cuts, coassociative, with counit and antipode"
-        decls: []
-        hint: "Mathlib Mathlib/RingTheory/HopfAlgebra/Convolution.lean: HopfAlgebra.ofAntipodeOfAdjoin, eq_antipode_of_convMul_id_eq_one, AlgHom.convGroup (needs a bialgebra on the target); Connes–Kreimer itself is absent everywhere searched"
+        decls: [Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts, Lightlike.FieldTheory.RootedTrees.comul_coassoc, Lightlike.FieldTheory.RootedTrees.instBialgebraForests, Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts, Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests]
       - id: p2
         kind: piece
         text: "The algebraic Birkhoff decomposition: for a Rota–Baxter projection T (the minimal-subtraction projection on Laurent series), every character φ factors as φ = φ₋^{*−1} * φ₊ with φ₋ = −T(φ̄) recursively"
@@ -2422,7 +2421,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A coproduct that is not coassociative is shown to fail the Hopf axioms"
-        decls: []
+        decls: [Lightlike.FieldTheory.RootedTrees.wrongComul_not_coassoc]
       - id: r1
         kind: review
         text: "The statement matches Connes–Kreimer, hep-th/9912092, eqs. (21)–(29) and (48), and Kreimer, q-alg/9707029"
