@@ -7,7 +7,8 @@ Dropping the grafting from the defining recursion, `Δ'(t) = t ⊗ 1 + Δ'(B₋ 
 children, not grafted back onto a root), gives an algebra map that is not coassociative (`wrongComul_not_coassoc`):
 on the one-vertex tree `•`, `(Δ' ⊗ id) Δ' • = • ⊗ 1 ⊗ 1 + 2 · 1 ⊗ 1 ⊗ 1` while `(id ⊗ Δ') Δ' • = • ⊗ 1 ⊗ 1 + 1 ⊗ 1 ⊗ 1`,
 seen by applying `ε ⊗ ε ⊗ ε` (values `2` and `1`). So the twist `id ⊗ B₊` in `comul` is what makes the
-coassociativity of `comul_coassoc` hold.
+coassociativity of `comul_coassoc` hold, and no coalgebra structure on the forests has `Δ'` as its
+comultiplication (`not_coalgebra_wrongComul`).
 -/
 
 namespace Lightlike.FieldTheory.RootedTrees
@@ -71,6 +72,22 @@ theorem wrongComul_not_coassoc :
     Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, map_one, Algebra.TensorProduct.one_def, add_tmul,
     Algebra.TensorProduct.assoc_tmul, counit_X, Algebra.TensorProduct.lid_tmul, zero_smul, zero_add,
     smul_eq_mul, mul_one] at this
+  norm_num at this
+
+/-- **The coproduct without the twist fails the Hopf axioms**: no coalgebra structure on the forests (so no bialgebra
+and no Hopf algebra) has `wrongComul` as its comultiplication, since it violates coassociativity on `•`. -/
+theorem not_coalgebra_wrongComul (C : Coalgebra ℚ Forests) :
+    C.toCoalgebraStruct.comul ≠ wrongComul.toLinearMap := by
+  intro h
+  have hc := C.coassoc
+  rw [h] at hc
+  have := congrArg (fun f : Forests →ₗ[ℚ] Forests ⊗[ℚ] (Forests ⊗[ℚ] Forests) =>
+    Algebra.TensorProduct.lid ℚ ℚ (Algebra.TensorProduct.lid ℚ (ℚ ⊗[ℚ] ℚ)
+      (Algebra.TensorProduct.map counit (Algebra.TensorProduct.map counit counit) (f (X (mk (node []))))))) hc
+  simp only [LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply, wrongComul_leaf, map_add,
+    LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, Algebra.TensorProduct.one_def, add_tmul, tmul_add,
+    TensorProduct.assoc_tmul, Algebra.TensorProduct.map_tmul, map_one, counit_X,
+    Algebra.TensorProduct.lid_tmul, zero_smul, zero_add, smul_eq_mul, mul_one] at this
   norm_num at this
 
 end Lightlike.FieldTheory.RootedTrees
