@@ -48,7 +48,8 @@ Further results of this area in the results catalogue:
 The null cone of complexified Minkowski space is the set of rank-one spinor matrices; a point is a
 twistor line, determined by the point, every line off the plane at infinity is one, and two lines meet
 iff their points are null separated; the Plücker coordinates of a line lie on the Klein quadric and
-every point of the quadric is a line [20]. The twistor Hermitian form has signature (2,2); the twistor
+every point of the quadric is a line [20]. Timelike-separated real points have skew twistor lines, and
+null-separated ones lines that meet [85]. The twistor Hermitian form has signature (2,2); the twistor
 line of a point is null iff the point is real; the stabilizer of the infinity twistor in SU(2,2) is the
 Poincaré group SL(2,C) ⋉ {Hermitian translations} [21]. Projective twistor space CP^3 splits by the sign
 of the (++−−) form into PT+, PN, PT−, each nonempty; the line of a point lies in PN iff the point is
@@ -189,7 +190,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `frontier_kruskal_past_of_infinity`
 19. Lightlike/GR/KruskalOrientation.lean - `kruskalOrientation`, `kruskal_timeOrientable`
 20. Lightlike/GR/ComplexMinkowski.lean - `qC_eq_zero_iff`, `qC_eq_zero_iff_tmul`,
-    `isHermitian_spinorMat_iff`, `twistorLine_injective`, `exists_twistorLine_eq`,
+    `isHermitian_spinorMat_iff`, `twistorLine`, `finrank_twistorLine`, `twistorLine_injective`, `exists_twistorLine_eq`,
     `twistorLine_inf_ne_bot_iff`, `plucker_klein`, `klein_decomposable`
 21. Lightlike/GR/TwistorConformal.lean - `twistorNorm_inc_eq_zero_iff`, `twistorLine_null_iff`,
     `isSU22_and_fixesInfinity_iff`
@@ -306,6 +307,8 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 83. Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean - `kerrNondeg`, `kerr_coordField_killing`, `kerr_chi_isKilling`
 84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`,
     `kerr_surfaceGravity_extremal`, `kerrChiNorm_ext`
+85. Lightlike/GR/TwistorTimelike.lean - `twistorLine_inf_eq_bot_of_timelike`, `qC_ofReal`,
+    `twistorLine_inf_ne_bot_of_null`
 
 ## References
 

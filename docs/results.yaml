@@ -3208,7 +3208,7 @@
   title: The null cone of complexified Minkowski space is the set of rank-one spinor matrices; a point is a twistor line, determined by the point, every line off the plane at infinity is one, and two lines meet iff their points are null separated; the Plücker coordinates of a line lie on the Klein quadric and every point of the quadric is a line
   area: GR
   file: Lightlike/GR/ComplexMinkowski.lean
-  decls: [Lightlike.qC_eq_zero_iff, Lightlike.qC_eq_zero_iff_tmul, Lightlike.isHermitian_spinorMat_iff, Lightlike.twistorLine_injective, Lightlike.exists_twistorLine_eq, Lightlike.twistorLine_inf_ne_bot_iff, Lightlike.plucker_klein, Lightlike.klein_decomposable]
+  decls: [Lightlike.qC_eq_zero_iff, Lightlike.qC_eq_zero_iff_tmul, Lightlike.isHermitian_spinorMat_iff, Lightlike.finrank_twistorLine, Lightlike.twistorLine_injective, Lightlike.exists_twistorLine_eq, Lightlike.twistorLine_inf_ne_bot_iff, Lightlike.plucker_klein, Lightlike.klein_decomposable]
   status: proven
   tier: established
   source:
@@ -8809,4 +8809,17 @@
   source: pending
   review: kernel-checked
   note: "Over a field of characteristic zero, every momentum p. The relation is an operator identity on the whole module, not a statement about matrix elements. The trust check shifts L₀ by a constant (another normal-ordering constant). Comparison pending: the normalisation c = 1 is Ginsparg's (hep-th/9108028, §3.1), but the equation was not read at its cited location for this entry."
+  since: unreleased
+- id: LL-0690
+  title: Timelike-separated points of Minkowski space give skew twistor lines, and null-separated points give lines that meet
+  area: GR
+  file: Lightlike/GR/TwistorTimelike.lean
+  decls: [Lightlike.twistorLine_inf_eq_bot_of_timelike, Lightlike.qC_ofReal, Lightlike.twistorLine_inf_ne_bot_of_null]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: adamo-2018, location: "eq. (1.28)", check: "null separated"}
+  review: kernel-checked
+  note: "For real points a, b ∈ ℝ⁴ embedded in complexified Minkowski space ℂ⁴ by the inclusion ℝ ⊆ ℂ: the complex Minkowski form of the separation is minus its squared Minkowski length, qC(a − b) = −η(a − b, a − b) (qC_ofReal; qC has Adamo's signature (+, −, −, −), the library's η has (−, +, +, +)). Hence if η(a − b, a − b) < 0 (timelike), the twistor lines of a and b do not meet, twistorLine a ⊓ twistorLine b = ⊥ (twistorLine_inf_eq_bot_of_timelike): they are skew lines of CP³. The proof is twistorLine_inf_ne_bot_iff (LL-0242, Adamo (1.26)–(1.28): two lines meet iff their points are null separated), since a timelike separation has qC ≠ 0. Wrong-input control: if η(a − b, a − b) = 0 the lines meet (twistorLine_inf_ne_bot_of_null), e.g. for a − b = (1, 1, 0, 0) (twistorLine_meet_null_example), while a − b = (1, 0, 0, 0) gives skew lines (twistorLine_skew_timelike_example). Adamo, arXiv:1712.02196, eqs. (1.26)–(1.28), p. 10, was read for LL-0242; the comparison of this corollary with the source is pending. Spacelike separations also give skew lines (qC ≠ 0); the statement is for real points only, where timelike is defined."
   since: unreleased

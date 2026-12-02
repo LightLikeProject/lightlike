@@ -556,6 +556,7 @@ import Lightlike.Geometry.FlatTorusTests
 import Lightlike.Geometry.ProjectiveSpace
 import Lightlike.GR.ColourAlgebra
 import Lightlike.GR.ComplexMinkowski
+import Lightlike.GR.TwistorTimelike
 import Lightlike.GR.SpinorHelicity
 import Lightlike.GR.ColourOrdered
 import Lightlike.GR.BCFWFactorization
