@@ -15,9 +15,9 @@ decreases as n^{−3/2} provided σ² < ∞".
 
 ## 2. The intended Lean statements
 
-- m1: the generating function T(z) of plane trees (T = z/(1 − T), so T(z) = (1 − √(1 − 4z))/2) has its dominant
-  singularity at z = 1/4, of square-root type, and the number of plane trees with n edges is the Catalan number,
-  ∼ 4ⁿ n^{−3/2}/√π.
+- m1: the generating function T(z) = Σₙ #{plane trees with n edges} zⁿ of plane trees counted by edges satisfies
+  T = 1 + zT², so T(z) = (1 − √(1 − 4z))/(2z) near 0; it has its dominant singularity at z = 1/4, of square-root type, and
+  the number of plane trees with n edges is the Catalan number, ∼ 4ⁿ n^{−3/2}/√π.
 - m2: for a simply generated family with a weight sequence of the stated type (ν ≥ 1, σ² < ∞), Z_n ∼ C μⁿ n^{−3/2},
   so the string susceptibility exponent is γ = 1/2, in the convention Z_n ∼ C μⁿ n^{γ−2} (rooted).
 - t2: a subcritical Galton–Watson tree is finite almost surely (Tau Ceti has `extinctionProb_eq_one_iff`).
@@ -37,9 +37,9 @@ and the review item checks it.
 - Janson, arXiv:1112.0510, Remark 2.2 and (2.1) (read): the number of ordered rooted trees with n nodes is the Catalan number
   C_{n−1} = (2n − 2)!/(n!(n − 1)!).
 - Matches m1: singularity at z = 1/4 of square-root type, and the count ∼ 4ⁿ n^{−3/2}/√π.
-- Differs in the indexing: Flajolet–Sedgewick's C(z) counts by edges (C = 1 + zC², C(z) = (1 − √(1 − 4z))/(2z)); §2 above writes
-  T = z/(1 − T), T(z) = (1 − √(1 − 4z))/2, which counts by vertices; the two are T = zC. The RN3 checklist item m1 uses the
-  edge form, T = 1 + zT², as Flajolet–Sedgewick do. Same singularity, same asymptotics up to the shift n ↦ n + 1.
+- The indexing matches: Flajolet–Sedgewick's C(z) counts by edges (C = 1 + zC², C(z) = (1 − √(1 − 4z))/(2z)), as §2 and the
+  RN3 checklist item m1 do. (An earlier version of §2 counted by vertices, T = z/(1 − T) = (1 − √(1 − 4z))/2 = zC; the
+  singularity and the asymptotics are the same up to the shift n ↦ n + 1.)
 - m2 (Janson, Theorem 17.11) is not compared here.
 
 ## 4. Conjecture check
