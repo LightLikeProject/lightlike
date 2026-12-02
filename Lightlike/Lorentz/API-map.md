@@ -185,6 +185,12 @@ boosts along the first spatial axis [40]. Wigner's classification of irreducible
 unitary, positive-energy representations of the Poincaré group, stated as a precise proposition with a
 non-vacuity check (stated, not proven) [41].
 
+From the generators of the massive representation of spin n/2, the Pauli–Lubanski square is W_μW^μ = −m² s(s+1) at every momentum, in signature (+,−,−,−) [117].
+
+On the massless helicity representation the Pauli–Lubanski combination of the Lorentz generators acts as W^μ = i (n/2) p^μ, that is W = h P with h = n/2, from the generators [118].
+
+On the massless helicity representation W_μW^μ = 0 from the generators: the Pauli–Lubanski combination applied twice, summed with the Minkowski signs, vanishes because p² = 0 [119].
+
 ## Lean References
 
 1. Lightlike/Lorentz/SL2C.lean - `Lorentz.SL2C.isPerfect`,
@@ -420,7 +426,6 @@ non-vacuity check (stated, not proven) [41].
 95. Lightlike/Lorentz/SL2RPlancherel/DiscreteProfileChain.lean -
     `Lorentz.SL2RPlancherel.integral_chain_mul_profile_eq_zero`: ladder chain images with an offset a ∈ {0, 1/2} are
     orthogonal to the radial profiles of `D_n⁻`, n = 2(a + ν)
-
 96. Lightlike/Lorentz/SL2RIrreducible/Criterion.lean - `Lorentz.SL2R.IsTopologicallyIrreducible`,
     `Lorentz.SL2R.isTopologicallyIrreducible_of_weights`, `Lorentz.SL2R.isTopologicallyIrreducible_comp`
 97. Lightlike/Lorentz/SL2RIrreducible/Discrete.lean - `Lorentz.SL2R.discreteSeries_isIrreducible`,
@@ -464,6 +469,9 @@ non-vacuity check (stated, not proven) [41].
 115. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTransform.lean - `Lorentz.SL2ROddPlancherel.norm_sq_planT`
 116. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelRegular.lean - `Lorentz.SL2ROddPlancherel.planT_regRep`,
     `Lorentz.SL2ROddPlancherel.planT_regRepR`
+117. Lightlike/Poincare/PauliLubanskiGenerators.lean - `Poincare.pauliLubanski_sq_generators`, `Poincare.pauliLubanski_sq_apply`
+118. Lightlike/Poincare/PauliLubanskiMassless.lean - `Poincare.hasDerivAt_pauliLubanski_massless`, `Poincare.hasDerivAt_pauliLubanski_massless_lorCurve`
+119. Lightlike/Poincare/PauliLubanskiMasslessSq.lean - `Poincare.hasDerivAt_pauliLubanski_massless_twice`, `Poincare.pauliLubanski_sq_massless`
 
 ## References
 

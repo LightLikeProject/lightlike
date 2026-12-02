@@ -8460,3 +8460,36 @@
   review: kernel-checked
   note: "The q-analogue of the classical sixJSym_orth_all (LL-0019), diagonal and off-diagonal, with no hypothesis beyond 2 ≤ r. The diagonal q = q' is qOrthogonality_proved (LL-0075, LL-0104). For q ≠ q' (qSixJ_orth_offdiag) the normalisation qDelta of the 6j symbol is taken out of the sum and the remaining q-Racah sums are orthogonal for the weight jOmega by the Jacobi recurrence in the third colour (sixj_offdiag), whose endpoint rows are proved; the sum over all third colours is reduced to the admissible progression. A sixth colour that is not admissible with B, F and E, A gives a zero column. The sum runs over the third colours x < r - 1 at q = e^{iπ/r}, as in qOrthogonality."
   since: unreleased
+- id: LL-0660
+  title: "From the generators of the massive representation of spin n/2, the Pauli–Lubanski square is W_μW^μ = −m² s(s+1) at every momentum, in signature (+,−,−,−)"
+  area: Lorentz
+  file: Lightlike/Poincare/PauliLubanskiGenerators.lean
+  decls: [Lightlike.Poincare.pauliLubanski_sq_generators, Lightlike.Poincare.pauliLubanski_sq_apply]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The Hermitian Pauli–Lubanski operators i W^μ act at P by i plMat; the Minkowski square of them is −m² s(s+1) times the identity at every momentum P of the mass shell, so it holds for every wave function. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0661
+  title: "On the massless helicity representation the Pauli–Lubanski combination of the Lorentz generators acts as W^μ = i (n/2) p^μ, that is W = h P with h = n/2, from the generators"
+  area: Lorentz
+  file: Lightlike/Poincare/PauliLubanskiMassless.lean
+  decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_lorCurve]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The generators are the derivatives along curves in SL(2,C) with the Lorentz generators as velocities, on wave functions differentiable in the chart of the spatial momentum, at momenta with P₀₀ > 0 (the light cone minus the negative z-axis, of full invariant measure). Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0662
+  title: "On the massless helicity representation W_μW^μ = 0 from the generators: the Pauli–Lubanski combination applied twice, summed with the Minkowski signs, vanishes because p² = 0"
+  area: Lorentz
+  file: Lightlike/Poincare/PauliLubanskiMasslessSq.lean
+  decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "W^μψ = i(n/2)p^μψ is again differentiable in the chart of the spatial momentum (p⁰ = |p| on the cone), so the generators act on it by the same formula; the identity holds at every momentum with P₀₀ > 0, a set of full invariant measure, hence almost everywhere, as an identity in L². Comparison with the source at a cited location pending."
+  since: unreleased
