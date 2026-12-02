@@ -1,0 +1,62 @@
+- id: LL-XXXX-a
+  title: The external tensor product of two irreducible finite-dimensional representations over an algebraically closed field is irreducible
+  area: Spin4
+  file: Lightlike/Spin4/Burnside.lean
+  decls: [Lightlike.Spin4.isIrreducible_extTprod]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "isIrreducible_extTprod: for irreducible representations ρ of G on V and σ of H on W, finite-dimensional over an algebraically closed field, the external tensor product is an irreducible representation of G × H. By Burnside's theorem the operators ρ g ⊗ 1 and 1 ⊗ σ h generate all of End (V ⊗ W). It was listed in LL-0409 (Rep.lean), which applies it to Spin(4). It has its own entry because it is declared in Burnside.lean. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-XXXX-b
+  title: Bistellar equivalence implies stellar equivalence, for all complexes
+  area: PL
+  file: Lightlike/PL/Pachner.lean
+  decls: [Lightlike.PL.SComplex.BistellarEquiv.stellarEquiv]
+  status: proven
+  tier: established
+  kind: elementary
+  source:
+    refs:
+      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+  review: kernel-checked
+  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean."
+  since: unreleased
+- id: LL-XXXX-c
+  title: "Shale's criterion, necessity: a Bogoliubov transformation implemented in a Fock representation of the CCR has a Hilbert–Schmidt antilinear part"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/ShaleNecessity.lean
+  decls: [Lightlike.OperatorAlgebras.shale_necessity_of_implements]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "shale_necessity_of_implements: if a Bogoliubov transformation T of a complex Hilbert space h is implemented by a unitary in a Fock representation R, then the antilinear part of T is Hilbert–Schmidt. It is the necessity half of Shale's criterion, LL-0453 (ShaleSufficiency.lean), where it was listed. It has its own entry because it is declared in ShaleNecessity.lean. No unproved hypothesis. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-XXXX-d
+  title: "The Euler characteristics of the standard surface models: χ = 2 − 2g for the orientable model of genus g, χ = 1 − k for the non-orientable model with k + 1 cross-caps"
+  area: Surfaces
+  file: Lightlike/Surfaces/Models.lean
+  decls: [Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "euler2 (stdModel true g) = 2 − 2g and euler2 (stdModel false k) = 1 − k, for the standard models of Models.lean: the tetrahedron boundary with g tori, resp. k + 1 projective planes, attached. They were listed in LL-0461 (Classify.lean) and have their own entry because they are declared in Models.lean. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-XXXX-e
+  title: Smooth fields that are Killing near a point are closed under sums and real multiples
+  area: Spacetime
+  file: Lightlike/Spacetime/KillingAlgebra.lean
+  decls: [Lightlike.IsKillingNear.add, Lightlike.IsKillingNear.smul]
+  status: proven
+  tier: established
+  kind: elementary
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (5.46)", check: "commutator"}
+  review: kernel-checked
+  note: "IsKillingNear.add and IsKillingNear.smul: for vector fields smooth near x and Killing near x (the Lie derivative of the metric vanishes near x), X + Y and c • X are Killing near x, for a metric of any signature. They were listed in LL-0555 (KillingLieAlgebra.lean) and have their own entry because they are declared in KillingAlgebra.lean. Comparison with a source for the linear structure is pending, as in LL-0555."
+  since: unreleased
