@@ -1310,10 +1310,13 @@ import Lightlike.PlanarDynamics.LinearCentre
 import Lightlike.PlanarDynamics.LinearClassification
 import Lightlike.PlanarDynamics.LoopCircle
 import Lightlike.PlanarDynamics.OmegaApproach
+import Lightlike.PlanarDynamics.Transversal
+import Lightlike.Probability.PoissonProcess.Basic
+import Lightlike.Probability.PoissonProcess.FiniteIndependence
+import Lightlike.Probability.PoissonProcess.Superposition
 import Lightlike.PlanarDynamics.OmegaLimit
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
-import Lightlike.PlanarDynamics.Transversal
 import Lightlike.QM.PageEntropy.PageValue
 import Lightlike.QM.PageEntropy.Ensemble
 import Lightlike.QM.PageEntropy.Measurable
