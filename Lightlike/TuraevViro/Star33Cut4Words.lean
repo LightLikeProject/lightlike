@@ -76,8 +76,14 @@ theorem isTLWord_net15jCutBot4 (hT : Net15jAdmissible J I) :
   have cu := isTLWord_nestCup (k := k) (a ^ 2) (l := 0) (m := 0) le_rfl (J {0, 2, 4})
   have ca := isTLWord_nestCap (k := k) (a ^ 2) (l := 0)
     (m := J {0, 1, 2} + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} + J {0, 3, 4} + J {0, 2, 3}) (by omega) (J {0, 2, 4})
+  have hL' : IsTLWord (a ^ 2) (2 * J {0, 2, 4})
+      (J {0, 1, 2} + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} + J {0, 3, 4} + J {0, 2, 3} + 2 * J {0, 2, 4})
+      (sh (J {0, 2, 4}) (net15jLower a J I) : Module.End k (ModelSpace k)) :=
+    hL.cast_counts (by omega) (by omega)
+  have cu' : IsTLWord (a ^ 2) 0 (2 * J {0, 2, 4}) (nestCup (a ^ 2) 0 (J {0, 2, 4}) : Module.End k (ModelSpace k)) :=
+    cu.cast_counts rfl (by omega)
   rw [net15jCutBot4_eq]
-  exact hM.mul ((ca.mul (hL.cast_counts (by omega) (by omega))).mul (cu.cast_counts rfl (by omega)))
+  exact hM.mul ((ca.mul hL').mul cu')
 
 /-- **The caps above the slot of `4̂` are a costate** on `P + (012 + 023) + 023` strands. -/
 theorem isTLWord_net15jCutTop4 :
