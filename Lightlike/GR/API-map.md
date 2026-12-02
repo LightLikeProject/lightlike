@@ -19,7 +19,7 @@ The exterior Schwarzschild metric of mass `M > 0`, in Schwarzschild coordinates 
 `a` [54]; its line element and determinant are those of Visser {5}. For `0 < M` and `a² ≤ M²` the outer
 horizon is `r₊ = M + √(M² − a²)`, the surface gravity (defined as `Δ'(r₊)/(2(r₊² + a²))`) is
 `√(M² − a²)/(2 M r₊)`, and the Killing field `∂_t + Ω_H ∂_φ`, `Ω_H = a/(2 M r₊)`, has vanishing norm on
-`r = r₊` [55]; its norm factors as `(r − r₊)` times an explicit quotient [56]. The component `g_tt = -(Δ - a² sin²θ)/ρ²`, which equals `a² sin²θ/ρ² ≥ 0` where `Δ = 0`; at
+`r = r₊` [55]; its norm factors as `(r − r₊)` times an explicit quotient [56]. The fields `∂_t`, `∂_φ` and `χ` are Killing fields for the Levi-Civita connection of the Kerr metric on the Boyer–Lindquist domain as a manifold [83], and the surface gravity is the limit `(∇N·∇N)/(−4N) → κ²` of the norm `N = χ·χ` as `r ↓ r₊`, with `g^rr = Δ/Σ` and `g^θθ = 1/Σ`; at `a = 0` it is Schwarzschild's `1/(4M)` [82]. For extremal Kerr, `a² = M²`, the norm has a double root, `N = (r − M)² R`, and the same limit is `0 = κ²`, so the limit gives `κ²` for all `a² ≤ M²` [84]. The component `g_tt = -(Δ - a² sin²θ)/ρ²`, which equals `a² sin²θ/ρ² ≥ 0` where `Δ = 0`; at
 `M = 0` the metric is flat space in ellipsoidal coordinates; the irreducible mass satisfies
 `M_irr² = A/(16π) = (M² + √(M⁴ - (Ma)²))/2`, and for extreme Kerr the energy `M - M_irr = (1 - 1/√2) M`, about
 29 % of `M`, is extractable {3} [55]. That `r = r₊` is a Killing
@@ -301,6 +301,11 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 81. Lightlike/Geometry/HeatKernel/SphereIntegral.lean - `HeatKernel.sphere2_a1_integral`, `HeatKernel.sphere2Measure`,
     `HeatKernel.sphere2Measure_univ`, `HeatKernel.sphere2Measure_univ_eq_toSphere`,
     `HeatKernel.integral_scalarCurvature_sphere2`
+82. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean - `kerr_surfaceGravity`, `kerr_inv_rr`,
+    `kerr_inv_θθ`, `kerrChiQ_rplus`, `schwarzschild_surfaceGravity_limit`
+83. Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean - `kerrNondeg`, `kerr_coordField_killing`, `kerr_chi_isKilling`
+84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`,
+    `kerr_surfaceGravity_extremal`, `kerrChiNorm_ext`
 
 ## References
 

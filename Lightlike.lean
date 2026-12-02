@@ -599,6 +599,9 @@ import Lightlike.GR.PenroseTransform
 import Lightlike.GR.WeylSpinor
 import Lightlike.GR.ZeroRestMass
 import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravity
+import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravityLimit
+import Lightlike.GR.KerrHorizonKillingField.KerrSurfaceGravityExtremal
+import Lightlike.GR.KerrHorizonKillingField.KerrKilling
 import Lightlike.GR.TwistorConformal
 import Lightlike.GR.TwistorKlein
 import Lightlike.GR.TwistorSpace
