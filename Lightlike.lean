@@ -2879,6 +2879,7 @@ import Lightlike.TuraevViro.Star33MidX3Q
 import Lightlike.TuraevViro.Star33MidX3QCont
 import Lightlike.TuraevViro.Star33GlueCut3Inv
 import Lightlike.TuraevViro.Star33Twist0124
+import Lightlike.TuraevViro.NetBraid
 import Lightlike.TuraevViro.Star33Glued012
 import Lightlike.TuraevViro.Star33Flip0124
 import Lightlike.TemperleyLieb.TwistDual
