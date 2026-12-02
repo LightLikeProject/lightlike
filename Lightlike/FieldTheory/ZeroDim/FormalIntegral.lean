@@ -45,8 +45,15 @@ theorem formalIntegral_quartic_two (lam : ℝ) :
 (two figure-eights, the double-bubble chain, the sunset) sum to the coefficient `35/384` (Borinsky (3.1.8)). -/
 example : (1 : ℚ) / 128 + 1 / 16 + 1 / 48 = 35 / 384 := by norm_num
 
-/-- **Trust check**: a wrong symmetry factor for the sunset (`1/24` instead of `1/48`) does not give the
-coefficient. -/
-example : (1 : ℚ) / 128 + 1 / 16 + 1 / 24 ≠ 35 / 384 := by norm_num
+/-- **Trust check, a wrong symmetry factor fails**: with the sunset (melon) graph weighted by `1/24` instead of its
+symmetry factor `1/48`, the sum over the three vacuum graphs is not the `ħ²` coefficient of the quartic theory, for
+every coupling `λ ≠ 0`. -/
+theorem formalIntegral_quartic_two_ne_wrong_sunset {lam : ℝ} (hlam : lam ≠ 0) :
+    coeff 2 (formalIntegral 1 (PowerSeries.C (lam / 24) * X ^ 4)) ≠ (1 / 128 + 1 / 16 + 1 / 24) * lam ^ 2 := by
+  rw [formalIntegral_quartic_two]
+  intro h
+  have h2 : lam ^ 2 ≠ 0 := pow_ne_zero 2 hlam
+  have : (35 / 384 : ℝ) = 1 / 128 + 1 / 16 + 1 / 24 := mul_right_cancel₀ h2 h
+  norm_num at this
 
 end Lightlike.FieldTheory
