@@ -113,10 +113,8 @@ theorem isCoordMetric_cig (hM : 0 < M) : IsCoordMetric (cigMetric M) cigU where
 def cigChange (y : Fin 4 → ℝ) : Fin 4 → ℝ :=
   ![√(y 1 - 2 * M) * cos (y 0 / (4 * M)), √(y 1 - 2 * M) * sin (y 0 / (4 * M)), y 2, y 3]
 
-/-- The exterior region `r > 2M`, `0 < θ < π`. -/
-def eucU : Set (Fin 4 → ℝ) := {y | 2 * M < y 1 ∧ 0 < y 2 ∧ y 2 < π}
 
-lemma isOpen_eucU : IsOpen (eucU M) :=
+lemma isOpen_eucU : IsOpen (Lightlike.schU M) :=
   (isOpen_lt continuous_const (continuous_apply 1)).inter
     ((isOpen_lt continuous_const (continuous_apply 2)).inter
       (isOpen_lt (continuous_apply 2) continuous_const))
@@ -191,11 +189,11 @@ lemma pullback_cig_euc (hM : 0 < M) {y : Fin 4 → ℝ} (hr : 2 * M < y 1) :
 
 /-- The polar map is a chart change from the exterior to the cigar (its Jacobian determinant is the
 constant `-1/(8M)`). -/
-theorem isChartChange_cigChange (hM : 0 < M) : IsChartChange (cigChange M) (eucU M) cigU where
+theorem isChartChange_cigChange (hM : 0 < M) : IsChartChange (cigChange M) (Lightlike.schU M) cigU where
   isOpen := isOpen_eucU M
   mapsTo := fun y hy => ⟨by simpa [cigChange] using hy.2.1, by simpa [cigChange] using hy.2.2⟩
   smooth := fun μ => by
-    have hr : ContDiffOn ℝ ∞ (fun y : Fin 4 → ℝ => √(y 1 - 2 * M)) (eucU M) :=
+    have hr : ContDiffOn ℝ ∞ (fun y : Fin 4 → ℝ => √(y 1 - 2 * M)) (Lightlike.schU M) :=
       ContDiffOn.sqrt ((by fun_prop : ContDiff ℝ ∞ fun y : Fin 4 → ℝ => y 1 - 2 * M).contDiffOn)
         fun y hy => by have := hy.1; linarith
     have hc : ContDiff ℝ ∞ fun y : Fin 4 → ℝ => cos (y 0 / (4 * M)) := by fun_prop
@@ -223,7 +221,7 @@ theorem isChartChange_cigChange (hM : 0 < M) : IsChartChange (cigChange M) (eucU
 
 /-- Every point of the cigar chart off the axis `x = y = 0` is the polar image of an exterior point. -/
 lemma exists_cigChange_eq (hM : 0 < M) {z : Fin 4 → ℝ} (hz : z ∈ cigU)
-    (h0 : 0 < z 0 ^ 2 + z 1 ^ 2) : ∃ y ∈ eucU M, cigChange M y = z := by
+    (h0 : 0 < z 0 ^ 2 + z 1 ^ 2) : ∃ y ∈ Lightlike.schU M, cigChange M y = z := by
   set w : ℂ := ⟨z 0, z 1⟩ with hw
   have hn2 : ‖w‖ ^ 2 = z 0 ^ 2 + z 1 ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]; simp [hw]; ring

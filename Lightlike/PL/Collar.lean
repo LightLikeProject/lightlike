@@ -895,9 +895,6 @@ theorem CollarHyp.of_starAt [Infinite V] {n : ℕ} {v : V} {M K : SComplex V} {B
 
 /-! ## The weld step -/
 
-/-- Union of complexes is commutative. -/
-lemma union_comm' (K L : SComplex V) : K.union L = L.union K :=
-  ext_mem fun s => by simp only [mem_union_iff, or_comm]
 
 /-- Union of complexes is associative. -/
 lemma union_assoc' (K L M : SComplex V) : (K.union L).union M = K.union (L.union M) :=
@@ -985,7 +982,7 @@ theorem star_facts [Infinite V] {n : ℕ} {M : SComplex V} (hM : IsMfdIn true (n
       rw [hNbd]
       have hbt : b ∉ t := fun h => hbN (mem_verts_of_mem ht h)
       exact mem_link'.2 ⟨disjoint_singleton_left.2 hbt, by rwa [← insert_eq]⟩
-  · rw [hPbd, union_comm', link_union_of_notMem fun s hs h => hbN (mem_verts_of_mem hs h)]
+  · rw [hPbd, Lightlike.PL.SComplex.union_comm, link_union_of_notMem fun s hs h => hbN (mem_verts_of_mem hs h)]
     exact link_cone_apex hbNb
 
 /-- **Re-coning the star of a boundary vertex**: replacing the star of `b` by a cone from a new
@@ -1000,7 +997,7 @@ theorem collar_replace [Infinite V] {n : ℕ} {M : SComplex V} (hM : IsMfdIn tru
     (∀ s ∈ (cone y (M.star {b}).bd).union (M.del {b}), y ∈ s ∨ s ∈ M) := by
   obtain ⟨hPsb, hPball, hi, hii, hlk⟩ := star_facts hM hb
   have hMe : (M.star {b}).union (M.del {b}) = M :=
-    (union_comm' _ _).trans (del_union_star M {b}).symm
+    (Lightlike.PL.SComplex.union_comm _ _).trans (del_union_star M {b}).symm
   have hPM : ∀ s ∈ M.star {b}, s ∈ M := fun s hs =>
     down_mem (mem_star.1 hs) subset_union_right
   have hyP : y ∉ (M.star {b}).verts := fun h => hy (mem_verts.2 (hPM _ (mem_verts.1 h)))
@@ -1146,7 +1143,7 @@ theorem collar_weld_core [Infinite V] {E : SComplex V} {S : Finset V} {X0 : SCom
   have e1 : StellarEquivIn ((cone v (X0.starAt B b)).union M)
       ((cone v (X0.starAt B b)).union M1) := by
     have hMe : (M.star {b}).union (M.del {b}) = M :=
-      (union_comm' _ _).trans (del_union_star M {b}).symm
+      (Lightlike.PL.SComplex.union_comm _ _).trans (del_union_star M {b}).symm
     have hPM : ∀ s ∈ M.star {b}, s ∈ M := fun s hs =>
       down_mem (mem_star.1 hs) subset_union_right
     have hf' : ∀ s ∈ M.star {b}, s ∈ (cone v (X0.starAt B b)).union (M.del {b}) →

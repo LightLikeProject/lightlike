@@ -624,15 +624,8 @@ open Lightlike.FourD Complex4
 section Moves
 
 
-/-- The faces of dimension `k` are the faces with `k + 1` vertices. -/
-lemma mem_faces_iff {K : Complex4 V} {k : ℕ} {f : Finset V} :
-    f ∈ K.faces k ↔ f ∈ K.allFaces ∧ #f = k + 1 := by
-  rw [Complex4.mem_faces, mem_allFaces]
-  constructor
-  · rintro ⟨s, hs, hfs, hc⟩
-    exact ⟨⟨card_pos.mp (by omega), s, hs, hfs⟩, hc⟩
-  · rintro ⟨⟨-, s, hs, hfs⟩, hc⟩
-    exact ⟨s, hs, hfs, hc⟩
+/-- Alias of `SpinFoam.mem_faces_iff_allFaces`, the same statement. -/
+alias mem_faces_iff := Lightlike.SpinFoam.mem_faces_iff_allFaces
 
 variable {K : Complex4 V} {σ τ : Finset V}
 

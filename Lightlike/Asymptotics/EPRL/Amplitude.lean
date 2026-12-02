@@ -43,9 +43,8 @@ def edgeSrc : Fin 10 → Fin 5 := ![0, 0, 0, 0, 1, 1, 1, 2, 2, 3]
 /-- The node `b` of the edge `e = ab`, `a < b`, of `K₅`. -/
 def edgeTgt : Fin 10 → Fin 5 := ![1, 2, 3, 4, 2, 3, 4, 3, 4, 4]
 
-/-- The matrix `ε = [[0, -1], [1, 0]]`. For `g ∈ SU(2)` with first column `(α, β)`, the first
-column of `g ε` is `(-β̄, ᾱ)`, the image of `(α, β)` under the antilinear structure map `J`. -/
-def epsMat : Matrix (Fin 2) (Fin 2) ℂ := !![0, -1; 1, 0]
+/-- Alias of `SU2.suY`, the same statement. -/
+alias epsMat := Lightlike.SU2.suY
 
 /-- Boundary data of a 4-simplex: two matrices per edge `e = ab`, `g e 0 = g_ab` at the node `a`
 and `g e 1 = g_ba` at the node `b`. -/

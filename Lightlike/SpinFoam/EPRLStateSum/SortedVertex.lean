@@ -34,8 +34,6 @@ lemma eta_one (t₀ t₁ t₂ t₃ l : ℕ) (x₀ x₁ x₂ x₃ : ℤ) :
   linear_combination (-(fourJ t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃) * ((-1 : ℝ) ^ ((l + t₀ + t₂) / 2)) *
     ((-1 : ℝ) ^ ((l + t₀ + t₂) / 2))) * hl + (-(fourJ t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃)) * hs
 
-/-- Two signs `(-1)^n * (-1)^n` multiply to `1` (used to turn `x = s y` into `y = s x`). -/
-lemma neg_one_pow_sq' (n : ℕ) : ((-1 : ℝ) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; norm_num
 
 /-- The channel tensors at the node `2`: the sorted `(t₀ t₂ | t₁ t₃)` and the cyclic `(t₂ t₀ | t₃ t₁)` differ by
 `(-1)^((t₀+t₂+l)/2 + (t₁+t₃+l)/2)`. -/
@@ -47,8 +45,8 @@ lemma eta_two (t₀ t₁ t₂ t₃ l : ℕ) (x₀ x₁ x₂ x₃ : ℤ) :
   rw [h1, h2, pow_add]
   have e1 : (l + t₁ + t₃) / 2 = (t₁ + t₃ + l) / 2 := by rw [show l + t₁ + t₃ = t₁ + t₃ + l by ring]
   rw [e1]
-  have ha := neg_one_pow_sq' ((t₀ + t₂ + l) / 2)
-  have hb := neg_one_pow_sq' ((t₁ + t₃ + l) / 2)
+  have ha := Lightlike.SpinFoam.EPRLStateSum.neg_one_pow_mul_self ((t₀ + t₂ + l) / 2)
+  have hb := Lightlike.SpinFoam.EPRLStateSum.neg_one_pow_mul_self ((t₁ + t₃ + l) / 2)
   linear_combination (-(fourJ t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃) * ((-1 : ℝ) ^ ((t₀ + t₂ + l) / 2)) *
     ((-1 : ℝ) ^ ((t₀ + t₂ + l) / 2))) * hb + (-(fourJ t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃)) * ha
 
@@ -58,8 +56,8 @@ lemma eta_three (t₀ t₁ t₂ t₃ l : ℕ) (x₀ x₁ x₂ x₃ : ℤ) :
   have h1 := fourJ_swap₁₂ t₁ t₃ t₀ t₂ l x₁ x₃ x₀ x₂
   have h2 := fourJ_swapPairs t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃
   rw [h1, h2, pow_add]
-  have ha := neg_one_pow_sq' l
-  have hb := neg_one_pow_sq' ((t₁ + t₃ + l) / 2)
+  have ha := Lightlike.SpinFoam.EPRLStateSum.neg_one_pow_mul_self l
+  have hb := Lightlike.SpinFoam.EPRLStateSum.neg_one_pow_mul_self ((t₁ + t₃ + l) / 2)
   linear_combination (-(fourJ t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃) * ((-1 : ℝ) ^ ((t₁ + t₃ + l) / 2)) *
     ((-1 : ℝ) ^ ((t₁ + t₃ + l) / 2))) * ha + (-(fourJ t₀ t₂ t₁ t₃ l x₀ x₂ x₁ x₃)) * hb
 

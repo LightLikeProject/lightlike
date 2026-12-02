@@ -61,21 +61,13 @@ end ChartTest
 
 /-! ## Continuity of the generator -/
 
-lemma continuous_trN_shell {m : ℝ} : Continuous fun P : MassShell m => trN m P.1 := by
-  unfold trN normP
-  have h00 : Continuous fun P : MassShell m => (P.1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 :=
-    (continuous_apply 0).comp ((continuous_apply 0).comp continuous_subtype_val)
-  have h11 : Continuous fun P : MassShell m => (P.1 : Matrix (Fin 2) (Fin 2) ℂ) 1 1 :=
-    (continuous_apply 1).comp ((continuous_apply 1).comp continuous_subtype_val)
-  simp only [Matrix.trace_fin_two, Matrix.smul_apply, smul_eq_mul]
-  exact Complex.continuous_re.comp ((continuous_const.mul h00).add (continuous_const.mul h11))
 
 lemma continuous_dStdLift {m : ℝ} (hm : 0 < m) {c : MassShell m → Matrix (Fin 2) (Fin 2) ℂ} (hc : Continuous c) :
     Continuous fun P : MassShell m => dStdLift m P.1 (c P) := by
   have hpos : ∀ P : MassShell m, 0 < trN m P.1 + 2 := fun P => by
     have := (trace_normP hm P.2).2; linarith
   have hsq : Continuous fun P : MassShell m => Real.sqrt (trN m P.1 + 2) :=
-    (continuous_trN_shell.add continuous_const).sqrt
+    (Lightlike.Poincare.continuous_trN.add continuous_const).sqrt
   have hsqne : ∀ P : MassShell m, Real.sqrt (trN m P.1 + 2) ≠ 0 := fun P => (Real.sqrt_pos.2 (hpos P)).ne'
   have hden : ∀ P : MassShell m, 2 * (trN m P.1 + 2) * Real.sqrt (trN m P.1 + 2) ≠ 0 := fun P =>
     mul_ne_zero (mul_ne_zero two_ne_zero (hpos P).ne') (hsqne P)
@@ -91,7 +83,7 @@ lemma continuous_dStdLift {m : ℝ} (hm : 0 < m) {c : MassShell m → Matrix (Fi
   · have hA : Continuous fun P : MassShell m => ((1 / m : ℝ) : ℂ) • (P.1 : Matrix (Fin 2) (Fin 2) ℂ) + 1 :=
       (hP.const_smul ((1 / m : ℝ) : ℂ)).add (continuous_const (y := (1 : Matrix (Fin 2) (Fin 2) ℂ)))
     refine Continuous.smul (Complex.continuous_ofReal.comp ?_) hA
-    exact htv.neg.div ((continuous_const.mul (continuous_trN_shell.add continuous_const)).mul hsq) hden
+    exact htv.neg.div ((continuous_const.mul (Lightlike.Poincare.continuous_trN.add continuous_const)).mul hsq) hden
   · have hB : Continuous fun P : MassShell m => ((1 / m : ℝ) : ℂ) • c P := hc.const_smul ((1 / m : ℝ) : ℂ)
     exact (Complex.continuous_ofReal.comp (continuous_const.div hsq hsqne)).smul hB
 
