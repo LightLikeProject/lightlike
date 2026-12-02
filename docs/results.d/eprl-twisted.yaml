@@ -1,0 +1,11 @@
+- id: LL-XXXX-a
+  title: "The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite for every Immirzi parameter, all spins and every coefficient array"
+  area: Lorentz
+  file: Lightlike/Lorentz/EPRLTwisted.lean
+  decls: [Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.eprlAmplitude_eq_integral, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
+  status: proven
+  tier: frontier
+  source: pending
+  review: kernel-checked
+  note: "The twist ε: e_m ↦ (-1)^m e_{J−m} on the legs b > a is moved onto the coefficients (eprlTwist), so the twisted amplitude is the untwisted vertex of another coefficient array, and the finiteness of LL-0046, which holds for every array, applies. The convention follows the module docstring of Lightlike/Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41)) and arXiv:0705.2388 were read and do not define ε, so the convention is not matched against a source. Finiteness does not depend on the convention."
+  since: unreleased

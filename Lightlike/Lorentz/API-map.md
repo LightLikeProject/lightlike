@@ -185,6 +185,8 @@ boosts along the first spatial axis [40]. Wigner's classification of irreducible
 unitary, positive-energy representations of the Poincaré group, stated as a precise proposition with a
 non-vacuity check (stated, not proven) [41].
 
+The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite for every Immirzi parameter, all spins and every coefficient array [113].
+
 ## Lean References
 
 1. Lightlike/Lorentz/SL2C.lean - `Lorentz.SL2C.isPerfect`,
@@ -457,6 +459,7 @@ non-vacuity check (stated, not proven) [41].
     `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`
 112. Lightlike/Lorentz/SL2RPlancherel/EvenBlockSurjective.lean - `Lorentz.SL2RPlancherel.blockL2_onto`,
     `Lorentz.SL2RPlancherel.blockL2N_onto`, `Lorentz.SL2RPlancherel.coshApproxIter`
+113. Lightlike/Lorentz/EPRLTwisted.lean - `Lorentz.eprlAmplitude`, `Lorentz.eprlAmplitude_eq_integral`, `Lorentz.integrable_eprlAmplitude_integrand`, `Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top`
 
 ## References
 
