@@ -476,6 +476,33 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Lorentz.SL2RPlancherel.discreteBasis`, `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`, `Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq`
 - **Used in:** 0 files in 0 areas, 0 outside Lorentz
 
+### Regular representations of SL(2,ℝ), the operator π(F), and equivariance of the Plancherel transform
+
+- **Area:** Lorentz
+- **Does:** The left and right regular representations `F ↦ F(h⁻¹ ·)`, `F ↦ F(· h)` on L²(SL(2,ℝ)) as unitary representations, the operator π(F) = ∫ F(g) π(g) dμ(g) of a continuous unitary representation as a literal Bochner integral with π(L_h F) = π(h) π(F) and π(R_h F) = π(F) π(h)⁻¹, the matching product formulas for the matrix entries in any Hilbert basis (Parseval), and the extension of these identities from L¹ ∩ L² to all of L² for the Plancherel transform, ending in `planT (L_h F) = planU h (planT F)` and `planT (R_h F) = planUR h (planT F)`.
+- **Files:** `Lorentz/SL2ROddPlancherel/PlancherelEquivariant.lean`, `Lorentz/SL2ROddPlancherel/PlancherelEquivariantL2.lean`, `Lorentz/SL2ROddPlancherel/PlancherelRegular.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.regRep`, `Lorentz.SL2ROddPlancherel.regRepR`, `Lorentz.SL2ROddPlancherel.repInt`, `Lorentz.SL2ROddPlancherel.repInt_regular`, `Lorentz.SL2ROddPlancherel.repInt_regularR`, `Lorentz.SL2ROddPlancherel.hasSum_coeff_regular`, `Lorentz.SL2ROddPlancherel.hasSum_coeff_regularR`, `Lorentz.SL2ROddPlancherel.eHatBasis`, `Lorentz.SL2ROddPlancherel.oHatBasis`, `Lorentz.SL2ROddPlancherel.ae_hasSum_of_dense`, `Lorentz.SL2ROddPlancherel.hasSum_of_dense`, `Lorentz.SL2ROddPlancherel.planT_regRep`, `Lorentz.SL2ROddPlancherel.planT_regRepR`
+- **Used in:** 0 files in 0 areas, 0 outside Lorentz
+- **Notes:** `repInt_regular`, `hasSum_coeff_regular` and their right-hand versions hold for any continuous unitary representation of SL(2,ℝ) on a Hilbert space and any Hilbert basis. `ae_hasSum_of_dense` is generic: an almost-everywhere series identity `∑_c m(ρ, c) Φ F c (ρ) = Ψ F (ρ)` with `Φ F c ∈ L²(0, ∞)`, `∑_c ‖Φ F c‖² ≤ C ‖F‖²`, `∑_c |m(ρ, c)|² ≤ 1` and `Ψ` continuous extends from a dense set to every `F` (approximants with summable errors, Borel–Cantelli, Cauchy–Schwarz). `HarmonicAnalysis.leftTr` is the same translation for compact groups only.
+
+### Surjectivity of the odd K-type block isometries of SL(2,ℝ)
+
+- **Area:** Lorentz
+- **Does:** For a continuous weight `W > 0` of polynomial growth, the odd block targets `√(ρ coth(πρ) W)/2 · ĥ[G]` of the generators are dense in L²(0, ∞); hence the same-sign and opposite-sign odd block isometries are onto, given the `C^k` cosh approximation. Includes the approximation of an even Schwartz function in every `H^M` by `2cosh(t/2) 𝒜G(t)` and the bound of the weighted Fourier norm `∫_0^∞ (1 + ρ²)ᴺ |∫ e^{iρt} k|²` by Sobolev norms.
+- **Files:** `Lorentz/SL2ROddPlancherel/OddBlockSurjective.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.denseRange_blockF_odd`, `Lorentz.SL2ROddPlancherel.sameBlockIso_surjective`, `Lorentz.SL2ROddPlancherel.oppBlockIso_surjective`, `Lorentz.SL2ROddPlancherel.exists_coshAbel_approx`, `Lorentz.SL2ROddPlancherel.integral_weight_ftC_le`, `Lorentz.SL2ROddPlancherel.coshAbelSchwartz`
+- **Used in:** 1 file in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/PlancherelSurjective.lean`
+- **Notes:** The odd counterpart of `blockL2_surjective` (`Lorentz/SL2RPlancherel/BlockSameSurjective.lean`). There is no odd inverse Abel transform: the odd transform of an Abel transform is the Fourier transform of `2cosh(t/2) 𝒜G` (`integral_two_cosh_half`), and the even inverse `exists_abelTransform_eq` is used after dividing by `2cosh(t/2)`. The weight bound uses `ρ coth(πρ) ≤ 1 + ρ²` (`rhoCothR_le`) and Plancherel, not the tanh-weighted bound of the even blocks.
+
+### Left and right actions of SL(2,ℝ) on the discrete part of the Plancherel target
+
+- **Area:** Lorentz
+- **Does:** On ℓ²(ℕ × ℕ × ℕ) (the K-type matrices of the discrete series D_{ν+2}), the actions of a continuous unitary family D_n on the first matrix index by D(g) and on the second by D(g⁻¹), as linear isometric equivalences and representations; built from isometric families of matrices acting on one index (`matOpL`).
+- **Files:** `Lorentz/SL2ROddPlancherel/PlancherelActionDisc.lean`
+- **Key declarations:** `Lorentz.SL2ROddPlancherel.IsIsoMatFam`, `Lorentz.SL2ROddPlancherel.matOpL`, `Lorentz.SL2ROddPlancherel.swapD`, `Lorentz.SL2ROddPlancherel.discEquiv`, `Lorentz.SL2ROddPlancherel.discREquiv`
+- **Used in:** 1 file in 1 area, 0 outside Lorentz; e.g. `Lorentz/SL2ROddPlancherel/PlancherelRep.lean`
+- **Notes:** The right action is the left action of the conjugate matrices on the exchanged indices. The matrix lemmas it uses (`hbMatrix_hasSum`, `tsum_norm_sq_hbMatrix`, `hbMatrix_comp`) are in `Lorentz/SL2ROddPlancherel/PlancherelAction.lean`.
+
 ## OperatorAlgebras
 
 ### Strongly continuous unitary groups and Stone's theorem
@@ -1359,3 +1386,12 @@ reason, and what would have to change to reopen them.
 - **Key declarations:** `TV.cyVertexLoc`
 - **Used in:** not applicable (no Lean code; numerical probes only)
 - **Notes:** Measured for the transposition of local vertices 3, 4 (the three tetrahedra omitting 0, 1, 2 change their pairing). Each tetrahedron alone fits a braid recoupling law `N · R^{±1} · N` with twists `q^{±n(n+2)/2}` to 1e-15. The joint law, the tensor product of the per-tetrahedron laws times a global scalar, does not fit: the best projective residual is 0.20 in a first run and 0.255 in a second (r = 5, 13 colourings non-zero before and after the swap, 10³ choices of exponents and twists). Reason: the change of vertex order moves crossings between strands of different tetrahedra (the projection of the 15j network, Crane–Kauffman–Yetter, hep-th/9409167, Fig. 23), so the change is not a tensor product over the tetrahedra. To reopen: a law that includes the crossings between tetrahedra, derived from the change of projection, or a global argument (the blob lemma of hep-th/9409167, §3) instead of adjacent swaps.
+
+### Local 3-3 identity of the Crane–Yetter state sum by 6j algebra from the vertex closed form
+
+- **Area:** TuraevViro
+- **Does:** Dead end as a uniform route. The approach: prove the 3-3 Pachner identity of the Crane–Yetter state sum (sum over the inner face and the three inner tetrahedra before and after the move) algebraically, from the ladder closed form of the vertex `cyVertexLoc` with the q-Biedenharn–Elliott identity, orthogonality and a braiding (hexagon) relation of the q-6j symbols, one derivation for all vertex orderings.
+- **Files:** `TuraevViro/CraneYetter.lean`
+- **Key declarations:** `TV.cyVertexLoc`, `TV.craneYetter`
+- **Used in:** not applicable (no Lean code; numerical probes only)
+- **Notes:** Measured on the 20 choices of the core S of the 3-3 move (the placements of the move in the vertex order): the end identity itself holds numerically for every placement at r = 3, 4, 5 (largest relative difference 4.3e-15), but the positions of the inner face and the two inner tetrahedra of each vertex in the ladder closed form give 20 distinct patterns (10 up to S ↔ Sᶜ). Only S = 012 (and its complement 345) is aligned on both sides; for every other core the face sits on a rung of the ladder for at least one vertex, so the ladders must first be rotated and the derivation differs per core. No term-by-term chain of Biedenharn–Elliott, orthogonality and hexagon steps was constructed. A braiding (hexagon) lemma for the q-6j symbols is not in the library (estimated 1–2 parts), and the per-ordering chain was estimated at 3–8 parts (one hexagon step per crossing slide). Reason: the algebraic route translates the isotopy of the network into one 6j step per crossing slide, ordering by ordering, so it does not remove the per-ordering work. To reopen: a uniform normal form of the ladder (one rotation lemma that aligns every core to the S = 012 pattern), or the global route that proves the identity for one network with S as a variable (Crane–Kauffman–Yetter, arXiv:hep-th/9409167, Lemma 3.5), which needs only a hexagon lemma for the crossings shared by both routes.
