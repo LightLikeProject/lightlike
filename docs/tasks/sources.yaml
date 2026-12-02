@@ -1872,6 +1872,8 @@ milestones:
     class: sourced
     refs:
       - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Theorem 14.5, p. 63", check: "Corollary 14.4"}
+      - {ref: janson-2011, location: "Theorem 17.11, p. 77", check: "local central limit"}
   RN4:
     class: sourced
     refs:
