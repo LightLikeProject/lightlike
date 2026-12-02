@@ -695,6 +695,10 @@ import Lightlike.HarmonicAnalysis.WeylIntegrationSU2
 import Lightlike.HarmonicAnalysis.SchurOrthogonality
 import Lightlike.HarmonicAnalysis.PeterWeylAcceptance.Acceptance
 import Lightlike.HarmonicAnalysis.PeterWeylAxioms.AxiomCheck
+import Lightlike.HarmonicAnalysis.ThetaFunctions
+import Lightlike.HarmonicAnalysis.EtaModular
+import Lightlike.HarmonicAnalysis.CompactBoson
+import Lightlike.HarmonicAnalysis.JacobiIdentity
 import Lightlike.GR.SAdSVacuum
 import Lightlike.GR.StaticSphericalJet
 import Lightlike.GR.StaticSphericalRicci

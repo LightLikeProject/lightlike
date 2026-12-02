@@ -1,0 +1,44 @@
+- id: LL-XXXX-a
+  title: "The theta functions θ₂, θ₃, θ₄ under τ ↦ τ + 1 and τ ↦ −1/τ: θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂; θ₃ ↦ √(−iτ)θ₃, and θ₂ ↔ θ₄ with the same factor"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/ThetaFunctions.lean
+  decls: [Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Comparison pending: these transformations are not compared with a printed source here (Ginsparg hep-th/9108028 §7.6 and Di Francesco–Mathieu–Sénéchal are the card's sources; DMS has no open copy). Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "The Dedekind η under τ ↦ τ + 1 and τ ↦ −1/τ: η(τ + 1) = e^{iπ/12}η(τ) and η(−1/τ) = √(−iτ)η(τ)"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/EtaModular.lean
+  decls: [Lightlike.HarmonicAnalysis.eta_add_one, Lightlike.HarmonicAnalysis.eta_S]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Comparison pending: Ginsparg (hep-th/9108028) eq. (7.33) was read for the statement card of CF4, not re-read for this entry. For Mathlib's ModularForm.eta; eta_S is derived from the transformation of E₂ (Mathlib's E2_slash_action): both sides have the logarithmic derivative (πi/12)E₂(τ) + 1/(2τ), so their ratio is constant on the upper half-plane and equals 1 at τ = i."
+  since: unreleased
+- id: LL-XXXX-c
+  title: "The partition function of the compact boson of radius r, |η(τ)|^{-2} Σ_{m,n} q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/(2r) ± n r, is invariant under τ ↦ τ + 1, under τ ↦ −1/τ and under r ↔ 1/(2r); without the winding sum it is not invariant under τ ↦ −1/τ"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/CompactBoson.lean
+  decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S, Lightlike.HarmonicAnalysis.compactBosonZ_dual, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Units of Ginsparg (hep-th/9108028), §8.1, eq. (8.7): p_{L,R} = m/2r ± nr, duality Z_circ(r) = Z_circ(1/2r); in the radius R = √2 r (α′ = 2) the duality is R ↔ 1/R. The S-invariance goes through Poisson summation in the momentum (the functional equation of jacobiTheta₂) to the Lagrangian form √(2r²/Im τ) Σ_{n,k} e^{-2πr²|k - nτ|²/Im τ}, invariant under (n, k) ↦ (-k, n). The non-invariance without windings is exact: at r = 1/√2, τ = 4i, Z_mom(-1/τ) = Z_mom(τ)/2. Comparison pending: Ginsparg eq. (8.7) was read for the statement card of CF4, not re-read for this entry; the comparison with Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance' (the source of CF4 r1), is pending: no open copy."
+  since: unreleased
+- id: LL-XXXX-d
+  title: "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ on the upper half-plane"
+  area: SU2
+  file: Lightlike/HarmonicAnalysis/JacobiIdentity.lean
+  decls: [Lightlike.HarmonicAnalysis.jacobi_theta_identity, Lightlike.HarmonicAnalysis.theta3_sq, Lightlike.HarmonicAnalysis.theta4_sq, Lightlike.HarmonicAnalysis.theta2_sq]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Comparison pending: the statement card of CF4 cites Di Francesco–Mathieu–Sénéchal (no open copy) and Ginsparg §8.1 was not re-read for this identity."
+  since: unreleased
