@@ -5232,6 +5232,11 @@
   "via": "arXiv abs page",
   "fetched_title": "The Art of Computing Loop Integrals",
   "locations": {
+   "eq. (2.27)": {
+    "verified": true,
+    "snippet": "(2.27) i=1 The proof of this formula can be found in many text books and is not repeated here. The price we have to pay for converting the product into a sum are (n − 1) additional integrations. Let us look at the exampl",
+    "why": null
+   },
    "eq. (2.63)": {
     "verified": true,
     "snippet": "(2.63) iπ m−ε [−Uk 2 + F ] Γ(m − ε) Γ(ν) F ν−m−a+ε The functions U and F depend usually on the Feynman parameters and the external momenta and are obtained after Feynman parametrisation from completing the square. In eq.",
