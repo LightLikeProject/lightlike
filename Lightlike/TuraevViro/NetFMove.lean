@@ -3,6 +3,7 @@ import Lightlike.TemperleyLieb.RecouplingKL
 import Lightlike.TuraevViro.WordContinuity
 import Lightlike.TuraevViro.FusionRootLimit
 import Lightlike.TuraevViro.MidBandRoot
+import Lightlike.TuraevViro.KLContinuityRoot
 
 /-!
 # The F-move in a slot of a closed word
@@ -177,5 +178,104 @@ lemma closedVal_slot_root_of_eventually {s t nT nB : ℕ} {θ₀ : ℝ} {T B X Y
     (hc.mul (continuousAt_closedVal_slot hTc hBc hY)) ?_
   filter_upwards [h] with θ hθ
   rw [hθ, sh_smul, mul_smul_comm, smul_mul_assoc, closedVal_smul]
+
+/-- The channel of the swapped coefficient that survives (`Fc_total`), as a number. -/
+lemma fmove_channel_eq {a b c e d f h' : ℕ} (hea : e ≤ a) (heb : e ≤ b) (hfb : f ≤ b) (hfc : f ≤ c) (hdc : d ≤ c)
+    (hdA : d ≤ a + b - 2 * e) (hha : h' ≤ a) (hhF : h' ≤ c + b - 2 * f)
+    (h : c + b - 2 * f + a - 2 * h' = c + (b + a - 2 * e) - 2 * d) :
+    h' = (a + (b + c - 2 * f) - (a + b - 2 * e + c - 2 * d)) / 2 := by
+  omega
+
+/-- **One channel at the root** (the triad `(a, F, D)` within the level): the channel `f` on the blocks `b, c` applied
+to the first-bracketing tree vector, closed in a slot, is `κ_f · klCoef` times the second-bracketing tree vector of the
+matching total. -/
+theorem closedVal_VW_UL_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {s t a b c e d f : ℕ}
+    (hb : 1 ≤ b) (hc : 1 ≤ c) (he : e ≤ min a b) (hdm : d ≤ min (a + b - 2 * e) c) (hf : f ≤ min b c)
+    (hab : qAdm r a b (a + b - 2 * e)) (hEc : qAdm r (a + b - 2 * e) c (a + b - 2 * e + c - 2 * d))
+    (hbcF : qAdm r b c (b + c - 2 * f)) (haFD : qAdm r a (b + c - 2 * f) (a + b - 2 * e + c - 2 * d))
+    {T B : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hTc : EntryCont (s + (a + b + c) + t) 0 T θ₀) (hBc : EntryCont 0 (s + (a + b - 2 * e + c - 2 * d) + t) B θ₀) :
+    closedVal (T θ₀ * sh s (sh a (Vop (qE θ₀) b c f * Wop (qE θ₀) b c f) * UL (qE θ₀) a b c e d) * B θ₀) =
+      (klCoef (qE θ₀) c b a f ((a + (b + c - 2 * f) - (a + b - 2 * e + c - 2 * d)) / 2) e d *
+        kapRec (qE θ₀) b c f) *
+        closedVal (T θ₀ * sh s (UR (qE θ₀) a b c f ((a + (b + c - 2 * f) - (a + b - 2 * e + c - 2 * d)) / 2)) *
+          B θ₀) := by
+  obtain ⟨hab1, hab2⟩ := hab
+  obtain ⟨hEc1, hEc2⟩ := hEc
+  obtain ⟨hbc1, hbc2⟩ := hbcF
+  obtain ⟨haF1, haF2⟩ := haFD
+  unfold Lightlike.Pentagon.Tri at hab1 hEc1 hbc1 haF1
+  set E := a + b - 2 * e with hE
+  set D := E + c - 2 * d with hD
+  set F := b + c - 2 * f with hF
+  set h := (a + F - D) / 2 with hh
+  clear_value h F D E
+  have hea : e ≤ a := he.trans (min_le_left _ _)
+  have heb : e ≤ b := he.trans (min_le_right _ _)
+  have hdc : d ≤ c := hdm.trans (min_le_right _ _)
+  have hdA : d ≤ a + b - 2 * e := by have := hdm.trans (min_le_left _ _); omega
+  have hfb : f ≤ b := hf.trans (min_le_left _ _)
+  have hfc : f ≤ c := hf.trans (min_le_right _ _)
+  have hha : h ≤ a := by omega
+  have hhF : h ≤ b + c - 2 * f := by omega
+  have hDh : a + F - 2 * h = D := by omega
+  have hL : r - 2 + 1 ≤ r - 1 := by omega
+  have hd0 : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  -- continuity of the two sides and of the coefficient
+  have hUL := (entryCont_UL (m := D + t) (N := r - 1) θ₀ hea heb hdc hdA (by omega) (by omega) (by omega) (by omega)
+    (by omega) (by omega) hd0).cast (show D + t + 2 * d + 2 * e = a + b + c + t by omega)
+  have hW := entryCont_sh_Wop (p := a) (x := b) (y := c) (f := f) (m := a + b + c + t - 2 * f) (N := r - 1) θ₀ hfb hfc
+    (by omega) (by omega) (by omega) (by omega) hd0
+  have hV := entryCont_sh_Vop (p := a) (x := b) (y := c) (f := f) (m := a + b + c + t - 2 * f) (N := r - 1) θ₀ hfb hfc
+    (by omega) (by omega) (by omega) (by omega) hd0
+  have hW' := hW.cast (show a + b + c + t - 2 * f = a + b + c + t - 2 * f from rfl)
+  have hVW : EntryCont (a + b + c + t) (a + b + c + t)
+      (fun θ => sh a (Vop (qE θ) b c f * Wop (qE θ) b c f : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+    have e1 : a + b + c + t - 2 * f + 2 * f = a + b + c + t := by omega
+    have := (hV.cast e1).mul (by rw [e1] at hW; exact hW)
+    exact this.congr fun θ => by rw [sh_mul]
+  have hX : EntryCont (D + t) (a + b + c + t) (fun θ => sh a (Vop (qE θ) b c f * Wop (qE θ) b c f) *
+      UL (qE θ) a b c e d) θ₀ := hVW.mul hUL
+  have hY := (entryCont_UR (m := D + t) (N := r - 1) θ₀ hfb hfc hha hhF (by omega) (by omega) (by omega) (by omega)
+    (by omega) (by omega) hd0).cast (show D + t + 2 * h + 2 * f = a + b + c + t by omega)
+  have hFc : c + b - 2 * f = F := by omega
+  have hDc : F + a - 2 * h = D := by omega
+  have hEb : b + a - 2 * e = E := by omega
+  have h1 : qAdm r c b (c + b - 2 * f) := by rw [hFc]; exact qAdm_swap12 ⟨hbc1, hbc2⟩
+  have h2 : qAdm r (c + b - 2 * f) a (c + b - 2 * f + a - 2 * h) := by
+    rw [hFc, hDc]; exact qAdm_swap12 ⟨haF1, haF2⟩
+  have h3 : qAdm r b a (b + a - 2 * e) := by rw [hEb]; exact qAdm_swap12 ⟨hab1, hab2⟩
+  have h4 : qAdm r c (b + a - 2 * e) (c + b - 2 * f + a - 2 * h) := by
+    rw [hFc, hDc, hEb]; exact qAdm_swap12 ⟨hEc1, hEc2⟩
+  have hcont : ContinuousAt (fun θ => klCoef (qE θ) c b a f h e d * kapRec (qE θ) b c f) θ₀ :=
+    (continuousAt_klCoef_root hθ₀ hr h1 h2 h3 h4).mul (continuousAt_kapRec θ₀ f b c (fun j hj => hd0 j (by omega)))
+  have hev : ∀ᶠ θ in nhdsWithin θ₀ {θ₀}ᶜ,
+      (sh a (Vop (qE θ) b c f * Wop (qE θ) b c f) * UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ)) =
+        (klCoef (qE θ) c b a f h e d * kapRec (qE θ) b c f) • UR (qE θ) a b c f h := by
+    clear hab1 hab2 hEc1 hEc2 hbc1 hbc2 haF1 haF2 h1 h2 h3 h4 hdm he hf hFc hDc hEb hcont hX hY hUL hVW hV hW hW' hTc hBc
+    filter_upwards [eventually_generic θ₀ (2 * (a + b + c) + 8)] with θ hθ
+    obtain ⟨hdg, hq2g, hδg⟩ := hθ
+    rw [sh_VW_mul_UL (qE θ) hδg hb hc (fun j hj => hdg j (by omega)) (fun j h1 h2 => hq2g j h1 (by omega))
+      hea heb hdc hdA hfb hfc]
+    have hhm : h < min (c + b - 2 * f) a + 1 := Nat.lt_succ_of_le (le_min (by omega) hha)
+    rw [sum_eq_single ⟨h, hhm⟩]
+    · rw [Fc_eq_klCoef_of Fc_eq_klCoef (qE θ) hδg (by omega) (fun j hj => hdg j (by omega))
+        (fun n h1 h2 => hq2g n h1 (by omega)) hfc hfb heb hea hha (by omega) hdc (by omega)]
+    · intro h' _ hne
+      by_cases hF0 : Fc (qE θ) c b a f h' e d = 0
+      · rw [hF0, zero_mul, zero_smul]
+      · exfalso
+        have := Fc_total (qE θ) hδg c b a f h' e d (by omega) (fun j hj => hdg j (by omega)) heb hea hdc (by omega) hF0
+        have hlt := h'.isLt
+        refine hne (Fin.ext ?_)
+        show h'.val = h
+        rw [hh, hF, hD, hE]
+        exact fmove_channel_eq hea heb hfb hfc hdc hdA (by have := min_le_right (c + b - 2 * f) a; omega)
+          (by have := min_le_left (c + b - 2 * f) a; omega) this
+    · intro hn; exact absurd (mem_univ _) hn
+  exact closedVal_slot_root_of_eventually (nT := a + b + c) (nB := D)
+    (X := fun θ => (sh a (Vop (qE θ) b c f * Wop (qE θ) b c f) * UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ)))
+    (Y := fun θ => (UR (qE θ) a b c f h : Module.End ℂ (ModelSpace ℂ)))
+    (c := fun θ => klCoef (qE θ) c b a f h e d * kapRec (qE θ) b c f) hTc hBc hX hY hcont hev
 
 end Lightlike.TV
