@@ -2008,13 +2008,11 @@ milestones:
       - id: t1
         kind: trust
         text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
-        decls: []
-        hint: "On main: Lightlike.FieldTheory.formalIntegral_quartic_two (LL-0319), vacuum_graphs_two and sum_inv_aut_two (LL-0320)"
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two]
       - id: t2
         kind: trust
         text: "A wrong symmetry factor is shown to fail"
-        decls: []
-        hint: "On main only as an anonymous example (FieldTheory/ZeroDim/FormalIntegral.lean, the sunset with 1/24 instead of 1/48); it needs a named theorem to be ticked"
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset]
       - id: r1
         kind: review
         text: "The expansion and the symmetry factors match Borinsky, arXiv:1807.02046, Proposition 2.3.1 and Corollary 2.3.1"
