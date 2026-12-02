@@ -2594,7 +2594,7 @@ milestones:
       - id: m2
         kind: main
         text: "Poincaré–Bendixson: a bounded forward orbit of a C¹ planar system whose ω-limit set contains no equilibrium approaches a periodic orbit"
-        decls: []
+        decls: [Lightlike.PlanarDynamics.poincare_bendixson]
         hint: "Absent in Mathlib, Physlib and Tau Ceti; lean-lang.org/eval lists it as a problem statement only"
       - id: t1
         kind: trust
