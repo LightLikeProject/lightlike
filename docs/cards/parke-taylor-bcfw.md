@@ -13,8 +13,13 @@ Abstract: "Recently, by using the known structure of one-loop scattering amplitu
 recursion relation for tree-level scattering amplitudes has been deduced. Here, we give a short and direct proof of
 this recursion relation based on properties of tree-level amplitudes only." §1: "We conclude this paper by using the
 BCF recursion relations to show that MHV tree diagrams give the same Yang-Mills tree amplitudes as Feynman diagrams."
-The Parke–Taylor formula as a consequence of the recursion with three-point seeds is in the BCF paper they prove
-(Britto–Cachazo–Feng, hep-th/0412308, not read; PROXY).
+The Parke–Taylor formula as a consequence of the recursion is in the BCF paper they prove (Britto–Cachazo–Feng,
+arXiv:hep-th/0412308, §3.1, read on 2 Dec): "We show here that the Parke-Taylor formula for MHV amplitudes (1.1) satisfies
+the recursion relations. Consider the amplitude A(1⁻, 2⁺, …, (j − 1)⁺, j⁻, (j + 1)⁺, …, (n − 1)⁺, n⁺) and assume that
+(1.1) is valid for all MHV amplitudes" with fewer gluons. That is an induction on n with the recursion (1.3) as the step,
+the structure of the Lean proof (`trueAmp_eq_ptN`, by induction within a class closed under the reductions). BCF's
+recursion is for the amplitude itself and assumes the large-z behaviour that BCFW prove. The Lean statement is for the
+colour-ordered Feynman-rule amplitude, with the falloff proved (LL-0394, LL-0329), on the kinematics of the closed class.
 
 ## 2. The Lean statement on `main`, verbatim
 
