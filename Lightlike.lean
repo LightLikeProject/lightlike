@@ -2538,6 +2538,7 @@ import Lightlike.TuraevViro.LadderCoefRoot
 import Lightlike.TuraevViro.LadderCoefTL
 import Lightlike.TuraevViro.CraneYetterNet15jClosedForm
 import Lightlike.TuraevViro.CraneYetterNet15jZeroColour
+import Lightlike.TuraevViro.MidBandZeroLeg
 import Lightlike.TuraevViro.HexagonRoot
 import Lightlike.TuraevViro.FusionRoot
 import Lightlike.TuraevViro.ModelContinuity
