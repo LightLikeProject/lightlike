@@ -4174,7 +4174,7 @@
   title: "Wigner's classification of irreducible, strongly continuous, unitary, positive-energy representations of the Poincaré group, stated as a precise proposition with a non-vacuity check"
   area: Lorentz
   file: Lightlike/Lorentz/PoincareIrreps/ClassificationStatement.lean
-  decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified]
+  decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified, Lightlike.Lorentz.Poincare.trivialRep_admissible]
   status: stated
   tier: established
   source:
@@ -4265,7 +4265,7 @@
   title: "The vacuum graphs of the quartic model with two vertices are exactly the figure-eights, the dumbbell and the melon graph, with automorphism groups of orders 128, 16 and 48, and the sum of the inverse orders is 35/384"
   area: FieldTheory
   file: Lightlike/FieldTheory/ZeroDim/Graphs.lean
-  decls: [Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.vacuum_graphs_two]
+  decls: [Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.card_stabilizer_figEights, Lightlike.FieldTheory.card_stabilizer_dumbbell, Lightlike.FieldTheory.card_stabilizer_melon]
   status: proven
   tier: established
   source:
@@ -5433,7 +5433,7 @@
   title: The curvature of a connection defined with extensions of tangent vectors does not depend on the extensions, and in a chart it is an expression in the Christoffel tensor and its derivative
   area: Spacetime
   file: Lightlike/Spacetime/ChartCurvature.lean
-  decls: [Lightlike.curvatureAt_apply_proved]
+  decls: [Lightlike.curvatureAt_apply_proved, Lightlike.curvature_hat]
   status: proven
   tier: established
   source:
@@ -6176,7 +6176,7 @@
   title: Group averaging P = ∫ ρ(g) dg over SU(2) on the tensor product of spin representations is an orthogonal projection onto the invariant subspace, and the coherent intertwiner P(⊗ |J_a/2, g_a⟩) is invariant
   area: Spin4
   file: Lightlike/Spin4/CoherentIntertwiner.lean
-  decls: [Lightlike.Spin4.avgP_mul_avgP, Lightlike.Spin4.cohInt_isInvariantN]
+  decls: [Lightlike.Spin4.avgP_mul_avgP, Lightlike.Spin4.cohInt_isInvariantN, Lightlike.Spin4.avgP_conjTranspose, Lightlike.Spin4.avgP_mulVec_of_invariant, Lightlike.Spin4.isInvariantN_avgP_mulVec]
   status: proven
   tier: established
   source:
