@@ -30,6 +30,11 @@ every orbit with a transversal are all one point (a closed orbit) or strictly mo
 
 A linear centre (tr A = 0, det A > 0) has only periodic solutions and no limit cycle [7] {1}.
 
+A bounded forward orbit approaches its ω-limit set: the distance from it to the ω-limit set tends to 0 [8]. An orbit
+of speed at most M that passes close enough to a point of a transversal crosses the transversal within a bounded time
+close to that point, and in a bounded time window an orbit crosses a slightly smaller transversal only finitely
+often [9]. These are steps of the Poincaré–Bendixson theorem.
+
 The Poincaré–Bendixson theorem itself (a bounded forward orbit whose ω-limit set contains no equilibrium approaches
 a periodic orbit) and the limit cycle of the van der Pol oscillator are not yet formalized. [TODO]
 
@@ -50,6 +55,9 @@ a periodic orbit) and the limit cycle of the van der Pol oscillator are not yet 
    `PlanarDynamics.crossings_monotone_or_antitone`
 7. Lightlike/PlanarDynamics/LinearCentre.lean - `PlanarDynamics.IsCentre.periodic`,
    `PlanarDynamics.IsCentre.not_isLimitCycle`
+8. Lightlike/PlanarDynamics/OmegaApproach.lean - `PlanarDynamics.tendsto_infDist_omegaSet`
+9. Lightlike/PlanarDynamics/CrossingNear.lean - `PlanarDynamics.exists_crossing_near`,
+   `PlanarDynamics.finite_crossings`
 
 ## References
 

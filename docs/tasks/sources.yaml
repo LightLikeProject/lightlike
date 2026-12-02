@@ -1346,6 +1346,7 @@ milestones:
       - {ref: carroll-1997, location: "eq. (7.149)", check: "irreducible mass"}
       - {ref: carroll-1997, location: "eq. (7.152)", check: "irreducible"}
       - {ref: carroll-1997, location: "eq. (7.154)", check: "surface gravity"}
+      - {ref: carroll-1997, location: "eq. (7.142)", check: "Killing"}
   GE7:
     class: sourced
     refs:
@@ -2128,6 +2129,7 @@ milestones:
     class: sourced
     refs:
       - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Local Theory|10.1007/978-1-4613-0003-8_2"}
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
   DS3:
     class: sourced
     refs:

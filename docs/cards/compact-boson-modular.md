@@ -31,6 +31,24 @@ Ginsparg §7.6, eq. (7.37): "ϑ₃⁴ − ϑ₄⁴ − ϑ₂⁴ = 0".
 | r ↔ 1/2r, p_{L,R} = m/2r ± nr | "R ↔ 1/R in the stated units" | A choice of units: with R = √2 r, the duality is R ↔ 1/R. The statement fixes the units. |
 | ϑ₃⁴ − ϑ₄⁴ − ϑ₂⁴ = 0 | θ₃⁴ = θ₂⁴ + θ₄⁴ | Equal. In progress upstream: Mathlib #46565 (Jacobi's identity), #46546, #46550. |
 
+## 3a. Open-copy statement for m1 and t1 (Ginsparg), matches and differences
+
+- P. Ginsparg, *Applied conformal field theory*, arXiv:hep-th/9108028, §8.1, eq. (8.7), read on the rendered page (p. 112):
+  "Z_circ(r) = ∫ e^{−S} = (1/ηη̄) Σ_{n,m=−∞}^{∞} q^{½p_L²} q̄^{½p_R²}", with "p_{L,R} = p/2 ± w = m/2r ± nr", and the symmetry
+  "r ↔ 1/2r" used in §8.
+- Compared with the Lean in `Lightlike/HarmonicAnalysis/CompactBoson.lean` (the CF4 work, not yet on `main`):
+  `bosonTerm r τ (m, n) = exp(πi(τ p_L² − τ̄ p_R²))`, which is q^{p_L²/2} q̄^{p_R²/2} with q = e^{2πiτ}; `compactBosonZ` divides the
+  lattice sum by |η(τ)|², with Mathlib's `ModularForm.eta`; the sum is summable for r ≠ 0 and Im τ > 0 (`summable_bosonTerm`),
+  which in ℂ is absolute convergence; `compactBosonZ_add_one` (r ≠ 0) and `compactBosonZ_S` (r > 0, Im τ > 0) give the
+  invariance under τ ↦ τ + 1 and τ ↦ −1/τ, the second through Poisson summation (`bosonLattice_eq`), so not through a junk
+  value of the sum; `compactBosonZ_dual` is r ↔ 1/(2r).
+- Matches (8.7) term by term, in Ginsparg's units: the same p_{L,R}, the same prefactor 1/|η|², the same duality.
+- Differs from the milestone's wording only in units: the milestone says "R ↔ 1/R in the stated units"; Ginsparg's duality is
+  r ↔ 1/(2r), which is R ↔ 1/R for R = √2 r (α′ = 2), as the Lean module docstring states. Neither side is narrower.
+- The comparison with Di Francesco–Mathieu–Sénéchal (registered, and named by the review item) stays pending: the book has no
+  open copy, so its own units (its radius and its α′) are not compared. This section does not tick the review item.
+- m2 (Jacobi's identity, Ginsparg (7.37)) is not compared here.
+
 ## 4. Conjecture check
 
 Not a conjecture: both claims are published (Ginsparg (7.37) and (8.5)–(8.7), read).

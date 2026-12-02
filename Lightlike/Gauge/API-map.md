@@ -32,6 +32,8 @@ directions `X_{φ_b}` are independent and meet the slice tangent only in `0` [7]
 constraints are tangent to the constraint surface and `Ω`-orthogonal to its tangent directions [8]; and through every point of
 the surface near `x₀` there is a gauge orbit, by Frobenius for a family involutive only on an invariant set [9] {2}.
 
+Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r [11].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -52,6 +54,7 @@ the surface near `x₀` there is a gauge orbit, by Frobenius for a family involu
    `Gauge.gradForm_hamField_eq_zero`
 9. Lightlike/Gauge/Orbits/GaugeOrbits.lean - `Gauge.exists_gauge_orbit`
 10. Lightlike/Tests/Constraints.lean - `Gauge.circle_isSecondClass`, `Gauge.circle_wrong_count`
+11. Lightlike/Gauge/ConstraintCount.lean - `Gauge.finrank_reducedTangentSpace`, `Gauge.finrank_reducedTangentSpace_eq_reducedDim`, `Gauge.finrank_tangentSub`, `Gauge.finrank_radical`
 
 ## References
 
