@@ -2373,6 +2373,7 @@ import Lightlike.Canonical.SpinNetworkBasis.Complete
 import Lightlike.Canonical.SpinNetworkBasis.Expand
 import Lightlike.Canonical.SpinNetworkBasis.Gauge
 import Lightlike.Canonical.SpinNetworkBasis.GaugeSpan
+import Lightlike.Canonical.SpinNetworkBasis.Span
 import Lightlike.Canonical.SpinNetworkBasis.HilbertBasis
 import Lightlike.Canonical.SpinNetworkBasis.Maschke
 import Lightlike.Canonical.SpinNetworkBasis.Orthonormal
