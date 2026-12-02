@@ -1085,7 +1085,11 @@ import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
 import Lightlike.ODE.LocalFlow
 import Lightlike.ODE.Tests
+import Lightlike.ODE.StableManifold.Cutoff
 import Lightlike.ODE.StableManifold.Dichotomy
+import Lightlike.ODE.StableManifold.LPOperator
+import Lightlike.ODE.StableManifold.LPSolution
+import Lightlike.ODE.StableManifold.LyapunovPerron
 import Lightlike.ODE.StableManifold.SplitPoly
 import Lightlike.ODE.StableManifold.Splitting
 import Lightlike.ODE.TestsStability
