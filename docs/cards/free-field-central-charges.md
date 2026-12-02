@@ -40,7 +40,17 @@ standard values. They are not in the part of Ginsparg read; DMS's chapter is the
 - §5.3: "Each of these [free scalar fields] contributes c = 1", which is m1 for one boson.
 - Matches: the trust-check values (t1: −26 and 11, and the 26 and 10 cancellations) and m1's c = 1.
 - Differs: Tong gives the ghost systems only at the string-theory weights λ = 2 and λ = 3/2, not the general-λ formula of
-  m2. The general formula stays to be compared with DMS (pending).
+  m2.
+- **General λ (Nakayama):** Y. Nakayama, *Liouville field theory — a decade after the revolution*, arXiv:hep-th/0402009,
+  Appendix A.1, eqs. (A.7)–(A.10) (read).
+  - bc system: "Let us set the weight of b to be λ and that of c to be 1 − λ. Then the energy-momentum tensor is given by
+    T = (∂b)c − λ∂(bc), (A.7) … and the central charge is written as c = −3(2λ − 1)² + 1." That equals −2(6λ² − 6λ + 1),
+    m2's bc formula.
+  - βγ system: "If we set the weight of β to be λ − ½ and that of γ to be 3/2 − λ … The central charge becomes
+    c = 3(2λ − 2)² − 1." With μ := λ − ½ the weight of β, this is 3(2μ − 1)² − 1 = +2(6μ² − 6μ + 1), m2's βγ formula with
+    μ in the role of m2's λ.
+  - Nakayama notes that the βγ convention differs from Polchinski's.
+  - So m2 matches an open source for every λ. The comparison with DMS (registered) stays pending.
 
 ## 4. Conjecture check
 
