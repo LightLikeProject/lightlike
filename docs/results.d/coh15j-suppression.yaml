@@ -1,0 +1,11 @@
+- id: LL-XXXX-a
+  title: "The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/EPRL/Suppression15j.lean
+  decls: [Lightlike.Asymptotics.EPRL.coh15j_suppression, Lightlike.Asymptotics.EPRL.coh15j_smul_eq_integral, Lightlike.Asymptotics.EPRL.contDiff_gaugeF_chartMap]
+  status: proven
+  tier: frontier
+  source: pending
+  review: kernel-checked
+  note: "suppression_finite_max (LL-0118) applied to the gauge-fixed amplitude: its modulus is at most 1 for SU(2) boundary data (norm_cohAmp_le) and it is smooth in every chart (contDiff_gaugeF_chartMap), so only the finiteness and the noncriticality of the maxima are assumed. Comparison with the source at a cited location pending."
+  since: unreleased

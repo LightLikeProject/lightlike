@@ -419,16 +419,17 @@
 - id: LL-0031
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at level r
   area: TuraevViro
-  file: Lightlike/TuraevViro/TuraevViroMoves.lean
-  decls: [Lightlike.TV.turaevViro_move23, Lightlike.TV.turaevViro_move14, Lightlike.TV.turaevViro_move23_all, Lightlike.TV.turaevViro_move14_all]
-  status: proven
+  file: Lightlike/TuraevViro/TuraevViro.lean
+  decls: [Lightlike.TV.turaevViro_move23, Lightlike.TV.turaevViro_move14]
+  status: conditional
   tier: established
   source:
     refs:
       - {ref: turaev-1994, location: "Chapter: Chapter VII. Simplicial state sums on 3-manifolds|10.1515/9783110883275-008"}
       - {ref: turaev-1994, location: "Chapter: Chapter VI. 6j-symbols|10.1515/9783110883275-007"}
   review: kernel-checked
-  note: "Both moves leave the state sum unchanged at every level r ≥ 2 (turaevViro_move23_all, turaevViro_move14_all: the q-Biedenharn–Elliott identity is qBiedenharnElliott_all, LL-0592, and q-orthogonality is qOrthogonality_proved, LL-0075). The original statements take them as hypotheses: given the q-Biedenharn–Elliott identity and q-orthogonality at level r. q-orthogonality is now proved at every level (LL-0075): turaevViro_move14_of_BE and turaevViro_move23_of_BE in Lightlike/TuraevViro/TuraevViroMoves.lean state both moves with q-Biedenharn–Elliott as their only hypothesis. That identity is proved at r = 3 (LL-0032), and at r = 4 and r = 5 in the proof-task files Tasks/QU/T_QU1_P2.lean (Lightlike.TV.qBiedenharnElliott_four) and Tasks/QU/T_QU1_P4.lean (Lightlike.TV.qBiedenharnElliott_five), so the moves follow at r = 4 and 5 from turaevViro_move14_of_BE and turaevViro_move23_of_BE; it is now proved at every level r ≥ 2 (qBiedenharnElliott_all), so the unconditional statements turaevViro_move23_all and turaevViro_move14_all hold at every level r ≥ 2 (Lightlike/TuraevViro/TuraevViroMoves.lean); the statements of this entry keep their hypotheses and are the conditional forms they are built from."
+  hypotheses: [Lightlike.TV.qBiedenharnElliott, Lightlike.TV.qOrthogonality]
+  note: "Both moves leave the state sum unchanged, given the q-Biedenharn–Elliott identity and q-orthogonality at level r. q-orthogonality is now proved at every level (LL-0075): turaevViro_move14_of_BE and turaevViro_move23_of_BE in Lightlike/TuraevViro/TuraevViroMoves.lean state both moves with q-Biedenharn–Elliott as their only hypothesis. That identity is proved at r = 3 (LL-0032), and at r = 4 and r = 5 in the proof-task files Tasks/QU/T_QU1_P2.lean (Lightlike.TV.qBiedenharnElliott_four) and Tasks/QU/T_QU1_P4.lean (Lightlike.TV.qBiedenharnElliott_five), so the moves follow at r = 4 and 5 from turaevViro_move14_of_BE and turaevViro_move23_of_BE; it is now proved at every level r ≥ 2 (qBiedenharnElliott_all), so the unconditional statements turaevViro_move23_all and turaevViro_move14_all hold at every level r ≥ 2 (Lightlike/TuraevViro/TuraevViroMoves.lean); the statements of this entry keep their hypotheses and are the conditional forms they are built from."
   since: 0.1.0
 - id: LL-0032
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at r = 3
@@ -1569,8 +1570,8 @@
 - id: LL-0118
   title: The coherent 15j integral decays faster than every power of the spin scale when its finitely many maxima are noncritical
   area: Asymptotics
-  file: Lightlike/Asymptotics/EPRL/Suppression15j.lean
-  decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max, Lightlike.Asymptotics.EPRL.coh15j_suppression]
+  file: Lightlike/Asymptotics/EPRL/Suppression.lean
+  decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max]
   status: proven
   tier: frontier
   source:
