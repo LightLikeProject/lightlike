@@ -3346,6 +3346,7 @@ import Lightlike.Gauge.ChernSimons.BF
 import Lightlike.Gauge.ChernSimons.Density
 import Lightlike.Gauge.ChernSimons.Hedgehog
 import Lightlike.Gauge.ChernSimons.LargeGauge
+import Lightlike.Gauge.ChernSimons.LevelQuantization
 import Lightlike.Gauge.ChernSimons.TraceForms
 import Lightlike.Canonical.UniformHolonomyRefinement.Uniform
 import Lightlike.Cosmology.BianchiClassification.Bianchi
