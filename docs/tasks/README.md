@@ -231,9 +231,9 @@ Done-when texts and trust checks: [milestones.md](milestones.md#conformal-field-
 
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
-| [`T-CF1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF1%22) | Witt and Virasoro algebras; Verma modules; the Kac determinant | schottenloher-2008, ginsparg-1988 | M | intermediate |  |
+| [`T-CF1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF1%22) | Witt and Virasoro algebras; Verma modules; the Kac determinant | schottenloher-2008, ginsparg-1988, rosellen-2006 | M | intermediate |  |
 | [`T-CF2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF2%22) | Free fields and central charges: free boson, bc and βγ systems | dms-1997 | M | intermediate | CF1 |
-| [`T-CF4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF4%22) | Modular forms for partition functions: η and θ functions, the compact boson | dms-1997 | L | advanced | CF2 |
+| [`T-CF4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF4%22) | Modular forms for partition functions: η and θ functions, the compact boson | dms-1997, ginsparg-1988 | L | advanced | CF2 |
 | [`T-CF3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF3%22) | Vertex operator algebras: the Heisenberg and lattice VOAs | lepowsky-li-2004, frenkel-ben-zvi-2004 | L | advanced | CF1 |
 | [`T-CF5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF5%22) | Cardy's formula from modular invariance, with the Tauberian error control of Mukhametzhanov–Zhiboedov (2019) | mukhametzhanov-zhiboedov-2019 | L | advanced | CF4 |
 
@@ -243,7 +243,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#dynamical-system
 
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
-| [`T-DS1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-DS1%22) | Linearized stability of an equilibrium of `ẋ = f(x)` with `f` of class `C¹` on a finite-dimensional real space | perko-2001 | L | advanced |  |
+| [`T-DS1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-DS1%22) | Linearized stability of an equilibrium of `ẋ = f(x)` with `f` of class `C¹` on a finite-dimensional real space | perko-2001, teschl-2012, berglund-2001 | L | advanced |  |
 | [`T-DS3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-DS3%22) | The Hartman–Grobman theorem and the stable manifold theorem at a hyperbolic equilibrium | hartman-1964 | R | research-level | DS1 |
 | [`T-DS2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-DS2%22) | Planar systems: classification of hyperbolic equilibria and the Poincaré–Bendixson theorem | perko-2001 | L | advanced | DS1 |
 
@@ -303,9 +303,9 @@ Done-when texts and trust checks: [milestones.md](milestones.md#perturbative-qft
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
 | [`T-FT5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT5%22) | BRST and BV formalism in finite dimensions | henneaux-teitelboim-1992 | M | intermediate |  |
-| [`T-FT4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT4%22) | The renormalization group for finitely many couplings: flows, fixed points, linearization, critical exponents | delamotte-2007 | M | intermediate | FT1 |
-| [`T-FT2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT2%22) | Renormalization of graphs: BPHZ forests, the Connes–Kreimer Hopf algebra (1998–2000), Birkhoff decomposition | connes-kreimer-2000, kreimer-1998 | L | advanced | FT1 |
-| [`T-FT6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT6%22) | The Legendre–Fenchel transform and the one-particle-irreducible effective action | delamotte-2007 | M | intermediate | FT1 |
+| [`T-FT4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT4%22) | The renormalization group for finitely many couplings: flows, fixed points, linearization, critical exponents | delamotte-2007, hohenberg-krekhov-2015, levy-2026 | M | intermediate | FT1 |
+| [`T-FT2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT2%22) | Renormalization of graphs: BPHZ forests, the Connes–Kreimer Hopf algebra (1998–2000), Birkhoff decomposition | connes-kreimer-2000, kreimer-1998, connes-kreimer-1998 | L | advanced | FT1 |
+| [`T-FT6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT6%22) | The Legendre–Fenchel transform and the one-particle-irreducible effective action | clason-2017, delamotte-2007 | M | intermediate | FT1 |
 | [`T-FT1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT1%22) | Gaussian integrals, Wick's theorem, Feynman graphs; zero-dimensional QFT as formal power series | borinsky-2018 | M | intermediate |  |
 | [`T-FT3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-FT3%22) | Dimensional regularization at one loop | weinzierl-2006 | M | intermediate |  |
 
