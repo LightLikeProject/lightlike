@@ -2795,7 +2795,7 @@ milestones:
       - id: t1
         kind: trust
         text: "The coproduct and the antipode of the rooted trees with at most three vertices are computed and match the published values"
-        decls: []
+        decls: [Lightlike.FieldTheory.RootedTrees.comul_t₁, Lightlike.FieldTheory.RootedTrees.comul_t₂, Lightlike.FieldTheory.RootedTrees.comul_t₃₁, Lightlike.FieldTheory.RootedTrees.comul_t₃₂, Lightlike.FieldTheory.RootedTrees.comul_delta_three, Lightlike.FieldTheory.RootedTrees.antipode_t₁, Lightlike.FieldTheory.RootedTrees.antipode_t₂, Lightlike.FieldTheory.RootedTrees.antipode_t₃₁, Lightlike.FieldTheory.RootedTrees.antipode_t₃₂]
       - id: t2
         kind: trust
         text: "A coproduct that is not coassociative is shown to fail the Hopf axioms"
