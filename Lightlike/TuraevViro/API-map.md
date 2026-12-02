@@ -132,6 +132,10 @@ subdivision [83] [84]. Computed on the complex the move is performed on, the two
 state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4 invariant, over the colours
 {0, 1, 2}, is not evaluated.
 
+At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
+colours F of the blocks b, c with both new triads within the level of the F-move coefficient
+Δ_F Tet / (θ θ) times the tree vector bracketed as a (b c) [89]; channels whose triad with a leaves the level vanish.
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -248,7 +252,7 @@ state sum itself, at the right q, is 2 on both sides [86] [87] [88]. The level-4
     `TV.cy3_locJ_of_parity`
 87. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
 88. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
-92. Lightlike/TuraevViro/NetFMove.lean - `TV.closedVal_slot_fmove`, `TV.Fcoef`, `TV.klCoef_root_Fcoef`,
+89. Lightlike/TuraevViro/NetFMove.lean - `TV.closedVal_slot_fmove`, `TV.Fcoef`, `TV.klCoef_root_Fcoef`,
     `TV.closedVal_UL_complete_root`, `TV.closedVal_VW_UL_root`, `TV.closedVal_VW_UL_root_out`, `TV.UL_expand_UR`
 
 ## References
