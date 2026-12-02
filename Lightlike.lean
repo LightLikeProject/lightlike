@@ -566,6 +566,7 @@ import Lightlike.GR.BCFWFalloffSpinor
 import Lightlike.GR.ParkeTaylorBCFW
 import Lightlike.GR.ParkeTaylorAll
 import Lightlike.GR.ParkeTaylorRecFamily
+import Lightlike.GR.BCFWBadShift
 import Lightlike.GR.Polarization
 import Lightlike.GR.ColourOrderedFeynman
 import Lightlike.GR.FeynmanFactorization
