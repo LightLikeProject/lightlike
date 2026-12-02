@@ -3019,6 +3019,8 @@ import Lightlike.Gauge.Connection.SmallLoop
 import Lightlike.Gauge.Connection.SmallLoopUniform
 import Lightlike.Gauge.Connection.FlatParallelogram
 import Lightlike.Gauge.Connection.PathTransport
+import Lightlike.Gauge.Connection.FlatHomotopy
+import Lightlike.Gauge.Connection.FlatHolonomy
 import Lightlike.Gauge.Connection.Transport
 import Lightlike.Gauge.LieConnection.ChartCalculus
 import Lightlike.Gauge.LieConnection.ChartGauge

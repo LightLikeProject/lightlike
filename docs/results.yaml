@@ -8911,3 +8911,42 @@
   review: kernel-checked
   note: "Computed exactly over the dual numbers ℚ[ε] (ε the coupling, ε² = 0) from W = J²/2 − ε(J⁴ + 6J² + 3)/24, the first order of log ∫ exp(−x²/2 − g x⁴/4! + Jx) normalised, through the formal Legendre transform. Cross-check with the graph series: the coefficients 1/24 (J⁴), 1/4 (J², the tadpole) and 1/8 (the vacuum figure-eight) are the connected graphs with one quartic vertex over |Aut|; the vacuum value 1/8 equals the one-vertex case of sum_inv_aut_connected by inspection, and the two leg counts are not linked to FT1's count. Comparison with the source at a cited location pending."
   since: unreleased
+- id: LL-0697
+  title: "A flat connection has trivial holonomy on contractible loops: on an open set D where the curvature of a C² connection vanishes, the parallel transport along every piecewise C¹ loop that is null-homotopic in D is 1; a connection flat everywhere has trivial holonomy on every piecewise C¹ loop"
+  area: Gauge
+  file: Lightlike/Gauge/Connection/FlatHolonomy.lean
+  decls: [Lightlike.Gauge.holonomy_eq_one_of_flat_nullHomotopic, Lightlike.Gauge.holonomy_eq_one_of_flat]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "GC1 t2. For A : E → (E →L[ℝ] 𝔄) of class C² on a normed space E with values in a complete normed algebra with ‖1‖ = 1, flat on an open D (curvature A x η ξ = 0 for x ∈ D), and γ piecewise C¹ on [0, 1] (PiecewiseC1: C¹ on each piece of a finite partition), with a continuous homotopy H : C(I × I, D) from γ to the constant loop with fixed ends, every transport U along γ (IsPathTransport: U 0 = 1, U continuous, U' = -A(γ t)(γ' t) U with right derivatives) has U 1 = 1. The homotopy is only continuous. The proof cuts the homotopy into cells inside flat convex balls, where the transport is path independent on triangles (transport_triangle_convex), and compares the transport along γ with its chord polygons (chord_step, O(h²) per step); flatness is used through the small-loop estimate uniform on compact sets (squareHolonomy_eq_unif). The connection is C² on all of E, the setting of a trivial bundle over the whole space; flatness and contractibility are only asked on D. The module docstrings follow Svetlichny, Preparation for Gauge Theory, arXiv:math-ph/9902027, p. 40 (curvature zero iff transport along homotopic paths agrees, stated there without proof; this is its 'if' direction for null-homotopic loops). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0698
+  title: A flat connection has trivial holonomy around every parallelogram
+  area: Gauge
+  file: Lightlike/Gauge/Connection/FlatParallelogram.lean
+  decls: [Lightlike.Gauge.holonomy_parallelogram_flat]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "If the curvature of a C² connection vanishes on the parallelogram x + sξ + tη (s, t ∈ [0, 1]), any transports along its four sides compose to 1, for any side lengths. The parallelogram is cut into N² cells, the corners of lattice paths are exchanged one cell at a time (grid_exchange), each exchange costs O(N⁻³) by the small-loop estimate uniform on compact sets (squareHolonomy_eq_unif), so the two halves of the boundary differ by O(N⁻¹). A step toward GC1 t2 (LL-0697). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
+- id: LL-0699
+  title: A flat connection is path independent on triangles in a convex set where its curvature vanishes
+  area: Gauge
+  file: Lightlike/Gauge/Connection/FlatParallelogram.lean
+  decls: [Lightlike.Gauge.transport_triangle_convex, Lightlike.Gauge.transport_triangle_flat]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hamilton-2017, location: "Chapter: Chapter 5 Connections and Curvature|10.1007/978-3-319-68439-0_5"}
+  review: kernel-checked
+  note: "For a, b, c in a convex set D on which the curvature of a C² connection vanishes, the transport along a → b followed by b → c is the transport along a → c (transport_triangle_convex); transport_triangle_flat asks flatness only on the triangle x + sξ + tη, 0 ≤ t ≤ s ≤ 1. The two sides are compared through the diagonal staircase of the grid (staircase_exchange) and the staircase against the diagonal at O(ε²) per step (two_steps_diag). A step toward GC1 t2 (LL-0697). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
+  since: unreleased
