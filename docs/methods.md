@@ -936,6 +936,24 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `Canonical.spinConn`, `Canonical.holstDensity`, `Canonical.palatiniDensity`
 - **Used in:** 2 files in 1 area, 0 outside Canonical; e.g. `Canonical/SpinVariation.lean`, `Canonical/AshtekarSymplectic.lean`
 
+### Jacobi's complementary-minor identity by a case split over increasing index pairs
+
+- **Area:** Canonical
+- **Does:** For every 4×4 real matrix, the ε-contracted 2×2 minors `Σ ε_IJKL ε_αβγδ A_Kγ A_Lδ` times `det A` are twice the 2×2 minors of the adjugate, and for invertible `A` twice `det A` times the 2×2 minors of `A⁻¹`.
+- **Files:** `Canonical/DegenerateTetrad.lean`
+- **Key declarations:** `Canonical.epsMinor`, `Canonical.epsMinor_mul_det`, `Canonical.epsMinor_eq`, `Canonical.epsMinor_swap12`, `Canonical.epsMinor_swap34`
+- **Used in:** 0 files in 0 areas, 0 outside Canonical
+- **Notes:** The proof shows antisymmetry in each index pair, proves the 36 cases `I < J`, `α < β` by `fin_cases`, the adjugate as `adjugate_fin_succ_eq_det_submatrix` with `det_succ_row_zero`, and `ring`, and extends to all indices by `lt_trichotomy`. The case lemma `epsMinor_mul_det_of_lt` takes about 70 s and needs between 1000000 and 2000000 heartbeats (measured; set to 4000000). Splitting the two ε sums first (`epsMinor_split`) keeps the expansion small; a variant through `det_fin_three` was slower. The same pattern fits other fixed-size determinant identities that have no Mathlib lemma.
+
+### Polynomial Palatini density and the bridge to the inverse-tetrad form
+
+- **Area:** Canonical
+- **Does:** The first-order Palatini density `¼ ε_IJKL ε^{αβγδ} e^K_γ e^L_δ F_αβ^{IJ}`, a polynomial of degree two in the tetrad and defined for every tetrad, equal to `palatiniDensity` wherever `det e ≠ 0`; the degenerate tetrad `e = 0` is a critical point of it for any smooth connection.
+- **Files:** `Canonical/DegenerateTetrad.lean`
+- **Key declarations:** `Canonical.palatiniPoly`, `Canonical.palatiniPolyAt`, `Canonical.palatiniPoly_eq`, `Canonical.palatiniPoly_critical_zero`, `Canonical.zero_tetrad_palatini`
+- **Used in:** 0 files in 0 areas, 0 outside Canonical
+- **Notes:** Use it where the inverse tetrad would give a Lean junk value (degenerate or vanishing tetrads). The criticality proof is reusable for any density that is a polynomial in `t` along the variation: the integral over a compact `T` is `t² (a + t b + t² c)` once each coefficient is continuous on `T` (`ContinuousOn.integrableOn_compact`), and its derivative at `0` is `0`.
+
 ### Projective limits of measures
 
 - **Area:** Canonical
