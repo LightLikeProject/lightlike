@@ -132,6 +132,13 @@ subdivision [81] [82]. Computed on the complex the move is performed on, the two
 state sum itself, at the right q, is 2 on both sides [84] [85] [86]. The level-4 invariant, over the colours
 {0, 1, 2}, is not evaluated.
 
+At r = 3 the weight of a colouring by {0, 1} with the theta parities is a power of i [88]. The edge move of an edge
+adds 1 to the colours of the triangles through it. On a 4-simplex through the edge it changes the vertex phase by a sum
+of terms of its three tetrahedra through the edge, each reading only the tetrahedron [87]. The two terms of a tetrahedron
+and the change of its own factor add up to 2 [87]. So on a complex with an orientation in which every tetrahedron lies
+in two 4-simplices, the edge move keeps the weight whenever the numbers of triangles and of tetrahedra through the edge
+have an even sum, as for every edge whose link is a triangulated 2-sphere [88].
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -246,6 +253,9 @@ state sum itself, at the right q, is 2 on both sides [84] [85] [86]. The level-4
     `TV.cy3_locJ_of_parity`
 85. Lightlike/TuraevViro/CraneYetterSubThreeSum.lean - `TV.craneYetter_three_sub7`
 86. Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean - `TV.craneYetter_three_bd7`, `TV.craneYetter_three_move15`
+87. Lightlike/TuraevViro/CraneYetterGaugeLocal.lean - `TV.vph3`, `TV.tph3`, `TV.kK`, `TV.vph3_gauge`, `TV.kK_pair`
+88. Lightlike/TuraevViro/CraneYetterGaugeThree.lean - `TV.gaugeCol`, `TV.cyPhase3`, `TV.craneYetterWeight_three_eq_phase`,
+    `TV.vph3_gaugeCol`, `TV.cyPhase3_gaugeCol`, `TV.craneYetterWeight_three_gaugeCol`
 
 ## References
 
