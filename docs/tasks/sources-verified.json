@@ -5205,6 +5205,18 @@
     "snippet": "Theorem 6.10 (Exponential stability via linearization). Suppose f ∈ C 1 has a fixed point x0 and suppose that all eigenvalues of the Jacobian matrix at x0 have neg",
     "why": null,
     "page": 199
+   },
+   "Theorem 9.4, p. 259": {
+    "verified": true,
+    "snippet": "Theorem 9.4 (Stable manifold). Suppose f ∈ C k , k ≥ 1, has a fixed point x0 with corresponding Jacobian matrix A. Then, there is a neighborhood U (x0 ) = x0 + U a",
+    "why": null,
+    "page": 259
+   },
+   "Theorem 9.5, p. 259": {
+    "verified": true,
+    "snippet": "Theorem 9.5. Suppose f ∈ C k , k ≥ 1, has a hyperbolic fixed point x0 . Then there is a neighborhood U (x0 ) such that γ± (x) ⊂ U (x0 ) if and only if x ∈ M ± (x0",
+    "why": null,
+    "page": 259
    }
   },
   "citations": null,
