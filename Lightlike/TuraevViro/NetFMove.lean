@@ -1,5 +1,8 @@
 import Lightlike.TemperleyLieb.MirrorTree
 import Lightlike.TemperleyLieb.RecouplingKL
+import Lightlike.TuraevViro.WordContinuity
+import Lightlike.TuraevViro.FusionRootLimit
+import Lightlike.TuraevViro.MidBandRoot
 
 /-!
 # The F-move in a slot of a closed word
@@ -99,5 +102,33 @@ theorem shW_mul_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d f :
         (lamRec_ne q b c f g hfb hfc hgb hgc (Ne.symm hne) (fun j h1 h2 => hq2 j h1 (by omega))),
       sh_zero, zero_mul, smul_zero]
   · intro h; exact absurd (mem_univ _) h
+
+/-! ### Continuity at the root -/
+
+/-- **Equal near a point, continuous at it**: equal at it. -/
+lemma eq_of_eventually_ne {f g : ℝ → ℂ} {θ₀ : ℝ} (hf : ContinuousAt f θ₀) (hg : ContinuousAt g θ₀)
+    (h : ∀ᶠ θ in nhdsWithin θ₀ {θ₀}ᶜ, f θ = g θ) : f θ₀ = g θ₀ :=
+  tendsto_nhds_unique (hf.tendsto.mono_left nhdsWithin_le_nhds)
+    ((hg.tendsto.mono_left nhdsWithin_le_nhds).congr' (h.mono fun _ hθ => hθ.symm))
+
+/-- **The first-bracketing tree vector** has continuous entries, from the window `m` of the total to `m + 2(e + d)`. -/
+lemma entryCont_UL {a b c e d m N : ℕ} (θ₀ : ℝ) (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c) (hdA : d ≤ a + b - 2 * e)
+    (hm : a + b - 2 * e + c - 2 * d ≤ m) (ha : a ≤ N) (hb : b ≤ N) (hc : c ≤ N) (hE : a + b - 2 * e ≤ N)
+    (hD : a + b - 2 * e + c - 2 * d ≤ N) (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) :
+    EntryCont m (m + 2 * d + 2 * e) (fun θ => (UL (qE θ) a b c e d : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  have h2 := entryCont_sh_Vop (p := 0) (x := a + b - 2 * e) (y := c) (f := d) (m := m) θ₀ hdA hdc (by omega) hE hc hD hd
+  have h1 := entryCont_sh_Vop (p := 0) (x := a) (y := b) (f := e) (m := m + 2 * d) θ₀ hea heb (by omega) ha hb hE hd
+  refine (h1.mul h2).congr fun θ => ?_
+  simp only [sh_zero_left, UL]
+
+/-- **The second-bracketing tree vector** has continuous entries, from the window `m` of the total to `m + 2(h + f)`. -/
+lemma entryCont_UR {a b c f h m N : ℕ} (θ₀ : ℝ) (hfb : f ≤ b) (hfc : f ≤ c) (hha : h ≤ a)
+    (hhF : h ≤ b + c - 2 * f) (hm : a + (b + c - 2 * f) - 2 * h ≤ m) (ha : a ≤ N) (hb : b ≤ N) (hc : c ≤ N)
+    (hF : b + c - 2 * f ≤ N) (hD : a + (b + c - 2 * f) - 2 * h ≤ N) (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) :
+    EntryCont m (m + 2 * h + 2 * f) (fun θ => (UR (qE θ) a b c f h : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  have h2 := entryCont_sh_Vop (p := 0) (x := a) (y := b + c - 2 * f) (f := h) (m := m) θ₀ hha hhF (by omega) ha hF hD hd
+  have h1 := entryCont_sh_Vop (p := a) (x := b) (y := c) (f := f) (m := m + 2 * h) θ₀ hfb hfc (by omega) hb hc hF hd
+  refine (h1.mul h2).congr fun θ => ?_
+  simp only [sh_zero_left, UR]
 
 end Lightlike.TV
