@@ -2475,6 +2475,7 @@ import Lightlike.TuraevViro.FMatrix
 import Lightlike.TuraevViro.FMatrixAll
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.CraneYetter
+import Lightlike.TuraevViro.CraneYetterVertexZero
 import Lightlike.TuraevViro.CraneYetterRootFour
 import Lightlike.TuraevViro.CraneYetterVertexFour
 import Lightlike.TuraevViro.CraneYetterVertexFourModel
