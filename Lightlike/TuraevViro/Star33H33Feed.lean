@@ -175,20 +175,21 @@ lemma star33_relevant_iff : ∀ F : Finset (Fin 6),
   decide
 
 /-- **The 3-3 local identity around `012` from the identity of the glued sums.** On a complex on `Fin 6` with the 3-3
-move of core `012`, oriented by `o33 1` on the stars before and after the move, the local sums agree for every outer
-colouring if the sums of glued hosts after (`star33Sum_after`) and before (`star33Sum_before_one`, conjugated) agree
+move of core `012`, oriented by `o33 1` on the star before and by `o33 (-1)` on the star after the move, the local sums
+agree for every outer colouring if the sums of glued hosts after (`star33Sum_after`) and before (`star33Sum_before`)
+agree
 for every colouring within the level. No bound is needed on the outer colouring: on the faces the local sums read it is
 within the level or both local sums vanish. -/
 theorem star33_h33_of_glued' (r : ℕ) {K : Complex4 (Fin 6)} {τ : Finset (Fin 6)} (hτ : τ = {3, 4, 5})
     (h : IsMove K {0, 1, 2} τ)
     {o o' : Finset (Fin 6) → ℤ} (ho : ∀ v ∉ ({0, 1, 2} : Finset (Fin 6)), o (univ.erase v) = o33 1 (univ.erase v))
-    (ho' : ∀ v ∉ ({3, 4, 5} : Finset (Fin 6)), o' (univ.erase v) = o33 1 (univ.erase v))
+    (ho' : ∀ v ∉ ({3, 4, 5} : Finset (Fin 6)), o' (univ.erase v) = o33 (-1) (univ.erase v))
     (hG : ∀ c : Finset (Fin 6) → ℕ, (∀ F, c F ≤ r - 2) →
       ∑ x ∈ range (r - 1), ∑ w ∈ range (r - 1),
           (tlDelta r w : ℂ) * (cyTetWeight r (star33Col1 c x w) {2, 3, 4, 5} : ℂ) * star33GAfter r (star33Col1 c x w) =
-        (starRingEnd ℂ) (∑ x ∈ range (r - 1), ∑ w ∈ range (r - 1),
+        ∑ x ∈ range (r - 1), ∑ w ∈ range (r - 1),
           (tlDelta r w : ℂ) * (cyTetWeight r (star33ColB1 c x w) {0, 1, 2, 3} : ℂ) *
-            star33GBefore r (star33ColB1 c x w)))
+            star33GBefore r (star33ColB1 c x w))
     (c : Finset (Fin 6) → ℕ) :
     cyLocal r (move K h) τ {0, 1, 2} o' c = cyLocal r K {0, 1, 2} τ o c := by
   subst hτ
@@ -196,8 +197,8 @@ theorem star33_h33_of_glued' (r : ℕ) {K : Complex4 (Fin 6)} {τ : Finset (Fin 
       cyLocal r K {0, 1, 2} T o c = star33Sum r {0, 1, 2} 1 c := by
     intro T hT hk; subst hT; exact cyLocal_eq_star33Sum hk r 1 ho c
   have keyA : ∀ (T : Finset (Fin 6)) (hT : T = {3, 4, 5}ᶜ) (hm : IsMove (move K h) {3, 4, 5} T),
-      cyLocal r (move K h) {3, 4, 5} T o' c = star33Sum r {3, 4, 5} 1 c := by
-    intro T hT hm; subst hT; exact cyLocal_eq_star33Sum hm r 1 ho' c
+      cyLocal r (move K h) {3, 4, 5} T o' c = star33Sum r {3, 4, 5} (-1) c := by
+    intro T hT hm; subst hT; exact cyLocal_eq_star33Sum hm r (-1) ho' c
   rw [keyB _ compl_012.symm h, keyA _ compl_345.symm h.symm]
   by_cases hb : ∀ F, (#F = 3 ∨ #F = 4) → (∃ v ∉ ({0, 1, 2} : Finset (Fin 6)), F ⊆ univ.erase v) →
       F ∉ starCol ({0, 1, 2} : Finset (Fin 6)) {0, 1, 2}ᶜ → c F ≤ r - 2
@@ -208,14 +209,15 @@ theorem star33_h33_of_glued' (r : ℕ) {K : Complex4 (Fin 6)} {τ : Finset (Fin 
       · omega
     have hB : star33Sum r {0, 1, 2} 1 c = star33Sum r {0, 1, 2} 1 c' :=
       star33Sum_congr34 _ _ fun F h34 hv hn => by simp only [hc', if_pos (hb F h34 hv hn)]
-    have hA : star33Sum r {3, 4, 5} 1 c = star33Sum r {3, 4, 5} 1 c' :=
+    have hA : star33Sum r {3, 4, 5} (-1) c = star33Sum r {3, 4, 5} (-1) c' :=
       star33Sum_congr34 _ _ fun F h34 hv hn => by
         rcases star33_relevant_iff F with hiff | hn34
         · obtain ⟨hv', hn'⟩ := hiff.mpr ⟨hv, hn⟩
           simp only [hc', if_pos (hb F h34 hv' hn')]
         · exact absurd h34 hn34
-    rw [hA, hB, star33Sum_after r c' hc'le, star33Sum_before_one r c' hc'le]
-    exact hG c' hc'le
+    have hconj : star33Sum r {3, 4, 5} (-1) c' = (starRingEnd ℂ) (star33Sum r {3, 4, 5} 1 c') := by
+      rw [star33Sum_conj, Complex.conj_conj]
+    rw [hA, hB, hconj, star33Sum_after r c' hc'le, star33Sum_before_one r c' hc'le, hG c' hc'le]
   · push_neg at hb
     obtain ⟨F, h34, ⟨v, hv, hFv⟩, hn, hbig⟩ := hb
     rcases star33_relevant_iff F with hiff | hn34
@@ -227,13 +229,13 @@ theorem star33_h33_of_glued' (r : ℕ) {K : Complex4 (Fin 6)} {τ : Finset (Fin 
 {0, 1, 2}ᶜ` of `craneYetter_move_of_locals`. -/
 theorem star33_h33_of_glued (r : ℕ) {K : Complex4 (Fin 6)} (h : IsMove K {0, 1, 2} {0, 1, 2}ᶜ)
     {o o' : Finset (Fin 6) → ℤ} (ho : ∀ v ∉ ({0, 1, 2} : Finset (Fin 6)), o (univ.erase v) = o33 1 (univ.erase v))
-    (ho' : ∀ v ∉ ({3, 4, 5} : Finset (Fin 6)), o' (univ.erase v) = o33 1 (univ.erase v))
+    (ho' : ∀ v ∉ ({3, 4, 5} : Finset (Fin 6)), o' (univ.erase v) = o33 (-1) (univ.erase v))
     (hG : ∀ c : Finset (Fin 6) → ℕ, (∀ F, c F ≤ r - 2) →
       ∑ x ∈ range (r - 1), ∑ w ∈ range (r - 1),
           (tlDelta r w : ℂ) * (cyTetWeight r (star33Col1 c x w) {2, 3, 4, 5} : ℂ) * star33GAfter r (star33Col1 c x w) =
-        (starRingEnd ℂ) (∑ x ∈ range (r - 1), ∑ w ∈ range (r - 1),
+        ∑ x ∈ range (r - 1), ∑ w ∈ range (r - 1),
           (tlDelta r w : ℂ) * (cyTetWeight r (star33ColB1 c x w) {0, 1, 2, 3} : ℂ) *
-            star33GBefore r (star33ColB1 c x w)))
+            star33GBefore r (star33ColB1 c x w))
     (c : Finset (Fin 6) → ℕ) :
     cyLocal r (move K h) {0, 1, 2}ᶜ {0, 1, 2} o' c = cyLocal r K {0, 1, 2} {0, 1, 2}ᶜ o c :=
   star33_h33_of_glued' r compl_012 h ho ho' hG c
