@@ -2824,15 +2824,15 @@ milestones:
       - id: m2
         kind: main
         text: "The one-loop φ⁴ flow in 4 − ε dimensions has the Gaussian and the Wilson–Fisher fixed points, and the Wilson–Fisher point is hyperbolic for small ε > 0"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.oneLoopFlow_eq_zero_iff, Lightlike.FieldTheory.RG.hasFDerivAt_oneLoopFlow, Lightlike.FieldTheory.RG.wilsonFisher_hyperbolic]
       - id: t1
         kind: trust
         text: "At the Wilson–Fisher point, ν = 1/2 + ε/12 + O(ε²) at one loop for N = 1"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.nu_wilsonFisher_one, Lightlike.FieldTheory.RG.nu_wilsonFisher_one_isBigO, Lightlike.FieldTheory.RG.lamWF_isGreatest]
       - id: t2
         kind: trust
         text: "The Gaussian fixed point gives ν = 1/2"
-        decls: []
+        decls: [Lightlike.FieldTheory.RG.nu_gaussian]
       - id: r1
         kind: review
         text: "The flow, the fixed points and ν match the cited source"

@@ -2984,6 +2984,8 @@ import Lightlike.FieldTheory.ZeroDim.MapsEGF
 import Lightlike.FieldTheory.ZeroDim.Quartic
 import Lightlike.FieldTheory.ZeroDim.QuarticComplex
 import Lightlike.FieldTheory.ZeroDim.Ties
+import Lightlike.FieldTheory.RG.OneLoop
+import Lightlike.FieldTheory.RG.Tests
 import Lightlike.FieldTheory.RootedTrees.Basic
 import Lightlike.FieldTheory.RootedTrees.Coproduct
 import Lightlike.FieldTheory.RootedTrees.Cuts
