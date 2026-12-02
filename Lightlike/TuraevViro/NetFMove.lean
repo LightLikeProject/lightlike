@@ -131,4 +131,29 @@ lemma entryCont_UR {a b c f h m N : ℕ} (θ₀ : ℝ) (hfb : f ≤ b) (hfc : f 
   refine (h1.mul h2).congr fun θ => ?_
   simp only [sh_zero_left, UR]
 
+/-- **The projector on the blocks `b, c` is absorbed** by the first-bracketing tree vector, at generic `q`. -/
+theorem sh_Qab_mul_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d : ℕ} (hcb : 1 ≤ c + b)
+    (hd : ∀ j, j ≤ a + b + c + 1 → chebD (loopVal q) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + c + 1 → (q : k) ^ (2 * j) ≠ 1)
+    (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c) (hdA : d ≤ a + b - 2 * e) :
+    sh a (Qab q b c) * UL q a b c e d = UL q a b c e d := by
+  rw [UL_expand_UR q hδ hcb hd hq2 hea heb hdc hdA, mul_sum]
+  refine sum_congr rfl fun g _ => ?_
+  rw [mul_sum]
+  refine sum_congr rfl fun h _ => ?_
+  unfold UR
+  rw [mul_smul_comm, ← mul_assoc, ← sh_mul, Qab_mul_Vop q b c (fun j hj => hd j (by omega))]
+
+/-- **The channel `f` on the blocks `b, c`** applied to the first-bracketing tree vector, at generic `q`. -/
+theorem sh_VW_mul_UL [CharZero k] (q : kˣ) (hδ : loopVal q ≠ 0) {a b c e d f : ℕ} (hb : 1 ≤ b) (hc : 1 ≤ c)
+    (hd : ∀ j, j ≤ a + b + c + 1 → chebD (loopVal q) j ≠ 0)
+    (hq2 : ∀ j, 1 ≤ j → j ≤ a + b + c + 1 → (q : k) ^ (2 * j) ≠ 1)
+    (hea : e ≤ a) (heb : e ≤ b) (hdc : d ≤ c) (hdA : d ≤ a + b - 2 * e) (hfb : f ≤ b) (hfc : f ≤ c) :
+    sh a (Vop q b c f * Wop q b c f) * UL q a b c e d = ∑ h : Fin (min (c + b - 2 * f) a + 1),
+      (Fc q c b a f h e d * kapRec q b c f) • UR q a b c f h := by
+  rw [sh_mul, mul_assoc, shW_mul_UL q hδ hb hc hd hq2 hea heb hdc hdA hfb hfc, mul_sum]
+  refine sum_congr rfl fun h _ => ?_
+  rw [mul_smul_comm]
+  rfl
+
 end Lightlike.TV
