@@ -100,7 +100,7 @@ lemma bdB7_gamB (n : ℕ) : bdB7 (coneColB (gamB n)) = flatBB n := by
   simp only [List.map_map]
   rfl
 
-lemma flatOKBB_spec {n : ℕ} (h : flatOKB n = true) :
+lemma flatOKB_spec {n : ℕ} (h : flatOKB n = true) :
     ParCoordB7 (coneColB (gamB n)) ∧ -10 ≤ bdN7 (coneColB (gamB n)) := by
   unfold flatOKB at h
   rw [Bool.and_eq_true, List.all_eq_true, decide_eq_true_iff] at h
@@ -132,7 +132,7 @@ lemma gamB_le (n : ℕ) (f : Finset (Fin 7)) : gamB n f ≤ 1 := by
 /-- **The weight of the cone colouring of a code** is `2⁻⁵` times the evaluation of its coefficient vector. -/
 theorem weight_bd7_vec {n : ℕ} (h : flatOKB n = true) :
     craneYetterWeight 4 bd7 (relSign S6in7) (coneColB (gamB n)) = zvEval (flatVecB n) / 32 := by
-  obtain ⟨hp, hn⟩ := flatOKBB_spec h
+  obtain ⟨hp, hn⟩ := flatOKB_spec h
   have hc := coneColB_le (gamB_le n)
   have hs2 : ((Real.sqrt 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : Real.sqrt 2 ≠ 0)
   have h2 : ((Real.sqrt 2 : ℝ) : ℂ) ^ 2 = 2 := by

@@ -49,7 +49,7 @@ lemma vertex3_bd7 (col : Finset (Fin 7) → ℕ) (hc : ∀ f, col f ≤ 1) (hpar
 /-- **The weight at `r = 3` of the cone colouring of a code** is `flatM3B n · (q^{1/2})^{flatE3B n}`. -/
 theorem weight3_bd7 {n : ℕ} (h : flatOKB n = true) :
     craneYetterWeight 3 bd7 (relSign S6in7) (coneColB (gamB n)) = (flatM3B n : ℂ) * qHalf 3 ^ flatE3B n := by
-  obtain ⟨hp, _⟩ := flatOKBB_spec h
+  obtain ⟨hp, _⟩ := flatOKB_spec h
   have hc := coneColB_le (gamB_le n)
   have hpar : TetParity bd7 (coneColB (gamB n)) := by
     intro t ht h4
