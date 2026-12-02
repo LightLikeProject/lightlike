@@ -1,0 +1,41 @@
+# Statement card: the Virasoro algebra as the universal central extension of the Witt algebra, and the Kac determinant (CF1)
+
+| | |
+|---|---|
+| Result | not written yet: the milestone CF1 (v2.0); its checklist is to be written |
+| Files | to be chosen by the stream |
+| Source | P. Ginsparg, *Applied conformal field theory*, arXiv:hep-th/9108028, §3.3 and §4.2, eq. (4.4b); M. Schottenloher, *A Mathematical Introduction to Conformal Field Theory*, Springer (2008), chapter "The Virasoro Algebra" |
+| Card written | 2 Dec 2026, from the arXiv PDF of Ginsparg (text extracted; §4.2 read). Schottenloher was not read (no open copy): the comparison for universality is pending. No Lean statement exists yet; §2 is the intended form |
+
+## 1. The source, word for word
+
+Ginsparg §4.2, the level-2 Gram matrix of a highest-weight state |h⟩ in the basis L₋₂|h⟩, L₋₁²|h⟩:
+⟨h|L₂L₋₂|h⟩ = 4h + c/2, ⟨h|L₂L₋₁²|h⟩ = ⟨h|L₁²L₋₂|h⟩ = 6h, ⟨h|L₁²L₋₁²|h⟩ = 4h(1 + 2h), and its determinant
+
+> "2(16h³ − 10h² + 2h²c + hc) = 32 (h − h₁,₁(c))(h − h₁,₂(c))(h − h₂,₁(c))"   (4.4b)
+
+The universality of the central extension is not stated in the part of Ginsparg read. It is the
+standard theorem that H²(Witt, ℂ) is one-dimensional, spanned by the cocycle (m³ − m)/12 · δ_{m+n,0},
+in Schottenloher's chapter cited above (PROXY: from the chapter title and the standard literature,
+not read).
+
+## 2. The intended Lean statements
+
+- m1 (universality): for the Witt algebra W over ℂ (basis Lₙ, [Lₘ, Lₙ] = (m − n)L_{m+n}), every central
+  extension 0 → ℂ → E → W → 0 is the pull-back of the Virasoro extension along a unique map. Equivalently,
+  H²(W, ℂ) = ℂ · ω with ω(Lₘ, Lₙ) = (m³ − m)/12 · δ_{m+n,0}, on Mathlib's `LieAlgebra.Extension`.
+- m2: for the Verma module of highest weight (c, h), the Gram determinant at level 1 is 2h, and at level 2
+  it is 2h(16h² + 2(c − 5)h + c).
+
+## 3. Dictionary and differences
+
+| Source | Milestone | Remark |
+|---|---|---|
+| (4.4b), 2(16h³ − 10h² + 2h²c + hc) | the trust check 2h(16h² + 2(c−5)h + c) | Equal: 16h³ − 10h² + 2h²c + hc = h(16h² + 2(c − 5)h + c). |
+| the Gram matrix in the basis L₋₂, L₋₁² | "the Kac determinant at levels 1 and 2 at least" | The determinant depends on the basis only through a nonzero constant; the statement fixes this basis. |
+| (m³ − m)/12 | the central term of Virasoro | The cocycle m/12 · δ is a coboundary; that is the milestone's trust check. |
+
+## 4. Conjecture check
+
+Not a conjecture: both claims are published theorems (the Kac determinant at level 2, Ginsparg (4.4b),
+read; universality, Schottenloher's chapter, not read).

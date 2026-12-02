@@ -153,12 +153,15 @@ matrix coefficients ∫ F(g) ⟨e_a, π_{∓2ρ}(g) e_b⟩ dg of the even and od
 are the unique continuous extension [104]. The discrete terms are the coefficients of the library's D_n^+ [105] and D_n^-
 [106] for every F in L², and the formal degree is (n/2 − 1/2)/(4π²) with n/2 the half weight of the lowest K-type [105].
 The transforms are the block outputs of the K × K decomposition with the unimodular phase of their ladder construction
-removed, which leaves the norms unchanged [102]. Not proved: surjectivity of the transform onto the direct integral.
+removed, which leaves the norms unchanged [102]. The normalised transform `planT` is tied to the library's series at the single parameter −2ρ, with no phase in the statement: its principal components are √(ρ tanh πρ) and √(ρ coth πρ) times the coefficients for F in L¹ ∩ L² and their unique continuous extension on L², its discrete components √(n/2 − 1/2) times those of D_n^±; the same statement holds in Kitaev's labelling, with (2π)⁻² written out and λ = n/2 [113]. It is onto and a bijection [114], isometric for Haar/(4π²) [115], and it intertwines the left and right regular representations with unitary representations on its target [116].
 With the Haar measure haarR/(4π²) and the orthonormal K-type bases π^{-1/2} e_k (‖e_k‖² = π for the odd basis too [107])
 the formula has no constants: for f in L¹ ∩ L², ∫ |f|² is the sum over all K-types of ∫_0^∞ ρ tanh(πρ) |∫ f ⟨ê_a, π^{even}_{-2ρ}
 ê_b⟩|² dρ and ∫_0^∞ ρ coth(πρ) |∫ f ⟨ê_a, π^{odd}_{±2ρ} ê_b⟩|² dρ, plus the sum over n ≥ 2 of (n/2 − 1/2) = (j − 1/2), j = n/2
 the Bargmann label, times the Hilbert–Schmidt-type sums of D_n^+ and D_n^-; for a general f in L² the same holds with the
 transforms, which are √(density) times these coefficients on L¹ ∩ L² and their unique continuous extension [108].
+Towards the surjectivity of the transform: the K × K decomposition is onto the families with m₀ − m₁ even [109];
+polynomially weighted bounds and Hᵏ cutoffs for the weighted Fourier transform [110]; the discrete part is ℓ² of the
+discrete-series coefficients [111]; and the even block isometries are onto [112].
 
 Further results of this area in the results catalogue:
 The spherical Plancherel theorem for SL(2,R): the spherical transform is a unitary equivalence from
@@ -446,6 +449,21 @@ non-vacuity check (stated, not proven) [41].
     `Lorentz.SL2ROddPlancherel.tieOutOdd_ae_normalized`, `Lorentz.SL2ROddPlancherel.tieOutEven_unique_normalized`,
     `Lorentz.SL2ROddPlancherel.tieOutOdd_unique_normalized`, `Lorentz.SL2ROddPlancherel.norm_eHat`,
     `Lorentz.SL2ROddPlancherel.norm_oHat`
+109. Lightlike/Lorentz/SL2RPlancherel/KKSurjective.lean - `Lorentz.SL2RPlancherel.kkIso_surjective`,
+    `Lorentz.SL2RPlancherel.cartanZ_kak`, `Lorentz.SL2RPlancherel.cartanW_kak`, `Lorentz.SL2RPlancherel.kkCoeff_kkTest`
+110. Lightlike/Lorentz/SL2RPlancherel/PhiSobolev.lean - `Lorentz.SL2RPlancherel.integral_weight_phi_le`,
+    `Lorentz.SL2RPlancherel.exists_cutoff_approx_iter`, `Lorentz.SL2RPlancherel.phi_dS`
+111. Lightlike/Lorentz/SL2RPlancherel/DiscreteOnto.lean - `Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq`,
+    `Lorentz.SL2RPlancherel.discreteBasis_repr_apply`
+112. Lightlike/Lorentz/SL2RPlancherel/EvenBlockSurjective.lean - `Lorentz.SL2RPlancherel.blockL2_onto`,
+    `Lorentz.SL2RPlancherel.blockL2N_onto`, `Lorentz.SL2RPlancherel.coshApproxIter`
+113. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTieOne.lean - `Lorentz.SL2ROddPlancherel.planT_tie`,
+    `Lorentz.SL2ROddPlancherel.planT_tie_kitaev`
+114. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelSurjective.lean - `Lorentz.SL2ROddPlancherel.planT_onto`,
+    `Lorentz.SL2ROddPlancherel.planT_bijective`
+115. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTransform.lean - `Lorentz.SL2ROddPlancherel.norm_sq_planT`
+116. Lightlike/Lorentz/SL2ROddPlancherel/PlancherelRegular.lean - `Lorentz.SL2ROddPlancherel.planT_regRep`,
+    `Lorentz.SL2ROddPlancherel.planT_regRepR`
 
 ## References
 

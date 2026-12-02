@@ -216,6 +216,7 @@
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
       - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
+  note: "Strong continuity is proved as `Lightlike.Lorentz.continuous_principalSeries` in Lightlike/Lorentz/Continuity.lean (see LL-0420)."
   since: 0.1.0
 - id: LL-0016
   title: The Casimirs of the principal series (k, ρ) are k² − ρ² − 1 and kρ
@@ -648,7 +649,7 @@
     refs:
       - {ref: sorkin-2019, location: "Section 9", check: "defect"}
   review: kernel-checked
-  note: "Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Null triangles and tetrahedra are excluded (IsNonNull4); the null cases are not covered. Checked numerically (scripts/regge)."
+  note: "Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Null triangles and tetrahedra are excluded (IsNonNull4); the null cases are not covered. Checked numerically (scripts/regge). That flat Minkowski regions have zero deficit angles is proved as `Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero` in Lightlike/Regge/Lorentzian/Embedded.lean."
   since: 0.2.0
 - id: LL-0049
   title: The gauge-fixed Ooguri state sum at finite cutoff is invariant under the 4D Pachner 3-3 move, and the gauge rule survives the move
@@ -757,7 +758,7 @@
     refs:
       - {ref: brewin-2009, location: "Section 9", check: "geodesic"}
   review: kernel-checked
-  note: "For a Riemannian coordinate metric g on U and a compact K ⊆ U, |d(m − Δ/2, m + Δ/2)² − g_m(Δ,Δ) − Q_m(Δ)| ≤ C‖Δ‖⁶ for m in K and small Δ, with the quartic form Q_m(Δ) = (1/24)∂_Δ∂_Δ g(Δ,Δ) − (1/12)g(Γ(Δ,Δ),Γ(Δ,Δ)); about the midpoint the terms of order three and five vanish. The order is sharp: on the cubic shear the remainder is t⁶/576 along Δ = (t, 0), so it is not O(‖Δ‖⁷) (Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp), and the expansion is checked exactly there (Lightlike.Geodesic.cubicShear_dist_sq_expansion_midpoint6). Brewin (2009), Section 9, gives the expansion in Riemann normal coordinates and the midpoint form d² = g(m)(Δ, Δ) + O(‖Δ‖⁴); the quartic form Q_m and the sixth-order bound are derived here."
+  note: "For a Riemannian coordinate metric g on U and a compact K ⊆ U, |d(m − Δ/2, m + Δ/2)² − g_m(Δ,Δ) − Q_m(Δ)| ≤ C‖Δ‖⁶ for m in K and small Δ, with the quartic form Q_m(Δ) = (1/24)∂_Δ∂_Δ g(Δ,Δ) − (1/12)g(Γ(Δ,Δ),Γ(Δ,Δ)); about the midpoint the terms of order three and five vanish. The order is sharp: on the cubic shear the remainder is t⁶/576 along Δ = (t, 0), so it is not O(‖Δ‖⁷) (Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp), and the expansion is checked exactly there (Lightlike.Geodesic.cubicShear_dist_sq_expansion_midpoint6). Brewin (2009), Section 9, gives the expansion in Riemann normal coordinates and the midpoint form d² = g(m)(Δ, Δ) + O(‖Δ‖⁴); the quartic form Q_m and the sixth-order bound are derived here. That the order is sharp is proved as `Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp` in Lightlike/Regge/Geodesic/Tests.lean."
   since: 0.2.0
 - id: LL-0057
   title: The chart distance of a Riemannian coordinate metric is Mathlib's Riemannian distance
@@ -914,7 +915,7 @@
     refs:
       - {ref: freidel-louapre-2003, location: "Section IV", check: "GAUGE SYMMETRIES AND DIVERGENCES"}
   review: kernel-checked
-  note: "The three moves 3-3, 2-4 and 1-5 (LL-0049 to LL-0051) are put into one relation GFStep4 on triples (complex, gauge set, cutoffs), with the hypotheses of the three move theorems and a step recut that changes the cutoffs on faces that are not summed (amplitudeGF_congr_cut). A step takes a gauge set to a gauge set (GFStep4.isGauge), and the gauge-fixed amplitude is constant along every chain of steps and their inverses, which are the 4-2 and 5-1 moves (amplitudeGF_eqvGen4). If a gauge set T forces every triangle, the state sum is 1 at every constant cutoff, so it converges as the cutoff is removed (amplitudeGF_tendsto_one_of_forces). Non-vacuity: amplitudeGF_chain_example runs a 1-5 move followed by a 2-4 move on the boundary of the 5-simplex with ten gauge triangles; amplitudeGF_tendsto_starT is the forcing case on the boundary of the 5-simplex. A new result, not from the literature; the gauge fixing generalizes Freidel–Louapre's 3D construction (gr-qc/0212001 §IV): the gauge rule is this library's 4D analogue of their maximal tree (Section IV.B of the paper, the gauge-fixing procedure; the location checked in the registry is the title of Section IV); their independence of the choice of tree is argued there by BRST invariance and is formal. Not proven: finite cutoff only, the cutoffs must be re-chosen by recut between moves and the cutoff conditions are sufficient, not necessary; independence of the gauge set is not proven for gauge sets that do not force every triangle (numerical examples in scripts/spinfoam/gauge_independence_check.py show finite-cutoff dependence for non-forcing sets); the second tree, the global symmetry left at the root vertex, the Faddeev-Popov measure and the limit of the ungauged sum are not treated. Observation, not a proof: for the gauge set of the closed 4-sphere with 24 4-simplices in scripts/spinfoam/gauge_manifold_check.py, which obeys the gauge rule but forces only 38 of its 62 triangles, the cutoff state sum at doubled cutoffs 2, 4, ..., 40 (scripts/spinfoam/gauge_cutoff_limit.py; exact 3j symbols, double-precision contraction, summation-order spread 3e-15 at cutoff 10 and 8e-14 at cutoff 20, not measured at larger cutoffs) changes sign seven times and its largest absolute value grows from 6.0 (cutoffs up to 8) to 33.8 (cutoffs from 12), so numerically the cutoff sums do not settle for that gauge set. The check at 32 and above in higher precision is open. On the boundary of the 5-simplex and on two small 4-spheres every sampled gauge set (3000, 2000 and 2000 random sets) forces every triangle."
+  note: "The three moves 3-3, 2-4 and 1-5 (LL-0049 to LL-0051) are put into one relation GFStep4 on triples (complex, gauge set, cutoffs), with the hypotheses of the three move theorems and a step recut that changes the cutoffs on faces that are not summed (amplitudeGF_congr_cut). A step takes a gauge set to a gauge set (GFStep4.isGauge), and the gauge-fixed amplitude is constant along every chain of steps and their inverses, which are the 4-2 and 5-1 moves (amplitudeGF_eqvGen4). If a gauge set T forces every triangle, the state sum is 1 at every constant cutoff, so it converges as the cutoff is removed (amplitudeGF_tendsto_one_of_forces). Non-vacuity: amplitudeGF_chain_example runs a 1-5 move followed by a 2-4 move on the boundary of the 5-simplex with ten gauge triangles; amplitudeGF_tendsto_starT is the forcing case on the boundary of the 5-simplex. A new result, not from the literature; the gauge fixing generalizes Freidel–Louapre's 3D construction (gr-qc/0212001 §IV): the gauge rule is this library's 4D analogue of their maximal tree (Section IV.B of the paper, the gauge-fixing procedure; the location checked in the registry is the title of Section IV); their independence of the choice of tree is argued there by BRST invariance and is formal. Not proven: finite cutoff only, the cutoffs must be re-chosen by recut between moves and the cutoff conditions are sufficient, not necessary; independence of the gauge set is not proven for gauge sets that do not force every triangle (numerical examples in scripts/spinfoam/gauge_independence_check.py show finite-cutoff dependence for non-forcing sets); the second tree, the global symmetry left at the root vertex, the Faddeev-Popov measure and the limit of the ungauged sum are not treated. Observation, not a proof: for the gauge set of the closed 4-sphere with 24 4-simplices in scripts/spinfoam/gauge_manifold_check.py, which obeys the gauge rule but forces only 38 of its 62 triangles, the cutoff state sum at doubled cutoffs 2, 4, ..., 40 (scripts/spinfoam/gauge_cutoff_limit.py; exact 3j symbols, double-precision contraction, summation-order spread 3e-15 at cutoff 10 and 8e-14 at cutoff 20, not measured at larger cutoffs) changes sign seven times and its largest absolute value grows from 6.0 (cutoffs up to 8) to 33.8 (cutoffs from 12), so numerically the cutoff sums do not settle for that gauge set. The check at 32 and above in higher precision is open. On the boundary of the 5-simplex and on two small 4-spheres every sampled gauge set (3000, 2000 and 2000 random sets) forces every triangle. That a gauge set forcing every triangle gives 1 at every cutoff is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces` in Lightlike/SpinFoam/Ooguri.lean."
   since: 0.3.0
 - id: LL-0069
   title: "A set of triangles that forces every triangle of a closed 4D complex still forces every triangle after a 1-5 Pachner move, when the four gauge triangles of the move are added"
@@ -986,7 +987,7 @@
       - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.2)", check: "orthogonality"}
       - {ref: turaev-1994, location: "Chapter: Chapter VI. 6j-symbols|10.1515/9783110883275-007"}
   review: kernel-checked
-  note: "The weighted norms of all rows and all columns of the matrix of q-6j sums are one common constant (Gram-matrix argument, gram_const for the columns and sixj_norm_const for the rows). Its value is not proved by these results; see the two conditional results that follow."
+  note: "The weighted norms of all rows and all columns of the matrix of q-6j sums are one common constant (Gram-matrix argument, gram_const for the columns and sixj_norm_const for the rows). Its value is not proved by these results; see the two conditional results that follow. For the q-6j matrix itself, the common constant is proved as `Lightlike.TV.Refl.sixj_norm_const` in Lightlike/TuraevViro/Reflect/SixJNorm.lean."
   since: 0.3.0
 - id: LL-0074
   title: Norm one of the q-6j matrix at every level r ≥ 2
@@ -1565,7 +1566,7 @@
     refs:
       - {ref: bdfgh-2009, location: "eq. (14)", check: "re-expressed"}
   review: kernel-checked
-  note: "BDFGH (J. Math. Phys. 50 (2009) 112504, section 3) write the Euclidean EPRL vertex on Livine-Speziale boundary states as an integral over Spin(4)^5 (eprlCoh); this entry proves the identification in this library. For γ < 1, with the same SU(2) elements g on the self-dual and anti-self-dual halves, the EPRL map sends the SU(2) coherent intertwiner iota_{n+m}(g) to iota_n(g) (x) iota_m(g) (eprlIntertwiner_homForm_cohInt); the coherent EPRL node tensor sum_z c_z eprlNode n m z is the product of the two coherent node tensors projNode, with no sign (eprlCohNode_eq); the K5 contraction of these is eprlCoh (k5Contract4_eprlCohNode), which equals coh15j * coh15j by Fubini on Spin(4) = SU(2) x SU(2) (eprlCoh_eq_mul, already in EPRLFormula.lean); expanding each node in the intertwiner basis, sum over z of prod_a c_a(z_a) eprlVertex n m z equals eprlCoh (eprlVertex_coherent), with c_a(z) = nodeSign * <iota_z, homForm iota> the coefficients of the coherent intertwiner in the fourJ basis. Exact at every spin: an identification, not an asymptotic formula. Limits: gamma < 1 only (the same g on both chiral halves; the gamma > 1 reflected normal is not covered); the sign (-1)^chi of BFH eq. (1) belongs to their 15j convention and is not compared with this library's, whose contraction is exactly the coherent integral (k5Contract_cohInt). Numerical check of the node identity: scripts/spinfoam/eprl_node_check.py, four spin configurations to 3e-16 with a wrong-g control."
+  note: "BDFGH (J. Math. Phys. 50 (2009) 112504, section 3) write the Euclidean EPRL vertex on Livine-Speziale boundary states as an integral over Spin(4)^5 (eprlCoh); this entry proves the identification in this library. For γ < 1, with the same SU(2) elements g on the self-dual and anti-self-dual halves, the EPRL map sends the SU(2) coherent intertwiner iota_{n+m}(g) to iota_n(g) (x) iota_m(g) (eprlIntertwiner_homForm_cohInt); the coherent EPRL node tensor sum_z c_z eprlNode n m z is the product of the two coherent node tensors projNode, with no sign (eprlCohNode_eq); the K5 contraction of these is eprlCoh (k5Contract4_eprlCohNode), which equals coh15j * coh15j by Fubini on Spin(4) = SU(2) x SU(2) (eprlCoh_eq_mul, already in EPRLFormula.lean); expanding each node in the intertwiner basis, sum over z of prod_a c_a(z_a) eprlVertex n m z equals eprlCoh (eprlVertex_coherent), with c_a(z) = nodeSign * <iota_z, homForm iota> the coefficients of the coherent intertwiner in the fourJ basis. Exact at every spin: an identification, not an asymptotic formula. Limits: gamma < 1 only (the same g on both chiral halves; the gamma > 1 reflected normal is not covered); the sign (-1)^chi of BFH eq. (1) belongs to their 15j convention and is not compared with this library's, whose contraction is exactly the coherent integral (k5Contract_cohInt). Numerical check of the node identity: scripts/spinfoam/eprl_node_check.py, four spin configurations to 3e-16 with a wrong-g control. The factorisation into two coherent 15j integrals is proved as `Lightlike.Asymptotics.EPRL.eprlCoh_eq_mul` in Lightlike/Asymptotics/EPRL/EPRLFormula.lean."
   since: 0.3.0
 - id: LL-0118
   title: The coherent 15j integral decays faster than every power of the spin scale when its finitely many maxima are noncritical
@@ -1927,7 +1928,7 @@
     refs:
       - {ref: lickorish-1999, location: "Theorem 4.5", check: "stellar"}
   review: kernel-checked
-  note: "The Euler characteristic of a simplicial complex is unchanged by stellar subdivisions and welds, so by stellar equivalence (StellarEquiv.euler_eq, from the signed count of faces being unchanged by a stellar subdivision), and complexes with different Euler characteristics are not stellar equivalent (not_stellarEquiv_of_euler_ne). Together with Newman's theorem (LL-0064) this gives that realisations of complexes with different Euler characteristics, both or neither containing the empty face, are not PL homeomorphic (not_plHomeomorphic_of_euler_ne, Lightlike/PL/Newman.lean). The converse direction of Newman's theorem, that a stellar subdivision of a complex is PL homeomorphic to it by an explicit map, and so any chain of subdivisions and welds, is PLHomeomorphic.starAt and PLHomeomorphic.of_stellarEquiv (Lightlike/PL/StellarHomeo.lean), the easy half of Lickorish, Theorem 4.5. Limits: the Euler characteristic is the alternating count of nonempty faces for a complex with the empty face; the invariance is under stellar equivalence inside an unlimited supply of new vertices (StellarEquiv), not Lickorish's equivalence up to isomorphism, and the invariance of the Euler characteristic is not a statement of Lickorish Theorem 4.5. Differences from the cited source: the location of Theorem 4.5 was read, but its statement was not compared with the statement here word for word. The comparison with the cited source is pending. Check: the boundary of a tetrahedron and two disjoint 2-spheres, with Euler characteristics 2 and 4, are not stellar equivalent (not_stellarEquiv_tetrahedron_twoSpheres), the boundary of a triangle and the triangle are not PL homeomorphic (not_plHomeomorphic_boundary_simplex), and an edge and its subdivision at a new vertex are PL homeomorphic through the explicit map starMap (stellarEquiv_edge_edgeSub)."
+  note: "The Euler characteristic of a simplicial complex is unchanged by stellar subdivisions and welds, so by stellar equivalence (StellarEquiv.euler_eq, from the signed count of faces being unchanged by a stellar subdivision), and complexes with different Euler characteristics are not stellar equivalent (not_stellarEquiv_of_euler_ne). Together with Newman's theorem (LL-0064) this gives that realisations of complexes with different Euler characteristics, both or neither containing the empty face, are not PL homeomorphic (not_plHomeomorphic_of_euler_ne, Lightlike/PL/Newman.lean). The converse direction of Newman's theorem, that a stellar subdivision of a complex is PL homeomorphic to it by an explicit map, and so any chain of subdivisions and welds, is PLHomeomorphic.starAt and PLHomeomorphic.of_stellarEquiv (Lightlike/PL/StellarHomeo.lean), the easy half of Lickorish, Theorem 4.5. Limits: the Euler characteristic is the alternating count of nonempty faces for a complex with the empty face; the invariance is under stellar equivalence inside an unlimited supply of new vertices (StellarEquiv), not Lickorish's equivalence up to isomorphism, and the invariance of the Euler characteristic is not a statement of Lickorish Theorem 4.5. Differences from the cited source: the location of Theorem 4.5 was read, but its statement was not compared with the statement here word for word. The comparison with the cited source is pending. Check: the boundary of a tetrahedron and two disjoint 2-spheres, with Euler characteristics 2 and 4, are not stellar equivalent (not_stellarEquiv_tetrahedron_twoSpheres), the boundary of a triangle and the triangle are not PL homeomorphic (not_plHomeomorphic_boundary_simplex), and an edge and its subdivision at a new vertex are PL homeomorphic through the explicit map starMap (stellarEquiv_edge_edgeSub). That a stellar subdivision is a PL homeomorphism is proved as `Lightlike.PL.SComplex.PLHomeomorphic.starAt` in Lightlike/PL/StellarHomeo.lean (see LL-0515)."
   since: 0.3.0
 - id: LL-0146
   title: The bracket of two smeared momentum constraints is the smeared constraint of the Lie bracket of the shifts
@@ -2481,7 +2482,7 @@
     refs:
       - {ref: kontou-sanders-2020, location: "§2.3", check: "Maxwell"}
   review: kernel-checked
-  note: "For an antisymmetric field strength F on a Lorentzian vector space (signature -+...+) and its stress-energy T_ab = F_ac F_b^c - (1/4) F_cd F^cd g_ab: T(v, v) >= 0 for every timelike v (in a Lorentz frame with e_0 = v/|v| the energy density is (1/2) sum_i F_0i^2 + (1/4) sum_ij F_ij^2); the Poynting bound sum_i T(e_0, e_i)^2 <= T(e_0, e_0)^2 (from |A E|^2 <= |A|^2 |E|^2 / 2 for the antisymmetric spatial part A) gives the dominant condition (T(xi, xi) >= 0 and the vector T^a_n xi^n causal for timelike xi, T(xi, eta) >= 0 for co-oriented timelike xi, eta); the strong condition (T - tr_g T/(n - 2) g)(v, v) >= 0 holds in every dimension n >= 3 (in four dimensions T is traceless and the four-dimensional StrongEC is the weak one); all in any dimension; the null condition is em_nullEC. Every unit timelike vector is the time vector of a Lorentz frame (exists_frame_of_timelike, a boost). Compared with E.-A. Kontou and K. Sanders, Energy conditions in general relativity and quantum field theory (arXiv 2003.01815), section 2.3, pp. 13-15: the stress tensor (15) with m = 0 is ours (no Gaussian factor), the energy density (36), the trace (37)-(38), and Table 2: Maxwell satisfies NEC, WEC, DEC and SEC. Limits: pointwise on a vector space. See docs/notes/ge14-energy-conditions.md."
+  note: "For an antisymmetric field strength F on a Lorentzian vector space (signature -+...+) and its stress-energy T_ab = F_ac F_b^c - (1/4) F_cd F^cd g_ab: T(v, v) >= 0 for every timelike v (in a Lorentz frame with e_0 = v/|v| the energy density is (1/2) sum_i F_0i^2 + (1/4) sum_ij F_ij^2); the Poynting bound sum_i T(e_0, e_i)^2 <= T(e_0, e_0)^2 (from |A E|^2 <= |A|^2 |E|^2 / 2 for the antisymmetric spatial part A) gives the dominant condition (T(xi, xi) >= 0 and the vector T^a_n xi^n causal for timelike xi, T(xi, eta) >= 0 for co-oriented timelike xi, eta); the strong condition (T - tr_g T/(n - 2) g)(v, v) >= 0 holds in every dimension n >= 3 (in four dimensions T is traceless and the four-dimensional StrongEC is the weak one); all in any dimension; the null condition is em_nullEC. Every unit timelike vector is the time vector of a Lorentz frame (exists_frame_of_timelike, a boost). Compared with E.-A. Kontou and K. Sanders, Energy conditions in general relativity and quantum field theory (arXiv 2003.01815), section 2.3, pp. 13-15: the stress tensor (15) with m = 0 is ours (no Gaussian factor), the energy density (36), the trace (37)-(38), and Table 2: Maxwell satisfies NEC, WEC, DEC and SEC. Limits: pointwise on a vector space. See docs/notes/ge14-energy-conditions.md. The null energy condition is proved, in dimension 4, as `Lightlike.em_nullEC` in Lightlike/Spacetime/EnergyConditions.lean (see LL-0180)."
   since: unreleased
 - id: LL-0188
   title: The Hamiltonian and momentum constraints of a non-null hypersurface follow from the contracted Gauss and Codazzi relations
@@ -2812,7 +2813,7 @@
     refs:
       - {ref: kar-sengupta-2007, location: "eq. (17)", check: "null"}
   review: kernel-checked
-  note: "Kar and SenGupta, Section D, (17): for a null geodesic congruence k with an auxiliary null N, k.N = -1, the transverse metric h = g + k N + N k and the projected derivative, d(Theta^)/d lambda + Theta^2/2 + sigma^2 - omega^2 = -R_ab k^a k^b in dimension four, and focusing under the null convergence condition. Here, for a coordinate metric on an open U of R^n (n >= 3) and a smooth field k with g(k, k) = 0 and nabla_k k = 0 on U, at a point with g(N, N) = 0 and g(k, N) = -1: k(Theta) = -Theta^2/(n-2) - sigma^2 + omega^2 - R(k, k) (raychaudhuri_null_equation), with B^ = P (nabla k) P, P = g^{-1} h, Theta = tr B^ the expansion, sigma^ = sym(g B^) - (Theta/(n-2)) h, omega^ = antisym(g B^) (the split over the idempotent screen projector of trace n - 2, trace_sq_split_proj; tr B^ = tr(nabla k) and tr(B^2) = tr((nabla k)^2) since (nabla k) k = 0 and k_a nabla_b k^a = 0). For a Lorentzian coordinate metric sigma^2 >= 0 (sigma^ kills the unit timelike (k + N)/sqrt 2), and with omega^ = 0 and R(k, k) >= 0: k(Theta) <= -Theta^2/(n-2) and, along an integral curve on [0, L) with an auxiliary null vector with omega^ = 0 at each point and Theta(gamma(0)) < 0, L <= (n-2)/|Theta(gamma(0))| (raychaudhuri_null_focusing); a rotation-free field (g nabla k symmetric, e.g. hypersurface-orthogonal) has omega^ = 0 for every N (nullRotation_eq_zero). The same on a manifold for a Lorentzian metric with its Levi-Civita connection, with omega^ = 0 stated intrinsically as g(nabla_{pi u} V, pi w) = g(nabla_{pi w} V, pi u) for the screen projection pi u = u + g(N, u) V + g(V, u) N, read in the chart (nullRotation_chart_eq_zero, raychaudhuri_null_focusing_manifold_at, raychaudhuri_null_focusing_manifold in RaychaudhuriNullManifold.lean). Limits: the auxiliary null vector is a hypothesis, as in the source."
+  note: "Kar and SenGupta, Section D, (17): for a null geodesic congruence k with an auxiliary null N, k.N = -1, the transverse metric h = g + k N + N k and the projected derivative, d(Theta^)/d lambda + Theta^2/2 + sigma^2 - omega^2 = -R_ab k^a k^b in dimension four, and focusing under the null convergence condition. Here, for a coordinate metric on an open U of R^n (n >= 3) and a smooth field k with g(k, k) = 0 and nabla_k k = 0 on U, at a point with g(N, N) = 0 and g(k, N) = -1: k(Theta) = -Theta^2/(n-2) - sigma^2 + omega^2 - R(k, k) (raychaudhuri_null_equation), with B^ = P (nabla k) P, P = g^{-1} h, Theta = tr B^ the expansion, sigma^ = sym(g B^) - (Theta/(n-2)) h, omega^ = antisym(g B^) (the split over the idempotent screen projector of trace n - 2, trace_sq_split_proj; tr B^ = tr(nabla k) and tr(B^2) = tr((nabla k)^2) since (nabla k) k = 0 and k_a nabla_b k^a = 0). For a Lorentzian coordinate metric sigma^2 >= 0 (sigma^ kills the unit timelike (k + N)/sqrt 2), and with omega^ = 0 and R(k, k) >= 0: k(Theta) <= -Theta^2/(n-2) and, along an integral curve on [0, L) with an auxiliary null vector with omega^ = 0 at each point and Theta(gamma(0)) < 0, L <= (n-2)/|Theta(gamma(0))| (raychaudhuri_null_focusing); a rotation-free field (g nabla k symmetric, e.g. hypersurface-orthogonal) has omega^ = 0 for every N (nullRotation_eq_zero). The same on a manifold for a Lorentzian metric with its Levi-Civita connection, with omega^ = 0 stated intrinsically as g(nabla_{pi u} V, pi w) = g(nabla_{pi w} V, pi u) for the screen projection pi u = u + g(N, u) V + g(V, u) N, read in the chart (nullRotation_chart_eq_zero, raychaudhuri_null_focusing_manifold_at, raychaudhuri_null_focusing_manifold in RaychaudhuriNullManifold.lean). Limits: the auxiliary null vector is a hypothesis, as in the source. Focusing on a manifold is proved as `Lightlike.raychaudhuri_null_focusing_manifold` and `Lightlike.raychaudhuri_null_focusing_manifold_at` in Lightlike/Spacetime/RaychaudhuriNullManifold.lean."
   since: unreleased
 - id: LL-0213
   title: The Killing fields of Minkowski space are the Poincare fields and form a space of dimension n(n+1)/2
@@ -3231,7 +3232,7 @@
       - {ref: adamo-2018, location: "eq. (2.29)", check: "infinity twistor"}
       - {ref: atiyah-dunajski-mason-2017, location: "eq. (2.7)", check: "incidence relation"}
   review: kernel-checked
-  note: "Compared with Adamo, (2.2), p. 13, (2.5)–(2.7), p. 14, (2.21)–(2.29), pp. 18–21 (read); also read: Atiyah–Dunajski–Mason §2.1, p. 7, and Bette arXiv:hep-th/0402150 §3, pp. 11–16 (Bette not in the source registry). Differences: the incidence relation is Adamo's (1.23) without the factor i of (2.2), the form carries the i; the stabilizer equality is proved in matrix form, the sources define the Poincaré subgroup by its block form without stating the equality; 'real point ⇒ null line' is (2.7), the converse is added."
+  note: "Compared with Adamo, (2.2), p. 13, (2.5)–(2.7), p. 14, (2.21)–(2.29), pp. 18–21 (read); also read: Atiyah–Dunajski–Mason §2.1, p. 7, and Bette arXiv:hep-th/0402150 §3, pp. 11–16 (Bette not in the source registry). Differences: the incidence relation is Adamo's (1.23) without the factor i of (2.2), the form carries the i; the stabilizer equality is proved in matrix form, the sources define the Poincaré subgroup by its block form without stating the equality; 'real point ⇒ null line' is (2.7), the converse is added. The signature (2,2) is proved as `Lightlike.twistorHerm_signature` in Lightlike/GR/TwistorSpace.lean."
   since: unreleased
 - id: LL-0244
   title: Projective twistor space CP^3 splits by the sign of the (++−−) form into PT+, PN, PT−, each nonempty; the line of a point lies in PN iff the point is real
@@ -3723,7 +3724,7 @@
     refs:
       - {ref: weinberg-1995, location: "Chapter: RELATIVISTIC QUANTUM MECHANICS|10.1017/CBO9781139644167.004"}
   review: kernel-checked
-  note: "The representation is built by induction from the little group SU(2) on the mass shell of SL(2,C) = double cover of the Lorentz group, spin s = n/2 (n = 1: two states per momentum). Not claimed: Wigner's classification theorem (irreducibility is a separate entry: irreducible_massive_sourceMeasure) (ClassificationStatement.lean states it as a Prop, it is not proven: its proof needs Mackey's imprimitivity theorem). The comparison with Weinberg (1995), Chapter 2, is pending: the book was not read at the cited location, and Wigner (1939) was not read for this statement (it was read for the classification, LL-0313, Section 7B, p. 198). Weinberg works in signature (-,+,+,+) with W^2 = m^2 j(j+1); here (+,-,-,-), so W^2 = -m^2 s(s+1) (the sign convention is stated in the task, milestones.md HA6). Difference of form: the vector W of pauliLubanski is the little-group formula m L(A) J (the spin operator carried to the momentum), not the generator operator built from the representation poincareRep; the generator form is the theorem pauliLubanski_sq_generators (Lightlike/Poincare/PauliLubanskiGenerators.lean), which is not a separate catalogue entry."
+  note: "The representation is built by induction from the little group SU(2) on the mass shell of SL(2,C) = double cover of the Lorentz group, spin s = n/2 (n = 1: two states per momentum). Not claimed: Wigner's classification theorem (irreducibility is a separate entry: irreducible_massive_sourceMeasure) (ClassificationStatement.lean states it as a Prop, it is not proven: its proof needs Mackey's imprimitivity theorem). The comparison with Weinberg (1995), Chapter 2, is pending: the book was not read at the cited location, and Wigner (1939) was not read for this statement (it was read for the classification, LL-0313, Section 7B, p. 198). Weinberg works in signature (-,+,+,+) with W^2 = m^2 j(j+1); here (+,-,-,-), so W^2 = -m^2 s(s+1) (the sign convention is stated in the task, milestones.md HA6). Difference of form: the vector W of pauliLubanski is the little-group formula m L(A) J (the spin operator carried to the momentum), not the generator operator built from the representation poincareRep; the generator form is the theorem pauliLubanski_sq_generators (Lightlike/Poincare/PauliLubanskiGenerators.lean), which is not a separate catalogue entry. The square of the Pauli–Lubanski operators built from the generators of the representation is proved as `Lightlike.Poincare.pauliLubanski_sq_generators` in Lightlike/Poincare/PauliLubanskiGenerators.lean."
   since: unreleased
 - id: LL-0279
   title: "The massless one-particle representation of finite helicity h/2, induced from the character of ISO(2): it preserves the L² norm of the light cone, has P² = 0, W = (h/2) P and W² = 0"
@@ -3749,7 +3750,7 @@
     refs:
       - {ref: weinberg-1995, location: "Chapter: RELATIVISTIC QUANTUM MECHANICS|10.1017/CBO9781139644167.004"}
   review: kernel-checked
-  note: "Non-vacuity: spinJ_casimir (J_x²+J_y²+J_z² = s(s+1) for every n) and P·W = 0. The comparison with Weinberg (1995), Chapter 2, is pending: the book was not read at the cited location, and Wigner (1939) was not read for this statement (it was read for the classification, LL-0313, Section 7B, p. 198). Weinberg works in signature (-,+,+,+) with W^2 = m^2 j(j+1); here (+,-,-,-), so W^2 = -m^2 s(s+1) (the sign convention is stated in the task, milestones.md HA6). Difference of form: pauliLubanski is the little-group formula m L(A) J, not the generator operator of poincareRep; the generator form is pauliLubanski_sq_generators (Lightlike/Poincare/PauliLubanskiGenerators.lean), not a separate catalogue entry."
+  note: "Non-vacuity: spinJ_casimir (J_x²+J_y²+J_z² = s(s+1) for every n) and P·W = 0. The comparison with Weinberg (1995), Chapter 2, is pending: the book was not read at the cited location, and Wigner (1939) was not read for this statement (it was read for the classification, LL-0313, Section 7B, p. 198). Weinberg works in signature (-,+,+,+) with W^2 = m^2 j(j+1); here (+,-,-,-), so W^2 = -m^2 s(s+1) (the sign convention is stated in the task, milestones.md HA6). Difference of form: pauliLubanski is the little-group formula m L(A) J, not the generator operator of poincareRep; the generator form is pauliLubanski_sq_generators (Lightlike/Poincare/PauliLubanskiGenerators.lean), not a separate catalogue entry. The square of the Pauli–Lubanski operators built from the generators of the representation is proved as `Lightlike.Poincare.pauliLubanski_sq_generators` in Lightlike/Poincare/PauliLubanskiGenerators.lean."
   since: unreleased
 - id: LL-0281
   title: "The little groups of the Poincaré group: the stabilizer of the rest momentum m·1 in SL(2,C) is SU(2) and is compact, and the stabilizer of the light-like momentum is the group of upper triangular matrices with the phase character, with the translations as the kernel of the phase"
@@ -4102,7 +4103,7 @@
     refs:
       - {ref: freidel-louapre-2003, location: "Section IV", check: "GAUGE SYMMETRIES AND DIVERGENCES"}
   review: kernel-checked
-  note: "Part of SF5d (G2-023). Removes the word every from LL-0068/amplitudeGF_eq_of_forces: the state sum depends on a gauge set T only through forcedTris K T, whether or not that is all of K.tris. Finite cutoff statements and sufficient criteria only: nothing says that gauge sets with different closures give different sums. The comparison with Freidel-Louapre (2003), Section IV, is pending: the gauge rule is this library's proposal for the 4D analogue of the maximal tree, not a construction from the literature."
+  note: "Part of SF5d (G2-023). Removes the word every from LL-0068/amplitudeGF_eq_of_forces: the state sum depends on a gauge set T only through forcedTris K T, whether or not that is all of K.tris. Finite cutoff statements and sufficient criteria only: nothing says that gauge sets with different closures give different sums. The comparison with Freidel-Louapre (2003), Section IV, is pending: the gauge rule is this library's proposal for the 4D analogue of the maximal tree, not a construction from the literature. The value 1 for a gauge set whose closure is every triangle is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forcedTris_eq_tris` in Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosureTotal.lean."
   since: unreleased
 - id: LL-0308
   title: "The forcing closure of a set of triangles is a closure operator, forcing is its inclusion order, and the gauge-fixed state sum is constant on forcing classes"
@@ -4115,7 +4116,7 @@
     refs:
       - {ref: freidel-louapre-2003, location: "Section IV", check: "GAUGE SYMMETRIES AND DIVERGENCES"}
   review: kernel-checked
-  note: "Part of SF5d (G2-023). Order structure of the forcing relation inside K.tris: Forces K T' T iff forcedTris K T' is in forcedTris K T; equal closures iff mutual forcing. Compared with Freidel and Louapre (2003), Section IV.B (read): the paper fixes the translational gauge symmetry of the 3D Ponzano-Regge model with a maximal tree T of the 1-skeleton (V - 1 edges), sets j_e = 0 on the edges of T and collapses them (eqs. (52) and (53)), the result being independent of the tree. Representation: the 4D forcing rule on triangles of a 4D complex, the closure order of forcing, has no counterpart in the paper; it is the library's own statement, with no literature counterpart."
+  note: "Part of SF5d (G2-023). Order structure of the forcing relation inside K.tris: Forces K T' T iff forcedTris K T' is in forcedTris K T; equal closures iff mutual forcing. Compared with Freidel and Louapre (2003), Section IV.B (read): the paper fixes the translational gauge symmetry of the 3D Ponzano-Regge model with a maximal tree T of the 1-skeleton (V - 1 edges), sets j_e = 0 on the edges of T and collapses them (eqs. (52) and (53)), the result being independent of the tree. Representation: the 4D forcing rule on triangles of a 4D complex, the closure order of forcing, has no counterpart in the paper; it is the library's own statement, with no literature counterpart. The closure-operator laws are proved as `Lightlike.SpinFoam.subset_forcedTris`, `Lightlike.SpinFoam.forcedTris_mono` and `Lightlike.SpinFoam.forcedTris_forcedTris` in Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosureAlgebra.lean."
   since: unreleased
 - id: LL-0309
   title: "Trust check of the gauge-fixed Ooguri state sum on the boundary of the 5-simplex: the cone gauge set obeys the gauge rule and gives 1, and a gauge set that violates the rule gives 5"
@@ -5249,7 +5250,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (Elvang-Huang p. 17 state the gauge invariance of the amplitude under the reference spinor as a consequence of the Ward identity; the three-gluon formulas are computed from the vertex rule (2.72) with the polarizations (2.49)-(2.50), with no source formula compared). Proof: the reference change shifts a polarization by a multiple of the momentum (epsPlus_sub_epsPlus, the new epsMinus_sub_epsMinus from the Schouten identity for square spinors), the amplitude is invariant under such a shift (multilinearity in one polarization and the Ward identity ward_all), applied leg by leg. Also a complex null four-vector is nullMom of two spinors. WEAKER: needs conserved null momenta, nonvanishing channel propagators and reference brackets; part of the unfinished proof of the Parke-Taylor formula for the true amplitudes (LL-0267 stays conditional)."
+  note: "Comparison pending (Elvang-Huang p. 17 state the gauge invariance of the amplitude under the reference spinor as a consequence of the Ward identity; the three-gluon formulas are computed from the vertex rule (2.72) with the polarizations (2.49)-(2.50), with no source formula compared). Proof: the reference change shifts a polarization by a multiple of the momentum (epsPlus_sub_epsPlus, the new epsMinus_sub_epsMinus from the Schouten identity for square spinors), the amplitude is invariant under such a shift (multilinearity in one polarization and the Ward identity ward_all), applied leg by leg. Also a complex null four-vector is nullMom of two spinors. WEAKER: needs conserved null momenta, nonvanishing channel propagators and reference brackets; part of the unfinished proof of the Parke-Taylor formula for the true amplitudes (LL-0267 stays conditional). The three-gluon amplitudes for any helicities are proved as `Lightlike.SpinorHelicity.bgAmplitude_three_mmp_gen` and `Lightlike.SpinorHelicity.bgAmplitude_three_ppm_gen` in Lightlike/GR/MHVThreeGen.lean."
   since: unreleased
 - id: LL-0397
   title: "The on-shell BCFW recursion for the colour-ordered Feynman amplitudes of any number of gluons with negative gluons at 0 and j, in the good gauge: for generic spinor kinematics under the [0,1> shift the amplitude is the sum over the channels [1,d] of the factorized residues, the large-z falloff holding for the polarizations with references |1] and <0| (entire in z) by the reference independence"
@@ -5395,12 +5396,12 @@
   title: "The Spin(4) representation (j₊, j₋) = (n/2, m/2) is irreducible over the complex numbers, for every n, m: the external tensor product of two irreducible representations of SU(2) is an irreducible representation of SU(2) x SU(2)"
   area: Spin4
   file: Lightlike/Spin4/Rep.lean
-  decls: [Lightlike.Spin4.spin4Tensor_isIrreducible, Lightlike.Spin4.spin4Representation_isIrreducible, Lightlike.Spin4.isInvariant_eq_bot_or_eq_top, Lightlike.Spin4.isIrreducible_extTprod]
+  decls: [Lightlike.Spin4.spin4Tensor_isIrreducible, Lightlike.Spin4.spin4Representation_isIrreducible, Lightlike.Spin4.isInvariant_eq_bot_or_eq_top]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). The general statement isIrreducible_extTprod (Lightlike/Spin4/Burnside.lean) is the external tensor product of irreducible representations of two groups over an algebraically closed field, proved with Burnside's theorem; the SU(2) spin representations are irreducible by spinRepresentation_isIrreducible. The converse (these are all the irreducible representations) is Lightlike.Spin4.spin4Rep_complete (Completeness.lean). No hypotheses."
+  note: "Comparison pending (no source was read at a cited location). The general statement isIrreducible_extTprod (Lightlike/Spin4/Burnside.lean) is the external tensor product of irreducible representations of two groups over an algebraically closed field, proved with Burnside's theorem; the SU(2) spin representations are irreducible by spinRepresentation_isIrreducible. The converse (these are all the irreducible representations) is Lightlike.Spin4.spin4Rep_complete (Completeness.lean). No hypotheses. isIrreducible_extTprod (the external tensor product of irreducible representations is irreducible) is declared in Lightlike/Spin4/Burnside.lean and has its own entry."
   since: unreleased
 - id: LL-0410
   title: "The dimension of the Spin(4) representation (j₊, j₋) = (n/2, m/2) is (2j₊+1)(2j₋+1) = (n+1)(m+1), for the abstract tensor space and for the matrix space"
@@ -5771,14 +5772,14 @@
   title: Stellar equivalence and bistellar equivalence agree for closed combinatorial manifolds, in both directions, inside an infinite vertex type
   area: PL
   file: Lightlike/PL/PachnerMain.lean
-  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn, Lightlike.PL.SComplex.BistellarEquiv.stellarEquiv]
+  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn]
   status: proven
   tier: established
   source:
     refs:
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
-  note: "The two directions of Pachner's theorem, stellar version, the pieces of LL-0023. A bistellar equivalence implies a stellar equivalence for any complexes (BistellarEquiv.stellarEquiv, in Lightlike/PL/Pachner.lean). A stellar equivalence inside an infinite vertex type, from a closed combinatorial n-manifold K (IsMfdIn false n K), implies a bistellar equivalence inside it (StellarEquivIn.bistellarEquivIn), by induction on the stellar moves using that stellar equivalence preserves being a closed combinatorial manifold and that the stellar move at a face of a manifold is a chain of bistellar moves (bistellarEquivIn_starAt). KIND representation: Lickorish's Theorem 5.9 (Newman, Pachner), read at that location in the registry, states the equivalence for PL homeomorphic complexes; the statements here are about stellar equivalence, and the PL homeomorphism form is pachner_plHomeomorphic (LL-0065, from Newman's theorem), as the docstring says. The vertex type must be infinite (unlimited supply of new vertices), which the final statement SComplex.pachner removes by working with BistellarEquiv."
+  note: "The two directions of Pachner's theorem, stellar version, the pieces of LL-0023. A bistellar equivalence implies a stellar equivalence for any complexes (BistellarEquiv.stellarEquiv, in Lightlike/PL/Pachner.lean). A stellar equivalence inside an infinite vertex type, from a closed combinatorial n-manifold K (IsMfdIn false n K), implies a bistellar equivalence inside it (StellarEquivIn.bistellarEquivIn), by induction on the stellar moves using that stellar equivalence preserves being a closed combinatorial manifold and that the stellar move at a face of a manifold is a chain of bistellar moves (bistellarEquivIn_starAt). KIND representation: Lickorish's Theorem 5.9 (Newman, Pachner), read at that location in the registry, states the equivalence for PL homeomorphic complexes; the statements here are about stellar equivalence, and the PL homeomorphism form is pachner_plHomeomorphic (LL-0065, from Newman's theorem), as the docstring says. The vertex type must be infinite (unlimited supply of new vertices), which the final statement SComplex.pachner removes by working with BistellarEquiv. BistellarEquiv.stellarEquiv is declared in Lightlike/PL/Pachner.lean and has its own entry. The direction from bistellar to stellar equivalence is proved as `Lightlike.PL.SComplex.BistellarEquivIn.stellarEquivIn` in Lightlike/PL/Pachner.lean."
   since: unreleased
 
 - id: LL-0441
@@ -5940,12 +5941,12 @@
   title: "Shale's criterion for the CCR: in a Fock representation of the Weyl relations over a complex Hilbert space h, a Bogoliubov transformation T (a continuous real-linear bijection preserving the symplectic form Im⟪·,·⟫) is implemented by a unitary U with U W(f) = W(Tf) U if and only if its antilinear part is Hilbert-Schmidt; necessity and sufficiency are separate theorems"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/ShaleSufficiency.lean
-  decls: [Lightlike.OperatorAlgebras.shale_criterion, Lightlike.OperatorAlgebras.shale_necessity_of_implements, Lightlike.OperatorAlgebras.shale_sufficiency_of_hilbertSchmidt]
+  decls: [Lightlike.OperatorAlgebras.shale_criterion, Lightlike.OperatorAlgebras.shale_sufficiency_of_hilbertSchmidt]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending for this statement: Shale's own paper (1962) was not read, and the statement for a general symplectic transformation was not compared with Derezinski at a cited location (the comparison made for LL-0205 is for a unitary r of the one-particle space, Theorem 24, p. 27). The proofs are this library's own: necessity (ShaleNecessity.lean) from the Gaussian vacuum overlaps and the uncertainty matrix, sufficiency (ShaleSufficiency.lean) from the vacuum projections of finitely many modes, without a polar decomposition. Hypotheses, stated in the Lean theorems: h is a complex inner product space and the space K of the Fock representation is complete (the Lean statements also assume CompleteSpace h); T is a Bogoliubov transformation of h as defined in Weyl.lean; Implements is existence of a unitary of K with the intertwining relation. No unproved hypothesis."
+  note: "Comparison pending for this statement: Shale's own paper (1962) was not read, and the statement for a general symplectic transformation was not compared with Derezinski at a cited location (the comparison made for LL-0205 is for a unitary r of the one-particle space, Theorem 24, p. 27). The proofs are this library's own: necessity (ShaleNecessity.lean) from the Gaussian vacuum overlaps and the uncertainty matrix, sufficiency (ShaleSufficiency.lean) from the vacuum projections of finitely many modes, without a polar decomposition. Hypotheses, stated in the Lean theorems: h is a complex inner product space and the space K of the Fock representation is complete (the Lean statements also assume CompleteSpace h); T is a Bogoliubov transformation of h as defined in Weyl.lean; Implements is existence of a unitary of K with the intertwining relation. No unproved hypothesis. The necessity direction shale_necessity_of_implements is declared in Lightlike/OperatorAlgebras/ShaleNecessity.lean and has its own entry."
   since: unreleased
 - id: LL-0454
   title: "Peter–Weyl (Hilbert sum form) for the normalised Haar measure: for every compact Hausdorff group, L²(G, μ) with μ the Haar measure normalised on the whole group (Measure.haarMeasure ⊤) is the Hilbert direct sum of the isotypic components of the irreducible unitary representation classes, with no hypothesis on the measure"
@@ -6042,12 +6043,12 @@
   title: "The standard models of closed surfaces are fixed by orientability and Euler characteristic: the sphere with g handles has χ = 2 − 2g, the connected sum of k + 1 projective planes has χ = 1 − k, and two standard models of the same orientability and the same Euler characteristic are equal"
   area: Surfaces
   file: Lightlike/Surfaces/Classify.lean
-  decls: [Lightlike.Surfaces.stdModel_eq_of_inv, Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
+  decls: [Lightlike.Surfaces.stdModel_eq_of_inv]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis."
+  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis. euler2_stdModel_true and euler2_stdModel_false are declared in Lightlike/Surfaces/Models.lean and have their own entry. The Euler characteristics of the standard models are proved as `Lightlike.Surfaces.euler2_stdModel_true` and `Lightlike.Surfaces.euler2_stdModel_false` in Lightlike/Surfaces/Models.lean (see LL-0645)."
   since: unreleased
 - id: LL-0462
   title: The Lorentzian discrete Einstein equations - for non-degenerate squared edge lengths, the Lorentzian Regge action is stationary under every variation of the squared lengths that fixes the boundary lengths exactly when the sum over the interior triangles at each interior edge of the derivative of the triangle area with respect to the squared edge length times the Lorentzian deficit vanishes
@@ -6500,7 +6501,7 @@
       - {ref: freidel-louapre-2004, location: "Section III"}
       - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
   review: kernel-checked
-  note: "For a 4-dimensional complex K and two sets of triangles T, T′ that each force every triangle of K (Forces K K.tris T: iterating the forcing rule, a tetrahedron with three triangles of spin 0 has its fourth triangle and its virtual spin at 0), the gauge-fixed Ooguri state sum amplitudeGF K T cut equals amplitudeGF K T′ cut′ for all cutoffs cut, cut′ (amplitudeGF_eq_of_forces): in a colouring of nonzero weight everything vanishes, so both state sums are 1 (amplitudeGF_eq_one_of_forces). The same holds for two gauge sets (IsGauge, the collapsibility rule) that force (amplitudeGF_eq_of_isGauge_forces). This is a sufficient criterion for independence of the gauge choice, not a theorem about all gauge sets: IsGauge does not imply Forces, and for gauge sets that do not force every triangle the finite-cutoff state sum can depend on the gauge set (numerical evidence, not a Lean statement: scripts/spinfoam/gauge_independence_check.py, five 4-simplices glued non-manifold-wise with four different values at cutoff 1/2, and scripts/spinfoam/gauge_manifold_check.py, a 4-sphere triangulation with 24 4-simplices with state sums 1 and 7/2 at cutoffs 1/2 and 1). The general case of non-forcing gauge sets is an open question and is not claimed. The gauge rule is this library's proposal for the 4D analogue of the maximal tree of Freidel–Louapre (Section III of their paper is the verified location of the 3D gauge fixing), not a construction from the literature, and the independence statement is not in the sources: comparison with a source is not applicable to the criterion and pending for the 3D analogy. Removal of the cutoff is not proven."
+  note: "For a 4-dimensional complex K and two sets of triangles T, T′ that each force every triangle of K (Forces K K.tris T: iterating the forcing rule, a tetrahedron with three triangles of spin 0 has its fourth triangle and its virtual spin at 0), the gauge-fixed Ooguri state sum amplitudeGF K T cut equals amplitudeGF K T′ cut′ for all cutoffs cut, cut′ (amplitudeGF_eq_of_forces): in a colouring of nonzero weight everything vanishes, so both state sums are 1 (amplitudeGF_eq_one_of_forces). The same holds for two gauge sets (IsGauge, the collapsibility rule) that force (amplitudeGF_eq_of_isGauge_forces). This is a sufficient criterion for independence of the gauge choice, not a theorem about all gauge sets: IsGauge does not imply Forces, and for gauge sets that do not force every triangle the finite-cutoff state sum can depend on the gauge set (numerical evidence, not a Lean statement: scripts/spinfoam/gauge_independence_check.py, five 4-simplices glued non-manifold-wise with four different values at cutoff 1/2, and scripts/spinfoam/gauge_manifold_check.py, a 4-sphere triangulation with 24 4-simplices with state sums 1 and 7/2 at cutoffs 1/2 and 1). The general case of non-forcing gauge sets is an open question and is not claimed. The gauge rule is this library's proposal for the 4D analogue of the maximal tree of Freidel–Louapre (Section III of their paper is the verified location of the 3D gauge fixing), not a construction from the literature, and the independence statement is not in the sources: comparison with a source is not applicable to the criterion and pending for the 3D analogy. Removal of the cutoff is not proven. The value 1 at every cutoff is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces` in Lightlike/SpinFoam/Ooguri.lean."
   since: unreleased
 - id: LL-0498
   title: "The induced metric of a level set, defined pointwise as the metric restricted to the kernel of the differential of the defining function, is nondegenerate wherever the normal is not null: a tangent vector of the level set that is g-orthogonal to every tangent vector of the level set is zero"
@@ -6607,7 +6608,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "INFINITESIMAL (E, F, H on smooth vectors), NOT GROUP-LEVEL. For the principal-series model of SL(2,R) with multiplier |t|^{-τ-1}, ν = iτ, τ real, on smooth functions on R with the derived operators E = (iν − 1) x − x² d/dx, F = d/dx, H = (1 − iν) + 2x d/dx: if a sesquilinear form B has E, F, H skew, then B is not positive definite when τ = 1 (no_invariant_form_smooth_boundary, here) and when |τ| > 1 (no_invariant_form and no_invariant_form_smooth in NoInvariantForm.lean; they are the same argument with Casimir eigenvalue (τ² − 1)/4 > 0 on the K-fixed vector (1 + x²)^{-(τ+1)/2}, where W = E − F kills the vector, so B(v, Ωv) = −B(Hv, Hv)/4 − B(Ev, Ev) ≤ 0). At τ = 1 the Casimir eigenvalue is 0, so a positive definite skew form would force H v = 0, but (H v)(0) = 2 (eq_zero_of_casimir_zero). The complementary series is |τ| < 1 (s = (1 + τ)/2 in (0, 1)); this is the range where the Casimir argument gives no obstruction. The negative parameter is not a separate non-unitary case: τ ↦ −τ with |τ| < 1 gives the equivalent unitary complementary series, so the milestone hint 'σ < 0' needs no statement. Open limitation: τ = −1 is not decided by this argument (the constant function is an invariant vector there, E v = F v = H v = 0, so the K-fixed vector gives no contradiction); it is not claimed. The passage from a unitary group representation to skewness of E, F, H needs continuity of the form in a topology on the smooth vectors, which an abstract sesquilinear form does not have, so the statement is infinitesimal (difference of kind weaker from 'the representation is non-unitary'). The comparison with a source is not made: this is the standard Casimir sign argument, and no source location was read."
+  note: "INFINITESIMAL (E, F, H on smooth vectors), NOT GROUP-LEVEL. For the principal-series model of SL(2,R) with multiplier |t|^{-τ-1}, ν = iτ, τ real, on smooth functions on R with the derived operators E = (iν − 1) x − x² d/dx, F = d/dx, H = (1 − iν) + 2x d/dx: if a sesquilinear form B has E, F, H skew, then B is not positive definite when τ = 1 (no_invariant_form_smooth_boundary, here) and when |τ| > 1 (no_invariant_form and no_invariant_form_smooth in NoInvariantForm.lean; they are the same argument with Casimir eigenvalue (τ² − 1)/4 > 0 on the K-fixed vector (1 + x²)^{-(τ+1)/2}, where W = E − F kills the vector, so B(v, Ωv) = −B(Hv, Hv)/4 − B(Ev, Ev) ≤ 0). At τ = 1 the Casimir eigenvalue is 0, so a positive definite skew form would force H v = 0, but (H v)(0) = 2 (eq_zero_of_casimir_zero). The complementary series is |τ| < 1 (s = (1 + τ)/2 in (0, 1)); this is the range where the Casimir argument gives no obstruction. The negative parameter is not a separate non-unitary case: τ ↦ −τ with |τ| < 1 gives the equivalent unitary complementary series, so the milestone hint 'σ < 0' needs no statement. Open limitation: τ = −1 is not decided by this argument (the constant function is an invariant vector there, E v = F v = H v = 0, so the K-fixed vector gives no contradiction); it is not claimed. The passage from a unitary group representation to skewness of E, F, H needs continuity of the form in a topology on the smooth vectors, which an abstract sesquilinear form does not have, so the statement is infinitesimal (difference of kind weaker from 'the representation is non-unitary'). The comparison with a source is not made: this is the standard Casimir sign argument, and no source location was read. The case |τ| > 1 is proved as `Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth` in Lightlike/Lorentz/SL2RPlancherel/NoInvariantForm.lean."
   since: unreleased
 - id: LL-0507
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at six gluons: the maximal closed class Gmax (all the reductions of the induction satisfy their hypotheses) is closed under the reductions, and an explicit rational six-gluon point lies in Gmax 3 j for every position j = 1, ..., 5 of the second negative gluon, so that the theorem trueAmp_eq_ptN applies to it"
@@ -6618,7 +6619,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source states the genericity conditions of the Feynman-rule induction; the Parke-Taylor formula is compared in the entry of the Parke-Taylor induction). The class Gmax (MHVMax.lean, closedClass_Gmax) unfolds the far step and the cyclic step along the reductions of the induction down to three gluons, so it is closed by construction; the point of TestsMHVSix.lean (found by a rational search, scripts not part of the library) satisfies every hypothesis of every reduction: all brackets and propagators of the shifted channels are checked by norm_num through the bracket formulas of MHVBrackets.lean (mdot_range_self, mdot_range_ref, zpole_eq_sums), with the pole spinors given explicitly. With the four-gluon entry (four gluons, all generic kinematics) and the five-gluon entry (five gluons) this removes the caveat that the class is empty beyond three gluons; for seven gluons the same method gives an explicit point in Gmax 4 j for j = 1, ..., 6 (gmax_seven in TestsMHVSeven.lean, not a catalogue entry); for eight or more gluons that the class is nonempty is not proved."
+  note: "Comparison pending (no source states the genericity conditions of the Feynman-rule induction; the Parke-Taylor formula is compared in the entry of the Parke-Taylor induction). The class Gmax (MHVMax.lean, closedClass_Gmax) unfolds the far step and the cyclic step along the reductions of the induction down to three gluons, so it is closed by construction; the point of TestsMHVSix.lean (found by a rational search, scripts not part of the library) satisfies every hypothesis of every reduction: all brackets and propagators of the shifted channels are checked by norm_num through the bracket formulas of MHVBrackets.lean (mdot_range_self, mdot_range_ref, zpole_eq_sums), with the pole spinors given explicitly. With the four-gluon entry (four gluons, all generic kinematics) and the five-gluon entry (five gluons) this removes the caveat that the class is empty beyond three gluons; for seven gluons the same method gives an explicit point in Gmax 4 j for j = 1, ..., 6 (gmax_seven in TestsMHVSeven.lean, not a catalogue entry); for eight or more gluons that the class is nonempty is not proved. That Gmax is closed under the reductions is proved as `Lightlike.SpinorHelicity.closedClass_Gmax` in Lightlike/GR/MHVMax.lean."
   since: unreleased
 - id: LL-0508
   title: "The Parke-Taylor formula for four gluons from the Feynman rules on all generic kinematics: for momentum-conserving four-gluon kinematics with all angle and square brackets nonzero and generic references, the colour-ordered Berends-Giele amplitude with the negative gluons at 0 and j (any position) equals <0j>^4/(<01><12><23><30>)"
@@ -6800,7 +6801,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Conditional on the Lean proposition PachnerForwardHyp Same (Same-related complexes have a common forward descendant under the 2-3 and 1-4 moves), which is not proved by this theorem or assumed true; the stellar form of Pachner's theorem for Complex3 is the theorem pachner3 (PL/PachnerMoves.lean, catalogued with milestone PL2), and whether it yields this forward form was not established here. Comparison pending: no source was read at a cited location. The cut-off is a regulator, so this is the form in which independence holds before the cut-off is removed; it is not the statement that the cut-off amplitude is a triangulation invariant. The unconditional version, with PachnerForwardHyp proven (Adiprasito–Pak, arXiv:2404.05930), is the milestone PL7c."
+  note: "Conditional on the Lean proposition PachnerForwardHyp Same (Same-related complexes have a common forward descendant under the 2-3 and 1-4 moves), which is not proved by this theorem or assumed true; the stellar form of Pachner's theorem for Complex3 is the theorem pachner3 (PL/PachnerMoves.lean, catalogued with milestone PL2), and whether it yields this forward form was not established here. Comparison pending: no source was read at a cited location. The cut-off is a regulator, so this is the form in which independence holds before the cut-off is removed; it is not the statement that the cut-off amplitude is a triangulation invariant. The unconditional version, with PachnerForwardHyp proven (Adiprasito–Pak, arXiv:2404.05930), is the milestone PL7c. The hypothesis PachnerForwardHyp Same is false in general for pairs of PL-homeomorphic triangulations (docs/notes/pl7c-bridge.md, §§2–3, proofs on paper, with numerics that agree): the two results of two different 2-3 moves on the suspended octahedron have no common forward descendant, and the join C₃ ⋆ C₃ and its image under the transposition of the vertices 0 and 3 have no common forward descendant. So this theorem is not general triangulation independence: it applies only to pairs of triangulations that do have a common forward descendant. The sentence above that identifies the unconditional version with the milestone PL7c therefore does not hold in that form: the two missing steps from pachner3 to PachnerForwardHyp, G1 (forward confluence) and G2 (renaming), are false, and PachnerForwardHyp Same fails for every relation Same that contains the pairs of triangulations of one closed combinatorial 3-manifold (pl7c-bridge.md, §§2–3); what PL7c becomes is the maintainers' decision."
   since: unreleased
 - id: LL-0523
   title: "The r = 3 Turaev–Viro state sum is the same along any chain of 3D moves: it is unchanged by the 3-2 move and by the 4-1 move (the inverses of the 2-3 and 1-4 moves), hence along any chain of moves on closed combinatorial 3-manifolds"
@@ -7077,7 +7078,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "GE7 m1 (main statement), assembled from the layers NullDirection, ScriAction (group law, scriAct_comp), SphereConformal, ScriLimit and ScriDilation (dilation, scriDil_scriAct). Comparison pending (no source was read at a cited location): the standard action of the Poincaré group on future null infinity, where the retarded time transforms with the factor K and the sphere by the Möbius action. Limits: Cartesian retarded time and direction, not the compactified chart; the Poincaré group is the set of pairs (Λ, a) with Λ an orthochronous Lorentz matrix, not a group type (the group law and the composition rule hold for the pairs); the conformal factor on the sphere is stated through the length of the differential of the direction map on tangent vectors, not as an equation of metrics on a manifold; the dilation is a separate theorem (scriDil_scriAct) and is not part of this statement; the BMS supertranslations are not treated."
+  note: "GE7 m1 (main statement), assembled from the layers NullDirection, ScriAction (group law, scriAct_comp), SphereConformal, ScriLimit and ScriDilation (dilation, scriDil_scriAct). Comparison pending (no source was read at a cited location): the standard action of the Poincaré group on future null infinity, where the retarded time transforms with the factor K and the sphere by the Möbius action. Limits: Cartesian retarded time and direction, not the compactified chart; the Poincaré group is the set of pairs (Λ, a) with Λ an orthochronous Lorentz matrix, not a group type (the group law and the composition rule hold for the pairs); the conformal factor on the sphere is stated through the length of the differential of the direction map on tangent vectors, not as an equation of metrics on a manifold; the dilation is a separate theorem (scriDil_scriAct) and is not part of this statement; the BMS supertranslations are not treated. That n ↦ n′ has the stated differential is proved as `Lightlike.hasDerivAt_nullDirMap` in Lightlike/GR/AdSConformalBoundary/SphereConformal.lean (see LL-0543)."
   since: unreleased
 - id: LL-0547
   title: The Einstein tensor of a locally smooth Levi-Civita connection on a manifold modelled with corners on any finite-dimensional real normed space is divergence free, without a Hausdorff hypothesis
@@ -7156,7 +7157,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Comparison pending (no source was read at a cited location): the embedding of anti-de Sitter space as the quadric in R^{2,3} and of its conformal boundary as the projectivised null cone is Blau, Lecture Notes on General Relativity, Section 39.1 and 39.3.2, to be read before the comparison is claimed. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only."
+  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Comparison pending (no source was read at a cited location): the embedding of anti-de Sitter space as the quadric in R^{2,3} and of its conformal boundary as the projectivised null cone is Blau, Lecture Notes on General Relativity, Section 39.1 and 39.3.2, to be read before the comparison is claimed. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean."
   since: unreleased
 - id: LL-0554
   title: The round 2-sphere of radius r has scalar curvature 2/r^2 at every point, for the intrinsic scalar curvature of every locally smooth Levi-Civita connection
@@ -7173,14 +7174,14 @@
   title: The smooth Killing fields of a metric of any signature are closed under sums and real multiples and form a real Lie algebra under the bracket of vector fields
   area: Spacetime
   file: Lightlike/Spacetime/KillingLieAlgebra.lean
-  decls: [Lightlike.IsKillingNear.add, Lightlike.IsKillingNear.smul, Lightlike.killingSubmodule, Lightlike.instLieRingKilling, Lightlike.instLieAlgebraKilling]
+  decls: [Lightlike.killingSubmodule, Lightlike.instLieRingKilling, Lightlike.instLieAlgebraKilling]
   status: proven
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (5.46)", check: "commutator"}
   review: kernel-checked
-  note: "The smooth fields that are Killing near a point (the Lie derivative of g vanishes near the point on all smooth fields) are closed under sums and real multiples (IsKillingNear.add, .smul, from the additivity of the Lie derivative in the field) and, with the bracket of LL-0172, form a real vector space killingSubmodule with a LieRing and LieAlgebra structure; the Jacobi identity is Mathlib's mlieBracket_jacobi. Carroll states only that the commutator of Killing fields is Killing (p. 141, after eq. (5.46)), not the linear structure or the Jacobi identity, which are the standard properties of the bracket. Limits: the carrier is the smooth fields that are Killing near the given point (germs are not identified), so it is a Lie algebra of fields defined on a neighbourhood of that point; it is not a statement about global Killing fields or the dimension bound. Comparison with a source for the Lie algebra structure is pending."
+  note: "The smooth fields that are Killing near a point (the Lie derivative of g vanishes near the point on all smooth fields) are closed under sums and real multiples (IsKillingNear.add, .smul, from the additivity of the Lie derivative in the field) and, with the bracket of LL-0172, form a real vector space killingSubmodule with a LieRing and LieAlgebra structure; the Jacobi identity is Mathlib's mlieBracket_jacobi. Carroll states only that the commutator of Killing fields is Killing (p. 141, after eq. (5.46)), not the linear structure or the Jacobi identity, which are the standard properties of the bracket. Limits: the carrier is the smooth fields that are Killing near the given point (germs are not identified), so it is a Lie algebra of fields defined on a neighbourhood of that point; it is not a statement about global Killing fields or the dimension bound. Comparison with a source for the Lie algebra structure is pending. IsKillingNear.add and IsKillingNear.smul are declared in Lightlike/Spacetime/KillingAlgebra.lean and have their own entry."
   since: unreleased
 - id: LL-0556
   title: The Poincare ball model of hyperbolic space, the conformal-time chart of de Sitter space and the Poincare patch of anti-de Sitter space are coordinate metrics (smooth, symmetric, invertible) on their open domains
@@ -7303,7 +7304,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). In v = cosh xi the pairing with (cosh - 1)^(i+s)/sinh^(l+s) is the moment of order i of (d/dv)^l ((v-1)^s G^(s)), which is a boundary value at v = 1 (integral_pow_mul_iteratedDeriv): it vanishes for every image (integral_hLRN_mul_phiN, LadderOppositeOrth.lean), and conversely the moment conditions make the l-fold primitive vanish to order s at v = 1 (it is a polynomial there, eq_taylor_of_iteratedDeriv_eq_zero), so it is (v-1)^s times a smooth function. The min(l, s) directions span the discrete part of the block (for (1, -1): 1/(1 + cosh xi), phiN_one_one_zero); the comparison with the discrete series matrix coefficients is the other stream's layer 3. Standard; no source consulted."
+  note: "Layer 2c-v of the Plancherel formula on SL(2,R). In v = cosh xi the pairing with (cosh - 1)^(i+s)/sinh^(l+s) is the moment of order i of (d/dv)^l ((v-1)^s G^(s)), which is a boundary value at v = 1 (integral_pow_mul_iteratedDeriv): it vanishes for every image (integral_hLRN_mul_phiN, LadderOppositeOrth.lean), and conversely the moment conditions make the l-fold primitive vanish to order s at v = 1 (it is a polynomial there, eq_taylor_of_iteratedDeriv_eq_zero), so it is (v-1)^s times a smooth function. The min(l, s) directions span the discrete part of the block (for (1, -1): 1/(1 + cosh xi), phiN_one_one_zero); the comparison with the discrete series matrix coefficients is the other stream's layer 3. Standard; no source consulted. The orthogonality of the ladder images to the discrete directions (the direction from image to orthogonality) is proved as `Lightlike.Lorentz.SL2RPlancherel.integral_hLRN_mul_phiN` in Lightlike/Lorentz/SL2RPlancherel/LadderOppositeOrth.lean."
   since: unreleased
 - id: LL-0567
   title: "The discrete part of an opposite-sign block of SL(2,R): for natural l, s, in L2(0, infinity) the closure of the vectors pi sqrt(sinh xi) h(xi), h running over the (l, -s) ladder images of the radial generators, is the orthogonal complement of the span of the min(l, s) vectors sqrt(sinh xi) (cosh xi - 1)^(i+s) / sinh^(l+s) xi, l - s <= i < l; on these images the weighted transform sqrt(rho tanh(pi rho) w_l w_s)/2 times the spherical transform is isometric"
@@ -7514,12 +7515,12 @@
   title: "The Dirac spectrum of the round unit 2-sphere on the sections of its spinor bundle: for a Clifford module of real dimension 4 and the spin structure of the 2-sphere, a nonzero smooth section σ of the spinor bundle with Dσ = λσ exists exactly for λ = ±(k+1), k a natural number, and these eigenvalues have real multiplicity 4(k+1), i.e. complex multiplicity 2(k+1)"
   area: GR
   file: Lightlike/Dirac/SphereSpectrumSections.lean
-  decls: [Lightlike.Dirac.sphere_dirac_spectrum_sections, Lightlike.Dirac.eigenSections, Lightlike.Dirac.mem_eigenSections, Lightlike.Dirac.sphereSpinStructure]
+  decls: [Lightlike.Dirac.sphere_dirac_spectrum_sections, Lightlike.Dirac.eigenSections, Lightlike.Dirac.mem_eigenSections]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). The manifold is the library's S2 (Mathlib's unit sphere of ℝ³, model I2) with the round metric; sphereSpinStructure has two orthonormal frames from explicit stereographic projections from the north and the south pole, the frame change a rotation and its Spin(2) lift ι(y/|y|)ι(e₁) (Lightlike/Dirac/SphereSpin.lean). eigenSections ρ λ = {σ | σ.dirac = λ • σ} (mem_eigenSections). The proof identifies the eigensections with the two-chart eigenspinors of sphere_spectrum through the north chart: the spin-connection coefficients of the north frame are y_c δ_ab − y_b δ_ac (connForm_sphere_north, Koszul formula), so the Dirac operator in the north frame is the chart operator diracF ρ stereoF stereoOmega (dirac_sphere_north), and the south frame gives the transfer of the two-chart model (transfer_identity). Non-vacuity: the quaternions as the Cl₂-module (SphereSpectrumTests)."
+  note: "Comparison pending (no source was read at a cited location). The manifold is the library's S2 (Mathlib's unit sphere of ℝ³, model I2) with the round metric; sphereSpinStructure has two orthonormal frames from explicit stereographic projections from the north and the south pole, the frame change a rotation and its Spin(2) lift ι(y/|y|)ι(e₁) (Lightlike/Dirac/SphereSpin.lean). eigenSections ρ λ = {σ | σ.dirac = λ • σ} (mem_eigenSections). The proof identifies the eigensections with the two-chart eigenspinors of sphere_spectrum through the north chart: the spin-connection coefficients of the north frame are y_c δ_ab − y_b δ_ac (connForm_sphere_north, Koszul formula), so the Dirac operator in the north frame is the chart operator diracF ρ stereoF stereoOmega (dirac_sphere_north), and the south frame gives the transfer of the two-chart model (transfer_identity). Non-vacuity: the quaternions as the Cl₂-module (SphereSpectrumTests). The spin structure sphereSpinStructure used here is a definition of Lightlike/Dirac/SphereSpin.lean."
   since: unreleased
 - id: LL-0585
   title: Stellar subdivisions of a closed combinatorial 3-manifold at a tetrahedron or a triangle are forward Pachner moves, and no edge subdivision is a forward descendant
@@ -7777,14 +7778,14 @@
   title: The Plancherel formula of SL(2,ℝ) for every F in L²(SL(2,ℝ)) in terms of the library's even and odd principal series and the discrete series D_n^+ and D_n^-, over all K-types, with the densities ρ tanh(πρ) and ρ coth(πρ) and the formal degrees (n − 1)/(8π²)
   area: Lorentz
   file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTie.lean
-  decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_tie, Lightlike.Lorentz.SL2ROddPlancherel.hsSeries, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityE, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityO, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae_of_integrable, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_ae_of_integrable, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_unique, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_unique, Lightlike.Lorentz.SL2ROddPlancherel.hsMinus_eq_discreteSeries, Lightlike.Lorentz.SL2ROddPlancherel.hsPlus_eq_discreteSeriesMinus, Lightlike.Lorentz.SL2ROddPlancherel.formalDegree_eq_half_weight]
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_tie, Lightlike.Lorentz.SL2ROddPlancherel.hsSeries, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityE, Lightlike.Lorentz.SL2ROddPlancherel.sq_tieDensityO]
   status: proven
   tier: established
   source:
     refs:
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
   review: kernel-checked
-  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L² (hsMinus_eq_discreteSeries, hsPlus_eq_discreteSeriesMinus). tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure (formalDegree_eq_half_weight). Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral). Comparison with the source: pending; Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement."
+  note: "For every F in L²(SL(2,ℝ)) (plancherel_tie): ‖F‖² = (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutEven F (a,b)‖² + (2π)² Σ_{(a,b)∈ℤ²} ‖tieOutOdd F (a,b)‖² + Σ_{n≥2} d_n (hsSeries (discreteSeries n) F + hsSeries (discreteSeriesMinus n) F), d_n = formalDegree n = (n − 1)/(8π²), where hsSeries D F = Σ_{j,l} |∫ F(g) ⟨ê_j, D(g) ê_l⟩ dg|² in the orthonormal K-type basis kUnit (weights n + 2k, all k) of the library's D_n^+ (discreteSeries) and D_n^- (discreteSeriesMinus); the discrete terms hold literally for every F in L² (hsMinus_eq_discreteSeries, hsPlus_eq_discreteSeriesMinus). tieOutEven F (a,b) and tieOutOdd F (a,b) are vectors of L²(0,∞) for the even K-types (2a,2b) and the odd ones (2a+1,2b+1), all of ℤ²; for every F in L¹ ∩ L² they are, for almost every ρ > 0, tieDensityE ρ · ∫ F(g) ⟨e_a, π^{even}_{-2ρ}(g) e_b⟩ dg and tieDensityO ρ · ∫ F(g) ⟨e_a, π^{odd}_{±2ρ}(g) e_b⟩ dg (tieOutEven_ae_of_integrable, tieOutOdd_ae_of_integrable), the matrix coefficients of the library's principal series principalSeries 0 and principalSeries 1 in their K-type bases kVecL2 and weightL2 1, with tieDensityE² = ρ tanh(πρ)/(π²(2π)⁴) and tieDensityO² = ρ coth(πρ)/(π²(2π)⁴) (sq_tieDensityE, sq_tieDensityO). Differences from the theorem as usually stated: (1) for F in L² outside L¹ the coefficient integral need not converge, and the transforms are the unique continuous extension of their values on the smooth compactly supported functions (tieOutEven_unique, tieOutOdd_unique); (2) the transforms are the block outputs of the K × K decomposition multiplied by the conjugate of the unimodular phase of their ladder construction, which leaves every norm unchanged; (3) the weight is (n − 1)/(8π²) = (n/2 − 1/2)/(4π²) with n the lowest K-weight, i.e. (n′ − 1/2) for the half weight n′ = n/2, in the normalisation haarR of the Haar measure (formalDegree_eq_half_weight). Surjectivity of the transform (the unitary equivalence onto the direct integral) is proved for the normalised transform planT: planT_onto and planT_bijective (LL-0648), with the Plancherel identity norm_sq_planT (LL-0649) and the intertwining of the regular representations (LL-0650). Comparison with the source: done for the normalised form in LL-0647 (Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80), every constant matched); Knapp (Chapter II) is cited as the reference for the Plancherel theorem of SL(2,ℝ) and was not read at the statement. The ingredients tieOutEven_ae_of_integrable and tieOutOdd_ae_of_integrable (TieCompact.lean), tieOutEven_unique and tieOutOdd_unique (TieExtension.lean), hsMinus_eq_discreteSeries and formalDegree_eq_half_weight (DiscreteTie.lean) and hsPlus_eq_discreteSeriesMinus (DiscreteMinusTie.lean), all in Lightlike/Lorentz/SL2ROddPlancherel/, are cited in the Lorentz API map. The identification of the even block with the even principal series is proved as `Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae` in Lightlike/Lorentz/SL2ROddPlancherel/EvenTieOut.lean."
   since: unreleased
 - id: LL-0607
   title: "A curve with timelike velocity almost everywhere, without a margin, still joins its endpoints in the timelike future"
@@ -8077,7 +8078,7 @@
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
   review: kernel-checked
-  note: "With μ = haarR/(4π²) (haarN) and the orthonormal K-type bases ê_k = π^{-1/2} e_k of principalSeries 0 and principalSeries 1 (eHat, oHat; norm_eHat, norm_oHat, from ‖e_k‖² = π, norm_sq_kVecL2 and norm_sq_weightL2), for every f in L¹(μ) ∩ L²(μ) (plancherel_normalized): ∫ |f|² dμ = Σ_{(a,b)∈ℤ²} ∫_0^∞ ρ tanh(πρ) |∫ f(g) ⟨ê_a, π^{even}_{-2ρ}(g) ê_b⟩ dμ(g)|² dρ + Σ_{(a,b)∈ℤ²} ∫_0^∞ ρ coth(πρ) |∫ f(g) ⟨ê_a, π^{odd}_{±2ρ}(g) ê_b⟩ dμ(g)|² dρ + Σ_{n≥2} (n/2 − 1/2) (Σ_{j,l} |∫ f(g) ⟨ê_j, D_n^+(g) ê_l⟩ dμ(g)|² + Σ_{j,l} |∫ f(g) ⟨ê_j, D_n^-(g) ê_l⟩ dμ(g)|²), with the library's discreteSeries n and discreteSeriesMinus n in their orthonormal K-type basis kUnit, over all K-types. The inner product is conjugate-linear in its first argument, so ⟨ê_a, π(g) ê_b⟩ is the (a, b) matrix entry. Labels: D_n^± is indexed by its lowest K-weight n ≥ 2, so its Bargmann label is j = n/2 (j = 1, 3/2, 2, …) and the weight n/2 − 1/2 is j − 1/2. The library's principalSeries ε ν has the multiplier |t|^{iν − 1}, so ν = −2ρ is the parameter s = 1/2 + iρ; the odd blocks (a, b) with a ≥ 0 > b use ν = 2ρ (oddParam), the equivalent representation: π_{-ν} ≅ π_ν through an intertwining operator diagonal in the K-type basis with entries of modulus one, so the moduli of the coefficients are the same at ±2ρ (the intertwiner is not formalised; the formula is stated with the parameter used). For a general f in L²(μ) the coefficient integrals need not converge (the principal-series coefficients are not square integrable); the formula holds with the transforms tieOutEven, tieOutOdd of L²(0, ∞) (plancherel_normalized_L2), which are √(ρ tanh(πρ)) and √(ρ coth(πρ)) times these coefficients for f in L¹ ∩ L² (tieOutEven_ae_normalized, tieOutOdd_ae_normalized) and are their unique continuous extension (tieOutEven_unique_normalized, tieOutOdd_unique_normalized). Comparison with Kitaev, Section 4.4: eq. (82) gives, for the universal cover, the Plancherel measure (2π)^{-2} s sinh(2πs)/(cosh(2πs) + cos(2πμ)) ds on the principal series C^μ_{1/4+s²} and (2π)^{-2} (λ − 1/2) dλ on the discrete series D^±_λ, λ > 1/2, and eq. (83) its case μ = 0 (PSL(2,ℝ)): (2π)^{-2} s tanh(πs) ds and (2π)^{-2} (n − 1/2) for D^±_n, n = 1, 2, …. Dictionary, checked by the Casimir values (the library's −(1 + ν²)/4 and (n/2)(n/2 − 1) against Kitaev's q = λ(1 − λ), with the opposite sign convention): the library's D_n^± with lowest K-weight n is Kitaev's D^±_λ with λ = n/2 (Kitaev's L_0 has half the K-weight); n even (2, 4, …) is μ = 0, λ = 1, 2, …, and n odd (3, 5, …) is μ = 1/2, λ = 3/2, 5/2, …; principalSeries 0 at ν = ∓2ρ is C^0 with λ = 1/2 + is, s = ρ, and principalSeries 1 is C^{1/2}. In this labelling the weights here, ρ tanh(πρ), ρ coth(πρ) and n/2 − 1/2 = λ − 1/2, have the same ratios as Kitaev's, and with haarR (rather than haarN) and orthonormal bases the common factor is 1/(4π²) = (2π)^{-2}, as in (82). The odd sector (μ = 1/2, giving s coth(πs) from sinh(2x)/(cosh(2x) − 1) = coth x) is a substitution into (82) made here; the paper states only (82) and the case μ = 0. Whether haarR is the normalisation (sinh ξ) dξ dφ dϑ of the paper is not checked; the ratios do not depend on it. Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral) and its equivariance. Knapp (Chapter II) was not read at the statement."
+  note: "With μ = haarR/(4π²) (haarN) and the orthonormal K-type bases ê_k = π^{-1/2} e_k of principalSeries 0 and principalSeries 1 (eHat, oHat; norm_eHat, norm_oHat, from ‖e_k‖² = π, norm_sq_kVecL2 and norm_sq_weightL2), for every f in L¹(μ) ∩ L²(μ) (plancherel_normalized): ∫ |f|² dμ = Σ_{(a,b)∈ℤ²} ∫_0^∞ ρ tanh(πρ) |∫ f(g) ⟨ê_a, π^{even}_{-2ρ}(g) ê_b⟩ dμ(g)|² dρ + Σ_{(a,b)∈ℤ²} ∫_0^∞ ρ coth(πρ) |∫ f(g) ⟨ê_a, π^{odd}_{±2ρ}(g) ê_b⟩ dμ(g)|² dρ + Σ_{n≥2} (n/2 − 1/2) (Σ_{j,l} |∫ f(g) ⟨ê_j, D_n^+(g) ê_l⟩ dμ(g)|² + Σ_{j,l} |∫ f(g) ⟨ê_j, D_n^-(g) ê_l⟩ dμ(g)|²), with the library's discreteSeries n and discreteSeriesMinus n in their orthonormal K-type basis kUnit, over all K-types. The inner product is conjugate-linear in its first argument, so ⟨ê_a, π(g) ê_b⟩ is the (a, b) matrix entry. Labels: D_n^± is indexed by its lowest K-weight n ≥ 2, so its Bargmann label is j = n/2 (j = 1, 3/2, 2, …) and the weight n/2 − 1/2 is j − 1/2. The library's principalSeries ε ν has the multiplier |t|^{iν − 1}, so ν = −2ρ is the parameter s = 1/2 + iρ; the odd blocks (a, b) with a ≥ 0 > b use ν = 2ρ (oddParam), the equivalent representation: π_{-ν} ≅ π_ν through an intertwining operator diagonal in the K-type basis with entries of modulus one, so the moduli of the coefficients are the same at ±2ρ (the intertwiner is not formalised; the formula is stated with the parameter used). For a general f in L²(μ) the coefficient integrals need not converge (the principal-series coefficients are not square integrable); the formula holds with the transforms tieOutEven, tieOutOdd of L²(0, ∞) (plancherel_normalized_L2), which are √(ρ tanh(πρ)) and √(ρ coth(πρ)) times these coefficients for f in L¹ ∩ L² (tieOutEven_ae_normalized, tieOutOdd_ae_normalized) and are their unique continuous extension (tieOutEven_unique_normalized, tieOutOdd_unique_normalized). Comparison with Kitaev, Section 4.4 (numbering of the PDF of arXiv:1711.08169v2, 21 Aug 2018; the HTML rendering numbers the same displays (82), (83)): eq. (79) gives, for the universal cover, the Plancherel measure (2π)^{-2} s sinh(2πs)/(cosh(2πs) + cos(2πμ)) ds on the principal series C^μ_{1/4+s²} and (2π)^{-2} (λ − 1/2) dλ on the discrete series D^±_λ, λ > 1/2, and eq. (80) its case μ = 0 (PSL(2,ℝ)): (2π)^{-2} s tanh(πs) ds and (2π)^{-2} (n − 1/2) for D^±_n, n = 1, 2, …. Dictionary, checked by the Casimir values (the library's −(1 + ν²)/4 and (n/2)(n/2 − 1) against Kitaev's q = λ(1 − λ), with the opposite sign convention): the library's D_n^± with lowest K-weight n is Kitaev's D^±_λ with λ = n/2 (Kitaev's L_0 has half the K-weight); n even (2, 4, …) is μ = 0, λ = 1, 2, …, and n odd (3, 5, …) is μ = 1/2, λ = 3/2, 5/2, …; principalSeries 0 at ν = ∓2ρ is C^0 with λ = 1/2 + is, s = ρ, and principalSeries 1 is C^{1/2}. In this labelling the weights here, ρ tanh(πρ), ρ coth(πρ) and n/2 − 1/2 = λ − 1/2, have the same ratios as Kitaev's, and with haarR (rather than haarN) and orthonormal bases the common factor is 1/(4π²) = (2π)^{-2}, as in (79). Eq. (80) is the source of the discrete weight (n − 1/2) of the HA3 done-when, whose n is Kitaev's λ = n_library/2: (n_library − 1)/(8π²) = (2π)^{-2} (λ − 1/2). The odd sector (μ = 1/2, giving s coth(πs) from sinh(2x)/(cosh(2x) − 1) = coth x) is a substitution into (79) made here; the paper states only (79) and the case μ = 0. Whether haarR is the normalisation (sinh ξ) dξ dφ dϑ of the paper is not checked; the ratios do not depend on it. Not proved: surjectivity of the transform (the unitary equivalence onto the direct integral) and its equivariance. Knapp (Chapter II) was not read at the statement."
   since: unreleased
 - id: LL-0629
   title: "On a compact Riemannian n-manifold (any n ≥ 0, possibly empty) L²(M, vol_g) has an orthonormal basis of eigenfunctions of the scalar Laplacian, and the heat trace Σ e^{-tλ_k} has the small-time expansion Σ a_k t^{k - n/2} with a₀ = (4π)^{-n/2} vol(M) and a₁ = (4π)^{-n/2} ∫ R/6"
@@ -8091,4 +8092,261 @@
       - {ref: vassilevich-2003, location: "eq. (4.27)", check: "6E"}
   review: kernel-checked
   note: "For a compact, Hausdorff, second-countable smooth manifold M without boundary modelled on ℝⁿ, any n ≥ 0 and M possibly empty, and a smooth Riemannian metric g (heatTrace_hasHeatExpansion_general): L²(M, vol_g), complex-valued, has an orthonormal basis (b_k)_{k∈ι} indexed by a countable type, with continuous representatives φ_k whose real and imaginary parts are C^∞ and satisfy Δ_g φ_k = λ_k φ_k for the scalar Laplace–Beltrami operator Δ_g; the heat trace Θ(t) = Σ_k e^{-tλ_k} converges for t > 0; and for every K, Θ(t) = Σ_{k<K} a_k t^{k - n/2} + O(t^{K - n/2}) as t → 0⁺, with a₀ = (4π)^{-n/2} vol_g(M) and a₁ = (4π)^{-n/2} ∫_M R/6 dvol_g, R the scalar curvature of the Levi-Civita connection. For M non-empty and n > 0 this is LL-0627 (there ι = ℕ). For M = ∅ the basis is empty, Θ = 0 and every a_k = 0. For n = 0, M is finite, vol_g is the counting measure and Δ_g = 0, so the points give the basis with λ = 0, Θ(t) = #M, a₀ = #M and a_k = 0 for k ≥ 1. The ordering 0 = λ₀ ≤ λ₁ ≤ … → ∞ of the eigenvalues is not part of this statement; it is LL-0627. Comparison with the source: pending; Vassilevich (2003), eq. (4.27), is cited as in LL-0296 to LL-0298 and LL-0627 for a₁ = (4π)^{-n/2} ∫R/6 of the scalar Laplacian and was not read at that location for this entry."
+  since: unreleased
+- id: LL-0630
+  title: The discrete part of L²(SL(2,ℝ)) is the ℓ² space of the matrix coefficients of the discrete series
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteOnto.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.exists_mem_discreteAll_inner_eq, Lightlike.Lorentz.SL2RPlancherel.discreteBasis_repr_apply]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "The normalised matrix coefficients of all holomorphic and antiholomorphic discrete series D_n^±, n ≥ 2, are a Hilbert basis of the discrete part discreteAll of L²(SL(2,ℝ)) (discreteBasis), with coordinates the inner products with the coefficients (discreteBasis_repr_apply); every square-summable family of coefficients is attained by an element of the discrete part (exists_mem_discreteAll_inner_eq). Comparison with the source: pending; Knapp (Chapter II) was not read at the statement."
+  since: unreleased
+- id: LL-0631
+  title: The Plancherel isometries of the even K-type blocks of L²(SL(2,ℝ)) are onto
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/EvenBlockSurjective.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.blockL2_onto, Lightlike.Lorentz.SL2RPlancherel.blockL2N_onto, Lightlike.Lorentz.SL2RPlancherel.coshApproxIter]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "For all natural r, l the block isometry blockL2 r l of the same-sign even K-types (2l, −2r) is onto L²(0, ∞) (blockL2_onto), and so is the isometry blockL2N s l of the continuous part of an opposite-sign even block (blockL2N_onto). The proof (BlockSameSurjective.lean) writes the block target as π √W Φ(𝒜G), W = w_l w_r a positive even polynomial of degree 2(l + r), approximates in H^{l+r+1} by Abel transforms using exists_cutoff_approx_iter and the C^k cosh approximation exists_cosh_cutoff_approx_iter (coshApproxIter), and concludes with the fundamental lemma. No hypothesis. Comparison with the source: pending; Knapp (Chapter II) was not read at the statement."
+  since: unreleased
+- id: LL-0632
+  title: The K × K decomposition of L²(SL(2,ℝ)) is onto the square-summable families of components with m₀ − m₁ even
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/KKSurjective.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.kkIso_surjective, Lightlike.Lorentz.SL2RPlancherel.cartanZ_kak, Lightlike.Lorentz.SL2RPlancherel.cartanW_kak, Lightlike.Lorentz.SL2RPlancherel.kkCoeff_kkTest]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
+  review: kernel-checked
+  note: "kkIso_surjective: every v in ℓ²(ℤ², L²(0, ∞)) whose components with m₀ − m₁ odd vanish is kkIso F for some F in L²(SL(2,ℝ)); the components with m₀ − m₁ odd vanish for every F (kkL2_eq_zero_of_odd), so this is the whole range. Test functions: for g = [[a, b], [c, d]], z = (a + d) + i(b − c) and w = (a − d) − i(b + c) are 2 cosh(ξ/2) e^{i(α+θ)} and 2 sinh(ξ/2) e^{i(α−θ)} on k_α a(ξ) k_θ (cartanZ_kak, cartanW_kak); (z/|z|)^s (w/|w|)^d φ(2 arsinh(|w|/2)) has the single K × K component (s+d, s−d), equal to φ (kkCoeff_kkTest). Comparison with the source: pending; Knapp (Chapter II) was not read at the statement."
+  since: unreleased
+- id: LL-0633
+  title: Polynomially weighted bounds for the weighted Fourier transform Φ and cutoff approximation of even Schwartz functions in every Hᵏ
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/PhiSobolev.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.integral_weight_phi_le, Lightlike.Lorentz.SL2RPlancherel.exists_cutoff_approx_iter, Lightlike.Lorentz.SL2RPlancherel.phi_dS]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hormander-1990, location: "Chapter: The Fourier Transformation|10.1007/978-3-642-61497-2_8", check: "Fourier"}
+  review: kernel-checked
+  note: "For Φ g (ρ) = √(ρ tanh πρ)/(2π) · ĝ(ρ/2π) and a Schwartz function g: Φ(g⁽ʲ⁾)(ρ) = (iρ)ʲ Φ g (ρ) (phi_dS) and ∫_0^∞ (1 + ρ²)ᴺ |Φ g|² ≤ Σ_{j ≤ N} (N choose j)(‖g⁽ʲ⁾‖² + ‖g⁽ʲ⁺¹⁾‖²) (integral_weight_phi_le). An even Schwartz function h is approximated by the even compactly supported cutoffs χ(t/R) h(t) with Σ_{j ≤ M} ‖(h − g)⁽ʲ⁾‖² ≤ δ (exists_cutoff_approx_iter). Standard facts on the Fourier transform of derivatives and on cutoffs; comparison with the source: pending."
+  since: unreleased
+- id: LL-0634
+  title: The quantum 15j symbol at q = e^{iπ/r} is defined as a sum over one spin of five quantum 6j symbols weighted by a quantum dimension; with all spins zero it is 1
+  area: TuraevViro
+  file: Lightlike/TuraevViro/QFifteenJ.lean
+  decls: [Lightlike.TV.qFifteenJ, Lightlike.TV.qFifteenJ_zero]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "qFifteenJ r a b c (doubled spins) is the sign (-1)^((Σ a + b + c)/2) times the sum over x ≤ a₀ + b₀ of the quantum dimension [x + 1] times five quantum 6j symbols qSixJ at q = e^{iπ/r}. qFifteenJ_zero: for r ≥ 2 the all-zero symbol is 1. The definition is QU2's piece p2; the value at zero is the only theorem about it, hence kind elementary. Comparison pending: the closure convention and the sum range were not compared with Crane–Kauffman–Yetter (cky-1997), as the docstring of the file says."
+  since: unreleased
+- id: LL-0635
+  title: The Crane–Yetter state sum of a 4-complex at q = e^{iπ/r} is defined; the zero colouring has weight 1 for every orientation, and the vertex of the reversed orientation is the complex conjugate
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetter.lean
+  decls: [Lightlike.TV.craneYetter, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetterWeight_zero, Lightlike.TV.cyVertexAt_neg]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "craneYetter r K o sums craneYetterWeight over the colourings of the triangles and tetrahedra of a Complex4 K: the signed quantum dimensions tlDelta of the triangles, the tetrahedron weights cyTetWeight (theta-graph factors), the braided vertex cyVertexAt of every 4-simplex with orientation o, and a power of N = cyN r = r/(2 sin²(π/r)). craneYetterWeight_zero (r ≥ 2): the zero colouring has weight 1 on every complex and orientation. cyVertexAt_neg: the vertex of orientation -1 is the complex conjugate of that of orientation 1. This is QU2's piece p1; the closed form of the vertex is checked numerically only. Comparison pending: the vertex was not compared with Fig. 23 of Crane–Kauffman–Yetter (cky-1997) at that location for this entry."
+  since: unreleased
+- id: LL-0636
+  title: "The ω-loop of the Crane–Yetter sum kills every colour but 0: Σ_i Δ_i (−1)^{i+j} [(i+1)(j+1)] = N δ_{j0}, and Σ_i Δ_i² = N, at q = e^{iπ/r}"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterDims.lean
+  decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For r ≥ 2 and a colour j ≤ r - 2, the sum over i ≤ r - 2 of tlDelta r i times the Hopf-link value (-1)^{i+j} [(i+1)(j+1)] is cyN r if j = 0 and 0 otherwise (sum_tlDelta_hopf, the encircling lemma), and Σ_{i ≤ r-2} tlDelta r i ² = cyN r (sum_tlDelta_sq, the total quantum dimension). These are the identities behind the powers of N in the 2-4 and 1-5 moves. Comparison pending: no source was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0637
+  title: The Crane–Yetter state sum is invariant under each 4D Pachner move once the local sums of the star agree, with the powers of N the move changes
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterMoves.lean
+  decls: [Lightlike.TV.craneYetter_eq_outer_sum, Lightlike.TV.craneYetter_move_of_local, Lightlike.TV.craneYetter_move33_of_local, Lightlike.TV.craneYetter_move24_of_local, Lightlike.TV.craneYetter_move15_of_local, Lightlike.TV.craneYetter_move_of_locals]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For a move IsMove K σ τ and orientations that agree away from the star, the state sum is the sum over the outer colourings of the outer weight times the local sum cyLocal of the star (craneYetter_eq_outer_sum). An identity of the local sums for every outer colouring gives craneYetter (move K h) o' = craneYetter K o: equal local sums for the 3-3 move, L' = N L for 2-4, N⁴ L' = L for 1-5, and 4-2 and 5-1 from the inverse move (craneYetter_move_of_locals). The local identities are hypotheses of these theorems, so this is a reduction, not the invariance of QU2's main theorem m1. Comparison pending: no source was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0638
+  title: At r = 3 with colours 0 and 1, the weight of a Crane–Yetter colouring is an integer times a power of q^{1/2}
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterThreeWeight.lean
+  decls: [Lightlike.TV.craneYetterWeight_three]
+  status: proven
+  tier: established
+  kind: supporting
+  source: pending
+  review: kernel-checked
+  note: "For every Complex4 K, orientation o and colouring col with values in {0, 1}, craneYetterWeight 3 K o col is the integer (Π_triangles (-1)^col) (Π_tetrahedra tetEps3) (Π_4-simplices vertexEps3) times qHalf 3 to the sum of the vertex exponents vertexExp3 (craneYetterWeight_three). A supporting lemma for the value on S⁴ (LL-0639). Comparison pending: no source was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0639
+  title: The Crane–Yetter state sum of the boundary of the 5-simplex (a triangulated S⁴) at r = 3 is 2 = N
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterSphereSum.lean
+  decls: [Lightlike.TV.craneYetter_sphere_three]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "craneYetter 3 sphere6 (relSign univ) = 2, for sphere6 the boundary of the 5-simplex on Fin 6 with the orientation relSign univ. The sum over the 2³⁵ colourings of triangles and tetrahedra by {0, 1} reduces to the 1024 cone colourings, each of weight 1, and N^{n₀ - n₁} = 2⁻⁹ with N = cyN 3 = 2. One level and one triangulation: this is not QU2's trust check t1, which asks for the known values on S⁴ and CP² (CP² is not triangulated in the library). Comparison pending: the value was not compared with the normalisation of Crane–Kauffman–Yetter (cky-1997) at a cited location."
+  since: unreleased
+- id: LL-0640
+  title: "The Kauffman–Lins tetrahedral net is the quantum 6j symbol times the square roots of its four theta nets: Tet[A B E; C D F] = {A D E; C B F}_q √|θ(A,D,E) θ(B,C,E) θ(A,B,F) θ(C,D,F)| at q = e^{iπ/r}, for all colours"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterBridge.lean
+  decls: [Lightlike.TV.qSixJ_eq_tlTet]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For r ≥ 2 and all colours A, B, C, D, E, F: qSixJ r A D E C B F = tlTet r A B E C D F / √|tlTheta r A D E · tlTheta r B C E · tlTheta r A B F · tlTheta r C D F| (qSixJ_eq_tlTet, CraneYetterBridge.lean), and the product form tlTet = qSixJ · Π √|θ| is tlTet_eq_qSixJ_mul (CraneYetterVertex.lean); both sides vanish off the admissible colours. The absolute value is needed: the product of the four theta nets takes both signs. This relates the Kauffman–Lins evaluations of the Crane–Yetter weights to the square-root normalised quantum 6j symbol of the q-Biedenharn–Elliott identity. Comparison pending: no source (Kauffman–Lins, Temperley–Lieb recoupling theory) was read at a cited location for this entry."
+  since: unreleased
+- id: LL-0641
+  title: The closed form of the Crane–Yetter vertex is a sum over one middle channel of five quantum 6j symbols with quantum dimensions and signs
+  area: TuraevViro
+  file: Lightlike/TuraevViro/CraneYetterVertex.lean
+  decls: [Lightlike.TV.cyVertexLoc_eq_sixJ]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex, cyVertexLoc r J I = cyVertexSixJ r J I: the sum over the middle channel x of Δ_x times the braiding eigenvalue Rbr times five quantum 6j symbols qSixJ with signs (-1)^((a_t + b_t + x)/2), times the x-independent square roots of the outer theta nets. Around the cycle of the five tetrahedra the square roots of the middle theta nets cancel to signs (prod_tlTet_div). This is a form of the vertex. It is not the statement that the vertex is the evaluation of the 15j network of Crane–Kauffman–Yetter, Fig. 23, which is checked numerically only. Comparison pending: cky-1997 was not read at a cited location for this entry."
+  since: unreleased
+- id: LL-0642
+  title: The external tensor product of two irreducible finite-dimensional representations over an algebraically closed field is irreducible
+  area: Spin4
+  file: Lightlike/Spin4/Burnside.lean
+  decls: [Lightlike.Spin4.isIrreducible_extTprod]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "isIrreducible_extTprod: for irreducible representations ρ of G on V and σ of H on W, finite-dimensional over an algebraically closed field, the external tensor product is an irreducible representation of G × H. By Burnside's theorem the operators ρ g ⊗ 1 and 1 ⊗ σ h generate all of End (V ⊗ W). It was listed in LL-0409 (Rep.lean), which applies it to Spin(4). It has its own entry because it is declared in Burnside.lean. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-0643
+  title: Bistellar equivalence implies stellar equivalence, for all complexes
+  area: PL
+  file: Lightlike/PL/Pachner.lean
+  decls: [Lightlike.PL.SComplex.BistellarEquiv.stellarEquiv]
+  status: proven
+  tier: established
+  kind: elementary
+  source:
+    refs:
+      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+  review: kernel-checked
+  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean."
+  since: unreleased
+- id: LL-0644
+  title: "Shale's criterion, necessity: a Bogoliubov transformation implemented in a Fock representation of the CCR has a Hilbert–Schmidt antilinear part"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/ShaleNecessity.lean
+  decls: [Lightlike.OperatorAlgebras.shale_necessity_of_implements]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "shale_necessity_of_implements: if a Bogoliubov transformation T of a complex Hilbert space h is implemented by a unitary in a Fock representation R, then the antilinear part of T is Hilbert–Schmidt. It is the necessity half of Shale's criterion, LL-0453 (ShaleSufficiency.lean), where it was listed. It has its own entry because it is declared in ShaleNecessity.lean. No unproved hypothesis. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-0645
+  title: "The Euler characteristics of the standard surface models: χ = 2 − 2g for the orientable model of genus g, χ = 1 − k for the non-orientable model with k + 1 cross-caps"
+  area: Surfaces
+  file: Lightlike/Surfaces/Models.lean
+  decls: [Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
+  status: proven
+  tier: established
+  kind: elementary
+  source: pending
+  review: kernel-checked
+  note: "euler2 (stdModel true g) = 2 − 2g and euler2 (stdModel false k) = 1 − k, for the standard models of Models.lean: the tetrahedron boundary with g tori, resp. k + 1 projective planes, attached. They were listed in LL-0461 (Classify.lean) and have their own entry because they are declared in Models.lean. Comparison pending: no source was read at a cited location."
+  since: unreleased
+- id: LL-0646
+  title: Smooth fields that are Killing near a point are closed under sums and real multiples
+  area: Spacetime
+  file: Lightlike/Spacetime/KillingAlgebra.lean
+  decls: [Lightlike.IsKillingNear.add, Lightlike.IsKillingNear.smul]
+  status: proven
+  tier: established
+  kind: elementary
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (5.46)", check: "commutator"}
+  review: kernel-checked
+  note: "IsKillingNear.add and IsKillingNear.smul: for vector fields smooth near x and Killing near x (the Lie derivative of the metric vanishes near x), X + Y and c • X are Killing near x, for a metric of any signature. They were listed in LL-0555 (KillingLieAlgebra.lean) and have their own entry because they are declared in KillingAlgebra.lean. Comparison with a source for the linear structure is pending, as in LL-0555."
+  since: unreleased
+- id: LL-0647
+  title: "The Plancherel transform of SL(2,ℝ) tied to the library's series: for every K-type its even and odd principal components are √(ρ tanh πρ) and √(ρ coth πρ) times the matrix coefficients ∫ F(g) ⟨ê_a, π_{-2ρ}(g) ê_b⟩ dμ of the even and odd principal series at the single parameter −2ρ (the literal integral for F in L¹ ∩ L², almost every ρ > 0, and the unique continuous extension on L²), its discrete components are √(n/2 − 1/2) times the coefficients of D_n^± for every F in L², it satisfies ‖planT F‖² = ∫ |F|² dμ with μ = Haar/(4π²) and it is a bijection onto the direct sum of the principal blocks and the discrete series; the same statement in Kitaev's labelling (Haar measure with (2π)⁻² written out, λ = n/2, weights λ − 1/2, densities s tanh(πs) and s coth(πs))"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTieOne.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_tie, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie_kitaev]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "planT_tie (eight parts): (1)–(2) for f in L¹ ∩ L² and every K-type p, the even and odd principal components of planT are, almost everywhere in ρ > 0, √(ρ tanh πρ) ∫ f ⟨ê_a, π⁰_{-2ρ}(g) ê_b⟩ dμ and √(ρ coth πρ) ∫ f ⟨ê_a, π¹_{-2ρ}(g) ê_b⟩ dμ, with μ = haarN = haarR/(4π²); (3)–(4) for F in L² outside L¹ they are the unique continuous map agreeing with these coefficients on the smooth compactly supported functions (the integral itself need not converge there: L² ∖ L¹ is the continuous extension); (5)–(6) the discrete components are √(n/2 − 1/2) times ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dμ for every F in L²; (7) ‖planT F‖² = ∫ |F|² dμ; (8) planT is a bijection onto planH. No unimodular phase appears in any statement: every odd block is at the single parameter −2ρ; the phase of the ladder construction lives only inside the definition of the odd outputs. planT_tie_kitaev restates (1), (2), (5)–(7) in the labelling of Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80): the Haar measure haarR with the factor (2π)⁻² written out, the discrete series indexed by λ = kitaevLambda = n/2 ≥ 1 with weight √(λ − 1/2), the principal densities √(s tanh πs) and √(s coth πs) at s = ρ, and (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖²; every constant matches, with no adjustment. Kitaev's group is PSL(2,ℝ); every integrand of the formula is even under g ↦ −g, and for such integrands haarR equals his (sinh ξ) dξ dϕ dϑ over one PSL cell, so Eq. (80) is the even part and Eq. (79) at μ = 1/2 the odd part with the same (2π)⁻². HA3 m2. Numerical cross-check (not proof): ‖F‖² against the right-hand side for 20 K-finite test functions, worst relative error 4.2·10⁻¹³."
+  since: unreleased
+- id: LL-0648
+  title: "The Plancherel transform of SL(2,ℝ) is onto, and a bijection from L²(SL(2,ℝ)) onto the direct sum of the even and odd principal blocks ℓ²(ℤ²; L²(0,∞)) and the discrete series D_n^± (ℓ²(ℕ³)), with no hypothesis"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelSurjective.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_onto, Lightlike.Lorentz.SL2ROddPlancherel.planT_bijective]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "planT_onto: Function.Surjective planT, no hypothesis; planT_bijective: injective by the Plancherel identity (norm_sq_planT, LL-0649) and onto. Together with LL-0647 and LL-0650 this is the Plancherel theorem as a unitary equivalence of L²(SL(2,ℝ)) with the direct integral of the principal series and the direct sum of the discrete series. HA3 m2."
+  since: unreleased
+- id: LL-0649
+  title: "The Plancherel identity for the transform of SL(2,ℝ): ‖planT F‖² = ∫ |F|² dμ for every F in L²(SL(2,ℝ)), with μ = Haar/(4π²)"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTransform.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.norm_sq_planT]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "norm_sq_planT: for every F in L²(haarR), ‖planT F‖² = ∫ ‖F g‖² dhaarN, haarN = haarR/(4π²); in Kitaev's labelling (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖² (planT_tie_kitaev, LL-0647). HA3 m2."
+  since: unreleased
+- id: LL-0650
+  title: "The Plancherel transform of SL(2,ℝ) intertwines the left and the right regular representations with unitary representations on its target: planT (L_h F) = planU h (planT F) and planT (R_h F) = planUR h (planT F) for every F in L² and every h, with no hypothesis"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelRegular.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_regRep, Lightlike.Lorentz.SL2ROddPlancherel.planT_regRepR]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "planT_regRep and planT_regRepR: for every h in SL(2,ℝ) and every F in L²(haarR); planU and planUR are unitary representations of SL(2,ℝ) on planH (PlancherelRep.lean: planU_mul, planUR_mul), acting by the principal series at −2ρ and by D_n^± on the blocks, with no phase in their statements. HA3 m2."
   since: unreleased

@@ -83,6 +83,7 @@ lemma Wop_zero (q : kˣ) : (Wop q 0 0 0 : Module.End k (ModelSpace k)) = 1 := by
 theorem net15j_zero (a : kˣ) : (net15j a (fun _ => 0) (fun _ => 0) : Module.End k (ModelSpace k)) = 1 := by
   simp [net15j, nestCap, nestCup, bandCross_zero, Vop_zero, Wop_zero, sh_one]
 
+/-- **The closed value of the zero colouring is `1`**, matching `cyVertexLoc_zero`. -/
 theorem closedVal_net15j_zero (a : kˣ) : closedVal (net15j (k := k) a (fun _ => 0) (fun _ => 0)) = 1 := by
   rw [net15j_zero, closedVal_one]
 

@@ -323,7 +323,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#pl-topology).
 | [`T-PL6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL6%22) | Moise's theorem: every topological 3-manifold has a triangulation, unique up to PL homeomorphism | moise-1977, Tame imbedding | R | research-level | PL5 |
 | [`T-PL7b`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7b%22) | Assembly up to homeomorphism: homeomorphic closed 3-manifolds have triangulations related by the moves on … | turaev-1994, lickorish-1999 | R | research-level | PL7a, PL6 |
 | [`T-PL3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL3%22) | The classification of closed combinatorial surfaces up to 2D bistellar moves | lickorish-1999, moise-1977 | L | advanced |  |
-| [`T-PL7c`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7c%22) | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an … | adiprasito-pak-2024 | R | research-level | PL2, PL4, PL7a |
+| [`T-PL7c`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7c%22) | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an … | conjecture | R | research-level | PL2, PL4, PL7a |
 
 ### Quantum groups and state-sum TQFTs
 
