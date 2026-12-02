@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: A Klein–Gordon field with potential V violates the weak energy condition at a point exactly when V + ½ |g⁻¹(dφ, dφ)| < 0
+  area: Spacetime
+  file: Lightlike/Spacetime/EnergyConditionsScalar.lean
+  decls: [Lightlike.scalar_violates_weak_iff, Lightlike.scalar_zero_violates_weak_iff, Lightlike.rev_cs]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (4.72)", check: "weak energy condition"}
+  review: kernel-checked
+  note: "On a four-dimensional Lorentzian vector space (signature −+++) with the stress-energy T = dφ ⊗ dφ − (½ g⁻¹(dφ, dφ) + V) g of a scalar field at a point (scalarT, Lightlike/Spacetime/EnergyConditions.lean): ¬ WeakEC g T ↔ V + |tr_g(dφ ⊗ dφ)|/2 < 0 (scalar_violates_weak_iff). Necessity: T(v, v) ≥ −g(v, v)(V + ½|X|) for timelike v, X = g⁻¹(dφ, dφ), from the reverse Cauchy–Schwarz inequality (rev_cs). Sufficiency: explicit timelike v with T(v, v) < 0, along the dual of dφ (dφ timelike), with dφ(v) = 0 (dφ spacelike), and near the null direction of dφ (dφ null and nonzero: the infimum V is approached, not attained). This is the general form of the trust check scalar_negative_potential_violates_weak (LL-0180, the case dφ = 0, recovered as scalar_zero_violates_weak_iff). The weak energy condition is Carroll's (4.72), arXiv:gr-qc/9712019, p. 117 (read); the criterion itself is a derivation, not stated in the source."
+  since: unreleased
