@@ -196,7 +196,7 @@ theorem sphere_sum_four :
     have e : ∀ b'' : ∀ f ∈ tri0, ℕ, coneCol (Lightlike.PR.extS tri0 b'') f = b'' f hf := by
       intro b''
       unfold coneCol triCol
-      rw [if_pos hfT.1, if_pos hfT.2]
+      rw [ite_eq_left hfT.1, ite_eq_left hfT.2]
       exact extS_of_mem_gen b'' hf
     have := congrFun (congrFun h f) ((hCSm f).2 (Or.inl hfT.1))
     simp only [hΦ] at this

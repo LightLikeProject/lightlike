@@ -140,6 +140,21 @@ formalized (the closed form is checked numerically only). [TODO]
     `TV.craneYetterWeight_zero`
 38. Lightlike/TuraevViro/QBiedenharnElliott.lean - `TV.qBiedenharnElliott_all`
 39. Lightlike/TuraevViro/TuraevViroMoves.lean - `TV.turaevViro_move23_all`, `TV.turaevViro_move14_all`
+40. Lightlike/TuraevViro/CraneYetterRootFour.lean - `TV.tet_parity_of_weight_ne_zero`, `TV.zeta32`,
+    `TV.zeta32_pow_sixteen`, `TV.qHalf_four`, `TV.sqrt_two_eq_zeta32`, `TV.Rbr_four`
+41. Lightlike/TuraevViro/CraneYetterVertexFourModel.lean - `TV.cyVertexLoc_four_bits`,
+    `TV.cyVertexLoc_four_of_parity`, `TV.cyVertexAt_four_of_parity`
+42. Lightlike/TuraevViro/CraneYetterWeightFour.lean - `TV.tlDelta_four_le_one`, `TV.tlTheta_four_le_one`,
+    `TV.cyTetWeight_four`, `TV.conj_zeta32`
+43. Lightlike/TuraevViro/CraneYetterWeightFourGlobal.lean - `TV.TetParity`, `TV.craneYetterWeight_four_eq`
+44. Lightlike/TuraevViro/CraneYetterZetaVec.lean - `TV.zvMono`, `TV.zvEval`, `TV.zvEval_mono`, `TV.zvEval_sum`
+45. Lightlike/TuraevViro/CraneYetterFourLow.lean - `TV.craneYetterFourLow` (the sum over the colours {0, 1} with
+    the weights at q = e^{iπ/4}, N = 3; not `TV.craneYetter 4`)
+46. Lightlike/TuraevViro/CraneYetterSphereFourSum.lean - `TV.sphere_sum_four`, `TV.craneYetterFourLow_sphere6`
+47. Lightlike/TuraevViro/CraneYetterSubFourCoord.lean - `TV.sub7`, `TV.isMove_sub7`, `TV.o7`,
+    `TV.tri_cone_of_parity`, `TV.sum_erase_even_of_parity`
+48. Lightlike/TuraevViro/CraneYetterSubFourSum.lean - `TV.isOrientation_sub7`, `TV.sub_sum_four`,
+    `TV.craneYetterFourLow_sub7`, `TV.craneYetterFourLow_sphere6_ne_sub7`
 
 ## References
 
