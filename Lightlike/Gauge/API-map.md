@@ -37,6 +37,10 @@ Constraint counting at a point: with m independent constraints whose bracket mat
 The BF action `∫ tr(B ∧ F)` on an open set of ℝⁿ, for a matrix Lie algebra with nondegenerate trace pairing and `B` as
 the dual bivector density: its field equations under compactly supported variations are `F = 0` and `d_A B = 0` [12] {4}.
 
+The Chern–Simons density `ε^{μνρ} tr(A_μ ∂_ν A_ρ + (2/3) A_μ A_ν A_ρ)` on ℝ³ changes under a smooth gauge transformation
+`A ↦ g⁻¹Ag + g⁻¹∂g` by a total derivative and `−8π²` times the winding number density, at every point [14] {5}, from
+the algebra of the ε-contracted traces of matrix products [13]; in the abelian case the winding term vanishes [14].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -60,6 +64,11 @@ the dual bivector density: its field equations under compactly supported variati
 11. Lightlike/Gauge/ConstraintCount.lean - `Gauge.finrank_reducedTangentSpace`, `Gauge.finrank_reducedTangentSpace_eq_reducedDim`, `Gauge.finrank_tangentSub`, `Gauge.finrank_radical`
 12. Lightlike/Gauge/ChernSimons/BF.lean - `Gauge.BF.bf_critical_iff`, `Gauge.BF.bfDensity`, `Gauge.BF.IsBFCritical`,
     `Gauge.BF.bf_critical_const`, `Gauge.BF.not_bf_critical_shearA`
+13. Lightlike/Gauge/ChernSimons/TraceForms.lean - `Gauge.ChernSimons.epsSum`, `Gauge.ChernSimons.cubic`,
+    `Gauge.ChernSimons.cubic_cyc`, `Gauge.ChernSimons.csForm_gauge`
+14. Lightlike/Gauge/ChernSimons/Density.lean - `Gauge.ChernSimons.csDensity_gaugeTr`, `Gauge.ChernSimons.csDensity`,
+    `Gauge.ChernSimons.chernSimons`, `Gauge.ChernSimons.gaugeTr`, `Gauge.ChernSimons.windingDensity`,
+    `Gauge.ChernSimons.windingDensity_abelian`
 
 ## References
 
@@ -67,3 +76,4 @@ the dual bivector density: its field equations under compactly supported variati
 2. A. Wipf, *Hamilton's formalism for systems with constraints*, arXiv:hep-th/9312078, Sections 3.1, 3.3 and 5.2.
 3. A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764, Springer (2001), Lemma 23.3.
 4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
+5. G. V. Dunne, *Aspects of Chern–Simons theory*, arXiv:hep-th/9902115, Section 2.6, eqs. (55)–(59).
