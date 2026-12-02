@@ -8848,3 +8848,44 @@
   review: kernel-checked
   note: "With the helicity-0 Penrose transform penroseScalar F λ c R x = ∮_{C(c, R)} ⟨λ dλ⟩ F(μ(x, λ), λ) of PenroseTransform.lean (LL-0249): the twistor function F(μ, λ) = 1/λ₀ is homogeneous of degree −1 (wrongDegreeF_homog), where helicity 0 needs −2. Along the affine section λ(z) = (1, z) over the unit circle its transform is 0 for every x (penroseScalar_wrongDegree_affine); along the rescaled section z⁻¹(1, z) = (1/z, 1), which has the same points in projective twistor space, it is −2πi for every x (penroseScalar_wrongDegree_rescaled, by penroseScalar_integrand_rescale: the integrand is multiplied by s^{d+2} = z⁻¹). So the two integrals differ (penroseScalar_wrongDegree_ne), and F defines no field. Control: the degree −2 function 1/λ₀² gives the same integral along both sections (penroseScalar_rightDegree_eq, from penroseScalar_rescale). Convention: the degree is Adamo's, homogeneity 2h − 2 for helicity h as in Adamo (3.15); the milestone's −2h − 2 is Penrose's convention, with the opposite sign of helicity, and at helicity 0 both are −2. One witness (one function, two sections) is given, not a statement for every wrong degree. The comparison with the source for this witness is pending; LL-0249 compares the transform with Adamo (3.39)–(3.40)."
   since: unreleased
+- id: LL-0692
+  title: Any three crossings of an orbit with a transversal are ordered, and a transversal meets an ω-limit set at most once
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/CrossingOrder.lean
+  decls: [Lightlike.PlanarDynamics.crossings_between, Lightlike.PlanarDynamics.omegaSet_inter_transversal_subsingleton]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For a C¹ planar field and a transversal of radius δ' < δ at a regular point: for any crossing times a ≤ b ≤ c of a solution, ψ (γ b) lies weakly between ψ (γ a) and ψ (γ c) (crossings_between), the crossings in between being finitely many and successive triples being ordered by crossings_monotone; and the transversal meets the ω-limit set of a bounded forward solution in at most one point (omegaSet_inter_transversal_subsingleton). Steps of the Poincaré–Bendixson theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
+- id: LL-0693
+  title: Through every point of an ω-limit set free of equilibria runs a periodic solution whose orbit is the whole ω-limit set
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/OmegaPeriodic.lean
+  decls: [Lightlike.PlanarDynamics.exists_periodic_through, Lightlike.PlanarDynamics.omegaSet_eq_range, Lightlike.PlanarDynamics.periodic_of_eq, Lightlike.PlanarDynamics.eq_shift_of_eq]
+  status: proven
+  tier: established
+  kind: supporting
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For a C¹ planar field f, a bounded forward solution γ and f ≠ 0 on ω(γ): through every q ∈ ω(γ) runs a solution on the whole line inside ω(γ) that is periodic with a positive period (exists_periodic_through), and the orbit of any such periodic solution is all of ω(γ) (omegaSet_eq_range). A solution on the whole line that repeats a value is periodic (periodic_of_eq), and two solutions through one point are time shifts of each other (eq_shift_of_eq). Steps of the Poincaré–Bendixson theorem. The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
+- id: LL-0694
+  title: "Poincaré–Bendixson: a bounded forward orbit of a C¹ planar system whose ω-limit set contains no equilibrium approaches a periodic orbit, which is its ω-limit set"
+  area: PlanarDynamics
+  file: Lightlike/PlanarDynamics/PoincareBendixson.lean
+  decls: [Lightlike.PlanarDynamics.poincare_bendixson, Lightlike.PlanarDynamics.poincare_bendixson_rotation]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+  review: kernel-checked
+  note: "For f : ℝ × ℝ → ℝ × ℝ of class C¹ and a forward solution γ of ẋ = f(x) (continuous on [0, ∞), the equation for t > 0) with bounded range on [0, ∞), if f has no zero on the ω-limit set ω(γ) = omegaSet γ (equal to Mathlib's omegaLimit atTop of the curve, omegaSet_eq_omegaLimit), then there is a non-constant periodic solution η on the whole line with range η = ω(γ), and infDist (γ t) ω(γ) → 0 (poincare_bendixson). The forward orbit of p is given as a forward solution γ with γ 0 = p, not as a flow φ_t(p); by uniqueness for C¹ fields these are the same orbit, and no global flow is assumed. Non-vacuity: the rotation field (x, y) ↦ (−y, x) with the solution (cos t, sin t) (poincare_bendixson_rotation). The comparison with Perko, chapter 3, is pending: there is no open copy."
+  since: unreleased
