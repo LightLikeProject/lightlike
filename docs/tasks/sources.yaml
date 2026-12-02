@@ -1915,6 +1915,9 @@ milestones:
     class: sourced
     refs:
       - {ref: weinzierl-2006, location: "§2.2", check: "dimensional regularisation"}
+      - {ref: weinzierl-2006, location: "eq. (2.27)", check: "Feynman parameter"}
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "Feynman parametrisation"}
+      - {ref: weinzierl-2006, location: "§2.4.5", check: "continue"}
   FT4:
     class: sourced
     refs:
