@@ -5,11 +5,9 @@
   decls: [Lightlike.TV.craneYetter_three_cp2, Lightlike.TV.craneYetter_three_cp2_neg]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: cky-1997, location: "Proposition 6.2"}
+  source: pending
   review: kernel-checked
-  note: "QU2 t1 at r = 3. craneYetter 3 cp2_9 oCP2 = ckyValue 3 cp2_9.euler4 1 and craneYetter 3 cp2_9 oCP2neg = ckyValue 3 cp2_9.euler4 (−1), with ckyValue r χ σ = (√N)^χ κ^σ, cyN 3 = 2, euler4 cp2_9 = 3. Proof: the colourings of nonzero weight are fixed by 29 free triangle colours (certificates of theta relations); the edge moves keep the weight (edge-gauge invariance at r = 3) and with one class span ℤ/2²⁹; the two remaining weights are 1 and −i (kernel decide). Scope: r = 3 for CP²₉ in Lean; S⁴ at r = 3 is LL-0639; the source's closed form holds for all r ≥ 3 (Roberts' chain-mail); all r would need chain-mail or Kirby calculus from a triangulation and is not attempted. Numerics: S⁴ at r = 4 and CP²₉ at r = 3 agree with the closed form to 1e-14 (docs/notes/qu2-t1). The signature +1 of oCP2 is computed outside Lean (the cup square of a 2-cocycle, docs/notes/qu2-t1/cp2_signature.py). Controls: the value differs from the closed form at σ = −1 and from N^χ. Comparison pending."
+  note: "QU2 t1 at r = 3. craneYetter 3 cp2_9 oCP2 = ckyValue 3 cp2_9.euler4 1 and craneYetter 3 cp2_9 oCP2neg = ckyValue 3 cp2_9.euler4 (−1), with ckyValue r χ σ = (√N)^χ κ^σ, cyN 3 = 2, euler4 cp2_9 = 3. Proof: the colourings of nonzero weight are fixed by 29 free triangle colours (certificates of theta relations); the edge moves keep the weight (edge-gauge invariance at r = 3) and with one class span ℤ/2²⁹; the two remaining weights are 1 and −i (kernel decide). Scope: r = 3 for CP²₉ in Lean; S⁴ at r = 3 is LL-0639; the source's closed form holds for all r ≥ 3 (Roberts' chain-mail); all r would need chain-mail or Kirby calculus from a triangulation and is not attempted. Numerics: S⁴ at r = 4 and CP²₉ at r = 3 agree with the closed form to 1e-14 (docs/notes/qu2-t1). The signature +1 of oCP2 is computed outside Lean (the cup square of a 2-cocycle, docs/notes/qu2-t1/cp2_signature.py). Controls: the value differs from the closed form at σ = −1 and from N^χ. The closed form is cky-1997, Proposition 6.2 (p. 38), with κ and N as in §5 (p. 36), read from the arXiv copy; that location is not yet registered, so the source is pending."
   since: unreleased
 - id: LL-XXXX-b
   title: "Edge-gauge invariance of the Crane–Yetter weight at r = 3: on a complex with an orientation in which every tetrahedron lies in two 4-simplices, the edge move of an edge through which an even number of triangles and tetrahedra pass keeps the weight of every colouring by {0, 1} with the theta parities"
