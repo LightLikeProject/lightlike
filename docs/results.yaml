@@ -6195,7 +6195,9 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (3)", check: "resolution of the identity"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "coherent intertwiners"}
+      - {ref: livine-speziale-2007, location: "eq. (15)", check: "norm"}
       - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
   review: kernel-checked
   note: "For group elements g, h : Fin N → SU(2) and doubled spins J, ⟨ι(g), ι(h)⟩ = ∫_{SU(2)} Π_a ((g_aᴴ k h_a)₀₀)^{J_a} dk with the Haar probability measure (inner_cohInt), and Π_a (J_a + 1) ∫ |ι(g)⟩⟨ι(g)| dg = P, the orthogonal projection onto the invariant subspace, with the Haar probability measure on SU(2)^N (resolution_cohInt; it follows from the resolution of the identity of the single coherent states, LL-0039). These are the overlap formula and the resolution of the identity of the Livine–Speziale intertwiners; the formulas were derived here and compared with the abstract and the coherent-state chapter of Perelomov at that level only, not with an equation."
@@ -6210,7 +6212,9 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (3)", check: "resolution of the identity"}
+      - {ref: livine-speziale-2007, location: "eq. (8)", check: "Spin(4)"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "coherent intertwiners"}
   review: kernel-checked
   note: "For self-dual labels J, anti-self-dual labels K and group elements (g₊, g₋), cohInt4 J K g = ι⁺(g₊) ⊗ ι⁻(g₋) is invariant under the Spin(4) action ρ_J(h₊) ⊗ ρ_K(h₋) (cohInt4_invariant); the overlap is the product of the two SU(2) overlaps (inner_cohInt4); and Π_a (J_a + 1)(K_a + 1) ∫∫ |ι⁺ ⊗ ι⁻⟩⟨ι⁺ ⊗ ι⁻| = P_J ⊗ P_K for the product of the Haar measures (resolution_cohInt4). The statements are the Spin(4) form of LL-0472; compared at the abstract of Livine–Speziale only."
   since: unreleased

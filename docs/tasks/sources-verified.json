@@ -3816,14 +3816,34 @@
   "citations_via": "Semantic Scholar"
  },
  "livine-speziale-2007": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "A new spinfoam vertex for quantum gravity",
   "locations": {
    "Abstract": {
     "verified": true,
     "snippet": "we introduce a new spinfoam vertex to be used in models of 4d quantum gravity based on su 2 and so 4 bf theory plus constraints it can be seen as the conventional vertex of su 2 bf theory the 15j symb",
+    "why": null
+   },
+   "eq. (14)": {
+    "verified": true,
+    "snippet": "(14) i1 ...iV −3 We call these states coherent intertwiners. The explicit form of the ci1 ...iV −3 coefficients is reported in the Appendix A, but it will not be relevant for the rest of the paper. In Section 4 below we",
+    "why": null
+   },
+   "eq. (15)": {
+    "verified": true,
+    "snippet": "(15) Consequently, the relative weight of these states will depend on the configuration of the n̂i . As we show below, the norm is exponentially smaller when the closure condition (11) is not satisfied. To give a simple",
+    "why": null
+   },
+   "eq. (3)": {
+    "verified": true,
+    "snippet": "(3) i=1 This formula can be used in the edge integrations instead of (1). The combinatorics is the same as before. In particular, notice that (3) assigns to a triangle t a normal n̂t (τ ) for each tetrahedron sharing t.",
+    "why": null
+   },
+   "eq. (8)": {
+    "verified": true,
+    "snippet": "(8) t • There is a simple relation between this vertex and the one given in (2) which is the one usually used. Since all we did is simply a change of basis, (5) can be written as a linear combination of {15j}’s as we wil",
     "why": null
    },
    "§3.4": {
@@ -3832,8 +3852,8 @@
     "why": null
    }
   },
-  "citations": 392,
-  "citations_via": "Semantic Scholar"
+  "citations": 430,
+  "citations_via": "OpenAlex"
  },
  "loll-2019": {
   "checked": "2026-11-08",
