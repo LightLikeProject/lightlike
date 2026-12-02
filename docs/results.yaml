@@ -4244,9 +4244,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: tubaro-zanella-2025, location: "Theorem 2.19", check: "Isserlis"}
   review: kernel-checked
-  note: "Source check (27 Nov 2026): the registered source Borinsky (2018) does not state Wick's theorem for a multivariate Gaussian: Chapter 3 uses only the one-dimensional moment identity of the Gaussian kernel and calls it the zero-dimensional version of Wick's theorem, with a reference to Itzykson and Zuber (read). The docstring cites Tubaro and Zanella (Theorem 2), which is not registered and was not read. The statement is the classical Wick (Isserlis) theorem for a centred Gaussian vector, here with a positive semidefinite covariance. FT1. For positive definite S the same statement is moment_eq_pairSum (Gaussian/Wick.lean), proven from Isserlis' recursion; the semidefinite case is by approximation. Comparison pending: no source was read that states the semidefinite case; the Abstract of Borinsky (2018) is the recorded location and does not state it."
+  note: "Compared with Tubaro and Zanella, Theorem 2.19 (p. 9), read: for centred jointly Gaussian random variables ξ1, ..., ξn, E[ξ1 ⋯ ξn] is the sum over the partitions of {1, ..., n} into pairs of the products of the pair covariances, zero for odd n (Remark 2.20); their Gaussian vectors (§2.1) have any symmetric nonnegative semidefinite covariance. The Lean statement is that theorem for the coordinates x_{l_0}, ..., x_{l_{n-1}} of multivariateGaussian 0 S, repeated labels allowed; no difference found. Polyak's Theorem 2.8 is the positive definite special case. FT1. For positive definite S the same statement is moment_eq_pairSum (Gaussian/Wick.lean), proven from Isserlis' recursion; the semidefinite case is by approximation."
   since: unreleased
 - id: LL-0319
   title: "The coefficient of λ² in the formal integral of the quartic potential λx⁴/4! is 35/384"
@@ -4296,9 +4296,10 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: polyak-2004, location: "eq. (18)", check: "pairings"}
+      - {ref: polyak-2004, location: "Theorem 2.8", check: "Wick"}
   review: kernel-checked
-  note: "Source check (27 Nov 2026): the registered source Borinsky (2018) treats the integral of a potential against the Gaussian kernel by expanding the potential around the kernel and integrating term by term with the Gaussian moment identity (Chapter 3, read); it does not state the expansion of E[V^m] over the labellings of m vertices and the full Wick contractions of their legs for a homogeneous polynomial and a semidefinite covariance. The docstring cites Polyak eq. (18), which is not registered and was not read. FT1. The case of odd md, where both sides vanish, is integral_homogPoly_pow_of_odd; polynomial potentials are integral_polyPot_pow (FeynmanPoly.lean). Comparison pending: no source was read that states this expansion; the Abstract of Borinsky (2018) is the recorded location and does not state it."
+  note: "Compared with Polyak, §2.6 eq. (18) (p. 7) and Theorem 2.8 (§2.3), read: (18) is the case d = 3, m = 2, the coefficient of ħ² for a cubic potential as a sum over the pairings of the six legs, derived from Wick's theorem for a positive definite A with covariance A⁻¹. The Lean statement is more general (every degree d, every power m, a positive semidefinite covariance) and states the moment E[V^m]; Polyak's series coefficient adds the factor 1/m! and the normalisation Z₀. FT1. The case of odd md, where both sides vanish, is integral_homogPoly_pow_of_odd; polynomial potentials are integral_polyPot_pow (FeynmanPoly.lean)."
   since: unreleased
 - id: LL-0323
   title: "The Feynman expansion over graphs: E_S[(V/d!)^m]/m! is the sum over the isomorphism classes Γ of graphs with m vertices of valence d of graphWeight(Γ)/|Aut Γ|"
@@ -8310,6 +8311,8 @@
   source:
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+      - {ref: kitaev-2017, location: "eq. (79)", check: "Plancherel"}
+      - {ref: kitaev-2017, location: "eq. (80)", check: "Plancherel"}
   review: kernel-checked
   note: "planT_tie (eight parts): (1)–(2) for f in L¹ ∩ L² and every K-type p, the even and odd principal components of planT are, almost everywhere in ρ > 0, √(ρ tanh πρ) ∫ f ⟨ê_a, π⁰_{-2ρ}(g) ê_b⟩ dμ and √(ρ coth πρ) ∫ f ⟨ê_a, π¹_{-2ρ}(g) ê_b⟩ dμ, with μ = haarN = haarR/(4π²); (3)–(4) for F in L² outside L¹ they are the unique continuous map agreeing with these coefficients on the smooth compactly supported functions (the integral itself need not converge there: L² ∖ L¹ is the continuous extension); (5)–(6) the discrete components are √(n/2 − 1/2) times ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dμ for every F in L²; (7) ‖planT F‖² = ∫ |F|² dμ; (8) planT is a bijection onto planH. No unimodular phase appears in any statement: every odd block is at the single parameter −2ρ; the phase of the ladder construction lives only inside the definition of the odd outputs. planT_tie_kitaev restates (1), (2), (5)–(7) in the labelling of Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80): the Haar measure haarR with the factor (2π)⁻² written out, the discrete series indexed by λ = kitaevLambda = n/2 ≥ 1 with weight √(λ − 1/2), the principal densities √(s tanh πs) and √(s coth πs) at s = ρ, and (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖²; every constant matches, with no adjustment. Kitaev's group is PSL(2,ℝ); every integrand of the formula is even under g ↦ −g, and for such integrands haarR equals his (sinh ξ) dξ dϕ dϑ over one PSL cell, so Eq. (80) is the even part and Eq. (79) at μ = 1/2 the odd part with the same (2π)⁻². HA3 m2. Numerical cross-check (not proof): ‖F‖² against the right-hand side for 20 K-finite test functions, worst relative error 4.2·10⁻¹³."
   since: unreleased
