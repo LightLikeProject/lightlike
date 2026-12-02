@@ -3238,7 +3238,7 @@
   title: Projective twistor space CP^3 splits by the sign of the (++−−) form into PT+, PN, PT−, each nonempty; the line of a point lies in PN iff the point is real
   area: GR
   file: Lightlike/GR/TwistorSpace.lean
-  decls: [Lightlike.penroseHerm_signature, Lightlike.penroseNorm_incidence_eq_zero_iff, Lightlike.cp3_partition, Lightlike.mk_incidencePenrose_mem]
+  decls: [Lightlike.penroseHerm_signature, Lightlike.penroseNorm_incidence_eq_zero_iff, Lightlike.cp3_partition, Lightlike.mk_incidencePenrose_mem, Lightlike.PTplus_nonempty, Lightlike.PTminus_nonempty, Lightlike.PN_nonempty]
   status: proven
   tier: established
   source:
@@ -3265,7 +3265,7 @@
   title: "A bispinor 2-form is ε F̃ + ε̄ F with symmetric SD and ASD parts (a bijection), and Maxwell's equations hold iff the parts satisfy the spin-1 zero-rest-mass equations"
   area: GR
   file: Lightlike/GR/ZeroRestMass.lean
-  decls: [Lightlike.Spinor.maxwell_decomposition, Lightlike.Spinor.maxwellEquiv, Lightlike.Spinor.maxwell_iff_zrm_D, Lightlike.Spinor.maxwell_iff_zrm]
+  decls: [Lightlike.Spinor.maxwell_decomposition, Lightlike.Spinor.maxwellEquiv, Lightlike.Spinor.maxwell_iff_zrm_D, Lightlike.Spinor.maxwell_iff_zrm, Lightlike.Spinor.maxwellLinearEquiv]
   status: proven
   tier: established
   source:
@@ -6032,7 +6032,7 @@
   title: "The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) is negative, so the classical inequality S(AB) >= S(A) fails"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/EntropyBell.lean
-  decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
+  decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg, Lightlike.OperatorAlgebras.bell_conditional_entropy]
   status: proven
   tier: established
   source: pending
@@ -6334,7 +6334,7 @@
   title: "A non-null gradient gives a unit normal: if φ is smooth near x₀ and its gradient at x₀ is not null, the level sets of φ near x₀ have a smooth unit normal field n with g(n, n) = ε = ±1 and ker dφ = n^⊥"
   area: Spacetime
   file: Lightlike/Spacetime/HypersurfaceNormal.lean
-  decls: [Lightlike.Hypersurface.exists_isUnitNormal]
+  decls: [Lightlike.Hypersurface.exists_isUnitNormal, Lightlike.Hypersurface.isUnitNormal_gradField]
   status: proven
   tier: established
   source: pending
@@ -8564,4 +8564,15 @@
   source: pending
   review: kernel-checked
   note: "The twist ε: e_m ↦ (-1)^m e_{J−m} on the legs b > a is moved onto the coefficients (eprlTwist), so the twisted amplitude is the untwisted vertex of another coefficient array, and the finiteness of LL-0046, which holds for every array, applies. The convention follows the module docstring of Lightlike/Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41)) and arXiv:0705.2388 were read and do not define ε, so the convention is not matched against a source. Finiteness does not depend on the convention."
+  since: unreleased
+- id: LL-0669
+  title: "The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/EPRL/Suppression15j.lean
+  decls: [Lightlike.Asymptotics.EPRL.coh15j_suppression, Lightlike.Asymptotics.EPRL.coh15j_smul_eq_integral, Lightlike.Asymptotics.EPRL.contDiff_gaugeF_chartMap]
+  status: proven
+  tier: frontier
+  source: pending
+  review: kernel-checked
+  note: "suppression_finite_max (LL-0118) applied to the gauge-fixed amplitude: its modulus is at most 1 for SU(2) boundary data (norm_cohAmp_le) and it is smooth in every chart (contDiff_gaugeF_chartMap), so only the finiteness and the noncriticality of the maxima are assumed. Comparison with the source at a cited location pending."
   since: unreleased

@@ -194,12 +194,12 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 21. Lightlike/GR/TwistorConformal.lean - `twistorNorm_inc_eq_zero_iff`, `twistorLine_null_iff`,
     `isSU22_and_fixesInfinity_iff`
 22. Lightlike/GR/TwistorSpace.lean - `penroseHerm_signature`, `penroseNorm_incidence_eq_zero_iff`,
-    `cp3_partition`, `mk_incidencePenrose_mem`
+    `cp3_partition`, `mk_incidencePenrose_mem`, `PTplus_nonempty`, `PTminus_nonempty`, `PN_nonempty`
 23. Lightlike/GR/TwistorKlein.lean - `kleinEquiv`, `compl_range_twistorLine`, `twistorLine_affine_chart`
 24. Lightlike/GR/ZeroRestMass.lean - `Spinor.maxwell_decomposition`, `Spinor.maxwellEquiv`,
     `Spinor.maxwell_iff_zrm_D`, `Spinor.maxwell_iff_zrm`, `Spinor.IsZrmNeg`, `Spinor.IsZrmPos`,
     `Spinor.IsZrmNeg.box_eq_zero`, `Spinor.IsZrmPos.box_eq_zero`, `Spinor.planeWave_isZrmNeg`,
-    `Spinor.planeWave_isZrmPos`, `Spinor.planeWave_isZrmScalar`
+    `Spinor.planeWave_isZrmPos`, `Spinor.planeWave_isZrmScalar`, `Spinor.maxwellLinearEquiv`
 25. Lightlike/GR/WeylSpinor.lean - `Spinor.weyl_eq_weylOf`, `Spinor.weylOf_isWeyl`, `Spinor.weylEquiv`
 26. Lightlike/GR/PenroseTransform.lean - `Spinor.hasFDerivAt_circleIntegral_twistorPt`,
     `Spinor.penroseNeg_isZrmNeg`, `Spinor.penroseScalar_isZrmScalar`, `Spinor.penrosePos_isZrmPos`,
