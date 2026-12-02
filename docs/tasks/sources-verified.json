@@ -1474,6 +1474,11 @@
     "snippet": "(3.88) This is known as the Bianchi identity. (Notice that for a general connection there would be additional terms involving the torsion tensor.) It is closely related to the Jacobi identity, since (as you can show) it",
     "why": null
    },
+   "eq. (3.90)": {
+    "verified": true,
+    "snippet": "(3.90) Notice that, for the curvature tensor formed from an arbitrary (not necessarily Christoffel) connection, there are a number of independent contractions to take. Our primary concern is with the Christoffel connecti",
+    "why": null
+   },
    "eq. (3.91)": {
     "verified": true,
     "snippet": "(3.91) as a consequence of the various symmetries of the Riemann tensor. Using the metric, we can take a further contraction to form the Ricci scalar: R = Rµ µ = g µν Rµν . (3.92) An especially useful form of the Bianchi",
