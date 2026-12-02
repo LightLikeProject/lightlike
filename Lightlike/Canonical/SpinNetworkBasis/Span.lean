@@ -459,7 +459,7 @@ theorem gaugeInv_eq_closure_spinNetwork :
 
 omit [Fintype E] [Fintype V] [DecidableEq V] [DecidableEq E] in
 /-- The spin-`0` representation is trivial (the same as `SU2.spinMat_zero'`, proved here from the definition so that
-this file does not import the completeness theorem of `SU2/Completeness.lean`). -/
+this file does not import the completeness theorem of `Lightlike/SU2/Completeness.lean`). -/
 lemma spinEntry_zero (g : SU2) (a b : Fin 1) : spinEntry 0 g a b = 1 := by
   have hk : SU2.kron 0 (g : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
     ext s t
