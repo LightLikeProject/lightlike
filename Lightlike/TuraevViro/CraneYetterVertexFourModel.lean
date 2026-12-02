@@ -114,4 +114,41 @@ theorem cyVertexLoc_four_bits (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (
   | (rw [cyVertexLoc_four_31 J I h012 h013 h014 h023 h024 h034 h123 h124 h134 h234 hI0 hI1 hI2 hI3 hI4]; norm_num; done)
   | (rw [cyVertexLoc_four_63 J I h012 h013 h014 h023 h024 h034 h123 h124 h134 h234 hI0 hI1 hI2 hI3 hI4]; norm_num; done)
 
+/-- Two theta parities through the same tetrahedron colour give the third face of a cocycle. -/
+lemma par_dep {i a p q r : ℕ} (hi : i ≤ 1) (ha : a ≤ 1) (hp : p ≤ 1) (hq : q ≤ 1) (hr : r ≤ 1)
+    (h1 : (i + a + p) % 2 = 0) (h2 : (i + q + r) % 2 = 0) :
+    a = (p + q + r) % 2 := by
+  interval_cases i <;> interval_cases a <;> interval_cases p <;> interval_cases q <;> interval_cases r <;> simp_all
+
+/-- A theta parity forces the tetrahedron colour. -/
+lemma par_forced {i a b : ℕ} (hi : i ≤ 1) (ha : a ≤ 1) (hb : b ≤ 1) (h : (i + a + b) % 2 = 0) : i = (a + b) % 2 := by
+  interval_cases i <;> interval_cases a <;> interval_cases b <;> simp_all
+
+
+/-- **The vertex at `r = 4` on a colouring of a 4-simplex by `{0, 1}` with the theta parities** of its five
+tetrahedra: the tabulated monomial of its six bits through the vertex `0`. -/
+theorem cyVertexLoc_four_of_parity (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (hJ012 : J {0, 1, 2} ≤ 1) (hJ013 : J {0, 1, 3} ≤ 1) (hJ014 : J {0, 1, 4} ≤ 1) (hJ023 : J {0, 2, 3} ≤ 1) (hJ024 : J {0, 2, 4} ≤ 1) (hJ034 : J {0, 3, 4} ≤ 1) (hJ123 : J {1, 2, 3} ≤ 1) (hJ124 : J {1, 2, 4} ≤ 1) (hJ134 : J {1, 3, 4} ≤ 1) (hJ234 : J {2, 3, 4} ≤ 1)
+    (hI0 : I 0 ≤ 1) (hI1 : I 1 ≤ 1) (hI2 : I 2 ≤ 1) (hI3 : I 3 ≤ 1) (hI4 : I 4 ≤ 1)
+    (p0a : (I 0 + J {2, 3, 4} + J {1, 2, 4}) % 2 = 0) (p0b : (I 0 + J {1, 3, 4} + J {1, 2, 3}) % 2 = 0) (p1a : (I 1 + J {2, 3, 4} + J {0, 2, 4}) % 2 = 0) (p1b : (I 1 + J {0, 3, 4} + J {0, 2, 3}) % 2 = 0) (p2a : (I 2 + J {1, 3, 4} + J {0, 1, 4}) % 2 = 0) (p2b : (I 2 + J {0, 3, 4} + J {0, 1, 3}) % 2 = 0) (p3a : (I 3 + J {1, 2, 4} + J {0, 1, 4}) % 2 = 0) (p3b : (I 3 + J {0, 2, 4} + J {0, 1, 2}) % 2 = 0) (p4a : (I 4 + J {1, 2, 3} + J {0, 1, 3}) % 2 = 0) (p4b : (I 4 + J {0, 2, 3} + J {0, 1, 2}) % 2 = 0) :
+    cyVertexLoc 4 J I = ((vtx4Sg (bitIdx (J {0, 1, 2}) (J {0, 1, 3}) (J {0, 1, 4}) (J {0, 2, 3}) (J {0, 2, 4})
+        (J {0, 3, 4})) : ℤ) : ℂ) * ((Real.sqrt 2 : ℝ) : ℂ) ^ (vtx4A (bitIdx (J {0, 1, 2}) (J {0, 1, 3}) (J {0, 1, 4})
+        (J {0, 2, 3}) (J {0, 2, 4}) (J {0, 3, 4}))) * zeta32 ^ (vtx4B (bitIdx (J {0, 1, 2}) (J {0, 1, 3})
+        (J {0, 1, 4}) (J {0, 2, 3}) (J {0, 2, 4}) (J {0, 3, 4}))) := by
+  have e123 : J {1, 2, 3} = ((J {0, 1, 2}) + (J {0, 1, 3}) + (J {0, 2, 3})) % 2 := by
+    have h := par_dep (hI4) (hJ123) (hJ013) (hJ023) (hJ012) p4a p4b
+    rw [h]; congr 1; ring
+  have e124 : J {1, 2, 4} = ((J {0, 1, 2}) + (J {0, 1, 4}) + (J {0, 2, 4})) % 2 := by
+    have h := par_dep (hI3) (hJ124) (hJ014) (hJ024) (hJ012) p3a p3b
+    rw [h]; congr 1; ring
+  have e134 : J {1, 3, 4} = ((J {0, 1, 3}) + (J {0, 1, 4}) + (J {0, 3, 4})) % 2 := by
+    have h := par_dep (hI2) (hJ134) (hJ014) (hJ034) (hJ013) p2a p2b
+    rw [h]; congr 1; ring
+  have e234 : J {2, 3, 4} = ((J {0, 2, 3}) + (J {0, 2, 4}) + (J {0, 3, 4})) % 2 := by
+    have h := par_dep (hI1) (hJ234) (hJ024) (hJ034) (hJ023) p1a p1b
+    rw [h]; congr 1; ring
+  exact cyVertexLoc_four_bits J I _ _ _ _ _ _ hJ012 hJ013 hJ014 hJ023 hJ024 hJ034 rfl rfl rfl rfl rfl rfl
+    e123 e124 e134 e234
+    (by rw [par_forced hI0 hJ234 hJ124 p0a, e234, e124]) (by rw [par_forced hI1 hJ234 hJ024 p1a, e234]) (by rw [par_forced hI2 hJ134 hJ014 p2a, e134]) (by rw [par_forced hI3 hJ124 hJ014 p3a, e124]) (by rw [par_forced hI4 hJ123 hJ013 p4a, e123])
+
+
 end Lightlike.TV
