@@ -100,6 +100,7 @@ lemma cp2Rel_spec : ∀ r < 180, fidx (cp2Rel.getD r (0, 0, 0)).1 ∈ cp2Tets �
     (cp2Rel.getD r (0, 0, 0)).1 ≠ (cp2Rel.getD r (0, 0, 0)).2.2 ∧
     (cp2Rel.getD r (0, 0, 0)).2.1 ≠ (cp2Rel.getD r (0, 0, 0)).2.2 := by decide +kernel
 
+/-- **The certificates**: the theta relations of the certificate of a face add up to the face and its free part. -/
 lemma cp2Cert_spec : ∀ n < 174, n ∉ cp2Free →
     relFold (cp2Cert n) = insert n ((cp2S n).image (fun k => cp2Free.getD k 0)) ∧
       n ∉ (cp2S n).image (fun k => cp2Free.getD k 0) := by decide +kernel
@@ -148,6 +149,7 @@ lemma cp2S_tets_5 : ∀ t ∈ cp2TetsC5,
     symmDiff (cp2S (fix t)) (symmDiff (cp2S (fix (t.erase (sel9 t 1)))) (cp2S (fix (t.erase (sel9 t 3))))) = ∅ := by
   decide +kernel
 
+/-- **The free coordinates satisfy the theta relations** of every tetrahedron. -/
 lemma cp2S_tets : ∀ t ∈ cp2Tets,
     symmDiff (cp2S (fix t)) (symmDiff (cp2S (fix (t.erase (sel9 t 0)))) (cp2S (fix (t.erase (sel9 t 2))))) = ∅ ∧
     symmDiff (cp2S (fix t)) (symmDiff (cp2S (fix (t.erase (sel9 t 1)))) (cp2S (fix (t.erase (sel9 t 3))))) = ∅ := by
