@@ -2388,7 +2388,7 @@ tasks:
     deps: []
     file: "Tasks/OP/T_OP2_P6.lean"
     decl: "Lightlike.OperatorAlgebras.shale_necessity"
-    duplicate_of: "LL-0453"
+    duplicate_of: "LL-0644"
     routes: ["By `T-OP2-P5` there is `Ψ` with `⟪Ψ, W f Ψ⟫ = exp (-‖T f‖² / 4)`. The overlap `|⟪Ω, Ψ⟫|²` is the limit over finite-dimensional subspaces of the Gaussian averages of `W f`, which is `∏ (1 + ‖β eᵢ‖²)⁻¹` for a Hilbert basis `eᵢ`; it is positive, so `∑ ‖β eᵢ‖² < ∞`."]
     labels: ["proof-task", "area: operator-algebras", "size: L", "research-level"]
   - id: "T-OP2-P7"
