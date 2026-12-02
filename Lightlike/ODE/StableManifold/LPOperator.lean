@@ -14,8 +14,8 @@ part `P_u ξ` at time `0` (shown in `LPSolution.lean`).
 
 ## References
 
-* Stable manifold theorem (Lyapunov–Perron method): G. Teschl, *Ordinary Differential Equations and Dynamical
-  Systems*, §9.2.
+* `teschl-2012`: G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, §9.2, Theorem 9.4 (the stable
+  and unstable manifolds of a hyperbolic fixed point as graphs tangent to the linear subspaces) and Theorem 9.5.
 -/
 
 namespace Lightlike.ODE
