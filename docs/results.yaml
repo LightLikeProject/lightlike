@@ -4636,7 +4636,7 @@
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
   review: kernel-checked
-  note: "GC4 (G3-132). Flat phase space X × X with Physlib's Poisson bracket; the Dirac bracket {f,g} − Σ {f,φ_a} (C⁻¹)_ab {φ_b,g} is antisymmetric and vanishes against a constraint when C is invertible. The circle particle and the wrong-count check are circle_isSecondClass and circle_wrong_count (Lightlike/Tests/Constraints.lean). finrank_reducedTangent: dim of the reduced tangent space is dim E − 2 dim(orbit), for a linear action at a zero of the moment map. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "GC4 (G3-132). Flat phase space X × X with Physlib's Poisson bracket; the Dirac bracket {f,g} − Σ {f,φ_a} (C⁻¹)_ab {φ_b,g} is antisymmetric and vanishes against a constraint when C is invertible. The circle particle and the wrong-count check are circle_isSecondClass and circle_wrong_count (Lightlike/Tests/Constraints.lean). finrank_reducedTangent: dim of the reduced tangent space is dim E − 2 dim(orbit), for a linear action at a zero of the moment map. The count itself is in its own entry (Gauge/ConstraintCount.lean): finrank_reducedTangentSpace, for m constraints with independent gradients at a point and bracket matrix of rank r there, the tangent space of the reduced phase space T ⧸ (T ∩ T^Ω) has dimension 2n − 2m + r (n = dim X; an integer identity, equal to reducedDim n m r when m ≤ n, finrank_reducedTangentSpace_eq_reducedDim). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0349
   title: "The Dirac consistency algorithm terminates: for nested regular stages with nonempty zero sets the zero sets are constant from some stage on, and a regular stage has at most dim E constraint functions"
@@ -8703,4 +8703,15 @@
   source: pending
   review: kernel-checked
   note: "Compared with Ginsparg (hep-th/9108028), §4.2, eqs. (4.4a) and (4.4b), read at the cited location (p. 26 of the arXiv PDF): the Gram matrix (4h + c/2, 6h; 6h, 4h(1 + 2h)) and its determinant agree, and det_gram_level_two_factor gives (4.4b)'s factorisation with h₁,₂, h₂,₁ = (5 − c)/16 ∓ √((1 − c)(25 − c))/16 for real c ≤ 1; the Virasoro relations used are Ginsparg's (3.8a) (p. 17). The location is not yet machine-verified (sources.py), hence source: pending. Differences from the source: the statement holds for every highest-weight vector with a contravariant form, not only in the Verma module with ⟨h|h⟩ = 1, and B(v,v) is kept as a factor; characteristic zero. Non-vacuity only at c = h = 0 (the trivial module): the Verma module and its Shapovalov form are not constructed. Independently cross-checked by a SymPy normal-ordering computation in the Verma module, with a wrong-input control (no central term gives 4h²(8h − 5))."
+  since: unreleased
+- id: LL-0681
+  title: "Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r"
+  area: Gauge
+  file: Lightlike/Gauge/ConstraintCount.lean
+  decls: [Lightlike.Gauge.finrank_reducedTangentSpace, Lightlike.Gauge.finrank_reducedTangentSpace_eq_reducedDim, Lightlike.Gauge.finrank_tangentSub, Lightlike.Gauge.finrank_radical]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "On Physlib's flat phase space X × X (n = dim X) at a point: the tangent space T of the constraint surface has dimension 2n − m, the radical T ∩ T^Ω of the form on it has dimension m − r (the image of the kernel of the bracket matrix C, r = rank C), so T ⧸ (T ∩ T^Ω) has dimension 2n − 2m + r: an identity of integers, equal to reducedDim n m r (LL-0348) when m ≤ n. Pointwise linear algebra; the reduced phase space as a manifold is not built. Comparison with the source at a cited location pending."
   since: unreleased

@@ -3341,6 +3341,7 @@ import Lightlike.TuraevViro.GlobalJoinCut
 import Lightlike.TuraevViro.GlobalJoinOpen
 import Lightlike.TemperleyLieb.QuantumSymmetry
 import Lightlike.TuraevViro.GlobalJoinSpherical
+import Lightlike.Gauge.ConstraintCount
 import Lightlike.CFT.Virasoro
 import Lightlike.CFT.KacDeterminant
 import Lightlike.Asymptotics.EPRL.Suppression15j
