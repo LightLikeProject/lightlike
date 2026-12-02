@@ -117,6 +117,13 @@ root of unity when every vertex triad and every rail-pair triad is within the le
 conditions are hypotheses of these theorems. Still open: the closed value of the network equals the closed form of
 the vertex (checked numerically at r = 3, …, 6), and the local identities of the moves. [TODO]
 
+The value on the boundary of the 5-simplex at r = 3 [44] rests on four steps, all for colours 0 and 1 only (r = 3,
+level 1). The vertex on every such local colouring is an integer times a power of q^{1/2}, with the values -1 and i on
+two nonzero colourings [70]. The weight of a colouring of the boundary of the 5-simplex is written in coordinates for
+kernel evaluation [71]. A colouring whose tetrahedron weights do not vanish is the cone colouring of its values on the
+ten triangles through one vertex [72]. Each of the 1024 cone colourings has weight 1, by kernel evaluation in sixteen
+pieces [73]. Other levels, CP², and the comparison of the value with {2} are not yet formalized. [TODO]
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -205,6 +212,11 @@ the vertex (checked numerically at r = 3, …, 6), and the local identities of t
 67. Lightlike/TuraevViro/CraneYetterNet15jClosure.lean - `TV.closure_bandCross`, `TV.net15j₅Open₅_eq`
 68. Lightlike/TuraevViro/CraneYetterNet15jTheta.lean - `TV.closedVal_net15j₅_channel`
 69. Lightlike/TuraevViro/CraneYetterNet15jChannelRoot.lean - `TV.continuousAt_net15j₅Channel`, `TV.net15j₅Channel_root`
+70. Lightlike/TuraevViro/CraneYetterThree.lean - `TV.cyVertexLoc_three`, `TV.cyVertexLoc_three_J1`,
+    `TV.cyVertexLoc_three_J2`
+71. Lightlike/TuraevViro/CraneYetterSphere.lean - `TV.craneYetterWeight_three_sphere6`
+72. Lightlike/TuraevViro/CraneYetterSphereSupport.lean - `TV.cone_of_ne_zero`
+73. Lightlike/TuraevViro/CraneYetterSphereCheck.lean - `TV.sphere_weight_one`
 
 ## References
 
