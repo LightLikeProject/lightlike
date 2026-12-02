@@ -15,8 +15,8 @@ import Lightlike.Spacetime.Corners.Curvature
 /-!
 # The curvature of a Levi-Civita connection in a chart agrees with the coordinate curvature
 
-For a Levi-Civita connection `cov` of a Lorentzian metric `g` on a Hausdorff manifold modelled on `ℝⁿ`, in the
-chart at `x₀`, at the point `φ⁻¹ y`:
+For a Levi-Civita connection `cov` of a nondegenerate metric `g` of any signature (`NondegMetric`) on a manifold modelled
+(with corners) on `ℝⁿ`, in the chart at `x₀`, at the point `φ⁻¹ y`:
 
 * `riemann_coord_compW`: the components of `R(∂_μ, ∂_ν) ∂_σ` are the coordinate Riemann tensor
   `riemann (g.coordMetricW x₀)` of `Curvature.lean` (from `curvature_hatW`, `gamHat_coordW` and
@@ -35,9 +35,10 @@ curvature are those of `CurvatureWithin.lean`, with derivatives within `range I`
 
 **Differences from the tasks.** `scalarCurvatureAt_coordW` is the statement of the task `T-GE1-P5` and
 `satisfiesEinstein_iff_chart_provedW` that of `T-GE1-P6`, each with the added hypothesis
-`[IsManifold I 2 M]` (needed by `curvatureAt_apply_proved`); the tasks stay open. The comparison
-of the definitions with Carroll, *Spacetime and Geometry*, ch. 3, and Wald, *General Relativity*, is pending: the
-sources were not read at the cited locations.
+`[IsManifold I 2 M]` (needed by `curvatureAt_apply_proved`); the tasks stay open. The definitions
+are compared with Carroll, *Lecture Notes on General Relativity* (arXiv:gr-qc/9712019), eqs. (3.21), (3.67), (3.71),
+(3.90) and (3.92), in the statement card `docs/cards/LL-0411-chart-curvature.md`. The comparison with Wald, *General
+Relativity*, is pending: it was not read at the cited location.
 
 This is the Corners layer of the CO30 branch: the versions for any model with corners of the declarations of
 `Lightlike/Spacetime/ChartAgreement.lean` that the CO30 and GE11 files use, with a `W` suffix where the boundaryless file owns the name.

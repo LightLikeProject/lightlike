@@ -1399,9 +1399,9 @@
   "citations_via": "Semantic Scholar"
  },
  "carroll-1997": {
-  "checked": "2026-11-26",
+  "checked": "2026-12-02",
   "exists": true,
-  "via": "arXiv API",
+  "via": "arXiv abs page",
   "fetched_title": "Lecture Notes on General Relativity",
   "locations": {
    "Chapter 3": {
@@ -1457,6 +1457,11 @@
    "eq. (3.88)": {
     "verified": true,
     "snippet": "(3.88) This is known as the Bianchi identity. (Notice that for a general connection there would be additional terms involving the torsion tensor.) It is closely related to the Jacobi identity, since (as you can show) it",
+    "why": null
+   },
+   "eq. (3.90)": {
+    "verified": true,
+    "snippet": "(3.90) Notice that, for the curvature tensor formed from an arbitrary (not necessarily Christoffel) connection, there are a number of independent contractions to take. Our primary concern is with the Christoffel connecti",
     "why": null
    },
    "eq. (3.91)": {
@@ -1590,7 +1595,7 @@
     "why": null
    }
   },
-  "citations": 431,
+  "citations": 433,
   "citations_via": "Semantic Scholar"
  },
  "carrozza-oriti-rivasseau-2014": {
