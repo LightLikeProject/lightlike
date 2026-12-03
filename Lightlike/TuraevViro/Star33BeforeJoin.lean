@@ -1,4 +1,5 @@
 import Lightlike.TuraevViro.Star33BeforeStandin
+import Lightlike.TuraevViro.GlobalJoinOpen
 
 /-!
 # Towards the face sum of the glued host before the 3-3 move: the band of the face `234`
@@ -18,6 +19,12 @@ First reductions for joining the two guests of the stand-in word `star33BeforeWo
   (`isCreation_cut1RState`) whose only factor reading `234` is the vertex of `0̂`; between the mirrors of its windows it
   is the mirrored bent state `N*(M, n) · R(n + M) G` (`reflect_net15jCut1RQ_bent`, from `reflectOp_bentState`), with no
   projector condition.
+* **The band `024` unwrapped** (`wrap_band_snake`, generic; `net15jCut01_wrap` on the host): with a bent state
+  `Q₁ · N*(0, 234 + 024) · sh G` in the slot `1̂`, the outer cup `024` of the host base and the inner cap of the bent
+  state are a snake, and so are the cup `234` of the joined slot and the outer cap: `G` is created first, its band `024`
+  runs up the far left in place of the outer cup, its band `234` enters the slot `0̂` directly. A planar operator
+  identity (the guest state sits at the right end of the closed word), no rotation and no projector condition. On the
+  stand-in word: `star33BeforeWordS_wrap`, with the projector pair of the slot moved into the state (`slot1_bent`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -474,5 +481,251 @@ theorem reflect_net15jCut1RQ_bent (q : kˣ) (c : k) (hT : Net15jAdmissible J I) 
   exact reflectOp_bentState q (isCreation_cut1RState J I q c hT)
 
 end guestMirror
+
+section wrap
+
+variable {k : Type*} [Field k]
+
+theorem _root_.Lightlike.TemperleyLieb.IsTLWord.passesAt {q : kˣ} {n m : ℕ} {X : Module.End k (ModelSpace k)} (hX : IsTLWord q n m X) :
+    PassesAt n m X := by
+  induction hX with
+  | one => intro Y; simp
+  | csub _ hZ ih => intro Y; rw [mul_assoc, ih, ← mul_assoc, CSub_comm_sh_pred _ hZ, mul_assoc]
+  | cup j _ hj ih => intro Y; rw [mul_assoc, ih, ← mul_assoc, cupOp_comm_sh _ hj, mul_assoc]
+  | cap j _ hj ih => intro Y; rw [mul_assoc, ih, ← mul_assoc, capOp_comm_sh _ hj, mul_assoc]
+
+/-- The colours met by the vertices of `0̂` of both guests in the reversed labels: `I0 = c(0123)`, the leg `124` is
+`c(023)`, the leg `234` is the face `c(012)`, which is also the band `234` of the host. -/
+lemma star33_I0_shared (c : Finset (Fin 6) → ℕ) :
+    revI (locTet v01235 c) 0 = c {0, 1, 2, 3} ∧ revI (locTet v01234 c) 0 = c {0, 1, 2, 3} ∧
+    revJ (locCol v01235 c) {1, 2, 4} = c {0, 2, 3} ∧ revJ (locCol v01234 c) {1, 2, 4} = c {0, 2, 3} ∧
+    revJ (locCol v01235 c) {2, 3, 4} = c {0, 1, 2} ∧ revJ (locCol v01234 c) {2, 3, 4} = c {0, 1, 2} ∧
+    revJ (locCol v01245 c) {2, 3, 4} = c {0, 1, 2} := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [revI, revJ, locTet, locCol] <;> congr 1 <;> decide
+
+lemma passesAt_cast {n m n' m' : ℕ} {Z : Module.End k (ModelSpace k)} (h : PassesAt n m Z) (h1 : n = n')
+    (h2 : m = m') : PassesAt n' m' Z := h1 ▸ h2 ▸ h
+
+/-- **A band wrapped round a state and capped against a bent state at the right end is a snake.** Below: the outer cup
+`N(0, L)` around a state `E` (`K + h` strands), the cup `N(h, F)` after it, a slot `X₀` on `(h, F)` with `P` outputs;
+above: a bent state `N*(0, F + L) · sh G` on the last `F + L` strands. The cup `L` with the inner cap and the cup `F`
+with the outer cap are snakes: `G` is created first, its first `L` outputs take the place of the outer cup, its next `F`
+outputs enter `X₀`. Operators, any `G`; no rotation. -/
+theorem wrap_band_snake (q : kˣ) {L K h F P : ℕ} {E X₀ Q₁ G : Module.End k (ModelSpace k)}
+    (hE : IsCreation (K + h) E) (hX : PassesAt (h + F) P X₀) :
+    sh (L + K) (sh P (Q₁ * nestCap q 0 (F + L) * sh (F + L) G) * X₀ * nestCup q h F) * (sh L E * nestCup q 0 L) =
+      sh (L + K) (sh P Q₁ * X₀) * sh L E * G := by
+  have pV'' : PassesAt 0 (K + P + F) (sh K X₀ * (nestCup q (K + h) F * E)) := by
+    have p1 : PassesAt 0 (K + h) E := passesAt_zero_iff.mpr hE
+    have p2 : PassesAt (K + h) (K + h + 2 * F) (nestCup q (K + h) F : Module.End k (ModelSpace k)) :=
+      passesAt_nestCup q _ _
+    have p3 : PassesAt (K + h + 2 * F) (K + P + F) (sh K X₀) := passesAt_cast ((hX.sh K).add F) (by omega) (by omega)
+    exact (p1.mul p2).mul p3
+  generalize hVdef : sh K X₀ * (nestCup q (K + h) F * E) = V at pV''
+  have hV : IsCreation (K + P + F) V := passesAt_zero_iff.mp pV''
+  have pW : PassesAt 0 (L + K + P + F + L) (sh L V * nestCup q 0 L) := by
+    have p1 : PassesAt 0 (2 * L) (nestCup q 0 L : Module.End k (ModelSpace k)) :=
+      passesAt_cast (passesAt_nestCup q 0 L) rfl (by omega)
+    have p2 : PassesAt (2 * L) (L + K + P + F + L) (sh L V) := passesAt_cast ((pV''.sh L).add L) (by omega) (by omega)
+    exact p1.mul p2
+  have hW : IsCreation (L + K + P + F + L) (sh L V * nestCup q 0 L) := passesAt_zero_iff.mp pW
+  -- the left side with the state `V` below the caps of the bent state
+  have eL : sh (L + K) (sh P (Q₁ * nestCap q 0 (F + L) * sh (F + L) G) * X₀ * nestCup q h F) *
+      (sh L E * nestCup q 0 L) = sh (L + K + P) Q₁ * (nestCap q (L + K + P) F * (nestCap q (L + K + P + F) L *
+        (sh (L + K + P + F + L) G * (sh L V * nestCup q 0 L)))) := by
+    rw [← hVdef]
+    simp only [sh_mul, sh_sh, sh_nestCap, sh_nestCup, nestCap_add, mul_assoc, zero_add]
+    simp only [add_comm, add_left_comm]
+  -- the inner cap of the bent state against the outer cup: a snake
+  have c1 : nestCap q (L + K + P + F) L * sh L V = (sh L V * nestCap q L L : Module.End k (ModelSpace k)) := by
+    have := congrArg (sh L) (hV (nestCap q 0 L))
+    rw [sh_mul, sh_mul, sh_sh, sh_nestCap, sh_nestCap, zero_add, zero_add,
+      show L + (K + P + F) = L + K + P + F by ring] at this
+    exact this.symm
+  -- the outer cap of the bent state past the guest slot `X₀`, against the cup of `F`: a snake
+  have c2 : nestCap q (L + K + P) F * sh (L + K) X₀ =
+      (sh (L + K) X₀ * nestCap q (L + K + h + F) F : Module.End k (ModelSpace k)) := by
+    have := congrArg (sh (L + K)) (hX (nestCap q 0 F))
+    rw [sh_mul, sh_mul, sh_sh, sh_sh, sh_nestCap, sh_nestCap, zero_add, zero_add,
+      show L + K + (h + F) = L + K + h + F by ring, show L + K + P = L + K + P by rfl] at this
+    exact this.symm
+  have eV : sh L V = sh (L + K) X₀ * (nestCup q (L + K + h) F * sh L E) := by
+    rw [← hVdef, sh_mul, sh_mul, sh_sh, sh_nestCup, show K + h + L = L + K + h by ring]
+  rw [eL, ← hW G, mul_assoc (sh L V), ← mul_assoc (nestCap q _ L), c1, mul_assoc,
+    snake_left q (l := 0) (n := L) (p := L) (by ring), eV, mul_assoc (sh (L + K) X₀), ← mul_assoc (nestCap q _ F), c2,
+    mul_assoc]
+  simp only [mul_assoc]
+  rw [snake_left q (l := L + K + h) (n := F) (p := L + K + h + F) rfl, sh_mul, sh_sh]
+  simp only [mul_assoc]
+
+end wrap
+
+section hostWrap
+
+variable {k : Type*} [Field k] (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The base of the host cut at `0̂` and `1̂` inside its outermost cup of `024`: the vertex of `3̂` and the cups of
+`014`, `124`, a state on `I3 + 014 + 124` strands. -/
+noncomputable def host0E : Module.End k (ModelSpace k) :=
+  Wop (a ^ 2) (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) *
+    nestCup (a ^ 2) (J {1, 2, 4}) (J {0, 1, 4}) * nestCup (a ^ 2) 0 (J {1, 2, 4})
+
+lemma net15jCutBot0F_eq_wrap :
+    (net15jCutBot0F a J I : Module.End k (ModelSpace k)) =
+      sh (J {0, 2, 4}) (host0E a J I) * nestCup (a ^ 2) 0 (J {0, 2, 4}) := by
+  unfold net15jCutBot0F host0E
+  rw [sh_mul, sh_mul, sh_nestCup, sh_nestCup, zero_add, add_comm (J {1, 2, 4}) (J {0, 2, 4})]
+
+lemma isCreation_wop_cups (q : kˣ) {x y i : ℕ} (h : IsTriad x y i) :
+    IsCreation (i + y + x) (Wop q x y ((x + y - i) / 2) * nestCup q x y * nestCup q 0 x :
+      Module.End k (ModelSpace k)) := by
+  obtain ⟨_, _, _⟩ := h.arms
+  have p1 : PassesAt 0 (2 * x) (nestCup q 0 x : Module.End k (ModelSpace k)) :=
+    passesAt_cast (passesAt_nestCup _ 0 _) rfl (by omega)
+  have p2 : PassesAt (2 * x) (2 * x + 2 * y) (nestCup q x y : Module.End k (ModelSpace k)) :=
+    passesAt_cast ((passesAt_nestCup _ _ _).add x) (by omega) (by omega)
+  have p3 : PassesAt (2 * x + 2 * y) (i + y + x) (Wop q x y ((x + y - i) / 2) : Module.End k (ModelSpace k)) := by
+    have := (passesAt_sh_Wop (k := k) q 0 (a := x) (b := y) (e := (x + y - i) / 2) (by omega) (by omega)).add (y + x)
+    rw [sh_zero_left] at this
+    exact passesAt_cast this (by omega) (by omega)
+  rw [mul_assoc]
+  exact passesAt_zero_iff.mp ((p1.mul p2).mul p3)
+
+lemma isCreation_host0E (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) :
+    IsCreation (I 3 + J {0, 1, 4} + J {1, 2, 4}) (host0E a J I : Module.End k (ModelSpace k)) :=
+  isCreation_wop_cups (a ^ 2) h3
+
+/-- **The host cut at `0̂` and `1̂` with a bent state in the slot `1̂`, its band `024` unwrapped**: when the slot `1̂`
+holds `Q₁ · N*(0, 234 + 024) · sh G` (a bent state `G` whose first outputs `(024, 234)` are capped against the lower
+legs), the outermost cup `024` of the base and the cap of `024` are a snake, and so are the cup `234` of the joined slot
+and the cap of `234`: the state `G` is created first, its band `024` takes the place of the outer cup of the base, and
+its band `234` enters the slot `0̂` directly as its second lower leg. No rotation, no projector condition. -/
+theorem net15jCut01_wrap (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (X₀ Q₁ G : Module.End k (ModelSpace k))
+    (hX : PassesAt (J {1, 2, 4} + J {2, 3, 4}) (J {1, 2, 3} + J {1, 3, 4}) X₀) :
+    (net15jCut01 a J I X₀ (Q₁ * nestCap (a ^ 2) 0 (J {2, 3, 4} + J {0, 2, 4}) * sh (J {2, 3, 4} + J {0, 2, 4}) G) :
+        Module.End k (ModelSpace k)) =
+      net15jCutTop01 a J I * sh (J {0, 2, 4} + I 3 + J {0, 1, 4}) (sh (J {1, 2, 3} + J {1, 3, 4}) Q₁ * X₀) *
+        sh (J {0, 2, 4}) (host0E a J I) * G := by
+  rw [net15jCut01_eq_slots_cup a J I h3, net15jCutBot0F_eq_wrap, mul_assoc (net15jCutTop01 a J I),
+    add_assoc (J {0, 2, 4}) (I 3) (J {0, 1, 4}), wrap_band_snake (a ^ 2) (isCreation_host0E a J I h3) hX]
+  simp only [mul_assoc]
+
+end hostWrap
+
+section guestB
+
+variable {k : Type*} [Field k] (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The bent state of a cut word at `1̂` (`net15jCut1RQ_eq_bentState`): outputs `(024, 234, 034, 023)`. -/
+noncomputable def cut1RState (q : kˣ) (c : k) : Module.End k (ModelSpace k) :=
+  cut1RStateTop J I q * sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+    (Vop q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) * cut1RStateBot J I q c
+
+/-- **The guest of the slot `1̂` as a bent state, its projectors moved into the state**: between the projector pairs of
+the slot, the cut word at `1̂` is `Q · N*(0, 234 + 024) · sh (Qab(024, 234) · G)` with `G` its bent state. -/
+theorem slot1_bent (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3))
+    (hd : ∀ j, j < max (J {0, 2, 4}) (J {2, 3, 4}) → chebD (loopVal q) j ≠ 0) :
+    (Qab q (J {0, 3, 4}) (J {0, 2, 3}) * net15jCut1RQ q c J I * Qab q (J {2, 3, 4}) (J {0, 2, 4}) :
+        Module.End k (ModelSpace k)) =
+      Qab q (J {0, 3, 4}) (J {0, 2, 3}) * nestCap q 0 (J {2, 3, 4} + J {0, 2, 4}) *
+        sh (J {2, 3, 4} + J {0, 2, 4}) (Qab q (J {0, 2, 4}) (J {2, 3, 4}) * cut1RState J I q c) := by
+  have hs := nestCap_mul_Qab_slide (k := k) q hd 0
+  rw [zero_add, sh_zero_left, add_comm (J {0, 2, 4}) (J {2, 3, 4})] at hs
+  have hc := Qab_comm_sh (k := k) q (x := J {2, 3, 4}) (y := J {0, 2, 4}) le_rfl (cut1RState J I q c)
+  rw [net15jCut1RQ_eq_bentState J I q c h0 h3, ← cut1RState]
+  simp only [mul_assoc]
+  rw [← hc, ← mul_assoc (nestCap q 0 _), ← hs, mul_assoc, ← sh_mul]
+
+end guestB
+
+section star
+
+variable {r : ℕ}
+
+/-- **The stand-in glued host before the move with its band `024` unwrapped**: the guest `01235` of the slot `1̂` is
+its bent state `G_B` (with the projector pair `Qab(024, 234)` of the slot), created first; its band `024` replaces the
+outer cup of the host base, its band `234` (the face `012`) enters the slot `0̂` directly as the second lower leg of the
+mirrored guest `01234`. An operator equality; no rotation. -/
+theorem star33BeforeWordS_wrap (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2)
+    (hA : star33BeforeAdm r c₁) :
+    star33BeforeWordS r c₁ =
+      net15jCutTop01 (aHalf (-(Real.pi / r))) (revJ (locCol v01245 c₁)) (revI (locTet v01245 c₁)) *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4} + revI (locTet v01245 c₁) 3 + revJ (locCol v01245 c₁) {0, 1, 4})
+          (sh (revJ (locCol v01245 c₁) {1, 2, 3} + revJ (locCol v01245 c₁) {1, 3, 4})
+              (Qab (qE (-(Real.pi / r))) (revJ (locCol v01245 c₁) {0, 3, 4}) (revJ (locCol v01245 c₁) {0, 2, 3})) *
+            (Qab (qE (-(Real.pi / r))) (revJ (locCol v01245 c₁) {1, 2, 3}) (revJ (locCol v01245 c₁) {1, 3, 4}) *
+              (reflectOp ℂ (revJ (locCol v01245 c₁) {1, 2, 3} + revJ (locCol v01245 c₁) {1, 3, 4}) *
+                net15jCut1RQ (qE (-(Real.pi / r))) ((aHalf (-(Real.pi / r)) : ℂˣ) : ℂ) (revJ (locCol v01234 c₁))
+                  (revI (locTet v01234 c₁)) *
+                reflectOp ℂ (revJ (locCol v01245 c₁) {1, 2, 4} + revJ (locCol v01245 c₁) {2, 3, 4})) *
+              Qab (qE (-(Real.pi / r))) (revJ (locCol v01245 c₁) {1, 2, 4}) (revJ (locCol v01245 c₁) {2, 3, 4}))) *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4})
+          (host0E (aHalf (-(Real.pi / r))) (revJ (locCol v01245 c₁)) (revI (locTet v01245 c₁))) *
+        (Qab (qE (-(Real.pi / r))) (revJ (locCol v01245 c₁) {0, 2, 4}) (revJ (locCol v01245 c₁) {2, 3, 4}) *
+          cut1RState (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+            ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) := by
+  obtain ⟨oA, oB, oC, ⟨z0, hz0⟩, ⟨y0, hy0⟩⟩ := hA
+  have hNA : Net15jQAdm r (locCol v01245 c₁) (locTet v01245 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_A_colB]; exact (star33B_adm_A c₁ z0 y0).2 ⟨oA, hz0, hy0⟩
+  have hNB : Net15jQAdm r (locCol v01235 c₁) (locTet v01235 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_B_colB]; exact (star33B_adm_B c₁ z0).2 ⟨oB, hz0⟩
+  have hNC : Net15jQAdm r (locCol v01234 c₁) (locTet v01234 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_C_colB]; exact (star33B_adm_C c₁ y0).2 ⟨oC, hy0⟩
+  have hIA : revI (locTet v01245 (star33ColB c₁ z0 y0)) =
+      Function.update (Function.update (revI (locTet v01245 c₁)) 0 y0) 1 z0 := by
+    rw [locTet_A_colB, revI_update_three, revI_update_four]
+  have hIB : revI (locTet v01235 (star33ColB c₁ z0 y0)) = Function.update (revI (locTet v01235 c₁)) 1 z0 := by
+    rw [locTet_B_colB, revI_update_three]
+  have hIC : revI (locTet v01234 (star33ColB c₁ z0 y0)) = Function.update (revI (locTet v01234 c₁)) 1 y0 := by
+    rw [locTet_C_colB, revI_update_three]
+  have hTA := net15jAdmissible_of_qAdm (net15jQAdm_rev hNA)
+  have hTB := net15jAdmissible_of_qAdm (net15jQAdm_rev hNB)
+  have hTC := net15jAdmissible_of_qAdm (net15jQAdm_rev hNC)
+  rw [hIA] at hTA
+  rw [hIB] at hTB
+  rw [hIC] at hTC
+  have h3A : IsTriad (revJ (locCol v01245 c₁) {1, 2, 4}) (revJ (locCol v01245 c₁) {0, 1, 4})
+      (revI (locTet v01245 c₁) 3) := by
+    have := hTA.2.2.2.2.2.2.2.2.2
+    rwa [Function.update_of_ne (by decide : (3 : Fin 5) ≠ 1), Function.update_of_ne (by decide : (3 : Fin 5) ≠ 0)]
+      at this
+  have h0B : IsTriad (revJ (locCol v01235 c₁) {1, 2, 4}) (revJ (locCol v01235 c₁) {2, 3, 4})
+      (revI (locTet v01235 c₁) 0) := by
+    have := hTB.2.2.2.2.2.2.2.2.1
+    rwa [Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1)] at this
+  have h3B : IsTriad (revJ (locCol v01235 c₁) {1, 2, 4}) (revJ (locCol v01235 c₁) {0, 1, 4})
+      (revI (locTet v01235 c₁) 3) := by
+    have := hTB.2.2.2.2.2.2.2.2.2
+    rwa [Function.update_of_ne (by decide : (3 : Fin 5) ≠ 1)] at this
+  have hd : ∀ t, t ≤ r - 2 → chebD (loopVal (qE (-(Real.pi / r)))) t ≠ 0 := fun t ht =>
+    IsRootAngle.chebD_ne (r := r) (θ₀ := -(Real.pi / r)) (Or.inr rfl) (by omega) ht
+  obtain ⟨e₁, e₂, e₃, e₄, f₁, f₂, f₃, f₄⟩ := revJ_locCol_star33_shared c₁
+  have hB := slot1_bent (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+    ((aHalf (-(Real.pi / r)) : ℂ))⁻¹ h0B h3B (fun j hj => hd j (by
+      have h1 : revJ (locCol v01235 c₁) {0, 2, 4} ≤ r - 2 := hc₁ _
+      have h2 : revJ (locCol v01235 c₁) {2, 3, 4} ≤ r - 2 := hc₁ _
+      have := max_le h1 h2
+      omega))
+  rw [f₁, f₂, f₃, f₄] at hB
+  have hM := isTLWord_net15jCut1RQ (revJ (locCol v01234 c₁)) _ (qE (-(Real.pi / r)))
+    ((aHalf (-(Real.pi / r)) : ℂˣ) : ℂ) hTC
+  rw [net15jCut1RQ_update1, e₁, e₂, e₃, e₄] at hM
+  have hR := (hM.cast_counts rfl (add_comm _ _)).reflect
+  have hQ : ∀ x y : ℕ, IsTLWord (qE (-(Real.pi / r))) (x + y) (x + y)
+      (Qab (qE (-(Real.pi / r))) x y : Module.End ℂ (ModelSpace ℂ)) := fun x y => by
+    unfold Qab; exact (isTLWord_jwAt _ (by omega)).mul (isTLWord_jwAt _ (by omega))
+  have hX := (((hQ _ _).mul hR).mul (hQ _ _)).passesAt
+  have hw := net15jCut01_wrap (aHalf (-(Real.pi / r))) (revJ (locCol v01245 c₁)) (revI (locTet v01245 c₁)) h3A _
+    (Qab (qE (-(Real.pi / r))) (revJ (locCol v01245 c₁) {0, 3, 4}) (revJ (locCol v01245 c₁) {0, 2, 3}))
+    (Qab (qE (-(Real.pi / r))) (revJ (locCol v01245 c₁) {0, 2, 4}) (revJ (locCol v01245 c₁) {2, 3, 4}) *
+      cut1RState (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+        ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) hX
+  rw [aHalf_sq] at hw
+  unfold star33BeforeWordS
+  rw [hB]
+  exact hw
+
+end star
 
 end Lightlike.TV
