@@ -504,4 +504,202 @@ theorem closedVal_glueSlots_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} 
       refine Finset.sum_eq_zero fun g _ => Finset.sum_eq_zero fun h _ => ?_
       simp [glueCoef, hk, he]
 
+/-- The slots of `n` that carry a glued network. -/
+def kidSet (G : GlueTree N) (n : Fin N) : Finset (Fin 5) := Finset.univ.filter fun m => (G.kid n m).isSome
+
+/-- A slot without a glued network keeps its dumbbell at every depth. -/
+lemma glueD_of_kid_none (G : GlueTree N) (a : kˣ) {n : Fin N} {m : Fin 5} (h : G.kid n m = none) :
+    ∀ d, glueD G a d n m = net15jDumb a (G.J n) (G.I n) m
+  | 0 => rfl
+  | d + 1 => by simp only [glueD, h]
+
+/-- The crossed channel dumbbell put into the slot `m'` of a glued network `c` by its parent slot `m` of `n` on the
+channel `i` of the lower legs of `m`. -/
+noncomputable def crossDumb (G : GlueTree N) (θ : ℝ) (n : Fin N) (m : Fin 5) (c : Fin N) (m' : Fin 5) (xl xu : Bool)
+    (i : ℕ) : Module.End ℂ (ModelSpace ℂ) :=
+  legCross (aHalf θ) xl (slotLow (G.J n) m) * Vop (qE θ) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 i *
+    Wop (qE θ) (slotUp (G.J n) m).1 (slotUp (G.J n) m).2
+      (((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2) *
+    legCross (aHalf θ) xu (slotLow (G.J c) m')
+
+/-- **The expansion of the glued tree** at depth `d` below the node `n`, with the words `Z` in the slots of `n` that
+carry no glued network: the sum over the channel functions on the glued slots of the product of the slot coefficients
+(each `κ⁻¹ κ⁻¹` times the expansion of the glued network with the crossed channel dumbbell in its slot, over `Δ`) times
+the closed word with the channel dumbbells in the glued slots. -/
+noncomputable def treeExp (G : GlueTree N) (θ₀ : ℝ) {r : ℕ} (hr : 2 ≤ r) :
+    ℕ → Fin N → (Fin 5 → Module.End ℂ (ModelSpace ℂ)) → ℂ
+  | 0, n, Z => closedVal (net15jD (aHalf θ₀) (G.J n)
+      (fun m => if m ∈ kidSet G n then net15jDumb (aHalf θ₀) (G.J n) (G.I n) m else Z m))
+  | d + 1, n, Z =>
+    ∑ i ∈ chanFns (kidSet G n) (fun m => chanR r (slotLow (G.J n) m).1 (slotLow (G.J n) m).2),
+      ∑ j ∈ chanFns (kidSet G n) (fun m => chanR r (slotUp (G.J n) m).1 (slotUp (G.J n) m).2),
+        (∏ m ∈ kidSet G n,
+          match G.kid n m with
+          | none => 0
+          | some (c, m', xl, xu) =>
+            if (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m =
+                (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * j m
+            then (kapRec (qE θ₀) (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 (j m))⁻¹ *
+                (kapRec (qE θ₀) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 (i m))⁻¹ *
+                (treeExp G θ₀ hr d c (fun m'' => if m'' = m' then crossDumb G θ₀ n m c m' xl xu (i m)
+                  else net15jDumb (aHalf θ₀) (G.J c) (G.I c) m'') /
+                  chebD (loopVal (qE θ₀)) ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m))
+            else 0) *
+          closedVal (net15jD (aHalf θ₀) (G.J n)
+            (fun m => if m ∈ kidSet G n then chanDumb G θ₀ n m (i m) (j m) else Z m))
+
+/-- A crossed channel dumbbell on a channel within the legs is a Temperley–Lieb word of the slot it fills. -/
+lemma isTLWord_crossDumb (G : GlueTree N) (hfit : GlueFits G) (θ : ℝ) {n : Fin N} {m : Fin 5} {c : Fin N}
+    {m' : Fin 5} {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu)) {i : ℕ}
+    (hi : i ≤ (slotLow (G.J n) m).1) (hi' : i ≤ (slotLow (G.J n) m).2)
+    (hj : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2 ≤ (slotUp (G.J n) m).1)
+    (hj' : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2 ≤ (slotUp (G.J n) m).2)
+    (he : (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * (((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2) =
+        (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i) :
+    IsTLWord (qE θ) (Blk15.lowW (G.J c) m') (Blk15.upW (G.J c) m') (crossDumb G θ n m c m' xl xu i) := by
+  obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+  have hV := isTLWord_sh_Vop (k := ℂ) (qE θ) (p := 0) (x := (slotLow (G.J n) m).1) (y := (slotLow (G.J n) m).2)
+    (f := i) (m := (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i) hi hi' (by omega)
+  have hW := isTLWord_sh_Wop (k := ℂ) (qE θ) (p := 0) (x := (slotUp (G.J n) m).1) (y := (slotUp (G.J n) m).2)
+    (f := ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2)
+    (m := (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i) hj hj' (by omega)
+  rw [sh_zero_left] at hV hW
+  have hXl := isTLWord_legCross (k := ℂ) (aHalf θ) xl (slotLow (G.J n) m)
+  have hXu := isTLWord_legCross (k := ℂ) (aHalf θ) xu (slotLow (G.J c) m')
+  rw [aHalf_sq] at hXl hXu
+  have hc1 : (slotLow (G.J c) m').1 + (slotLow (G.J c) m').2 = (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 := by
+    have := h2; unfold Blk15.lowW Blk15.upW at this; exact this
+  rw [hc1] at hXu
+  unfold Blk15.lowW Blk15.upW at h1 h2 ⊢
+  rw [h2, h1]
+  exact ((hXl.mul (hV.cast_counts rfl (by omega))).mul (hW.cast_counts (by omega) rfl)).mul hXu
+
+/-- A crossed channel dumbbell on a channel within the level has continuous entries, on every window. -/
+lemma entryCont_crossDumb (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀)
+    (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) {n : Fin N} {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool}
+    (hk : G.kid n m = some (c, m', xl, xu)) {i : ℕ}
+    (hi : i ≤ (slotLow (G.J n) m).1) (hi' : i ≤ (slotLow (G.J n) m).2)
+    (hj : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2 ≤ (slotUp (G.J n) m).1)
+    (hj' : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2 ≤ (slotUp (G.J n) m).2)
+    (he : (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * (((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2) =
+        (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)
+    (hlev : (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i ≤ r - 2) (w : ℕ) :
+    EntryCont (Blk15.lowW (G.J c) m' + w) (Blk15.upW (G.J c) m' + w)
+      (fun θ => crossDumb G θ n m c m' xl xu i) θ₀ := by
+  obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+  obtain ⟨l1, l2, u1, u2⟩ := slot_legs_le (G.J n) (hJ n) m
+  have hd : ∀ t, t < r - 1 → chebD (loopVal (qE θ₀)) t ≠ 0 := fun t ht => hθ₀.chebD_ne hr (by omega)
+  set e := (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i with he'
+  set jj := ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - e) / 2 with hjj
+  have hV := entryCont_sh_Vop (p := 0) (x := (slotLow (G.J n) m).1) (y := (slotLow (G.J n) m).2) (f := i)
+    (m := e + w) (N := r - 1) θ₀ hi hi' (by omega) (by omega) (by omega) (by omega) hd
+  have hW := entryCont_sh_Wop (p := 0) (x := (slotUp (G.J n) m).1) (y := (slotUp (G.J n) m).2) (f := jj)
+    (m := e + w) (N := r - 1) θ₀ hj hj' (by omega) (by omega) (by omega) (by omega) hd
+  have hXl := entryCont_legCross θ₀ xl (slotLow (G.J n) m) w
+  have hXu := entryCont_legCross θ₀ xu (slotLow (G.J c) m') w
+  have hc1 : (slotLow (G.J c) m').1 + (slotLow (G.J c) m').2 + w = Blk15.upW (G.J n) m + w := by
+    rw [← h2]; rfl
+  rw [hc1] at hXu
+  have e1 : e + w + 2 * i = Blk15.lowW (G.J n) m + w := by unfold Blk15.lowW; omega
+  have e2 : e + w + 2 * jj = Blk15.upW (G.J n) m + w := by unfold Blk15.upW; omega
+  rw [e1] at hV
+  rw [e2] at hW
+  rw [h1, h2]
+  exact (((hXl.mul hV).mul hW).mul hXu).congr fun θ => by simp only [sh_zero_left, crossDumb]; rfl
+
+/-- **The glued tree is its expansion**: at a root of unity, on a family whose glued networks never carry a glued network
+in the slot they are opened at (`hcons`) and whose glued slots have nonempty legs, the closed word of a node with its
+glued slots filled at depth `d` (any words `Z` elsewhere) is the expansion `treeExp` of the tree below it. -/
+theorem closedVal_glue_treeExp (G : GlueTree N) (hfit : GlueFits G)
+    (hcons : ∀ n m c m' xl xu, G.kid n m = some (c, m', xl, xu) → G.kid c m' = none)
+    (hlegs : ∀ n m, (G.kid n m).isSome → 1 ≤ (slotLow (G.J n) m).1 ∧ 1 ≤ (slotLow (G.J n) m).2 ∧
+      1 ≤ (slotUp (G.J n) m).1 ∧ 1 ≤ (slotUp (G.J n) m).2)
+    {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2)
+    (hI : ∀ n m, G.I n m ≤ r - 2) (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) :
+    ∀ d n {Z : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)},
+    (∀ θ m, m ∉ kidSet G n → IsTLWord (qE θ) (Blk15.lowW (G.J n) m) (Blk15.upW (G.J n) m) (Z θ m)) →
+    (∀ m, m ∉ kidSet G n → ∀ w, EntryCont (Blk15.lowW (G.J n) m + w) (Blk15.upW (G.J n) m + w)
+      (fun θ => Z θ m) θ₀) →
+    closedVal (net15jD (aHalf θ₀) (G.J n)
+        (fun m => if m ∈ kidSet G n then glueD G (aHalf θ₀) d n m else Z θ₀ m)) = treeExp G θ₀ hr d n (Z θ₀) := by
+  intro d
+  induction d with
+  | zero => intro n Z _ _; rfl
+  | succ d ih =>
+    intro n Z hZ hZc
+    rw [closedVal_glueSlots_root G hfit hθ₀ hr hJ hI hT d n (kidSet G n)
+      (fun m hm => (Finset.mem_filter.1 hm).2) (fun m hm => hlegs n m (Finset.mem_filter.1 hm).2) hZ hZc]
+    simp only [treeExp]
+    refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_
+    congr 1
+    refine Finset.prod_congr rfl fun m hm => ?_
+    have hiS := (Fintype.mem_piFinset.1 hi) m
+    have hjS := (Fintype.mem_piFinset.1 hj) m
+    simp only [hm, ↓reduceIte] at hiS hjS
+    have hib := mem_filter_channel hiS
+    have hjb := mem_filter_channel hjS
+    unfold glueCoef
+    cases hk : G.kid n m with
+    | none => rfl
+    | some val =>
+      obtain ⟨c, m', xl, xu⟩ := val
+      simp only
+      split_ifs with he
+      · congr 1
+        obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+        obtain ⟨la, lb, uc, ud⟩ := hlegs n m (by rw [hk]; rfl)
+        have hjj : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+            ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m)) / 2 = j m := by omega
+        have hju : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+            ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m)) / 2 ≤ (slotUp (G.J n) m).1 := by
+          rw [hjj]; exact hjb.1
+        have hju' : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+            ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m)) / 2 ≤ (slotUp (G.J n) m).2 := by
+          rw [hjj]; exact hjb.2.1
+        have he' : (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * (((slotUp (G.J n) m).1 +
+            (slotUp (G.J n) m).2 - ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m)) / 2) =
+            (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m := by rw [hjj]; omega
+        have hlow : 1 ≤ Blk15.lowW (G.J c) m' := by rw [h2]; unfold Blk15.upW; omega
+        have hup : 1 ≤ Blk15.upW (G.J c) m' := by rw [h1]; unfold Blk15.lowW; omega
+        have hS := schurCoef_glueX G hfit (aHalf θ₀) hT d hk hlow hup hib.1 hib.2.1 hju hju' he'
+        rw [aHalf_sq] at hS
+        rw [hS]
+        congr 1
+        -- the glued network `c` with the crossed channel dumbbell in its slot `m'`
+        have hc : G.kid c m' = none := hcons n m c m' xl xu hk
+        have hm'K : m' ∉ kidSet G c := by simp [kidSet, hc]
+        have key := ih c (Z := fun θ m'' => if m'' = m' then crossDumb G θ n m c m' xl xu (i m)
+            else net15jDumb (aHalf θ) (G.J c) (G.I c) m'')
+          (fun θ m'' hm'' => by
+            split_ifs with hmm
+            · subst hmm
+              exact isTLWord_crossDumb G hfit θ hk hib.1 hib.2.1 hju hju' he'
+            · rw [← aHalf_sq]; exact isTLWord_net15jDumb (G.J c) (G.I c) (aHalf θ) (hT c) m'')
+          (fun m'' hm'' w => by
+            by_cases hmm : m'' = m'
+            · subst hmm
+              exact (entryCont_crossDumb G hfit hθ₀ hr hJ hk hib.1 hib.2.1 hju hju' he' (by have := hib.2.2; omega) w).congr
+                fun θ => by simp
+            · exact (entryCont_net15jDumb (G.J c) (G.I c) hθ₀ hr (hJ c) (hI c) (hT c) m'' w).congr
+                fun θ => by simp [hmm])
+        rw [← key]
+        congr 2
+        funext m''
+        by_cases hmm : m'' = m'
+        · subst hmm
+          simp only [Function.update_self, hm'K, ↓reduceIte, crossDumb]
+        · rw [Function.update_of_ne hmm]
+          by_cases hmK : m'' ∈ kidSet G c
+          · simp [hmK]
+          · have hnone : G.kid c m'' = none := by simpa [kidSet] using hmK
+            simp [hmK, hmm, glueD_of_kid_none G (aHalf θ₀) hnone d]
+      · rfl
+
 end Lightlike.TV
