@@ -12,7 +12,9 @@ colours of the faces containing `e` (`craneYetter_eq_star_sum`). The transpositi
 containing `e`, hence the outer weight (`cyOuterW_swap`), and the state sum is unchanged as soon as the local sum of the
 star is (`craneYetter_swap_of_edgeStar`). The invariance of the local sum, `EdgeStarSwap`, is a hypothesis here;
 `swapInvariance_of_edgeStar` turns it into the swap step `SwapInvariance` of the reduction to adjacent swaps, and
-`craneYetter_relabel_of_edgeStars` into ordering independence for every injective relabelling.
+`craneYetter_relabel_of_edgeStars` into ordering independence for every injective relabelling; the same on a class `P`
+of complexes closed under permutations of the vertices (`craneYetter_relabel_of_edgeStarsOn`), for the complexes whose
+edge links are triangulated 2-spheres, where the local identity is expected.
 -/
 
 open Finset Lightlike.FourD Complex4
@@ -185,6 +187,17 @@ def EdgeStarInvariance (r : ℕ) : Prop :=
 theorem swapInvariance_of_edgeStar (r : ℕ) (h : EdgeStarInvariance r) : SwapInvariance r :=
   fun n K o ho hcl i => craneYetter_swap_of_edgeStar r K o i (h n K o ho hcl i)
 
+/-- **The local identity of every edge star on a class `P` of complexes**, on oriented complexes in which every
+tetrahedron lies in exactly two 4-simplices. -/
+def EdgeStarInvarianceOn (r : ℕ) (P : ∀ n : ℕ, Complex4 (Fin (n + 1)) → Prop) : Prop :=
+  ∀ (n : ℕ) (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ), K.IsOrientation o →
+    (∀ t ∈ K.tets, #(K.star t) = 2) → P n K → ∀ i : Fin n, EdgeStarSwap r K o i
+
+/-- **The swap step on a class `P` from the edge stars.** -/
+theorem swapInvarianceOn_of_edgeStar (r : ℕ) {P : ∀ n : ℕ, Complex4 (Fin (n + 1)) → Prop}
+    (h : EdgeStarInvarianceOn r P) : SwapInvarianceOn r P :=
+  fun n K o ho hcl hP i => craneYetter_swap_of_edgeStar r K o i (h n K o ho hcl hP i)
+
 end swap
 
 /-- **Ordering independence from the edge stars**: if the local sum of every edge star is unchanged by the transposition
@@ -195,5 +208,19 @@ theorem craneYetter_relabel_of_edgeStars (r : ℕ) (h : EdgeStarInvariance r) {V
     (hcl : ∀ t ∈ K.tets, #(K.star t) = 2) {f : V → W} (hf : Set.InjOn f K.verts) :
     craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o :=
   craneYetter_relabel_of_swaps r (swapInvariance_of_edgeStar r h) K ho hcl hf
+
+/-- **Ordering independence on a class `P` of complexes from the edge stars**: let `P` be a class of complexes on
+`Fin (n + 1)` closed under permutations of the vertices (for example: every edge link is a triangulated 2-sphere). If
+the local sum of every edge star of the complexes of `P` is unchanged by the transposition of its two values, the state
+sum of every oriented complex in which every tetrahedron lies in exactly two 4-simplices, and whose relabellings onto
+`Fin (m + 1)` lie in `P`, is unchanged by every injective relabelling, with the orientation transported. -/
+theorem craneYetter_relabel_of_edgeStarsOn (r : ℕ) {P : ∀ n : ℕ, Complex4 (Fin (n + 1)) → Prop}
+    (hP : ∀ n (K : Complex4 (Fin (n + 1))) (σ : Equiv.Perm (Fin (n + 1))), P n K → P n (K.relabel σ σ.injective.injOn))
+    (h : EdgeStarInvarianceOn r P) {V W : Type*} [LinearOrder V] [LinearOrder W] (K : Complex4 V)
+    {o : Finset V → ℤ} (ho : K.IsOrientation o) (hcl : ∀ t ∈ K.tets, #(K.star t) = 2)
+    (hPK : ∀ m (g : V → Fin (m + 1)) (hg : Set.InjOn g K.verts), P m (K.relabel g hg)) {f : V → W}
+    (hf : Set.InjOn f K.verts) :
+    craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o :=
+  craneYetter_relabel_of_swapsOn r hP (swapInvarianceOn_of_edgeStar r h) K ho hcl hPK hf
 
 end Lightlike.TV

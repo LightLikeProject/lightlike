@@ -139,7 +139,8 @@ two adjacent values that share no 4-simplex keep the sum [90]. When the tetrahed
 matrices of the two 4-simplices through each such tetrahedron are orthogonal, the change does not alter the sum [91].
 The state sum is the sum, over the colourings of the faces not containing an edge, of their weight times the local sum
 of the star of the edge; a transposition of the two adjacent values of the edge keeps the outer weight, so ordering
-independence follows from the invariance of the local sums of the edge stars [92]. That invariance is not yet
+independence follows from the invariance of the local sums of the edge stars [92], also on a class of complexes closed
+under permutations of the vertices, such as those whose edge links are triangulated 2-spheres [90] [92]. That invariance is not yet
 formalized. [TODO]
 
 ## Lean References
@@ -261,11 +262,12 @@ formalized. [TODO]
 89. Lightlike/TuraevViro/CraneYetterRelabel.lean - `TV.pushCol`, `TV.craneYetter_relabel_eq_sum`,
     `TV.craneYetter_relabel_of_strictMonoOn`, `TV.craneYetter_relabel_of_strictMonoOn_simps`
 90. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
-    `TV.craneYetter_relabel_of_swaps`, `TV.craneYetter_swap_of_not_edge`
+    `TV.craneYetter_relabel_of_swaps`, `TV.craneYetter_swap_of_not_edge`, `TV.SwapInvarianceOn`,
+    `TV.craneYetter_relabel_of_swapsOn`
 91. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 92. Lightlike/TuraevViro/CraneYetterEdgeStar.lean - `TV.craneYetter_eq_star_sum`, `TV.cyOuterW_swap`,
     `TV.EdgeStarSwap`, `TV.craneYetter_swap_of_edgeStar`, `TV.swapInvariance_of_edgeStar`,
-    `TV.craneYetter_relabel_of_edgeStars`
+    `TV.craneYetter_relabel_of_edgeStars`, `TV.EdgeStarInvarianceOn`, `TV.craneYetter_relabel_of_edgeStarsOn`
 
 ## References
 
