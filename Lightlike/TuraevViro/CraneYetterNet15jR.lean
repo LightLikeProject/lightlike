@@ -1,0 +1,293 @@
+import Lightlike.TuraevViro.CraneYetterNet15jQ
+
+/-!
+# The vertical reflection of the slotted 15j word
+
+The vertical reflection of the slotted word `net15jDQ`: its factors in the reversed order, each reflected (a cap becomes
+the cup at the same place, a cup the cap, the crossing of two blocks the crossing of the exchanged blocks), the operator
+in each slot going from the upper legs of the slot to its lower legs (`Blk15.evalR`, `net15jDR`). The slots keep their
+positions and their pairs of legs.
+
+A product of factors that fits on `w` strands, reversed and reflected, fits on the strands it leaves and gives back `w`
+(`chainFitsR_reverse`). So the reflected word splits at every slot like the word itself (`net15jDR_split`), with the
+reversed suffix of the slot closing and the reversed prefix creating, is a word with continuous entries, and opens at
+every slot into a word from the lower to the upper legs of the slot (`net15jOpenAtR`). That is the direction in which a
+network glues into the slot of another one whose slot has the same pairs of legs: the two 4-simplices through a
+tetrahedron see it with the same lower and upper pairs, so one of them enters reflected.
+-/
+
+open Lightlike.TemperleyLieb
+
+namespace Lightlike.TV
+
+variable {k : Type*} [Field k]
+
+namespace Blk15
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- The number of strands after a reflected factor, from the number `w` before it. -/
+def outWR : Blk15 → ℕ → ℕ
+  | cap _ i, w => w + 2 * i
+  | cup _ i, w => w - 2 * i
+  | cross _ _ _, w => w
+  | slot m, w => w - upW J m + lowW J m
+
+/-- A reflected factor fits on `w` strands. -/
+def FitsR : Blk15 → ℕ → Prop
+  | cap l _, w => l ≤ w
+  | cup l i, w => l + 2 * i ≤ w
+  | cross s m n, w => s + m + n ≤ w
+  | slot m, w => slotPos J m + upW J m ≤ w
+
+/-- The operator of a reflected factor at `q` with the crossing coefficient `c`, with `D m` (from the upper to the
+lower legs) in the slot `m̂` at its position. -/
+noncomputable def evalR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) :
+    Blk15 → Module.End k (ModelSpace k)
+  | cap l i => nestCup q l i
+  | cup l i => nestCap q l i
+  | cross s m n => bundleX c (modelE q) s n m
+  | slot m => sh (slotPos J m) (D m)
+
+end Blk15
+
+section chainR
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- The number of strands after a product of reflected factors (the last factor acts first). -/
+def chainWR : List Blk15 → ℕ → ℕ
+  | [], w => w
+  | b :: L, w => b.outWR J (chainWR L w)
+
+/-- Every reflected factor of a product fits on the strands left by the factors after it. -/
+def ChainFitsR : List Blk15 → ℕ → Prop
+  | [], _ => True
+  | b :: L, w => ChainFitsR L w ∧ b.FitsR J (chainWR J L w)
+
+/-- The strands after a concatenation of reflected products. -/
+lemma chainWR_append (L₁ L₂ : List Blk15) (w : ℕ) : chainWR J (L₁ ++ L₂) w = chainWR J L₁ (chainWR J L₂ w) := by
+  induction L₁ with
+  | nil => rfl
+  | cons b L ih => simp only [List.cons_append, chainWR, ih]
+
+/-- A concatenation of reflected products fits iff both parts fit in turn. -/
+lemma chainFitsR_append (L₁ L₂ : List Blk15) (w : ℕ) :
+    ChainFitsR J (L₁ ++ L₂) w ↔ ChainFitsR J L₂ w ∧ ChainFitsR J L₁ (chainWR J L₂ w) := by
+  induction L₁ with
+  | nil => simp [ChainFitsR]
+  | cons b L ih => simp only [List.cons_append, ChainFitsR, ih, chainWR_append, and_assoc]
+
+/-- **A fitting product, reversed and reflected, fits on the strands it leaves and gives back the strands it started
+from.** -/
+theorem chainFitsR_reverse : ∀ (L : List Blk15) (w : ℕ), ChainFits J L w →
+    ChainFitsR J L.reverse (chainW J L w) ∧ chainWR J L.reverse (chainW J L w) = w
+  | [], w, _ => ⟨trivial, rfl⟩
+  | b :: L, w, h => by
+    obtain ⟨hL, hb⟩ := h
+    obtain ⟨ih1, ih2⟩ := chainFitsR_reverse L w hL
+    have hback : b.outWR J (b.outW J (chainW J L w)) = chainW J L w := by
+      cases b <;> simp only [Blk15.outW, Blk15.outWR, Blk15.Fits] at hb ⊢ <;> (try simp only [Blk15.lowW, Blk15.upW] at *) <;> omega
+    have hfits : b.FitsR J (b.outW J (chainW J L w)) := by
+      cases b <;> simp only [Blk15.outW, Blk15.FitsR, Blk15.Fits] at hb ⊢ <;> (try simp only [Blk15.lowW, Blk15.upW] at *) <;> omega
+    rw [List.reverse_cons, chainFitsR_append, chainWR_append]
+    simp only [chainW]
+    refine ⟨⟨⟨trivial, hfits⟩, ?_⟩, ?_⟩
+    · simp only [chainWR, hback]; exact ih1
+    · simp only [chainWR, hback]; exact ih2
+
+/-- **A fitting product of reflected factors is a word**, for every crossing coefficient, given that the operators in
+its slots are words from their upper legs to their lower legs. -/
+theorem isTLWord_chainR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) {L : List Blk15} {w : ℕ}
+    (hL : ChainFitsR J L w)
+    (hD : ∀ m, Blk15.slot m ∈ L → IsTLWord q (Blk15.upW J m) (Blk15.lowW J m) (D m)) :
+    IsTLWord q w (chainWR J L w) ((L.map (Blk15.evalR J q c D)).prod) := by
+  induction L with
+  | nil => simpa [chainWR] using IsTLWord.one (q := q) w
+  | cons b L ih =>
+    obtain ⟨hL, hb⟩ := hL
+    have ih' := ih hL (fun m hm => hD m (List.mem_cons_of_mem _ hm))
+    rw [List.map_cons, List.prod_cons]
+    refine IsTLWord.mul ?_ ih'
+    cases b with
+    | cap l i => exact isTLWord_nestCup q hb i
+    | cup l i =>
+      simp only [Blk15.FitsR] at hb
+      exact IsTLWord.cast_counts (isTLWord_nestCap q (l := l) (m := chainWR J L w - 2 * i) (by omega) i) (by omega) rfl
+    | cross s m n => exact isTLWord_bundleX_coef q c (by simp only [Blk15.FitsR] at hb; omega)
+    | slot m =>
+      simp only [Blk15.FitsR] at hb
+      have h := ((hD m List.mem_cons_self).sh (slotPos J m)).widen (chainWR J L w - slotPos J m - Blk15.upW J m)
+      exact IsTLWord.cast_counts h (by omega) (by simp only [chainWR, Blk15.outWR]; omega)
+
+/-- **A fitting product of reflected factors is entrywise continuous** in the angle, for the coefficient `a` or `a⁻¹`. -/
+theorem entryCont_chainR (inv : Bool) (θ₀ : ℝ) (D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)) {L : List Blk15}
+    {w : ℕ} (hL : ChainFitsR J L w)
+    (hD : ∀ m, Blk15.slot m ∈ L → ∀ w', EntryCont (Blk15.upW J m + w') (Blk15.lowW J m + w') (fun θ => D θ m) θ₀) :
+    ∀ w', EntryCont (w + w') (chainWR J L w + w')
+      (fun θ => (L.map (Blk15.evalR J (qE θ) (crossCoef inv θ) (D θ))).prod) θ₀ := by
+  induction L with
+  | nil => intro w'; simpa [chainWR] using EntryCont.one (w + w') θ₀
+  | cons b L ih =>
+    obtain ⟨hL, hb⟩ := hL
+    intro w'
+    have ih' := ih hL (fun m hm => hD m (List.mem_cons_of_mem _ hm)) w'
+    simp only [List.map_cons, List.prod_cons]
+    refine EntryCont.mul ?_ ih'
+    cases b with
+    | cap l i =>
+      have h := entryCont_nestCup (c := chainWR J L w + w') (l := l) (by simp only [Blk15.FitsR] at hb; omega) θ₀ i
+      exact h.cast_counts rfl (by simp only [chainWR, Blk15.outWR]; omega)
+    | cup l i =>
+      simp only [Blk15.FitsR] at hb
+      have h := entryCont_nestCap (l := l) θ₀ i (chainWR J L w + w') (by omega)
+      exact h.cast_counts rfl (by simp only [chainWR, Blk15.outWR]; omega)
+    | cross s m n =>
+      simp only [Blk15.FitsR] at hb
+      cases inv
+      · have h := entryCont_bundleX (N := chainWR J L w + w') θ₀ s n m (by omega)
+        refine (h.congr fun θ => ?_).cast_counts rfl (by simp only [chainWR, Blk15.outWR])
+        have he : eA (aHalf θ) = (modelE (qE θ) : ℕ → Module.End ℂ (ModelSpace ℂ)) := by
+          funext j; simp only [eA, aHalf_sq]
+        simp only [Blk15.evalR, crossCoef, Bool.false_eq_true, ↓reduceIte, he]
+      · have h := entryCont_bundleX_inv (N := chainWR J L w + w') θ₀ s n m (by omega)
+        refine (h.congr fun θ => ?_).cast_counts rfl (by simp only [chainWR, Blk15.outWR])
+        simp only [Blk15.evalR, crossCoef, ↓reduceIte]
+    | slot m =>
+      simp only [Blk15.FitsR] at hb
+      have h := (hD m List.mem_cons_self (chainWR J L w - slotPos J m - Blk15.upW J m + w')).sh (slotPos J m)
+      exact h.cast_counts (by omega) (by simp only [chainWR, Blk15.outWR]; omega)
+
+end chainR
+
+section reflected
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- **The vertical reflection of the slotted 15j word** at `q` with the crossing coefficient `c`: the factors of
+`net15jShape` in the reversed order, each reflected, with `D m` (from the upper to the lower legs) in the slot `m̂`. -/
+noncomputable def net15jDR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) : Module.End k (ModelSpace k) :=
+  ((net15jShape J).reverse.map (Blk15.evalR J q c D)).prod
+
+/-- The product of the reflected factors closing the slot `m̂` (the reversed suffix). -/
+noncomputable def net15jPreOpR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5) :
+    Module.End k (ModelSpace k) :=
+  ((net15jSuf J m).reverse.map (Blk15.evalR J q c D)).prod
+
+/-- The product of the reflected factors creating the slot `m̂` (the reversed prefix). -/
+noncomputable def net15jSufOpR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5) :
+    Module.End k (ModelSpace k) :=
+  ((net15jPre J m).reverse.map (Blk15.evalR J q c D)).prod
+
+/-- **The reflected word split at any slot**: the reversed suffix closes, the reversed prefix creates. -/
+theorem net15jDR_split (m : Fin 5) (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k))
+    (X : Module.End k (ModelSpace k)) :
+    net15jDR J q c (Function.update D m X) =
+      net15jPreOpR J q c D m * sh (slotPos J m) X * net15jSufOpR J q c D m := by
+  obtain ⟨h1, h2⟩ := not_mem_pre_suf J m
+  have hL := net15jShape_eq_pre_suf J m
+  have e : ∀ L : List Blk15, some m ∉ L.map Blk15.slotOf →
+      L.reverse.map (Blk15.evalR J q c (Function.update D m X)) = L.reverse.map (Blk15.evalR J q c D) := fun L hL' =>
+    List.map_congr_left fun b hb => by
+      cases b with
+      | slot m' =>
+        simp only [Blk15.evalR, Function.update_of_ne (ne_of_mem_of_not_mem hL' (List.mem_reverse.1 hb))]
+      | _ => rfl
+  rw [net15jDR, hL, List.reverse_append, List.reverse_cons, List.map_append, List.map_append, List.prod_append,
+    List.prod_append, e _ h1, e _ h2, net15jPreOpR, net15jSufOpR]
+  simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, Blk15.evalR, Function.update_self,
+    mul_assoc]
+
+/-- The widths of the reflected split: the reversed suffix closes `slotPos m + lowW m + pad` strands, the reversed
+prefix creates `slotPos m + upW m + pad`. -/
+lemma net15jR_fits (m : Fin 5) :
+    ChainFitsR J (net15jSuf J m).reverse (slotPos J m + Blk15.lowW J m + net15jPad J m) ∧
+      chainWR J (net15jSuf J m).reverse (slotPos J m + Blk15.lowW J m + net15jPad J m) = 0 ∧
+      ChainFitsR J (net15jPre J m).reverse 0 ∧
+      chainWR J (net15jPre J m).reverse 0 = slotPos J m + Blk15.upW J m + net15jPad J m := by
+  obtain ⟨-, hf2, hw2, hf1, hw1, -, -⟩ := net15jD_split (k := ℚ) J m
+  have r2 := chainFitsR_reverse J (net15jSuf J m) 0 hf2
+  have r1 := chainFitsR_reverse J (net15jPre J m) _ hf1
+  rw [hw2] at r2
+  rw [hw1] at r1
+  exact ⟨r2.1, r2.2, r1.1, r1.2⟩
+
+/-- The reflected prefix of a slot is a word closing its strands. -/
+theorem isTLWord_net15jPreOpR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5)
+    (hD : ∀ m', m' ≠ m → IsTLWord q (Blk15.upW J m') (Blk15.lowW J m') (D m')) :
+    IsTLWord q (slotPos J m + Blk15.lowW J m + net15jPad J m) 0 (net15jPreOpR J q c D m) := by
+  obtain ⟨hf, hw, -, -⟩ := net15jR_fits J m
+  obtain ⟨-, h2⟩ := not_mem_pre_suf J m
+  have h := isTLWord_chainR J q c D hf (fun m' hm' =>
+    hD m' (ne_of_mem_of_not_mem h2 (List.mem_reverse.1 hm')))
+  rwa [hw] at h
+
+/-- The reflected suffix of a slot is a word creating its strands. -/
+theorem isTLWord_net15jSufOpR (q : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5)
+    (hD : ∀ m', m' ≠ m → IsTLWord q (Blk15.upW J m') (Blk15.lowW J m') (D m')) :
+    IsTLWord q 0 (slotPos J m + Blk15.upW J m + net15jPad J m) (net15jSufOpR J q c D m) := by
+  obtain ⟨-, -, hf, hw⟩ := net15jR_fits J m
+  obtain ⟨h1, -⟩ := not_mem_pre_suf J m
+  have h := isTLWord_chainR J q c D hf (fun m' hm' =>
+    hD m' (ne_of_mem_of_not_mem h1 (List.mem_reverse.1 hm')))
+  rwa [hw] at h
+
+/-- The reflected prefix has continuous entries, for the coefficient `a` or `a⁻¹`. -/
+theorem entryCont_net15jPreOpR (inv : Bool) (θ₀ : ℝ) (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.upW J m' + w) (Blk15.lowW J m' + w) (fun θ => D θ m') θ₀) (w : ℕ) :
+    EntryCont (slotPos J m + Blk15.lowW J m + net15jPad J m + w) w
+      (fun θ => net15jPreOpR J (qE θ) (crossCoef inv θ) (D θ) m) θ₀ := by
+  obtain ⟨hf, hw, -, -⟩ := net15jR_fits J m
+  obtain ⟨-, h2⟩ := not_mem_pre_suf J m
+  have h := entryCont_chainR J inv θ₀ D hf (fun m' hm' =>
+    hDc m' (ne_of_mem_of_not_mem h2 (List.mem_reverse.1 hm'))) w
+  rwa [hw, zero_add] at h
+
+/-- The reflected suffix has continuous entries, for the coefficient `a` or `a⁻¹`. -/
+theorem entryCont_net15jSufOpR (inv : Bool) (θ₀ : ℝ) (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.upW J m' + w) (Blk15.lowW J m' + w) (fun θ => D θ m') θ₀) (w : ℕ) :
+    EntryCont w (slotPos J m + Blk15.upW J m + net15jPad J m + w)
+      (fun θ => net15jSufOpR J (qE θ) (crossCoef inv θ) (D θ) m) θ₀ := by
+  obtain ⟨-, -, hf, hw⟩ := net15jR_fits J m
+  obtain ⟨h1, -⟩ := not_mem_pre_suf J m
+  have h := entryCont_chainR J inv θ₀ D hf (fun m' hm' =>
+    hDc m' (ne_of_mem_of_not_mem h1 (List.mem_reverse.1 hm'))) w
+  rwa [hw, zero_add] at h
+
+/-- **The reflected word opened at the slot `m̂`**: a word from the lower legs of the slot to its upper legs. -/
+noncomputable def net15jOpenAtR (a : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5) :
+    Module.End k (ModelSpace k) :=
+  midBandOpRect a (slotPos J m) (Blk15.upW J m) (Blk15.lowW J m) (net15jPad J m) (net15jPreOpR J (a ^ 2) c D m)
+    (net15jSufOpR J (a ^ 2) c D m)
+
+/-- The reflected opened word is a word from the lower legs of the slot to its upper legs. -/
+theorem isTLWord_net15jOpenAtR (a : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5)
+    (hD : ∀ m', m' ≠ m → IsTLWord (a ^ 2) (Blk15.upW J m') (Blk15.lowW J m') (D m')) :
+    IsTLWord (a ^ 2) (Blk15.lowW J m) (Blk15.upW J m) (net15jOpenAtR J a c D m) :=
+  midBandOpRect_word a (isTLWord_net15jPreOpR J (a ^ 2) c D m hD) (isTLWord_net15jSufOpR J (a ^ 2) c D m hD)
+
+/-- The reflected opened word has continuous entries, for the coefficient `a` or `a⁻¹`. -/
+theorem entryCont_net15jOpenAtR (inv : Bool) (θ₀ : ℝ) (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.upW J m' + w) (Blk15.lowW J m' + w) (fun θ => D θ m') θ₀) (w : ℕ) :
+    EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w)
+      (fun θ => net15jOpenAtR J (aHalf θ) (crossCoef inv θ) (D θ) m) θ₀ := by
+  have hA := entryCont_net15jPreOpR J inv θ₀ m hDc
+  have hB := entryCont_net15jSufOpR J inv θ₀ m hDc
+  refine (entryCont_midBandOpRect (T := fun θ => net15jPreOpR J (qE θ) (crossCoef inv θ) (D θ) m)
+    (B := fun θ => net15jSufOpR J (qE θ) (crossCoef inv θ) (D θ) m) hA hB w).congr fun θ => ?_
+  simp only [net15jOpenAtR, aHalf_sq]
+
+/-- **The closed reflected word is a trace against its opened word**, at every slot. -/
+theorem closedVal_net15jDR_eq_mtr_openAtR (a : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5)
+    (hD : ∀ m', m' ≠ m → IsTLWord (a ^ 2) (Blk15.upW J m') (Blk15.lowW J m') (D m'))
+    (hn : 1 ≤ Blk15.upW J m) (hm : 1 ≤ Blk15.lowW J m) {Z : Module.End k (ModelSpace k)}
+    (hZ : IsTLWord (a ^ 2) (Blk15.upW J m) (Blk15.lowW J m) Z) :
+    closedVal (net15jDR J (a ^ 2) c (Function.update D m Z)) =
+      mtr (a ^ 2) (Blk15.upW J m) (net15jOpenAtR J a c D m * Z) := by
+  rw [net15jDR_split J m]
+  exact closedVal_mid_band_eq_mtr_rect a hn hm (isTLWord_net15jPreOpR J (a ^ 2) c D m hD)
+    (isTLWord_net15jSufOpR J (a ^ 2) c D m hD) hZ
+
+end reflected
+
+end Lightlike.TV

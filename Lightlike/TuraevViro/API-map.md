@@ -307,6 +307,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
     `TV.isTLWord_glueD`, `TV.entryCont_glueD`
 95. Lightlike/TuraevViro/CraneYetterNet15jQ.lean - `TV.net15jDQ`, `TV.net15jD_eq_net15jDQ`, `TV.isTLWord_chainQ`,
     `TV.entryCont_chainQ`, `TV.net15jDQ_split`, `TV.net15jOpenAtQ`, `TV.closedVal_net15jDQ_eq_mtr_openAtQ`
+96. Lightlike/TuraevViro/CraneYetterNet15jR.lean - `TV.net15jDR`, `TV.chainFitsR_reverse`, `TV.net15jDR_split`,
+    `TV.net15jOpenAtR`, `TV.closedVal_net15jDR_eq_mtr_openAtR`
 
 ## References
 
