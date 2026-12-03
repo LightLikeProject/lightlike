@@ -275,4 +275,20 @@ theorem schurCoef_glueX (G : GlueTree N) (hfit : GlueFits G) (a : kˣ) (hT : ∀
     hlow hup hZ, h2, hupw]
   simp only [mul_assoc]
 
+/-- **Channel dumbbells at a set of slots**: the slotted network with the dumbbell of the channel `e m` in each slot
+`m ∈ S` and the dumbbells of `I` elsewhere is the 15j network with the tetrahedron colours `I` changed to `e` on `S`. -/
+theorem net15jD_channels (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (S : Finset (Fin 5)) (e : Fin 5 → ℕ)
+    (hT : Net15jAdmissible J (fun m => if m ∈ S then e m else I m)) :
+    net15jD a J (fun m => if m ∈ S then
+        Vop (a ^ 2) (slotUp J m).1 (slotUp J m).2 (arms15 (slotUp J m).1 (slotUp J m).2 (e m)) *
+          Wop (a ^ 2) (slotLow J m).1 (slotLow J m).2 (arms15 (slotLow J m).1 (slotLow J m).2 (e m))
+        else net15jDumb a J I m) =
+      net15j a J (fun m => if m ∈ S then e m else I m) := by
+  rw [net15j_eq_net15jD a J _ hT]
+  congr 1
+  funext m
+  by_cases h : m ∈ S
+  · simp only [h, ite_true, net15jDumb]
+  · simp only [h, ite_false, net15jDumb]
+
 end Lightlike.TV
