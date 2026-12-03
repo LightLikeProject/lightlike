@@ -152,8 +152,10 @@ preserves the order on every 4-simplex keeps it [95]. Ordering independence for 
 complexes in which every tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96];
 two adjacent values that share no 4-simplex keep the sum [96]. When the tetrahedra through an edge change basis and the
 matrices of the two 4-simplices through each such tetrahedron are orthogonal, the change does not alter the sum [97].
-The invariance of the sum over the star of an edge under the transposition of its two values is not yet formalized.
-[TODO]
+The state sum is the sum, over the colourings of the faces not containing an edge, of their weight times the local sum
+of the star of the edge; a transposition of the two adjacent values of the edge keeps the outer weight, so ordering
+independence follows from the invariance of the local sums of the edge stars [99]. That invariance is not yet
+formalized. [TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
 colours F of the blocks b, c with both new triads within the level of the F-move coefficient
@@ -291,6 +293,9 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 97. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 98. Lightlike/TuraevViro/NetFMove.lean - `TV.closedVal_slot_fmove`, `TV.Fcoef`, `TV.klCoef_root_Fcoef`,
     `TV.closedVal_UL_complete_root`, `TV.closedVal_VW_UL_root`, `TV.closedVal_VW_UL_root_out`, `TV.UL_expand_UR`
+99. Lightlike/TuraevViro/CraneYetterEdgeStar.lean - `TV.craneYetter_eq_star_sum`, `TV.cyOuterW_swap`,
+    `TV.EdgeStarSwap`, `TV.craneYetter_swap_of_edgeStar`, `TV.swapInvariance_of_edgeStar`,
+    `TV.craneYetter_relabel_of_edgeStars`
 
 ## References
 
