@@ -10,10 +10,10 @@ A finite family of 15j networks is glued along a tree. Every node is the network
 4-simplex, of a kind (`NodeKind`: plain or vertically reflected, crossing coefficient `a` or `a⁻¹`). The slots of a
 node run from their start legs to their end legs (`NodeKind.slotSrc`, `slotTgt`). `kid n m = some (c, m', xl, xu)` puts
 the network `c`, opened at its slot `m'` (`NodeKind.openW`, from the end of that slot to its start), into the slot `m`
-of `n`, between the projector pairs of the legs of the slot, with the leg pairs crossed (`bundleX`) when `xl`, `xu` say
-so; the other slots keep the dumbbells of their colours (`nodeDumb`). The slot words `glueD G θ d n` are defined by
-recursion on a depth `d` (at depth `0` every slot carries its dumbbell), and the glued word is the network of a root with
-these slot words (`glueWord`).
+of `n`, between the projector pairs of the legs of the slot, with the leg pairs crossed (`bundleX`, with `a` at the
+start and `a⁻¹` at the end of the slot) when `xl`, `xu` say so; the other slots keep the dumbbells of their colours
+(`nodeDumb`). The slot words `glueD G θ d n` are defined by recursion on a depth `d` (at depth `0` every slot carries
+its dumbbell), and the glued word is the network of a root with these slot words (`glueWord`).
 
 On a family with admissible colourings whose glued slots match (`Fits`: the network `c` opened at `m'` goes from the
 start of the slot `m` of `n` to its end, as for two 4-simplices through a tetrahedron, one plain and one reflected),
@@ -37,25 +37,32 @@ structure GlueTree (N : ℕ) where
   /-- The network glued into a slot: the node, its slot, whether the start and the end leg pairs are crossed. -/
   kid : Fin N → Fin 5 → Option (Fin N × Fin 5 × Bool × Bool)
 
-/-- The crossing of a leg pair `(u, v)` of widths `u, v` into `(v, u)` when `x` holds, else the identity. -/
-noncomputable def legCross (θ : ℝ) (x : Bool) (p : ℕ × ℕ) : Module.End ℂ (ModelSpace ℂ) :=
-  if x then bundleX ((aHalf θ : ℂˣ) : ℂ) (eA (aHalf θ)) 0 p.1 p.2 else 1
+/-- The crossing of a leg pair `(u, v)` of widths `u, v` into `(v, u)` when `x` holds, else the identity; with the
+crossing coefficient `a`, or `a⁻¹` when `inv` holds. A glued slot crosses its start legs with `a` and its end legs with
+`a⁻¹`, so that a crossed dumbbell differs from the uncrossed one by a factor that does not depend on its channel. -/
+noncomputable def legCross (θ : ℝ) (inv x : Bool) (p : ℕ × ℕ) : Module.End ℂ (ModelSpace ℂ) :=
+  if x then bundleX (crossCoef inv θ) (modelE (qE θ)) 0 p.1 p.2 else 1
 
 /-- The leg crossing is a Temperley–Lieb word on its two legs. -/
-lemma isTLWord_legCross (θ : ℝ) (x : Bool) (p : ℕ × ℕ) :
-    IsTLWord (qE θ) (p.1 + p.2) (p.1 + p.2) (legCross θ x p) := by
+lemma isTLWord_legCross (θ : ℝ) (inv x : Bool) (p : ℕ × ℕ) :
+    IsTLWord (qE θ) (p.1 + p.2) (p.1 + p.2) (legCross θ inv x p) := by
   unfold legCross
   cases x
   · exact IsTLWord.one _
-  · have := isTLWord_bundleX (k := ℂ) (aHalf θ) (s := 0) (m' := p.1) (n' := p.2) (m := p.1 + p.2) (by omega)
-    rwa [aHalf_sq] at this
+  · exact isTLWord_bundleX_coef (qE θ) _ (s := 0) (m := p.1 + p.2) (by omega)
 
 /-- The leg crossing has continuous entries in the angle, on every window. -/
-lemma entryCont_legCross (θ₀ : ℝ) (x : Bool) (p : ℕ × ℕ) (w : ℕ) :
-    EntryCont (p.1 + p.2 + w) (p.1 + p.2 + w) (fun θ => legCross θ x p) θ₀ := by
+lemma entryCont_legCross (θ₀ : ℝ) (inv x : Bool) (p : ℕ × ℕ) (w : ℕ) :
+    EntryCont (p.1 + p.2 + w) (p.1 + p.2 + w) (fun θ => legCross θ inv x p) θ₀ := by
   cases x
   · exact (EntryCont.one _ θ₀).congr fun θ => by simp [legCross]
-  · exact (entryCont_bundleX (N := p.1 + p.2 + w) θ₀ 0 p.1 p.2 (by omega)).congr fun θ => by simp [legCross]
+  · cases inv
+    · refine (entryCont_bundleX (N := p.1 + p.2 + w) θ₀ 0 p.1 p.2 (by omega)).congr fun θ => ?_
+      have he : eA (aHalf θ) = (modelE (qE θ) : ℕ → Module.End ℂ (ModelSpace ℂ)) := by
+        funext j; simp only [eA, aHalf_sq]
+      simp only [legCross, crossCoef, Bool.false_eq_true, ↓reduceIte, he]
+    · exact (entryCont_bundleX_inv (N := p.1 + p.2 + w) θ₀ 0 p.1 p.2 (by omega)).congr fun θ => by
+        simp only [legCross, crossCoef, ↓reduceIte]
 
 variable {N : ℕ}
 
@@ -132,8 +139,8 @@ noncomputable def glueD (θ : ℝ) : ℕ → Fin N → Fin 5 → Module.End ℂ 
     match G.kid n m with
     | none => G.nodeDumb θ n m
     | some (c, m', xl, xu) =>
-      Qab (qE θ) (G.tgt n m).1 (G.tgt n m).2 * legCross θ xu (G.src c m') *
-        (G.kind c).openW (G.J c) θ (glueD θ d c) m' * legCross θ xl (G.src n m) *
+      Qab (qE θ) (G.tgt n m).1 (G.tgt n m).2 * legCross θ true xu (G.src c m') *
+        (G.kind c).openW (G.J c) θ (glueD θ d c) m' * legCross θ false xl (G.src n m) *
           Qab (qE θ) (G.src n m).1 (G.src n m).2
 
 /-- **The glued word of the tree** at depth `d`, closed at the network `root`. -/
@@ -198,8 +205,8 @@ theorem isTLWord_glueD (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G.
       have hO := (G.kind c).isTLWord_openW (G.J c) θ (G.glueD θ d c) m' (fun m'' _ => ih c m'')
       have hQu := isTLWord_Qab (k := ℂ) (qE θ) (G.tgt n m).1 (G.tgt n m).2
       have hQl := isTLWord_Qab (k := ℂ) (qE θ) (G.src n m).1 (G.src n m).2
-      have hXu := isTLWord_legCross θ xu (G.src c m')
-      have hXl := isTLWord_legCross θ xl (G.src n m)
+      have hXu := isTLWord_legCross θ true xu (G.src c m')
+      have hXl := isTLWord_legCross θ false xl (G.src n m)
       have e1 : (G.kind c).tgtW (G.J c) m' = (G.src n m).1 + (G.src n m).2 := h1
       have e2 : (G.kind c).srcW (G.J c) m' = (G.tgt n m).1 + (G.tgt n m).2 := h2
       have e3 : (G.src c m').1 + (G.src c m').2 = (G.tgt n m).1 + (G.tgt n m).2 := h2
@@ -231,8 +238,8 @@ theorem entryCont_glueD (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G
         (by omega) θ₀ (fun j hj => hd j (le_trans hj (max_le t1 t2)))
       have hQl := entryCont_Qab (N := (G.src n m).1 + (G.src n m).2 + w) (a := (G.src n m).1) (b := (G.src n m).2)
         (by omega) θ₀ (fun j hj => hd j (le_trans hj (max_le s1 s2)))
-      have hXu := entryCont_legCross θ₀ xu (G.src c m') w
-      have hXl := entryCont_legCross θ₀ xl (G.src n m) w
+      have hXu := entryCont_legCross θ₀ true xu (G.src c m') w
+      have hXl := entryCont_legCross θ₀ false xl (G.src n m) w
       have e1 : (G.kind c).tgtW (G.J c) m' = (G.src n m).1 + (G.src n m).2 := h1
       have e2 : (G.kind c).srcW (G.J c) m' = (G.tgt n m).1 + (G.tgt n m).2 := h2
       have e3 : (G.src c m').1 + (G.src c m').2 = (G.tgt n m).1 + (G.tgt n m).2 := h2
@@ -243,7 +250,7 @@ theorem entryCont_glueD (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G
 /-- The word between the projector pairs of a glued slot: the crossed opened word of the glued network. -/
 noncomputable def glueX (θ : ℝ) (d : ℕ) (c : Fin N) (m' : Fin 5) (xl xu : Bool) (n : Fin N) (m : Fin 5) :
     Module.End ℂ (ModelSpace ℂ) :=
-  legCross θ xu (G.src c m') * (G.kind c).openW (G.J c) θ (G.glueD θ d c) m' * legCross θ xl (G.src n m)
+  legCross θ true xu (G.src c m') * (G.kind c).openW (G.J c) θ (G.glueD θ d c) m' * legCross θ false xl (G.src n m)
 
 /-- A glued slot word is the crossed opened word between the projector pairs of the slot. -/
 lemma glueD_succ_of_kid (θ : ℝ) (d : ℕ) {n : Fin N} {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool}
@@ -258,8 +265,8 @@ lemma isTLWord_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G.I 
     IsTLWord (qE θ) (G.srcW n m) (G.tgtW n m) (G.glueX θ d c m' xl xu n m) := by
   obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
   have hO := (G.kind c).isTLWord_openW (G.J c) θ (G.glueD θ d c) m' (fun m'' _ => G.isTLWord_glueD hfit hT θ d c m'')
-  have hXu := isTLWord_legCross θ xu (G.src c m')
-  have hXl := isTLWord_legCross θ xl (G.src n m)
+  have hXu := isTLWord_legCross θ true xu (G.src c m')
+  have hXl := isTLWord_legCross θ false xl (G.src n m)
   have e1 : (G.kind c).tgtW (G.J c) m' = G.srcW n m := h1
   have e2 : (G.kind c).srcW (G.J c) m' = G.tgtW n m := h2
   have e3 : (G.src c m').1 + (G.src c m').2 = G.tgtW n m := h2
@@ -275,8 +282,8 @@ lemma entryCont_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G.I
   obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
   have hO := (G.kind c).entryCont_openW (G.J c) θ₀ m' (D := fun θ => G.glueD θ d c)
     (fun m'' _ w' => G.entryCont_glueD hfit hT hθ₀ hr hJ hI d c m'' w') w
-  have hXu := entryCont_legCross θ₀ xu (G.src c m') w
-  have hXl := entryCont_legCross θ₀ xl (G.src n m) w
+  have hXu := entryCont_legCross θ₀ true xu (G.src c m') w
+  have hXl := entryCont_legCross θ₀ false xl (G.src n m) w
   have e1 : (G.kind c).tgtW (G.J c) m' = G.srcW n m := h1
   have e2 : (G.kind c).srcW (G.J c) m' = G.tgtW n m := h2
   have e3 : (G.src c m').1 + (G.src c m').2 + w = G.tgtW n m + w := by rw [← h2]; rfl
@@ -323,10 +330,10 @@ theorem schurCoef_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G
       ((G.src n m).1 + (G.src n m).2 - 2 * i)) / 2) = (G.src n m).1 + (G.src n m).2 - 2 * i) :
     schurCoef (qE θ) (G.src n m).1 (G.src n m).2 (G.tgt n m).1 (G.tgt n m).2 (G.glueX θ d c m' xl xu n m) i =
       closedVal ((G.kind c).word (G.J c) θ (Function.update (G.glueD θ d c) m'
-        (legCross θ xl (G.src n m) * Vop (qE θ) (G.src n m).1 (G.src n m).2 i *
+        (legCross θ false xl (G.src n m) * Vop (qE θ) (G.src n m).1 (G.src n m).2 i *
           Wop (qE θ) (G.tgt n m).1 (G.tgt n m).2
             (((G.tgt n m).1 + (G.tgt n m).2 - ((G.src n m).1 + (G.src n m).2 - 2 * i)) / 2) *
-          legCross θ xu (G.src c m')))) /
+          legCross θ true xu (G.src c m')))) /
         chebD (loopVal (qE θ)) ((G.src n m).1 + (G.src n m).2 - 2 * i) := by
   obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
   set l1 := (G.src n m).1
@@ -336,8 +343,8 @@ theorem schurCoef_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G
   set j := (u1 + u2 - (l1 + l2 - 2 * i)) / 2 with hj
   set e := l1 + l2 - 2 * i with he'
   have hO := (G.kind c).isTLWord_openW (G.J c) θ (G.glueD θ d c) m' (fun m'' _ => G.isTLWord_glueD hfit hT θ d c m'')
-  have hXu := isTLWord_legCross θ xu (G.src c m')
-  have hXl := isTLWord_legCross θ xl (G.src n m)
+  have hXu := isTLWord_legCross θ true xu (G.src c m')
+  have hXl := isTLWord_legCross θ false xl (G.src n m)
   have hV := isTLWord_sh_Vop (k := ℂ) (qE θ) (p := 0) (x := l1) (y := l2) (f := i) (m := e) hil hil' (by omega)
   have hW := isTLWord_sh_Wop (k := ℂ) (qE θ) (p := 0) (x := u1) (y := u2) (f := j) (m := e) hju hju' (by omega)
   rw [sh_zero_left] at hV hW
@@ -354,16 +361,21 @@ theorem schurCoef_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G
   rw [← he']
   congr 1
   set O := (G.kind c).openW (G.J c) θ (G.glueD θ d c) m'
-  rw [show Wop (qE θ) u1 u2 j * (legCross θ xu (G.src c m') * O * legCross θ xl (G.src n m)) * Vop (qE θ) l1 l2 i =
-      Wop (qE θ) u1 u2 j * (legCross θ xu (G.src c m') * O * legCross θ xl (G.src n m) * Vop (qE θ) l1 l2 i) by
+  rw [show Wop (qE θ) u1 u2 j * (legCross θ true xu (G.src c m') * O * legCross θ false xl (G.src n m)) *
+        Vop (qE θ) l1 l2 i =
+      Wop (qE θ) u1 u2 j * (legCross θ true xu (G.src c m') * O * legCross θ false xl (G.src n m) *
+        Vop (qE θ) l1 l2 i) by
     simp only [mul_assoc]]
   rw [mtr_mul_comm_word (qE θ) hW' (((hXu.mul hO).mul hXl).mul hV')]
-  rw [show legCross θ xu (G.src c m') * O * legCross θ xl (G.src n m) * Vop (qE θ) l1 l2 i * Wop (qE θ) u1 u2 j =
-      legCross θ xu (G.src c m') * (O * (legCross θ xl (G.src n m) * Vop (qE θ) l1 l2 i * Wop (qE θ) u1 u2 j)) by
+  rw [show legCross θ true xu (G.src c m') * O * legCross θ false xl (G.src n m) * Vop (qE θ) l1 l2 i *
+        Wop (qE θ) u1 u2 j =
+      legCross θ true xu (G.src c m') * (O * (legCross θ false xl (G.src n m) * Vop (qE θ) l1 l2 i *
+        Wop (qE θ) u1 u2 j)) by
     simp only [mul_assoc]]
   rw [mtr_mul_comm_word (qE θ) hXu (hO.mul ((hXl.mul hV').mul hW'))]
   have hZ : IsTLWord (qE θ) ((G.kind c).srcW (G.J c) m') ((G.kind c).tgtW (G.J c) m')
-      (legCross θ xl (G.src n m) * Vop (qE θ) l1 l2 i * Wop (qE θ) u1 u2 j * legCross θ xu (G.src c m')) := by
+      (legCross θ false xl (G.src n m) * Vop (qE θ) l1 l2 i * Wop (qE θ) u1 u2 j *
+        legCross θ true xu (G.src c m')) := by
     rw [e1, e2]; exact ((hXl.mul hV').mul hW').mul hXu
   rw [(G.kind c).closedVal_word_eq_mtr (G.J c) θ (G.glueD θ d c) m' (fun m'' _ => G.isTLWord_glueD hfit hT θ d c m'')
     hZ, e2]
@@ -454,7 +466,8 @@ theorem closedVal_glueSlots_root (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (
         (fun m hm w => by
           by_cases hma : m = a
           · subst hma
-            exact ((G.kind n).entryCont_dumb (G.J n) hθ₀ hr (hJ n) m hxa.1 hxa.2.1 hya.1 hya.2.1 he (by have := hxa.2.2; unfold src at *; omega)
+            exact ((G.kind n).entryCont_dumb (G.J n) hθ₀ hr (hJ n) m hxa.1 hxa.2.1 hya.1 hya.2.1 he
+              (by have := hxa.2.2; unfold src at *; omega)
               w).congr fun θ => by simp [chanDumb]
           · exact (hDc m (by simp [hma, hm]) w).congr fun θ => by simp [hma])
       have e1 : Function.update (Dθ θ₀) a ((G.kind n).dumb (G.J n) θ₀ a x y) =
@@ -504,8 +517,8 @@ def endChan (n : Fin N) (m : Fin 5) (i : ℕ) : ℕ :=
 channel `i` of the start legs of `m`. -/
 noncomputable def crossDumb (θ : ℝ) (n : Fin N) (m : Fin 5) (c : Fin N) (m' : Fin 5) (xl xu : Bool) (i : ℕ) :
     Module.End ℂ (ModelSpace ℂ) :=
-  legCross θ xl (G.src n m) * Vop (qE θ) (G.src n m).1 (G.src n m).2 i *
-    Wop (qE θ) (G.tgt n m).1 (G.tgt n m).2 (G.endChan n m i) * legCross θ xu (G.src c m')
+  legCross θ false xl (G.src n m) * Vop (qE θ) (G.src n m).1 (G.src n m).2 i *
+    Wop (qE θ) (G.tgt n m).1 (G.tgt n m).2 (G.endChan n m i) * legCross θ true xu (G.src c m')
 
 /-- **The expansion of the glued tree** at depth `d` below the node `n`, with the words `Z` in the slots of `n` that
 carry no glued network: the sum over the channel functions on the glued slots of the product of the slot coefficients
@@ -543,8 +556,8 @@ lemma isTLWord_crossDumb (hfit : G.Fits) (θ : ℝ) {n : Fin N} {m : Fin 5} {c :
   have hW := isTLWord_sh_Wop (k := ℂ) (qE θ) (p := 0) (x := (G.tgt n m).1) (y := (G.tgt n m).2)
     (f := G.endChan n m i) (m := (G.src n m).1 + (G.src n m).2 - 2 * i) hj hj' (by omega)
   rw [sh_zero_left] at hV hW
-  have hXl := isTLWord_legCross θ xl (G.src n m)
-  have hXu := isTLWord_legCross θ xu (G.src c m')
+  have hXl := isTLWord_legCross θ false xl (G.src n m)
+  have hXu := isTLWord_legCross θ true xu (G.src c m')
   have hc1 : (G.src c m').1 + (G.src c m').2 = (G.tgt n m).1 + (G.tgt n m).2 := h2
   rw [hc1] at hXu
   have e1 : G.tgtW c m' = (G.src n m).1 + (G.src n m).2 := h1
@@ -569,8 +582,8 @@ lemma entryCont_crossDumb (hfit : G.Fits) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
     (m := e + w) (N := r - 1) θ₀ hi hi' (by omega) (by omega) (by omega) (by omega) hd
   have hW := entryCont_sh_Wop (p := 0) (x := (G.tgt n m).1) (y := (G.tgt n m).2) (f := jj)
     (m := e + w) (N := r - 1) θ₀ hj hj' (by omega) (by omega) (by omega) (by omega) hd
-  have hXl := entryCont_legCross θ₀ xl (G.src n m) w
-  have hXu := entryCont_legCross θ₀ xu (G.src c m') w
+  have hXl := entryCont_legCross θ₀ false xl (G.src n m) w
+  have hXu := entryCont_legCross θ₀ true xu (G.src c m') w
   have hc1 : (G.src c m').1 + (G.src c m').2 + w = (G.tgt n m).1 + (G.tgt n m).2 + w := by
     have : (G.src c m').1 + (G.src c m').2 = (G.tgt n m).1 + (G.tgt n m).2 := h2
     omega
@@ -585,7 +598,8 @@ lemma entryCont_crossDumb (hfit : G.Fits) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
   exact (((hXl.mul hV).mul hW).mul hXu).congr fun θ => by simp only [sh_zero_left, crossDumb]; rfl
 
 /-- **The glued tree is its expansion**: at a root of unity of level `r ≥ 3`, on a family whose glued networks never
-carry a glued network in the slot they are opened at (`hcons`), for legs of any colours, the closed node with its glued slots filled at depth `d` (any words `Z`
+carry a glued network in the slot they are opened at (`hcons`), for legs of any colours, the closed node with its glued
+slots filled at depth `d` (any words `Z`
 elsewhere) is the expansion `treeExp` of the tree below it. Every node may be plain or reflected, with the crossing
 coefficient `a` or `a⁻¹`. -/
 theorem closedVal_glue_treeExp (hfit : G.Fits)
