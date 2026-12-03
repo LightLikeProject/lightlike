@@ -153,6 +153,49 @@ theorem net15jCut1RQ_eq_bend (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2
   simp only [mul_assoc]
   rw [cap_vertex0_bend J I q h0 h3 hd]
 
+/-- The bottom part of the host at `1̂` without its cup of `234` and its vertex of `0̂`. -/
+noncomputable def host1BotF (a : kˣ) : Module.End k (ModelSpace k) :=
+  sh (J {0, 2, 4}) (Wop (a ^ 2) (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) *
+    nestCup (a ^ 2) (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) * nestCup (a ^ 2) (J {0, 2, 4}) (J {1, 2, 4}) *
+    nestCup (a ^ 2) 0 (J {0, 2, 4})
+
+/-- **In the host form of a guest, its vertex of `0̂` feeds the slot leg `234` directly**: the bottom part of the host
+at `1̂` is the vertex `V(I0, 234; 234 - i₀)` on the band `124` at `024 + I3 + 014` (the leg `234` bent up from the
+dual vertex of `0̂` through its cup), above the rest `host1BotF`, which does not read the colour `234`. -/
+theorem evalWordQ_host1BotWord_bend (a : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3))
+    (hd : ∀ j, j < J {2, 3, 4} → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    evalWordQ (k := k) a c (host1BotWord J I) =
+      sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+        (Vop (a ^ 2) (I 0) (J {2, 3, 4}) (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) *
+      host1BotF J I a := by
+  obtain ⟨a1, a2, a3⟩ := h0.arms
+  obtain ⟨b1, b2, b3⟩ := h3.arms
+  have c1 : nestCup (a ^ 2) (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) *
+      nestCup (a ^ 2) (J {0, 2, 4} + 2 * J {1, 2, 4}) (J {2, 3, 4}) =
+      (nestCup (a ^ 2) (J {0, 2, 4} + 2 * J {1, 2, 4} + 2 * J {0, 1, 4}) (J {2, 3, 4}) *
+        nestCup (a ^ 2) (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) : Module.End k (ModelSpace k)) := by
+    have := nestCup_comm_sh (k := k) (a ^ 2) (l := J {0, 2, 4} + J {1, 2, 4}) (s := J {0, 2, 4} + 2 * J {1, 2, 4})
+      (by omega) (nestCup (a ^ 2) 0 (J {2, 3, 4})) (J {0, 1, 4})
+    rwa [sh_nestCup, sh_nestCup, zero_add, zero_add] at this
+  have c2 := pass_Wop (k := k) (a ^ 2) (p := J {0, 2, 4}) (x := J {1, 2, 4}) (y := J {0, 1, 4})
+    (f := (J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) (s := J {0, 2, 4} + 2 * J {1, 2, 4} + 2 * J {0, 1, 4})
+    (by omega) (by omega) (by omega) (nestCup (a ^ 2) 0 (J {2, 3, 4})) 1
+  rw [sh_nestCup, sh_nestCup, zero_add, zero_add, mul_one, mul_one,
+    show J {0, 2, 4} + 2 * J {1, 2, 4} + 2 * J {0, 1, 4} - 2 * ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) =
+      J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4} by omega] at c2
+  have hb := Wop_nestCup_right (k := k) (a ^ 2) (a := J {1, 2, 4}) (b := J {2, 3, 4})
+    (f := (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) (by omega) (by omega) hd
+  rw [show J {1, 2, 4} + J {2, 3, 4} - 2 * ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) = I 0 by omega] at hb
+  have hb' := congrArg (sh (J {0, 2, 4} + I 3 + J {0, 1, 4})) hb
+  rw [sh_mul, sh_nestCup, show J {1, 2, 4} + (J {0, 2, 4} + I 3 + J {0, 1, 4}) =
+    J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4} by ring] at hb'
+  simp only [host1BotWord, host1BotF, evalWordQ, List.map, List.prod_cons, List.prod_nil, Gen.evalQ, mul_one,
+    mul_assoc]
+  rw [← mul_assoc (nestCup _ (J {0, 2, 4} + J {1, 2, 4}) _), c1, mul_assoc, ← mul_assoc (sh (J {0, 2, 4}) _), c2,
+    ← mul_assoc, ← mul_assoc, ← hb']
+  simp only [mul_assoc]
+
 end guest
 
 end Lightlike.TV
