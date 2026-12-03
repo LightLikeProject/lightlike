@@ -314,6 +314,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 98. Lightlike/TuraevViro/CraneYetterNodeVertex.lean - `TV.net15jQ_eq_net15jDQ`, `TV.NodeKind.closedVal_word_colDumb`,
     `TV.NodeKind.closedVal_word_colDumb_rev`, `TV.NodeKind.closedVal_word_colDumb_cyVertexAt`, `TV.slotCoef_root_tl`,
     `TV.NodeKind.dumb_eq_colDumb`
+99. Lightlike/TuraevViro/CraneYetterGlueFlat.lean - `TV.asgn`, `TV.sum_asgn_union`, `TV.prod_sum_asgn`,
+    `TV.GlueTree.subE`, `TV.GlueTree.IsTreeAt`, `TV.GlueTree.nodesVal`, `TV.GlueTree.treeExp_eq_flat`
 
 ## References
 
