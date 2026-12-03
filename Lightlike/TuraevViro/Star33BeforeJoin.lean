@@ -14,6 +14,10 @@ First reductions for joining the two guests of the stand-in word `star33BeforeWo
   (`net15jCut1RQ_eq_bend`): the band `234` enters it as an input, next to the band `I 0`.
 * In the cut word at `1̂`, the cup `N(n + p₁, n)` with the caps of `024` and `234` is a snake (`net15jCut1RQ_eq_snake`):
   the output `234` of the vertex of `0̂` and the band `024` run straight into the outer arc `N*(0, n)`.
+* The cut word at `1̂` is a bent state `N*(0, n) · sh_n G` (`net15jCut1RQ_eq_bentState`), `G` a creation operator
+  (`isCreation_cut1RState`) whose only factor reading `234` is the vertex of `0̂`; between the mirrors of its windows it
+  is the mirrored bent state `N*(M, n) · R(n + M) G` (`reflect_net15jCut1RQ_bent`, from `reflectOp_bentState`), with no
+  projector condition.
 -/
 
 open Lightlike.TemperleyLieb
@@ -290,6 +294,185 @@ theorem net15jCut1RQ_eq_snake (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {
   simp only [mul_assoc]
   rw [nestCap_vertices_nestCup_snake q rfl (by omega) b2 b3 (by omega) a2 a3]
 
+lemma sh_cross_modelE (q : kˣ) (c : k) (t j : ℕ) :
+    sh t (cross c (modelE q) j : Module.End k (ModelSpace k)) = cross c (modelE q) (j + t) := by
+  unfold cross; rw [sh_add, sh_smul, sh_smul, sh_one, sh_modelE]
+
+lemma sh_strandT_modelE (q : kˣ) (c : k) (t s : ℕ) :
+    ∀ m, sh t (strandT c (modelE q) s m : Module.End k (ModelSpace k)) = strandT c (modelE q) (s + t) m
+  | 0 => by simp [strandT, sh_one]
+  | m + 1 => by
+    simp only [strandT]
+    rw [sh_mul, sh_strandT_modelE q c t s m, sh_cross_modelE, show s + m + t = s + t + m by ring]
+
+/-- The translate of a bundle crossing of the model at any `q` and any crossing coefficient. -/
+lemma sh_bundleX_modelE (q : kˣ) (c : k) (t s m : ℕ) :
+    ∀ n, sh t (bundleX c (modelE q) s m n : Module.End k (ModelSpace k)) = bundleX c (modelE q) (s + t) m n
+  | 0 => by simp [bundleX, sh_one]
+  | n + 1 => by
+    simp only [bundleX]
+    rw [sh_mul, sh_bundleX_modelE q c t s m n, sh_strandT_modelE, show s + n + t = s + t + n by ring]
+
+/-- The top of the bent state of a cut word at `1̂`: the vertex of `3̂` and the caps of `014` and `124` (the latter
+against the output `124` of the vertex of `0̂`). It does not read the colour `234`. -/
+noncomputable def cut1RStateTop (q : kˣ) : Module.End k (ModelSpace k) :=
+  nestCap q (J {0, 2, 4}) (J {1, 2, 4}) * nestCap q (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) *
+    sh (J {0, 2, 4}) (Vop q (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2))
+
+/-- The bottom of the bent state of a cut word at `1̂`: everything below the vertex of `0̂`, a state on
+`024 + I3 + 014 + I0 + 034 + 023` strands. It does not read the colour `234`. -/
+noncomputable def cut1RStateBot (q : kˣ) (c : k) : Module.End k (ModelSpace k) :=
+  let j : Fin 5 → Fin 5 → Fin 5 → ℕ := fun x y z => J {x, y, z}
+  let f012 := j 0 1 2; let f013 := j 0 1 3; let f014 := j 0 1 4; let f023 := j 0 2 3; let f024 := j 0 2 4
+  let f034 := j 0 3 4; let f123 := j 1 2 3; let f134 := j 1 3 4
+  let arms : ℕ → ℕ → ℕ → ℕ := fun x y c => (x + y - c) / 2
+  sh f024 (Wop q f024 f012 (arms f024 f012 (I 3))) *
+  sh (2 * f024 + f012 + f014) (Wop q f123 f134 (arms f123 f134 (I 0))) *
+  nestCup q 0 f024 *
+  bundleX c (modelE q) (f012 + f014) f134 f123 * bundleX c (modelE q) (f012 + f014 + f134) f034 f123 *
+  nestCap q (f012 + f014 + f134 + f034) f013 *
+  sh f012 (Vop q f014 f134 (arms f014 f134 (I 2))) *
+  sh (f012 + I 2 + f034 + f013) (Vop q f013 f123 (arms f013 f123 (I 4))) *
+  sh f012 (Wop q f013 f034 (arms f013 f034 (I 2))) *
+  sh (f012 + 2 * f013 + 2 * f034) (Wop q f012 f023 (arms f012 f023 (I 4))) *
+  nestCup q (f012 + f013) f034 * nestCup q f012 f013 * nestCup q (2 * f012) f023 * nestCup q 0 f012
+
+/-- **The cut word at `1̂` is a bent state**: the lower legs `(234, 024)` capped by the rainbow `N*(0, n)` against the
+first outputs `(024, 234)` of the state `top · V(124, 234; i₀) · bot`, whose only factor reading the colour `234` is
+the vertex of `0̂`. An operator equality. -/
+theorem net15jCut1RQ_eq_bentState (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) :
+    (net15jCut1RQ q c J I : Module.End k (ModelSpace k)) =
+      nestCap q 0 (J {2, 3, 4} + J {0, 2, 4}) * sh (J {2, 3, 4} + J {0, 2, 4})
+        (cut1RStateTop J I q * sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+          (Vop q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) * cut1RStateBot J I q c) := by
+  rw [net15jCut1RQ_eq_snake J I q c h0 h3]
+  simp only [cut1RStateTop, cut1RStateBot, sh_mul, sh_sh, sh_nestCap, sh_nestCup, sh_bundleX_modelE, mul_assoc]
+  generalize J {0, 1, 2} = x012; generalize J {0, 1, 3} = x013; generalize J {0, 1, 4} = x014
+  generalize J {0, 2, 3} = x023; generalize J {0, 2, 4} = x024; generalize J {0, 3, 4} = x034
+  generalize J {1, 2, 3} = x123; generalize J {1, 2, 4} = x124; generalize J {1, 3, 4} = x134
+  generalize J {2, 3, 4} = x234; generalize I 0 = i0; generalize I 2 = i2; generalize I 3 = i3; generalize I 4 = i4
+  simp only [add_zero, add_assoc, add_comm, add_left_comm]
+
+lemma cross_modelE_comm_sh (q : kˣ) (c : k) {j t : ℕ} (hj : j + 1 < t) (Y : Module.End k (ModelSpace k)) :
+    cross c (modelE q) j * sh t Y = sh t Y * cross c (modelE q) j := by
+  unfold cross
+  rw [add_mul, mul_add, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, mul_smul_comm, one_mul, mul_one,
+    modelE_comm_sh q hj]
+
+lemma strandT_modelE_comm_sh (q : kˣ) (c : k) {s t : ℕ} (Y : Module.End k (ModelSpace k)) :
+    ∀ m, s + m < t → strandT c (modelE q) s m * sh t Y = sh t Y * strandT c (modelE q) s m
+  | 0, _ => by simp [strandT]
+  | m + 1, h => by
+    simp only [strandT]
+    rw [mul_assoc, cross_modelE_comm_sh q c (by omega), ← mul_assoc, strandT_modelE_comm_sh q c Y m (by omega),
+      mul_assoc]
+
+/-- A bundle crossing of the model at any `q` and crossing coefficient passes an operator on the strands after it. -/
+lemma bundleX_modelE_comm_sh (q : kˣ) (c : k) {s m t : ℕ} (Y : Module.End k (ModelSpace k)) :
+    ∀ n, s + m + n ≤ t → bundleX c (modelE q) s m n * sh t Y = sh t Y * bundleX c (modelE q) s m n
+  | 0, _ => by simp [bundleX]
+  | n + 1, h => by
+    simp only [bundleX]
+    rw [mul_assoc, bundleX_modelE_comm_sh q c Y n (by omega), ← mul_assoc,
+      strandT_modelE_comm_sh q c Y m (by omega), mul_assoc]
+
+set_option maxHeartbeats 1000000 in
+/-- **The bent state of a cut word at `1̂` creates its strands at the left end**: `024 + 234` strands for the legs, then
+the outputs `034 + 023`. -/
+theorem isCreation_cut1RState (q : kˣ) (c : k) (hT : Net15jAdmissible J I) :
+    IsCreation (J {2, 3, 4} + J {0, 2, 4} + (J {0, 3, 4} + J {0, 2, 3}))
+      (cut1RStateTop J I q * sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+          (Vop q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) *
+        cut1RStateBot J I q c : Module.End k (ModelSpace k)) := by
+  intro Y
+  obtain ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10⟩ := hT
+  obtain ⟨_, _, _⟩ := t1.arms; obtain ⟨_, _, _⟩ := t2.arms; obtain ⟨_, _, _⟩ := t3.arms
+  obtain ⟨_, _, _⟩ := t4.arms; obtain ⟨_, _, _⟩ := t5.arms; obtain ⟨_, _, _⟩ := t6.arms
+  obtain ⟨_, _, _⟩ := t7.arms; obtain ⟨_, _, _⟩ := t8.arms; obtain ⟨_, _, _⟩ := t9.arms
+  obtain ⟨_, _, _⟩ := t10.arms
+  clear t1 t2 t3 t4 t5 t6 t7 t8 t9 t10
+  have pU : ∀ {l i s : ℕ}, l ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      nestCup q l i * (sh s Y * Z) = sh (s + 2 * i) Y * (nestCup q l i * Z) :=
+    fun h Z => pass_cup _ h Y Z
+  have pC : ∀ {l i s : ℕ}, l + 2 * i ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      nestCap q l i * (sh s Y * Z) = sh (s - 2 * i) Y * (nestCap q l i * Z) :=
+    fun h Z => pass_cap _ h Y Z
+  have pV : ∀ {p x y f s : ℕ}, f ≤ x → f ≤ y → p + (x + y - 2 * f) ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      sh p (Vop q x y f) * (sh s Y * Z) = sh (s + 2 * f) Y * (sh p (Vop q x y f) * Z) :=
+    fun hx hy h Z => pass_Vop _ hx hy h Y Z
+  have pW : ∀ {p x y f s : ℕ}, f ≤ x → f ≤ y → p + (x + y) ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      sh p (Wop q x y f) * (sh s Y * Z) = sh (s - 2 * f) Y * (sh p (Wop q x y f) * Z) :=
+    fun hx hy h Z => pass_Wop _ hx hy h Y Z
+  have pX : ∀ {s₀ m n s : ℕ}, s₀ + m + n ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      bundleX c (modelE q) s₀ m n * (sh s Y * Z) = sh s Y * (bundleX c (modelE q) s₀ m n * Z) :=
+    fun h Z => push_aux (bundleX_modelE_comm_sh q c Y _ h) Z
+  conv_lhs => rw [← sh_zero_left Y, ← mul_one (sh 0 Y)]
+  simp only [cut1RStateTop, cut1RStateBot, mul_assoc]
+  simp (disch := omega) only [pU, pC, pV, pW, pX]
+  simp only [mul_one]
+  congr 2
+  omega
+
 end guest
+
+section mirror
+
+variable {k : Type*} [Field k]
+
+/-- **The mirror of a state inserted after `n` strands**: for a creation operator `G` of `w` strands,
+`R(n + w) · sh_n G = R(w) · G · R(n)`: the mirrored state is created at the left end, the mirrored first `n` strands
+after it. No projector condition. -/
+theorem reflectOp_sh_creation {w : ℕ} {G : Module.End k (ModelSpace k)} (hG : IsCreation w G) (n : ℕ) :
+    reflectOp k (n + w) * sh n G = reflectOp k w * G * reflectOp k n := by
+  refine model_ext fun σ => ?_
+  rw [Module.End.mul_apply, Module.End.mul_apply, Module.End.mul_apply, sh_single, one_smul, reflectOp_single,
+    hG.apply_single, hG.apply_single]
+  generalize G (vac k) = v
+  induction v using Finsupp.induction_linear with
+  | zero => simp
+  | add x y hx hy => simp only [map_add, hx, hy]
+  | single ρ c =>
+    rw [sh_single, sh_single, rkOp_apply, rkOp_apply]
+    simp only [map_smul, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, reflectOp_single]
+    congr 3
+    funext j
+    simp only [reflect, pre, tl]
+    split_ifs <;> first | (congr 1; omega) | (congr 2; omega)
+
+/-- **The mirror of a bent state**: `R(M) · N*(0, n) · sh_n G · R(n) = N*(M, n) · (R(n + M) · G)` for a creation
+operator `G` of `n + M` strands; the legs, mirrored, enter from the right and are capped against the last `n` outputs of
+the mirrored state. No projector condition. -/
+theorem reflectOp_bentState (q : kˣ) {n M : ℕ} {G : Module.End k (ModelSpace k)} (hG : IsCreation (n + M) G) :
+    reflectOp k M * (nestCap q 0 n * sh n G) * reflectOp k n = nestCap q M n * (reflectOp k (n + M) * G) := by
+  have h1 := reflect_nestCap (k := k) q (n := M) (l := 0) (Nat.zero_le _) n
+  have h2 := reflectOp_sh_creation hG n
+  rw [show n + (n + M) = M + 2 * n by ring] at h2
+  rw [← mul_assoc, h1, Nat.sub_zero, mul_assoc (nestCap q M n), h2, mul_assoc, mul_assoc, reflectOp_mul_self,
+    mul_one]
+
+end mirror
+
+section guestMirror
+
+variable {k : Type*} [Field k] (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- **The mirrored cut word at `1̂` is a mirrored bent state**: between the mirrors of its windows, the cut word is the
+mirror `R(n + M) · G` of its bent state (created at the left end), whose last `n = 234 + 024` outputs `(234, 024)`
+mirrored are capped by `N*(M, n)` against the mirrored legs `(024, 234)` entering from the right. No projector
+condition. -/
+theorem reflect_net15jCut1RQ_bent (q : kˣ) (c : k) (hT : Net15jAdmissible J I) :
+    reflectOp k (J {0, 3, 4} + J {0, 2, 3}) * net15jCut1RQ q c J I * reflectOp k (J {2, 3, 4} + J {0, 2, 4}) =
+      nestCap q (J {0, 3, 4} + J {0, 2, 3}) (J {2, 3, 4} + J {0, 2, 4}) *
+        (reflectOp k (J {2, 3, 4} + J {0, 2, 4} + (J {0, 3, 4} + J {0, 2, 3})) *
+          (cut1RStateTop J I q * sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+              (Vop q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) *
+            cut1RStateBot J I q c)) := by
+  have h0 := hT.2.2.2.2.2.2.2.2.1
+  have h3 := hT.2.2.2.2.2.2.2.2.2
+  rw [net15jCut1RQ_eq_bentState J I q c h0 h3]
+  exact reflectOp_bentState q (isCreation_cut1RState J I q c hT)
+
+end guestMirror
 
 end Lightlike.TV
