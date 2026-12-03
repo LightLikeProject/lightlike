@@ -436,4 +436,36 @@ theorem chainAdjScal_dumb (q : kˣ) (i j : Fin 5 → ℕ)
 
 end dumbScal
 
+section dumbRefl
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- A channel dumbbell is transposed to the dumbbell of the same channels with the legs exchanged, up to
+`(-q)^j (-q)^{-i}`. -/
+lemma adj_chanDumb (q : kˣ) (m : Fin 5) (i j : ℕ) :
+    Adj (Vop q (slotUp J m).1 (slotUp J m).2 j * Wop q (slotLow J m).1 (slotLow J m).2 i : Module.End k (ModelSpace k))
+      (Vop q (slotLow J m).1 (slotLow J m).2 i * Wop q (slotUp J m).1 (slotUp J m).2 j)
+      ((-(q : k)) ^ j * ((-(q : k)) ^ i)⁻¹) := by
+  have hq : (-(q : k)) ≠ 0 := neg_ne_zero.mpr (Units.ne_zero _)
+  have hV := adj_sh_Vop (k := k) q 0 (slotUp J m).1 (slotUp J m).2 j
+  have hVl := adj_sh_Vop (k := k) q 0 (slotLow J m).1 (slotLow J m).2 i
+  simp only [sh_zero_left] at hV hVl
+  exact hV.mul (hVl.symm (pow_ne_zero _ hq))
+
+/-- **The 15j network with channel dumbbells has the closed value of its vertical reflection** with the dumbbells of
+the same channels, legs exchanged, at `q = a²` and a crossing coefficient satisfying the Temperley–Lieb relation of
+`a`. -/
+theorem closedVal_net15jDQ_chan_eq_R (a : kˣ) {c : k} (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (i j : Fin 5 → ℕ)
+    (he : ∀ m, (slotLow J m).1 + (slotLow J m).2 - 2 * i m = (slotUp J m).1 + (slotUp J m).2 - 2 * j m)
+    (hi : ∀ m, 2 * i m ≤ (slotLow J m).1 + (slotLow J m).2) (hj : ∀ m, 2 * j m ≤ (slotUp J m).1 + (slotUp J m).2) :
+    closedVal (net15jDQ J (a ^ 2) c (fun m => Vop (a ^ 2) (slotUp J m).1 (slotUp J m).2 (j m) *
+        Wop (a ^ 2) (slotLow J m).1 (slotLow J m).2 (i m))) =
+      closedVal (net15jDR J (a ^ 2) c (fun m => Vop (a ^ 2) (slotLow J m).1 (slotLow J m).2 (i m) *
+        Wop (a ^ 2) (slotUp J m).1 (slotUp J m).2 (j m))) := by
+  rw [closedVal_net15jDQ_eq_R J a hTL _ _ _ (fun m => adj_chanDumb J (a ^ 2) m (i m) (j m)),
+    chainAdjScal_dumb J (a ^ 2) i j he hi hj, one_mul]
+
+end dumbRefl
+
 end Lightlike.TV
