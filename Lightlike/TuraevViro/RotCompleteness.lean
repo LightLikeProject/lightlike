@@ -3,15 +3,14 @@ import Lightlike.TuraevViro.CraneYetterArcWord
 import Lightlike.TemperleyLieb.Rotation
 
 /-!
-# Completeness at a rotated band in a closed word, at a root of unity
+# Completeness inside a partial trace, in a closed word, at a root of unity
 
-The fusion identity `Q(a, b) = Σ_i κ_i⁻¹ V_i W_i` at a band in the middle of a closed network at the root of unity
-(`closedVal_mid_band_Qab_root`) holds as well for the band bent by the rotation `rot n` of `Rotation.lean` (the first
-`n` strands carried around the left end by a rainbow of `n` cups below and of `n` caps above): the bending caps and cups
-are absorbed into the costate and the state (`sh_rot_eq`), which stay words with continuous entries
-(`closedVal_rot_Qab_root`). Turned on its side the dumbbell `V_i W_i` is a pair of vertices joined horizontally by the
-band of the channel: this is the sum over the colour of a face joining the lower ends of two dumbbells in the joining of
-two blobs along two shared tetrahedra (Crane–Kauffman–Yetter, arXiv:hep-th/9409167, Lemma 3.5, Figure 25).
+`rot q n X = N*(0, n) · sh_n X · N(0, n)` (`Rotation.lean`) is a partial trace of `X`: its first `n` input strands come
+from a rainbow of cups and its first `n` output strands go into a rainbow of caps, so that `n` strands of `X` are closed
+into loops (for example `rot q n 1` is a scalar). The fusion identity `Q(a, b) = Σ_i κ_i⁻¹ V_i W_i` at a band in the
+middle of a closed network at the root of unity (`closedVal_mid_band_Qab_root`) holds inside such a partial trace: the
+caps and cups are absorbed into the costate and the state (`sh_rot_eq`), which stay words with continuous entries
+(`closedVal_rot_Qab_root`). The case `n = 0` is `closedVal_mid_band_Qab_root` itself.
 -/
 
 open Lightlike.TemperleyLieb
@@ -20,15 +19,15 @@ namespace Lightlike.TV
 
 variable {r : ℕ} {θ₀ : ℝ}
 
-/-- The rotated band at `s`: its bending caps and cups, at `s`, around the band at `s + n`. -/
+/-- The partial trace at `s`: its caps and cups, at `s`, around the band at `s + n`. -/
 theorem sh_rot_eq {k : Type*} [Field k] (q : kˣ) (s n : ℕ) (X : Module.End k (ModelSpace k)) :
     sh s (rot q n X) = nestCap q s n * sh (s + n) X * nestCup q s n := by
   rw [rot, sh_mul, sh_mul, sh_nestCap, sh_nestCup, sh_sh, Nat.zero_add]
 
-/-- **Completeness at a rotated band in a closed word, at the root of unity**: for `q = e^{±iπ/r}`, a state `B` and a
-costate `T` on `s + (a + b) + t` strands (continuous families of words), `1 ≤ a, b ≤ r - 2` and any `n`,
+/-- **Completeness inside a partial trace in a closed word, at the root of unity**: for `q = e^{±iπ/r}`, a state `B`
+and a costate `T` on `s + (a + b) + t` strands (continuous families of words), `1 ≤ a, b ≤ r - 2` and any `n`,
 `⟨T · sh_s (rot_n Q(a, b)) · B⟩ = Σ_i κ_i⁻¹ ⟨T · sh_s (rot_n (V_i W_i)) · B⟩` over the channels `i` with
-`a + b - i ≤ r - 2`. -/
+`a + b - i ≤ r - 2`, where `rot_n` closes `n` strands of the band into loops (a partial trace, not a turn of the band). -/
 theorem closedVal_rot_Qab_root (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {s a b t n : ℕ}
     (ha : 1 ≤ a) (hb : 1 ≤ b) (ha' : a ≤ r - 2) (hb' : b ≤ r - 2) {T B : ℝ → Module.End ℂ (ModelSpace ℂ)}
     (hT : ∀ θ, IsTLWord (qE θ) (s + (a + b) + t) 0 (T θ)) (hB : ∀ θ, IsTLWord (qE θ) 0 (s + (a + b) + t) (B θ))

@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Result | planned: `Lightlike.TemperleyLieb.closedVal_rot_Qab_root` (completeness at a rotated band, the generic step) and `Lightlike.TV.star33Before_join` (its instance at the 3-3 star around `012`); no catalogue entry yet |
-| Files | planned: `Lightlike/TuraevViro/RotCompleteness.lean`, `Lightlike/TuraevViro/Star33Join.lean` |
+| Result | the generic step is `Lightlike.TV.closedVal_mid_band_Qab_root` (main, `MidBandRoot.lean`): completeness at a band in the middle of any closed word at the root; planned: `Lightlike.TV.star33Before_join` (its instance at the 3-3 star around `012`); no catalogue entry yet |
+| Files | generic step: `Lightlike/TuraevViro/MidBandRoot.lean` (main); instance planned: `Lightlike/TuraevViro/Star33BeforeJoin.lean` |
 | Source | L. Crane, L. H. Kauffman and D. N. Yetter, *State-sum invariants of 4-manifolds*, J. Knot Theory Ramif. 6 (1997) 177-234, arXiv:hep-th/9409167, Lemma 3.5 (p. 23) and Figure 25 (p. 25) |
 | Card written | 3 Dec 2026, from the arXiv PDF: Lemma 3.5 and its proof (pp. 22-23) and Figures 24-29 (pp. 24-30) read on the rendered pages; the Lean statements below are planned, not yet proved |
 
@@ -27,18 +27,22 @@ removed; the sum over `k, B` after the `m` bands are removed; the four arcs that
 
 ## 2. The Lean statements (planned)
 
-The generic step, completeness at a band bent sideways (the rotation `rot` of `Rotation.lean`):
+The generic step is the fusion identity at a band in the middle of a closed word (main, `MidBandRoot.lean`); the two
+vertices of Figure 25, row 2, joined by the face band, are such a band once the network is drawn with the face band
+vertical (a planar isotopy of the word, part of the instance):
 
 ```lean
-theorem closedVal_rot_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {s a b t n : ℕ}
+theorem closedVal_mid_band_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {s a b t : ℕ}
     (ha : 1 ≤ a) (hb : 1 ≤ b) (ha' : a ≤ r - 2) (hb' : b ≤ r - 2) {T B : ℝ → Module.End ℂ (ModelSpace ℂ)}
-    -- T, B words with continuous entries, in the form of `closedVal_mid_band_Qab_root`, at the widths of the
-    -- rotated band
-    :
-    closedVal (T θ₀ * sh s (rot (qE θ₀) n (Qab (qE θ₀) a b)) * B θ₀) =
+    (hT : ∀ θ, IsTLWord (qE θ) (s + (a + b) + t) 0 (T θ)) (hB : ∀ θ, IsTLWord (qE θ) 0 (s + (a + b) + t) (B θ))
+    (hTc : ∀ w, EntryCont (s + (a + b) + t + w) w T θ₀) (hBc : ∀ w, EntryCont w (s + (a + b) + t + w) B θ₀) :
+    closedVal (T θ₀ * sh s (Qab (qE θ₀) a b) * B θ₀) =
       ∑ i ∈ (Finset.range (min a b + 1)).filter (fun i => a + b - i ≤ r - 2),
-        (kapRec (qE θ₀) a b i)⁻¹ * closedVal (T θ₀ * sh s (rot (qE θ₀) n (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i)) * B θ₀)
+        (kapRec (qE θ₀) a b i)⁻¹ * closedVal (T θ₀ * sh s (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) * B θ₀)
 ```
+
+`closedVal_rot_Qab_root` (`RotCompleteness.lean`) is the same identity inside a partial trace `rot n` (n strands of the
+band closed into loops); it is not used for the join (its case `n = 0` is the identity above).
 
 The instance at the 3-3 star around `012`: for every colouring within the level, the sum of glued hosts of
 `star33Sum_before` is the closed value of one word, the glued host with the two dumbbells of `0123` and the band of
@@ -59,7 +63,7 @@ with `star33JoinBefore r c` the gated closed value of the joined word (to be def
 |---|---|
 | `Vop a b i * Wop a b i` with channel `a + b - 2i` | a dumbbell (two TL 3-vertices joined by a bar) |
 | `(kapRec a b i)⁻¹ = tlDelta / tlTheta` | `dim(m)` with the normalisation of the basis vectors `A, B` (the thetas absorbed in CKY's labels) |
-| `rot n` | the bend of a band that turns a horizontal dumbbell (Fig. 25, row 2: the face band `m` between the lower ends of two dumbbells) into a vertical one |
+| a planar isotopy of the word | the drawing of Fig. 25, row 2, with the face band `m` between the lower ends of two dumbbells made vertical, so that the two vertices are a mid band |
 | `cyTetWeight` of `0123` | `dim(k)⁻¹` with its two thetas: its pairing `(123, 013) (023, 012)` is the pair of the two completeness steps |
 
 ## 4. Differences from the source
