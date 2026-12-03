@@ -147,12 +147,17 @@ is 2⁻²⁷ · 2²⁸ (1 - i) = 2 - 2i, the closed form N^{χ/2} κ^{σ} of Cra
 the opposite orientation gives 2 + 2i [94]. The signature of the orientation is computed outside Lean, and other
 levels are not evaluated.
 
-The state sum of a relabelled complex is a sum over the colourings of the original one, and an order-preserving
-relabelling keeps it [95]. Ordering independence for a fixed geometric orientation, on complexes in which every
-tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96]. For that case the
-tetrahedra through the edge of the two values change basis; when the matrices of the two 4-simplices through each such
-tetrahedron are orthogonal, the change does not alter the sum [97]. The local identity of the vertex under the
-transposition is not yet formalized. [TODO]
+The state sum of a relabelled complex is a sum over the colourings of the original one, and a relabelling that
+preserves the order on every 4-simplex keeps it [95]. Ordering independence for a fixed geometric orientation, on
+complexes in which every tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96];
+two adjacent values that share no 4-simplex keep the sum [96]. When the tetrahedra through an edge change basis and the
+matrices of the two 4-simplices through each such tetrahedron are orthogonal, the change does not alter the sum [97].
+The state sum is the sum, over the colourings of the faces not containing an edge, of their weight times the local sum
+of the star of the edge; a transposition of the two adjacent values of the edge keeps the outer weight, so ordering
+independence follows from the invariance of the local sums of the edge stars [99], also on a class of complexes closed
+under permutations of the vertices, such as those whose edge links are combinatorial 2-spheres, a class closed under every relabelling injective on the
+vertices [96] [99] [100]. That invariance is not yet
+formalized. [TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
 colours F of the blocks b, c with both new triads within the level of the F-move coefficient
@@ -284,12 +289,19 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 94. Lightlike/TuraevViro/CraneYetterCP2Sum.lean - `TV.craneYetter_three_cp2_eq_sum`, `TV.weight_extCol_gauge`,
     `TV.sum_weight_cp2`, `TV.craneYetter_three_cp2`, `TV.craneYetter_three_cp2_neg`
 95. Lightlike/TuraevViro/CraneYetterRelabel.lean - `TV.pushCol`, `TV.craneYetter_relabel_eq_sum`,
-    `TV.craneYetter_relabel_of_strictMonoOn`
+    `TV.craneYetter_relabel_of_strictMonoOn`, `TV.craneYetter_relabel_of_strictMonoOn_simps`
 96. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
-    `TV.craneYetter_relabel_of_swaps`
+    `TV.craneYetter_relabel_of_swaps`, `TV.craneYetter_swap_of_not_edge`, `TV.SwapInvarianceOn`,
+    `TV.craneYetter_relabel_of_swapsOn`
 97. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 98. Lightlike/TuraevViro/NetFMove.lean - `TV.closedVal_slot_fmove`, `TV.Fcoef`, `TV.klCoef_root_Fcoef`,
     `TV.closedVal_UL_complete_root`, `TV.closedVal_VW_UL_root`, `TV.closedVal_VW_UL_root_out`, `TV.UL_expand_UR`
+99. Lightlike/TuraevViro/CraneYetterEdgeStar.lean - `TV.craneYetter_eq_star_sum`, `TV.cyOuterW_swap`,
+    `TV.EdgeStarSwap`, `TV.craneYetter_swap_of_edgeStar`, `TV.swapInvariance_of_edgeStar`,
+    `TV.craneYetter_relabel_of_edgeStars`, `TV.EdgeStarInvarianceOn`, `TV.craneYetter_relabel_of_edgeStarsOn`
+100. Lightlike/TuraevViro/CraneYetterEdgeLink.lean - `TV.edgeLink`, `TV.EdgeLinkSpheres`, `TV.IsSphere2.map_emb`,
+    `TV.IsSurfaceSphere.of_image_emb`, `TV.IsSphere2.image_of_injOn`, `TV.EdgeLinkSpheres.relabel`,
+    `TV.craneYetter_relabel_of_edgeLinkSpheres`
 
 ## References
 

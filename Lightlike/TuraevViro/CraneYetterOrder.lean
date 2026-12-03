@@ -68,6 +68,18 @@ def SwapInvariance (r : ℕ) : Prop :=
       craneYetter r (K.relabel (Equiv.swap i.castSucc i.succ) (Equiv.injective _).injOn)
         (transport K (Equiv.swap i.castSucc i.succ) o) = craneYetter r K o
 
+/-- **The swap step on a class `P` of complexes**: ordering independence for the transposition of two adjacent values,
+for the complexes of `P` (for example those whose edge links are triangulated 2-spheres). -/
+def SwapInvarianceOn (r : ℕ) (P : ∀ n : ℕ, Complex4 (Fin (n + 1)) → Prop) : Prop :=
+  ∀ (n : ℕ) (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ), K.IsOrientation o →
+    (∀ t ∈ K.tets, #(K.star t) = 2) → P n K → ∀ i : Fin n,
+      craneYetter r (K.relabel (Equiv.swap i.castSucc i.succ) (Equiv.injective _).injOn)
+        (transport K (Equiv.swap i.castSucc i.succ) o) = craneYetter r K o
+
+/-- The swap step for all complexes is the swap step on the class of all complexes. -/
+lemma swapInvarianceOn_true {r : ℕ} (h : SwapInvariance r) : SwapInvarianceOn r fun _ _ => True :=
+  fun n K o ho hcl _ i => h n K o ho hcl i
+
 /-- Transporting through a composite relabelling. -/
 lemma craneYetter_relabel_comp (r : ℕ) {U : Type*} [LinearOrder U] (K : Complex4 V) {f : V → W}
     (hf : Set.InjOn f K.verts) {g : W → U} (hg : Set.InjOn g (K.relabel f hf).verts) (o : Finset V → ℤ) :
@@ -78,23 +90,26 @@ lemma craneYetter_relabel_comp (r : ℕ) {U : Type*} [LinearOrder U] (K : Comple
   obtain ⟨s, hs, rfl⟩ := mem_image.1 hs'
   rw [← transport_transport hf hg hs, image_image]
 
-/-- **Ordering independence for a permutation of `Fin (n + 1)`**, from the swap step. -/
-theorem craneYetter_relabel_perm (r : ℕ) (hsw : SwapInvariance r) (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) :
+/-- **Ordering independence for a permutation of `Fin (n + 1)`** on a class `P` of complexes closed under permutations
+of the vertices, from the swap step on `P`. -/
+theorem craneYetter_relabel_permOn (r : ℕ) {P : ∀ n : ℕ, Complex4 (Fin (n + 1)) → Prop}
+    (hP : ∀ n (K : Complex4 (Fin (n + 1))) (σ : Equiv.Perm (Fin (n + 1))), P n K → P n (K.relabel σ σ.injective.injOn))
+    (hsw : SwapInvarianceOn r P) (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) :
     ∀ (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ), K.IsOrientation o →
-      (∀ t ∈ K.tets, #(K.star t) = 2) →
+      (∀ t ∈ K.tets, #(K.star t) = 2) → P n K →
         craneYetter r (K.relabel σ σ.injective.injOn) (transport K σ o) = craneYetter r K o := by
   have hσ : σ ∈ Submonoid.closure (Set.range fun i : Fin n => Equiv.swap i.castSucc i.succ) := by
     rw [Equiv.Perm.mclosure_swap_castSucc_succ]; trivial
   induction hσ using Submonoid.closure_induction with
   | mem x hx =>
     obtain ⟨i, rfl⟩ := hx
-    intro K o ho hcl
-    exact hsw n K o ho hcl i
+    intro K o ho hcl hPK
+    exact hsw n K o ho hcl hPK i
   | one =>
-    intro K o _ _
+    intro K o _ _ _
     exact craneYetter_relabel_of_strictMonoOn r _ (fun a _ b _ h => h) o
   | mul x y _ _ hx hy =>
-    intro K o ho hcl
+    intro K o ho hcl hPK
     have hyK : Set.InjOn y K.verts := y.injective.injOn
     have hxK : Set.InjOn x (K.relabel y hyK).verts := x.injective.injOn
     have e : K.relabel (x * y) (x * y).injective.injOn = K.relabel (x ∘ y) (injOn_comp_relabel hyK hxK) :=
@@ -102,7 +117,16 @@ theorem craneYetter_relabel_perm (r : ℕ) (hsw : SwapInvariance r) (n : ℕ) (�
     rw [e]
     show craneYetter r _ (transport K (x ∘ y) o) = _
     rw [craneYetter_relabel_comp r K hyK hxK o]
-    rw [hx (K.relabel y hyK) (transport K y o) (ho.transport hyK) (star_relabel hyK hcl), hy K o ho hcl]
+    rw [hx (K.relabel y hyK) (transport K y o) (ho.transport hyK) (star_relabel hyK hcl) (hP n K y hPK),
+      hy K o ho hcl hPK]
+
+/-- **Ordering independence for a permutation of `Fin (n + 1)`**, from the swap step. -/
+theorem craneYetter_relabel_perm (r : ℕ) (hsw : SwapInvariance r) (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) :
+    ∀ (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ), K.IsOrientation o →
+      (∀ t ∈ K.tets, #(K.star t) = 2) →
+        craneYetter r (K.relabel σ σ.injective.injOn) (transport K σ o) = craneYetter r K o :=
+  fun K o ho hcl => craneYetter_relabel_permOn r (P := fun _ _ => True) (fun _ _ _ _ => trivial)
+    (swapInvarianceOn_true hsw) n σ K o ho hcl trivial
 
 lemma tSign_congr {f g : V → W} {s : Finset V} (h : ∀ v ∈ s, f v = g v) : tSign f s = tSign g s := by
   unfold tSign invZ
@@ -148,11 +172,16 @@ lemma posMap_strictMonoOn {S : Finset V} {m : ℕ} (h : #S = m + 1) : StrictMono
 lemma posMap_injOn {S : Finset V} {m : ℕ} (h : #S = m + 1) : Set.InjOn (posMap h) S :=
   (posMap_strictMonoOn h).injOn
 
-/-- **Ordering independence for a fixed geometric orientation**, from the swap step: the state sum of an oriented
-4-complex in which every tetrahedron lies in exactly two 4-simplices does not change under a relabelling of its vertices,
-injective on the vertices, with the transported orientation. -/
-theorem craneYetter_relabel_of_swaps (r : ℕ) (hsw : SwapInvariance r) (K : Complex4 V) {o : Finset V → ℤ}
-    (ho : K.IsOrientation o) (hcl : ∀ t ∈ K.tets, #(K.star t) = 2) {f : V → W} (hf : Set.InjOn f K.verts) :
+/-- **Ordering independence for a fixed geometric orientation on a class `P` of complexes**, from the swap step on `P`:
+the state sum of an oriented 4-complex in which every tetrahedron lies in exactly two 4-simplices, and whose relabellings
+onto `Fin (m + 1)` lie in `P` (a class closed under permutations of the vertices), does not change under a relabelling
+of its vertices, injective on the vertices, with the transported orientation. -/
+theorem craneYetter_relabel_of_swapsOn (r : ℕ) {P : ∀ n : ℕ, Complex4 (Fin (n + 1)) → Prop}
+    (hP : ∀ n (K : Complex4 (Fin (n + 1))) (σ : Equiv.Perm (Fin (n + 1))), P n K → P n (K.relabel σ σ.injective.injOn))
+    (hsw : SwapInvarianceOn r P) (K : Complex4 V) {o : Finset V → ℤ}
+    (ho : K.IsOrientation o) (hcl : ∀ t ∈ K.tets, #(K.star t) = 2)
+    (hPK : ∀ m (g : V → Fin (m + 1)) (hg : Set.InjOn g K.verts), P m (K.relabel g hg)) {f : V → W}
+    (hf : Set.InjOn f K.verts) :
     craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o := by
   rcases Nat.eq_zero_or_pos #K.verts with h0 | hpos
   · have hK := simps_eq_empty_of_verts (card_eq_zero.1 h0)
@@ -193,9 +222,40 @@ theorem craneYetter_relabel_of_swaps (r : ℕ) (hsw : SwapInvariance r) (K : Com
         rw [hcongr, htr]
     _ = craneYetter r ((K.relabel ι hι).relabel e hιe) (transport (K.relabel ι hι) e (transport K ι o)) := hcomp1
     _ = craneYetter r (K.relabel ι hι) (transport K ι o) := by
-        have hK1 : K.relabel ι hι = (K.relabel ι hι) := rfl
-        exact craneYetter_relabel_perm r hsw m e (K.relabel ι hι) (transport K ι o) (ho.transport hι)
-          (star_relabel hι hcl)
+        exact craneYetter_relabel_permOn r hP hsw m e (K.relabel ι hι) (transport K ι o) (ho.transport hι)
+          (star_relabel hι hcl) (hPK m ι hι)
     _ = craneYetter r K o := craneYetter_relabel_of_strictMonoOn r hι (posMap_strictMonoOn hm) o
+
+/-- **Ordering independence for a fixed geometric orientation**, from the swap step: the state sum of an oriented
+4-complex in which every tetrahedron lies in exactly two 4-simplices does not change under a relabelling of its vertices,
+injective on the vertices, with the transported orientation. -/
+theorem craneYetter_relabel_of_swaps (r : ℕ) (hsw : SwapInvariance r) (K : Complex4 V) {o : Finset V → ℤ}
+    (ho : K.IsOrientation o) (hcl : ∀ t ∈ K.tets, #(K.star t) = 2) {f : V → W} (hf : Set.InjOn f K.verts) :
+    craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o :=
+  craneYetter_relabel_of_swapsOn r (P := fun _ _ => True) (fun _ _ _ _ => trivial) (swapInvarianceOn_true hsw) K ho hcl
+    (fun _ _ _ => trivial) hf
+
+/-! ### Swaps of two values that share no 4-simplex -/
+
+/-- The transposition of two adjacent values keeps the order of every set that does not contain both. -/
+lemma swap_strictMonoOn {n : ℕ} (i : Fin n) {s : Set (Fin (n + 1))} (h : ¬ (i.castSucc ∈ s ∧ i.succ ∈ s)) :
+    StrictMonoOn (Equiv.swap i.castSucc i.succ) s := by
+  intro x hx y hy hxy
+  have hab : (i.succ : ℕ) = (i.castSucc : ℕ) + 1 := by simp
+  have n1 : ¬ ((x : ℕ) = i.castSucc ∧ (y : ℕ) = i.succ) := fun ⟨e1, e2⟩ =>
+    h ⟨Fin.ext e1 ▸ hx, Fin.ext e2 ▸ hy⟩
+  have n2 : ¬ ((x : ℕ) = i.succ ∧ (y : ℕ) = i.castSucc) := fun ⟨e1, e2⟩ =>
+    h ⟨Fin.ext e2 ▸ hy, Fin.ext e1 ▸ hx⟩
+  rw [Fin.lt_def] at hxy ⊢
+  simp only [Equiv.swap_apply_def]
+  split_ifs with h1 h2 h3 h4 h5 h6 h7 <;> simp only [Fin.ext_iff] at * <;> omega
+
+/-- **Two adjacent values that share no 4-simplex**: their transposition keeps the state sum. -/
+theorem craneYetter_swap_of_not_edge (r : ℕ) {n : ℕ} (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ)
+    (i : Fin n) (h : ∀ s ∈ K.simps, ¬ (i.castSucc ∈ s ∧ i.succ ∈ s)) :
+    craneYetter r (K.relabel (Equiv.swap i.castSucc i.succ) (Equiv.injective _).injOn)
+      (transport K (Equiv.swap i.castSucc i.succ) o) = craneYetter r K o :=
+  craneYetter_relabel_of_strictMonoOn_simps r _
+    (fun s hs => swap_strictMonoOn i (s := (s : Set _)) (by simpa only [Finset.mem_coe] using h s hs)) o
 
 end Lightlike.TV

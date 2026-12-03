@@ -191,9 +191,72 @@ lemma mem_colFaces_of_tri {K : Complex4 V} {x : Finset V} (hx : x ∈ K.tris) : 
 
 lemma mem_colFaces_of_tet {K : Complex4 V} {x : Finset V} (hx : x ∈ K.tets) : x ∈ CF K := mem_union_right _ hx
 
-/-- **An order-preserving relabelling keeps the weight of every colouring.** -/
-theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
-    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) (col : Finset V → ℕ) :
+/-- A triangle inside a face of the complex is a triangle of the complex. -/
+lemma tri_of_sub_face {K : Complex4 V} {x : Finset V} {k : ℕ} (hx : x ∈ K.faces k) {y : Finset V} (hyx : y ⊆ x)
+    (hy : #y = 3) : y ∈ K.tris := by
+  obtain ⟨s, hs, hxs, -⟩ := Complex4.mem_faces.1 hx
+  exact Complex4.mem_faces.2 ⟨s, hs, hyx.trans hxs, hy⟩
+
+/-- **The weight of a tetrahedron** under a relabelling that preserves its order. -/
+lemma cyTetWeight_relabel (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts) (col : Finset V → ℕ)
+    {t : Finset V} (ht : t ∈ K.tets) (hmt : StrictMonoOn f (t : Set V)) :
+    cyTetWeight r (pushCol K f col) (t.image f) = cyTetWeight r col t := by
+  have hface : ∀ {x : Finset V} {k : ℕ}, x ∈ K.faces k → ∀ y ⊆ x, #y = 3 → y ∈ K.tris :=
+    fun hx y hyx hy => tri_of_sub_face hx hyx hy
+  have h4 : #t = 4 := K.card_of_mem_faces ht
+  have hit : Set.InjOn f t := hf.mono (faces_sub_verts ht)
+  have h4' : #(t.image f) = 4 := by rw [card_image_of_injOn hit, h4]
+  unfold cyTetWeight
+  rw [dite_eq_left h4', dite_eq_left h4]
+  simp only [oef_image_of_strictMonoOn hmt h4 h4', ← image_erase_injOn f hit (orderEmbOfFin_mem t h4 _)]
+  have hf3 : ∀ i : Fin 4, t.erase (t.orderEmbOfFin h4 i) ∈ CF K := fun i =>
+    mem_colFaces_of_tri (hface ht _ (erase_subset _ _) (by rw [card_erase_of_mem (orderEmbOfFin_mem t h4 i), h4]))
+  rw [pushCol_image hf col (mem_colFaces_of_tet ht), pushCol_image hf col (hf3 0), pushCol_image hf col (hf3 1),
+    pushCol_image hf col (hf3 2), pushCol_image hf col (hf3 3)]
+
+/-- **The vertex of a 4-simplex** under a relabelling that preserves its order, with the orientation transported. -/
+lemma cyVertexAt_relabel (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts) (o : Finset V → ℤ)
+    (col : Finset V → ℕ) {s : Finset V} (hs : s ∈ K.simps) (hms : StrictMonoOn f (s : Set V)) :
+    cyVertexAt r (pushCol K f col) (s.image f) (transport K f o (s.image f)) = cyVertexAt r col s (o s) := by
+  have hface : ∀ {x : Finset V} {k : ℕ}, x ∈ K.faces k → ∀ y ⊆ x, #y = 3 → y ∈ K.tris :=
+    fun hx y hyx hy => tri_of_sub_face hx hyx hy
+  have h5 : #s = 5 := K.card_eq s hs
+  have hss : ∀ v ∈ s, v ∈ K.verts := fun v hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩
+  have his : Set.InjOn f s := hf.mono hss
+  have h5' : #(s.image f) = 5 := by rw [card_image_of_injOn his, h5]
+  rw [transport_image hf o hs, tSign_of_strictMonoOn f hms, mul_one]
+  unfold cyVertexAt
+  rw [dite_eq_left h5', dite_eq_left h5]
+  simp only [oef_image_of_strictMonoOn hms h5 h5']
+  have hJ : ∀ F : Finset (Fin 5), #F = 3 →
+      pushCol K f col (F.map ⟨fun i => f (s.orderEmbOfFin h5 i), fun i j hij =>
+        (s.orderEmbOfFin h5).injective (his (orderEmbOfFin_mem s h5 i) (orderEmbOfFin_mem s h5 j) hij)⟩) =
+        col (F.map (s.orderEmbOfFin h5).toEmbedding) := by
+    intro F hF
+    have : F.map ⟨fun i => f (s.orderEmbOfFin h5 i), fun i j hij =>
+        (s.orderEmbOfFin h5).injective (his (orderEmbOfFin_mem s h5 i) (orderEmbOfFin_mem s h5 j) hij)⟩ =
+        (F.map (s.orderEmbOfFin h5).toEmbedding).image f := by
+      ext y; simp [mem_map, mem_image]; exact Iff.rfl
+    rw [this, pushCol_image hf col]
+    refine mem_colFaces_of_tri (hface (k := 4) (by rw [Complex4.faces_four]; exact hs) _ ?_ (by rw [card_map, hF]))
+    intro v hv; obtain ⟨i, _, rfl⟩ := mem_map.1 hv; exact orderEmbOfFin_mem s h5 i
+  have hI : ∀ m : Fin 5, pushCol K f col ((s.image f).erase (f (s.orderEmbOfFin h5 m))) =
+      col (s.erase (s.orderEmbOfFin h5 m)) := by
+    intro m
+    rw [← image_erase_injOn f his (orderEmbOfFin_mem s h5 m), pushCol_image hf col]
+    exact mem_colFaces_of_tet (Complex4.mem_faces.2 ⟨s, hs, erase_subset _ _, by
+      rw [card_erase_of_mem (orderEmbOfFin_mem s h5 m), h5]⟩)
+  have hmapE : ∀ F : Finset (Fin 5), F.map ((s.image f).orderEmbOfFin h5').toEmbedding =
+      F.map ⟨fun i => f (s.orderEmbOfFin h5 i), fun i j hij =>
+        (s.orderEmbOfFin h5).injective (his (orderEmbOfFin_mem s h5 i) (orderEmbOfFin_mem s h5 j) hij)⟩ := by
+    intro F; ext y; simp only [mem_map, RelEmbedding.coe_toEmbedding, oef_image_of_strictMonoOn hms h5 h5']; rfl
+  simp only [hmapE, hI]
+  rw [cyVertexLoc_congr_J r _ (fun F hF => hJ F hF)]
+
+/-- **A relabelling that preserves the order on every 4-simplex keeps the weight of every colouring.** -/
+theorem craneYetterWeight_relabel_of_strictMonoOn_simps (r : ℕ) {K : Complex4 V} {f : V → W}
+    (hf : Set.InjOn f K.verts) (hm : ∀ s ∈ K.simps, StrictMonoOn f (s : Set V)) (o : Finset V → ℤ)
+    (col : Finset V → ℕ) :
     craneYetterWeight r (K.relabel f hf) (transport K f o) (pushCol K f col) = craneYetterWeight r K o col := by
   unfold craneYetterWeight
   have hinj : ∀ k, Set.InjOn (Finset.image f) (K.faces k : Set (Finset V)) := fun k x hx y hy h =>
@@ -204,69 +267,36 @@ theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f 
   rw [htris, htets, hsimps, prod_image (hinj 2), prod_image (hinj 3),
     prod_image (fun x hx y hy h => image_injOn_faces hf (k := 4) (l := 4) (by rw [Complex4.faces_four]; exact hx)
       (by rw [Complex4.faces_four]; exact hy) h)]
-  -- a face of a face is a face
-  have hface : ∀ {x : Finset V} {k : ℕ}, x ∈ K.faces k → ∀ y ⊆ x, #y = 3 → y ∈ K.tris := by
-    intro x k hx y hyx hy
-    obtain ⟨s, hs, hxs, -⟩ := Complex4.mem_faces.1 hx
-    exact Complex4.mem_faces.2 ⟨s, hs, hyx.trans hxs, hy⟩
   congr 1
   congr 1
   · refine prod_congr rfl fun x hx => ?_
     rw [pushCol_image hf col (mem_colFaces_of_tri hx)]
-  · refine prod_congr rfl fun t ht => ?_
-    have h4 : #t = 4 := K.card_of_mem_faces ht
-    have hmt : StrictMonoOn f t := hm.mono (faces_sub_verts ht)
-    have hit : Set.InjOn f t := hf.mono (faces_sub_verts ht)
-    have h4' : #(t.image f) = 4 := by rw [card_image_of_injOn hit, h4]
-    unfold cyTetWeight
-    rw [dite_eq_left h4', dite_eq_left h4]
-    simp only [oef_image_of_strictMonoOn hmt h4 h4', ← image_erase_injOn f hit (orderEmbOfFin_mem t h4 _)]
-    have hf3 : ∀ i : Fin 4, t.erase (t.orderEmbOfFin h4 i) ∈ CF K := fun i =>
-      mem_colFaces_of_tri (hface ht _ (erase_subset _ _) (by rw [card_erase_of_mem (orderEmbOfFin_mem t h4 i), h4]))
-    rw [pushCol_image hf col (mem_colFaces_of_tet ht), pushCol_image hf col (hf3 0), pushCol_image hf col (hf3 1),
-      pushCol_image hf col (hf3 2), pushCol_image hf col (hf3 3)]
-  · refine prod_congr rfl fun s hs => ?_
-    have h5 : #s = 5 := K.card_eq s hs
-    have hss : ∀ v ∈ s, v ∈ K.verts := fun v hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩
-    have hms : StrictMonoOn f s := hm.mono hss
-    have his : Set.InjOn f s := hf.mono hss
-    have h5' : #(s.image f) = 5 := by rw [card_image_of_injOn his, h5]
-    rw [transport_image hf o hs, tSign_of_strictMonoOn f hms, mul_one]
-    unfold cyVertexAt
-    rw [dite_eq_left h5', dite_eq_left h5]
-    simp only [oef_image_of_strictMonoOn hms h5 h5']
-    have hJ : ∀ F : Finset (Fin 5), #F = 3 →
-        pushCol K f col (F.map ⟨fun i => f (s.orderEmbOfFin h5 i), fun i j hij =>
-          (s.orderEmbOfFin h5).injective (his (orderEmbOfFin_mem s h5 i) (orderEmbOfFin_mem s h5 j) hij)⟩) =
-          col (F.map (s.orderEmbOfFin h5).toEmbedding) := by
-      intro F hF
-      have : F.map ⟨fun i => f (s.orderEmbOfFin h5 i), fun i j hij =>
-          (s.orderEmbOfFin h5).injective (his (orderEmbOfFin_mem s h5 i) (orderEmbOfFin_mem s h5 j) hij)⟩ =
-          (F.map (s.orderEmbOfFin h5).toEmbedding).image f := by
-        ext y; simp [mem_map, mem_image]; exact Iff.rfl
-      rw [this, pushCol_image hf col]
-      refine mem_colFaces_of_tri (hface (k := 4) (by rw [Complex4.faces_four]; exact hs) _ ?_ (by rw [card_map, hF]))
-      intro v hv; obtain ⟨i, _, rfl⟩ := mem_map.1 hv; exact orderEmbOfFin_mem s h5 i
-    have hI : ∀ m : Fin 5, pushCol K f col ((s.image f).erase (f (s.orderEmbOfFin h5 m))) =
-        col (s.erase (s.orderEmbOfFin h5 m)) := by
-      intro m
-      rw [← image_erase_injOn f his (orderEmbOfFin_mem s h5 m), pushCol_image hf col]
-      exact mem_colFaces_of_tet (Complex4.mem_faces.2 ⟨s, hs, erase_subset _ _, by
-        rw [card_erase_of_mem (orderEmbOfFin_mem s h5 m), h5]⟩)
-    have hmapE : ∀ F : Finset (Fin 5), F.map ((s.image f).orderEmbOfFin h5').toEmbedding =
-        F.map ⟨fun i => f (s.orderEmbOfFin h5 i), fun i j hij =>
-          (s.orderEmbOfFin h5).injective (his (orderEmbOfFin_mem s h5 i) (orderEmbOfFin_mem s h5 j) hij)⟩ := by
-      intro F; ext y; simp only [mem_map, RelEmbedding.coe_toEmbedding, oef_image_of_strictMonoOn hms h5 h5']; rfl
-    simp only [hmapE, hI]
-    rw [cyVertexLoc_congr_J r _ (fun F hF => hJ F hF)]
+  · exact prod_congr rfl fun t ht => by
+      rw [cyTetWeight_relabel r hf col ht (by
+        obtain ⟨s, hs, hts, -⟩ := Complex4.mem_faces.1 ht
+        exact (hm s hs).mono (coe_subset.2 hts))]
+  · exact prod_congr rfl fun s hs => cyVertexAt_relabel r hf o col hs (hm s hs)
 
-/-- **An order-preserving relabelling keeps the state sum.** -/
-theorem craneYetter_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
-    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) :
+/-- **A relabelling that preserves the order on every 4-simplex keeps the state sum.** -/
+theorem craneYetter_relabel_of_strictMonoOn_simps (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
+    (hm : ∀ s ∈ K.simps, StrictMonoOn f (s : Set V)) (o : Finset V → ℤ) :
     craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o := by
   rw [craneYetter_relabel_eq_sum]
   unfold craneYetter
   congr 1
-  exact sum_congr rfl fun c _ => craneYetterWeight_relabel_of_strictMonoOn r hf hm o _
+  exact sum_congr rfl fun c _ => craneYetterWeight_relabel_of_strictMonoOn_simps r hf hm o _
+
+/-- **An order-preserving relabelling keeps the weight of every colouring.** -/
+theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
+    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) (col : Finset V → ℕ) :
+    craneYetterWeight r (K.relabel f hf) (transport K f o) (pushCol K f col) = craneYetterWeight r K o col :=
+  craneYetterWeight_relabel_of_strictMonoOn_simps r hf
+    (fun s hs => hm.mono fun _ hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩) o col
+
+/-- **An order-preserving relabelling keeps the state sum.** -/
+theorem craneYetter_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
+    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) :
+    craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o :=
+  craneYetter_relabel_of_strictMonoOn_simps r hf (fun s hs => hm.mono fun _ hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩) o
 
 end Lightlike.TV
