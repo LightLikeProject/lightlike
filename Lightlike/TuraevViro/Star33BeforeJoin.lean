@@ -25,6 +25,15 @@ First reductions for joining the two guests of the stand-in word `star33BeforeWo
   runs up the far left in place of the outer cup, its band `234` enters the slot `0̂` directly. A planar operator
   identity (the guest state sits at the right end of the closed word), no rotation and no projector condition. On the
   stand-in word: `star33BeforeWordS_wrap`, with the projector pair of the slot moved into the state (`slot1_bent`).
+* **The face `012` as a dumbbell** (`star33BeforeWordS_dumbbell`, closed: `closedVal_star33BeforeWord_dumbbell`): the
+  vertices of `0̂` of both guests, joined by the band `234` of the host (the face `012`, colour `f`), are the dumbbell
+  `V(g, e; i) · W(g, e; i)` at `024` on the bundle `(g, e) = (c₁ {0, 2, 3}, c₁ {0, 1, 2, 3})`, `i = (g + e - f)/2`,
+  between the costate `star33DumbT` and the state `cut1RState0` of `01235`, which do not read `f`
+  (`star33Dumb_update`). Three vertex bends, no rotation, an operator identity: the vertex of `0̂` of each guest bent
+  into a dual vertex `W(124, I0; i)` by its cap of `124` (`cut1RState_eq_bend`); in the slot `0̂` the mirrored one
+  (`reflect_sh_Wop'`) under the rainbow of the slot turned into `V(124, I0; i)` on the second lower leg
+  (`nestCap_Wop_eq_nestCap_Vop`, `slot0_mirror_vertex`), then carried down past the base onto the output `234` of the
+  other (`cut01_dumbbell`); the slot projectors on `234` are absorbed by the vertex (`sh_Vop_mul_Qab`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -727,5 +736,468 @@ theorem star33BeforeWordS_wrap (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (
   exact hw
 
 end star
+
+section dumbbellLocal
+
+variable {k : Type*} [Field k]
+
+/-- The mirror of the first `N` strands commutes with an operator on the strands after them. -/
+lemma reflectOp_comm_sh (N : ℕ) (Y : Module.End k (ModelSpace k)) :
+    reflectOp k N * sh N Y = sh N Y * reflectOp k N := by
+  refine model_ext fun σ => ?_
+  rw [Module.End.mul_apply, Module.End.mul_apply, sh_single, one_smul, reflectOp_single, sh_single, one_smul]
+  have h1 : tl N (reflect N σ) = tl N σ := by
+    funext j; simp only [tl, reflect]; split_ifs with h
+    · omega
+    · rfl
+  have h2 : ∀ ρ, reflect N (pre N σ ρ) = pre N (reflect N σ) ρ := by
+    intro ρ; funext j; simp only [reflect, pre]
+    split_ifs <;> first | rfl | omega
+  rw [h1]
+  generalize Y (Finsupp.single (tl N σ) 1) = v
+  induction v using Finsupp.induction_linear with
+  | zero => simp
+  | add x y hx hy => simp only [map_add, hx, hy]
+  | single ρ c => simp [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, reflectOp_single, h2]
+
+/-- The mirror of a state of `w` strands is a state of `w` strands. -/
+lemma isCreation_reflectOp {w : ℕ} {G : Module.End k (ModelSpace k)} (hG : IsCreation w G) :
+    IsCreation w (reflectOp k w * G) := fun Y => by
+  rw [mul_assoc, hG Y, ← mul_assoc, reflectOp_comm_sh, mul_assoc]
+
+/-- **The mirror of a translated dual vertex**, with the conditions on the legs and the channel only. -/
+theorem reflect_sh_Wop' (q : kˣ) {n s x y f : ℕ} (hfx : f ≤ x) (hfy : f ≤ y) (h : s + (x + y) ≤ n + 2 * f)
+    (hdx : ∀ j, j < x → chebD (loopVal q) j ≠ 0) (hdy : ∀ j, j < y → chebD (loopVal q) j ≠ 0)
+    (hdc : ∀ j, j < x + y - 2 * f → chebD (loopVal q) j ≠ 0) :
+    reflectOp k n * sh s (Wop q x y f) =
+      sh (n + 2 * f - s - (x + y)) (Wop q y x f) * reflectOp k (n + 2 * f) := by
+  set P := n + 2 * f - s - (x + y) with hP
+  have r1 := reflect_jwAt (k := k) q s P (x + y - 2 * f) hdc
+  rw [show s + P + (x + y - 2 * f) = n by omega] at r1
+  have r2 := Lightlike.TV.reflect_nestCap (k := k) q (n := n) (l := x - f + s) (by omega) f
+  rw [show n - (x - f + s) = y - f + P by omega] at r2
+  have r3 := reflect_jwAt (k := k) q s (y + P) x hdx
+  rw [show s + (y + P) + x = n + 2 * f by omega] at r3
+  have r4 := reflect_jwAt (k := k) q (x + s) P y hdy
+  rw [show x + s + P + y = n + 2 * f by omega] at r4
+  have hc := jwAt_comm_far (k := k) q (s := P) (n := y) (s' := y + P) (n' := x) (by omega)
+  rw [sh_Wop, sh_Wop, show y + x - 2 * f = x + y - 2 * f by omega]
+  simp only [mul_assoc]
+  rw [← mul_assoc (reflectOp k _) (jwAt q s _), r1, mul_assoc, ← mul_assoc (reflectOp k _) (nestCap q _ f), r2,
+    mul_assoc, ← mul_assoc (reflectOp k _) (jwAt q s x), r3, mul_assoc, r4, ← mul_assoc (jwAt q (y + P) x), ← hc]
+  simp only [mul_assoc]
+
+/-- **A dual vertex under a rainbow turned into a vertex on its far partner**: under `N*(l, f + h)` the dual vertex
+`W(e, g; i)` at `l` (channel `f = e + g - 2i`, its output capped against the last `f` strands, over the inner band `h`)
+is the vertex `V(g, e; i)` on those last `f` strands, its outputs capped by `N*(l, e + g + h)` against the legs `e, g`.
+One whole-vertex bend (`nestCap_mul_sh_Vop_bend`) and far commutations. -/
+theorem nestCap_Wop_eq_nestCap_Vop (q : kˣ) {e g i : ℕ} (hie : i ≤ e) (hig : i ≤ g)
+    (hd : ∀ j, j < max g e → chebD (loopVal q) j ≠ 0)
+    (hde : ∀ j, j < g + e - 2 * i → chebD (loopVal q) j ≠ 0) (l h : ℕ) :
+    nestCap q l (e + g - 2 * i + h) * sh l (Wop q e g i) =
+      (nestCap q l (e + g + h) * sh (l + e + g + 2 * h) (Vop q g e i) : Module.End k (ModelSpace k)) := by
+  have hb := congrArg (sh l) (nestCap_mul_sh_Vop_bend (k := k) q (a := g) (b := e) (i := i) hig hie hd hde)
+  rw [sh_mul, sh_mul, sh_nestCap, sh_nestCap, sh_sh, zero_add] at hb
+  have hc1 : nestCap q (l + e + g) h * sh (l + e + g + 2 * h) (Vop q g e i) =
+      (sh (l + e + g) (Vop q g e i) * nestCap q (l + e + g) h : Module.End k (ModelSpace k)) :=
+    nestCap_comm_sh (k := k) q (le_refl _) _ h
+  have hc2 : sh l (Wop q e g i) * nestCap q (l + e + g) h =
+      (nestCap q (l + (e + g - 2 * i)) h * sh l (Wop q e g i) : Module.End k (ModelSpace k)) := by
+    have := congrArg (sh l) (Wop_comm_sh (k := k) q hie hig (nestCap q 0 h))
+    rw [sh_mul, sh_mul, sh_sh, sh_sh, sh_nestCap, sh_nestCap, zero_add, zero_add,
+      show l + (e + g) = l + e + g by omega, add_comm l (e + g - 2 * i)] at this
+    rw [this, add_comm l]
+  rw [show g + e = e + g by omega, show l + (e + g) = l + e + g by omega] at hb
+  calc nestCap q l (e + g - 2 * i + h) * sh l (Wop q e g i)
+      = nestCap q l (e + g - 2 * i) * (nestCap q (l + (e + g - 2 * i)) h * sh l (Wop q e g i)) := by
+        rw [nestCap_add, mul_assoc]
+    _ = nestCap q l (e + g - 2 * i) * sh l (Wop q e g i) * nestCap q (l + e + g) h := by
+        rw [← hc2, mul_assoc]
+    _ = nestCap q l (e + g) * (nestCap q (l + e + g) h * sh (l + e + g + 2 * h) (Vop q g e i)) := by
+        rw [← hb, hc1, mul_assoc]
+    _ = _ := by rw [← mul_assoc, nestCap_add q l (e + g) h, show l + (e + g) = l + e + g by omega]
+
+/-- A vertex on the strands after `h` absorbs the projector on its input band, past the projector on the first `h`. -/
+lemma sh_Vop_mul_Qab (q : kˣ) {a b i : ℕ} (hd : ∀ j, j < a + b - 2 * i → chebD (loopVal q) j ≠ 0) (h : ℕ) :
+    sh h (Vop q a b i) * Qab q h (a + b - 2 * i) = (jwAt q 0 h * sh h (Vop q a b i) : Module.End k (ModelSpace k)) := by
+  have hid := jwAt_idem (k := k) q (c := a + b - 2 * i) (N := a + b - 2 * i) le_rfl hd
+  have hV : Vop q a b i * jwAt q 0 (a + b - 2 * i) = (Vop q a b i : Module.End k (ModelSpace k)) := by
+    unfold Vop; rw [mul_assoc, hid]
+  have hc : jwAt q 0 h * sh h (Vop q a b i) = (sh h (Vop q a b i) * jwAt q 0 h : Module.End k (ModelSpace k)) :=
+    jwAt_comm_sh q (by omega) _
+  have hj : (jwAt q h (a + b - 2 * i) : Module.End k (ModelSpace k)) = sh h (jwAt q 0 (a + b - 2 * i)) := by
+    rw [sh_jwAt, zero_add]
+  unfold Qab
+  rw [← mul_assoc, ← hc, mul_assoc, hj, ← sh_mul, hV]
+
+end dumbbellLocal
+
+section dumbbellGuest
+
+variable {k : Type*} [Field k] (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The bent state of a cut word at `1̂` without its vertex of `0̂` and the cap of `124`: the vertex of `3̂`, the cap of
+`014` and the bottom, a state on `024 + 124 + I0 + 034 + 023` strands. It does not read the colour `234`. -/
+noncomputable def cut1RState0 (q : kˣ) (c : k) : Module.End k (ModelSpace k) :=
+  nestCap q (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) *
+    sh (J {0, 2, 4}) (Vop q (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) *
+    cut1RStateBot J I q c
+
+/-- **The vertex of `0̂` of the bent state bent into a dual vertex**: its output `124`, capped against the output `124`
+of the vertex of `3̂`, bent down (`nestCap_Vop_left`): the bent state is `W(124, I0; i)` at `024`, with
+`i = (124 + I0 - 234)/2`, on the state `cut1RState0`; the output of `W` is the band `234`. -/
+theorem cut1RState_eq_bend (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (hd : ∀ j, j < J {1, 2, 4} → chebD (loopVal q) j ≠ 0) :
+    cut1RState J I q c =
+      sh (J {0, 2, 4}) (Wop q (J {1, 2, 4}) (I 0) ((J {1, 2, 4} + I 0 - J {2, 3, 4}) / 2)) * cut1RState0 J I q c := by
+  obtain ⟨a1, a2, a3⟩ := h0.arms
+  obtain ⟨b1, b2, b3⟩ := h3.arms
+  have hb := congrArg (sh (J {0, 2, 4})) (nestCap_Vop_left (k := k) q (a := J {1, 2, 4}) (b := J {2, 3, 4})
+    (f := (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) (by omega) (by omega) hd)
+  rw [sh_mul, sh_nestCap, sh_sh, zero_add,
+    show J {1, 2, 4} + J {2, 3, 4} - 2 * ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) = I 0 by omega,
+    show J {1, 2, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2 = (J {1, 2, 4} + I 0 - J {2, 3, 4}) / 2 by omega] at hb
+  unfold cut1RState cut1RStateTop cut1RState0
+  simp only [mul_assoc]
+  rw [pass_Vop q (p := J {0, 2, 4}) b2 b3 (by omega),
+    pass_cap q (l := J {0, 2, 4} + J {1, 2, 4}) (i := J {0, 1, 4}) (by omega),
+    show J {0, 2, 4} + I 3 + J {0, 1, 4} + 2 * ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) - 2 * J {0, 1, 4} =
+      J {0, 2, 4} + J {1, 2, 4} by omega,
+    ← mul_assoc (nestCap q (J {0, 2, 4}) (J {1, 2, 4})), ← hb]
+
+set_option maxHeartbeats 1000000 in
+/-- The state `cut1RState0` creates its `024 + 124 + I0 + 034 + 023` strands at the left end. -/
+theorem isCreation_cut1RState0 (q : kˣ) (c : k) (hT : Net15jAdmissible J I) :
+    IsCreation (J {0, 2, 4} + J {1, 2, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}))
+      (cut1RState0 J I q c : Module.End k (ModelSpace k)) := by
+  intro Y
+  obtain ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10⟩ := hT
+  obtain ⟨_, _, _⟩ := t1.arms; obtain ⟨_, _, _⟩ := t2.arms; obtain ⟨_, _, _⟩ := t3.arms
+  obtain ⟨_, _, _⟩ := t4.arms; obtain ⟨_, _, _⟩ := t5.arms; obtain ⟨_, _, _⟩ := t6.arms
+  obtain ⟨_, _, _⟩ := t7.arms; obtain ⟨_, _, _⟩ := t8.arms; obtain ⟨_, _, _⟩ := t9.arms
+  obtain ⟨_, _, _⟩ := t10.arms
+  clear t1 t2 t3 t4 t5 t6 t7 t8 t9 t10
+  have pU : ∀ {l i s : ℕ}, l ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      nestCup q l i * (sh s Y * Z) = sh (s + 2 * i) Y * (nestCup q l i * Z) :=
+    fun h Z => pass_cup _ h Y Z
+  have pC : ∀ {l i s : ℕ}, l + 2 * i ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      nestCap q l i * (sh s Y * Z) = sh (s - 2 * i) Y * (nestCap q l i * Z) :=
+    fun h Z => pass_cap _ h Y Z
+  have pV : ∀ {p x y f s : ℕ}, f ≤ x → f ≤ y → p + (x + y - 2 * f) ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      sh p (Vop q x y f) * (sh s Y * Z) = sh (s + 2 * f) Y * (sh p (Vop q x y f) * Z) :=
+    fun hx hy h Z => pass_Vop _ hx hy h Y Z
+  have pW : ∀ {p x y f s : ℕ}, f ≤ x → f ≤ y → p + (x + y) ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      sh p (Wop q x y f) * (sh s Y * Z) = sh (s - 2 * f) Y * (sh p (Wop q x y f) * Z) :=
+    fun hx hy h Z => pass_Wop _ hx hy h Y Z
+  have pX : ∀ {s₀ m n s : ℕ}, s₀ + m + n ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      bundleX c (modelE q) s₀ m n * (sh s Y * Z) = sh s Y * (bundleX c (modelE q) s₀ m n * Z) :=
+    fun h Z => push_aux (bundleX_modelE_comm_sh q c Y _ h) Z
+  conv_lhs => rw [← sh_zero_left Y, ← mul_one (sh 0 Y)]
+  simp only [cut1RState0, cut1RStateBot, mul_assoc]
+  simp (disch := omega) only [pU, pC, pV, pW, pX]
+  simp only [mul_one]
+  congr 2
+  omega
+
+end dumbbellGuest
+
+section dumbbellSlot
+
+variable {k : Type*} [Field k] (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- **The mirrored guest of the slot `0̂` with its vertex of `0̂` pulled out onto the second lower leg**: between its
+projector pairs, the mirrored cut word at `1̂` is the vertex `V(124, I0; i)` on the second lower leg `234`
+(`i = (124 + I0 - 234)/2`, its input projector absorbing the slot projector on `234`), below the mirrored state
+`cut1RState0` capped by the rainbow `N*(034 + 023, I0 + 124 + 024)` against the first lower leg `024` and the outputs
+`(124, I0)` of the vertex. Two vertex bends (`cut1RState_eq_bend`, `nestCap_Wop_eq_nestCap_Vop`), no rotation. -/
+theorem slot0_mirror_vertex (q : kˣ) (c : k) (hT : Net15jAdmissible J I)
+    (hd124 : ∀ j, j < J {1, 2, 4} → chebD (loopVal q) j ≠ 0) (hd0 : ∀ j, j < I 0 → chebD (loopVal q) j ≠ 0)
+    (hd234 : ∀ j, j < J {2, 3, 4} → chebD (loopVal q) j ≠ 0) :
+    Qab q (J {0, 2, 3}) (J {0, 3, 4}) * (reflectOp k (J {0, 2, 3} + J {0, 3, 4}) * net15jCut1RQ q c J I *
+        reflectOp k (J {0, 2, 4} + J {2, 3, 4})) * Qab q (J {0, 2, 4}) (J {2, 3, 4}) =
+      Qab q (J {0, 2, 3}) (J {0, 3, 4}) * nestCap q (J {0, 3, 4} + J {0, 2, 3}) (I 0 + J {1, 2, 4} + J {0, 2, 4}) *
+        (reflectOp k (J {0, 2, 4} + J {1, 2, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3})) * cut1RState0 J I q c) *
+        jwAt q 0 (J {0, 2, 4}) *
+        sh (J {0, 2, 4}) (Vop q (J {1, 2, 4}) (I 0) ((J {1, 2, 4} + I 0 - J {2, 3, 4}) / 2)) := by
+  have h0 := hT.2.2.2.2.2.2.2.2.1
+  have h3 := hT.2.2.2.2.2.2.2.2.2
+  obtain ⟨a1, a2, a3⟩ := h0.arms
+  have hR : reflectOp k (J {0, 3, 4} + J {0, 2, 3}) * net15jCut1RQ q c J I *
+      reflectOp k (J {2, 3, 4} + J {0, 2, 4}) =
+      nestCap q (J {0, 3, 4} + J {0, 2, 3}) (J {2, 3, 4} + J {0, 2, 4}) *
+        (reflectOp k (J {2, 3, 4} + J {0, 2, 4} + (J {0, 3, 4} + J {0, 2, 3})) * cut1RState J I q c) :=
+    reflect_net15jCut1RQ_bent J I q c hT
+  have hB := cut1RState_eq_bend J I q c h0 h3 hd124
+  set i := (J {1, 2, 4} + I 0 - J {2, 3, 4}) / 2 with hi
+  have hW := reflect_sh_Wop' (k := k) q (n := J {2, 3, 4} + J {0, 2, 4} + (J {0, 3, 4} + J {0, 2, 3}))
+    (s := J {0, 2, 4}) (x := J {1, 2, 4}) (y := I 0) (f := i) (by omega) (by omega) (by omega) hd124 hd0
+    (fun j hj => hd234 j (by omega))
+  rw [show J {2, 3, 4} + J {0, 2, 4} + (J {0, 3, 4} + J {0, 2, 3}) + 2 * i - J {0, 2, 4} - (J {1, 2, 4} + I 0) =
+      J {0, 3, 4} + J {0, 2, 3} by omega,
+    show J {2, 3, 4} + J {0, 2, 4} + (J {0, 3, 4} + J {0, 2, 3}) + 2 * i =
+      J {0, 2, 4} + J {1, 2, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}) by omega] at hW
+  have hC := nestCap_Wop_eq_nestCap_Vop (k := k) q (e := I 0) (g := J {1, 2, 4}) (i := i) (by omega) (by omega)
+    (fun j hj => (lt_max_iff.mp hj).elim (hd124 j) (hd0 j)) (fun j hj => hd234 j (by omega))
+    (J {0, 3, 4} + J {0, 2, 3}) (J {0, 2, 4})
+  rw [show I 0 + J {1, 2, 4} - 2 * i + J {0, 2, 4} = J {2, 3, 4} + J {0, 2, 4} by omega] at hC
+  have hcV := isCreation_reflectOp (isCreation_cut1RState0 J I q c hT) (sh (J {0, 2, 4}) (Vop q (J {1, 2, 4}) (I 0) i))
+  rw [sh_sh, show J {0, 2, 4} + J {1, 2, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}) + J {0, 2, 4} =
+    J {0, 3, 4} + J {0, 2, 3} + I 0 + J {1, 2, 4} + 2 * J {0, 2, 4} by omega] at hcV
+  have hQ := sh_Vop_mul_Qab (k := k) q (a := J {1, 2, 4}) (b := I 0) (i := i) (fun j hj => hd234 j (by omega))
+    (J {0, 2, 4})
+  rw [show J {1, 2, 4} + I 0 - 2 * i = J {2, 3, 4} by omega] at hQ
+  rw [add_comm (J {0, 2, 3}) (J {0, 3, 4}), add_comm (J {0, 2, 4}) (J {2, 3, 4}), hR, hB]
+  simp only [mul_assoc]
+  rw [← mul_assoc (reflectOp k _) (sh _ _), hW, mul_assoc, ← mul_assoc (nestCap q _ _), hC, mul_assoc,
+    ← mul_assoc (reflectOp k _) (cut1RState0 J I q c), ← mul_assoc (sh _ (Vop _ _ _ _)), ← hcV, mul_assoc, hQ]
+  simp only [mul_assoc]
+
+end dumbbellSlot
+
+section dumbbellHost
+
+variable {k : Type*} [Field k]
+
+/-- The host cut at `0̂` and `1̂` with the guest `01234` mirrored in its slot `0̂` and the dumbbell of the band `234`
+taken out: the top of the host, the slot `0̂` with the mirrored state `cut1RState0` of the guest capped against the
+legs of the dumbbell, the base `host0E`, and the projector on the band `024` of the slot `1̂`. It does not read the
+colour `234` of the host. -/
+noncomputable def cut01DumbT (a q : kˣ) (c : k) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (JC : Finset (Fin 5) → ℕ)
+    (IC : Fin 5 → ℕ) : Module.End k (ModelSpace k) :=
+  net15jCutTop01 a J I *
+    sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+      (sh (J {1, 2, 3} + J {1, 3, 4}) (Qab q (J {0, 3, 4}) (J {0, 2, 3})) *
+        (Qab q (J {1, 2, 3}) (J {1, 3, 4}) *
+          nestCap q (J {1, 3, 4} + J {1, 2, 3}) (IC 0 + JC {1, 2, 4} + J {1, 2, 4}) *
+          (reflectOp k (J {1, 2, 4} + JC {1, 2, 4} + IC 0 + (J {1, 3, 4} + J {1, 2, 3})) * cut1RState0 JC IC q c) *
+          jwAt q 0 (J {1, 2, 4}))) *
+    sh (J {0, 2, 4}) (host0E a J I) * jwAt q 0 (J {0, 2, 4})
+
+/-- **The band `234` of the glued host as a dumbbell**: in the host cut at `0̂` and `1̂` with the mirrored cut word of a
+guest `C` in the slot `0̂` and the bent state of a guest `B` (`cut1RState`) in the slot `1̂`, the vertices of `0̂` of
+both guests, joined by the band `234`, are the dumbbell `V(g, e; i) · W(g, e; i)` at `024` on the bundle `(g, e)`
+(`g` the legs `124`, `e` the bands `I0`, channel `234`, `i = (g + e - 234)/2`), between the costate `cut01DumbT` and
+the state `cut1RState0` of `B`, neither of which reads the colour `234` of the host. Three vertex bends, no rotation;
+an operator identity. -/
+theorem cut01_dumbbell (a q : kˣ) (cC cB : k) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (JC : Finset (Fin 5) → ℕ)
+    (IC : Fin 5 → ℕ) (JB : Finset (Fin 5) → ℕ) (IB : Fin 5 → ℕ) (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3))
+    (hTC : Net15jAdmissible JC IC) (h0B : IsTriad (JB {1, 2, 4}) (JB {2, 3, 4}) (IB 0))
+    (h3B : IsTriad (JB {1, 2, 4}) (JB {0, 1, 4}) (IB 3))
+    (e₁ : JC {0, 2, 4} = J {1, 2, 4}) (e₂ : JC {2, 3, 4} = J {2, 3, 4}) (e₃ : JC {0, 2, 3} = J {1, 2, 3})
+    (e₄ : JC {0, 3, 4} = J {1, 3, 4}) (f₁ : JB {2, 3, 4} = J {2, 3, 4}) (f₂ : JB {0, 2, 4} = J {0, 2, 4})
+    (hg : JB {1, 2, 4} = JC {1, 2, 4}) (he : IB 0 = IC 0)
+    (hd124 : ∀ j, j < JC {1, 2, 4} → chebD (loopVal q) j ≠ 0) (hd0 : ∀ j, j < IC 0 → chebD (loopVal q) j ≠ 0)
+    (hd234 : ∀ j, j < J {2, 3, 4} → chebD (loopVal q) j ≠ 0) :
+    net15jCutTop01 a J I *
+        sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+          (sh (J {1, 2, 3} + J {1, 3, 4}) (Qab q (J {0, 3, 4}) (J {0, 2, 3})) *
+            (Qab q (J {1, 2, 3}) (J {1, 3, 4}) *
+              (reflectOp k (J {1, 2, 3} + J {1, 3, 4}) * net15jCut1RQ q cC JC IC *
+                reflectOp k (J {1, 2, 4} + J {2, 3, 4})) *
+              Qab q (J {1, 2, 4}) (J {2, 3, 4}))) *
+        sh (J {0, 2, 4}) (host0E a J I) *
+        (Qab q (J {0, 2, 4}) (J {2, 3, 4}) * cut1RState JB IB q cB) =
+      cut01DumbT a q cC J I JC IC *
+        sh (J {0, 2, 4})
+          (Vop q (JC {1, 2, 4}) (IC 0) ((JC {1, 2, 4} + IC 0 - J {2, 3, 4}) / 2) *
+            Wop q (JC {1, 2, 4}) (IC 0) ((JC {1, 2, 4} + IC 0 - J {2, 3, 4}) / 2)) *
+        cut1RState0 JB IB q cB := by
+  have h0C := hTC.2.2.2.2.2.2.2.2.1
+  obtain ⟨a1, a2, a3⟩ := h0C.arms
+  have hS := slot0_mirror_vertex JC IC q cC hTC hd124 hd0 (fun j hj => hd234 j (by omega))
+  rw [e₁, e₂, e₃, e₄] at hS
+  have hB := cut1RState_eq_bend JB IB q cB h0B h3B (fun j hj => hd124 j (by omega))
+  rw [f₁, f₂, hg, he] at hB
+  rw [e₂] at a1 a2 a3
+  set i := (JC {1, 2, 4} + IC 0 - J {2, 3, 4}) / 2 with hi
+  have hQ := sh_Vop_mul_Qab (k := k) q (a := JC {1, 2, 4}) (b := IC 0) (i := i) (fun j hj => hd234 j (by omega))
+    (J {0, 2, 4})
+  rw [show JC {1, 2, 4} + IC 0 - 2 * i = J {2, 3, 4} by omega] at hQ
+  have hE := congrArg (sh (J {0, 2, 4})) (isCreation_host0E a J I h3 (Vop q (JC {1, 2, 4}) (IC 0) i))
+  rw [sh_mul, sh_mul, sh_sh, show J {0, 2, 4} + (I 3 + J {0, 1, 4} + J {1, 2, 4}) =
+    J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4} by omega] at hE
+  rw [hS, ← mul_assoc (sh (J {1, 2, 3} + J {1, 3, 4}) _), sh_mul _ _ (sh (J {1, 2, 4}) _), sh_sh, hB]
+  simp only [mul_assoc]
+  rw [← mul_assoc (sh _ (Vop _ _ _ _)) (sh _ (host0E a J I)), ← hE, mul_assoc,
+    ← mul_assoc (sh _ (Vop _ _ _ _)) (Qab _ _ _), hQ, mul_assoc, ← mul_assoc (sh _ (Vop _ _ _ _)) (sh _ (Wop _ _ _ _)),
+    ← sh_mul]
+  unfold cut01DumbT
+  simp only [mul_assoc]
+
+end dumbbellHost
+
+section dumbbellUpdate
+
+variable {k : Type*} [Field k]
+
+lemma cut1RState0_update1 (q : kˣ) (c : k) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (x : ℕ) :
+    (cut1RState0 J (Function.update I 1 x) q c : Module.End k (ModelSpace k)) = cut1RState0 J I q c := rfl
+
+lemma cut01DumbT_update1 (a q : kˣ) (c : k) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (JC : Finset (Fin 5) → ℕ)
+    (IC : Fin 5 → ℕ) (x : ℕ) :
+    (cut01DumbT a q c J I JC (Function.update IC 1 x) : Module.End k (ModelSpace k)) = cut01DumbT a q c J I JC IC :=
+  rfl
+
+end dumbbellUpdate
+
+section starDumbbell
+
+variable {r : ℕ}
+
+/-- The costate of the dumbbell of the face `012` in the stand-in glued host before the move (`cut01DumbT` on the host
+`01245` with the guest `01234` mirrored in its slot `0̂`). It does not read the colour `c₁ {0, 1, 2}`. -/
+noncomputable def star33DumbT (r : ℕ) (c₁ : Finset (Fin 6) → ℕ) : Module.End ℂ (ModelSpace ℂ) :=
+  cut01DumbT (aHalf (-(Real.pi / r))) (qE (-(Real.pi / r))) ((aHalf (-(Real.pi / r)) : ℂˣ) : ℂ)
+    (revJ (locCol v01245 c₁)) (revI (locTet v01245 c₁)) (revJ (locCol v01234 c₁)) (revI (locTet v01234 c₁))
+
+/-- **The face `012` of the stand-in glued host before the move as a dumbbell**: the vertices of `0̂` of the guests
+`01234` and `01235`, joined by the band of the face `012` (`f = c₁ {0, 1, 2}`), are the dumbbell
+`V(g, e; i) · W(g, e; i)` on the bundle `(g, e) = (c₁ {0, 2, 3}, c₁ {0, 1, 2, 3})`, `i = (g + e - f)/2`, at
+`024` of the host, between the costate `star33DumbT` and the state `cut1RState0` of the guest `01235`, neither of
+which reads `f`. An operator identity: three vertex bends, no rotation. -/
+theorem star33BeforeWordS_dumbbell (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2)
+    (hA : star33BeforeAdm r c₁) :
+    star33BeforeWordS r c₁ =
+      star33DumbT r c₁ *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4})
+          (Vop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+              ((c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - c₁ {0, 1, 2}) / 2) *
+            Wop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+              ((c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - c₁ {0, 1, 2}) / 2)) *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹ := by
+  have hWr := star33BeforeWordS_wrap hr3 c₁ hc₁ hA
+  obtain ⟨oA, oB, oC, ⟨z0, hz0⟩, ⟨y0, hy0⟩⟩ := hA
+  have hNA : Net15jQAdm r (locCol v01245 c₁) (locTet v01245 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_A_colB]; exact (star33B_adm_A c₁ z0 y0).2 ⟨oA, hz0, hy0⟩
+  have hNB : Net15jQAdm r (locCol v01235 c₁) (locTet v01235 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_B_colB]; exact (star33B_adm_B c₁ z0).2 ⟨oB, hz0⟩
+  have hNC : Net15jQAdm r (locCol v01234 c₁) (locTet v01234 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_C_colB]; exact (star33B_adm_C c₁ y0).2 ⟨oC, hy0⟩
+  have hIA : revI (locTet v01245 (star33ColB c₁ z0 y0)) =
+      Function.update (Function.update (revI (locTet v01245 c₁)) 0 y0) 1 z0 := by
+    rw [locTet_A_colB, revI_update_three, revI_update_four]
+  have hIB : revI (locTet v01235 (star33ColB c₁ z0 y0)) = Function.update (revI (locTet v01235 c₁)) 1 z0 := by
+    rw [locTet_B_colB, revI_update_three]
+  have hIC : revI (locTet v01234 (star33ColB c₁ z0 y0)) = Function.update (revI (locTet v01234 c₁)) 1 y0 := by
+    rw [locTet_C_colB, revI_update_three]
+  have hTA := net15jAdmissible_of_qAdm (net15jQAdm_rev hNA)
+  have hTB := net15jAdmissible_of_qAdm (net15jQAdm_rev hNB)
+  have hTC := net15jAdmissible_of_qAdm (net15jQAdm_rev hNC)
+  rw [hIA] at hTA
+  rw [hIB] at hTB
+  rw [hIC] at hTC
+  have h3A : IsTriad (revJ (locCol v01245 c₁) {1, 2, 4}) (revJ (locCol v01245 c₁) {0, 1, 4})
+      (revI (locTet v01245 c₁) 3) := by
+    have := hTA.2.2.2.2.2.2.2.2.2
+    rwa [Function.update_of_ne (by decide : (3 : Fin 5) ≠ 1), Function.update_of_ne (by decide : (3 : Fin 5) ≠ 0)]
+      at this
+  have h0B : IsTriad (revJ (locCol v01235 c₁) {1, 2, 4}) (revJ (locCol v01235 c₁) {2, 3, 4})
+      (revI (locTet v01235 c₁) 0) := by
+    have := hTB.2.2.2.2.2.2.2.2.1
+    rwa [Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1)] at this
+  have h3B : IsTriad (revJ (locCol v01235 c₁) {1, 2, 4}) (revJ (locCol v01235 c₁) {0, 1, 4})
+      (revI (locTet v01235 c₁) 3) := by
+    have := hTB.2.2.2.2.2.2.2.2.2
+    rwa [Function.update_of_ne (by decide : (3 : Fin 5) ≠ 1)] at this
+  have hd : ∀ t, t ≤ r - 2 → chebD (loopVal (qE (-(Real.pi / r)))) t ≠ 0 := fun t ht =>
+    IsRootAngle.chebD_ne (r := r) (θ₀ := -(Real.pi / r)) (Or.inr rfl) (by omega) ht
+  obtain ⟨e₁, e₂, e₃, e₄, f₁, f₂, -, -⟩ := revJ_locCol_star33_shared c₁
+  obtain ⟨s1, s2, s3, s4, -, -, s7⟩ := star33_I0_shared c₁
+  have key := cut01_dumbbell (aHalf (-(Real.pi / r))) (qE (-(Real.pi / r))) ((aHalf (-(Real.pi / r)) : ℂˣ) : ℂ)
+    ((aHalf (-(Real.pi / r)) : ℂ))⁻¹ (revJ (locCol v01245 c₁)) (revI (locTet v01245 c₁)) (revJ (locCol v01234 c₁))
+    (Function.update (revI (locTet v01234 c₁)) 1 y0) (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) h3A hTC
+    h0B h3B e₁ e₂ e₃ e₄ f₁ f₂ (s3.trans s4.symm)
+    (by rw [Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1)]; exact s1.trans s2.symm)
+    (fun j hj => hd j (by have := hc₁ {0, 2, 3}; rw [s4] at hj; omega))
+    (fun j hj => hd j (by
+      have := hc₁ {0, 1, 2, 3}
+      rw [Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1), s2] at hj; omega))
+    (fun j hj => hd j (by have := hc₁ {0, 1, 2}; rw [s7] at hj; omega))
+  rw [net15jCut1RQ_update1, cut01DumbT_update1, Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1)] at key
+  rw [hWr, key, s4, s2, s7]
+  rfl
+
+/-- **The glued host before the move with the face `012` as a dumbbell**, closed: the closed value of the glued host
+`01245` (guests `01234`, `01235` glued) is that of the dumbbell `V(g, e; i) · W(g, e; i)` of the face `012` between
+`star33DumbT` and the state `cut1RState0` of `01235`. -/
+theorem closedVal_star33BeforeWord_dumbbell (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2)
+    (hA : star33BeforeAdm r c₁) :
+    closedVal (star33BeforeWord r c₁) =
+      closedVal (star33DumbT r c₁ *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4})
+          (Vop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+              ((c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - c₁ {0, 1, 2}) / 2) *
+            Wop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+              ((c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - c₁ {0, 1, 2}) / 2)) *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) := by
+  rw [closedVal_star33BeforeWord_eq_S hr3 c₁ hc₁ hA, star33BeforeWordS_dumbbell hr3 c₁ hc₁ hA]
+
+end starDumbbell
+
+section dumbbellFree
+
+variable {k : Type*} [Field k]
+
+lemma cut1RState0_update234 (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (q : kˣ) (c : k) (x : ℕ) :
+    (cut1RState0 (Function.update J {2, 3, 4} x) I q c : Module.End k (ModelSpace k)) = cut1RState0 J I q c := by
+  unfold cut1RState0 cut1RStateBot
+  simp (disch := decide) only [Function.update_of_ne]
+
+lemma cut01DumbT_update234 (a q : kˣ) (c : k) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (JC : Finset (Fin 5) → ℕ)
+    (IC : Fin 5 → ℕ) (x y : ℕ) :
+    (cut01DumbT a q c (Function.update J {2, 3, 4} x) I (Function.update JC {2, 3, 4} y) IC :
+        Module.End k (ModelSpace k)) = cut01DumbT a q c J I JC IC := by
+  unfold cut01DumbT net15jCutTop01 net15jCutTop3Up host0E cut1RState0 cut1RStateBot
+  simp (disch := decide) only [Function.update_of_ne]
+
+/-- Changing the colour of the global face `012` changes the reversed local colouring only at the local face `234`,
+for a 4-simplex whose local face `234` (reversed `012`) is the global `012`. -/
+lemma revJ_locCol_update {v : Fin 5 → Fin 6} (hv : Function.Injective v)
+    (h : (({2, 3, 4} : Finset (Fin 5)).map Fin.revPerm.toEmbedding).image v = {0, 1, 2})
+    (c : Finset (Fin 6) → ℕ) (x : ℕ) :
+    revJ (locCol v (Function.update c {0, 1, 2} x)) = Function.update (revJ (locCol v c)) {2, 3, 4} x := by
+  funext F
+  simp only [revJ, locCol, Function.update_apply]
+  split_ifs with h1 h2 h2
+  · rfl
+  · exact absurd (Finset.map_injective _ (Finset.image_injective hv (h1.trans h.symm))) h2
+  · exact absurd (by rw [h2]; exact h) h1
+  · rfl
+
+/-- The tetrahedron colours do not see the colour of a face. -/
+lemma revI_locTet_update {v : Fin 5 → Fin 6} (hv : Function.Injective v) (c : Finset (Fin 6) → ℕ) (x : ℕ) :
+    revI (locTet v (Function.update c {0, 1, 2} x)) = revI (locTet v c) := by
+  funext m
+  simp only [revI, locTet]
+  rw [Function.update_of_ne]
+  intro h
+  have := congrArg Finset.card h
+  rw [Finset.card_image_of_injective _ hv, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ,
+    Fintype.card_fin] at this
+  simp at this
+
+/-- **The costate, the state and the position of the dumbbell do not read the face `012`**: they are unchanged when
+the colour `c₁ {0, 1, 2}` (the channel of the dumbbell) is changed. -/
+theorem star33Dumb_update (r : ℕ) (c₁ : Finset (Fin 6) → ℕ) (x : ℕ) :
+    star33DumbT r (Function.update c₁ {0, 1, 2} x) = star33DumbT r c₁ ∧
+    (cut1RState0 (revJ (locCol v01235 (Function.update c₁ {0, 1, 2} x)))
+        (revI (locTet v01235 (Function.update c₁ {0, 1, 2} x))) (qE (-(Real.pi / r)))
+        ((aHalf (-(Real.pi / r)) : ℂ))⁻¹ : Module.End ℂ (ModelSpace ℂ)) =
+      cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+        ((aHalf (-(Real.pi / r)) : ℂ))⁻¹ ∧
+    revJ (locCol v01245 (Function.update c₁ {0, 1, 2} x)) {0, 2, 4} = revJ (locCol v01245 c₁) {0, 2, 4} := by
+  rw [revJ_locCol_update (v := v01245) (by decide) (by decide),
+    revJ_locCol_update (v := v01235) (by decide) (by decide), revI_locTet_update (v := v01235) (by decide),
+    Function.update_of_ne (by decide), cut1RState0_update234]
+  refine ⟨?_, rfl, rfl⟩
+  unfold star33DumbT
+  rw [revJ_locCol_update (v := v01245) (by decide) (by decide),
+    revJ_locCol_update (v := v01234) (by decide) (by decide), revI_locTet_update (v := v01245) (by decide),
+    revI_locTet_update (v := v01234) (by decide), cut01DumbT_update234]
+
+end dumbbellFree
+
 
 end Lightlike.TV
