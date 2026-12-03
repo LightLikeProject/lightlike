@@ -156,8 +156,24 @@ The state sum is the sum, over the colourings of the faces not containing an edg
 of the star of the edge; a transposition of the two adjacent values of the edge keeps the outer weight, so ordering
 independence follows from the invariance of the local sums of the edge stars [99], also on a class of complexes closed
 under permutations of the vertices, such as those whose edge links are combinatorial 2-spheres, a class closed under every relabelling injective on the
-vertices [96] [99] [100]. Toward that invariance, a family of 15j networks glued along a tree, each opened at a slot
-of the next, gives slot words that are Temperley–Lieb words with continuous entries at the root of unity [101]. The
+vertices [96] [99] [100]. Toward that invariance, a family of 15j networks glued along a tree, each opened at a slot of
+the next, gives slot words that are Temperley–Lieb words with continuous entries at the root of unity [101]; the slotted
+15j word is also defined with any crossing coefficient at a given `q`, the mirror image at the coefficient `a⁻¹` being
+the network of a 4-simplex of the other orientation [102]. Its vertical reflection splits and opens at every slot from
+the lower to the upper legs, the direction in which a network glues into a slot with the same pairs of legs [103]; with
+channel dumbbells the reflection keeps the closed value [103]. The four kinds of nodes (plain or reflected, crossing
+coefficient `a` or `a⁻¹`) share one interface for opening and gluing at a slot [104]. With the dumbbells of a reversed
+colouring at `θ₀ = -π/r` a node is the Crane–Yetter vertex, complex conjugated for the mirror image [105]. On a tree the
+expansion of the glued word is one sum over the channel pairs of the glued slots of the slot coefficients times the node
+values [106]. The leg pairs of the slot of a 4-simplex at a tetrahedron are faces named by the tetrahedron alone,
+crossed for odd slot indices [107]; along a rooted tree of the star (as a shelling gives it) the nodes form a glued
+family that fits and is a tree [107]. Its node values on an assignment are the product over all 4-simplices of the
+closed nodes with fixed slot words [108]. An uncrossed node on the assignment of a colouring is the Crane–Yetter vertex
+of that colouring [108]. The slot coefficients are the weights of the tetrahedra, and the glued word of an edge star is
+one sum over the colours of its glued tetrahedra [108]. As a sum over all colours below the level, its coefficients are
+the weights `cyTetWeight` of the glued tetrahedra [109]. The dual graph of a triangulated 2-sphere (triangles adjacent
+through an edge) is connected [110]. Its rooted dual tree lifts to the rooted tree of the edge star that the glued
+family consumes [111]. A crossed node is a twist phase times the Crane–Yetter vertex of its colouring [112]. The
 invariance itself is not yet formalized. [TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
@@ -303,8 +319,37 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 100. Lightlike/TuraevViro/CraneYetterEdgeLink.lean - `TV.edgeLink`, `TV.EdgeLinkSpheres`, `TV.IsSphere2.map_emb`,
     `TV.IsSurfaceSphere.of_image_emb`, `TV.IsSphere2.image_of_injOn`, `TV.EdgeLinkSpheres.relabel`,
     `TV.craneYetter_relabel_of_edgeLinkSpheres`
-101. Lightlike/TuraevViro/CraneYetterGlueTree.lean - `TV.GlueTree`, `TV.glueD`, `TV.glueWord`, `TV.GlueFits`,
-    `TV.isTLWord_glueD`, `TV.entryCont_glueD`
+101. Lightlike/TuraevViro/CraneYetterGlueTree.lean - `TV.GlueTree`, `TV.GlueTree.glueD`, `TV.GlueTree.glueWord`,
+    `TV.GlueTree.Fits`, `TV.GlueTree.isTLWord_glueD`, `TV.GlueTree.entryCont_glueD`,
+    `TV.GlueTree.closedVal_glueSlot_root`, `TV.GlueTree.schurCoef_glueX`, `TV.GlueTree.treeExp`,
+    `TV.GlueTree.closedVal_glue_treeExp`
+102. Lightlike/TuraevViro/CraneYetterNet15jQ.lean - `TV.net15jDQ`, `TV.net15jD_eq_net15jDQ`, `TV.isTLWord_chainQ`,
+    `TV.entryCont_chainQ`, `TV.net15jDQ_split`, `TV.net15jOpenAtQ`, `TV.closedVal_net15jDQ_eq_mtr_openAtQ`
+103. Lightlike/TuraevViro/CraneYetterNet15jR.lean - `TV.net15jDR`, `TV.chainFitsR_reverse`, `TV.net15jDR_split`,
+    `TV.net15jOpenAtR`, `TV.closedVal_net15jDR_eq_mtr_openAtR`, `TV.closedVal_net15jDQ_chan_eq_R`
+104. Lightlike/TuraevViro/CraneYetterGlueNode.lean - `TV.NodeKind`, `TV.NodeKind.word`, `TV.NodeKind.openW`,
+    `TV.NodeKind.word_slot_glue_root`, `TV.NodeKind.mtr_Wop_openW_Vop`
+105. Lightlike/TuraevViro/CraneYetterNodeVertex.lean - `TV.net15jQ_eq_net15jDQ`, `TV.NodeKind.closedVal_word_colDumb`,
+    `TV.NodeKind.closedVal_word_colDumb_rev`, `TV.NodeKind.closedVal_word_colDumb_cyVertexAt`, `TV.slotCoef_root_tl`,
+    `TV.NodeKind.dumb_eq_colDumb`
+106. Lightlike/TuraevViro/CraneYetterGlueFlat.lean - `TV.asgn`, `TV.sum_asgn_union`, `TV.prod_sum_asgn`,
+    `TV.GlueTree.subE`, `TV.GlueTree.IsTreeAt`, `TV.GlueTree.nodesVal`, `TV.GlueTree.treeExp_eq_flat`,
+    `TV.GlueTree.sum_asgn_eq_sum_col`
+107. Lightlike/TuraevViro/CraneYetterStarTree.lean - `TV.slotTet`, `TV.tetFace`, `TV.tetFace_eq`, `TV.slotLow_vert`,
+    `TV.slotUp_vert`, `TV.StarTree`, `TV.StarTree.toGlue`, `TV.StarTree.toGlue_fits`, `TV.StarTree.toGlue_isTreeAt`,
+    `TV.StarTree.toGlue_closedVal_eq_flat`
+108. Lightlike/TuraevViro/CraneYetterStarProd.lean - `TV.StarTree.kid_parent`, `TV.StarTree.kid_eq_some`,
+    `TV.StarTree.vWords`, `TV.StarTree.vVal`, `TV.StarTree.nodesVal_root_eq_prod`, `TV.StarTree.legs_parent_eq`,
+    `TV.StarTree.gOf`, `TV.StarTree.vWords_gOf`, `TV.StarTree.vVal_gOf`, `TV.GlueTree.ecoef_pairOf_root`,
+    `TV.StarTree.ecoef_star`, `TV.StarTree.toGlue_closedVal_eq_colSum`, `TV.GlueTree.colSet_eq`, `TV.sum_asgn_widen`
+109. Lightlike/TuraevViro/CraneYetterStarSum.lean - `TV.starTet`, `TV.colE`, `TV.StarTree.tetOf_injOn`,
+    `TV.StarTree.cyTetWeight_slot`, `TV.StarTree.toGlue_closedVal_eq_rangeSum`
+110. Lightlike/TuraevViro/CraneYetterLinkTree.lean - `PR.DualAdj`, `PR.dual_conn_star`, `PR.IsSurfaceSphere.dualConn`,
+    `PR.dualRank`, `PR.dualParent`, `PR.dualParent_spec`, `PR.IsCotree`, `PR.cotree_cycle_zero`, `PR.cotree_connected`
+111. Lightlike/TuraevViro/CraneYetterEdgeStarTree.lean - `TV.upLink`, `TV.downLink`, `TV.card_upLink_inter`,
+    `TV.edgeStarTree`, `TV.edgeStar_pm`
+112. Lightlike/TuraevViro/CraneYetterCrossRemove.lean - `TemperleyLieb.bundleX_mul_inv`, `TV.closedVal_slot_braid_W_inv`,
+    `TV.NodeKind.word_slot_unbraid`, `TV.StarTree.legs_parent_swap`, `TV.StarTree.vVal_gOf_crossed`
 
 ## References
 
