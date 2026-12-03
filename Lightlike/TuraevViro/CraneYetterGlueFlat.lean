@@ -289,6 +289,19 @@ lemma nodesVal_congr (θ₀ : ℝ) : ∀ d n Z (g g' : Fin N × Fin 5 → ℕ ×
         refine ih c _ g g' fun x hx => h x (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨m, hm, ?_⟩))
         rw [G.child_of_kid hk]; exact hx
 
+/-- The node values depend on the words `Z` only off the glued slots. -/
+lemma nodesVal_congrZ (θ₀ : ℝ) (d : ℕ) (n : Fin N) {Z Z' : Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hZ : ∀ m, m ∉ G.kidSet n → Z m = Z' m) (g : Fin N × Fin 5 → ℕ × ℕ) :
+    G.nodesVal θ₀ d n Z g = G.nodesVal θ₀ d n Z' g := by
+  have e : ∀ W : Fin 5 → Module.End ℂ (ModelSpace ℂ),
+      (fun m => if m ∈ G.kidSet n then W m else Z m) = (fun m => if m ∈ G.kidSet n then W m else Z' m) := by
+    intro W; funext m; split_ifs with hm
+    · rfl
+    · exact hZ m hm
+  cases d with
+  | zero => simp only [nodesVal]; rw [e]
+  | succ d => simp only [nodesVal]; rw [e]
+
 /-- The slot factor of the expansion is the slot coefficient times the expansion of the glued network. -/
 lemma treeExp_slot (θ₀ : ℝ) (r d : ℕ) (n : Fin N) (m : Fin 5) (c : Fin N) (m' : Fin 5) (xl xu : Bool) (i j : ℕ)
     (hk : G.kid n m = some (c, m', xl, xu)) :
