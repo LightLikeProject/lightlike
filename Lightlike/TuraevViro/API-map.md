@@ -147,12 +147,13 @@ is 2⁻²⁷ · 2²⁸ (1 - i) = 2 - 2i, the closed form N^{χ/2} κ^{σ} of Cra
 the opposite orientation gives 2 + 2i [94]. The signature of the orientation is computed outside Lean, and other
 levels are not evaluated.
 
-The state sum of a relabelled complex is a sum over the colourings of the original one, and an order-preserving
-relabelling keeps it [95]. Ordering independence for a fixed geometric orientation, on complexes in which every
-tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96]. For that case the
-tetrahedra through the edge of the two values change basis; when the matrices of the two 4-simplices through each such
-tetrahedron are orthogonal, the change does not alter the sum [97]. The local identity of the vertex under the
-transposition is not yet formalized. [TODO]
+The state sum of a relabelled complex is a sum over the colourings of the original one, and a relabelling that
+preserves the order on every 4-simplex keeps it [95]. Ordering independence for a fixed geometric orientation, on
+complexes in which every tetrahedron lies in exactly two 4-simplices, follows from the case of two adjacent values [96];
+two adjacent values that share no 4-simplex keep the sum [96]. When the tetrahedra through an edge change basis and the
+matrices of the two 4-simplices through each such tetrahedron are orthogonal, the change does not alter the sum [97].
+The invariance of the sum over the star of an edge under the transposition of its two values is not yet formalized.
+[TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
 colours F of the blocks b, c with both new triads within the level of the F-move coefficient
@@ -284,9 +285,9 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 94. Lightlike/TuraevViro/CraneYetterCP2Sum.lean - `TV.craneYetter_three_cp2_eq_sum`, `TV.weight_extCol_gauge`,
     `TV.sum_weight_cp2`, `TV.craneYetter_three_cp2`, `TV.craneYetter_three_cp2_neg`
 95. Lightlike/TuraevViro/CraneYetterRelabel.lean - `TV.pushCol`, `TV.craneYetter_relabel_eq_sum`,
-    `TV.craneYetter_relabel_of_strictMonoOn`
+    `TV.craneYetter_relabel_of_strictMonoOn`, `TV.craneYetter_relabel_of_strictMonoOn_simps`
 96. Lightlike/TuraevViro/CraneYetterOrder.lean - `TV.SwapInvariance`, `TV.craneYetter_relabel_perm`,
-    `TV.craneYetter_relabel_of_swaps`
+    `TV.craneYetter_relabel_of_swaps`, `TV.craneYetter_swap_of_not_edge`
 97. Lightlike/TuraevViro/RecoupleSum.lean - `TV.recoupled`, `TV.sum_recoupled`
 98. Lightlike/TuraevViro/NetFMove.lean - `TV.closedVal_slot_fmove`, `TV.Fcoef`, `TV.klCoef_root_Fcoef`,
     `TV.closedVal_UL_complete_root`, `TV.closedVal_VW_UL_root`, `TV.closedVal_VW_UL_root_out`, `TV.UL_expand_UR`
