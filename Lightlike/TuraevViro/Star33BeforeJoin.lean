@@ -34,6 +34,12 @@ First reductions for joining the two guests of the stand-in word `star33BeforeWo
   (`reflect_sh_Wop'`) under the rainbow of the slot turned into `V(124, I0; i)` on the second lower leg
   (`nestCap_Wop_eq_nestCap_Vop`, `slot0_mirror_vertex`), then carried down past the base onto the output `234` of the
   other (`cut01_dumbbell`); the slot projectors on `234` are absorbed by the vertex (`sh_Vop_mul_Qab`).
+* **The face sum over `012`**: the costate and the state of the dumbbell are words with continuous entries in the angle
+  (`isTLWord_cut01DumbT`, `entryCont_cut01DumbT`, `isTLWord_cut1RState0`, `entryCont_cut1RState0`), so the fusion at the
+  root (`closedVal_mid_band_Qab_root`) fuses the bundle `(g, e)`: `closedVal_star33Dumb_Qab` (channels `i`, weights
+  `κ_i⁻¹`); each channel is the glued host recoloured at `012` (`closedVal_star33Dumb_term`), giving the face sum
+  `closedVal_star33Before_face_sum_kap` and, with `κ_i⁻¹ = Δ_f / θ(g, e, f)`, `closedVal_star33Before_face_sum`, under
+  the admissibility of every recoloured host.
 -/
 
 open Lightlike.TemperleyLieb
@@ -1198,6 +1204,434 @@ theorem star33Dumb_update (r : ℕ) (c₁ : Finset (Fin 6) → ℕ) (x : ℕ) :
     revI_locTet_update (v := v01234) (by decide), cut01DumbT_update234]
 
 end dumbbellFree
+
+
+section dumbCont
+
+variable (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The state `cut1RState0` is a word from `w` strands to `024 + 124 + I0 + 034 + 023 + w`. -/
+theorem isTLWord_cut1RState0 {k : Type*} [Field k] (q : kˣ) (x : k) (hT : Net15jAdmissible J I) (w : ℕ) :
+    IsTLWord q w (J {0, 2, 4} + J {1, 2, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}) + w)
+      (cut1RState0 J I q x : Module.End k (ModelSpace k)) := by
+  obtain ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10⟩ := hT
+  obtain ⟨_, _, _⟩ := t1.arms; obtain ⟨_, _, _⟩ := t2.arms; obtain ⟨_, _, _⟩ := t3.arms
+  obtain ⟨_, _, _⟩ := t4.arms; obtain ⟨_, _, _⟩ := t6.arms; obtain ⟨_, _, _⟩ := t7.arms
+  obtain ⟨_, _, _⟩ := t10.arms
+  clear t1 t2 t3 t4 t5 t6 t7 t8 t9 t10
+  set h := J {0, 2, 4}; set A := J {0, 1, 2}; set B := J {0, 1, 3}; set c := J {0, 1, 4}; set D := J {0, 3, 4}
+  set E := J {1, 2, 3}; set F := J {1, 3, 4}; set G := J {0, 2, 3}; set i := J {1, 2, 4}
+  set I0 := I 0; set I2 := I 2; set I3 := I 3; set I4 := I 4
+  unfold cut1RState0 cut1RStateBot
+  dsimp only
+  have g1 := (isTLWord_nestCup q (l := 0) (m := w) (by omega) A).cast_counts rfl (show _ = 2 * A + w by omega)
+  have g2 := (isTLWord_nestCup q (l := 2 * A) (m := 2 * A + w) (by omega) G).cast_counts rfl
+    (show _ = 2 * A + 2 * G + w by omega)
+  have g3 := (isTLWord_nestCup q (l := A) (m := 2 * A + 2 * G + w) (by omega) B).cast_counts rfl
+    (show _ = 2 * A + 2 * B + 2 * G + w by omega)
+  have g4 := (isTLWord_nestCup q (l := A + B) (m := 2 * A + 2 * B + 2 * G + w) (by omega) D).cast_counts rfl
+    (show _ = 2 * A + 2 * B + 2 * D + 2 * G + w by omega)
+  have g5 := (isTLWord_sh_Wop q (p := A + 2 * B + 2 * D) (x := A) (y := G) (f := (A + G - I4) / 2)
+    (m := A + 2 * B + 2 * D + G + I4 + w) (by omega) (by omega) (by omega)).cast_counts
+    (show _ = 2 * A + 2 * B + 2 * D + 2 * G + w by omega) rfl
+  have g6 := (isTLWord_sh_Wop q (p := A) (x := B) (y := D) (f := (B + D - I2) / 2)
+    (m := A + B + D + G + I2 + I4 + w) (by omega) (by omega) (by omega)).cast_counts
+    (show _ = A + 2 * B + 2 * D + G + I4 + w by omega) rfl
+  have g7 := (isTLWord_sh_Vop q (p := A + I2 + D + B) (x := B) (y := E) (f := (B + E - I4) / 2)
+    (m := A + B + D + G + I2 + I4 + w) (by omega) (by omega) (by omega)).cast_counts rfl
+    (show _ = A + 2 * B + D + E + G + I2 + w by omega)
+  have g8 := (isTLWord_sh_Vop q (p := A) (x := c) (y := F) (f := (c + F - I2) / 2)
+    (m := A + 2 * B + D + E + G + I2 + w) (by omega) (by omega) (by omega)).cast_counts rfl
+    (show _ = A + 2 * B + D + E + F + G + c + w by omega)
+  have g9 := (isTLWord_nestCap q (l := A + c + F + D) (m := A + D + E + F + G + c + w) (by omega) B).cast_counts
+    (show _ = A + 2 * B + D + E + F + G + c + w by omega) rfl
+  have g10 := isTLWord_bundleX_coef q x (s := A + c + F) (m' := D) (n' := E) (m := A + D + E + F + G + c + w)
+    (by omega)
+  have g11 := isTLWord_bundleX_coef q x (s := A + c) (m' := F) (n' := E) (m := A + D + E + F + G + c + w)
+    (by omega)
+  have g12 := (isTLWord_nestCup q (l := 0) (m := A + D + E + F + G + c + w) (by omega) h).cast_counts rfl
+    (show _ = A + D + E + F + G + c + 2 * h + w by omega)
+  have g13 := (isTLWord_sh_Wop q (p := 2 * h + A + c) (x := E) (y := F) (f := (E + F - I0) / 2)
+    (m := A + D + G + c + 2 * h + I0 + w) (by omega) (by omega) (by omega)).cast_counts
+    (show _ = A + D + E + F + G + c + 2 * h + w by omega) rfl
+  have g14 := (isTLWord_sh_Wop q (p := h) (x := h) (y := A) (f := (h + A - I3) / 2)
+    (m := D + G + c + h + I0 + I3 + w) (by omega) (by omega) (by omega)).cast_counts
+    (show _ = A + D + G + c + 2 * h + I0 + w by omega) rfl
+  have g15 := (isTLWord_sh_Vop q (p := h) (x := i) (y := c) (f := (i + c - I3) / 2)
+    (m := D + G + c + h + I0 + I3 + w) (by omega) (by omega) (by omega)).cast_counts rfl
+    (show _ = D + G + 2 * c + h + i + I0 + w by omega)
+  have g16 := (isTLWord_nestCap q (l := h + i) (m := h + i + I0 + (D + G) + w) (by omega) c).cast_counts
+    (show _ = D + G + 2 * c + h + i + I0 + w by omega) rfl
+  exact (((((((((((((((g16.mul g15).mul g14).mul g13).mul g12).mul g11).mul g10).mul g9).mul g8).mul g7).mul
+    g6).mul g5).mul g4).mul g3).mul g2).mul g1)
+
+/-- **Continuity in the angle of the state `cut1RState0`**, for a family of crossing coefficients whose bundle
+crossings have continuous entries. -/
+theorem entryCont_cut1RState0 {N : ℕ} (θ₀ : ℝ) (cf : ℝ → ℂ)
+    (hX : ∀ s m n M, s + m + n ≤ M → EntryCont M M (fun θ => bundleX (cf θ) (modelE (qE θ)) s m n) θ₀)
+    (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (hJ : ∀ s, J s ≤ N) (hI : ∀ m, I m ≤ N)
+    (hT : Net15jAdmissible J I) (w : ℕ) :
+    EntryCont w (J {0, 2, 4} + J {1, 2, 4} + I 0 + (J {0, 3, 4} + J {0, 2, 3}) + w)
+      (fun θ => (cut1RState0 J I (qE θ) (cf θ) : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  obtain ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10⟩ := hT
+  obtain ⟨_, _, _⟩ := t1.arms; obtain ⟨_, _, _⟩ := t2.arms; obtain ⟨_, _, _⟩ := t3.arms
+  obtain ⟨_, _, _⟩ := t4.arms; obtain ⟨_, _, _⟩ := t6.arms; obtain ⟨_, _, _⟩ := t7.arms
+  obtain ⟨_, _, _⟩ := t10.arms
+  clear t1 t2 t3 t4 t5 t6 t7 t8 t9 t10
+  have hh := hJ {0, 2, 4}; have hA := hJ {0, 1, 2}; have hB := hJ {0, 1, 3}; have hc := hJ {0, 1, 4}
+  have hD := hJ {0, 3, 4}; have hE := hJ {1, 2, 3}; have hF := hJ {1, 3, 4}; have hG := hJ {0, 2, 3}
+  have hi := hJ {1, 2, 4}
+  have hI0 := hI 0; have hI2 := hI 2; have hI3 := hI 3; have hI4 := hI 4
+  set h := J {0, 2, 4}; set A := J {0, 1, 2}; set B := J {0, 1, 3}; set c := J {0, 1, 4}; set D := J {0, 3, 4}
+  set E := J {1, 2, 3}; set F := J {1, 3, 4}; set G := J {0, 2, 3}; set i := J {1, 2, 4}
+  set I0 := I 0; set I2 := I 2; set I3 := I 3; set I4 := I 4
+  have g1 := (entryCont_nestCup (l := 0) (c := w) (by omega) θ₀ A).cast_counts rfl (show _ = 2 * A + w by omega)
+  have g2 := (entryCont_nestCup (l := 2 * A) (c := 2 * A + w) (by omega) θ₀ G).cast_counts rfl
+    (show _ = 2 * A + 2 * G + w by omega)
+  have g3 := (entryCont_nestCup (l := A) (c := 2 * A + 2 * G + w) (by omega) θ₀ B).cast_counts rfl
+    (show _ = 2 * A + 2 * B + 2 * G + w by omega)
+  have g4 := (entryCont_nestCup (l := A + B) (c := 2 * A + 2 * B + 2 * G + w) (by omega) θ₀ D).cast_counts rfl
+    (show _ = 2 * A + 2 * B + 2 * D + 2 * G + w by omega)
+  have g5 := (entryCont_sh_Wop (p := A + 2 * B + 2 * D) (x := A) (y := G) (f := (A + G - I4) / 2)
+    (m := A + 2 * B + 2 * D + G + I4 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts (show _ = 2 * A + 2 * B + 2 * D + 2 * G + w by omega) rfl
+  have g6 := (entryCont_sh_Wop (p := A) (x := B) (y := D) (f := (B + D - I2) / 2)
+    (m := A + B + D + G + I2 + I4 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts (show _ = A + 2 * B + 2 * D + G + I4 + w by omega) rfl
+  have g7 := (entryCont_sh_Vop (p := A + I2 + D + B) (x := B) (y := E) (f := (B + E - I4) / 2)
+    (m := A + B + D + G + I2 + I4 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts rfl (show _ = A + 2 * B + D + E + G + I2 + w by omega)
+  have g8 := (entryCont_sh_Vop (p := A) (x := c) (y := F) (f := (c + F - I2) / 2)
+    (m := A + 2 * B + D + E + G + I2 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts rfl (show _ = A + 2 * B + D + E + F + G + c + w by omega)
+  have g9 := (entryCont_nestCap' (l := A + c + F + D) (m := A + D + E + F + G + c + w) (by omega) θ₀ B).cast_counts
+    (show _ = A + 2 * B + D + E + F + G + c + w by omega) rfl
+  have g10 := hX (A + c + F) D E (A + D + E + F + G + c + w) (by omega)
+  have g11 := hX (A + c) F E (A + D + E + F + G + c + w) (by omega)
+  have g12 := (entryCont_nestCup (l := 0) (c := A + D + E + F + G + c + w) (by omega) θ₀ h).cast_counts rfl
+    (show _ = A + D + E + F + G + c + 2 * h + w by omega)
+  have g13 := (entryCont_sh_Wop (p := 2 * h + A + c) (x := E) (y := F) (f := (E + F - I0) / 2)
+    (m := A + D + G + c + 2 * h + I0 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts (show _ = A + D + E + F + G + c + 2 * h + w by omega) rfl
+  have g14 := (entryCont_sh_Wop (p := h) (x := h) (y := A) (f := (h + A - I3) / 2)
+    (m := D + G + c + h + I0 + I3 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts (show _ = A + D + G + c + 2 * h + I0 + w by omega) rfl
+  have g15 := (entryCont_sh_Vop (p := h) (x := i) (y := c) (f := (i + c - I3) / 2)
+    (m := D + G + c + h + I0 + I3 + w) θ₀ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    hd).cast_counts rfl (show _ = D + G + 2 * c + h + i + I0 + w by omega)
+  have g16 := (entryCont_nestCap' (l := h + i) (m := h + i + I0 + (D + G) + w) (by omega) θ₀ c).cast_counts
+    (show _ = D + G + 2 * c + h + i + I0 + w by omega) rfl
+  refine (((((((((((((((g16.mul g15).mul g14).mul g13).mul g12).mul g11).mul g10).mul g9).mul g8).mul g7).mul
+    g6).mul g5).mul g4).mul g3).mul g2).mul g1).congr (fun θ => ?_)
+  simp only [cut1RState0, cut1RStateBot, mul_assoc]
+  rfl
+
+lemma isTLWord_Qab_le {k : Type*} [Field k] (q : kˣ) {x y m : ℕ} (h : x + y ≤ m) :
+    IsTLWord q m m (Qab q x y : Module.End k (ModelSpace k)) := by
+  unfold Qab; exact (isTLWord_jwAt _ (by omega)).mul (isTLWord_jwAt _ (by omega))
+
+lemma entryCont_sh_Qab (θ₀ : ℝ) {u x y m : ℕ} (h : u + x + y ≤ m) (hdx : ∀ j, j < x → chebD (loopVal (qE θ₀)) j ≠ 0)
+    (hdy : ∀ j, j < y → chebD (loopVal (qE θ₀)) j ≠ 0) :
+    EntryCont m m (fun θ => sh u (Qab (qE θ) x y : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  refine ((entryCont_jwAt (n := m) (s := u) θ₀ x (by omega) hdx).mul
+    (entryCont_jwAt (n := m) (s := x + u) θ₀ y (by omega) hdy)).congr (fun θ => ?_)
+  unfold Qab; rw [sh_mul, sh_jwAt, sh_jwAt, zero_add]
+
+lemma isTLWord_host0E {k : Type*} [Field k] (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (w : ℕ) :
+    IsTLWord (a ^ 2) w (I 3 + J {0, 1, 4} + J {1, 2, 4} + w) (host0E a J I : Module.End k (ModelSpace k)) := by
+  obtain ⟨_, _, _⟩ := h3.arms
+  have g1 := (isTLWord_nestCup (a ^ 2) (l := 0) (m := w) (by omega) (J {1, 2, 4})).cast_counts rfl
+    (show _ = 2 * J {1, 2, 4} + w by omega)
+  have g2 := (isTLWord_nestCup (a ^ 2) (l := J {1, 2, 4}) (m := 2 * J {1, 2, 4} + w) (by omega)
+    (J {0, 1, 4})).cast_counts rfl (show _ = 2 * J {1, 2, 4} + 2 * J {0, 1, 4} + w by omega)
+  have g3 := (isTLWord_sh_Wop (a ^ 2) (p := 0) (x := J {1, 2, 4}) (y := J {0, 1, 4})
+    (f := (J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) (m := I 3 + J {0, 1, 4} + J {1, 2, 4} + w) (by omega) (by omega)
+    (by omega)).cast_counts (show _ = 2 * J {1, 2, 4} + 2 * J {0, 1, 4} + w by omega) rfl
+  rw [sh_zero_left] at g3
+  exact (g3.mul g2).mul g1
+
+lemma entryCont_host0E (θ₀ : ℝ) {N : ℕ} (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0)
+    (hJ : ∀ s, J s ≤ N) (hI : ∀ m, I m ≤ N) (w : ℕ) :
+    EntryCont w (I 3 + J {0, 1, 4} + J {1, 2, 4} + w)
+      (fun θ => (host0E (aHalf θ) J I : Module.End ℂ (ModelSpace ℂ))) θ₀ := by
+  obtain ⟨_, _, _⟩ := h3.arms
+  have := hJ {1, 2, 4}; have := hJ {0, 1, 4}; have := hI 3
+  have g1 := (entryCont_nestCup (l := 0) (c := w) (by omega) θ₀ (J {1, 2, 4})).cast_counts rfl
+    (show _ = 2 * J {1, 2, 4} + w by omega)
+  have g2 := (entryCont_nestCup (l := J {1, 2, 4}) (c := 2 * J {1, 2, 4} + w) (by omega) θ₀
+    (J {0, 1, 4})).cast_counts rfl (show _ = 2 * J {1, 2, 4} + 2 * J {0, 1, 4} + w by omega)
+  have g3 := (entryCont_sh_Wop (p := 0) (x := J {1, 2, 4}) (y := J {0, 1, 4})
+    (f := (J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) (m := I 3 + J {0, 1, 4} + J {1, 2, 4} + w) θ₀ (by omega)
+    (by omega) (by omega) (by omega) (by omega) (by omega) hd).cast_counts
+    (show _ = 2 * J {1, 2, 4} + 2 * J {0, 1, 4} + w by omega) rfl
+  refine ((g3.mul g2).mul g1).congr (fun θ => ?_)
+  simp only [host0E, aHalf_sq, sh_zero_left]
+
+/-- The costate `cut01DumbT` is a word from `024 + (g + e) + 034 + 023` strands to none. -/
+theorem isTLWord_cut01DumbT (θ : ℝ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (JC : Finset (Fin 5) → ℕ)
+    (IC : Fin 5 → ℕ) (hT : Net15jAdmissible J I) (hTC : Net15jAdmissible JC IC)
+    (e₁ : JC {0, 2, 4} = J {1, 2, 4}) (e₃ : JC {0, 2, 3} = J {1, 2, 3}) (e₄ : JC {0, 3, 4} = J {1, 3, 4}) :
+    IsTLWord (qE θ) (J {0, 2, 4} + (JC {1, 2, 4} + IC 0) + (J {0, 3, 4} + J {0, 2, 3})) 0
+      (cut01DumbT (aHalf θ) (qE θ) (aHalf θ : ℂ) J I JC IC) := by
+  have h3 := hT.2.2.2.2.2.2.2.2.2
+  set P0 := J {0, 2, 4} + I 3 + J {0, 1, 4}
+  set U := J {1, 2, 3} + J {1, 3, 4}
+  set t := J {0, 3, 4} + J {0, 2, 3}
+  set hh := J {1, 2, 4}
+  set g := JC {1, 2, 4}
+  set e := IC 0
+  have hS := isTLWord_cut1RState0 JC IC (qE θ) (aHalf θ : ℂ) hTC 0
+  rw [e₁, e₃, e₄] at hS
+  have hR := (hS.cast_counts rfl (add_zero _)).reflect
+  rw [reflectOp_zero, mul_one] at hR
+  have x1 := isTLWord_jwAt (qE θ) (s := 0) (n := hh) (m := hh + g + e) (by omega)
+  have x2 := (hR.widen (hh + g + e)).cast_counts (zero_add _)
+    (show _ = J {1, 3, 4} + J {1, 2, 3} + 2 * (e + g + hh) by omega)
+  have x3 := isTLWord_nestCap (qE θ) (l := J {1, 3, 4} + J {1, 2, 3}) (m := J {1, 3, 4} + J {1, 2, 3}) le_rfl
+    (e + g + hh)
+  have x4 := isTLWord_Qab_le (k := ℂ) (qE θ) (x := J {1, 2, 3}) (y := J {1, 3, 4}) (m := J {1, 3, 4} + J {1, 2, 3})
+    (by omega)
+  have hX := (((x4.mul x3).mul x2).mul x1).widen t
+  have hA := ((isTLWord_Qab_le (k := ℂ) (qE θ) (x := J {0, 3, 4}) (y := J {0, 2, 3}) (m := t) le_rfl).sh U).widen 0
+  have f3 := (((hA.cast_counts (show t + U + 0 = J {1, 3, 4} + J {1, 2, 3} + t by omega)
+    (show t + U + 0 = J {1, 3, 4} + J {1, 2, 3} + t by omega)).mul hX).sh P0).cast_counts
+    (show _ = P0 + hh + (g + e) + t by omega)
+    (show _ = J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} + J {0, 3, 4} + J {0, 2, 3} by omega)
+  have f4 := isTLWord_net15jCutTop01 (k := ℂ) (aHalf θ) J I hT
+  rw [aHalf_sq] at f4
+  have f2 := ((isTLWord_host0E (k := ℂ) (aHalf θ) J I h3 (g + e + t)).sh (J {0, 2, 4})).cast_counts
+    (show _ = J {0, 2, 4} + (g + e) + t by omega) (show _ = P0 + hh + (g + e) + t by omega)
+  rw [aHalf_sq] at f2
+  have f1 := isTLWord_jwAt (qE θ) (s := 0) (n := J {0, 2, 4}) (m := J {0, 2, 4} + (g + e) + t) (by omega)
+  have := (((f4.mul f3).mul f2).mul f1)
+  unfold cut01DumbT
+  simpa only [mul_assoc] using this
+
+/-- The bundle crossings with the coefficient `a = aHalf θ` have continuous entries. -/
+lemma entryCont_bundleX_aHalf (θ₀ : ℝ) (s m n M : ℕ) (h : s + m + n ≤ M) :
+    EntryCont M M (fun θ => (bundleX ((aHalf θ : ℂˣ) : ℂ) (modelE (qE θ)) s m n : Module.End ℂ (ModelSpace ℂ))) θ₀ :=
+  (entryCont_bundleX θ₀ s m n h).congr (fun θ => by
+    have : (eA (aHalf θ) : ℕ → Module.End ℂ (ModelSpace ℂ)) = modelE (qE θ) := by
+      funext j; simp only [eA, aHalf_sq]
+    rw [this])
+
+/-- **Continuity in the angle of the costate `cut01DumbT`**, on every window. -/
+theorem entryCont_cut01DumbT (θ₀ : ℝ) {N : ℕ} (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ) (JC : Finset (Fin 5) → ℕ)
+    (IC : Fin 5 → ℕ) (hT : Net15jAdmissible J I) (hTC : Net15jAdmissible JC IC)
+    (e₁ : JC {0, 2, 4} = J {1, 2, 4}) (e₃ : JC {0, 2, 3} = J {1, 2, 3}) (e₄ : JC {0, 3, 4} = J {1, 3, 4})
+    (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (hJ : ∀ s, J s ≤ N) (hI : ∀ m, I m ≤ N)
+    (hJC : ∀ s, JC s ≤ N) (hIC : ∀ m, IC m ≤ N) (w : ℕ) :
+    EntryCont (J {0, 2, 4} + (JC {1, 2, 4} + IC 0) + (J {0, 3, 4} + J {0, 2, 3}) + w) w
+      (fun θ => cut01DumbT (aHalf θ) (qE θ) (aHalf θ : ℂ) J I JC IC) θ₀ := by
+  have h3 := hT.2.2.2.2.2.2.2.2.2
+  have b1 := hJ {0, 2, 4}; have b2 := hJ {1, 2, 4}; have b3 := hJ {1, 2, 3}; have b4 := hJ {1, 3, 4}
+  have b5 := hJ {0, 3, 4}; have b6 := hJ {0, 2, 3}
+  set P0 := J {0, 2, 4} + I 3 + J {0, 1, 4}
+  set U := J {1, 2, 3} + J {1, 3, 4}
+  set t := J {0, 3, 4} + J {0, 2, 3}
+  set hh := J {1, 2, 4}
+  set g := JC {1, 2, 4}
+  set e := IC 0
+  set M := J {1, 3, 4} + J {1, 2, 3}
+  have x1 := entryCont_jwAt (n := hh + g + e + (t + w)) (s := 0) θ₀ hh (by omega) (fun j hj => hd j (by omega))
+  have x2 := (entryCont_reflectOp _ (hh + g + e + (t + w)) θ₀).mul
+    (entryCont_cut1RState0 JC IC θ₀ (fun θ => ((aHalf θ : ℂˣ) : ℂ)) (entryCont_bundleX_aHalf θ₀) hd hJC hIC hTC
+      (hh + g + e + (t + w)))
+  rw [e₁, e₃, e₄] at x2
+  have x3 := entryCont_nestCap' (l := M) (m := M + (t + w)) (by omega) θ₀ (e + g + hh)
+  have x4 := entryCont_sh_Qab θ₀ (u := 0) (x := J {1, 2, 3}) (y := J {1, 3, 4}) (m := M + (t + w)) (by omega)
+    (fun j hj => hd j (by omega)) (fun j hj => hd j (by omega))
+  have hX := (((x4.mul x3).cast_counts (show _ = hh + g + e + M + hh + g + e + (t + w) by omega) rfl).mul
+    (x2.cast_counts rfl (show _ = hh + g + e + M + hh + g + e + (t + w) by omega))).mul x1
+  have hA := entryCont_sh_Qab θ₀ (u := U) (x := J {0, 3, 4}) (y := J {0, 2, 3}) (m := U + t + w) (by omega)
+    (fun j hj => hd j (by omega)) (fun j hj => hd j (by omega))
+  have f3 := ((hA.mul (hX.cast_counts rfl (show _ = U + t + w by omega))).sh P0).cast_counts
+    (show _ = P0 + hh + (g + e) + t + w by omega)
+    (show _ = J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} + J {0, 3, 4} + J {0, 2, 3} + w by omega)
+  have f4 := entryCont_net15jCutTop01 J I θ₀ hd hJ hI hT w
+  have f2 := ((entryCont_host0E θ₀ J I h3 hd hJ hI (g + e + t + w)).sh (J {0, 2, 4})).cast_counts
+    (show _ = J {0, 2, 4} + (g + e) + t + w by omega) (show _ = P0 + hh + (g + e) + t + w by omega)
+  have f1 := entryCont_jwAt (n := J {0, 2, 4} + (g + e) + t + w) (s := 0) θ₀ (J {0, 2, 4}) (by omega)
+    (fun j hj => hd j (by omega))
+  refine (((f4.mul f3).mul f2).mul f1).congr (fun θ => ?_)
+  simp only [cut01DumbT, sh_zero_left, mul_assoc]
+  rfl
+
+end dumbCont
+
+section starSum
+
+variable {r : ℕ}
+
+/-- **The fusion of the bundle `(g, e)` in the glued host before the move**, in the channels `i` of the dumbbell:
+`⟨T · sh_024 Q(g, e) · B⟩ = Σ_i κ_i⁻¹ ⟨T · sh_024 (V_i W_i) · B⟩` with `T = star33DumbT`, `B` the state `cut1RState0`
+of `01235`, `g = c₁ {0, 2, 3}`, `e = c₁ {0, 1, 2, 3}`, over the channels with `g + e - i ≤ r - 2`. -/
+theorem closedVal_star33Dumb_Qab (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2)
+    (hA : star33BeforeAdm r c₁) (hg : 1 ≤ c₁ {0, 2, 3}) (he : 1 ≤ c₁ {0, 1, 2, 3}) :
+    closedVal (star33DumbT r c₁ *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4}) (Qab (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})) *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) =
+      ∑ i ∈ (Finset.range (min (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) + 1)).filter
+          (fun i => c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - i ≤ r - 2),
+        (kapRec (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) i)⁻¹ *
+          closedVal (star33DumbT r c₁ *
+            sh (revJ (locCol v01245 c₁) {0, 2, 4})
+              (Vop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) i *
+                Wop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) i) *
+            cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+              ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) := by
+  obtain ⟨oA, oB, oC, ⟨z0, hz0⟩, ⟨y0, hy0⟩⟩ := hA
+  have hz0' : z0 ≤ r - 2 := by have := hz0.1; unfold qAdm Lightlike.Pentagon.Tri at this; omega
+  have hy0' : y0 ≤ r - 2 := by have := hy0.1; unfold qAdm Lightlike.Pentagon.Tri at this; omega
+  have hNA : Net15jQAdm r (locCol v01245 c₁) (locTet v01245 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_A_colB]; exact (star33B_adm_A c₁ z0 y0).2 ⟨oA, hz0, hy0⟩
+  have hNB : Net15jQAdm r (locCol v01235 c₁) (locTet v01235 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_B_colB]; exact (star33B_adm_B c₁ z0).2 ⟨oB, hz0⟩
+  have hNC : Net15jQAdm r (locCol v01234 c₁) (locTet v01234 (star33ColB c₁ z0 y0)) := by
+    rw [locTet_C_colB]; exact (star33B_adm_C c₁ y0).2 ⟨oC, hy0⟩
+  have hIA : revI (locTet v01245 (star33ColB c₁ z0 y0)) =
+      Function.update (Function.update (revI (locTet v01245 c₁)) 0 y0) 1 z0 := by
+    rw [locTet_A_colB, revI_update_three, revI_update_four]
+  have hIB : revI (locTet v01235 (star33ColB c₁ z0 y0)) = Function.update (revI (locTet v01235 c₁)) 1 z0 := by
+    rw [locTet_B_colB, revI_update_three]
+  have hIC : revI (locTet v01234 (star33ColB c₁ z0 y0)) = Function.update (revI (locTet v01234 c₁)) 1 y0 := by
+    rw [locTet_C_colB, revI_update_three]
+  have hTA := net15jAdmissible_of_qAdm (net15jQAdm_rev hNA)
+  have hTB := net15jAdmissible_of_qAdm (net15jQAdm_rev hNB)
+  have hTC := net15jAdmissible_of_qAdm (net15jQAdm_rev hNC)
+  rw [hIA] at hTA
+  rw [hIB] at hTB
+  rw [hIC] at hTC
+  have hd : ∀ j, j < r - 1 → chebD (loopVal (qE (-(Real.pi / r)))) j ≠ 0 := fun j hj =>
+    IsRootAngle.chebD_ne (r := r) (θ₀ := -(Real.pi / r)) (Or.inr rfl) (by omega) (by omega)
+  have hJ : ∀ v : Fin 5 → Fin 6, ∀ s, revJ (locCol v c₁) s ≤ r - 1 := fun v s => le_trans (hc₁ _) (by omega)
+  have hIv : ∀ v : Fin 5 → Fin 6, ∀ m, revI (locTet v c₁) m ≤ r - 1 := fun v m => le_trans (hc₁ _) (by omega)
+  have hIA' : ∀ m, Function.update (Function.update (revI (locTet v01245 c₁)) 0 y0) 1 z0 m ≤ r - 1 := by
+    intro m; simp only [Function.update_apply]; split_ifs
+    · omega
+    · omega
+    · exact hIv _ m
+  have hIB' : ∀ m, Function.update (revI (locTet v01235 c₁)) 1 z0 m ≤ r - 1 := by
+    intro m; simp only [Function.update_apply]; split_ifs
+    · omega
+    · exact hIv _ m
+  have hIC' : ∀ m, Function.update (revI (locTet v01234 c₁)) 1 y0 m ≤ r - 1 := by
+    intro m; simp only [Function.update_apply]; split_ifs
+    · omega
+    · exact hIv _ m
+  obtain ⟨e₁, e₂, e₃, e₄, f₁, f₂, f₃, f₄⟩ := revJ_locCol_star33_shared c₁
+  obtain ⟨s1, s2, s3, s4, -, -, -⟩ := star33_I0_shared c₁
+  set J := revJ (locCol v01245 c₁)
+  set IA := Function.update (Function.update (revI (locTet v01245 c₁)) 0 y0) 1 z0
+  set JC := revJ (locCol v01234 c₁)
+  set IC := Function.update (revI (locTet v01234 c₁)) 1 y0
+  set JB := revJ (locCol v01235 c₁)
+  set IB := Function.update (revI (locTet v01235 c₁)) 1 z0
+  have hIC0 : IC 0 = c₁ {0, 1, 2, 3} := by
+    simp only [IC, Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1)]; exact s2
+  have hIB0 : IB 0 = c₁ {0, 1, 2, 3} := by
+    simp only [IB, Function.update_of_ne (by decide : (0 : Fin 5) ≠ 1)]; exact s1
+  have hTθ : ∀ θ, IsTLWord (qE θ) (J {0, 2, 4} + (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3}) + (J {0, 3, 4} + J {0, 2, 3})) 0
+      (cut01DumbT (aHalf θ) (qE θ) (aHalf θ : ℂ) J IA JC IC) := fun θ => by
+    have := isTLWord_cut01DumbT θ J IA JC IC hTA hTC e₁ e₃ e₄
+    rwa [s4, hIC0] at this
+  have hBθ : ∀ θ, IsTLWord (qE θ) 0 (J {0, 2, 4} + (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3}) + (J {0, 3, 4} + J {0, 2, 3}))
+      (cut1RState0 JB IB (qE θ) (((aHalf θ)⁻¹ : ℂˣ) : ℂ)) := fun θ => by
+    have := isTLWord_cut1RState0 JB IB (qE θ) (((aHalf θ)⁻¹ : ℂˣ) : ℂ) hTB 0
+    rw [f₂, f₃, f₄, s3, hIB0] at this
+    exact this.cast_counts rfl (by omega)
+  have hTc : ∀ w, EntryCont (J {0, 2, 4} + (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3}) + (J {0, 3, 4} + J {0, 2, 3}) + w) w
+      (fun θ => cut01DumbT (aHalf θ) (qE θ) (aHalf θ : ℂ) J IA JC IC) (-(Real.pi / r)) := fun w => by
+    have := entryCont_cut01DumbT (-(Real.pi / r)) J IA JC IC hTA hTC e₁ e₃ e₄ hd (hJ _) hIA' (hJ _) hIC' w
+    rwa [s4, hIC0] at this
+  have hBc : ∀ w, EntryCont w (J {0, 2, 4} + (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3}) + (J {0, 3, 4} + J {0, 2, 3}) + w)
+      (fun θ => cut1RState0 JB IB (qE θ) (((aHalf θ)⁻¹ : ℂˣ) : ℂ)) (-(Real.pi / r)) := fun w => by
+    have := entryCont_cut1RState0 JB IB (-(Real.pi / r)) (fun θ => (((aHalf θ)⁻¹ : ℂˣ) : ℂ))
+      (fun s m n M h => entryCont_bundleX_inv (-(Real.pi / r)) s m n h) hd (hJ _) hIB' hTB w
+    rw [f₂, f₃, f₄, s3, hIB0] at this
+    exact this.cast_counts rfl (by omega)
+  have key := closedVal_mid_band_Qab_root (θ₀ := -(Real.pi / r)) (Or.inr rfl) (by omega) hg he (hc₁ _) (hc₁ _)
+    hTθ hBθ hTc hBc
+  simp only [Units.val_inv_eq_inv_val] at key
+  exact key
+
+/-- **A channel of the fusion is the glued host with the face `012` recoloured**: for a channel `i` within the level,
+the dumbbell term `⟨T · sh_024 (V_i W_i) · B⟩` of the colouring `c₁` is the closed glued host before the move of the
+colouring with `c₁ {0, 1, 2} := g + e - 2i`, when that colouring admits it. -/
+theorem closedVal_star33Dumb_term (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2) {i : ℕ}
+    (hig : i ≤ c₁ {0, 2, 3}) (hie : i ≤ c₁ {0, 1, 2, 3}) (hle : c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - i ≤ r - 2)
+    (hA' : star33BeforeAdm r (Function.update c₁ {0, 1, 2} (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i))) :
+    closedVal (star33DumbT r c₁ *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4})
+          (Vop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) i *
+            Wop (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) i) *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) =
+      closedVal (star33BeforeWord r (Function.update c₁ {0, 1, 2} (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i))) := by
+  set f := c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i with hf
+  have hc' : ∀ F, Function.update c₁ {0, 1, 2} f F ≤ r - 2 := by
+    intro F; simp only [Function.update_apply]; split_ifs
+    · omega
+    · exact hc₁ F
+  obtain ⟨hT, hB, hs⟩ := star33Dumb_update r c₁ f
+  rw [closedVal_star33BeforeWord_dumbbell hr3 _ hc' hA', hT, hB, hs,
+    Function.update_of_ne (by decide : ({0, 2, 3} : Finset (Fin 6)) ≠ {0, 1, 2}),
+    Function.update_of_ne (by decide : ({0, 1, 2, 3} : Finset (Fin 6)) ≠ {0, 1, 2}), Function.update_self,
+    show (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - f) / 2 = i by omega]
+
+/-- **The face sum of the glued host before the move, in the channels of the dumbbell**: when every channel within the
+level gives an admissible colouring,
+`Σ_i κ_i⁻¹ ⟨glued host with c₁ {0, 1, 2} := g + e - 2i⟩ = ⟨T · sh_024 Q(g, e) · B⟩`. -/
+theorem closedVal_star33Before_face_sum_kap (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2)
+    (hA : star33BeforeAdm r c₁) (hg : 1 ≤ c₁ {0, 2, 3}) (he : 1 ≤ c₁ {0, 1, 2, 3})
+    (hAll : ∀ i ∈ (Finset.range (min (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) + 1)).filter
+        (fun i => c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - i ≤ r - 2),
+      star33BeforeAdm r (Function.update c₁ {0, 1, 2} (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i))) :
+    ∑ i ∈ (Finset.range (min (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) + 1)).filter
+        (fun i => c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - i ≤ r - 2),
+      (kapRec (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) i)⁻¹ *
+        closedVal (star33BeforeWord r (Function.update c₁ {0, 1, 2} (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i))) =
+      closedVal (star33DumbT r c₁ *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4}) (Qab (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})) *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) := by
+  rw [closedVal_star33Dumb_Qab hr3 c₁ hc₁ hA hg he]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hi' := hi
+  simp only [Finset.mem_filter, Finset.mem_range] at hi'
+  have m1 := min_le_left (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+  have m2 := min_le_right (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+  rw [closedVal_star33Dumb_term hr3 c₁ hc₁ (by omega) (by omega) hi'.2 (hAll i hi)]
+
+/-- **The face sum with the Kauffman–Lins weights**: `κ_i⁻¹ = Δ_f / θ(g, e, f)` at the root (`kapRec_root`),
+`f = g + e - 2i`. -/
+theorem closedVal_star33Before_face_sum (hr3 : 3 ≤ r) (c₁ : Finset (Fin 6) → ℕ) (hc₁ : ∀ F, c₁ F ≤ r - 2)
+    (hA : star33BeforeAdm r c₁) (hg : 1 ≤ c₁ {0, 2, 3}) (he : 1 ≤ c₁ {0, 1, 2, 3})
+    (hAll : ∀ i ∈ (Finset.range (min (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) + 1)).filter
+        (fun i => c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - i ≤ r - 2),
+      star33BeforeAdm r (Function.update c₁ {0, 1, 2} (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i))) :
+    ∑ i ∈ (Finset.range (min (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) + 1)).filter
+        (fun i => c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - i ≤ r - 2),
+      deltaKL (qE (-(Real.pi / r))) (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i) /
+          thetaKL (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3}) (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i) *
+        closedVal (star33BeforeWord r (Function.update c₁ {0, 1, 2} (c₁ {0, 2, 3} + c₁ {0, 1, 2, 3} - 2 * i))) =
+      closedVal (star33DumbT r c₁ *
+        sh (revJ (locCol v01245 c₁) {0, 2, 4}) (Qab (qE (-(Real.pi / r))) (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})) *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹) := by
+  rw [← closedVal_star33Before_face_sum_kap hr3 c₁ hc₁ hA hg he hAll]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  simp only [Finset.mem_filter, Finset.mem_range] at hi
+  have m1 := min_le_left (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+  have m2 := min_le_right (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
+  have h1 := hc₁ {0, 2, 3}; have h2 := hc₁ {0, 1, 2, 3}
+  rw [kapRec_root (θ₀ := -(Real.pi / r)) (Or.inr rfl) (by omega) (by omega) (by omega)
+    (by unfold qAdm Lightlike.Pentagon.Tri; omega), inv_div]
+
+end starSum
 
 
 end Lightlike.TV
