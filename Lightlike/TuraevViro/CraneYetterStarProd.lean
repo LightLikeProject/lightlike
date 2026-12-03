@@ -10,6 +10,10 @@ has fixed slot words (`StarTree.vWords`: the channel dumbbells of `g` in its glu
 parent's channel in the slot towards its parent, the dumbbells of its colours elsewhere), and the recursive node values
 of the glued word are the product over all 4-simplices of the closed nodes with these words
 (`StarTree.nodesVal_root_eq_prod`).
+
+Through an uncrossed gluing the legs of the two slots match in order (`StarTree.legs_parent_eq`). So on the assignment of
+a colouring of the tetrahedra (`StarTree.gOf`) the slot words of an uncrossed node are the dumbbells of that colouring
+(`StarTree.vWords_gOf`), and at `θ₀ = -π/r` the node is the Crane–Yetter vertex of the colouring (`StarTree.vVal_gOf`).
 -/
 
 open Finset Lightlike.TemperleyLieb
@@ -267,6 +271,195 @@ theorem nodesVal_root_eq_prod (θ₀ : ℝ) (g : Fin #S × Fin 5 → ℕ × ℕ)
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
   rw [hn₀]
   exact T.desc_root _ (starNode_mem S c)
+
+omit hpm in
+/-- The kind of a 4-simplex other than the root is the other reflection than its parent's. -/
+lemma refl_child {c : Fin #S} (hc : starNode S c ≠ T.root) :
+    ((T.toGlue hS col o).kind c).refl = !((T.toGlue hS col o).kind (T.parentIdx c)).refl := by
+  simp only [toGlue]
+  rw [T.depth_of_ne_root (starNode_mem S c) hc, ← T.starNode_parentIdx hc]
+  rcases Nat.mod_two_eq_zero_or_one (T.depth (starNode S (T.parentIdx c))) with h | h
+  · have : (T.depth (starNode S (T.parentIdx c)) + 1) % 2 = 1 := by omega
+    simp [h, this]
+  · have : ¬ (T.depth (starNode S (T.parentIdx c)) + 1) % 2 = 1 := by omega
+    simp [h, this]
+
+omit hpm in
+/-- **Through an uncrossed gluing the legs match in order**: the start and end legs of the parent's slot are the end
+and start legs of the child's slot. -/
+lemma legs_parent_eq {c : Fin #S} (hc : starNode S c ≠ T.root) (hx : T.xUp hS c = false) :
+    (T.toGlue hS col o).src (T.parentIdx c) (T.pslot hS c) = (T.toGlue hS col o).tgt c (T.cslot hS c) ∧
+      (T.toGlue hS col o).tgt (T.parentIdx c) (T.pslot hS c) = (T.toGlue hS col o).src c (T.cslot hS c) := by
+  have hk := T.isKid_parent hS hc
+  have ht4 : #(T.upTet c) = 4 := T.parent_tet _ (starNode_mem S c) hc
+  have htc : slotTet (starNode S c) (hS _ (starNode_mem S c)) (T.cslot hS c) = T.upTet c := by
+    unfold cslot
+    exact slotTet_slotOf _ _ (by rw [upTet]; exact Finset.inter_subset_left) ht4
+  have htp : slotTet (starNode S (T.parentIdx c)) (hS _ (starNode_mem S _)) (T.pslot hS c) = T.upTet c := by
+    rw [← hk.2.2, upTet, T.starNode_parentIdx hc]
+  have hpar : ((T.pslot hS c : Fin 5) : ℕ) % 2 = ((T.cslot hS c : Fin 5) : ℕ) % 2 := by
+    simpa [xUp] using hx
+  have hrefl := T.refl_child hS col o hc
+  have eqf : ∀ (u : Finset V) (hu : #u = 4) (j : Fin 4), u = T.upTet c →
+      u.erase (u.orderEmbOfFin hu j) = (T.upTet c).erase ((T.upTet c).orderEmbOfFin ht4 j) := by
+    rintro u hu j rfl; rfl
+  have face : ∀ (x : Fin #S) (mx : Fin 5), slotTet (starNode S x) (hS _ (starNode_mem S x)) mx = T.upTet c →
+      ∀ j : Fin 4, tetFace (starNode S x) (hS _ (starNode_mem S x)) mx j =
+        (T.upTet c).erase ((T.upTet c).orderEmbOfFin ht4 j) := by
+    intro x mx hx j
+    rw [tetFace_eq]; exact eqf _ _ j hx
+  have hLp := slotLow_vert col _ (hS _ (starNode_mem S (T.parentIdx c))) (T.pslot hS c)
+  have hUp := slotUp_vert col _ (hS _ (starNode_mem S (T.parentIdx c))) (T.pslot hS c)
+  have hLc := slotLow_vert col _ (hS _ (starNode_mem S c)) (T.cslot hS c)
+  have hUc := slotUp_vert col _ (hS _ (starNode_mem S c)) (T.cslot hS c)
+  simp only [face _ _ htp, face _ _ htc, hpar] at hLp hUp hLc hUc
+  have eJp : (T.toGlue hS col o).J (T.parentIdx c) =
+      revJ (vertJ col (starNode S (T.parentIdx c)) (hS _ (starNode_mem S _))) := rfl
+  have eJc : (T.toGlue hS col o).J c = revJ (vertJ col (starNode S c) (hS _ (starNode_mem S _))) := rfl
+  simp only [GlueTree.src, GlueTree.tgt, NodeKind.slotSrc, NodeKind.slotTgt, eJp, eJc, hrefl]
+  cases ((T.toGlue hS col o).kind (T.parentIdx c)).refl <;>
+    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hLp, hUp, hLc, hUc] <;>
+    exact ⟨trivial, trivial⟩
+
+omit hpm in
+/-- The legs of a slot of any kind are triads with an admissible tetrahedron colour, at both ends. -/
+lemma kind_triads (κ : NodeKind) {J : Finset (Fin 5) → ℕ} {I : Fin 5 → ℕ} (hT : Net15jAdmissible J I) (m : Fin 5) :
+    IsTriad (κ.slotSrc J m).1 (κ.slotSrc J m).2 (I m) ∧ IsTriad (κ.slotTgt J m).1 (κ.slotTgt J m).2 (I m) := by
+  obtain ⟨hl, hu⟩ := slot_triads J I hT m
+  unfold NodeKind.slotSrc NodeKind.slotTgt
+  split_ifs
+  · exact ⟨hu, hl⟩
+  · exact ⟨hl, hu⟩
+
+omit hpm in
+/-- **The assignment of a colouring of the tetrahedra**: at each glued slot, the channels of the colour of its
+tetrahedron at the start and the end legs. -/
+noncomputable def gOf (col' : Finset V → ℕ) (x : Fin #S × Fin 5) : ℕ × ℕ :=
+  if x.2 ∈ (T.toGlue hS col o).kidSet x.1 then
+    (arms15 ((T.toGlue hS col o).src x.1 x.2).1 ((T.toGlue hS col o).src x.1 x.2).2
+        (col' (slotTet (starNode S x.1) (hS _ (starNode_mem S x.1)) x.2)),
+      arms15 ((T.toGlue hS col o).tgt x.1 x.2).1 ((T.toGlue hS col o).tgt x.1 x.2).2
+        (col' (slotTet (starNode S x.1) (hS _ (starNode_mem S x.1)) x.2)))
+  else (0, 0)
+
+/-- **On the assignment of a colouring, the slot words of an uncrossed node are the dumbbells of the colouring**: the
+colouring `col'` agrees with `col` on the tetrahedra of the node not glued, and is admissible at the node. -/
+theorem vWords_gOf (θ₀ : ℝ) (col' : Finset V → ℕ) (c : Fin #S)
+    (hx : starNode S c = T.root ∨ T.xUp hS c = false)
+    (hagree : ∀ m, col' (slotTet (starNode S c) (hS _ (starNode_mem S c)) m) =
+      col (slotTet (starNode S c) (hS _ (starNode_mem S c)) m) ∨ m ∈ (T.toGlue hS col o).kidSet c ∨
+        (starNode S c ≠ T.root ∧ m = T.cslot hS c))
+    (hadm : ∀ n : Fin #S, Net15jAdmissible ((T.toGlue hS col o).J n)
+      (revI (vertI col' (starNode S n) (hS _ (starNode_mem S n))))) :
+    T.vWords hS col o θ₀ (T.gOf hS col o col') c =
+      ((T.toGlue hS col o).kind c).colDumb ((T.toGlue hS col o).J c)
+        (revI (vertI col' (starNode S c) (hS _ (starNode_mem S c)))) θ₀ := by
+  funext m
+  have hI' : ∀ n m, revI (vertI col' (starNode S n) (hS _ (starNode_mem S n))) m =
+      col' (slotTet (starNode S n) (hS _ (starNode_mem S n)) m) := fun n m => revI_vertI_apply _ _ _ m
+  unfold vWords
+  by_cases hm : m ∈ (T.toGlue hS col o).kidSet c
+  · simp only [hm, ↓reduceIte, GlueTree.chanDumb, gOf]
+    obtain ⟨t1, t2⟩ := kind_triads ((T.toGlue hS col o).kind c) (hadm c) m
+    rw [hI'] at t1 t2
+    obtain ⟨e1, -, -⟩ := t1.arms
+    obtain ⟨e2, -, -⟩ := t2.arms
+    exact NodeKind.dumb_eq_colDumb _ _ θ₀ m (by unfold arms15 at *; unfold GlueTree.src at *; omega)
+      (by unfold arms15 at *; unfold GlueTree.tgt at *; omega)
+      (by unfold arms15 at *; unfold GlueTree.src GlueTree.tgt at *; omega)
+      (by rw [hI']; unfold arms15 at *; unfold GlueTree.src at *; omega)
+  · simp only [hm, ↓reduceIte]
+    by_cases hp : starNode S c ≠ T.root ∧ m = T.cslot hS c
+    · simp only [hp, ne_eq, not_false_eq_true, and_self, ↓reduceIte]
+      obtain ⟨hcr, rfl⟩ := hp
+      have hxf : T.xUp hS c = false := hx.resolve_left hcr
+      obtain ⟨hsrc, htgt⟩ := T.legs_parent_eq hS col o hcr hxf
+      have hk := T.isKid_parent hS hcr
+      have hpm' : T.pslot hS c ∈ (T.toGlue hS col o).kidSet (T.parentIdx c) :=
+        (T.toGlue_kidSet hS col o).2 ⟨c, hk⟩
+      have htet : slotTet (starNode S (T.parentIdx c)) (hS _ (starNode_mem S _)) (T.pslot hS c) =
+          slotTet (starNode S c) (hS _ (starNode_mem S c)) (T.cslot hS c) := by
+        exact (T.toGlue_kid hS col o (T.kid_parent hS col o hpm hcr)).2.symm
+      obtain ⟨t1, t2⟩ := kind_triads ((T.toGlue hS col o).kind c) (hadm c) (T.cslot hS c)
+      rw [hI'] at t1 t2
+      obtain ⟨e1, -, -⟩ := t1.arms
+      obtain ⟨e2, -, -⟩ := t2.arms
+      simp only [GlueTree.crossDumb, legCross, hxf, Bool.false_eq_true, ↓reduceIte, one_mul, mul_one, gOf, hpm',
+        GlueTree.endChan, NodeKind.colDumb, NodeKind.dumb, hsrc, htgt, htet]
+      simp only [GlueTree.src, GlueTree.tgt]
+      set κ := (T.toGlue hS col o).kind c
+      set Jc := (T.toGlue hS col o).J c
+      set e := col' (slotTet (starNode S c) (hS _ (starNode_mem S c)) (T.cslot hS c))
+      have key : ((κ.slotSrc Jc (T.cslot hS c)).1 + (κ.slotSrc Jc (T.cslot hS c)).2 -
+          ((κ.slotTgt Jc (T.cslot hS c)).1 + (κ.slotTgt Jc (T.cslot hS c)).2 -
+            2 * arms15 (κ.slotTgt Jc (T.cslot hS c)).1 (κ.slotTgt Jc (T.cslot hS c)).2 e)) / 2 =
+          arms15 (κ.slotSrc Jc (T.cslot hS c)).1 (κ.slotSrc Jc (T.cslot hS c)).2 e := by
+        unfold arms15 at *; omega
+      rw [key, hI']
+    · simp only [hp, ↓reduceIte, GlueTree.nodeDumb, NodeKind.colDumb]
+      have hc : col' (slotTet (starNode S c) (hS _ (starNode_mem S c)) m) =
+          col (slotTet (starNode S c) (hS _ (starNode_mem S c)) m) := by
+        rcases hagree m with h | h | h
+        · exact h
+        · exact absurd h hm
+        · exact absurd h hp
+      rw [hI', hc]
+      rfl
+
+omit hpm in
+/-- The 15j network reads its colouring only on the triangles. -/
+lemma net15jQ_congr {k : Type*} [Field k] (q : kˣ) (a : k) {J J' : Finset (Fin 5) → ℕ} (I : Fin 5 → ℕ)
+    (h : ∀ x y z : Fin 5, J {x, y, z} = J' {x, y, z}) : net15jQ q a J I = net15jQ q a J' I := by
+  unfold net15jQ; simp only [h]
+
+omit hpm in
+/-- Admissibility reads the colouring only on the triangles. -/
+lemma net15jAdmissible_congr {J J' : Finset (Fin 5) → ℕ} {I : Fin 5 → ℕ}
+    (h : ∀ x y z : Fin 5, J {x, y, z} = J' {x, y, z}) : Net15jAdmissible J I ↔ Net15jAdmissible J' I := by
+  unfold Net15jAdmissible; simp only [h]
+
+omit hpm in
+/-- Colourings that agree on the triangles give the same reversed local colouring on the triangles. -/
+lemma revJ_vertJ_congr {col' : Finset V → ℕ} (htri : ∀ F : Finset V, #F ≤ 3 → col' F = col F) (s : Finset V)
+    (h : #s = 5) (x y z : Fin 5) : revJ (vertJ col s h) {x, y, z} = revJ (vertJ col' s h) {x, y, z} := by
+  simp only [revJ_vertJ_apply]
+  refine (htri _ ?_).symm
+  rw [Finset.card_map, Finset.card_map]
+  exact (Finset.card_insert_le _ _).trans (Nat.succ_le_succ ((Finset.card_insert_le _ _).trans (by simp)))
+
+/-- **An uncrossed node on the assignment of a colouring is the Crane–Yetter vertex of that colouring** at
+`θ₀ = -π/r`: for a colouring `col'` that agrees with `col` on the triangles and on the tetrahedra of the node not
+glued, admissible at every node and within the level with its reversed local colourings admissible. -/
+theorem vVal_gOf {r : ℕ} (hr : 2 ≤ r) (col' : Finset V → ℕ) (c : Fin #S)
+    (hx : starNode S c = T.root ∨ T.xUp hS c = false)
+    (htri : ∀ F : Finset V, #F ≤ 3 → col' F = col F)
+    (hagree : ∀ m, col' (slotTet (starNode S c) (hS _ (starNode_mem S c)) m) =
+      col (slotTet (starNode S c) (hS _ (starNode_mem S c)) m) ∨ m ∈ (T.toGlue hS col o).kidSet c ∨
+        (starNode S c ≠ T.root ∧ m = T.cslot hS c))
+    (hadm : ∀ n : Fin #S, Net15jAdmissible ((T.toGlue hS col o).J n)
+      (revI (vertI col' (starNode S n) (hS _ (starNode_mem S n)))))
+    (hinv : ((T.toGlue hS col o).kind c).inv = true ↔ o (starNode S c) ≠ 1)
+    (hT : Net15jAdmissible (vertJ col' (starNode S c) (hS _ (starNode_mem S c)))
+      (vertI col' (starNode S c) (hS _ (starNode_mem S c))))
+    (hJ : ∀ F, revJ (vertJ col' (starNode S c) (hS _ (starNode_mem S c))) F ≤ r - 2)
+    (hI : ∀ m, revI (vertI col' (starNode S c) (hS _ (starNode_mem S c))) m ≤ r - 2)
+    (hq : ∀ a b e : ℕ, IsTriad a b e → a ≤ r - 2 → b ≤ r - 2 → e ≤ r - 2 → qAdm r a b e) :
+    T.vVal hS col o (-(Real.pi / r)) (T.gOf hS col o col') c = cyVertexAt r col' (starNode S c) (o (starNode S c)) := by
+  have hJJ := revJ_vertJ_congr col htri (starNode S c) (hS _ (starNode_mem S c))
+  have hadm' : Net15jAdmissible (revJ (vertJ col' (starNode S c) (hS _ (starNode_mem S c))))
+      (revI (vertI col' (starNode S c) (hS _ (starNode_mem S c)))) :=
+    (net15jAdmissible_congr hJJ).1 (hadm c)
+  have eJ : (T.toGlue hS col o).J c = revJ (vertJ col (starNode S c) (hS _ (starNode_mem S c))) := rfl
+  unfold vVal
+  rw [T.vWords_gOf hS col o hpm _ col' c hx hagree hadm, NodeKind.closedVal_word_colDumb _ _ _ (hadm c), eJ,
+    net15jQ_congr _ _ _ hJJ, ← NodeKind.closedVal_word_colDumb _ _ _ hadm']
+  obtain ⟨q4t, q2t, q4b, q2b, q1t, q0t, q3t, q1b, q0b, q3b⟩ := hadm'
+  have hb : ∀ F, revJ (vertJ col' (starNode S c) (hS _ (starNode_mem S c))) F ≤ r - 2 := hJ
+  exact NodeKind.closedVal_word_colDumb_cyVertexAt _ hr col' (starNode S c) (hS _ (starNode_mem S c)) _ hinv hT hJ hI
+    (hq _ _ _ q3b (hb _) (hb _) (hI _)) (hq _ _ _ q0b (hb _) (hb _) (hI _)) (hq _ _ _ q1b (hb _) (hb _) (hI _))
+    (hq _ _ _ q3t (hb _) (hb _) (hI _)) (hq _ _ _ q0t (hb _) (hb _) (hI _)) (hq _ _ _ q1t (hb _) (hb _) (hI _))
+    (hq _ _ _ q2b (hb _) (hb _) (hI _)) (hq _ _ _ q2t (hb _) (hb _) (hI _)) (hq _ _ _ q4b (hb _) (hb _) (hI _))
+    (hq _ _ _ q4t (hb _) (hb _) (hI _))
 
 end StarTree
 
