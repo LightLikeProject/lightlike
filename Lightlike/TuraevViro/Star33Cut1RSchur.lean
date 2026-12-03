@@ -1,5 +1,6 @@
 import Lightlike.TuraevViro.ModelFlipCut
 import Lightlike.TemperleyLieb.ReflectionQ
+import Lightlike.TemperleyLieb.CrossingRotate
 
 /-!
 # The cut word at `1̂` as a word of generators
@@ -42,5 +43,36 @@ theorem net15jCut1RQ_eq_evalWordQ (a : kˣ) (c : k) (J : Finset (Fin 5) → ℕ)
   simp only [net15jCut1RQ, cut1RWord, evalWordQ, List.map, List.prod_cons, List.prod_nil, mul_one, Gen.evalQ,
     mul_assoc]
   rfl
+
+/-- A generator translated by `t` strands. -/
+def genShift (t : ℕ) : Gen → Gen
+  | Gen.cup l i => Gen.cup (l + t) i
+  | Gen.cap l i => Gen.cap (l + t) i
+  | Gen.V p x y f => Gen.V (p + t) x y f
+  | Gen.W p x y f => Gen.W (p + t) x y f
+  | Gen.X s m n => Gen.X (s + t) m n
+
+lemma sh_bundleX_at (a : kˣ) (c : k) (t s m n : ℕ) :
+    sh t (bundleX c (eA a) s m n : Module.End k (ModelSpace k)) = bundleX c (eA a) (s + t) m n := by
+  rw [← sh_bundleX_gen a c s m n, sh_sh, sh_bundleX_gen, add_comm t s]
+
+lemma evalQ_shift (a : kˣ) (c : k) (t : ℕ) (g : Gen) :
+    Gen.evalQ (k := k) a c (genShift t g) = sh t (Gen.evalQ a c g) := by
+  cases g with
+  | cup l i => simp only [genShift, Gen.evalQ, sh_nestCup]
+  | cap l i => simp only [genShift, Gen.evalQ, sh_nestCap]
+  | V p x y f => simp only [genShift, Gen.evalQ, sh_sh, add_comm t p]
+  | W p x y f => simp only [genShift, Gen.evalQ, sh_sh, add_comm t p]
+  | X s m n => simp only [genShift, Gen.evalQ, sh_bundleX_at]
+
+/-- **A translated word is the translate of its evaluation.** -/
+theorem evalWordQ_shift (a : kˣ) (c : k) (t : ℕ) : ∀ L : List Gen,
+    evalWordQ (k := k) a c (L.map (genShift t)) = sh t (evalWordQ a c L)
+  | [] => by simp [evalWordQ, sh_one]
+  | g :: L => by
+    have ih := evalWordQ_shift a c t L
+    simp only [evalWordQ] at ih ⊢
+    simp only [List.map_cons, List.prod_cons]
+    rw [evalQ_shift, ih, sh_mul]
 
 end Lightlike.TV
