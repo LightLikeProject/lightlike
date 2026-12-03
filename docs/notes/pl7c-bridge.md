@@ -445,10 +445,11 @@ Two conjectures (owner, 3 December 2026; tested in `pl7c-bridge/followup-plan.md
   descendant if and only if the two embeddings of the graph of their common labelled edges have the
   same Wu class up to one sign (Lemma D).
 
+Further questions:
 
-- Is the Wu class of the labelled 1-skeleton the only obstruction on spheres? On the six spheres it
-  matches the search exactly, for G1 and G2. A proof would give a
-  combinatorial criterion for `CommonForward` up to labels.
+- Evidence for (b): on the six spheres the Wu class matches the search exactly, for the one-step pairs
+  of G1 and the relabellings of G2 (§4), and for all relabellings of `C3*C3` and `C3*C4` (§6). A proof
+  would give a combinatorial criterion for `CommonForward` with labels kept.
 - Which form of the forward hypothesis does the amplitude argument actually need? `ampValues` is
   invariant under relabelling (`ampValues_subset_mapComplex3`, `Relabel.lean`), and both
   counterexamples disappear up to isomorphism. That is an observation, not a proposal; the choice is the
