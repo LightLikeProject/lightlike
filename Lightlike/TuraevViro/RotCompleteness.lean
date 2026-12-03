@@ -5,7 +5,7 @@ import Lightlike.TemperleyLieb.Rotation
 /-!
 # Completeness inside a partial trace, in a closed word, at a root of unity
 
-`rot q n X = N*(0, n) · sh_n X · N(0, n)` (`Rotation.lean`) is a partial trace of `X`: its first `n` input strands come
+`rot q n X = N*(0, n) · sh_n X · N(0, n)` (`Lightlike/TemperleyLieb/Rotation.lean`) is a partial trace of `X`: its first `n` input strands come
 from a rainbow of cups and its first `n` output strands go into a rainbow of caps, so that `n` strands of `X` are closed
 into loops (for example `rot q n 1` is a scalar). The fusion identity `Q(a, b) = Σ_i κ_i⁻¹ V_i W_i` at a band in the
 middle of a closed network at the root of unity (`closedVal_mid_band_Qab_root`) holds inside such a partial trace: the

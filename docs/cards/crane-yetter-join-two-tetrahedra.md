@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Result | the generic step is `Lightlike.TV.closedVal_mid_band_Qab_root` (main, `MidBandRoot.lean`): completeness at a band in the middle of any closed word at the root; planned: `Lightlike.TV.star33Before_join` (its instance at the 3-3 star around `012`); no catalogue entry yet |
+| Result | the generic step is `Lightlike.TV.closedVal_mid_band_Qab_root` (main, `Lightlike/TuraevViro/MidBandRoot.lean`): completeness at a band in the middle of any closed word at the root; planned: `Lightlike.TV.star33Before_join` (its instance at the 3-3 star around `012`); no catalogue entry yet |
 | Files | generic step: `Lightlike/TuraevViro/MidBandRoot.lean` (main); instance planned: `Lightlike/TuraevViro/Star33BeforeJoin.lean` |
 | Source | L. Crane, L. H. Kauffman and D. N. Yetter, *State-sum invariants of 4-manifolds*, J. Knot Theory Ramif. 6 (1997) 177-234, arXiv:hep-th/9409167, Lemma 3.5 (p. 23) and Figure 25 (p. 25) |
 | Card written | 3 Dec 2026, from the arXiv PDF: Lemma 3.5 and its proof (pp. 22-23) and Figures 24-29 (pp. 24-30) read on the rendered pages; the Lean statements below are planned, not yet proved |
@@ -27,7 +27,7 @@ removed; the sum over `k, B` after the `m` bands are removed; the four arcs that
 
 ## 2. The Lean statements (planned)
 
-The generic step is the fusion identity at a band in the middle of a closed word (main, `MidBandRoot.lean`); the two
+The generic step is the fusion identity at a band in the middle of a closed word (main, `Lightlike/TuraevViro/MidBandRoot.lean`); the two
 vertices of Figure 25, row 2, joined by the face band, are such a band once the network is drawn with the face band
 vertical (a planar isotopy of the word, part of the instance):
 
@@ -41,7 +41,7 @@ theorem closedVal_mid_band_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngl
         (kapRec (qE θ₀) a b i)⁻¹ * closedVal (T θ₀ * sh s (Vop (qE θ₀) a b i * Wop (qE θ₀) a b i) * B θ₀)
 ```
 
-`closedVal_rot_Qab_root` (`RotCompleteness.lean`) is the same identity inside a partial trace `rot n` (n strands of the
+`closedVal_rot_Qab_root` (`Lightlike/TuraevViro/RotCompleteness.lean`) is the same identity inside a partial trace `rot n` (n strands of the
 band closed into loops); it is not used for the join (its case `n = 0` is the identity above).
 
 The instance at the 3-3 star around `012`: for every colouring within the level, the sum of glued hosts of
