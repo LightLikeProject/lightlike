@@ -2630,6 +2630,7 @@ import Lightlike.TuraevViro.CraneYetterGlueTree
 import Lightlike.TuraevViro.CraneYetterNet15jQ
 import Lightlike.TuraevViro.CraneYetterNet15jR
 import Lightlike.TuraevViro.CraneYetterGlueNode
+import Lightlike.TuraevViro.CraneYetterNodeVertex
 import Lightlike.TuraevViro.CraneYetterRelabel
 import Lightlike.TuraevViro.RecoupleSum
 import Lightlike.TuraevViro.CraneYetterDims
