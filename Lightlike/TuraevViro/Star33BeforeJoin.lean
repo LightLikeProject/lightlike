@@ -12,6 +12,8 @@ First reductions for joining the two guests of the stand-in word `star33BeforeWo
   base `net15jCutBot0F` and the position of the joined slot do not read the colour `234`.
 * In the cut word at `1̂`, the vertex of `0̂` with its leg `234` capped against the slot leg `234` is a dual vertex
   (`net15jCut1RQ_eq_bend`): the band `234` enters it as an input, next to the band `I 0`.
+* In the cut word at `1̂`, the cup `N(n + p₁, n)` with the caps of `024` and `234` is a snake (`net15jCut1RQ_eq_snake`):
+  the output `234` of the vertex of `0̂` and the band `024` run straight into the outer arc `N*(0, n)`.
 -/
 
 open Lightlike.TemperleyLieb
@@ -228,6 +230,65 @@ theorem vertex0_turn (q : kˣ) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
   obtain ⟨a1, a2, a3⟩ := h0.arms
   rw [sh_Wop_eq_nestCap_Vop q (by omega) (by omega) hd y,
     show I 0 + J {2, 3, 4} - 2 * (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) = J {1, 2, 4} by omega]
+
+/-- **The snake of a slot leg**: below the caps `N*(n, u)` and `N*(n + u + 2w, t)`, a nest of `n = t + u` cups at the
+far end of the vertices `V(w, v; f₃)` at `n + u` and `V(w, t; f₀)` at `n + u + i₃ + v` is a snake: the output `t` of the
+second vertex and the band `u` at `n` run straight on, and the two caps with the cups are gone. -/
+theorem nestCap_vertices_nestCup_snake (q : kˣ) {n u w v t i3 i0 f3 f0 : ℕ} (hn : n = t + u)
+    (h3 : 2 * f3 + i3 = w + v) (hf3w : f3 ≤ w) (hf3v : f3 ≤ v)
+    (h0 : 2 * f0 + i0 = w + t) (hf0w : f0 ≤ w) (hf0t : f0 ≤ t) (Z : Module.End k (ModelSpace k)) :
+    nestCap q n u * (nestCap q (n + u) w * (nestCap q (n + u + 2 * w) t * (nestCap q (n + u + w) v *
+      (sh (n + u) (Vop q w v f3) * (sh (n + u + i3 + v) (Vop q w t f0) *
+        (nestCup q (n + (u + i3 + v + i0)) n * Z)))))) =
+    nestCap q (n + u) w * (nestCap q (n + u + w) v * (sh (n + u) (Vop q w v f3) *
+      (sh (n + u + i3 + v) (Vop q w t f0) * Z))) := by
+  have hY : ∀ s, (nestCup q s n : Module.End k (ModelSpace k)) = sh s (nestCup q 0 n) := fun s => by
+    rw [sh_nestCup, zero_add]
+  have hc := nestCap_comm_sh (k := k) q (l := n + u) (s := n + u) le_rfl (nestCap q 0 t) w
+  rw [sh_nestCap, sh_nestCap, zero_add, zero_add] at hc
+  have ha : (nestCap q n n : Module.End k (ModelSpace k)) = nestCap q n u * nestCap q (n + u) t := by
+    have := nestCap_add (k := k) q n u t
+    rwa [show u + t = n by omega] at this
+  have key : ∀ (S : ℕ) (W : Module.End k (ModelSpace k)), S = n + n →
+      sh S (nestCup q 0 n) * W = (sh (n + n) (nestCup q 0 n) * W : Module.End k (ModelSpace k)) := by
+    rintro S W rfl; rfl
+  rw [push_aux hc, ← mul_assoc (nestCap q n u), ← ha, hY,
+    pass_Vop q (p := n + u + i3 + v) hf0w hf0t (by omega), pass_Vop q (p := n + u) hf3w hf3v (by omega),
+    pass_cap q (l := n + u + w) (i := v) (by omega), pass_cap q (l := n + u) (i := w) (by omega),
+    key _ _ (by omega), ← hY]
+  exact snake_right q (by omega) _
+
+/-- **The cut word at `1̂` with the snake of its slot leg `234` pulled straight**: the output `234` of the vertex of
+`0̂` and the band `024` run directly into the outer arc `N*(0, n)`; the cup `N(n + p₁, n)` and the caps `N*(n, 024)`,
+`N*(n + 024 + 2·124, 234)` are gone. An operator equality. -/
+theorem net15jCut1RQ_eq_snake (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) :
+    (net15jCut1RQ q c J I : Module.End k (ModelSpace k)) =
+      let j : Fin 5 → Fin 5 → Fin 5 → ℕ := fun x y z => J {x, y, z}
+      let f012 := j 0 1 2; let f013 := j 0 1 3; let f014 := j 0 1 4; let f023 := j 0 2 3; let f024 := j 0 2 4
+      let f034 := j 0 3 4; let f123 := j 1 2 3; let f124 := j 1 2 4; let f134 := j 1 3 4; let f234 := j 2 3 4
+      let arms : ℕ → ℕ → ℕ → ℕ := fun x y c => (x + y - c) / 2
+      let n := f234 + f024
+      nestCap q 0 n *
+      nestCap q (n + f024) f124 * nestCap q (n + f024 + f124) f014 *
+      sh (n + f024) (Vop q f124 f014 (arms f124 f014 (I 3))) *
+      sh (n + f024 + I 3 + f014) (Vop q f124 f234 (arms f124 f234 (I 0))) *
+      sh (n + f024) (Wop q f024 f012 (arms f024 f012 (I 3))) *
+      sh (n + 2 * f024 + f012 + f014) (Wop q f123 f134 (arms f123 f134 (I 0))) *
+      nestCup q n f024 *
+      bundleX c (modelE q) (n + f012 + f014) f134 f123 * bundleX c (modelE q) (n + f012 + f014 + f134) f034 f123 *
+      nestCap q (n + f012 + f014 + f134 + f034) f013 *
+      sh (n + f012) (Vop q f014 f134 (arms f014 f134 (I 2))) *
+      sh (n + f012 + I 2 + f034 + f013) (Vop q f013 f123 (arms f013 f123 (I 4))) *
+      sh (n + f012) (Wop q f013 f034 (arms f013 f034 (I 2))) *
+      sh (n + f012 + 2 * f013 + 2 * f034) (Wop q f012 f023 (arms f012 f023 (I 4))) *
+      nestCup q (n + f012 + f013) f034 * nestCup q (n + f012) f013 * nestCup q (n + 2 * f012) f023 *
+      nestCup q n f012 := by
+  obtain ⟨a1, a2, a3⟩ := h0.arms
+  obtain ⟨b1, b2, b3⟩ := h3.arms
+  unfold net15jCut1RQ
+  simp only [mul_assoc]
+  rw [nestCap_vertices_nestCup_snake q rfl (by omega) b2 b3 (by omega) a2 a3]
 
 end guest
 
