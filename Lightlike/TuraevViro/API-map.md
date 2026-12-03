@@ -327,7 +327,7 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 102. Lightlike/TuraevViro/CraneYetterStarSum.lean - `TV.starTet`, `TV.colE`, `TV.StarTree.tetOf_injOn`,
     `TV.StarTree.cyTetWeight_slot`, `TV.StarTree.toGlue_closedVal_eq_rangeSum`
 103. Lightlike/TuraevViro/CraneYetterLinkTree.lean - `PR.DualAdj`, `PR.dual_conn_star`, `PR.IsSurfaceSphere.dualConn`,
-    `PR.dualRank`, `PR.dualParent`, `PR.dualParent_spec`
+    `PR.dualRank`, `PR.dualParent`, `PR.dualParent_spec`, `PR.IsCotree`, `PR.cotree_cycle_zero`, `PR.cotree_connected`
 104. Lightlike/TuraevViro/CraneYetterEdgeStarTree.lean - `TV.upLink`, `TV.downLink`, `TV.card_upLink_inter`,
     `TV.edgeStarTree`, `TV.edgeStar_pm`
 
