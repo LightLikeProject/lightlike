@@ -6,7 +6,7 @@ import Lightlike.TuraevViro.CraneYetterOrder
 
 The transposition of two adjacent values `a < b` of the vertex order changes the order only on the faces containing
 both, the star of the edge `e = {a, b}`. The weight of a colouring is the weight `cyOuterW` of the faces not containing
-`e` times the weight `cyStarW` of the faces containing it (`craneYetterWeight_eq_outer_star`), so the state sum is the
+`e` times the weight `cyEdgeStarW` of the faces containing it (`craneYetterWeight_eq_outer_star`), so the state sum is the
 sum over the colourings of the faces not containing `e` of the outer weight times the local sum `cyStarSum` over the
 colours of the faces containing `e` (`craneYetter_eq_star_sum`). The transposition keeps the order of every face not
 containing `e`, hence the outer weight (`cyOuterW_swap`), and the state sum is unchanged as soon as the local sum of the
@@ -24,7 +24,7 @@ section star
 variable {V : Type*} [LinearOrder V]
 
 /-- The weight of the faces of `K` that contain `σ`: loop values, tetrahedra and vertices. -/
-noncomputable def cyStarW (r : ℕ) (K : Complex4 V) (σ : Finset V) (o : Finset V → ℤ) (col : Finset V → ℕ) : ℂ :=
+noncomputable def cyEdgeStarW (r : ℕ) (K : Complex4 V) (σ : Finset V) (o : Finset V → ℤ) (col : Finset V → ℕ) : ℂ :=
   (∏ f ∈ K.tris.filter (σ ⊆ ·), (tlDelta r (col f) : ℂ)) *
     (∏ t ∈ K.tets.filter (σ ⊆ ·), (cyTetWeight r col t : ℂ)) *
     ∏ s ∈ K.simps.filter (σ ⊆ ·), cyVertexAt r col s (o s)
@@ -32,8 +32,8 @@ noncomputable def cyStarW (r : ℕ) (K : Complex4 V) (σ : Finset V) (o : Finset
 /-- **The weight around any set `σ`**: the weight of the faces not containing `σ` times that of the faces containing
 it. -/
 theorem craneYetterWeight_eq_outer_star (r : ℕ) (K : Complex4 V) (σ : Finset V) (o : Finset V → ℤ)
-    (col : Finset V → ℕ) : craneYetterWeight r K o col = cyOuterW r K σ o col * cyStarW r K σ o col := by
-  unfold craneYetterWeight cyOuterW cyStarW
+    (col : Finset V → ℕ) : craneYetterWeight r K o col = cyOuterW r K σ o col * cyEdgeStarW r K σ o col := by
+  unfold craneYetterWeight cyOuterW cyEdgeStarW
   rw [← prod_filter_mul_prod_filter_not K.tris (σ ⊆ ·), ← prod_filter_mul_prod_filter_not K.tets (σ ⊆ ·),
     ← prod_filter_mul_prod_filter_not K.simps (σ ⊆ ·)]
   ring
@@ -42,7 +42,7 @@ theorem craneYetterWeight_eq_outer_star (r : ℕ) (K : Complex4 V) (σ : Finset 
 of the faces containing `σ` of the weight of those faces. -/
 noncomputable def cyStarSum (r : ℕ) (K : Complex4 V) (σ : Finset V) (o : Finset V → ℤ) (c : Finset V → ℕ) : ℂ :=
   ∑ d ∈ ((Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·)).pi (fun _ => range (r - 1)),
-    cyStarW r K σ o (glueCol ((Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·))
+    cyEdgeStarW r K σ o (glueCol ((Lightlike.SpinFoam.colFaces K).filter (¬ σ ⊆ ·))
       ((Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·)) c
       (Lightlike.PR.extS ((Lightlike.SpinFoam.colFaces K).filter (σ ⊆ ·)) d))
 
@@ -141,7 +141,7 @@ star. -/
 def EdgeStarSwap (r : ℕ) (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ) (i : Fin n) : Prop :=
   ∀ c : Finset (Fin (n + 1)) → ℕ,
     ∑ d ∈ ((Lightlike.SpinFoam.colFaces K).filter (swapEdge i ⊆ ·)).pi (fun _ => range (r - 1)),
-      cyStarW r (K.relabel (Equiv.swap i.castSucc i.succ) (Equiv.injective _).injOn) (swapEdge i)
+      cyEdgeStarW r (K.relabel (Equiv.swap i.castSucc i.succ) (Equiv.injective _).injOn) (swapEdge i)
         (transport K (Equiv.swap i.castSucc i.succ) o)
         (pushCol K (Equiv.swap i.castSucc i.succ)
           (glueCol ((Lightlike.SpinFoam.colFaces K).filter (¬ swapEdge i ⊆ ·))
