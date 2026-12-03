@@ -6,8 +6,9 @@ import Lightlike.PonzanoRegge.SphereRecognition
 Two triangles of a surface are adjacent in the dual graph when they share an edge (`DualAdj`). On a triangulated
 2-sphere (`IsSurfaceSphere`: connected vertex links, connected 1-skeleton) the triangles around one vertex are
 connected through triangles around that vertex (`dual_conn_star`), and a path in the 1-skeleton carries this across,
-so any two triangles are connected (`IsSurfaceSphere.dualConn`). This is the input of a rooted dual tree of an edge
-link.
+so any two triangles are connected (`IsSurfaceSphere.dualConn`). The dual rank of a triangle is its distance from a
+root triangle (`dualRank`), and every other triangle has a dual parent, adjacent to it and of smaller rank
+(`dualParent_spec`): a rooted dual tree of an edge link.
 -/
 
 open Finset
@@ -99,5 +100,56 @@ theorem IsSurfaceSphere.dualConn {L : Finset (Finset V)} (hL : IsSurfaceSphere L
       have hw : w ∈ verts2 L := mem_verts2.2 ⟨σ₀, hσ₀, hwσ₀⟩
       exact (ih hw σ₀ hσ₀ hwσ₀).trans (dual_conn_star hL.card (hL.link w' hw') hσ₀ hσ hw'σ₀ hw'σ)
   exact key c (hL.connected a ha c hc) hc ρ hρ hcρ
+
+/-- A dual path of length `n` from `a` to `b`. -/
+def DualPath (L : Finset (Finset V)) : ℕ → Finset V → Finset V → Prop
+  | 0, a, b => a = b
+  | n + 1, a, b => ∃ c, DualPath L n a c ∧ DualAdj L c b
+
+/-- Dual connection gives a dual path of some length. -/
+lemma exists_dualPath {L : Finset (Finset V)} {a b : Finset V} (h : Relation.ReflTransGen (DualAdj L) a b) :
+    ∃ n, DualPath L n a b := by
+  induction h with
+  | refl => exact ⟨0, rfl⟩
+  | tail _ hbc ih => obtain ⟨n, hn⟩ := ih; exact ⟨n + 1, _, hn, hbc⟩
+
+open Classical in
+/-- **The dual rank of a triangle**: its distance from the root triangle in the dual graph. -/
+noncomputable def dualRank (L : Finset (Finset V)) (root τ : Finset V) : ℕ :=
+  if h : ∃ n, DualPath L n root τ then Nat.find h else 0
+
+open Classical in
+/-- **The dual parent of a triangle**: the triangle before it on a shortest dual path from the root. -/
+noncomputable def dualParent (L : Finset (Finset V)) (root τ : Finset V) : Finset V :=
+  if h : ∃ c, DualPath L (dualRank L root τ - 1) root c ∧ DualAdj L c τ then Classical.choose h else τ
+
+/-- On a triangulated 2-sphere every triangle other than the root has a dual parent: adjacent to it, of smaller dual
+rank. -/
+theorem dualParent_spec {L : Finset (Finset V)} (hL : IsSurfaceSphere L) {root τ : Finset V} (hr : root ∈ L)
+    (hτ : τ ∈ L) (hne : τ ≠ root) :
+    DualAdj L (dualParent L root τ) τ ∧ dualRank L root (dualParent L root τ) < dualRank L root τ := by
+  classical
+  have hex : ∃ n, DualPath L n root τ := exists_dualPath (hL.dualConn hr hτ)
+  have hk : dualRank L root τ = Nat.find hex := by simp only [dualRank, hex, ↓reduceDIte]
+  have hp := Nat.find_spec hex
+  obtain ⟨k, hk1⟩ : ∃ k, Nat.find hex = k + 1 := by
+    rcases h0 : Nat.find hex with _ | k
+    · rw [h0] at hp; exact absurd hp.symm hne
+    · exact ⟨k, rfl⟩
+  rw [hk1] at hp
+  obtain ⟨c, hc, hcτ⟩ := hp
+  have hpar : ∃ c, DualPath L (dualRank L root τ - 1) root c ∧ DualAdj L c τ := by
+    rw [hk, hk1]; exact ⟨c, hc, hcτ⟩
+  have hspec := Classical.choose_spec hpar
+  have heq : dualParent L root τ = Classical.choose hpar := by simp only [dualParent, hpar, ↓reduceDIte]
+  rw [heq]
+  refine ⟨hspec.2, ?_⟩
+  have hex' : ∃ n, DualPath L n root (Classical.choose hpar) := ⟨_, hspec.1⟩
+  have hk2 : dualRank L root (Classical.choose hpar) = Nat.find hex' := by
+    unfold dualRank
+    exact dite_eq_left_of_eq_true (eq_true hex')
+  have : dualRank L root (Classical.choose hpar) ≤ dualRank L root τ - 1 := by
+    rw [hk2]; exact Nat.find_min' hex' hspec.1
+  omega
 
 end Lightlike.PR
