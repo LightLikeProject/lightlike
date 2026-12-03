@@ -173,7 +173,8 @@ of that colouring [108]. The slot coefficients are the weights of the tetrahedra
 one sum over the colours of its glued tetrahedra [108]. As a sum over all colours below the level, its coefficients are
 the weights `cyTetWeight` of the glued tetrahedra [109]. The dual graph of a triangulated 2-sphere (triangles adjacent
 through an edge) is connected [110]. Its rooted dual tree lifts to the rooted tree of the edge star that the glued
-family consumes [111]. The invariance itself is not yet formalized. [TODO]
+family consumes [111]. A crossed node is a twist phase times the Crane–Yetter vertex of its colouring [112]. The
+invariance itself is not yet formalized. [TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
 colours F of the blocks b, c with both new triads within the level of the F-move coefficient
@@ -347,6 +348,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
     `PR.dualRank`, `PR.dualParent`, `PR.dualParent_spec`, `PR.IsCotree`, `PR.cotree_cycle_zero`, `PR.cotree_connected`
 111. Lightlike/TuraevViro/CraneYetterEdgeStarTree.lean - `TV.upLink`, `TV.downLink`, `TV.card_upLink_inter`,
     `TV.edgeStarTree`, `TV.edgeStar_pm`
+112. Lightlike/TuraevViro/CraneYetterCrossRemove.lean - `TemperleyLieb.bundleX_mul_inv`, `TV.closedVal_slot_braid_W_inv`,
+    `TV.NodeKind.word_slot_unbraid`, `TV.StarTree.legs_parent_swap`, `TV.StarTree.vVal_gOf_crossed`
 
 ## References
 
