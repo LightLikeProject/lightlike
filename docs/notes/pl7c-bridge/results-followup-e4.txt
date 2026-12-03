@@ -1,0 +1,19 @@
+[    0.0s] E4: conjecture (b), all relabellings against the Wu test
+[    0.2s]   susp-bd-tet: 1/15 relabelled complexes done
+[    0.9s]   susp-bd-tet: 11/15 relabelled complexes done
+[    1.1s]   susp-bd-tet: distinct phi X 15; joined: 15 unobstructed + 0 obstructed; not joined: 0 obstructed + 0 unobstructed; control (Wu obstructs) 0  [non-discriminating level]
+[    1.1s]   C3*C3: 1/10 relabelled complexes done
+[    1.7s]   C3*C3: distinct phi X 10; joined: 1 unobstructed + 0 obstructed; not joined: 9 obstructed + 0 unobstructed; control (Wu obstructs) 9
+[    1.8s]   C3*C4: 1/105 relabelled complexes done
+[    4.2s]   C3*C4: 11/105 relabelled complexes done
+[    6.3s]   C3*C4: 21/105 relabelled complexes done
+[    8.4s]   C3*C4: 31/105 relabelled complexes done
+[   10.4s]   C3*C4: 41/105 relabelled complexes done
+[   12.5s]   C3*C4: 51/105 relabelled complexes done
+[   14.5s]   C3*C4: 61/105 relabelled complexes done
+[   16.5s]   C3*C4: 71/105 relabelled complexes done
+[   18.6s]   C3*C4: 81/105 relabelled complexes done
+[   20.6s]   C3*C4: 91/105 relabelled complexes done
+[   22.7s]   C3*C4: 101/105 relabelled complexes done
+[   23.5s]   C3*C4: distinct phi X 105; joined: 43 unobstructed + 0 obstructed; not joined: 62 obstructed + 0 unobstructed; control (Wu obstructs) 62
+[   23.5s] done

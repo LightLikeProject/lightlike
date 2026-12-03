@@ -1,0 +1,199 @@
+[    0.0s] E3b: conjecture (a) on all 8-vertex spheres
+[    0.0s]   enumeration: 2 classes so far
+[    0.0s]   enumeration: 4 classes so far
+[    0.1s]   enumeration: 9 classes so far
+[    0.1s]   enumeration: 15 classes so far
+[    0.1s]   enumeration: 23 classes so far
+[    0.2s]   enumeration: 31 classes so far
+[    0.2s]   enumeration: 38 classes so far
+[    0.3s]   enumeration: 43 classes so far
+[    0.3s]   enumeration: 47 classes so far
+[    0.3s]   enumeration: 47 classes so far
+[    0.4s]   8-vertex spheres: 39 (expected 39)
+[    0.8s]   reach sets 1/39
+[    2.7s]   reach sets 6/39
+[    4.5s]   reach sets 11/39
+[    8.1s]   reach sets 16/39
+[   12.3s]   reach sets 21/39
+[   15.6s]   reach sets 26/39
+[   21.7s]   reach sets 31/39
+[   26.0s]   reach sets 36/39
+[   28.5s]   pairs 1/741: joined 1, control failed 0
+[   51.6s]   pair 0,24: not joined at depth 3; at depth 4: 4
+[   65.3s]   pair 0,25: not joined at depth 3; at depth 4: 4
+[   85.7s]   pair 0,26: not joined at depth 3; at depth 4: 4
+[  104.1s]   pair 0,27: not joined at depth 3; at depth 4: 4
+[  134.5s]   pair 0,28: not joined at depth 3; at depth 4: 4
+[  154.2s]   pair 0,29: not joined at depth 3; at depth 4: 4
+[  173.9s]   pair 0,30: not joined at depth 3; at depth 4: None
+[  207.6s]   pair 0,31: not joined at depth 3; at depth 4: None
+[  214.1s]   pair 0,32: not joined at depth 3; at depth 4: None
+[  235.1s]   pair 0,33: not joined at depth 3; at depth 4: None
+[  247.0s]   pair 0,34: not joined at depth 3; at depth 4: None
+[  256.3s]   pair 0,35: not joined at depth 3; at depth 4: None
+[  276.7s]   pair 0,36: not joined at depth 3; at depth 4: None
+[  288.5s]   pair 0,37: not joined at depth 3; at depth 4: None
+[  294.2s]   pair 0,38: not joined at depth 3; at depth 4: None
+[  298.2s]   pair 1,8: not joined at depth 3; at depth 4: 4
+[  298.2s]   pairs 51/741: joined 42, control failed 40
+[  305.9s]   pair 1,16: not joined at depth 3; at depth 4: 4
+[  318.1s]   pair 1,24: not joined at depth 3; at depth 4: 4
+[  330.3s]   pair 1,25: not joined at depth 3; at depth 4: 4
+[  349.4s]   pair 1,26: not joined at depth 3; at depth 4: 4
+[  366.6s]   pair 1,27: not joined at depth 3; at depth 4: 4
+[  395.7s]   pair 1,28: not joined at depth 3; at depth 4: 4
+[  414.3s]   pair 1,29: not joined at depth 3; at depth 4: 4
+[  432.6s]   pair 1,30: not joined at depth 3; at depth 4: None
+[  464.4s]   pair 1,31: not joined at depth 3; at depth 4: None
+[  469.6s]   pair 1,32: not joined at depth 3; at depth 4: None
+[  488.4s]   pair 1,33: not joined at depth 3; at depth 4: None
+[  498.9s]   pair 1,34: not joined at depth 3; at depth 4: None
+[  506.8s]   pair 1,35: not joined at depth 3; at depth 4: None
+[  525.4s]   pair 1,36: not joined at depth 3; at depth 4: None
+[  535.8s]   pair 1,37: not joined at depth 3; at depth 4: None
+[  540.4s]   pair 1,38: not joined at depth 3; at depth 4: None
+[  552.3s]   pair 2,24: not joined at depth 3; at depth 4: 4
+[  564.3s]   pair 2,25: not joined at depth 3; at depth 4: 4
+[  583.3s]   pair 2,26: not joined at depth 3; at depth 4: 4
+[  600.3s]   pair 2,27: not joined at depth 3; at depth 4: 4
+[  629.4s]   pair 2,28: not joined at depth 3; at depth 4: 4
+[  629.4s]   pairs 101/741: joined 83, control failed 85
+[  647.9s]   pair 2,29: not joined at depth 3; at depth 4: 4
+[  665.9s]   pair 2,30: not joined at depth 3; at depth 4: None
+[  697.5s]   pair 2,31: not joined at depth 3; at depth 4: None
+[  702.6s]   pair 2,32: not joined at depth 3; at depth 4: None
+[  721.1s]   pair 2,33: not joined at depth 3; at depth 4: None
+[  731.3s]   pair 2,34: not joined at depth 3; at depth 4: None
+[  739.0s]   pair 2,35: not joined at depth 3; at depth 4: None
+[  757.5s]   pair 2,36: not joined at depth 3; at depth 4: None
+[  767.9s]   pair 2,37: not joined at depth 3; at depth 4: None
+[  772.4s]   pair 2,38: not joined at depth 3; at depth 4: None
+[  789.9s]   pair 3,30: not joined at depth 3; at depth 4: 4
+[  821.0s]   pair 3,31: not joined at depth 3; at depth 4: 4
+[  825.4s]   pair 3,32: not joined at depth 3; at depth 4: 4
+[  843.6s]   pair 3,33: not joined at depth 3; at depth 4: 4
+[  853.3s]   pair 3,34: not joined at depth 3; at depth 4: 4
+[  860.4s]   pair 3,35: not joined at depth 3; at depth 4: None
+[  878.4s]   pair 3,36: not joined at depth 3; at depth 4: None
+[  888.3s]   pair 3,37: not joined at depth 3; at depth 4: None
+[  892.2s]   pair 3,38: not joined at depth 3; at depth 4: None
+[  892.2s]   pairs 151/741: joined 120, control failed 127
+[  915.4s]   pair 4,30: not joined at depth 3; at depth 4: 4
+[  952.6s]   pair 4,31: not joined at depth 3; at depth 4: 4
+[  962.9s]   pair 4,32: not joined at depth 3; at depth 4: 4
+[  987.0s]   pair 4,33: not joined at depth 3; at depth 4: 4
+[ 1002.4s]   pair 4,34: not joined at depth 3; at depth 4: 4
+[ 1015.3s]   pair 4,35: not joined at depth 3; at depth 4: None
+[ 1039.0s]   pair 4,36: not joined at depth 3; at depth 4: None
+[ 1054.5s]   pair 4,37: not joined at depth 3; at depth 4: None
+[ 1064.0s]   pair 4,38: not joined at depth 3; at depth 4: None
+[ 1064.0s]   pairs 201/741: joined 166, control failed 161
+[ 1084.5s]   pair 5,30: not joined at depth 3; at depth 4: 4
+[ 1118.9s]   pair 5,31: not joined at depth 3; at depth 4: 4
+[ 1126.1s]   pair 5,32: not joined at depth 3; at depth 4: 4
+[ 1147.2s]   pair 5,33: not joined at depth 3; at depth 4: 4
+[ 1159.7s]   pair 5,34: not joined at depth 3; at depth 4: 4
+[ 1169.7s]   pair 5,35: not joined at depth 3; at depth 4: None
+[ 1190.5s]   pair 5,36: not joined at depth 3; at depth 4: None
+[ 1203.2s]   pair 5,37: not joined at depth 3; at depth 4: None
+[ 1209.9s]   pair 5,38: not joined at depth 3; at depth 4: None
+[ 1231.2s]   pair 6,30: not joined at depth 3; at depth 4: 4
+[ 1266.9s]   pair 6,31: not joined at depth 3; at depth 4: 4
+[ 1275.0s]   pair 6,32: not joined at depth 3; at depth 4: 4
+[ 1296.9s]   pair 6,33: not joined at depth 3; at depth 4: 4
+[ 1310.1s]   pair 6,34: not joined at depth 3; at depth 4: 4
+[ 1320.8s]   pair 6,35: not joined at depth 3; at depth 4: None
+[ 1342.3s]   pair 6,36: not joined at depth 3; at depth 4: None
+[ 1355.7s]   pair 6,37: not joined at depth 3; at depth 4: None
+[ 1363.1s]   pair 6,38: not joined at depth 3; at depth 4: None
+[ 1363.1s]   pairs 251/741: joined 208, control failed 203
+[ 1383.9s]   pair 7,30: not joined at depth 3; at depth 4: 4
+[ 1418.7s]   pair 7,31: not joined at depth 3; at depth 4: 4
+[ 1426.3s]   pair 7,32: not joined at depth 3; at depth 4: 4
+[ 1447.7s]   pair 7,33: not joined at depth 3; at depth 4: 4
+[ 1460.6s]   pair 7,34: not joined at depth 3; at depth 4: 4
+[ 1470.8s]   pair 7,35: not joined at depth 3; at depth 4: None
+[ 1491.8s]   pair 7,36: not joined at depth 3; at depth 4: None
+[ 1504.7s]   pair 7,37: not joined at depth 3; at depth 4: None
+[ 1511.7s]   pair 7,38: not joined at depth 3; at depth 4: None
+[ 1529.9s]   pair 8,33: not joined at depth 3; at depth 4: 4
+[ 1529.9s]   pairs 301/741: joined 254, control failed 244
+[ 1537.0s]   pair 8,35: not joined at depth 3; at depth 4: 4
+[ 1554.8s]   pair 8,36: not joined at depth 3; at depth 4: 4
+[ 1564.5s]   pair 8,37: not joined at depth 3; at depth 4: 4
+[ 1568.2s]   pair 8,38: not joined at depth 3; at depth 4: None
+[ 1574.6s]   pair 9,32: not joined at depth 3; at depth 4: 4
+[ 1583.7s]   pair 9,35: not joined at depth 3; at depth 4: 4
+[ 1603.7s]   pair 9,36: not joined at depth 3; at depth 4: 4
+[ 1615.4s]   pair 9,37: not joined at depth 3; at depth 4: 4
+[ 1621.2s]   pair 9,38: not joined at depth 3; at depth 4: 4
+[ 1621.2s]   pairs 351/741: joined 303, control failed 281
+[ 1639.2s]   pair 10,30: not joined at depth 3; at depth 4: 4
+[ 1644.3s]   pair 10,32: not joined at depth 3; at depth 4: None
+[ 1652.2s]   pair 10,35: not joined at depth 3; at depth 4: None
+[ 1670.5s]   pair 10,36: not joined at depth 3; at depth 4: 4
+[ 1680.8s]   pair 10,37: not joined at depth 3; at depth 4: 4
+[ 1685.3s]   pair 10,38: not joined at depth 3; at depth 4: 4
+[ 1700.0s]   pair 11,35: not joined at depth 3; at depth 4: 4
+[ 1725.8s]   pair 11,36: not joined at depth 3; at depth 4: 4
+[ 1743.2s]   pair 11,37: not joined at depth 3; at depth 4: 4
+[ 1754.6s]   pair 11,38: not joined at depth 3; at depth 4: 4
+[ 1754.6s]   pairs 401/741: joined 351, control failed 312
+[ 1766.4s]   pair 12,35: not joined at depth 3; at depth 4: 4
+[ 1789.2s]   pair 12,36: not joined at depth 3; at depth 4: 4
+[ 1803.8s]   pair 12,37: not joined at depth 3; at depth 4: 4
+[ 1812.4s]   pair 12,38: not joined at depth 3; at depth 4: 4
+[ 1832.6s]   pair 13,35: not joined at depth 3; at depth 4: 4
+[ 1863.5s]   pair 13,36: not joined at depth 3; at depth 4: 4
+[ 1885.6s]   pair 13,37: not joined at depth 3; at depth 4: 4
+[ 1903.5s]   pair 13,38: not joined at depth 3; at depth 4: 4
+[ 1903.5s]   pairs 451/741: joined 401, control failed 344
+[ 1919.6s]   pair 14,35: not joined at depth 3; at depth 4: 4
+[ 1946.3s]   pair 14,36: not joined at depth 3; at depth 4: 4
+[ 1964.8s]   pair 14,37: not joined at depth 3; at depth 4: 4
+[ 1977.4s]   pair 14,38: not joined at depth 3; at depth 4: 4
+[ 1987.4s]   pair 15,35: not joined at depth 3; at depth 4: 4
+[ 2008.1s]   pair 15,36: not joined at depth 3; at depth 4: 4
+[ 2020.6s]   pair 15,37: not joined at depth 3; at depth 4: 4
+[ 2027.2s]   pair 15,38: not joined at depth 3; at depth 4: 4
+[ 2027.2s]   pairs 501/741: joined 451, control failed 374
+[ 2035.3s]   pair 16,38: not joined at depth 3; at depth 4: None
+[ 2035.3s]   pairs 551/741: joined 500, control failed 406
+[ 2047.2s]   pair 20,32: not joined at depth 3; at depth 4: 4
+[ 2062.1s]   pair 20,35: not joined at depth 3; at depth 4: None
+[ 2070.7s]   pair 21,32: not joined at depth 3; at depth 4: 4
+[ 2070.7s]   pairs 601/741: joined 549, control failed 434
+[ 2082.0s]   pair 21,35: not joined at depth 3; at depth 4: None
+[ 2095.9s]   pair 24,32: not joined at depth 3; at depth 4: 4
+[ 2112.9s]   pair 24,35: not joined at depth 3; at depth 4: None
+[ 2112.9s]   pairs 651/741: joined 597, control failed 455
+[ 2126.9s]   pair 25,32: not joined at depth 3; at depth 4: 4
+[ 2143.4s]   pair 25,35: not joined at depth 3; at depth 4: None
+[ 2156.5s]   pair 25,38: not joined at depth 3; at depth 4: None
+[ 2176.9s]   pair 26,38: not joined at depth 3; at depth 4: None
+[ 2195.1s]   pair 27,38: not joined at depth 3; at depth 4: 4
+[ 2226.0s]   pair 28,32: not joined at depth 3; at depth 4: 4
+[ 2259.4s]   pair 28,35: not joined at depth 3; at depth 4: 4
+[ 2259.5s]   pairs 701/741: joined 644, control failed 491
+[ 2285.3s]   pair 30,37: not joined at depth 3; at depth 4: 4
+[ 2304.8s]   pair 30,38: not joined at depth 3; at depth 4: 4
+[ 2339.5s]   pair 31,32: not joined at depth 3; at depth 4: 4
+[ 2377.1s]   pair 31,35: not joined at depth 3; at depth 4: 4
+[ 2412.6s]   pair 31,38: not joined at depth 3; at depth 4: 4
+[ 2434.3s]   pair 32,33: not joined at depth 3; at depth 4: 4
+[ 2446.7s]   pair 32,34: not joined at depth 3; at depth 4: 4
+[ 2468.0s]   pair 32,36: not joined at depth 3; at depth 4: None
+[ 2480.6s]   pair 32,37: not joined at depth 3; at depth 4: None
+[ 2486.8s]   pair 32,38: not joined at depth 3; at depth 4: None
+[ 2512.3s]   pair 33,35: not joined at depth 3; at depth 4: 4
+[ 2527.9s]   pair 34,35: not joined at depth 3; at depth 4: 4
+[ 2546.7s]   pair 34,37: not joined at depth 3; at depth 4: 4
+[ 2558.4s]   pair 34,38: not joined at depth 3; at depth 4: 4
+[ 2582.3s]   pair 35,36: not joined at depth 3; at depth 4: 4
+[ 2597.6s]   pair 35,37: not joined at depth 3; at depth 4: 4
+[ 2606.7s]   pair 35,38: not joined at depth 3; at depth 4: 4
+[ 2634.6s]   pair 36,37: not joined at depth 3; at depth 4: 4
+[ 2655.8s]   pair 36,38: not joined at depth 3; at depth 4: 4
+[ 2667.9s]   pair 37,38: not joined at depth 3; at depth 4: 4
+[ 2667.9s]   level 8 (all): pairs 741, joined up to isomorphism 681, control (labelled) failed 521
+[ 2668.0s] done

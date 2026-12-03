@@ -1,0 +1,31 @@
+[    0.0s] E2: the local question
+[    0.0s]   enumeration: 2 classes so far
+[    0.0s]   enumeration: 4 classes so far
+[    0.1s]   enumeration: 9 classes so far
+[    0.1s]   enumeration: 15 classes so far
+[    0.1s]   enumeration: 23 classes so far
+[    0.2s]   enumeration: 31 classes so far
+[    0.2s]   enumeration: 38 classes so far
+[    0.3s]   enumeration: 43 classes so far
+[    0.3s]   enumeration: 47 classes so far
+[    0.3s]   enumeration: 47 classes so far
+[    0.3s]   3-spheres with <= 7 vertices up to isomorphism: [(5, 1), (6, 2), (7, 5)] (expected 5:1, 6:2, 7:5)
+[    0.3s]   bd-4-simplex: edges 10; W and S joined at depth 1: 10; control (S lacks the edge ab of K): 10
+[    0.3s]   susp-bd-tet: edges 14; W and S joined at depth 1: 14; control (S lacks the edge ab of K): 14
+[    0.3s]   C3*C3: edges 15; W and S joined at depth 1: 15; control (S lacks the edge ab of K): 15
+[    0.3s]   C3*C4: edges 19; W and S joined at depth 1: 19; control (S lacks the edge ab of K): 19
+[    0.4s]   susp-octahedron: edges 24; W and S joined at depth 1: 24; control (S lacks the edge ab of K): 24
+[    0.4s]   C3*C5: edges 23; W and S joined at depth 1: 23; control (S lacks the edge ab of K): 23
+[    0.4s]   Y_f (susp-oct): edges 25; W and S joined at depth 1: 25; control (S lacks the edge ab of K): 25
+[    0.4s]   Y_f' (susp-oct): edges 25; W and S joined at depth 1: 25; control (S lacks the edge ab of K): 25
+[    0.5s]   phi C3*C3, phi=(0 3): edges 15; W and S joined at depth 1: 15; control (S lacks the edge ab of K): 15
+[    0.5s]   sphere5v5t#0: edges 10; W and S joined at depth 1: 10; control (S lacks the edge ab of K): 10
+[    0.5s]   sphere6v8t#1: edges 14; W and S joined at depth 1: 14; control (S lacks the edge ab of K): 14
+[    0.5s]   sphere6v9t#2: edges 15; W and S joined at depth 1: 15; control (S lacks the edge ab of K): 15
+[    0.5s]   sphere7v11t#3: edges 18; W and S joined at depth 1: 18; control (S lacks the edge ab of K): 18
+[    0.5s]   sphere7v12t#4: edges 19; W and S joined at depth 1: 19; control (S lacks the edge ab of K): 19
+[    0.5s]   sphere7v12t#5: edges 19; W and S joined at depth 1: 19; control (S lacks the edge ab of K): 19
+[    0.5s]   sphere7v13t#6: edges 20; W and S joined at depth 1: 20; control (S lacks the edge ab of K): 20
+[    0.5s]   sphere7v14t#7: edges 21; W and S joined at depth 1: 21; control (S lacks the edge ab of K): 21
+[    0.5s]   E2 total: 306/306 joined; control failed in 306/306
+[    0.5s] done

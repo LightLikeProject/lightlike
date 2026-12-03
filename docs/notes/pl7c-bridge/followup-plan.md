@@ -1,6 +1,6 @@
 # PL7 follow-up: forward confluence up to relabelling — pre-registered rules
 
-Written before any run (3 December 2026). Numbers only; no Lean. Script: `followup.py` in this folder,
+Written before any run (2026-12-03 20:41 EET, before the first run of followup.py). Numbers only; no Lean. Script: `followup.py` in this folder,
 run as `python3 -u -I followup.py <experiment>`; output in `results-followup-<experiment>.txt`. Every run
 prints progress per item and stops itself if its peak resident memory passes 8 GB (a watchdog on
 `resource.getrusage`, since macOS has no `RLIMIT_AS`). A run silent for an hour is stopped and fixed.
@@ -67,3 +67,11 @@ bug) and every unobstructed pair joined. **Control:** the Wu test must obstruct 
 
 For each experiment: the counts per level, the control's failures per level, the verdict, and the
 first failing case if any. Fail on (a) or (b): what fails, and how it sharpens (b).
+
+## E3b. Conjecture (a) on all 8-vertex spheres (added 2026-12-03 20:43 EET, after E3, before running E3b)
+
+E3 joined every pair up to isomorphism, but its labelled control failed in fewer than 5 pairs at each
+level, so no level counted. E3b adds the level of all 3-spheres with 8 vertices (the 39 found by the E2
+enumeration, which matches the known count): all pairs, depth 3 per side up to isomorphism, a pair not
+joined searched again at depth 4. Same pass rule and control as E3: every pair joined up to isomorphism,
+and the labelled join (labels `0, …, 7`, depth 3) fails in at least 5 pairs.
