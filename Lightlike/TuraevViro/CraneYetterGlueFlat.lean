@@ -432,6 +432,103 @@ theorem treeExp_eq_flat (θ₀ : ℝ) (r : ℕ) : ∀ d n, G.IsTreeAt d n → �
     rw [Finset.prod_union hTU, hprodT, hprodU, A1, A2, A3, Finset.prod_mul_distrib]
     ring
 
+/-- The channels of a glued slot agree: the same colour at the start and the end legs. -/
+def Match (x : Fin N × Fin 5) (p : ℕ × ℕ) : Prop :=
+  (G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * p.1 = (G.tgt x.1 x.2).1 + (G.tgt x.1 x.2).2 - 2 * p.2
+
+/-- Matching is decidable. -/
+instance (x : Fin N × Fin 5) : DecidablePred (G.Match x) := fun _ => by unfold Match; infer_instance
+
+/-- The colours of a glued slot within the level: those of its matching channel pairs. -/
+def colSet (r : ℕ) (x : Fin N × Fin 5) : Finset ℕ :=
+  ((G.edgeChan r x).filter (G.Match x)).image fun p => (G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * p.1
+
+/-- The channel pair of a colour at a glued slot. -/
+def pairOf (x : Fin N × Fin 5) (e : ℕ) : ℕ × ℕ :=
+  (arms15 (G.src x.1 x.2).1 (G.src x.1 x.2).2 e, arms15 (G.tgt x.1 x.2).1 (G.tgt x.1 x.2).2 e)
+
+/-- A matching channel pair within the level is the pair of its colour. -/
+lemma pairOf_of_match {r : ℕ} {x : Fin N × Fin 5} {p : ℕ × ℕ} (hp : p ∈ G.edgeChan r x) (hm : G.Match x p) :
+    G.pairOf x ((G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * p.1) = p := by
+  simp only [edgeChan, Finset.mem_product] at hp
+  have h1 := mem_filter_channel hp.1
+  have h2 := mem_filter_channel hp.2
+  unfold Match at hm
+  unfold pairOf arms15
+  ext <;> simp only <;> omega
+
+/-- **The sum over the assignments of channel pairs is the sum over the assignments of colours**, when the slot weights
+vanish off matching pairs. -/
+theorem sum_asgn_eq_sum_col (r : ℕ) (E : Finset (Fin N × Fin 5)) (w : Fin N × Fin 5 → ℕ × ℕ → ℂ)
+    (hw : ∀ x ∈ E, ∀ p, ¬ G.Match x p → w x p = 0) (F : (Fin N × Fin 5 → ℕ × ℕ) → ℂ) :
+    ∑ g ∈ asgn E (G.edgeChan r) (0, 0), (∏ x ∈ E, w x (g x)) * F g =
+      ∑ e ∈ asgn E (G.colSet r) 0, (∏ x ∈ E, w x (G.pairOf x (e x))) *
+        F (fun x => if x ∈ E then G.pairOf x (e x) else (0, 0)) := by
+  classical
+  rw [← Finset.sum_filter_of_ne (p := fun g => ∀ x ∈ E, G.Match x (g x))]
+  swap
+  · intro g _ hne
+    by_contra hall
+    apply hne
+    push Not at hall
+    obtain ⟨x, hx, hnm⟩ := hall
+    rw [Finset.prod_eq_zero hx (hw x hx _ hnm), zero_mul]
+  refine Finset.sum_nbij' (fun g x => if x ∈ E then (G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * (g x).1 else 0)
+    (fun e x => if x ∈ E then G.pairOf x (e x) else (0, 0)) ?_ ?_ ?_ ?_ ?_
+  · intro g hg
+    simp only [Finset.mem_filter] at hg
+    simp only [asgn, Fintype.mem_piFinset]
+    intro x
+    by_cases hx : x ∈ E
+    · simp only [hx, ↓reduceIte, colSet, Finset.mem_image, Finset.mem_filter]
+      exact ⟨g x, ⟨asgn_on hg.1 hx, hg.2 x hx⟩, rfl⟩
+    · simp [hx]
+  · intro e he
+    simp only [Finset.mem_filter, asgn, Fintype.mem_piFinset]
+    have hon : ∀ x ∈ E, ∃ p ∈ G.edgeChan r x, G.Match x p ∧
+        (G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * p.1 = e x := by
+      intro x hx
+      have := asgn_on he hx
+      simp only [colSet, Finset.mem_image, Finset.mem_filter] at this
+      obtain ⟨p, ⟨hp, hm⟩, hpe⟩ := this
+      exact ⟨p, hp, hm, hpe⟩
+    refine ⟨fun x => ?_, fun x hx => ?_⟩
+    · by_cases hx : x ∈ E
+      · obtain ⟨p, hp, hm, hpe⟩ := hon x hx
+        simp only [hx, ↓reduceIte]
+        rw [← hpe, G.pairOf_of_match hp hm]; exact hp
+      · simp [hx]
+    · obtain ⟨p, hp, hm, hpe⟩ := hon x hx
+      simp only [hx, ↓reduceIte]
+      rw [← hpe, G.pairOf_of_match hp hm]; exact hm
+  · intro g hg
+    simp only [Finset.mem_filter] at hg
+    funext x
+    by_cases hx : x ∈ E
+    · simp only [hx, ↓reduceIte]; exact G.pairOf_of_match (asgn_on hg.1 hx) (hg.2 x hx)
+    · simp [hx, asgn_off hg.1 hx]
+  · intro e he
+    funext x
+    by_cases hx : x ∈ E
+    · have := asgn_on he hx
+      simp only [colSet, Finset.mem_image, Finset.mem_filter] at this
+      obtain ⟨p, ⟨hp, hm⟩, hpe⟩ := this
+      simp only [hx, ↓reduceIte]
+      rw [← hpe, G.pairOf_of_match hp hm]
+    · simp [hx, asgn_off he hx]
+  · intro g hg
+    simp only [Finset.mem_filter] at hg
+    have hg' : g = fun x => if x ∈ E then G.pairOf x
+        ((fun x => if x ∈ E then (G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * (g x).1 else 0) x) else (0, 0) := by
+      funext x
+      by_cases hx : x ∈ E
+      · simp only [hx, ↓reduceIte]; exact (G.pairOf_of_match (asgn_on hg.1 hx) (hg.2 x hx)).symm
+      · simp [hx, asgn_off hg.1 hx]
+    conv_lhs => rw [hg']
+    congr 1
+    refine Finset.prod_congr rfl fun x hx => ?_
+    simp [hx]
+
 end GlueTree
 
 end Lightlike.TV

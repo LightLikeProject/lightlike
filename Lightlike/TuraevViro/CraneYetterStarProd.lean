@@ -11,9 +11,12 @@ parent's channel in the slot towards its parent, the dumbbells of its colours el
 of the glued word are the product over all 4-simplices of the closed nodes with these words
 (`StarTree.nodesVal_root_eq_prod`).
 
-Through an uncrossed gluing the legs of the two slots match in order (`StarTree.legs_parent_eq`). So on the assignment of
-a colouring of the tetrahedra (`StarTree.gOf`) the slot words of an uncrossed node are the dumbbells of that colouring
-(`StarTree.vWords_gOf`), and at `θ₀ = -π/r` the node is the Crane–Yetter vertex of the colouring (`StarTree.vVal_gOf`).
+Through an uncrossed gluing the legs of the two slots match in order (`StarTree.legs_parent_eq`). So on the assignment
+of a colouring of the tetrahedra (`StarTree.gOf`) the slot words of an uncrossed node are the dumbbells of that
+colouring (`StarTree.vWords_gOf`), and at `θ₀ = -π/r` the node is the Crane–Yetter vertex of the colouring
+(`StarTree.vVal_gOf`).
+The coefficient of a glued slot is the weight of its tetrahedron (`StarTree.ecoef_star`), and the glued word is one sum
+over the colours of the glued tetrahedra (`StarTree.toGlue_closedVal_eq_colSum`).
 -/
 
 open Finset Lightlike.TemperleyLieb
@@ -462,5 +465,100 @@ theorem vVal_gOf {r : ℕ} (hr : 2 ≤ r) (col' : Finset V → ℕ) (c : Fin #S)
     (hq _ _ _ q4t (hb _) (hb _) (hI _))
 
 end StarTree
+
+section ecoefRoot
+
+/-- **The coefficient of a glued slot on the channel pair of a colour** at `θ₀ = -π/r`: `Δ_e / (θ(start legs, e)
+θ(end legs, e))`. -/
+lemma _root_.Lightlike.TV.GlueTree.ecoef_pairOf_root {N : ℕ} (G : GlueTree N) {r : ℕ} (hr : 2 ≤ r)
+    {x : Fin N × Fin 5} (hk : (G.kid x.1 x.2).isSome) {e : ℕ}
+    (h1 : qAdm r (G.src x.1 x.2).1 (G.src x.1 x.2).2 e) (h2 : qAdm r (G.tgt x.1 x.2).1 (G.tgt x.1 x.2).2 e) :
+    G.ecoef (-(Real.pi / r)) x (G.pairOf x e) =
+      ((tlDelta r e / (tlTheta r (G.src x.1 x.2).1 (G.src x.1 x.2).2 e *
+        tlTheta r (G.tgt x.1 x.2).1 (G.tgt x.1 x.2).2 e) : ℝ) : ℂ) := by
+  have t1 := h1; have t2 := h2
+  unfold qAdm Lightlike.Pentagon.Tri at t1 t2
+  have ea : (G.src x.1 x.2).1 + (G.src x.1 x.2).2 - 2 * arms15 (G.src x.1 x.2).1 (G.src x.1 x.2).2 e = e := by
+    unfold arms15; omega
+  have eb : (G.tgt x.1 x.2).1 + (G.tgt x.1 x.2).2 - 2 * arms15 (G.tgt x.1 x.2).1 (G.tgt x.1 x.2).2 e = e := by
+    unfold arms15; omega
+  obtain ⟨val, hval⟩ := Option.isSome_iff_exists.1 hk
+  unfold GlueTree.ecoef GlueTree.pairOf
+  rw [hval]
+  simp only [ea, eb, ↓reduceIte]
+  have key := slotCoef_root_tl hr (a := (G.src x.1 x.2).1) (b := (G.src x.1 x.2).2) (c := (G.tgt x.1 x.2).1)
+    (d := (G.tgt x.1 x.2).2) (i := arms15 (G.src x.1 x.2).1 (G.src x.1 x.2).2 e)
+    (j := arms15 (G.tgt x.1 x.2).1 (G.tgt x.1 x.2).2 e) (by unfold arms15; omega) (by unfold arms15; omega)
+    (by unfold arms15; omega) (by unfold arms15; omega) (by rw [ea, eb]) (by rw [ea]; exact h1) (by rw [eb]; exact h2)
+  rw [ea] at key
+  exact key
+
+end ecoefRoot
+
+section tetWeight
+
+variable {S : Finset (Finset V)} (T : StarTree S) (hS : ∀ s ∈ S, #s = 5) (col : Finset V → ℕ) (o : Finset V → ℤ)
+
+/-- **The coefficient of a glued slot of an edge star is the weight of its tetrahedron** at `θ₀ = -π/r`, for a colouring
+`col'` with the colour `e` on the tetrahedron and the colours of `col` on the triangles. -/
+theorem StarTree.ecoef_star {r : ℕ} (hr : 2 ≤ r) {n : Fin #S} {m : Fin 5} (hm : m ∈ (T.toGlue hS col o).kidSet n)
+    (col' : Finset V → ℕ) (htri : ∀ F : Finset V, #F ≤ 3 → col' F = col F) {e : ℕ}
+    (he : col' (slotTet (starNode S n) (hS _ (starNode_mem S n)) m) = e)
+    (h1 : qAdm r ((T.toGlue hS col o).src n m).1 ((T.toGlue hS col o).src n m).2 e)
+    (h2 : qAdm r ((T.toGlue hS col o).tgt n m).1 ((T.toGlue hS col o).tgt n m).2 e) :
+    (T.toGlue hS col o).ecoef (-(Real.pi / r)) (n, m) ((T.toGlue hS col o).pairOf (n, m) e) =
+      (cyTetWeight r col' (slotTet (starNode S n) (hS _ (starNode_mem S n)) m) : ℂ) := by
+  have hk : ((T.toGlue hS col o).kid n m).isSome := (Finset.mem_filter.1 hm).2
+  rw [(T.toGlue hS col o).ecoef_pairOf_root hr (x := (n, m)) hk h1 h2]
+  have ht4 := card_slotTet (starNode S n) (hS _ (starNode_mem S n)) m
+  set t := slotTet (starNode S n) (hS _ (starNode_mem S n)) m with htdef
+  have hf : ∀ j : Fin 4, col' (t.erase (t.orderEmbOfFin ht4 j)) =
+      col (tetFace (starNode S n) (hS _ (starNode_mem S n)) m j) := by
+    intro j
+    rw [tetFace_eq]
+    refine htri _ ?_
+    rw [Finset.card_erase_of_mem (Finset.orderEmbOfFin_mem _ _ _), ht4]
+  unfold cyTetWeight
+  simp only [ht4, ↓reduceDIte, he, hf]
+  have eJ : (T.toGlue hS col o).J n = revJ (vertJ col (starNode S n) (hS _ (starNode_mem S n))) := rfl
+  have th : ∀ a b : ℕ, tlTheta r e a b = tlTheta r a b e := fun a b =>
+    (tlTheta_swap12 r a e b).trans (tlTheta_swap23 r a b e)
+  have s02 := tlTheta_swap12 r (col (tetFace (starNode S n) (hS _ (starNode_mem S n)) m 0))
+    (col (tetFace (starNode S n) (hS _ (starNode_mem S n)) m 2)) e
+  have s13 := tlTheta_swap12 r (col (tetFace (starNode S n) (hS _ (starNode_mem S n)) m 1))
+    (col (tetFace (starNode S n) (hS _ (starNode_mem S n)) m 3)) e
+  simp only [GlueTree.src, GlueTree.tgt, NodeKind.slotSrc, NodeKind.slotTgt, eJ, slotLow_vert, slotUp_vert]
+  split_ifs <;> simp only [th, s02, s13] <;> push_cast <;> ring
+
+/-- **The glued word of an edge star as one sum over the colours of its glued tetrahedra** at `θ₀ = -π/r`: the sum
+over the assignments of colours within the level to the glued slots of the product of the slot coefficients (the
+weights of the tetrahedra, `StarTree.ecoef_star`) times the product over all 4-simplices of the closed nodes on the
+channel pairs of these colours (the Crane–Yetter vertices where uncrossed, `StarTree.vVal_gOf`). -/
+theorem StarTree.toGlue_closedVal_eq_colSum
+    (hpm : ∀ t : Finset V, ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, t ⊆ a → t ⊆ b → t ⊆ c → #t = 4 → a = b ∨ a = c ∨ b = c)
+    (hT : ∀ n, Net15jAdmissible ((T.toGlue hS col o).J n) ((T.toGlue hS col o).I n)) {r : ℕ} (hr3 : 3 ≤ r)
+    (hJ : ∀ n s, (T.toGlue hS col o).J n s ≤ r - 2) (hI : ∀ n m, (T.toGlue hS col o).I n m ≤ r - 2)
+    (n₀ : Fin #S) (hn₀ : starNode S n₀ = T.root) (d : ℕ) (hd : ∀ c : Fin #S, T.depth (starNode S c) < d) :
+    closedVal (((T.toGlue hS col o).kind n₀).word ((T.toGlue hS col o).J n₀) (-(Real.pi / r))
+        (fun m => if m ∈ (T.toGlue hS col o).kidSet n₀ then (T.toGlue hS col o).glueD (-(Real.pi / r)) d n₀ m
+          else (T.toGlue hS col o).nodeDumb (-(Real.pi / r)) n₀ m)) =
+      ∑ e ∈ asgn ((T.toGlue hS col o).subE d n₀) ((T.toGlue hS col o).colSet r) 0,
+        (∏ x ∈ (T.toGlue hS col o).subE d n₀,
+          (T.toGlue hS col o).ecoef (-(Real.pi / r)) x ((T.toGlue hS col o).pairOf x (e x))) *
+        ∏ c : Fin #S, T.vVal hS col o (-(Real.pi / r))
+          (fun x => if x ∈ (T.toGlue hS col o).subE d n₀ then (T.toGlue hS col o).pairOf x (e x) else (0, 0)) c := by
+  have hθ₀ : IsRootAngle r (-(Real.pi / r)) := Or.inr rfl
+  rw [T.toGlue_closedVal_eq_flat hS col o hpm hT hθ₀ hr3 hJ hI d n₀,
+    (T.toGlue hS col o).sum_asgn_eq_sum_col r _ _ (fun x _ p hp => by
+      unfold GlueTree.ecoef
+      cases (T.toGlue hS col o).kid x.1 x.2 with
+      | none => rfl
+      | some _ =>
+        unfold GlueTree.Match at hp
+        simp only [hp, ↓reduceIte])]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [T.nodesVal_root_eq_prod hS col o hpm _ _ n₀ hn₀ d hd]
+
+end tetWeight
 
 end Lightlike.TV

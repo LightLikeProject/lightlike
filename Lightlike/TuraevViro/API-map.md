@@ -315,13 +315,15 @@ colours F of the blocks b, c with both new triads within the level of the F-move
     `TV.NodeKind.closedVal_word_colDumb_rev`, `TV.NodeKind.closedVal_word_colDumb_cyVertexAt`, `TV.slotCoef_root_tl`,
     `TV.NodeKind.dumb_eq_colDumb`
 99. Lightlike/TuraevViro/CraneYetterGlueFlat.lean - `TV.asgn`, `TV.sum_asgn_union`, `TV.prod_sum_asgn`,
-    `TV.GlueTree.subE`, `TV.GlueTree.IsTreeAt`, `TV.GlueTree.nodesVal`, `TV.GlueTree.treeExp_eq_flat`
+    `TV.GlueTree.subE`, `TV.GlueTree.IsTreeAt`, `TV.GlueTree.nodesVal`, `TV.GlueTree.treeExp_eq_flat`,
+    `TV.GlueTree.sum_asgn_eq_sum_col`
 100. Lightlike/TuraevViro/CraneYetterStarTree.lean - `TV.slotTet`, `TV.tetFace`, `TV.tetFace_eq`, `TV.slotLow_vert`,
     `TV.slotUp_vert`, `TV.StarTree`, `TV.StarTree.toGlue`, `TV.StarTree.toGlue_fits`, `TV.StarTree.toGlue_isTreeAt`,
     `TV.StarTree.toGlue_closedVal_eq_flat`
 101. Lightlike/TuraevViro/CraneYetterStarProd.lean - `TV.StarTree.kid_parent`, `TV.StarTree.kid_eq_some`,
     `TV.StarTree.vWords`, `TV.StarTree.vVal`, `TV.StarTree.nodesVal_root_eq_prod`, `TV.StarTree.legs_parent_eq`,
-    `TV.StarTree.gOf`, `TV.StarTree.vWords_gOf`, `TV.StarTree.vVal_gOf`
+    `TV.StarTree.gOf`, `TV.StarTree.vWords_gOf`, `TV.StarTree.vVal_gOf`, `TV.GlueTree.ecoef_pairOf_root`,
+    `TV.StarTree.ecoef_star`, `TV.StarTree.toGlue_closedVal_eq_colSum`
 
 ## References
 
