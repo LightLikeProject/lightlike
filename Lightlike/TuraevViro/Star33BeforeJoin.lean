@@ -196,6 +196,39 @@ theorem evalWordQ_host1BotWord_bend (a : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}
     ← mul_assoc, ← mul_assoc, ← hb']
   simp only [mul_assoc]
 
+/-- **The left input of a dual vertex turned up**: `W(a, b; m)` at `y` is `V(a, c; a - m)` at `y + a`, with
+`c = a + b - 2m`, which takes the right input `b` and gives `a` as an output, whose band then turns over to the left
+and down into the old input by the rainbow of caps `N*(y, a)` (a snake and the bend `Wop_nestCup_left`). -/
+theorem sh_Wop_eq_nestCap_Vop (q : kˣ) {a b m : ℕ} (hka : m ≤ a) (hkb : m ≤ b)
+    (hd : ∀ j, j < a → chebD (loopVal q) j ≠ 0) (y : ℕ) :
+    (sh y (Wop q a b m) : Module.End k (ModelSpace k)) =
+      nestCap q y a * sh (y + a) (Vop q a (a + b - 2 * m) (a - m)) := by
+  have s1 : (nestCap q y a * nestCup q (y + a) a : Module.End k (ModelSpace k)) = 1 := by
+    have := snake_right (k := k) q (l := y) (n := a) (p := y + a) rfl 1
+    rwa [mul_one] at this
+  have c1 : nestCap q y a * sh (y + 2 * a) (Wop q a b m) = (sh y (Wop q a b m) * nestCap q y a :
+      Module.End k (ModelSpace k)) := nestCap_comm_sh (k := k) q (le_refl y) _ a
+  have hb := congrArg (sh (y + a)) (Wop_nestCup_left (k := k) q (a := a) (b := b) (f := m) hka hkb hd)
+  rw [sh_mul, sh_sh, sh_nestCup, zero_add, show y + a + a = y + 2 * a by ring] at hb
+  calc (sh y (Wop q a b m) : Module.End k (ModelSpace k))
+      = sh y (Wop q a b m) * (nestCap q y a * nestCup q (y + a) a) := by rw [s1, mul_one]
+    _ = nestCap q y a * (sh (y + 2 * a) (Wop q a b m) * nestCup q (y + a) a) := by
+        rw [← mul_assoc, ← c1, mul_assoc]
+    _ = _ := by rw [hb]
+
+/-- **The vertex of `0̂` of a cut word at `1̂` turned**: after `net15jCut1RQ_eq_bend`, the dual vertex
+`W(I0, 234; 234 - i₀)` is the vertex `V(I0, 124; I0 - (234 - i₀))`, which takes the band `234` from below and gives
+`I0` and `124` as outputs; its output `I0` turns over to the left into the band `I0` coming from below. -/
+theorem vertex0_turn (q : kˣ) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (hd : ∀ j, j < I 0 → chebD (loopVal q) j ≠ 0) (y : ℕ) :
+    (sh y (Wop q (I 0) (J {2, 3, 4}) (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) :
+        Module.End k (ModelSpace k)) =
+      nestCap q y (I 0) *
+        sh (y + I 0) (Vop q (I 0) (J {1, 2, 4}) (I 0 - (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2))) := by
+  obtain ⟨a1, a2, a3⟩ := h0.arms
+  rw [sh_Wop_eq_nestCap_Vop q (by omega) (by omega) hd y,
+    show I 0 + J {2, 3, 4} - 2 * (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) = J {1, 2, 4} by omega]
+
 end guest
 
 end Lightlike.TV
