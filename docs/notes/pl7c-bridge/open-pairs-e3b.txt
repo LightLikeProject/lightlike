@@ -1,0 +1,61 @@
+E3b pairs not joined up to isomorphism at depth 4 (index i, j into the 8-vertex spheres in the order of followup.small_spheres; tetrahedra of each)
+0 30 14 19 excluded by counting
+0 31 14 19 excluded by counting
+0 32 14 19 excluded by counting
+0 33 14 19 excluded by counting
+0 34 14 19 excluded by counting
+0 35 14 20 excluded by counting
+0 36 14 20 excluded by counting
+0 37 14 20 excluded by counting
+0 38 14 20 excluded by counting
+1 30 14 19 excluded by counting
+1 31 14 19 excluded by counting
+1 32 14 19 excluded by counting
+1 33 14 19 excluded by counting
+1 34 14 19 excluded by counting
+1 35 14 20 excluded by counting
+1 36 14 20 excluded by counting
+1 37 14 20 excluded by counting
+1 38 14 20 excluded by counting
+2 30 14 19 excluded by counting
+2 31 14 19 excluded by counting
+2 32 14 19 excluded by counting
+2 33 14 19 excluded by counting
+2 34 14 19 excluded by counting
+2 35 14 20 excluded by counting
+2 36 14 20 excluded by counting
+2 37 14 20 excluded by counting
+2 38 14 20 excluded by counting
+3 35 15 20 excluded by counting
+3 36 15 20 excluded by counting
+3 37 15 20 excluded by counting
+3 38 15 20 excluded by counting
+4 35 15 20 excluded by counting
+4 36 15 20 excluded by counting
+4 37 15 20 excluded by counting
+4 38 15 20 excluded by counting
+5 35 15 20 excluded by counting
+5 36 15 20 excluded by counting
+5 37 15 20 excluded by counting
+5 38 15 20 excluded by counting
+6 35 15 20 excluded by counting
+6 36 15 20 excluded by counting
+6 37 15 20 excluded by counting
+6 38 15 20 excluded by counting
+7 35 15 20 excluded by counting
+7 36 15 20 excluded by counting
+7 37 15 20 excluded by counting
+7 38 15 20 excluded by counting
+8 38 16 20 open at the bound
+10 32 16 19 open at the bound
+10 35 16 20 open at the bound
+16 38 17 20 open at the bound
+20 35 17 20 open at the bound
+21 35 17 20 open at the bound
+24 35 18 20 open at the bound
+25 35 18 20 open at the bound
+25 38 18 20 open at the bound
+26 38 18 20 open at the bound
+32 36 19 20 open at the bound
+32 37 19 20 open at the bound
+32 38 19 20 open at the bound

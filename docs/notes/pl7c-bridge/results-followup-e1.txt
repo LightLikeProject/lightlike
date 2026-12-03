@@ -1,0 +1,12 @@
+[    0.0s] E1: the reduction
+[    0.0s]   bd-4-simplex: tetrahedra 5/5 match; triangles 10/10 match
+[    0.0s]   susp-bd-tet: tetrahedra 8/8 match; triangles 16/16 match
+[    0.0s]   C3*C3: tetrahedra 9/9 match; triangles 18/18 match
+[    0.0s]   C3*C4: tetrahedra 12/12 match; triangles 24/24 match
+[    0.0s]   susp-octahedron: tetrahedra 16/16 match; triangles 32/32 match
+[    0.0s]   C3*C5: tetrahedra 15/15 match; triangles 30/30 match
+[    0.0s]   C3*C3: edges with link length 3: 6; chain legal and = stellar: 6; control (no final 3-2) differs: 6
+[    0.0s]   C4*C4: edges with link length 4: 24; chain legal and = stellar: 24; control (no final 3-2) differs: 24
+[    0.0s]   C5*C5: edges with link length 5: 10; chain legal and = stellar: 10; control (no final 3-2) differs: 10
+[    0.0s]   C6*C6: edges with link length 6: 12; chain legal and = stellar: 12; control (no final 3-2) differs: 12
+[    0.0s] done

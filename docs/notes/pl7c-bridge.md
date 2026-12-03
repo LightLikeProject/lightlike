@@ -370,6 +370,48 @@ with odd linking number (Conway–Gordon 1983, Sachs 1983; cited from memory, no
 moves it. (2) Lemma A (forward moves keep every old edge, up to isotopy rel vertices) is the step
 that turns a combinatorial question into one about spatial graphs. No source stating it was found.
 
+## 6. Follow-up: forward confluence up to relabelling
+
+Owner's order of 3 December 2026: numbers only. Rules, cases and controls were fixed before the runs in
+`pl7c-bridge/followup-plan.md`; the script is `followup.py`, its outputs `results-followup-*.txt`.
+
+- **E1, the reduction: PASS** (MEASURED). Starring a tetrahedron is one 1-4 move; starring a triangle is
+  a 1-4 then one 2-3 move; starring an edge with link of length `k` is a 1-4 move, `k − 2` 2-3 moves and
+  one 3-2 move, every move legal, the result equal to the stellar subdivision as a labelled complex: all
+  tetrahedra and triangles of the six spheres, and all edges of `C_k ⋆ C_k` for `k = 3, 4, 5, 6`
+  (6, 24, 10, 12 edges). Control (the chain without its final 3-2 move) differs in every case.
+- **E2, the local question: yes, and with labels kept: PASS** (MEASURED; the reason is on paper). The
+  final 3-2 move need not be replaced at all: its inverse is a legal 2-3 move from the stellar
+  subdivision `S` (the triangle `v c_k c₁` lies in exactly `a v c_k c₁` and `b v c_k c₁`, and `ab` is not
+  an edge of `S`), so `S → W` in one forward step and `W` is a labelled common forward descendant of the
+  starting complex `K` and of `S`. Checked on all 306 edges of the six spheres, the two counterexample
+  pairs, and all eight 3-spheres with at most 7 vertices (enumerated by bistellar moves; counts 1, 2, 5,
+  and 39 with 8 vertices, as known). Control (`S` lacks the edge `ab` of `K`, so it is no forward
+  descendant of `K`) fails in all 306.
+- **Consequence (PROXY, a paper argument).** Every stellar move `T → T'` has a common forward descendant
+  of `T` and `T'`. With Adiprasito–Pak (PL homeomorphic complexes have isomorphic stellar subdivisions),
+  an induction along the two chains of stellar moves shows that **(a) is equivalent to (a₀): any two
+  forward descendants of one complex have isomorphic forward descendants** (a forward chain can be carried
+  along an isomorphism). So (a) is a local-to-global confluence question for forward moves up to
+  isomorphism; the labelled version (G1) is false (§2).
+- **E3/E3b, conjecture (a): not refuted, pre-registered rule not met** (MEASURED). All pairs of
+  non-isomorphic 3-spheres with 6, 7 vertices and the pair `susp-octahedron`, `C3*C5` are joined up to
+  isomorphism by depth 3 (12 pairs); those levels were non-discriminating (the labelled control failed in
+  fewer than 5 pairs). On all 741 pairs of the 39 spheres with 8 vertices, 681 are joined up to
+  isomorphism within depth 4 per side; the labelled control fails in 521. Of the 60 unjoined pairs, 47
+  differ by 5 or 6 tetrahedra and cannot be joined within depth 4 at all (equal vertex counts force equal
+  numbers of 1-4 moves, so the 2-3 moves must make up the difference); the other 13 (differences 1 to 4)
+  are open at this bound. No pair is shown unjoinable.
+- **E4, conjecture (b): PASS on the two discriminating levels** (MEASURED). For every permutation `φ`
+  (one per distinct `φX`), `X` and `φX` are labelled-joined at depth 3 exactly when the Wu classes agree:
+  `C3*C3` 10 complexes, 9 Wu-obstructed and unjoined, 1 joined; `C3*C4` 105 complexes, 62 obstructed and
+  unjoined, 43 unobstructed and joined. No obstructed pair was joined. `susp-bd-tet` (15 complexes, none
+  obstructed, all joined) is non-discriminating.
+- **Novelty (3 December 2026).** Two further searches (forward 2-3/1-4 moves to a common descendant up to
+  isomorphism; the Wu invariant with bistellar flips or triangulated 1-skeleta) found nothing beyond the
+  2 December check (§5): Burton–He's unimodal results and Conjecture 8 are the nearest, and no source
+  links the Wu invariant to bistellar moves. Nothing found means none was found.
+
 ## Limitations
 
 - §§2–3 are proofs in ordinary PL topology, not Lean. Lemma A uses that a ball with a given boundary
@@ -393,9 +435,21 @@ that turns a combinatorial question into one about spatial graphs. No source sta
 
 ## Open questions this raised
 
-- Is the Wu class of the labelled 1-skeleton the only obstruction on spheres? On the six spheres it
-  matches the search exactly, for G1 and G2. A proof would give a
-  combinatorial criterion for `CommonForward` up to labels.
+Two conjectures (owner, 3 December 2026; tested in `pl7c-bridge/followup-plan.md`):
+
+- **(a) Forward confluence up to relabelling.** Any two triangulations of one closed combinatorial
+  3-manifold have forward descendants (1-4 and 2-3 moves only) that are isomorphic as simplicial
+  complexes.
+- **(b) Wu-class completeness.** With labels kept, the Wu class of the labelled 1-skeleton is the only
+  obstruction: two triangulations `A`, `B` of one 3-sphere on a common vertex set have a common forward
+  descendant if and only if the two embeddings of the graph of their common labelled edges have the
+  same Wu class up to one sign (Lemma D).
+
+Further questions:
+
+- Evidence for (b): on the six spheres the Wu class matches the search exactly, for the one-step pairs
+  of G1 and the relabellings of G2 (§4), and for all relabellings of `C3*C3` and `C3*C4` (§6). A proof
+  would give a combinatorial criterion for `CommonForward` with labels kept.
 - Which form of the forward hypothesis does the amplitude argument actually need? `ampValues` is
   invariant under relabelling (`ampValues_subset_mapComplex3`, `Relabel.lean`), and both
   counterexamples disappear up to isomorphism. That is an observation, not a proposal; the choice is the

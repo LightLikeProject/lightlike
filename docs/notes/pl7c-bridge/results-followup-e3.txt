@@ -1,0 +1,28 @@
+[    0.0s] E3: conjecture (a), up to isomorphism
+[    0.0s]   enumeration: 2 classes found
+[    0.0s]   enumeration: 4 classes found
+[    0.1s]   enumeration: 9 classes found
+[    0.1s]   enumeration: 15 classes found
+[    0.1s]   enumeration: 23 classes found
+[    0.2s]   enumeration: 31 classes found
+[    0.2s]   enumeration: 38 classes found
+[    0.3s]   enumeration: 43 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.3s]   level 5: pairs 0, joined up to isomorphism 0, control (labelled) failed 0  [non-discriminating level]
+[    0.5s]   6 vertices, pair 0,1: joined up to isomorphism at depth 1; labelled join: 1
+[    0.5s]   level 6: pairs 1, joined up to isomorphism 1, control (labelled) failed 0  [non-discriminating level]
+[    1.2s]   7 vertices, pair 0,1: joined up to isomorphism at depth 1; labelled join: 1
+[    1.6s]   7 vertices, pair 0,2: joined up to isomorphism at depth 1; labelled join: 3
+[    2.1s]   7 vertices, pair 0,3: joined up to isomorphism at depth 2; labelled join: None
+[    2.5s]   7 vertices, pair 0,4: joined up to isomorphism at depth 3; labelled join: None
+[    2.9s]   7 vertices, pair 1,2: joined up to isomorphism at depth 1; labelled join: 2
+[    3.3s]   7 vertices, pair 1,3: joined up to isomorphism at depth 1; labelled join: None
+[    3.7s]   7 vertices, pair 1,4: joined up to isomorphism at depth 2; labelled join: None
+[    4.1s]   7 vertices, pair 2,3: joined up to isomorphism at depth 1; labelled join: 1
+[    4.4s]   7 vertices, pair 2,4: joined up to isomorphism at depth 2; labelled join: 2
+[    4.8s]   7 vertices, pair 3,4: joined up to isomorphism at depth 1; labelled join: 1
+[    4.8s]   level 7: pairs 10, joined up to isomorphism 10, control (labelled) failed 4  [non-discriminating level]
+[    6.6s]   8 vertices, pair 0,1: joined up to isomorphism at depth 3; labelled join: None
+[    6.6s]   level 8: pairs 1, joined up to isomorphism 1, control (labelled) failed 1  [non-discriminating level]
+[    6.6s] done
