@@ -191,9 +191,10 @@ lemma mem_colFaces_of_tri {K : Complex4 V} {x : Finset V} (hx : x ∈ K.tris) : 
 
 lemma mem_colFaces_of_tet {K : Complex4 V} {x : Finset V} (hx : x ∈ K.tets) : x ∈ CF K := mem_union_right _ hx
 
-/-- **An order-preserving relabelling keeps the weight of every colouring.** -/
-theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
-    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) (col : Finset V → ℕ) :
+/-- **A relabelling that preserves the order on every 4-simplex keeps the weight of every colouring.** -/
+theorem craneYetterWeight_relabel_of_strictMonoOn_simps (r : ℕ) {K : Complex4 V} {f : V → W}
+    (hf : Set.InjOn f K.verts) (hm : ∀ s ∈ K.simps, StrictMonoOn f (s : Set V)) (o : Finset V → ℤ)
+    (col : Finset V → ℕ) :
     craneYetterWeight r (K.relabel f hf) (transport K f o) (pushCol K f col) = craneYetterWeight r K o col := by
   unfold craneYetterWeight
   have hinj : ∀ k, Set.InjOn (Finset.image f) (K.faces k : Set (Finset V)) := fun k x hx y hy h =>
@@ -215,7 +216,9 @@ theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f 
     rw [pushCol_image hf col (mem_colFaces_of_tri hx)]
   · refine prod_congr rfl fun t ht => ?_
     have h4 : #t = 4 := K.card_of_mem_faces ht
-    have hmt : StrictMonoOn f t := hm.mono (faces_sub_verts ht)
+    have hmt : StrictMonoOn f t := by
+      obtain ⟨s, hs, hts, -⟩ := Complex4.mem_faces.1 ht
+      exact (hm s hs).mono (coe_subset.2 hts)
     have hit : Set.InjOn f t := hf.mono (faces_sub_verts ht)
     have h4' : #(t.image f) = 4 := by rw [card_image_of_injOn hit, h4]
     unfold cyTetWeight
@@ -228,7 +231,7 @@ theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f 
   · refine prod_congr rfl fun s hs => ?_
     have h5 : #s = 5 := K.card_eq s hs
     have hss : ∀ v ∈ s, v ∈ K.verts := fun v hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩
-    have hms : StrictMonoOn f s := hm.mono hss
+    have hms : StrictMonoOn f s := hm s hs
     have his : Set.InjOn f s := hf.mono hss
     have h5' : #(s.image f) = 5 := by rw [card_image_of_injOn his, h5]
     rw [transport_image hf o hs, tSign_of_strictMonoOn f hms, mul_one]
@@ -260,13 +263,26 @@ theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f 
     simp only [hmapE, hI]
     rw [cyVertexLoc_congr_J r _ (fun F hF => hJ F hF)]
 
-/-- **An order-preserving relabelling keeps the state sum.** -/
-theorem craneYetter_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
-    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) :
+/-- **A relabelling that preserves the order on every 4-simplex keeps the state sum.** -/
+theorem craneYetter_relabel_of_strictMonoOn_simps (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
+    (hm : ∀ s ∈ K.simps, StrictMonoOn f (s : Set V)) (o : Finset V → ℤ) :
     craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o := by
   rw [craneYetter_relabel_eq_sum]
   unfold craneYetter
   congr 1
-  exact sum_congr rfl fun c _ => craneYetterWeight_relabel_of_strictMonoOn r hf hm o _
+  exact sum_congr rfl fun c _ => craneYetterWeight_relabel_of_strictMonoOn_simps r hf hm o _
+
+/-- **An order-preserving relabelling keeps the weight of every colouring.** -/
+theorem craneYetterWeight_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
+    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) (col : Finset V → ℕ) :
+    craneYetterWeight r (K.relabel f hf) (transport K f o) (pushCol K f col) = craneYetterWeight r K o col :=
+  craneYetterWeight_relabel_of_strictMonoOn_simps r hf
+    (fun s hs => hm.mono fun _ hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩) o col
+
+/-- **An order-preserving relabelling keeps the state sum.** -/
+theorem craneYetter_relabel_of_strictMonoOn (r : ℕ) {K : Complex4 V} {f : V → W} (hf : Set.InjOn f K.verts)
+    (hm : StrictMonoOn f K.verts) (o : Finset V → ℤ) :
+    craneYetter r (K.relabel f hf) (transport K f o) = craneYetter r K o :=
+  craneYetter_relabel_of_strictMonoOn_simps r hf (fun s hs => hm.mono fun _ hv => Complex4.mem_verts.2 ⟨s, hs, hv⟩) o
 
 end Lightlike.TV

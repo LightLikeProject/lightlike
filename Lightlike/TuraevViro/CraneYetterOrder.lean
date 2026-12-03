@@ -198,4 +198,27 @@ theorem craneYetter_relabel_of_swaps (r : ℕ) (hsw : SwapInvariance r) (K : Com
           (star_relabel hι hcl)
     _ = craneYetter r K o := craneYetter_relabel_of_strictMonoOn r hι (posMap_strictMonoOn hm) o
 
+/-! ### Swaps of two values that share no 4-simplex -/
+
+/-- The transposition of two adjacent values keeps the order of every set that does not contain both. -/
+lemma swap_strictMonoOn {n : ℕ} (i : Fin n) {s : Set (Fin (n + 1))} (h : ¬ (i.castSucc ∈ s ∧ i.succ ∈ s)) :
+    StrictMonoOn (Equiv.swap i.castSucc i.succ) s := by
+  intro x hx y hy hxy
+  have hab : (i.succ : ℕ) = (i.castSucc : ℕ) + 1 := by simp
+  have n1 : ¬ ((x : ℕ) = i.castSucc ∧ (y : ℕ) = i.succ) := fun ⟨e1, e2⟩ =>
+    h ⟨Fin.ext e1 ▸ hx, Fin.ext e2 ▸ hy⟩
+  have n2 : ¬ ((x : ℕ) = i.succ ∧ (y : ℕ) = i.castSucc) := fun ⟨e1, e2⟩ =>
+    h ⟨Fin.ext e2 ▸ hy, Fin.ext e1 ▸ hx⟩
+  rw [Fin.lt_def] at hxy ⊢
+  simp only [Equiv.swap_apply_def]
+  split_ifs with h1 h2 h3 h4 h5 h6 h7 <;> simp only [Fin.ext_iff] at * <;> omega
+
+/-- **Two adjacent values that share no 4-simplex**: their transposition keeps the state sum. -/
+theorem craneYetter_swap_of_not_edge (r : ℕ) {n : ℕ} (K : Complex4 (Fin (n + 1))) (o : Finset (Fin (n + 1)) → ℤ)
+    (i : Fin n) (h : ∀ s ∈ K.simps, ¬ (i.castSucc ∈ s ∧ i.succ ∈ s)) :
+    craneYetter r (K.relabel (Equiv.swap i.castSucc i.succ) (Equiv.injective _).injOn)
+      (transport K (Equiv.swap i.castSucc i.succ) o) = craneYetter r K o :=
+  craneYetter_relabel_of_strictMonoOn_simps r _
+    (fun s hs => swap_strictMonoOn i (s := (s : Set _)) (by simpa only [Finset.mem_coe] using h s hs)) o
+
 end Lightlike.TV
