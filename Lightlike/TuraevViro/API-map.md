@@ -140,8 +140,8 @@ matrices of the two 4-simplices through each such tetrahedron are orthogonal, th
 The state sum is the sum, over the colourings of the faces not containing an edge, of their weight times the local sum
 of the star of the edge; a transposition of the two adjacent values of the edge keeps the outer weight, so ordering
 independence follows from the invariance of the local sums of the edge stars [92], also on a class of complexes closed
-under permutations of the vertices, such as those whose edge links are combinatorial 2-spheres, a class closed under permutations of the vertices
-[90] [92] [93]. That invariance is not yet
+under permutations of the vertices, such as those whose edge links are combinatorial 2-spheres, a class closed under every relabelling injective on the
+vertices [90] [92] [93]. That invariance is not yet
 formalized. [TODO]
 
 ## Lean References
@@ -269,8 +269,9 @@ formalized. [TODO]
 92. Lightlike/TuraevViro/CraneYetterEdgeStar.lean - `TV.craneYetter_eq_star_sum`, `TV.cyOuterW_swap`,
     `TV.EdgeStarSwap`, `TV.craneYetter_swap_of_edgeStar`, `TV.swapInvariance_of_edgeStar`,
     `TV.craneYetter_relabel_of_edgeStars`, `TV.EdgeStarInvarianceOn`, `TV.craneYetter_relabel_of_edgeStarsOn`
-93. Lightlike/TuraevViro/CraneYetterEdgeLink.lean - `TV.edgeLink`, `TV.EdgeLinkSpheres`, `TV.IsSphere2.map_equiv`,
-    `TV.edgeLinkSpheres_relabel_perm`, `TV.craneYetter_relabel_of_edgeLinkSpheres`
+93. Lightlike/TuraevViro/CraneYetterEdgeLink.lean - `TV.edgeLink`, `TV.EdgeLinkSpheres`, `TV.IsSphere2.map_emb`,
+    `TV.IsSurfaceSphere.of_image_emb`, `TV.IsSphere2.image_of_injOn`, `TV.EdgeLinkSpheres.relabel`,
+    `TV.craneYetter_relabel_of_edgeLinkSpheres`
 
 ## References
 
