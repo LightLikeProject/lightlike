@@ -2,6 +2,7 @@ import Lightlike.TuraevViro.GlobalJoinCut
 import Lightlike.TuraevViro.Star33Glued012
 import Lightlike.TuraevViro.HopfLinkRoot
 import Lightlike.TuraevViro.Star33GlueSchur
+import Lightlike.TuraevViro.MidBandZeroLeg
 
 /-!
 # The glued word of a tree of 15j networks
@@ -24,6 +25,102 @@ open Lightlike.TemperleyLieb
 namespace Lightlike.TV
 
 variable {k : Type*} [Field k]
+
+/-! ### Fusion and gluing at a slot for every leg colour -/
+
+section gen
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- **Fusion in place at the lower legs of any slot, for every leg colour**, at the root of unity: with a leg coloured
+`0` the band has one channel and the fusion is exact (`closedVal_mid_band_Qab_zero_leg`). -/
+theorem closedVal_net15jD_slot_Qab_root_gen {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (m : Fin 5)
+    {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀)
+    (ha' : (slotLow J m).1 ≤ r - 2) (hb' : (slotLow J m).2 ≤ r - 2) {Z : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hZ : ∀ θ, IsTLWord (qE θ) (Blk15.lowW J m) (Blk15.upW J m) (Z θ))
+    (hZc : ∀ w, EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w) Z θ₀) :
+    closedVal (net15jD (aHalf θ₀) J
+        (Function.update (D θ₀) m (Z θ₀ * Qab (qE θ₀) (slotLow J m).1 (slotLow J m).2))) =
+      ∑ i ∈ chanR r (slotLow J m).1 (slotLow J m).2, (kapRec (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)⁻¹ *
+        closedVal (net15jD (aHalf θ₀) J (Function.update (D θ₀) m
+          (Z θ₀ * (Vop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i * Wop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)))) := by
+  by_cases h0 : (slotLow J m).1 = 0 ∨ (slotLow J m).2 = 0
+  · obtain ⟨A, B, t, -, -, -, heq, -, -, -, -⟩ := net15jD_split_root J θ₀ m hD hDc
+    have key := closedVal_mid_band_Qab_zero_leg hθ₀ hr (s := slotPos J m) h0 ha' hb'
+      (T := A θ₀ * sh (slotPos J m) (Z θ₀)) (B := B θ₀)
+    simp only [heq, sh_mul, mul_assoc] at key ⊢
+    exact key
+  · exact closedVal_net15jD_slot_Qab_root J hθ₀ hr m hD hDc (by omega) (by omega) ha' hb' hZ hZc
+
+/-- **Fusion in place at the upper legs of any slot, for every leg colour**, at the root of unity. -/
+theorem closedVal_net15jD_slot_Qcd_root_gen {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (m : Fin 5)
+    {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀)
+    (hc' : (slotUp J m).1 ≤ r - 2) (hd' : (slotUp J m).2 ≤ r - 2) {Z : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hZ : ∀ θ, IsTLWord (qE θ) (Blk15.lowW J m) (Blk15.upW J m) (Z θ))
+    (hZc : ∀ w, EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w) Z θ₀) :
+    closedVal (net15jD (aHalf θ₀) J
+        (Function.update (D θ₀) m (Qab (qE θ₀) (slotUp J m).1 (slotUp J m).2 * Z θ₀))) =
+      ∑ j ∈ chanR r (slotUp J m).1 (slotUp J m).2, (kapRec (qE θ₀) (slotUp J m).1 (slotUp J m).2 j)⁻¹ *
+        closedVal (net15jD (aHalf θ₀) J (Function.update (D θ₀) m
+          (Vop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * Wop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * Z θ₀))) := by
+  by_cases h0 : (slotUp J m).1 = 0 ∨ (slotUp J m).2 = 0
+  · obtain ⟨A, B, t, -, -, -, heq, -, -, -, -⟩ := net15jD_split_root J θ₀ m hD hDc
+    have key := closedVal_mid_band_Qab_zero_leg hθ₀ hr (s := slotPos J m) h0 hc' hd'
+      (T := A θ₀) (B := sh (slotPos J m) (Z θ₀) * B θ₀)
+    simp only [heq, sh_mul, mul_assoc] at key ⊢
+    exact key
+  · exact closedVal_net15jD_slot_Qcd_root J hθ₀ hr m hD hDc (by omega) (by omega) hc' hd' hZ hZc
+
+/-- **Gluing at any slot for every leg colour**, at the root of unity: `closedVal_net15jD_slot_glue_root` without the
+hypotheses that the legs are coloured at least `1`. -/
+theorem closedVal_net15jD_slot_glue_root_gen {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (m : Fin 5)
+    {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀)
+    (ha' : (slotLow J m).1 ≤ r - 2) (hb' : (slotLow J m).2 ≤ r - 2)
+    (hc' : (slotUp J m).1 ≤ r - 2) (hd' : (slotUp J m).2 ≤ r - 2) {X : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hX : ∀ θ, IsTLWord (qE θ) (Blk15.lowW J m) (Blk15.upW J m) (X θ))
+    (hXc : ∀ w, EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w) X θ₀) (x : ℕ → ℂ)
+    (hS : ∀ i ∈ chanR r (slotLow J m).1 (slotLow J m).2, ∀ j ∈ chanR r (slotUp J m).1 (slotUp J m).2,
+      Wop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * X θ₀ * Vop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i =
+        if (slotLow J m).1 + (slotLow J m).2 - 2 * i = (slotUp J m).1 + (slotUp J m).2 - 2 * j then
+          x i • jwAt (qE θ₀) 0 ((slotLow J m).1 + (slotLow J m).2 - 2 * i) else 0) :
+    closedVal (net15jD (aHalf θ₀) J (Function.update (D θ₀) m
+        (Qab (qE θ₀) (slotUp J m).1 (slotUp J m).2 * X θ₀ * Qab (qE θ₀) (slotLow J m).1 (slotLow J m).2))) =
+      ∑ i ∈ chanR r (slotLow J m).1 (slotLow J m).2, ∑ j ∈ chanR r (slotUp J m).1 (slotUp J m).2,
+        if (slotLow J m).1 + (slotLow J m).2 - 2 * i = (slotUp J m).1 + (slotUp J m).2 - 2 * j then
+          (kapRec (qE θ₀) (slotUp J m).1 (slotUp J m).2 j)⁻¹ * (kapRec (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)⁻¹ *
+            x i * closedVal (net15jD (aHalf θ₀) J (Function.update (D θ₀) m
+              (Vop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * Wop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)))
+        else 0 := by
+  have hdc : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  obtain ⟨A, B, t, -, -, -, heq, -⟩ := net15jD_split_root J θ₀ m hD hDc
+  refine cut_of_fusion_fun (qE θ₀) _ _ _ _ _ _ ?_
+    (fun Y => closedVal (net15jD (aHalf θ₀) J (Function.update (D θ₀) m Y))) ?_ (X θ₀) x ?_ ?_ hS
+  · intro j hj t ht
+    simp only [Finset.mem_filter, Finset.mem_range] at hj
+    exact hdc t (by omega)
+  · intro z Y
+    simp only [heq, sh_smul, mul_smul_comm, smul_mul_assoc, closedVal_smul]
+  · exact closedVal_net15jD_slot_Qab_root_gen J hθ₀ hr m hD hDc ha' hb'
+      (Z := fun θ => Qab (qE θ) (slotUp J m).1 (slotUp J m).2 * X θ)
+      (fun θ => (isTLWord_of_mem (Qab_mem _ _ _)).mul (hX θ))
+      (fun w => (entryCont_Qab (N := Blk15.upW J m + w) (by simp only [Blk15.upW]; omega) θ₀
+        (fun j hj => hdc j (by have := max_le hc' hd'; omega))).mul (hXc w))
+  · intro i hi
+    simp only [Finset.mem_filter, Finset.mem_range] at hi
+    have hia : i ≤ (slotLow J m).1 := by have := min_le_left (slotLow J m).1 (slotLow J m).2; omega
+    have hib : i ≤ (slotLow J m).2 := by have := min_le_right (slotLow J m).1 (slotLow J m).2; omega
+    exact closedVal_net15jD_slot_Qcd_root_gen J hθ₀ hr m hD hDc hc' hd'
+      (Z := fun θ => X θ * (Vop (qE θ) (slotLow J m).1 (slotLow J m).2 i * Wop (qE θ) (slotLow J m).1 (slotLow J m).2 i))
+      (fun θ => (hX θ).mul (isTLWord_Vop_mul_Wop (qE θ) hia hib))
+      (fun w => (hXc w).mul (entryCont_Vop_mul_Wop θ₀ (N := r - 1) hia hib (by omega) (by omega) (by omega) hdc w))
+
+end gen
 
 /-- **A family of 15j networks glued along a tree** on `N` nodes: the colourings of the nodes and, for each slot, the
 network glued into it (opened at which of its slots, with which leg pairs crossed). -/
@@ -151,16 +248,14 @@ lemma glueD_succ_of_kid (G : GlueTree N) (a : kˣ) (d : ℕ) {n : Fin N} {m : Fi
       Qab (a ^ 2) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 := by
   simp only [glueD, hk, glueX, mul_assoc]
 
-/-- **Gluing at one slot of the glued tree, at the root of unity**: the closed word with the glued network in the slot
+/-- **Gluing at one slot of the glued tree, at the root of unity of level `r ≥ 3`**, for every leg colour: the closed word with the glued network in the slot
 `m` of `n` (any words in the other slots) is the double sum over the common channels within the level of `κ⁻¹ κ⁻¹`
 times the Schur coefficient of the crossed opened word times the closed word with that channel's dumbbell in the slot.
 -/
 theorem closedVal_glueSlot_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀)
     (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) (hI : ∀ n m, G.I n m ≤ r - 2)
-    (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) (d : ℕ) {n : Fin N} {m : Fin 5} {c : Fin N} {m' : Fin 5}
-    {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu))
-    (ha : 1 ≤ (slotLow (G.J n) m).1) (hb : 1 ≤ (slotLow (G.J n) m).2) (hc : 1 ≤ (slotUp (G.J n) m).1)
-    (hd : 1 ≤ (slotUp (G.J n) m).2) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) (hr3 : 3 ≤ r) (d : ℕ) {n : Fin N} {m : Fin 5} {c : Fin N}
+    {m' : Fin 5} {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu)) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
     (hD : ∀ θ m'', m'' ≠ m → IsTLWord (qE θ) (Blk15.lowW (G.J n) m'') (Blk15.upW (G.J n) m'') (D θ m''))
     (hDc : ∀ m'', m'' ≠ m → ∀ w, EntryCont (Blk15.lowW (G.J n) m'' + w) (Blk15.upW (G.J n) m'' + w)
       (fun θ => D θ m'') θ₀) :
@@ -176,7 +271,6 @@ theorem closedVal_glueSlot_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {
                 Wop (qE θ₀) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 i)))
         else 0 := by
   obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
-  have hr3 : 3 ≤ r := by have := hJ n {0, 1, 2}; have := (slot_legs_le (G.J n) (hJ n) m).1; omega
   -- the crossed opened word as a family in the angle
   have hX : ∀ θ, IsTLWord (qE θ) (Blk15.lowW (G.J n) m) (Blk15.upW (G.J n) m) (glueX G (aHalf θ) d c m' xl xu n m) := by
     intro θ
@@ -203,8 +297,8 @@ theorem closedVal_glueSlot_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {
     rw [e2] at hXl
     rw [h1, h2] at hO
     exact ((hXu.mul hO).mul hXl).congr fun θ => rfl
-  have key := closedVal_net15jD_slot_glue_root (G.J n) hθ₀ hr m (D := D) hD hDc ha hb
-    (slot_legs_le (G.J n) (hJ n) m).1 (slot_legs_le (G.J n) (hJ n) m).2.1 hc hd
+  have key := closedVal_net15jD_slot_glue_root_gen (G.J n) hθ₀ hr m (D := D) hD hDc
+    (slot_legs_le (G.J n) (hJ n) m).1 (slot_legs_le (G.J n) (hJ n) m).2.1
     (slot_legs_le (G.J n) (hJ n) m).2.2.1 (slot_legs_le (G.J n) (hJ n) m).2.2.2 hX hXc _
     (schur_hS_root hθ₀ hr3 _ _ _ _ (hX θ₀))
   rw [glueD_succ_of_kid G (aHalf θ₀) d hk, aHalf_sq]
@@ -397,10 +491,8 @@ lemma entryCont_chanDumb (G : GlueTree N) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
 times the closed word with the channel dumbbells in the slots of `S`. -/
 theorem closedVal_glueSlots_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀)
     (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) (hI : ∀ n m, G.I n m ≤ r - 2)
-    (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) (d : ℕ) (n : Fin N) (S : Finset (Fin 5))
-    (hS : ∀ m ∈ S, (G.kid n m).isSome)
-    (hlegs : ∀ m ∈ S, 1 ≤ (slotLow (G.J n) m).1 ∧ 1 ≤ (slotLow (G.J n) m).2 ∧ 1 ≤ (slotUp (G.J n) m).1 ∧
-      1 ≤ (slotUp (G.J n) m).2) :
+    (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) (hr3 : 3 ≤ r) (d : ℕ) (n : Fin N) (S : Finset (Fin 5))
+    (hS : ∀ m ∈ S, (G.kid n m).isSome) :
     ∀ {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)},
     (∀ θ m, m ∉ S → IsTLWord (qE θ) (Blk15.lowW (G.J n) m) (Blk15.upW (G.J n) m) (D θ m)) →
     (∀ m, m ∉ S → ∀ w, EntryCont (Blk15.lowW (G.J n) m + w) (Blk15.upW (G.J n) m + w) (fun θ => D θ m) θ₀) →
@@ -416,9 +508,7 @@ theorem closedVal_glueSlots_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} 
   | insert a S ha ih =>
     intro D hD hDc
     have hS' : ∀ m ∈ S, (G.kid n m).isSome := fun m hm => hS m (Finset.mem_insert_of_mem hm)
-    have hlegs' := fun m hm => hlegs m (Finset.mem_insert_of_mem hm)
     obtain ⟨⟨c, m', xl, xu⟩, hk⟩ := Option.isSome_iff_exists.1 (hS a (Finset.mem_insert_self a S))
-    obtain ⟨la, lb, uc, ud⟩ := hlegs a (Finset.mem_insert_self a S)
     -- the slot words with the slots of `S` glued, as a family
     set Dθ : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ) := fun θ m => if m ∈ S then glueD G (aHalf θ) (d + 1) n m else D θ m
       with hDθ
@@ -440,7 +530,7 @@ theorem closedVal_glueSlots_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} 
       by_cases hma : m = a
       · subst hma; simp
       · simp [hDθ, hma]
-    rw [e0, closedVal_glueSlot_root G hfit hθ₀ hr hJ hI hT d hk la lb uc ud hDθw hDθc,
+    rw [e0, closedVal_glueSlot_root G hfit hθ₀ hr hJ hI hT hr3 d hk hDθw hDθc,
       sum_chanFns_insert ha]
     refine Finset.sum_congr rfl fun x hx => ?_
     rw [Finset.sum_comm, sum_chanFns_insert ha]
@@ -462,7 +552,7 @@ theorem closedVal_glueSlots_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} 
     by_cases he : (slotLow (G.J n) a).1 + (slotLow (G.J n) a).2 - 2 * x =
         (slotUp (G.J n) a).1 + (slotUp (G.J n) a).2 - 2 * y
     · -- glue the remaining slots with the channel dumbbell in the slot `a`
-      have key := ih hS' hlegs' (D := fun θ m => if m = a then chanDumb G θ n a x y else D θ m)
+      have key := ih hS' (D := fun θ m => if m = a then chanDumb G θ n a x y else D θ m)
         (fun θ m hm => by
           split_ifs with hma
           · subst hma; exact isTLWord_chanDumb G θ n m hxa.1 hxa.2.1 hya.1 hya.2.1 he
@@ -614,14 +704,14 @@ lemma entryCont_crossDumb (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {θ₀ 
   rw [h1, h2]
   exact (((hXl.mul hV).mul hW).mul hXu).congr fun θ => by simp only [sh_zero_left, crossDumb]; rfl
 
-/-- **The glued tree is its expansion**: at a root of unity, on a family whose glued networks never carry a glued network
-in the slot they are opened at (`hcons`) and whose glued slots have nonempty legs, the closed word of a node with its
+/-- **The glued tree is its expansion**: at a root of unity of level `r ≥ 3`, on a family whose glued networks never
+carry a glued network in the slot they are opened at (`hcons`) and whose glued slots are not empty on either side
+(`hwid`; single legs may be coloured `0`), the closed word of a node with its
 glued slots filled at depth `d` (any words `Z` elsewhere) is the expansion `treeExp` of the tree below it. -/
 theorem closedVal_glue_treeExp (G : GlueTree N) (hfit : GlueFits G)
     (hcons : ∀ n m c m' xl xu, G.kid n m = some (c, m', xl, xu) → G.kid c m' = none)
-    (hlegs : ∀ n m, (G.kid n m).isSome → 1 ≤ (slotLow (G.J n) m).1 ∧ 1 ≤ (slotLow (G.J n) m).2 ∧
-      1 ≤ (slotUp (G.J n) m).1 ∧ 1 ≤ (slotUp (G.J n) m).2)
-    {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2)
+    (hwid : ∀ n m, (G.kid n m).isSome → 1 ≤ Blk15.lowW (G.J n) m ∧ 1 ≤ Blk15.upW (G.J n) m)
+    {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (hr3 : 3 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2)
     (hI : ∀ n m, G.I n m ≤ r - 2) (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) :
     ∀ d n {Z : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)},
     (∀ θ m, m ∉ kidSet G n → IsTLWord (qE θ) (Blk15.lowW (G.J n) m) (Blk15.upW (G.J n) m) (Z θ m)) →
@@ -634,8 +724,8 @@ theorem closedVal_glue_treeExp (G : GlueTree N) (hfit : GlueFits G)
   | zero => intro n Z _ _; rfl
   | succ d ih =>
     intro n Z hZ hZc
-    rw [closedVal_glueSlots_root G hfit hθ₀ hr hJ hI hT d n (kidSet G n)
-      (fun m hm => (Finset.mem_filter.1 hm).2) (fun m hm => hlegs n m (Finset.mem_filter.1 hm).2) hZ hZc]
+    rw [closedVal_glueSlots_root G hfit hθ₀ hr hJ hI hT hr3 d n (kidSet G n)
+      (fun m hm => (Finset.mem_filter.1 hm).2) hZ hZc]
     simp only [treeExp]
     refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_
     congr 1
@@ -654,7 +744,7 @@ theorem closedVal_glue_treeExp (G : GlueTree N) (hfit : GlueFits G)
       split_ifs with he
       · congr 1
         obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
-        obtain ⟨la, lb, uc, ud⟩ := hlegs n m (by rw [hk]; rfl)
+        obtain ⟨hwl, hwu⟩ := hwid n m (by rw [hk]; rfl)
         have hjj : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
             ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m)) / 2 = j m := by omega
         have hju : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
@@ -666,8 +756,8 @@ theorem closedVal_glue_treeExp (G : GlueTree N) (hfit : GlueFits G)
         have he' : (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * (((slotUp (G.J n) m).1 +
             (slotUp (G.J n) m).2 - ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m)) / 2) =
             (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i m := by rw [hjj]; omega
-        have hlow : 1 ≤ Blk15.lowW (G.J c) m' := by rw [h2]; unfold Blk15.upW; omega
-        have hup : 1 ≤ Blk15.upW (G.J c) m' := by rw [h1]; unfold Blk15.lowW; omega
+        have hlow : 1 ≤ Blk15.lowW (G.J c) m' := by rw [h2]; exact hwu
+        have hup : 1 ≤ Blk15.upW (G.J c) m' := by rw [h1]; exact hwl
         have hS := schurCoef_glueX G hfit (aHalf θ₀) hT d hk hlow hup hib.1 hib.2.1 hju hju' he'
         rw [aHalf_sq] at hS
         rw [hS]
