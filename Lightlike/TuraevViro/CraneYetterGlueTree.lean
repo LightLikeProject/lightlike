@@ -315,8 +315,7 @@ theorem closedVal_glueSlot_root (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G
 a dual vertex of the end legs and a vertex of the start legs of the slot is the closed glued node `c` with the crossed
 dumbbell of that channel in its slot `m'`. -/
 theorem schurCoef_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) (θ : ℝ) (d : ℕ) {n : Fin N}
-    {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu))
-    (hs : 1 ≤ G.srcW c m') (ht : 1 ≤ G.tgtW c m') {i : ℕ}
+    {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu)) {i : ℕ}
     (hil : i ≤ (G.src n m).1) (hil' : i ≤ (G.src n m).2)
     (hju : ((G.tgt n m).1 + (G.tgt n m).2 - ((G.src n m).1 + (G.src n m).2 - 2 * i)) / 2 ≤ (G.tgt n m).1)
     (hju' : ((G.tgt n m).1 + (G.tgt n m).2 - ((G.src n m).1 + (G.src n m).2 - 2 * i)) / 2 ≤ (G.tgt n m).2)
@@ -367,7 +366,7 @@ theorem schurCoef_glueX (hfit : G.Fits) (hT : ∀ n, Net15jAdmissible (G.J n) (G
       (legCross θ xl (G.src n m) * Vop (qE θ) l1 l2 i * Wop (qE θ) u1 u2 j * legCross θ xu (G.src c m')) := by
     rw [e1, e2]; exact ((hXl.mul hV').mul hW').mul hXu
   rw [(G.kind c).closedVal_word_eq_mtr (G.J c) θ (G.glueD θ d c) m' (fun m'' _ => G.isTLWord_glueD hfit hT θ d c m'')
-    hs ht hZ, e2]
+    hZ, e2]
   simp only [O, mul_assoc]
 
 /-- The coefficient of a glued slot `m` of `n` on the channels `i` (start legs) and `j` (end legs): `κ_j⁻¹ κ_i⁻¹` times
@@ -586,13 +585,11 @@ lemma entryCont_crossDumb (hfit : G.Fits) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
   exact (((hXl.mul hV).mul hW).mul hXu).congr fun θ => by simp only [sh_zero_left, crossDumb]; rfl
 
 /-- **The glued tree is its expansion**: at a root of unity of level `r ≥ 3`, on a family whose glued networks never
-carry a glued network in the slot they are opened at (`hcons`) and whose glued slots are not empty on either side
-(`hwid`; single legs may be coloured `0`), the closed node with its glued slots filled at depth `d` (any words `Z`
+carry a glued network in the slot they are opened at (`hcons`), for legs of any colours, the closed node with its glued slots filled at depth `d` (any words `Z`
 elsewhere) is the expansion `treeExp` of the tree below it. Every node may be plain or reflected, with the crossing
 coefficient `a` or `a⁻¹`. -/
 theorem closedVal_glue_treeExp (hfit : G.Fits)
     (hcons : ∀ n m c m' xl xu, G.kid n m = some (c, m', xl, xu) → G.kid c m' = none)
-    (hwid : ∀ n m, (G.kid n m).isSome → 1 ≤ G.srcW n m ∧ 1 ≤ G.tgtW n m)
     (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr3 : 3 ≤ r)
     (hJ : ∀ n s, G.J n s ≤ r - 2) (hI : ∀ n m, G.I n m ≤ r - 2) :
     ∀ d n {Z : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)},
@@ -626,15 +623,12 @@ theorem closedVal_glue_treeExp (hfit : G.Fits)
       split_ifs with he
       · congr 1
         obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
-        obtain ⟨hws, hwt⟩ := hwid n m (by rw [hk]; rfl)
         have hjj : G.endChan n m (i m) = j m := by unfold endChan; omega
         have hju : G.endChan n m (i m) ≤ (G.tgt n m).1 := by rw [hjj]; exact hjb.1
         have hju' : G.endChan n m (i m) ≤ (G.tgt n m).2 := by rw [hjj]; exact hjb.2.1
         have he' : (G.tgt n m).1 + (G.tgt n m).2 - 2 * G.endChan n m (i m) =
             (G.src n m).1 + (G.src n m).2 - 2 * i m := by rw [hjj]; omega
-        have hs : 1 ≤ G.srcW c m' := by rw [h2]; exact hwt
-        have ht : 1 ≤ G.tgtW c m' := by rw [h1]; exact hws
-        have hS := G.schurCoef_glueX hfit hT θ₀ d hk hs ht hib.1 hib.2.1 hju hju' he'
+        have hS := G.schurCoef_glueX hfit hT θ₀ d hk hib.1 hib.2.1 hju hju' he'
         rw [hS]
         congr 1
         have hc : G.kid c m' = none := hcons n m c m' xl xu hk

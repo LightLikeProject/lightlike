@@ -23,6 +23,93 @@ structure NodeKind where
   /-- The network is vertically reflected. -/
   refl : Bool
 
+section anyWidth
+
+variable {k : Type*} [Field k]
+
+/-- `closedVal_mid_band_eq_mtr_rect` with the band position and width `s + n ≥ 1` in place of `n, m ≥ 1`. -/
+theorem closedVal_mid_band_eq_mtr_rect_pos (a : kˣ) {s n m t : ℕ} (hn : 1 ≤ s + n)
+    {T B Z : Module.End k (ModelSpace k)} (hT : IsTLWord (a ^ 2) (s + m + t) 0 T)
+    (hB : IsTLWord (a ^ 2) 0 (s + n + t) B) (hZ : IsTLWord (a ^ 2) n m Z) :
+    closedVal (T * sh s Z * B) = mtr (a ^ 2) n (midBandOpRect a s n m t T B * Z) := by
+  set q := a ^ 2 with hq
+  have hZs : IsTLWord q (s + n + t) (s + m + t) (sh s Z) := ((hZ.sh s).widen t).cast_counts (by omega) (by omega)
+  have e1 : closedVal (T * sh s Z * B) = mtr q 0 (T * sh s Z * B) := by simp [mtr, nestCap, nestCup]
+  rw [e1, mtr_mul_comm_word q (hT.mul hZs) hB, mtr_add_nest q (s + n) t]
+  have hZs' : IsTLWord q (s + n) (s + m) (sh s Z) := (hZ.sh s).cast_counts (by omega) (by omega)
+  have hcup : sh s Z * nestCup q (s + n) t = nestCup q (s + m) t * sh s Z := by
+    rw [show (nestCup q (s + n) t : Module.End k (ModelSpace k)) = sh (s + n) (nestCup q 0 t) by
+        rw [sh_nestCup, zero_add],
+      show (nestCup q (s + m) t : Module.End k (ModelSpace k)) = sh (s + m) (nestCup q 0 t) by
+        rw [sh_nestCup, zero_add]]
+    exact hZs'.comm_sh _
+  have e2 : nestCap q (s + n) t * (B * (T * sh s Z)) * nestCup q (s + n) t =
+      nestCap q (s + n) t * (B * T) * nestCup q (s + m) t * sh s Z := by
+    simp only [mul_assoc]
+    rw [hcup]
+  rw [e2, sh_word_eq_bundleX_conj a s hZ]
+  set Y := nestCap q (s + n) t * (B * T) * nestCup q (s + m) t with hY
+  have hYw : IsTLWord q (s + m) (s + n) Y := by
+    have hu1 := isTLWord_nestCup (k := k) q (l := s + m) (m := s + m) le_rfl t
+    have hc1 := isTLWord_nestCap (k := k) q (l := s + n) (m := s + n) le_rfl t
+    have hBT := (hB.mul hT).widen t
+    exact (hc1.mul (hBT.cast_counts (by omega) (by omega))).mul hu1
+  have hβ : bundleX (a : k) (eA a) 0 s n ∈ CSub q (s + n - 1) := bundleX_eA_mem a (a : k) 0 s n (by omega)
+  have hβ'w : IsTLWord q (s + m) (s + m) (bundleX ((a : k)⁻¹) (eA a) 0 m s) :=
+    isTLWord_of_mem (bundleX_eA_mem a ((a : k)⁻¹) 0 m s (by omega))
+  have hZw : IsTLWord q (s + n) (s + m) Z := (hZ.widen s).cast_counts (by omega) (by omega)
+  have hX : Y * bundleX ((a : k)⁻¹) (eA a) 0 m s * Z ∈ CSub q (s + n - 1) :=
+    ((hYw.mul hβ'w).mul hZw).mem_CSub
+  rw [show Y * (bundleX ((a : k)⁻¹) (eA a) 0 m s * Z * bundleX (a : k) (eA a) 0 s n) =
+      Y * bundleX ((a : k)⁻¹) (eA a) 0 m s * Z * bundleX (a : k) (eA a) 0 s n by simp only [mul_assoc],
+    mtr_mul_comm q (by omega) hX hβ]
+  have e3 := mtr_add_nest q n s (bundleX (a : k) (eA a) 0 s n * (Y * bundleX ((a : k)⁻¹) (eA a) 0 m s * Z))
+  rw [add_comm n s] at e3
+  rw [e3]
+  congr 1
+  have hcz : Z * nestCup q n s = nestCup q m s * Z := by
+    rw [show (nestCup q n s : Module.End k (ModelSpace k)) = sh n (nestCup q 0 s) by rw [sh_nestCup, zero_add],
+      show (nestCup q m s : Module.End k (ModelSpace k)) = sh m (nestCup q 0 s) by rw [sh_nestCup, zero_add]]
+    exact hZ.comm_sh _
+  unfold midBandOpRect
+  rw [← hq, ← hY]
+  simp only [mul_assoc]
+  rw [hcz]
+
+/-- **A closed network is a trace on a band between legs of any widths**: `closedVal_mid_band_eq_mtr_rect` without the
+widths `n, m ≥ 1`. At the position `s = 0` the band operator is its middle part; elsewhere `s + n ≥ 1`. -/
+theorem closedVal_mid_band_eq_mtr_rect_any (a : kˣ) {s n m t : ℕ}
+    {T B Z : Module.End k (ModelSpace k)} (hT : IsTLWord (a ^ 2) (s + m + t) 0 T)
+    (hB : IsTLWord (a ^ 2) 0 (s + n + t) B) (hZ : IsTLWord (a ^ 2) n m Z) :
+    closedVal (T * sh s Z * B) = mtr (a ^ 2) n (midBandOpRect a s n m t T B * Z) := by
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · rcases Nat.eq_zero_or_pos s with hs | hs
+    · subst hs hn
+      set q := a ^ 2 with hq
+      have hZs : IsTLWord q (0 + 0 + t) (0 + m + t) (sh 0 Z) :=
+        ((hZ.sh 0).widen t).cast_counts (by omega) (by omega)
+      have e1 : closedVal (T * sh 0 Z * B) = mtr q 0 (T * sh 0 Z * B) := by simp [mtr, nestCap, nestCup]
+      rw [e1, mtr_mul_comm_word q (hT.mul hZs) hB, mtr_add_nest q (0 + 0) t]
+      have hZs' : IsTLWord q (0 + 0) (0 + m) (sh 0 Z) := (hZ.sh 0).cast_counts (by omega) (by omega)
+      have hcup : sh 0 Z * nestCup q (0 + 0) t = nestCup q (0 + m) t * sh 0 Z := by
+        rw [show (nestCup q (0 + 0) t : Module.End k (ModelSpace k)) = sh (0 + 0) (nestCup q 0 t) by
+            rw [sh_nestCup],
+          show (nestCup q (0 + m) t : Module.End k (ModelSpace k)) = sh (0 + m) (nestCup q 0 t) by
+            rw [sh_nestCup]; simp only [zero_add]]
+        exact hZs'.comm_sh _
+      have e2 : nestCap q (0 + 0) t * (B * (T * sh 0 Z)) * nestCup q (0 + 0) t =
+          nestCap q (0 + 0) t * (B * T) * nestCup q (0 + m) t * sh 0 Z := by
+        simp only [mul_assoc]
+        rw [hcup]
+      rw [e2]
+      unfold midBandOpRect
+      rw [← hq, bundleX_zero_block_gen (a := a) (a : k) 0 0]
+      simp only [sh_zero_left, zero_add, nestCap, nestCup, bundleX, one_mul, mul_one]
+    · exact closedVal_mid_band_eq_mtr_rect_pos a (by omega) hT hB hZ
+  · exact closedVal_mid_band_eq_mtr_rect_pos a (by omega) hT hB hZ
+
+end anyWidth
+
 namespace NodeKind
 
 variable (κ : NodeKind) (J : Finset (Fin 5) → ℕ)
@@ -94,21 +181,24 @@ theorem entryCont_openW (θ₀ : ℝ) (m : Fin 5) {D : ℝ → Fin 5 → Module.
   · simp only [h, ↓reduceIte, Bool.false_eq_true] at hDc
     exact (entryCont_net15jOpenAtQ J κ.inv θ₀ m hDc w).congr fun θ => by simp
 
-/-- **The closed network is a trace against the opened network**, at every slot. -/
+/-- **The closed network is a trace against the opened network**, at every slot, for legs of any widths. -/
 theorem closedVal_word_eq_mtr (θ : ℝ) (D : Fin 5 → Module.End ℂ (ModelSpace ℂ)) (m : Fin 5)
-    (hD : ∀ m', m' ≠ m → IsTLWord (qE θ) (κ.srcW J m') (κ.tgtW J m') (D m'))
-    (hs : 1 ≤ κ.srcW J m) (ht : 1 ≤ κ.tgtW J m) {Z : Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ m', m' ≠ m → IsTLWord (qE θ) (κ.srcW J m') (κ.tgtW J m') (D m')) {Z : Module.End ℂ (ModelSpace ℂ)}
     (hZ : IsTLWord (qE θ) (κ.srcW J m) (κ.tgtW J m) Z) :
     closedVal (κ.word J θ (Function.update D m Z)) = mtr (qE θ) (κ.srcW J m) (κ.openW J θ D m * Z) := by
-  simp only [srcW_eq, tgtW_eq] at hD hs ht hZ ⊢
+  simp only [srcW_eq, tgtW_eq] at hD hZ ⊢
   unfold word openW
   split_ifs with h
-  · simp only [h, ↓reduceIte] at hD hs ht hZ ⊢
+  · simp only [h, ↓reduceIte] at hD hZ ⊢
     rw [← aHalf_sq] at hD hZ ⊢
-    exact closedVal_net15jDR_eq_mtr_openAtR J (aHalf θ) (crossCoef κ.inv θ) D m hD hs ht hZ
-  · simp only [h, ↓reduceIte, Bool.false_eq_true] at hD hs ht hZ ⊢
+    rw [net15jDR_split J m]
+    exact closedVal_mid_band_eq_mtr_rect_any (aHalf θ) (isTLWord_net15jPreOpR J _ _ D m hD)
+      (isTLWord_net15jSufOpR J _ _ D m hD) hZ
+  · simp only [h, ↓reduceIte, Bool.false_eq_true] at hD hZ ⊢
     rw [← aHalf_sq] at hD hZ ⊢
-    exact closedVal_net15jDQ_eq_mtr_openAtQ J (aHalf θ) (crossCoef κ.inv θ) D m hD hs ht hZ
+    rw [net15jDQ_split J m]
+    exact closedVal_mid_band_eq_mtr_rect_any (aHalf θ) (isTLWord_net15jPreOpQ J _ _ D m hD)
+      (isTLWord_net15jSufOpQ J _ _ D m hD) hZ
 
 /-- **Gluing at any slot of a node**, at the root of unity, for every leg colour: `Q(end) X Q(start)` in the slot is the
 double sum over the common channels within the level of `κ⁻¹ κ⁻¹ x_i` times the node with the channel's dumbbell. -/
@@ -142,27 +232,39 @@ theorem word_slot_glue_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ�
     exact closedVal_net15jDQ_slot_glue_root J hθ₀ hr κ.inv m hD hDc l1 l2 u1 u2 hX hXc x hS
 
 /-- **The opened network represents the network**: its channel between a dual vertex of the start legs and a vertex of
-the end legs is the node with the dumbbell of that channel in the slot. -/
+the end legs is the node with the dumbbell of that channel in the slot, for legs of any widths. -/
 theorem mtr_Wop_openW_Vop (θ : ℝ) (D : Fin 5 → Module.End ℂ (ModelSpace ℂ)) (m : Fin 5)
     (hD : ∀ m', m' ≠ m → IsTLWord (qE θ) (κ.srcW J m') (κ.tgtW J m') (D m'))
-    {i j : ℕ} (hs : 1 ≤ κ.srcW J m) (ht : 1 ≤ κ.tgtW J m)
-    (hix : i ≤ (κ.slotTgt J m).1) (hiy : i ≤ (κ.slotTgt J m).2) (hju : j ≤ (κ.slotSrc J m).1)
+    {i j : ℕ} (hix : i ≤ (κ.slotTgt J m).1) (hiy : i ≤ (κ.slotTgt J m).2) (hju : j ≤ (κ.slotSrc J m).1)
     (hjv : j ≤ (κ.slotSrc J m).2)
     (he : (κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * i = (κ.slotSrc J m).1 + (κ.slotSrc J m).2 - 2 * j) :
     mtr (qE θ) ((κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * i)
         (Wop (qE θ) (κ.slotSrc J m).1 (κ.slotSrc J m).2 j * κ.openW J θ D m *
           Vop (qE θ) (κ.slotTgt J m).1 (κ.slotTgt J m).2 i) =
       closedVal (κ.word J θ (Function.update D m (κ.dumb J θ m j i))) := by
-  simp only [srcW_eq, tgtW_eq] at hD hs ht
-  unfold word openW dumb
-  simp only [slotSrc, slotTgt] at hix hiy hju hjv he ⊢
-  split_ifs with h
-  · simp only [h, ↓reduceIte] at hD hs ht hix hiy hju hjv he
-    rw [← aHalf_sq] at hD ⊢
-    exact mtr_Wop_net15jOpenAtR_Vop J (aHalf θ) (crossCoef κ.inv θ) D m hD rfl rfl hs ht hix hiy hju hjv he
-  · simp only [h, ↓reduceIte, Bool.false_eq_true] at hD hs ht hix hiy hju hjv he
-    rw [← aHalf_sq] at hD ⊢
-    exact mtr_Wop_net15jOpenAtQ_Vop J (aHalf θ) (crossCoef κ.inv θ) D m hD rfl rfl hs ht hix hiy hju hjv he
+  have hO := κ.isTLWord_openW J θ D m hD
+  have hV := isTLWord_sh_Vop (k := ℂ) (qE θ) (p := 0) (x := (κ.slotTgt J m).1) (y := (κ.slotTgt J m).2) (f := i)
+    (m := (κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * i) hix hiy (by omega)
+  have hW := isTLWord_sh_Wop (k := ℂ) (qE θ) (p := 0) (x := (κ.slotSrc J m).1) (y := (κ.slotSrc J m).2) (f := j)
+    (m := (κ.slotSrc J m).1 + (κ.slotSrc J m).2 - 2 * j) hju hjv (by omega)
+  rw [sh_zero_left] at hV hW
+  have hV' : IsTLWord (qE θ) ((κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * i) (κ.tgtW J m)
+      (Vop (qE θ) (κ.slotTgt J m).1 (κ.slotTgt J m).2 i) := hV.cast_counts rfl (by unfold tgtW; omega)
+  have hW' : IsTLWord (qE θ) (κ.srcW J m) ((κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * i)
+      (Wop (qE θ) (κ.slotSrc J m).1 (κ.slotSrc J m).2 j) := hW.cast_counts (by unfold srcW; omega) he.symm
+  rw [κ.closedVal_word_eq_mtr J θ D m hD (by unfold dumb; exact hV'.mul hW')]
+  unfold dumb
+  calc mtr (qE θ) ((κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * i)
+        (Wop (qE θ) (κ.slotSrc J m).1 (κ.slotSrc J m).2 j * κ.openW J θ D m *
+          Vop (qE θ) (κ.slotTgt J m).1 (κ.slotTgt J m).2 i)
+      = mtr (qE θ) (κ.tgtW J m) (Vop (qE θ) (κ.slotTgt J m).1 (κ.slotTgt J m).2 i *
+          (Wop (qE θ) (κ.slotSrc J m).1 (κ.slotSrc J m).2 j * κ.openW J θ D m)) :=
+        mtr_mul_comm_word (qE θ) (hW'.mul hO) hV'
+    _ = mtr (qE θ) (κ.tgtW J m) (Vop (qE θ) (κ.slotTgt J m).1 (κ.slotTgt J m).2 i *
+          Wop (qE θ) (κ.slotSrc J m).1 (κ.slotSrc J m).2 j * κ.openW J θ D m) := by rw [mul_assoc]
+    _ = mtr (qE θ) (κ.srcW J m) (κ.openW J θ D m * (Vop (qE θ) (κ.slotTgt J m).1 (κ.slotTgt J m).2 i *
+          Wop (qE θ) (κ.slotSrc J m).1 (κ.slotSrc J m).2 j)) :=
+        mtr_mul_comm_word (qE θ) (hV'.mul hW') hO
 
 /-- A dumbbell on matching channels within its legs is a word of its slot. -/
 lemma isTLWord_dumb (θ : ℝ) (m : Fin 5) {i j : ℕ} (hi : i ≤ (κ.slotSrc J m).1) (hi' : i ≤ (κ.slotSrc J m).2)
