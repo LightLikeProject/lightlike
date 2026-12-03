@@ -1,4 +1,5 @@
 import Lightlike.TuraevViro.CraneYetterNet15jQ
+import Lightlike.TuraevViro.WordContinuity
 
 /-!
 # The vertical reflection of the slotted 15j word
@@ -289,5 +290,60 @@ theorem closedVal_net15jDR_eq_mtr_openAtR (a : kˣ) (c : k) (D : Fin 5 → Modul
     (isTLWord_net15jSufOpR J (a ^ 2) c D m hD) hZ
 
 end reflected
+
+section adjSh
+
+open scoped Classical
+open Finsupp
+
+/-- The image of a vector under gluing the head `σ`, read at `τ`: the value at the tail of `τ` when `τ` has the head
+`σ`, else `0`. -/
+lemma lmapDomain_pre_apply (s : ℕ) (σ τ : ℕ → Bool) (w : ModelSpace k) :
+    Finsupp.lmapDomain k k (pre s σ) w τ = if pre s σ (tl s τ) = τ then w (tl s τ) else 0 := by
+  rw [Finsupp.lmapDomain_apply]
+  split_ifs with h
+  · conv_lhs => rw [← h]
+    exact Finsupp.mapDomain_apply_of_injective (pre_injective s σ) w (tl s τ)
+  · rw [Finsupp.mapDomain_of_notMem_range]
+    rintro ⟨ρ, rfl⟩
+    exact h (by rw [tl_pre])
+
+/-- **Translation keeps transposition**: if `T'` is the transpose of `T` up to `c`, the translates are too. -/
+lemma Adj.sh {T T' : Module.End k (ModelSpace k)} {c : k} (h : Adj T T' c) (s : ℕ) :
+    Adj (Lightlike.TemperleyLieb.sh s T) (Lightlike.TemperleyLieb.sh s T') c := by
+  have key : ∀ σ τ : ℕ → Bool, pairB (Lightlike.TemperleyLieb.sh s T (single σ 1)) (single τ 1) =
+      c * pairB (single σ 1) (Lightlike.TemperleyLieb.sh s T' (single τ 1)) := by
+    intro σ τ
+    rw [pairB_comm, pairB_single_left, one_mul, pairB_single_left, one_mul, sh_single, sh_single, one_smul,
+      one_smul, lmapDomain_pre_apply, lmapDomain_pre_apply]
+    have hh := h (single (tl s σ) 1) (single (tl s τ) 1)
+    rw [pairB_comm, pairB_single_left, one_mul, pairB_single_left, one_mul] at hh
+    by_cases hst : pre s σ (tl s τ) = τ
+    · have hts : pre s τ (tl s σ) = σ := by
+        funext j; have := congrFun hst j; simp only [pre, tl] at this ⊢; split_ifs with hj
+        · rw [← this]; simp only [hj, ↓reduceIte]
+        · congr 1; omega
+      simp only [hst, hts, ↓reduceIte]; exact hh
+    · have hts : ¬ pre s τ (tl s σ) = σ := by
+        intro hts; apply hst
+        funext j; have := congrFun hts j; simp only [pre, tl] at this ⊢; split_ifs with hj
+        · rw [← this]; simp only [hj, ↓reduceIte]
+        · congr 1; omega
+      simp only [hst, hts, ↓reduceIte, mul_zero]
+  intro x y
+  induction x using Finsupp.induction_linear with
+  | zero => simp [pairB_zero_left]
+  | add x x' hx hx' => rw [map_add, pairB_add_left, hx, hx', pairB_add_left]; ring
+  | single σ a =>
+    induction y using Finsupp.induction_linear with
+    | zero => simp [pairB, map_zero]
+    | add y y' hy hy' => rw [map_add, pairB_add_right, pairB_add_right, hy, hy']; ring
+    | single τ b =>
+      rw [show (single σ a : ModelSpace k) = a • single σ 1 by simp,
+        show (single τ b : ModelSpace k) = b • single τ 1 by simp, map_smul, map_smul, pairB_smul_left,
+        pairB_smul_right, pairB_smul_left, pairB_smul_right, key]
+      ring
+
+end adjSh
 
 end Lightlike.TV
