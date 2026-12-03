@@ -8,7 +8,9 @@ import Lightlike.TuraevViro.CraneYetterLinkTree
 The 4-simplices of the star of an edge `ab` are the triangles of its link with `a` and `b` added (`edgeLink`), and two
 of them share a tetrahedron exactly when their link triangles share an edge. So the rooted dual tree of the link
 (`PR.dualParent_spec`, a triangulated 2-sphere) lifts to a rooted tree of the star in the form the glued family of an
-edge star consumes (`edgeStarTree`: a root, a parent sharing a tetrahedron, a rank smaller at the parent).
+edge star consumes (`edgeStarTree`: a root, a parent sharing a tetrahedron, a rank smaller at the parent). Every
+tetrahedron lies in at most two 4-simplices of the star, because every edge of the link lies in exactly two of its
+triangles (`edgeStar_pm`).
 -/
 
 open Finset Lightlike.FourD Lightlike.PR
@@ -127,5 +129,65 @@ noncomputable def edgeStarTree (K : Complex4 V) {a b : V} (hab : a ≠ b) (hL : 
     have hspec := dualParent_spec hL hroot hτ hne
     rw [downLink_upLink hspec.1.1]
     exact hspec.2
+
+/-- **Every tetrahedron lies in at most two 4-simplices of the star of an edge** whose link is a triangulated 2-sphere:
+two distinct 4-simplices of the star through a tetrahedron meet exactly in it, so it contains the edge and the rest of
+it is an edge of the link, and every edge of the link lies in exactly two of its triangles. -/
+theorem edgeStar_pm (K : Complex4 V) {a b : V} (hab : a ≠ b) (hL : IsSurfaceSphere (edgeLink K a b)) :
+    ∀ t : Finset V, ∀ x ∈ K.simps.filter (fun s => a ∈ s ∧ b ∈ s), ∀ y ∈ K.simps.filter (fun s => a ∈ s ∧ b ∈ s),
+      ∀ z ∈ K.simps.filter (fun s => a ∈ s ∧ b ∈ s), t ⊆ x → t ⊆ y → t ⊆ z → #t = 4 → x = y ∨ x = z ∨ y = z := by
+  intro t x hx y hy z hz htx hty htz ht
+  by_contra hall
+  push Not at hall
+  obtain ⟨hxy, hxz, hyz⟩ := hall
+  obtain ⟨hxK, hax, hbx⟩ := Finset.mem_filter.1 hx
+  obtain ⟨hyK, hay, hby⟩ := Finset.mem_filter.1 hy
+  obtain ⟨hzK, -, -⟩ := Finset.mem_filter.1 hz
+  -- the two ends of the edge lie in the tetrahedron
+  have hxy_eq : x ∩ y = t := by
+    symm
+    refine Finset.eq_of_subset_of_card_le (Finset.subset_inter htx hty) ?_
+    by_contra hc
+    have h5 : #(x ∩ y) = 5 := le_antisymm ((Finset.card_le_card Finset.inter_subset_left).trans
+      (K.card_eq x hxK).le) (by omega)
+    have e1 : x ∩ y = x := Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by rw [h5, K.card_eq x hxK])
+    have e2 : x ∩ y = y := Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by rw [h5, K.card_eq y hyK])
+    exact hxy (e1.symm.trans e2)
+  have hat : a ∈ t := by rw [← hxy_eq]; exact Finset.mem_inter.2 ⟨hax, hay⟩
+  have hbt : b ∈ t := by rw [← hxy_eq]; exact Finset.mem_inter.2 ⟨hbx, hby⟩
+  -- the rest of the tetrahedron is an edge of the link, in three distinct link triangles
+  set e := downLink a b t with hedef
+  have he2 : #e = 2 := by
+    rw [hedef, downLink, Finset.card_erase_of_mem (Finset.mem_erase.2 ⟨Ne.symm hab, hbt⟩),
+      Finset.card_erase_of_mem hat, ht]
+  have hsub : ∀ w, t ⊆ w → e ⊆ downLink a b w := by
+    intro w htw u hu
+    simp only [hedef, downLink, Finset.mem_erase] at hu ⊢
+    exact ⟨hu.1, hu.2.1, htw hu.2.2⟩
+  have hmem : ∀ w ∈ K.simps.filter (fun s => a ∈ s ∧ b ∈ s), downLink a b w ∈ edgeLink K a b := fun w hw =>
+    ((mem_edgeLink_iff hab).1 hw).1
+  have hinj : ∀ w ∈ K.simps.filter (fun s => a ∈ s ∧ b ∈ s), ∀ w' ∈ K.simps.filter (fun s => a ∈ s ∧ b ∈ s),
+      downLink a b w = downLink a b w' → w = w' := by
+    intro w hw w' hw' h
+    obtain ⟨-, haw, hbw⟩ := Finset.mem_filter.1 hw
+    obtain ⟨-, haw', hbw'⟩ := Finset.mem_filter.1 hw'
+    rw [← upLink_downLink hab haw hbw, ← upLink_downLink hab haw' hbw', h]
+  have hedge : e ∈ edges2 (edgeLink K a b) := mem_edges2.2 ⟨_, hmem x hx, hsub x htx, he2⟩
+  have hclosed := hL.closed e hedge
+  have h3 : ({downLink a b x, downLink a b y, downLink a b z} : Finset (Finset V)) ⊆
+      (edgeLink K a b).filter (e ⊆ ·) := by
+    intro w hw
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    rcases hw with rfl | rfl | rfl
+    · exact Finset.mem_filter.2 ⟨hmem x hx, hsub x htx⟩
+    · exact Finset.mem_filter.2 ⟨hmem y hy, hsub y hty⟩
+    · exact Finset.mem_filter.2 ⟨hmem z hz, hsub z htz⟩
+  have hc3 : #({downLink a b x, downLink a b y, downLink a b z} : Finset (Finset V)) = 3 := by
+    rw [Finset.card_insert_of_notMem, Finset.card_pair]
+    · exact fun h => hyz (hinj y hy z hz h)
+    · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+      exact ⟨fun h => hxy (hinj x hx y hy h), fun h => hxz (hinj x hx z hz h)⟩
+  have := Finset.card_le_card h3
+  omega
 
 end Lightlike.TV
