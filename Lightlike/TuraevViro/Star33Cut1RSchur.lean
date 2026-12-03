@@ -5,6 +5,9 @@ import Lightlike.TemperleyLieb.RainbowBendCup
 import Lightlike.TemperleyLieb.RainbowSlide
 import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.CapShift
+import Lightlike.TuraevViro.Star33Host1ReflQ
+import Lightlike.TuraevViro.Star33InvertedCut
+import Lightlike.TuraevViro.GlobalJoinSpherical
 
 /-!
 # The cut word at `1̂` as a word of generators
@@ -15,6 +18,10 @@ The cut word `net15jCut1RQ (a²) c J I` at `1̂` (`ModelFlipCut.lean`) is the ev
 
 The left bend of a slot between two vertices (`closedVal_bend_left`): the closed value of `T · sh p (V · W) · B` is
 the left closure of `W · M · V`, with `M` the slot bent to the left.
+
+The reflected cut word is the host at `1̂` bent to the left (`wordRefl_cut1RWord`), so closed with a dumbbell of colour
+`e` the cut word is the 15j network with `I 1 = e` (`mtr_Wop_net15jCut1RQ_Vop`), for any crossing coefficient of a
+Temperley–Lieb family.
 -/
 
 open Lightlike.TemperleyLieb
@@ -166,5 +173,141 @@ theorem closedVal_bend_left (q : kˣ) {p x y i u1 u2 j l e : ℕ} (hl : x + y = 
       closedVal (nestCap q 0 e * sh e (Wop q x y i * (sh l T * nestCap q (l + p) l * sh l B * nestCup q 0 l) *
         Vop q u1 u2 j) * nestCup q 0 e) :=
   closedVal_bend_left_gen q hl he hix hiy hd hde hB _
+
+section schur
+
+variable (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- Reflection commutes with translation. -/
+lemma wordRefl_map_genShift (t : ℕ) (L : List Gen) : wordRefl (L.map (genShift t)) = (wordRefl L).map (genShift t) := by
+  have h : Gen.refl ∘ genShift t = genShift t ∘ Gen.refl := by
+    funext g; cases g <;> rfl
+  simp only [wordRefl, List.map_map, h, List.map_reverse]
+
+/-- **The reflected cut word at `1̂` is the host at `1̂` bent to the left**: the top part of the host and its bottom
+part translated past the band `234 + 024`, the bottom part's band capped with the right half of a rainbow of that
+width. -/
+lemma wordRefl_cut1RWord :
+    wordRefl (cut1RWord J I) =
+      (host1TopWord J I).map (genShift (J {2, 3, 4} + J {0, 2, 4})) ++
+        Gen.cap (J {2, 3, 4} + J {0, 2, 4} + (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0)) (J {2, 3, 4} + J {0, 2, 4}) ::
+          ((host1BotWord J I).map (genShift (J {2, 3, 4} + J {0, 2, 4})) ++
+            [Gen.cup 0 (J {2, 3, 4} + J {0, 2, 4})]) := by
+  simp [wordRefl, cut1RWord, host1TopWord, host1BotWord, Gen.refl, genShift]
+  omega
+
+/-- **The bottom part of the host at `1̂` creates its strands at the left end**, for any crossing coefficient. -/
+theorem isCreation_host1Bot (a : kˣ) (c : k) (hT : Net15jAdmissible J I) :
+    IsCreation (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0 + (J {2, 3, 4} + J {0, 2, 4}))
+      (evalWordQ (k := k) a c (host1BotWord J I)) := by
+  intro Y
+  obtain ⟨-, -, -, -, -, -, -, -, t9, t10⟩ := hT
+  obtain ⟨_, _, _⟩ := t9.arms; obtain ⟨_, _, _⟩ := t10.arms
+  clear t9 t10
+  have pU : ∀ {l i s : ℕ}, l ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      nestCup (a ^ 2) l i * (sh s Y * Z) = sh (s + 2 * i) Y * (nestCup (a ^ 2) l i * Z) :=
+    fun h Z => pass_cup _ h Y Z
+  have pW : ∀ {p x y f s : ℕ}, f ≤ x → f ≤ y → p + (x + y) ≤ s → ∀ Z : Module.End k (ModelSpace k),
+      sh p (Wop (a ^ 2) x y f) * (sh s Y * Z) = sh (s - 2 * f) Y * (sh p (Wop (a ^ 2) x y f) * Z) :=
+    fun hx hy h Z => pass_Wop _ hx hy h Y Z
+  conv_lhs => rw [← sh_zero_left Y, ← mul_one (sh 0 Y)]
+  simp only [host1BotWord, evalWordQ, List.map, List.prod_cons, List.prod_nil, Gen.evalQ, mul_assoc, one_mul]
+  simp (disch := omega) only [pU, pW]
+  simp only [mul_one]
+  congr 2
+  omega
+
+/-- **The Schur value of the cut word at `1̂`**: closed with the dumbbell of colour `e`
+(`W(034, 023; j)` above, `V(234, 024; i)` below), the cut word at `1̂` with crossing coefficient `c` of a
+Temperley–Lieb family is the 15j network with crossing coefficient `c` and `I 1 = e`. -/
+theorem mtr_Wop_net15jCut1RQ_Vop (a : kˣ) {c : k} (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (hT : Net15jAdmissible J I) {i j e : ℕ}
+    (he : J {2, 3, 4} + J {0, 2, 4} - 2 * i = e) (he' : J {0, 3, 4} + J {0, 2, 3} - 2 * j = e)
+    (hi1 : i ≤ J {2, 3, 4}) (hi2 : i ≤ J {0, 2, 4}) (hj1 : j ≤ J {0, 3, 4}) (hj2 : j ≤ J {0, 2, 3})
+    (hd : ∀ m, m < max (J {2, 3, 4}) (J {0, 2, 4}) → chebD (loopVal (a ^ 2)) m ≠ 0)
+    (hde : ∀ m, m < e → chebD (loopVal (a ^ 2)) m ≠ 0) :
+    mtr (a ^ 2) e (Wop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j * net15jCut1RQ (a ^ 2) c J I *
+        Vop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i) =
+      closedVal (net15jQ (a ^ 2) c J (Function.update I 1 e) : Module.End k (ModelSpace k)) := by
+  -- the closed operator is a word from `e` strands to `e` strands
+  have hW : IsTLWord (a ^ 2) (J {0, 3, 4} + J {0, 2, 3}) e
+      (Wop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j : Module.End k (ModelSpace k)) := by
+    have := isTLWord_sh_Wop (k := k) (a ^ 2) (p := 0) (x := J {0, 3, 4}) (y := J {0, 2, 3}) (f := j) (m := e)
+      hj1 hj2 (by omega)
+    rw [sh_zero_left] at this
+    exact this.cast_counts (by omega) rfl
+  have hV : IsTLWord (a ^ 2) e (J {2, 3, 4} + J {0, 2, 4})
+      (Vop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i : Module.End k (ModelSpace k)) := by
+    have := isTLWord_sh_Vop (k := k) (a ^ 2) (p := 0) (x := J {2, 3, 4}) (y := J {0, 2, 4}) (f := i) (m := e)
+      hi1 hi2 (by omega)
+    rw [sh_zero_left] at this
+    exact this.cast_counts rfl (by omega)
+  have hX : IsTLWord (a ^ 2) (J {2, 3, 4} + J {0, 2, 4}) (J {0, 3, 4} + J {0, 2, 3})
+      (net15jCut1RQ (a ^ 2) c J I : Module.End k (ModelSpace k)) :=
+    (isTLWord_net15jCut1RQ J I (a ^ 2) c hT).cast_counts (add_comm _ _) rfl
+  have hO := ((hW.mul hX).mul hV).mem_CSub
+  -- the Markov trace is the closure on the left (sphericality)
+  have hL : closedVal (nestCap (a ^ 2) 0 e * sh e (Wop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j *
+      net15jCut1RQ (a ^ 2) c J I * Vop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i) * nestCup (a ^ 2) 0 e) =
+      mtr (a ^ 2) e (Wop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j * net15jCut1RQ (a ^ 2) c J I *
+        Vop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i) := by
+    rcases Nat.eq_zero_or_pos e with h0 | hpos
+    · rw [h0]; simp [mtr, nestCap, nestCup, sh_zero_left]
+    · exact closedVal_left_eq_mtr_of_mem (a ^ 2) hpos hO
+  rw [← hL]
+  -- the closed word, and its reflection
+  set L : List Gen := [Gen.cap 0 e, Gen.W e (J {0, 3, 4}) (J {0, 2, 3}) j] ++ (cut1RWord J I).map (genShift e) ++
+    [Gen.V e (J {2, 3, 4}) (J {0, 2, 4}) i, Gen.cup 0 e] with hLdef
+  have hLe : nestCap (a ^ 2) 0 e * sh e (Wop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j *
+      net15jCut1RQ (a ^ 2) c J I * Vop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i) * nestCup (a ^ 2) 0 e =
+      evalWordQ a c L := by
+    rw [hLdef, evalWordQ_append, evalWordQ_append, evalWordQ_shift, ← net15jCut1RQ_eq_evalWordQ]
+    simp only [evalWordQ, List.map, List.prod_cons, List.prod_nil, Gen.evalQ, sh_mul, mul_one, mul_assoc]
+  have hwt : wordWt L = 0 := by
+    obtain ⟨T4, T2, T4', T2', _, T0, T3, _, T0', T3'⟩ := hT
+    have a1 := T4.arms.1; have a2 := T2.arms.1; have a3 := T4'.arms.1; have a4 := T2'.arms.1
+    have a6 := T0.arms.1; have a7 := T3.arms.1; have a8 := T0'.arms.1; have a5 := T3'.arms.1
+    simp only [hLdef, wordWt, cut1RWord, List.map_append, List.map, List.sum_append, List.sum_cons, List.sum_nil,
+      genShift, Gen.wt]
+    generalize (J {0, 1, 2} + J {0, 2, 3} - I 4) / 2 = b1 at *
+    generalize (J {0, 1, 3} + J {0, 3, 4} - I 2) / 2 = b2 at *
+    generalize (J {0, 1, 3} + J {1, 2, 3} - I 4) / 2 = b3 at *
+    generalize (J {0, 1, 4} + J {1, 3, 4} - I 2) / 2 = b4 at *
+    generalize (J {1, 2, 3} + J {1, 3, 4} - I 0) / 2 = b6 at *
+    generalize (J {0, 2, 4} + J {0, 1, 2} - I 3) / 2 = b5 at *
+    generalize (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2 = b8 at *
+    generalize (J {1, 2, 4} + J {0, 1, 4} - I 3) / 2 = b7 at *
+    omega
+  rw [hLe, ← closedVal_evalWordQ_refl a hTL hwt]
+  have hR : evalWordQ (k := k) a c (wordRefl L) =
+      nestCap (a ^ 2) 0 e * sh e (Wop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i *
+        (sh (J {2, 3, 4} + J {0, 2, 4}) (evalWordQ a c (host1TopWord J I)) *
+          nestCap (a ^ 2) (J {2, 3, 4} + J {0, 2, 4} + (J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0))
+            (J {2, 3, 4} + J {0, 2, 4}) *
+          sh (J {2, 3, 4} + J {0, 2, 4}) (evalWordQ a c (host1BotWord J I)) *
+          nestCup (a ^ 2) 0 (J {2, 3, 4} + J {0, 2, 4})) *
+        Vop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j) * nestCup (a ^ 2) 0 e := by
+    have s1 : evalWordQ (k := k) a c (wordRefl [Gen.V e (J {2, 3, 4}) (J {0, 2, 4}) i, Gen.cup 0 e]) =
+        nestCap (a ^ 2) 0 e * sh e (Wop (a ^ 2) (J {2, 3, 4}) (J {0, 2, 4}) i) := by
+      simp [wordRefl, Gen.refl, evalWordQ, Gen.evalQ]
+    have s2 : evalWordQ (k := k) a c (wordRefl [Gen.cap 0 e, Gen.W e (J {0, 3, 4}) (J {0, 2, 3}) j]) =
+        sh e (Vop (a ^ 2) (J {0, 3, 4}) (J {0, 2, 3}) j) * nestCup (a ^ 2) 0 e := by
+      simp [wordRefl, Gen.refl, evalWordQ, Gen.evalQ]
+    have s3 : ∀ t : ℕ, evalWordQ (k := k) a c [Gen.cup 0 t] = nestCup (a ^ 2) 0 t := fun t => by
+      simp [evalWordQ, Gen.evalQ]
+    have cons : ∀ (g : Gen) (M : List Gen), evalWordQ (k := k) a c (g :: M) = g.evalQ a c * evalWordQ a c M :=
+      fun g M => by simp [evalWordQ]
+    rw [hLdef, wordRefl_append, wordRefl_append, wordRefl_map_genShift, wordRefl_cut1RWord, evalWordQ_append,
+      evalWordQ_append, s1, s2, evalWordQ_shift, evalWordQ_append, cons, evalWordQ_append, evalWordQ_shift,
+      evalWordQ_shift, s3]
+    simp only [Gen.evalQ, sh_mul, mul_assoc]
+  rw [hR, ← closedVal_bend_left (a ^ 2) (p := J {0, 2, 4} + I 3 + J {0, 1, 4} + I 0) rfl he hi1 hi2 hd hde
+    (isCreation_host1Bot J I a c hT)]
+  obtain ⟨_, _, _, _, _, t0t, t3t, _, _, _⟩ := hT
+  have hi : i = (J {2, 3, 4} + J {0, 2, 4} - e) / 2 := by omega
+  have hj : j = (J {0, 3, 4} + J {0, 2, 3} - e) / 2 := by omega
+  rw [hi, hj, host1Q_Vop_mul_Wop a c J I e t0t t3t]
+
+end schur
 
 end Lightlike.TV
