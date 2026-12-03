@@ -210,4 +210,69 @@ theorem closedVal_glueSlot_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {
   rw [glueD_succ_of_kid G (aHalf θ₀) d hk, aHalf_sq]
   exact key
 
+/-- **The Schur coefficient of a glued slot is the glued network itself**: the trace of the crossed opened word between
+a dual vertex of the upper legs and a vertex of the lower legs of the slot is the closed glued network `c` with the
+crossed dumbbell of that channel in its slot `m'`. -/
+theorem schurCoef_glueX (G : GlueTree N) (hfit : GlueFits G) (a : kˣ) (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n))
+    (d : ℕ) {n : Fin N} {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu))
+    (hlow : 1 ≤ Blk15.lowW (G.J c) m') (hup : 1 ≤ Blk15.upW (G.J c) m') {i : ℕ}
+    (hil : i ≤ (slotLow (G.J n) m).1) (hil' : i ≤ (slotLow (G.J n) m).2)
+    (hju : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2 ≤ (slotUp (G.J n) m).1)
+    (hju' : ((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2 ≤ (slotUp (G.J n) m).2)
+    (he : (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * (((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+      ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2) =
+        (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i) :
+    schurCoef (a ^ 2) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 (slotUp (G.J n) m).1 (slotUp (G.J n) m).2
+        (glueX G a d c m' xl xu n m) i =
+      closedVal (net15jD a (G.J c) (Function.update (glueD G a d c) m'
+        (legCross a xl (slotLow (G.J n) m) * Vop (a ^ 2) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 i *
+          Wop (a ^ 2) (slotUp (G.J n) m).1 (slotUp (G.J n) m).2
+            (((slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 -
+              ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i)) / 2) *
+          legCross a xu (slotLow (G.J c) m')))) /
+        chebD (loopVal (a ^ 2)) ((slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i) := by
+  obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+  set l1 := (slotLow (G.J n) m).1
+  set l2 := (slotLow (G.J n) m).2
+  set u1 := (slotUp (G.J n) m).1
+  set u2 := (slotUp (G.J n) m).2
+  set j := (u1 + u2 - (l1 + l2 - 2 * i)) / 2 with hj
+  set e := l1 + l2 - 2 * i with he'
+  have hO := isTLWord_net15jOpenAt (G.J c) a (glueD G a d c) m' (fun m'' _ => isTLWord_glueD G hfit a hT d c m'')
+  have hXu := isTLWord_legCross (k := k) a xu (slotLow (G.J c) m')
+  have hXl := isTLWord_legCross (k := k) a xl (slotLow (G.J n) m)
+  have hV := isTLWord_sh_Vop (k := k) (a ^ 2) (p := 0) (x := l1) (y := l2) (f := i) (m := e) hil hil' (by omega)
+  have hW := isTLWord_sh_Wop (k := k) (a ^ 2) (p := 0) (x := u1) (y := u2) (f := j) (m := e) hju hju' (by omega)
+  rw [sh_zero_left] at hV hW
+  have hlw : Blk15.lowW (G.J n) m = l1 + l2 := rfl
+  have hupw : Blk15.upW (G.J n) m = u1 + u2 := rfl
+  have hc1 : (slotLow (G.J c) m').1 + (slotLow (G.J c) m').2 = u1 + u2 := by rw [← hupw, ← h2]; rfl
+  rw [hc1] at hXu
+  rw [h1, hlw, h2, hupw] at hO
+  have hV' : IsTLWord (a ^ 2) e (l1 + l2) (Vop (a ^ 2) l1 l2 i) := hV.cast_counts rfl (by omega)
+  have hW' : IsTLWord (a ^ 2) (u1 + u2) e (Wop (a ^ 2) u1 u2 j) := hW.cast_counts (by omega) (by omega)
+  unfold schurCoef glueX
+  rw [← he']
+  congr 1
+  -- cyclic moves of the trace: from the channel to the upper legs, then the opened word to the front
+  rw [show Wop (a ^ 2) u1 u2 j * (legCross a xu (slotLow (G.J c) m') * net15jOpenAt (G.J c) a (glueD G a d c) m' *
+      legCross a xl (slotLow (G.J n) m)) * Vop (a ^ 2) l1 l2 i =
+      Wop (a ^ 2) u1 u2 j * (legCross a xu (slotLow (G.J c) m') * net15jOpenAt (G.J c) a (glueD G a d c) m' *
+      legCross a xl (slotLow (G.J n) m) * Vop (a ^ 2) l1 l2 i) by simp only [mul_assoc]]
+  rw [mtr_mul_comm_word (a ^ 2) hW' (((hXu.mul hO).mul hXl).mul hV')]
+  rw [show legCross a xu (slotLow (G.J c) m') * net15jOpenAt (G.J c) a (glueD G a d c) m' *
+      legCross a xl (slotLow (G.J n) m) * Vop (a ^ 2) l1 l2 i * Wop (a ^ 2) u1 u2 j =
+      legCross a xu (slotLow (G.J c) m') * (net15jOpenAt (G.J c) a (glueD G a d c) m' *
+      (legCross a xl (slotLow (G.J n) m) * Vop (a ^ 2) l1 l2 i * Wop (a ^ 2) u1 u2 j)) by simp only [mul_assoc]]
+  rw [mtr_mul_comm_word (a ^ 2) hXu (hO.mul ((hXl.mul hV').mul hW'))]
+  have hZ : IsTLWord (a ^ 2) (Blk15.lowW (G.J c) m') (Blk15.upW (G.J c) m')
+      (legCross a xl (slotLow (G.J n) m) * Vop (a ^ 2) l1 l2 i * Wop (a ^ 2) u1 u2 j *
+        legCross a xu (slotLow (G.J c) m')) := by
+    rw [h1, h2, hlw, hupw]; exact ((hXl.mul hV').mul hW').mul hXu
+  rw [closedVal_net15jD_eq_mtr_openAt (G.J c) a (glueD G a d c) m' (fun m'' _ => isTLWord_glueD G hfit a hT d c m'')
+    hlow hup hZ, h2, hupw]
+  simp only [mul_assoc]
+
 end Lightlike.TV
