@@ -312,7 +312,7 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 97. Lightlike/TuraevViro/CraneYetterGlueNode.lean - `TV.NodeKind`, `TV.NodeKind.word`, `TV.NodeKind.openW`,
     `TV.NodeKind.word_slot_glue_root`, `TV.NodeKind.mtr_Wop_openW_Vop`
 98. Lightlike/TuraevViro/CraneYetterNodeVertex.lean - `TV.net15jQ_eq_net15jDQ`, `TV.NodeKind.closedVal_word_colDumb`,
-    `TV.NodeKind.closedVal_word_colDumb_rev`
+    `TV.NodeKind.closedVal_word_colDumb_rev`, `TV.NodeKind.closedVal_word_colDumb_cyVertexAt`
 
 ## References
 

@@ -9,7 +9,8 @@ The 15j network with the Temperley–Lieb parameter `q` and the crossing coeffic
 parametric slotted word with its dumbbells (`net15jQ_eq_net15jDQ`), so a node with the dumbbells of its colouring has the
 value of the 15j network of that colouring, for each kind of node (`NodeKind.closedVal_word_colDumb`). For the reversed
 colouring at `θ₀ = -π/r` this is the Crane–Yetter vertex, complex conjugated for the mirror image
-(`NodeKind.closedVal_word_colDumb_rev`).
+(`NodeKind.closedVal_word_colDumb_rev`); in the labels of a coloured complex it is `cyVertexAt` with the orientation
+setting the crossing coefficient (`NodeKind.closedVal_word_colDumb_cyVertexAt`).
 -/
 
 open Lightlike.TemperleyLieb
@@ -127,5 +128,51 @@ theorem closedVal_word_colDumb_rev {r : ℕ} (hr : 2 ≤ r) (J : Finset (Fin 5) 
       (tr q1t) (tr q2b) (tr q2t) (tr q4b) (tr q4t), aHalf_sq, Units.val_inv_eq_inv_val]
 
 end NodeKind
+
+section vertex
+
+open Finset
+
+variable {V : Type*} [LinearOrder V]
+
+/-- The triangle colours of a 4-simplex `s` of a coloured complex in the local labels of its sorted vertices. -/
+def vertJ (col : Finset V → ℕ) (s : Finset V) (h : #s = 5) : Finset (Fin 5) → ℕ :=
+  fun F => col (F.map (s.orderEmbOfFin h).toEmbedding)
+
+/-- The tetrahedron colours of a 4-simplex `s`: the tetrahedron `m̂` omits the vertex `m` of the sorted vertices. -/
+def vertI (col : Finset V → ℕ) (s : Finset V) (h : #s = 5) : Fin 5 → ℕ :=
+  fun m => col (s.erase (s.orderEmbOfFin h m))
+
+/-- **The vertex of a 4-simplex of a coloured complex is a node**: the node of the reversed local colouring with its
+dumbbells, at `θ₀ = -π/r`, with the crossing coefficient `a⁻¹` exactly when the orientation `o` is not `1`, plain or
+reflected, is `cyVertexAt r col s o`. -/
+theorem NodeKind.closedVal_word_colDumb_cyVertexAt (κ : NodeKind) {r : ℕ} (hr : 2 ≤ r) (col : Finset V → ℕ)
+    (s : Finset V) (h : #s = 5) (o : ℤ) (hinv : κ.inv = true ↔ o ≠ 1)
+    (hT : Net15jAdmissible (vertJ col s h) (vertI col s h))
+    (hJ : ∀ F, revJ (vertJ col s h) F ≤ r - 2) (hI : ∀ m, revI (vertI col s h) m ≤ r - 2)
+    (q3b : qAdm r (revJ (vertJ col s h) {1, 2, 4}) (revJ (vertJ col s h) {0, 1, 4}) (revI (vertI col s h) 3))
+    (q0b : qAdm r (revJ (vertJ col s h) {1, 2, 4}) (revJ (vertJ col s h) {2, 3, 4}) (revI (vertI col s h) 0))
+    (q1b : qAdm r (revJ (vertJ col s h) {2, 3, 4}) (revJ (vertJ col s h) {0, 2, 4}) (revI (vertI col s h) 1))
+    (q3t : qAdm r (revJ (vertJ col s h) {0, 2, 4}) (revJ (vertJ col s h) {0, 1, 2}) (revI (vertI col s h) 3))
+    (q0t : qAdm r (revJ (vertJ col s h) {1, 2, 3}) (revJ (vertJ col s h) {1, 3, 4}) (revI (vertI col s h) 0))
+    (q1t : qAdm r (revJ (vertJ col s h) {0, 3, 4}) (revJ (vertJ col s h) {0, 2, 3}) (revI (vertI col s h) 1))
+    (q2b : qAdm r (revJ (vertJ col s h) {0, 1, 4}) (revJ (vertJ col s h) {1, 3, 4}) (revI (vertI col s h) 2))
+    (q2t : qAdm r (revJ (vertJ col s h) {0, 1, 3}) (revJ (vertJ col s h) {0, 3, 4}) (revI (vertI col s h) 2))
+    (q4b : qAdm r (revJ (vertJ col s h) {0, 1, 3}) (revJ (vertJ col s h) {1, 2, 3}) (revI (vertI col s h) 4))
+    (q4t : qAdm r (revJ (vertJ col s h) {0, 1, 2}) (revJ (vertJ col s h) {0, 2, 3}) (revI (vertI col s h) 4)) :
+    closedVal (κ.word (revJ (vertJ col s h)) (-(Real.pi / r))
+        (κ.colDumb (revJ (vertJ col s h)) (revI (vertI col s h)) (-(Real.pi / r)))) = cyVertexAt r col s o := by
+  rw [κ.closedVal_word_colDumb_rev hr _ _ hT hJ hI q3b q0b q1b q3t q0t q1t q2b q2t q4b q4t]
+  unfold cyVertexAt
+  simp only [h, ↓reduceDIte]
+  by_cases ho : o = 1
+  · have : κ.inv = false := by cases hk : κ.inv <;> simp_all
+    simp only [this, ho, Bool.false_eq_true, ↓reduceIte]
+    rfl
+  · have : κ.inv = true := hinv.2 ho
+    simp only [this, ho, ↓reduceIte]
+    rfl
+
+end vertex
 
 end Lightlike.TV
