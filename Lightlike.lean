@@ -2628,6 +2628,7 @@ import Lightlike.TuraevViro.CraneYetterEdgeStar
 import Lightlike.TuraevViro.CraneYetterEdgeLink
 import Lightlike.TuraevViro.CraneYetterGlueTree
 import Lightlike.TuraevViro.CraneYetterGlueFlat
+import Lightlike.TuraevViro.CraneYetterStarTree
 import Lightlike.TuraevViro.CraneYetterNet15jQ
 import Lightlike.TuraevViro.CraneYetterNet15jR
 import Lightlike.TuraevViro.CraneYetterGlueNode
