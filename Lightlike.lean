@@ -2918,6 +2918,7 @@ import Lightlike.TuraevViro.RotCompleteness
 import Lightlike.TuraevViro.Star33Cut1RSchur
 import Lightlike.TuraevViro.Star33BeforeStandin
 import Lightlike.TuraevViro.Star33BeforeJoin
+import Lightlike.TuraevViro.BandRotationFree
 import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TuraevViro.Star33Host3Refl
