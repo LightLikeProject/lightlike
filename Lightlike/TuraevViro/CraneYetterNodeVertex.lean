@@ -175,4 +175,41 @@ theorem NodeKind.closedVal_word_colDumb_cyVertexAt (κ : NodeKind) {r : ℕ} (hr
 
 end vertex
 
+section slotWeight
+
+/-- **The coefficient of a glued slot is the weight of its tetrahedron** at `θ₀ = -π/r`: for the channels `i` of the
+start legs `(a, b)` and `j` of the end legs `(c, d)` with the common colour `e` within the level,
+`κ_j⁻¹ κ_i⁻¹ / Δ_e = Δ_e / (θ(a, b, e) θ(c, d, e))`. -/
+theorem slotCoef_root_tl {r : ℕ} (hr : 2 ≤ r) {a b c d i j : ℕ} (hia : i ≤ a) (hib : i ≤ b) (hjc : j ≤ c)
+    (hjd : j ≤ d) (he : a + b - 2 * i = c + d - 2 * j) (h1 : qAdm r a b (a + b - 2 * i))
+    (h2 : qAdm r c d (c + d - 2 * j)) :
+    (kapRec (qE (-(Real.pi / r))) c d j)⁻¹ * (kapRec (qE (-(Real.pi / r))) a b i)⁻¹ /
+        chebD (loopVal (qE (-(Real.pi / r)))) (a + b - 2 * i) =
+      ((tlDelta r (a + b - 2 * i) / (tlTheta r a b (a + b - 2 * i) * tlTheta r c d (a + b - 2 * i)) : ℝ) : ℂ) := by
+  have hθ₀ : IsRootAngle r (-(Real.pi / r)) := Or.inr rfl
+  have hs : Real.sin (-(Real.pi / r)) ≠ 0 := by rw [Real.sin_neg, neg_ne_zero]; exact sin_pi_div_ne hr
+  have h2' : qAdm r c d (a + b - 2 * i) := he ▸ h2
+  have he' := h1
+  unfold qAdm Lightlike.Pentagon.Tri at he'
+  rw [kapRec_root hθ₀ hr hia hib h1, kapRec_root hθ₀ hr hjc hjd h2, ← he, thetaKL_root_tl h1, thetaKL_root_tl h2',
+    deltaKL_root_tl, chebD_eq_qb _ (qE_sub_inv_ne_zero hs), ← deltaKL, deltaKL_root_tl]
+  have hΔ : (tlDelta r (a + b - 2 * i) : ℂ) ≠ 0 := by
+    rw [← deltaKL_root_tl]; exact deltaKL_root_ne hθ₀ hr (by omega)
+  rw [inv_div, inv_div]
+  push_cast
+  field_simp
+
+end slotWeight
+
+/-- **A channel dumbbell is the dumbbell of the colour of the channel**: on matching channels `i` of the start legs and
+`j` of the end legs, the dumbbell is the colour dumbbell of any colouring giving the slot the common colour. -/
+lemma NodeKind.dumb_eq_colDumb (κ : NodeKind) (J : Finset (Fin 5) → ℕ) {I : Fin 5 → ℕ} (θ : ℝ) (m : Fin 5) {i j : ℕ}
+    (hi : 2 * i ≤ (κ.slotSrc J m).1 + (κ.slotSrc J m).2) (hj : 2 * j ≤ (κ.slotTgt J m).1 + (κ.slotTgt J m).2)
+    (he : (κ.slotSrc J m).1 + (κ.slotSrc J m).2 - 2 * i = (κ.slotTgt J m).1 + (κ.slotTgt J m).2 - 2 * j)
+    (hI : I m = (κ.slotSrc J m).1 + (κ.slotSrc J m).2 - 2 * i) :
+    κ.dumb J θ m i j = κ.colDumb J I θ m := by
+  unfold NodeKind.colDumb
+  rw [hI]
+  congr 1 <;> unfold arms15 <;> omega
+
 end Lightlike.TV
