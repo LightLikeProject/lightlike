@@ -393,6 +393,17 @@ that turns a combinatorial question into one about spatial graphs. No source sta
 
 ## Open questions this raised
 
+Two conjectures (owner, 3 December 2026; tested in `pl7c-bridge/followup-plan.md`):
+
+- **(a) Forward confluence up to relabelling.** Any two triangulations of one closed combinatorial
+  3-manifold have forward descendants (1-4 and 2-3 moves only) that are isomorphic as simplicial
+  complexes.
+- **(b) Wu-class completeness.** With labels kept, the Wu class of the labelled 1-skeleton is the only
+  obstruction: two triangulations `A`, `B` of one 3-sphere on a common vertex set have a common forward
+  descendant if and only if the two embeddings of the graph of their common labelled edges have the
+  same Wu class up to one sign (Lemma D).
+
+
 - Is the Wu class of the labelled 1-skeleton the only obstruction on spheres? On the six spheres it
   matches the search exactly, for G1 and G2. A proof would give a
   combinatorial criterion for `CommonForward` up to labels.
