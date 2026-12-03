@@ -1,0 +1,158 @@
+import Lightlike.TuraevViro.Star33BeforeStandin
+
+/-!
+# Towards the face sum of the glued host before the 3-3 move: the band of the face `234`
+
+First reductions for joining the two guests of the stand-in word `star33BeforeWordS` along the band of the face `234`
+(rev labels; the global face `012`).
+
+* In the host cut at `0̂` and `1̂`, the band `234` is a single cup of the base, joining the second lower leg of the slot
+  `0̂` to the first lower leg of the slot `1̂`. Taken out of the base (`net15jCutBot0_eq_cup`), it joins the two slots
+  into one operator on the strands `124, 024` (`net15jCut01_eq_slots_cup`); the top `net15jCutTop01`, the rest of the
+  base `net15jCutBot0F` and the position of the joined slot do not read the colour `234`.
+* In the cut word at `1̂`, the vertex of `0̂` with its leg `234` capped against the slot leg `234` is a dual vertex
+  (`net15jCut1RQ_eq_bend`): the band `234` enters it as an input, next to the band `I 0`.
+-/
+
+open Lightlike.TemperleyLieb
+
+namespace Lightlike.TV
+
+section host
+
+variable {k : Type*} [Field k] (a : kˣ) (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The base of the host cut at `0̂` and `1̂` without its cup of `234`. -/
+noncomputable def net15jCutBot0F : Module.End k (ModelSpace k) :=
+  sh (J {0, 2, 4}) (Wop (a ^ 2) (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) *
+    nestCup (a ^ 2) (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) * nestCup (a ^ 2) (J {0, 2, 4}) (J {1, 2, 4}) *
+    nestCup (a ^ 2) 0 (J {0, 2, 4})
+
+/-- **The cup of `234` out of the base**: it is created last, between the strands `124` and `234 + 024` of the slots. -/
+theorem net15jCutBot0_eq_cup (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) :
+    (net15jCutBot0 a J I : Module.End k (ModelSpace k)) =
+      nestCup (a ^ 2) (J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4}) (J {2, 3, 4}) * net15jCutBot0F a J I := by
+  obtain ⟨_, _, _⟩ := h3.arms
+  have c1 : nestCup (a ^ 2) (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) *
+      nestCup (a ^ 2) (J {0, 2, 4} + 2 * J {1, 2, 4}) (J {2, 3, 4}) =
+      (nestCup (a ^ 2) (J {0, 2, 4} + 2 * J {1, 2, 4} + 2 * J {0, 1, 4}) (J {2, 3, 4}) *
+        nestCup (a ^ 2) (J {0, 2, 4} + J {1, 2, 4}) (J {0, 1, 4}) : Module.End k (ModelSpace k)) := by
+    have := nestCup_comm_sh (k := k) (a ^ 2) (l := J {0, 2, 4} + J {1, 2, 4}) (s := J {0, 2, 4} + 2 * J {1, 2, 4})
+      (by omega) (nestCup (a ^ 2) 0 (J {2, 3, 4})) (J {0, 1, 4})
+    rwa [sh_nestCup, sh_nestCup, zero_add, zero_add] at this
+  have c2 := pass_Wop (k := k) (a ^ 2) (p := J {0, 2, 4}) (x := J {1, 2, 4}) (y := J {0, 1, 4})
+    (f := (J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) (s := J {0, 2, 4} + 2 * J {1, 2, 4} + 2 * J {0, 1, 4})
+    (by omega) (by omega) (by omega) (nestCup (a ^ 2) 0 (J {2, 3, 4})) 1
+  rw [sh_nestCup, sh_nestCup, zero_add, zero_add, mul_one, mul_one,
+    show J {0, 2, 4} + 2 * J {1, 2, 4} + 2 * J {0, 1, 4} - 2 * ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) =
+      J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4} by omega] at c2
+  unfold net15jCutBot0 net15jCutBot0F
+  simp only [mul_assoc]
+  rw [← mul_assoc (nestCup _ (J {0, 2, 4} + J {1, 2, 4}) _), c1, mul_assoc, ← mul_assoc (sh _ _), c2]
+  simp only [mul_assoc]
+
+/-- **The two slots of the host cut at `0̂` and `1̂` joined by the cup of `234`**: the host is its top, the joined slot
+`sh (123 + 134) X₁ · X₀ · N(124, 234)` on the strands `124, 024` at `024 + I3 + 014`, and the rest of its base; only
+the joined slot reads the colour `234`. -/
+theorem net15jCut01_eq_slots_cup (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3))
+    (X₀ X₁ : Module.End k (ModelSpace k)) :
+    (net15jCut01 a J I X₀ X₁ : Module.End k (ModelSpace k)) =
+      net15jCutTop01 a J I * sh (J {0, 2, 4} + I 3 + J {0, 1, 4})
+        (sh (J {1, 2, 3} + J {1, 3, 4}) X₁ * X₀ * nestCup (a ^ 2) (J {1, 2, 4}) (J {2, 3, 4})) *
+      net15jCutBot0F a J I := by
+  unfold net15jCut01
+  rw [net15jCutBot0_eq_cup a J I h3, sh_mul, sh_mul, sh_sh, sh_nestCup,
+    show J {0, 2, 4} + I 3 + J {0, 1, 4} + (J {1, 2, 3} + J {1, 3, 4}) =
+      J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 3} + J {1, 3, 4} by ring,
+    show J {1, 2, 4} + (J {0, 2, 4} + I 3 + J {0, 1, 4}) = J {0, 2, 4} + I 3 + J {0, 1, 4} + J {1, 2, 4} by ring]
+  simp only [mul_assoc]
+
+end host
+
+section guest
+
+variable {k : Type*} [Field k] (J : Finset (Fin 5) → ℕ) (I : Fin 5 → ℕ)
+
+/-- The vertex of `0̂` of a cut word at `1̂` with its leg `234` capped against the slot leg `234`: past the vertex of
+`3̂`, it is the dual vertex `W(I0, 234; 234 - i₀)`, which takes the band `234` as an input. -/
+theorem cap_vertex0_bend (q : kˣ) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (hd : ∀ j, j < J {2, 3, 4} → chebD (loopVal q) j ≠ 0)
+    (X : ℕ) (Z : Module.End k (ModelSpace k)) :
+    nestCap q (X + 2 * J {1, 2, 4}) (J {2, 3, 4}) * (nestCap q (X + J {1, 2, 4}) (J {0, 1, 4}) *
+      (sh X (Vop q (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) *
+        (sh (X + I 3 + J {0, 1, 4}) (Vop q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) *
+          Z))) =
+    nestCap q (X + J {1, 2, 4}) (J {0, 1, 4}) *
+      (sh X (Vop q (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) *
+        (sh (X + I 3 + J {0, 1, 4})
+          (Wop q (I 0) (J {2, 3, 4}) (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) * Z)) := by
+  obtain ⟨a1, a2, a3⟩ := h0.arms
+  obtain ⟨b1, b2, b3⟩ := h3.arms
+  have k1 : ∀ Z' : Module.End k (ModelSpace k),
+      nestCap q (X + 2 * J {1, 2, 4}) (J {2, 3, 4}) * (nestCap q (X + J {1, 2, 4}) (J {0, 1, 4}) * Z') =
+        nestCap q (X + J {1, 2, 4}) (J {0, 1, 4}) *
+          (nestCap q (X + 2 * J {1, 2, 4} + 2 * J {0, 1, 4}) (J {2, 3, 4}) * Z') := fun Z' => by
+    have := nestCap_comm_sh (k := k) q (l := X + J {1, 2, 4}) (s := X + 2 * J {1, 2, 4}) (by omega)
+      (nestCap q 0 (J {2, 3, 4})) (J {0, 1, 4})
+    rw [sh_nestCap, sh_nestCap, zero_add, zero_add] at this
+    exact (push_aux this Z').symm
+  have k2 : ∀ Z' : Module.End k (ModelSpace k),
+      nestCap q (X + 2 * J {1, 2, 4} + 2 * J {0, 1, 4}) (J {2, 3, 4}) *
+        (sh X (Vop q (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) * Z') =
+      sh X (Vop q (J {1, 2, 4}) (J {0, 1, 4}) ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2)) *
+        (nestCap q (X + I 3 + J {0, 1, 4} + J {1, 2, 4}) (J {2, 3, 4}) * Z') := fun Z' => by
+    have := pass_Vop (k := k) q (p := X) (x := J {1, 2, 4}) (y := J {0, 1, 4})
+      (f := (J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) (s := X + I 3 + J {0, 1, 4} + J {1, 2, 4}) (by omega) (by omega)
+      (by omega) (nestCap q 0 (J {2, 3, 4})) Z'
+    rw [sh_nestCap, sh_nestCap, zero_add, zero_add,
+      show X + I 3 + J {0, 1, 4} + J {1, 2, 4} + 2 * ((J {1, 2, 4} + J {0, 1, 4} - I 3) / 2) =
+        X + 2 * J {1, 2, 4} + 2 * J {0, 1, 4} by omega] at this
+    exact this.symm
+  have k3 : ∀ Z' : Module.End k (ModelSpace k),
+      nestCap q (X + I 3 + J {0, 1, 4} + J {1, 2, 4}) (J {2, 3, 4}) *
+        (sh (X + I 3 + J {0, 1, 4}) (Vop q (J {1, 2, 4}) (J {2, 3, 4}) ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) * Z') =
+      sh (X + I 3 + J {0, 1, 4})
+        (Wop q (I 0) (J {2, 3, 4}) (J {2, 3, 4} - (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2)) * Z' := fun Z' => by
+    have hb := nestCap_Vop_right (k := k) q (a := J {1, 2, 4}) (b := J {2, 3, 4})
+      (f := (J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) (by omega) (by omega) hd
+    rw [show J {1, 2, 4} + J {2, 3, 4} - 2 * ((J {1, 2, 4} + J {2, 3, 4} - I 0) / 2) = I 0 by omega] at hb
+    have := congrArg (sh (X + I 3 + J {0, 1, 4})) hb
+    rw [sh_mul, sh_nestCap, show J {1, 2, 4} + (X + I 3 + J {0, 1, 4}) = X + I 3 + J {0, 1, 4} + J {1, 2, 4} by ring]
+      at this
+    rw [← mul_assoc, this]
+  rw [k1, k2, k3]
+
+/-- **The cut word at `1̂` with its vertex of `0̂` bent**: the cap of `234` and the vertex `V(124, 234)` of `0̂` are
+the dual vertex `W(I0, 234; 234 - i₀)`, whose input `234` is the first slot leg (through the cup `N(n + p₁, n)`). -/
+theorem net15jCut1RQ_eq_bend (q : kˣ) (c : k) (h0 : IsTriad (J {1, 2, 4}) (J {2, 3, 4}) (I 0))
+    (h3 : IsTriad (J {1, 2, 4}) (J {0, 1, 4}) (I 3)) (hd : ∀ j, j < J {2, 3, 4} → chebD (loopVal q) j ≠ 0) :
+    (net15jCut1RQ q c J I : Module.End k (ModelSpace k)) =
+      let j : Fin 5 → Fin 5 → Fin 5 → ℕ := fun x y z => J {x, y, z}
+      let f012 := j 0 1 2; let f013 := j 0 1 3; let f014 := j 0 1 4; let f023 := j 0 2 3; let f024 := j 0 2 4
+      let f034 := j 0 3 4; let f123 := j 1 2 3; let f124 := j 1 2 4; let f134 := j 1 3 4; let f234 := j 2 3 4
+      let arms : ℕ → ℕ → ℕ → ℕ := fun x y c => (x + y - c) / 2
+      let n := f234 + f024
+      let p1 := f024 + I 3 + f014 + I 0
+      nestCap q 0 n *
+      nestCap q n f024 * nestCap q (n + f024) f124 * nestCap q (n + f024 + f124) f014 *
+      sh (n + f024) (Vop q f124 f014 (arms f124 f014 (I 3))) *
+      sh (n + f024 + I 3 + f014) (Wop q (I 0) f234 (f234 - arms f124 f234 (I 0))) *
+      nestCup q (n + p1) n *
+      sh (n + f024) (Wop q f024 f012 (arms f024 f012 (I 3))) *
+      sh (n + 2 * f024 + f012 + f014) (Wop q f123 f134 (arms f123 f134 (I 0))) *
+      nestCup q n f024 *
+      bundleX c (modelE q) (n + f012 + f014) f134 f123 * bundleX c (modelE q) (n + f012 + f014 + f134) f034 f123 *
+      nestCap q (n + f012 + f014 + f134 + f034) f013 *
+      sh (n + f012) (Vop q f014 f134 (arms f014 f134 (I 2))) *
+      sh (n + f012 + I 2 + f034 + f013) (Vop q f013 f123 (arms f013 f123 (I 4))) *
+      sh (n + f012) (Wop q f013 f034 (arms f013 f034 (I 2))) *
+      sh (n + f012 + 2 * f013 + 2 * f034) (Wop q f012 f023 (arms f012 f023 (I 4))) *
+      nestCup q (n + f012 + f013) f034 * nestCup q (n + f012) f013 * nestCup q (n + 2 * f012) f023 *
+      nestCup q n f012 := by
+  unfold net15jCut1RQ
+  simp only [mul_assoc]
+  rw [cap_vertex0_bend J I q h0 h3 hd]
+
+end guest
+
+end Lightlike.TV
