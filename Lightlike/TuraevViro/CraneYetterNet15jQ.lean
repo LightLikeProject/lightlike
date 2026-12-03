@@ -1,6 +1,8 @@
 import Lightlike.TuraevViro.GlobalJoinCut
 import Lightlike.TuraevViro.Star33InvertedCut
 import Lightlike.TuraevViro.MidBandZeroLeg
+import Lightlike.TemperleyLieb.Reflection
+import Lightlike.TemperleyLieb.CrossingInverse
 
 /-!
 # The slotted 15j word with any crossing coefficient
@@ -376,5 +378,54 @@ theorem mtr_Wop_net15jOpenAtQ_Vop (a : kˣ) (c : k) (D : Fin 5 → Module.End k 
         mtr_mul_comm_word (a ^ 2) (hV'.mul hW') hO
 
 end glueQ
+
+section crossAdj
+
+/-! ### The transpose of a bundle crossing, for every crossing coefficient -/
+
+variable {a : kˣ} {c : k}
+
+/-- An elementary crossing is its own transpose, for every coefficient. -/
+lemma isSelfAdj_cross_gen (m : ℕ) : IsSelfAdj (cross c (eA a) m : Module.End k (ModelSpace k)) := by
+  unfold cross eA
+  exact (IsSelfAdj.one.smul _).add ((isSelfAdj_modelE _ m).smul _)
+
+/-- The elementary crossings of a strand crossing a block, in the reversed order, for every coefficient. -/
+noncomputable def strandRg (a : kˣ) (c : k) (s : ℕ) : ℕ → Module.End k (ModelSpace k)
+  | 0 => 1
+  | m + 1 => cross c (eA a) (s + m) * strandRg a c s m
+
+/-- A strand crossing a block is transposed to the reversed crossings, for every coefficient. -/
+lemma adj_strandT_gen (s : ℕ) :
+    ∀ m, Adj (strandT c (eA a) s m : Module.End k (ModelSpace k)) (strandRg a c s m) 1
+  | 0 => by simpa [strandT, strandRg] using Adj.one
+  | m + 1 => by
+    simpa [strandT, strandRg] using (adj_strandT_gen s m).mul (isSelfAdj_cross_gen (a := a) (c := c) (s + m)).adj
+
+/-- A one-strand block crossing is the reversed strand crossing, for every coefficient. -/
+lemma bundleX_one_left_gen (t : ℕ) :
+    ∀ m, (bundleX c (eA a) t 1 m : Module.End k (ModelSpace k)) = strandRg a c t m
+  | 0 => by simp [bundleX, strandRg]
+  | m + 1 => by simp [bundleX, strandRg, strandT, bundleX_one_left_gen t m]
+
+/-- **The crossed block splits**, for every coefficient: `X(s; x + y, m) = X(s; x, m) · X(s + x; y, m)`. -/
+lemma bundleX_split_gen (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a)) (s x : ℕ) :
+    ∀ y m, (bundleX c (eA a) s (x + y) m : Module.End k (ModelSpace k)) =
+      bundleX c (eA a) s x m * bundleX c (eA a) (s + x) y m
+  | 0, m => by simp [bundleX_zero_block_gen]
+  | y + 1, m => by
+    rw [show x + (y + 1) = x + y + 1 by ring, bundleX_split_last hTL s (x + y) m, bundleX_split_gen hTL s x y m,
+      bundleX_split_last hTL (s + x) y m, show s + (x + y) = s + x + y by ring, mul_assoc]
+
+/-- **The transpose of a bundle crossing is the crossing of the exchanged blocks**, for every coefficient. -/
+theorem adj_bundleX_gen (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a)) (s m : ℕ) :
+    ∀ n, Adj (bundleX c (eA a) s m n : Module.End k (ModelSpace k)) (bundleX c (eA a) s n m) 1
+  | 0 => by simpa [bundleX, bundleX_zero_block_gen] using Adj.one
+  | n + 1 => by
+    have h := (adj_strandT_gen (a := a) (c := c) (s + n) m).mul (adj_bundleX_gen hTL s m n)
+    rw [one_mul, ← bundleX_one_left_gen, ← bundleX_split_gen hTL s n 1 m] at h
+    simpa [bundleX] using h
+
+end crossAdj
 
 end Lightlike.TV
