@@ -1,5 +1,6 @@
 import Lightlike.TuraevViro.GlobalJoinCut
 import Lightlike.TuraevViro.Star33InvertedCut
+import Lightlike.TuraevViro.MidBandZeroLeg
 
 /-!
 # The slotted 15j word with any crossing coefficient
@@ -215,5 +216,165 @@ theorem closedVal_net15jDQ_eq_mtr_openAtQ (a : kˣ) (c : k) (D : Fin 5 → Modul
     (isTLWord_net15jSufOpQ J (a ^ 2) c D m hD) hZ
 
 end splitQ
+
+section rootQ
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- The prefix and suffix of the slotted word at the slot `m̂`, for the coefficient `a` or `a⁻¹`, as words and
+continuous families. -/
+theorem net15jDQ_split_root (inv : Bool) (θ₀ : ℝ) (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀) :
+    ∃ A B : ℝ → Module.End ℂ (ModelSpace ℂ), ∃ t : ℕ,
+      (∀ θ X, net15jDQ J (qE θ) (crossCoef inv θ) (Function.update (D θ) m X) = A θ * sh (slotPos J m) X * B θ) ∧
+      (∀ θ, IsTLWord (qE θ) (slotPos J m + Blk15.upW J m + t) 0 (A θ)) ∧
+      (∀ θ, IsTLWord (qE θ) 0 (slotPos J m + Blk15.lowW J m + t) (B θ)) ∧
+      (∀ w, EntryCont (slotPos J m + Blk15.upW J m + t + w) w A θ₀) ∧
+      (∀ w, EntryCont w (slotPos J m + Blk15.lowW J m + t + w) B θ₀) :=
+  ⟨fun θ => net15jPreOpQ J (qE θ) (crossCoef inv θ) (D θ) m, fun θ => net15jSufOpQ J (qE θ) (crossCoef inv θ) (D θ) m,
+    net15jPad J m, fun _ X => net15jDQ_split J m _ _ _ X,
+    fun θ => isTLWord_net15jPreOpQ J _ _ _ m (hD θ), fun θ => isTLWord_net15jSufOpQ J _ _ _ m (hD θ),
+    entryCont_net15jPreOpQ J inv θ₀ m hDc, entryCont_net15jSufOpQ J inv θ₀ m hDc⟩
+
+/-- **Fusion in place at the lower legs of any slot**, for the coefficient `a` or `a⁻¹` and every leg colour. -/
+theorem closedVal_net15jDQ_slot_Qab_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (inv : Bool)
+    (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀)
+    (ha' : (slotLow J m).1 ≤ r - 2) (hb' : (slotLow J m).2 ≤ r - 2) {Z : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hZ : ∀ θ, IsTLWord (qE θ) (Blk15.lowW J m) (Blk15.upW J m) (Z θ))
+    (hZc : ∀ w, EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w) Z θ₀) :
+    closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀)
+        (Function.update (D θ₀) m (Z θ₀ * Qab (qE θ₀) (slotLow J m).1 (slotLow J m).2))) =
+      ∑ i ∈ chanR r (slotLow J m).1 (slotLow J m).2, (kapRec (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)⁻¹ *
+        closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀) (Function.update (D θ₀) m
+          (Z θ₀ * (Vop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i * Wop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)))) := by
+  obtain ⟨A, B, t, heq, hA, hB, hAc, hBc⟩ := net15jDQ_split_root J inv θ₀ m hD hDc
+  by_cases h0 : (slotLow J m).1 = 0 ∨ (slotLow J m).2 = 0
+  · have key := closedVal_mid_band_Qab_zero_leg hθ₀ hr (s := slotPos J m) h0 ha' hb'
+      (T := A θ₀ * sh (slotPos J m) (Z θ₀)) (B := B θ₀)
+    simp only [heq, sh_mul, mul_assoc] at key ⊢
+    exact key
+  · have hT : ∀ θ, IsTLWord (qE θ) (slotPos J m + ((slotLow J m).1 + (slotLow J m).2) + t) 0
+        (A θ * sh (slotPos J m) (Z θ)) := fun θ =>
+      (hA θ).mul (IsTLWord.cast_counts (((hZ θ).sh (slotPos J m)).widen t) (by simp only [Blk15.lowW]; omega)
+        (by omega))
+    have hTc : ∀ w, EntryCont (slotPos J m + ((slotLow J m).1 + (slotLow J m).2) + t + w) w
+        (fun θ => A θ * sh (slotPos J m) (Z θ)) θ₀ := fun w =>
+      (hAc w).mul (((hZc (t + w)).sh (slotPos J m)).cast_counts (by simp only [Blk15.lowW]; omega) (by omega))
+    have key := closedVal_mid_band_Qab_root hθ₀ hr (s := slotPos J m) (t := t) (by omega) (by omega) ha' hb' hT hB
+      hTc hBc
+    simp only [heq, sh_mul, mul_assoc] at key ⊢
+    exact key
+
+/-- **Fusion in place at the upper legs of any slot**, for the coefficient `a` or `a⁻¹` and every leg colour. -/
+theorem closedVal_net15jDQ_slot_Qcd_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (inv : Bool)
+    (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀)
+    (hc' : (slotUp J m).1 ≤ r - 2) (hd' : (slotUp J m).2 ≤ r - 2) {Z : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hZ : ∀ θ, IsTLWord (qE θ) (Blk15.lowW J m) (Blk15.upW J m) (Z θ))
+    (hZc : ∀ w, EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w) Z θ₀) :
+    closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀)
+        (Function.update (D θ₀) m (Qab (qE θ₀) (slotUp J m).1 (slotUp J m).2 * Z θ₀))) =
+      ∑ j ∈ chanR r (slotUp J m).1 (slotUp J m).2, (kapRec (qE θ₀) (slotUp J m).1 (slotUp J m).2 j)⁻¹ *
+        closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀) (Function.update (D θ₀) m
+          (Vop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * Wop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * Z θ₀))) := by
+  obtain ⟨A, B, t, heq, hA, hB, hAc, hBc⟩ := net15jDQ_split_root J inv θ₀ m hD hDc
+  by_cases h0 : (slotUp J m).1 = 0 ∨ (slotUp J m).2 = 0
+  · have key := closedVal_mid_band_Qab_zero_leg hθ₀ hr (s := slotPos J m) h0 hc' hd'
+      (T := A θ₀) (B := sh (slotPos J m) (Z θ₀) * B θ₀)
+    simp only [heq, sh_mul, mul_assoc] at key ⊢
+    exact key
+  · have hB' : ∀ θ, IsTLWord (qE θ) 0 (slotPos J m + ((slotUp J m).1 + (slotUp J m).2) + t)
+        (sh (slotPos J m) (Z θ) * B θ) := fun θ =>
+      (IsTLWord.cast_counts (((hZ θ).sh (slotPos J m)).widen t) (by omega) (by simp only [Blk15.upW]; omega)).mul
+        (hB θ)
+    have hBc' : ∀ w, EntryCont w (slotPos J m + ((slotUp J m).1 + (slotUp J m).2) + t + w)
+        (fun θ => sh (slotPos J m) (Z θ) * B θ) θ₀ := fun w =>
+      (((hZc (t + w)).sh (slotPos J m)).cast_counts (by omega) (by simp only [Blk15.upW]; omega)).mul (hBc w)
+    have key := closedVal_mid_band_Qab_root hθ₀ hr (s := slotPos J m) (t := t) (by omega) (by omega) hc' hd' hA hB'
+      hAc hBc'
+    simp only [heq, sh_mul, mul_assoc] at key ⊢
+    exact key
+
+end rootQ
+
+section glueQ
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- **Gluing at any slot, for the coefficient `a` or `a⁻¹` and every leg colour**, at the root of unity. -/
+theorem closedVal_net15jDQ_slot_glue_root {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (inv : Bool)
+    (m : Fin 5) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m', m' ≠ m → IsTLWord (qE θ) (Blk15.lowW J m') (Blk15.upW J m') (D θ m'))
+    (hDc : ∀ m', m' ≠ m → ∀ w, EntryCont (Blk15.lowW J m' + w) (Blk15.upW J m' + w) (fun θ => D θ m') θ₀)
+    (ha' : (slotLow J m).1 ≤ r - 2) (hb' : (slotLow J m).2 ≤ r - 2)
+    (hc' : (slotUp J m).1 ≤ r - 2) (hd' : (slotUp J m).2 ≤ r - 2) {X : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hX : ∀ θ, IsTLWord (qE θ) (Blk15.lowW J m) (Blk15.upW J m) (X θ))
+    (hXc : ∀ w, EntryCont (Blk15.lowW J m + w) (Blk15.upW J m + w) X θ₀) (x : ℕ → ℂ)
+    (hS : ∀ i ∈ chanR r (slotLow J m).1 (slotLow J m).2, ∀ j ∈ chanR r (slotUp J m).1 (slotUp J m).2,
+      Wop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * X θ₀ * Vop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i =
+        if (slotLow J m).1 + (slotLow J m).2 - 2 * i = (slotUp J m).1 + (slotUp J m).2 - 2 * j then
+          x i • jwAt (qE θ₀) 0 ((slotLow J m).1 + (slotLow J m).2 - 2 * i) else 0) :
+    closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀) (Function.update (D θ₀) m
+        (Qab (qE θ₀) (slotUp J m).1 (slotUp J m).2 * X θ₀ * Qab (qE θ₀) (slotLow J m).1 (slotLow J m).2))) =
+      ∑ i ∈ chanR r (slotLow J m).1 (slotLow J m).2, ∑ j ∈ chanR r (slotUp J m).1 (slotUp J m).2,
+        if (slotLow J m).1 + (slotLow J m).2 - 2 * i = (slotUp J m).1 + (slotUp J m).2 - 2 * j then
+          (kapRec (qE θ₀) (slotUp J m).1 (slotUp J m).2 j)⁻¹ * (kapRec (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)⁻¹ *
+            x i * closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀) (Function.update (D θ₀) m
+              (Vop (qE θ₀) (slotUp J m).1 (slotUp J m).2 j * Wop (qE θ₀) (slotLow J m).1 (slotLow J m).2 i)))
+        else 0 := by
+  have hdc : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  obtain ⟨A, B, t, heq, -⟩ := net15jDQ_split_root J inv θ₀ m hD hDc
+  refine cut_of_fusion_fun (qE θ₀) _ _ _ _ _ _ ?_
+    (fun Y => closedVal (net15jDQ J (qE θ₀) (crossCoef inv θ₀) (Function.update (D θ₀) m Y))) ?_ (X θ₀) x ?_ ?_ hS
+  · intro j hj t ht
+    simp only [Finset.mem_filter, Finset.mem_range] at hj
+    exact hdc t (by omega)
+  · intro z Y
+    simp only [heq, sh_smul, mul_smul_comm, smul_mul_assoc, closedVal_smul]
+  · exact closedVal_net15jDQ_slot_Qab_root J hθ₀ hr inv m hD hDc ha' hb'
+      (Z := fun θ => Qab (qE θ) (slotUp J m).1 (slotUp J m).2 * X θ)
+      (fun θ => (isTLWord_of_mem (Qab_mem _ _ _)).mul (hX θ))
+      (fun w => (entryCont_Qab (N := Blk15.upW J m + w) (by simp only [Blk15.upW]; omega) θ₀
+        (fun j hj => hdc j (by have := max_le hc' hd'; omega))).mul (hXc w))
+  · intro i hi
+    simp only [Finset.mem_filter, Finset.mem_range] at hi
+    have hia : i ≤ (slotLow J m).1 := by have := min_le_left (slotLow J m).1 (slotLow J m).2; omega
+    have hib : i ≤ (slotLow J m).2 := by have := min_le_right (slotLow J m).1 (slotLow J m).2; omega
+    exact closedVal_net15jDQ_slot_Qcd_root J hθ₀ hr inv m hD hDc hc' hd'
+      (Z := fun θ => X θ * (Vop (qE θ) (slotLow J m).1 (slotLow J m).2 i * Wop (qE θ) (slotLow J m).1 (slotLow J m).2 i))
+      (fun θ => (hX θ).mul (isTLWord_Vop_mul_Wop (qE θ) hia hib))
+      (fun w => (hXc w).mul (entryCont_Vop_mul_Wop θ₀ (N := r - 1) hia hib (by omega) (by omega) (by omega) hdc w))
+
+/-- **The opened word represents the network**, for every crossing coefficient: the channel of the opened word between a
+dual vertex of the lower legs and a vertex of the upper legs is the closed word with that channel's dumbbell in the
+slot. -/
+theorem mtr_Wop_net15jOpenAtQ_Vop (a : kˣ) (c : k) (D : Fin 5 → Module.End k (ModelSpace k)) (m : Fin 5)
+    (hD : ∀ m', m' ≠ m → IsTLWord (a ^ 2) (Blk15.lowW J m') (Blk15.upW J m') (D m'))
+    {x y u v i j : ℕ} (hup : Blk15.upW J m = x + y) (hlow : Blk15.lowW J m = u + v) (hn : 1 ≤ u + v)
+    (hm : 1 ≤ x + y) (hix : i ≤ x) (hiy : i ≤ y) (hju : j ≤ u) (hjv : j ≤ v) (he : x + y - 2 * i = u + v - 2 * j) :
+    mtr (a ^ 2) (x + y - 2 * i) (Wop (a ^ 2) u v j * net15jOpenAtQ J a c D m * Vop (a ^ 2) x y i) =
+      closedVal (net15jDQ J (a ^ 2) c (Function.update D m (Vop (a ^ 2) x y i * Wop (a ^ 2) u v j))) := by
+  have hO := isTLWord_net15jOpenAtQ J a c D m hD
+  rw [hup, hlow] at hO
+  have hV := isTLWord_sh_Vop (k := k) (a ^ 2) (p := 0) (m := x + y - 2 * i) hix hiy (by omega)
+  have hW := isTLWord_sh_Wop (k := k) (a ^ 2) (p := 0) (m := u + v - 2 * j) hju hjv (by omega)
+  rw [Lightlike.TemperleyLieb.sh_zero_left] at hV hW
+  have hV' : IsTLWord (a ^ 2) (x + y - 2 * i) (x + y) (Vop (a ^ 2) x y i) := hV.cast_counts rfl (by omega)
+  have hW' : IsTLWord (a ^ 2) (u + v) (x + y - 2 * i) (Wop (a ^ 2) u v j) := hW.cast_counts (by omega) he.symm
+  have hZ : IsTLWord (a ^ 2) (Blk15.lowW J m) (Blk15.upW J m) (Vop (a ^ 2) x y i * Wop (a ^ 2) u v j) := by
+    rw [hup, hlow]; exact hV'.mul hW'
+  rw [closedVal_net15jDQ_eq_mtr_openAtQ J a c D m hD (by omega) (by omega) hZ, hlow]
+  calc mtr (a ^ 2) (x + y - 2 * i) (Wop (a ^ 2) u v j * net15jOpenAtQ J a c D m * Vop (a ^ 2) x y i)
+      = mtr (a ^ 2) (x + y) (Vop (a ^ 2) x y i * (Wop (a ^ 2) u v j * net15jOpenAtQ J a c D m)) :=
+        mtr_mul_comm_word (a ^ 2) (hW'.mul hO) hV'
+    _ = mtr (a ^ 2) (x + y) (Vop (a ^ 2) x y i * Wop (a ^ 2) u v j * net15jOpenAtQ J a c D m) := by rw [mul_assoc]
+    _ = mtr (a ^ 2) (u + v) (net15jOpenAtQ J a c D m * (Vop (a ^ 2) x y i * Wop (a ^ 2) u v j)) :=
+        mtr_mul_comm_word (a ^ 2) (hV'.mul hW') hO
+
+end glueQ
 
 end Lightlike.TV
