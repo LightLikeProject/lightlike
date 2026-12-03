@@ -156,8 +156,9 @@ The state sum is the sum, over the colourings of the faces not containing an edg
 of the star of the edge; a transposition of the two adjacent values of the edge keeps the outer weight, so ordering
 independence follows from the invariance of the local sums of the edge stars [99], also on a class of complexes closed
 under permutations of the vertices, such as those whose edge links are combinatorial 2-spheres, a class closed under every relabelling injective on the
-vertices [96] [99] [100]. That invariance is not yet
-formalized. [TODO]
+vertices [96] [99] [100]. Toward that invariance, a family of 15j networks glued along a tree, each opened at a slot
+of the next, gives slot words that are Temperley–Lieb words with continuous entries at the root of unity [101]. The
+invariance itself is not yet formalized. [TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
 colours F of the blocks b, c with both new triads within the level of the F-move coefficient
@@ -302,6 +303,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 100. Lightlike/TuraevViro/CraneYetterEdgeLink.lean - `TV.edgeLink`, `TV.EdgeLinkSpheres`, `TV.IsSphere2.map_emb`,
     `TV.IsSurfaceSphere.of_image_emb`, `TV.IsSphere2.image_of_injOn`, `TV.EdgeLinkSpheres.relabel`,
     `TV.craneYetter_relabel_of_edgeLinkSpheres`
+101. Lightlike/TuraevViro/CraneYetterGlueTree.lean - `TV.GlueTree`, `TV.glueD`, `TV.glueWord`, `TV.GlueFits`,
+    `TV.isTLWord_glueD`, `TV.entryCont_glueD`
 
 ## References
 
