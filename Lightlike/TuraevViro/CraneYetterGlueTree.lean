@@ -1,6 +1,7 @@
 import Lightlike.TuraevViro.GlobalJoinCut
 import Lightlike.TuraevViro.Star33Glued012
 import Lightlike.TuraevViro.HopfLinkRoot
+import Lightlike.TuraevViro.Star33GlueSchur
 
 /-!
 # The glued word of a tree of 15j networks
@@ -137,5 +138,76 @@ theorem entryCont_glueD (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {θ₀ : 
       rw [h1, h2] at hO
       refine ((((hQu.mul hXu).mul hO).mul hXl).mul hQl).congr fun θ => ?_
       simp only [glueD, hk, aHalf_sq]
+
+/-- The word between the projector pairs of a glued slot: the crossed opened word of the glued network. -/
+noncomputable def glueX (G : GlueTree N) (a : kˣ) (d : ℕ) (c : Fin N) (m' : Fin 5) (xl xu : Bool) (n : Fin N)
+    (m : Fin 5) : Module.End k (ModelSpace k) :=
+  legCross a xu (slotLow (G.J c) m') * net15jOpenAt (G.J c) a (glueD G a d c) m' * legCross a xl (slotLow (G.J n) m)
+
+/-- A glued slot word is the crossed opened word between the projector pairs of the slot. -/
+lemma glueD_succ_of_kid (G : GlueTree N) (a : kˣ) (d : ℕ) {n : Fin N} {m : Fin 5} {c : Fin N} {m' : Fin 5}
+    {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu)) :
+    glueD G a (d + 1) n m = Qab (a ^ 2) (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 * glueX G a d c m' xl xu n m *
+      Qab (a ^ 2) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 := by
+  simp only [glueD, hk, glueX, mul_assoc]
+
+/-- **Gluing at one slot of the glued tree, at the root of unity**: the closed word with the glued network in the slot
+`m` of `n` (any words in the other slots) is the double sum over the common channels within the level of `κ⁻¹ κ⁻¹`
+times the Schur coefficient of the crossed opened word times the closed word with that channel's dumbbell in the slot.
+-/
+theorem closedVal_glueSlot_root (G : GlueTree N) (hfit : GlueFits G) {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀)
+    (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) (hI : ∀ n m, G.I n m ≤ r - 2)
+    (hT : ∀ n, Net15jAdmissible (G.J n) (G.I n)) (d : ℕ) {n : Fin N} {m : Fin 5} {c : Fin N} {m' : Fin 5}
+    {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu))
+    (ha : 1 ≤ (slotLow (G.J n) m).1) (hb : 1 ≤ (slotLow (G.J n) m).2) (hc : 1 ≤ (slotUp (G.J n) m).1)
+    (hd : 1 ≤ (slotUp (G.J n) m).2) {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m'', m'' ≠ m → IsTLWord (qE θ) (Blk15.lowW (G.J n) m'') (Blk15.upW (G.J n) m'') (D θ m''))
+    (hDc : ∀ m'', m'' ≠ m → ∀ w, EntryCont (Blk15.lowW (G.J n) m'' + w) (Blk15.upW (G.J n) m'' + w)
+      (fun θ => D θ m'') θ₀) :
+    closedVal (net15jD (aHalf θ₀) (G.J n) (Function.update (D θ₀) m (glueD G (aHalf θ₀) (d + 1) n m))) =
+      ∑ i ∈ chanR r (slotLow (G.J n) m).1 (slotLow (G.J n) m).2, ∑ j ∈ chanR r (slotUp (G.J n) m).1 (slotUp (G.J n) m).2,
+        if (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 - 2 * i = (slotUp (G.J n) m).1 + (slotUp (G.J n) m).2 - 2 * j
+        then (kapRec (qE θ₀) (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 j)⁻¹ *
+            (kapRec (qE θ₀) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 i)⁻¹ *
+            schurCoef (qE θ₀) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 (slotUp (G.J n) m).1 (slotUp (G.J n) m).2
+              (glueX G (aHalf θ₀) d c m' xl xu n m) i *
+            closedVal (net15jD (aHalf θ₀) (G.J n) (Function.update (D θ₀) m
+              (Vop (qE θ₀) (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 j *
+                Wop (qE θ₀) (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 i)))
+        else 0 := by
+  obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+  have hr3 : 3 ≤ r := by have := hJ n {0, 1, 2}; have := (slot_legs_le (G.J n) (hJ n) m).1; omega
+  -- the crossed opened word as a family in the angle
+  have hX : ∀ θ, IsTLWord (qE θ) (Blk15.lowW (G.J n) m) (Blk15.upW (G.J n) m) (glueX G (aHalf θ) d c m' xl xu n m) := by
+    intro θ
+    have hO := isTLWord_net15jOpenAt (G.J c) (aHalf θ) (glueD G (aHalf θ) d c) m'
+      (fun m'' _ => isTLWord_glueD G hfit (aHalf θ) hT d c m'')
+    have hXu := isTLWord_legCross (k := ℂ) (aHalf θ) xu (slotLow (G.J c) m')
+    have hXl := isTLWord_legCross (k := ℂ) (aHalf θ) xl (slotLow (G.J n) m)
+    rw [aHalf_sq] at hO hXu hXl
+    unfold Blk15.lowW Blk15.upW at h1 h2 hO ⊢
+    rw [h1] at hO
+    rw [h2] at hXu hO
+    exact (hXu.mul hO).mul hXl
+  have hXc : ∀ w, EntryCont (Blk15.lowW (G.J n) m + w) (Blk15.upW (G.J n) m + w)
+      (fun θ => glueX G (aHalf θ) d c m' xl xu n m) θ₀ := by
+    intro w
+    have hO := entryCont_net15jOpenAt (G.J c) θ₀ m' (D := fun θ => glueD G (aHalf θ) d c)
+      (fun θ m'' _ => by rw [← aHalf_sq]; exact isTLWord_glueD G hfit (aHalf θ) hT d c m'')
+      (fun m'' _ w' => entryCont_glueD G hfit hθ₀ hr hJ hI hT d c m'' w') w
+    have hXu := entryCont_legCross θ₀ xu (slotLow (G.J c) m') w
+    have hXl := entryCont_legCross θ₀ xl (slotLow (G.J n) m) w
+    have e1 : (slotLow (G.J c) m').1 + (slotLow (G.J c) m').2 + w = Blk15.upW (G.J n) m + w := by rw [← h2]; rfl
+    have e2 : (slotLow (G.J n) m).1 + (slotLow (G.J n) m).2 + w = Blk15.lowW (G.J n) m + w := rfl
+    rw [e1] at hXu
+    rw [e2] at hXl
+    rw [h1, h2] at hO
+    exact ((hXu.mul hO).mul hXl).congr fun θ => rfl
+  have key := closedVal_net15jD_slot_glue_root (G.J n) hθ₀ hr m (D := D) hD hDc ha hb
+    (slot_legs_le (G.J n) (hJ n) m).1 (slot_legs_le (G.J n) (hJ n) m).2.1 hc hd
+    (slot_legs_le (G.J n) (hJ n) m).2.2.1 (slot_legs_le (G.J n) (hJ n) m).2.2.2 hX hXc _
+    (schur_hS_root hθ₀ hr3 _ _ _ _ (hX θ₀))
+  rw [glueD_succ_of_kid G (aHalf θ₀) d hk, aHalf_sq]
+  exact key
 
 end Lightlike.TV
