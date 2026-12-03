@@ -323,7 +323,7 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 101. Lightlike/TuraevViro/CraneYetterStarProd.lean - `TV.StarTree.kid_parent`, `TV.StarTree.kid_eq_some`,
     `TV.StarTree.vWords`, `TV.StarTree.vVal`, `TV.StarTree.nodesVal_root_eq_prod`, `TV.StarTree.legs_parent_eq`,
     `TV.StarTree.gOf`, `TV.StarTree.vWords_gOf`, `TV.StarTree.vVal_gOf`, `TV.GlueTree.ecoef_pairOf_root`,
-    `TV.StarTree.ecoef_star`, `TV.StarTree.toGlue_closedVal_eq_colSum`
+    `TV.StarTree.ecoef_star`, `TV.StarTree.toGlue_closedVal_eq_colSum`, `TV.GlueTree.colSet_eq`, `TV.sum_asgn_widen`
 
 ## References
 

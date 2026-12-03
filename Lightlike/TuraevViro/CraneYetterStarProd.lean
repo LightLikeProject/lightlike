@@ -561,4 +561,48 @@ theorem StarTree.toGlue_closedVal_eq_colSum
 
 end tetWeight
 
+section ranges
+
+/-- **The colours of a glued slot are the admissible colours within the level**: those `e < r - 1` admissible with
+the start legs and with the end legs. -/
+lemma _root_.Lightlike.TV.GlueTree.colSet_eq {N : ℕ} (G : GlueTree N) {r : ℕ} (hr : 2 ≤ r) (x : Fin N × Fin 5) :
+    G.colSet r x = (Finset.range (r - 1)).filter fun e =>
+      qAdm r (G.src x.1 x.2).1 (G.src x.1 x.2).2 e ∧ qAdm r (G.tgt x.1 x.2).1 (G.tgt x.1 x.2).2 e := by
+  ext e
+  rw [Finset.mem_filter, Finset.mem_range]
+  simp only [GlueTree.colSet, Finset.mem_image, Finset.mem_filter, GlueTree.edgeChan, Finset.mem_product,
+    GlueTree.Match, Prod.exists]
+  unfold qAdm Lightlike.Pentagon.Tri
+  constructor
+  · rintro ⟨i, j, ⟨⟨hi, hj⟩, hm⟩, rfl⟩
+    simp only [Finset.mem_range] at hi hj hm
+    generalize (G.src x.1 x.2).1 = a at *
+    generalize (G.src x.1 x.2).2 = b at *
+    generalize (G.tgt x.1 x.2).1 = c at *
+    generalize (G.tgt x.1 x.2).2 = d at *
+    have := min_le_left a b; have := min_le_right a b; have := min_le_left c d; have := min_le_right c d
+    refine ⟨by omega, ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩, ⟨⟨by omega, by omega, by omega, by omega⟩,
+      by omega⟩⟩
+  · rintro ⟨he, h1, h2⟩
+    refine ⟨((G.src x.1 x.2).1 + (G.src x.1 x.2).2 - e) / 2, ((G.tgt x.1 x.2).1 + (G.tgt x.1 x.2).2 - e) / 2,
+      ⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+    · simp only [Finset.mem_range]; omega
+    · simp only [Finset.mem_range]; omega
+    · omega
+    · omega
+
+/-- **A sum over assignments widens** to larger value sets when the added terms vanish. -/
+lemma sum_asgn_widen {ι β M : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq β] [AddCommMonoid M] (E : Finset ι)
+    {A B : ι → Finset β} (b₀ : β) (hAB : ∀ x ∈ E, A x ⊆ B x) (F : (ι → β) → M)
+    (hF : ∀ g ∈ asgn E B b₀, g ∉ asgn E A b₀ → F g = 0) :
+    ∑ g ∈ asgn E A b₀, F g = ∑ g ∈ asgn E B b₀, F g := by
+  refine Finset.sum_subset (fun g hg => ?_) hF
+  simp only [asgn, Fintype.mem_piFinset] at hg ⊢
+  intro x
+  by_cases hx : x ∈ E
+  · have := hg x; simp only [hx, ↓reduceIte] at this ⊢; exact hAB x hx this
+  · have := hg x; simp only [hx, ↓reduceIte] at this ⊢; exact this
+
+end ranges
+
 end Lightlike.TV
