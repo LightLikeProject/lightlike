@@ -2915,6 +2915,7 @@ import Lightlike.TemperleyLieb.WordProjector
 import Lightlike.TemperleyLieb.WordTrace
 import Lightlike.TuraevViro.MidBandRoot
 import Lightlike.TuraevViro.RotCompleteness
+import Lightlike.TuraevViro.Star33Cut1RSchur
 import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
 import Lightlike.TuraevViro.Star33Host3Refl
