@@ -346,4 +346,60 @@ lemma Adj.sh {T T' : Module.End k (ModelSpace k)} {c : k} (h : Adj T T' c) (s : 
 
 end adjSh
 
+section adjChain
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- The transposition scalar of a factor: `(-q)^{-i}` for a cap, `(-q)^i` for a cup, `1` for a crossing, `d m` for the
+slot `m̂`. -/
+noncomputable def Blk15.adjScal (q : kˣ) (d : Fin 5 → k) : Blk15 → k
+  | .cap _ i => ((-(q : k)) ^ i)⁻¹
+  | .cup _ i => (-(q : k)) ^ i
+  | .cross _ _ _ => 1
+  | .slot m => d m
+
+/-- **A factor is transposed to its reflection**, at `q = a²` with a crossing coefficient `c` satisfying the
+Temperley–Lieb relation of `a`, given the transposition of the operator in its slot. -/
+lemma adj_evalQ_evalR (a : kˣ) {c : k} (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (D D' : Fin 5 → Module.End k (ModelSpace k)) (d : Fin 5 → k) (hD : ∀ m, Adj (D m) (D' m) (d m)) (b : Blk15) :
+    Adj (Blk15.evalQ J (a ^ 2) c D b) (Blk15.evalR J (a ^ 2) c D' b) (b.adjScal (a ^ 2) d) := by
+  have hq : (-(((a ^ 2 : kˣ) : k))) ≠ 0 := neg_ne_zero.mpr (Units.ne_zero _)
+  have he : (modelE (a ^ 2) : ℕ → Module.End k (ModelSpace k)) = eA a := rfl
+  cases b with
+  | cap l i =>
+    have h : Adj (nestCup (a ^ 2) l i : Module.End k (ModelSpace k)) (nestCap (a ^ 2) l i) ((-((a ^ 2 : kˣ) : k)) ^ i) :=
+      fun x y => pairB_nestCup (a ^ 2) l i x y
+    exact h.symm (pow_ne_zero _ hq)
+  | cup l i => exact fun x y => pairB_nestCup (a ^ 2) l i x y
+  | cross s m n =>
+    simp only [Blk15.evalQ, Blk15.evalR, Blk15.adjScal, he]
+    exact adj_bundleX_gen hTL s m n
+  | slot m => exact Adj.sh (hD m) (slotPos J m)
+
+/-- The transposition scalar of a product of factors. -/
+noncomputable def chainAdjScal (q : kˣ) (d : Fin 5 → k) : List Blk15 → k
+  | [] => 1
+  | b :: L => b.adjScal q d * chainAdjScal q d L
+
+/-- **A product of factors is transposed to the reversed product of their reflections.** -/
+theorem adj_chainQ_chainR (a : kˣ) {c : k} (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (D D' : Fin 5 → Module.End k (ModelSpace k)) (d : Fin 5 → k) (hD : ∀ m, Adj (D m) (D' m) (d m)) :
+    ∀ L : List Blk15, Adj ((L.map (Blk15.evalQ J (a ^ 2) c D)).prod) ((L.reverse.map (Blk15.evalR J (a ^ 2) c D')).prod)
+      (chainAdjScal (a ^ 2) d L)
+  | [] => by simpa [chainAdjScal] using Adj.one
+  | b :: L => by
+    rw [List.map_cons, List.prod_cons, List.reverse_cons, List.map_append, List.prod_append, List.map_cons,
+      List.map_nil, List.prod_cons, List.prod_nil, mul_one, chainAdjScal]
+    exact (adj_evalQ_evalR J a hTL D D' d hD b).mul (adj_chainQ_chainR a hTL D D' d hD L)
+
+/-- **The closed value of the slotted word is that of its vertical reflection**, times the transposition scalar. -/
+theorem closedVal_net15jDQ_eq_R (a : kˣ) {c : k} (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (D D' : Fin 5 → Module.End k (ModelSpace k)) (d : Fin 5 → k) (hD : ∀ m, Adj (D m) (D' m) (d m)) :
+    closedVal (net15jDQ J (a ^ 2) c D) = chainAdjScal (a ^ 2) d (net15jShape J) * closedVal (net15jDR J (a ^ 2) c D') := by
+  have h := adj_chainQ_chainR J a hTL D D' d hD (net15jShape J) (vac k) (vac k)
+  simp only [closedVal, net15jDQ, net15jDR]
+  rw [← pairB_vac, h, pairB_comm, pairB_vac]
+
+end adjChain
+
 end Lightlike.TV
