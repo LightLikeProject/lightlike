@@ -402,4 +402,38 @@ theorem closedVal_net15jDQ_eq_R (a : kˣ) {c : k} (hTL : IsTL (-(c ^ 2 + c⁻¹ 
 
 end adjChain
 
+section dumbScal
+
+variable (J : Finset (Fin 5) → ℕ)
+
+/-- **The transposition scalar of the 15j shape with channel dumbbells is `1`**: the powers of `-q` of its caps and
+cups and of its dumbbells (`(-q)^{j_m - i_m}`, half the change of strands in the slot) cancel, the network being
+closed. -/
+theorem chainAdjScal_dumb (q : kˣ) (i j : Fin 5 → ℕ)
+    (he : ∀ m, (slotLow J m).1 + (slotLow J m).2 - 2 * i m = (slotUp J m).1 + (slotUp J m).2 - 2 * j m)
+    (hi : ∀ m, 2 * i m ≤ (slotLow J m).1 + (slotLow J m).2) (hj : ∀ m, 2 * j m ≤ (slotUp J m).1 + (slotUp J m).2) :
+    chainAdjScal q (fun m => (-(q : k)) ^ j m * ((-(q : k)) ^ i m)⁻¹) (net15jShape J) = 1 := by
+  have hx : (-(q : k)) ≠ 0 := neg_ne_zero.mpr (Units.ne_zero _)
+  have e0 : J {1, 2, 4} + J {2, 3, 4} - 2 * i 0 = J {1, 2, 3} + J {1, 3, 4} - 2 * j 0 := he 0
+  have i0 : 2 * i 0 ≤ J {1, 2, 4} + J {2, 3, 4} := hi 0
+  have j0 : 2 * j 0 ≤ J {1, 2, 3} + J {1, 3, 4} := hj 0
+  have e1 : J {2, 3, 4} + J {0, 2, 4} - 2 * i 1 = J {0, 3, 4} + J {0, 2, 3} - 2 * j 1 := he 1
+  have i1 : 2 * i 1 ≤ J {2, 3, 4} + J {0, 2, 4} := hi 1
+  have j1 : 2 * j 1 ≤ J {0, 3, 4} + J {0, 2, 3} := hj 1
+  have e2 : J {0, 1, 4} + J {1, 3, 4} - 2 * i 2 = J {0, 1, 3} + J {0, 3, 4} - 2 * j 2 := he 2
+  have i2 : 2 * i 2 ≤ J {0, 1, 4} + J {1, 3, 4} := hi 2
+  have j2 : 2 * j 2 ≤ J {0, 1, 3} + J {0, 3, 4} := hj 2
+  have e3 : J {1, 2, 4} + J {0, 1, 4} - 2 * i 3 = J {0, 2, 4} + J {0, 1, 2} - 2 * j 3 := he 3
+  have i3 : 2 * i 3 ≤ J {1, 2, 4} + J {0, 1, 4} := hi 3
+  have j3 : 2 * j 3 ≤ J {0, 2, 4} + J {0, 1, 2} := hj 3
+  have e4 : J {0, 1, 3} + J {1, 2, 3} - 2 * i 4 = J {0, 1, 2} + J {0, 2, 3} - 2 * j 4 := he 4
+  have i4 : 2 * i 4 ≤ J {0, 1, 3} + J {1, 2, 3} := hi 4
+  have j4 : 2 * j 4 ≤ J {0, 1, 2} + J {0, 2, 3} := hj 4
+  simp only [net15jShape, chainAdjScal, Blk15.adjScal, mul_one]
+  simp only [← zpow_natCast, ← zpow_neg, ← zpow_add₀ hx, one_mul]
+  convert zpow_zero (-(q : k)) using 2
+  omega
+
+end dumbScal
+
 end Lightlike.TV
