@@ -370,7 +370,7 @@ with odd linking number (Conway–Gordon 1983, Sachs 1983; cited from memory, no
 moves it. (2) Lemma A (forward moves keep every old edge, up to isotopy rel vertices) is the step
 that turns a combinatorial question into one about spatial graphs. No source stating it was found.
 
-## 6. Follow-up: forward confluence up to relabelling (2026-12-03 21:29 EET)
+## 6. Follow-up: forward confluence up to relabelling
 
 Owner's order of 3 December 2026: numbers only. Rules, cases and controls were fixed before the runs in
 `pl7c-bridge/followup-plan.md`; the script is `followup.py`, its outputs `results-followup-*.txt`.

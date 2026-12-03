@@ -1,4 +1,4 @@
-# PL7 follow-up: handoff (2026-12-03 21:29 EET)
+# PL7 follow-up: handoff
 
 Done: E1, E2, E3, E3b, E4 of `followup-plan.md`; results in `../pl7c-bridge.md` §6 and
 `results-followup-*.txt`; the 60 pairs E3b left unjoined in `open-pairs-e3b.txt`.

@@ -138,7 +138,7 @@ def link_cycle(T, ab):
 
 
 def edge_chain(T, ab, v):
-    """The owner's chain for starring the edge ab at v: (W before the final 3-2, the result, legal?)."""
+    """The claimed chain for starring the edge ab at v: (W before the final 3-2, the result, legal?)."""
     a, b = sorted(ab)
     c = link_cycle(T, ab)
     k = len(c)
@@ -204,7 +204,7 @@ def small_spheres(max_v=7, via=8):
                     nxt.append(seen[k])
         frontier = nxt
         watchdog()
-        log(f"  enumeration: {len(seen)} classes so far")
+        log(f"  enumeration: {len(seen)} classes found")
     return sorted((T for T in seen.values() if len(fs.verts(T)) <= max_v),
                   key=lambda T: (len(fs.verts(T)), len(T), iso_canon(T)))
 

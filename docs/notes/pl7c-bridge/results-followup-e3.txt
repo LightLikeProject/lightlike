@@ -1,14 +1,14 @@
 [    0.0s] E3: conjecture (a), up to isomorphism
-[    0.0s]   enumeration: 2 classes so far
-[    0.0s]   enumeration: 4 classes so far
-[    0.1s]   enumeration: 9 classes so far
-[    0.1s]   enumeration: 15 classes so far
-[    0.1s]   enumeration: 23 classes so far
-[    0.2s]   enumeration: 31 classes so far
-[    0.2s]   enumeration: 38 classes so far
-[    0.3s]   enumeration: 43 classes so far
-[    0.3s]   enumeration: 47 classes so far
-[    0.3s]   enumeration: 47 classes so far
+[    0.0s]   enumeration: 2 classes found
+[    0.0s]   enumeration: 4 classes found
+[    0.1s]   enumeration: 9 classes found
+[    0.1s]   enumeration: 15 classes found
+[    0.1s]   enumeration: 23 classes found
+[    0.2s]   enumeration: 31 classes found
+[    0.2s]   enumeration: 38 classes found
+[    0.3s]   enumeration: 43 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.3s]   enumeration: 47 classes found
 [    0.3s]   level 5: pairs 0, joined up to isomorphism 0, control (labelled) failed 0  [non-discriminating level]
 [    0.5s]   6 vertices, pair 0,1: joined up to isomorphism at depth 1; labelled join: 1
 [    0.5s]   level 6: pairs 1, joined up to isomorphism 1, control (labelled) failed 0  [non-discriminating level]

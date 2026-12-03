@@ -1,6 +1,6 @@
 # PL7 follow-up: forward confluence up to relabelling — pre-registered rules
 
-Written before any run (2026-12-03 20:41 EET, before the first run of followup.py). Numbers only; no Lean. Script: `followup.py` in this folder,
+Written before the first run of `followup.py`. Numbers only; no Lean. Script: `followup.py` in this folder,
 run as `python3 -u -I followup.py <experiment>`; output in `results-followup-<experiment>.txt`. Every run
 prints progress per item and stops itself if its peak resident memory passes 8 GB (a watchdog on
 `resource.getrusage`, since macOS has no `RLIMIT_AS`). A run silent for an hour is stopped and fixed.
@@ -14,7 +14,7 @@ experiment. **Owner's standing rule:** a check with a control counts towards a p
 where the control fails in at least 5 cases; a level with fewer is reported as non-discriminating and
 does not count.
 
-## E1. The reduction (owner's claim, unchecked)
+## E1. The reduction (a claim, unchecked)
 
 Claims: starring a tetrahedron is one 1-4 move; starring a triangle `abc` (in `abcd`, `abce`) is the
 1-4 move on `abcd` followed by the 2-3 move on `abc` with apexes the new vertex `v` and `e`; starring an
@@ -68,7 +68,7 @@ bug) and every unobstructed pair joined. **Control:** the Wu test must obstruct 
 For each experiment: the counts per level, the control's failures per level, the verdict, and the
 first failing case if any. Fail on (a) or (b): what fails, and how it sharpens (b).
 
-## E3b. Conjecture (a) on all 8-vertex spheres (added 2026-12-03 20:43 EET, after E3, before running E3b)
+## E3b. Conjecture (a) on all 8-vertex spheres (added after E3, before running E3b)
 
 E3 joined every pair up to isomorphism, but its labelled control failed in fewer than 5 pairs at each
 level, so no level counted. E3b adds the level of all 3-spheres with 8 vertices (the 39 found by the E2
