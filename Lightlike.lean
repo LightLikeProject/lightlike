@@ -2634,6 +2634,7 @@ import Lightlike.TuraevViro.CraneYetterStarSum
 import Lightlike.TuraevViro.CraneYetterLinkTree
 import Lightlike.TuraevViro.CraneYetterEdgeStarTree
 import Lightlike.TuraevViro.CraneYetterCrossRemove
+import Lightlike.TuraevViro.CraneYetterReRoot
 import Lightlike.TuraevViro.CraneYetterNet15jQ
 import Lightlike.TuraevViro.CraneYetterNet15jR
 import Lightlike.TuraevViro.CraneYetterGlueNode
@@ -2934,6 +2935,7 @@ import Lightlike.TuraevViro.Star33BeforeStandin
 import Lightlike.TuraevViro.Star33BeforeJoin
 import Lightlike.TuraevViro.Star33BeforeJoinSum
 import Lightlike.TuraevViro.Star33BeforeJoinVanish
+import Lightlike.TuraevViro.Star33BeforeJoinFinal
 import Lightlike.TuraevViro.BandRotationFree
 import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
