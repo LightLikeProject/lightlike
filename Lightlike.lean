@@ -2920,6 +2920,7 @@ import Lightlike.TuraevViro.Star33BeforeStandin
 import Lightlike.TuraevViro.Star33BeforeJoin
 import Lightlike.TuraevViro.Star33BeforeJoinSum
 import Lightlike.TuraevViro.Star33BeforeJoinVanish
+import Lightlike.TuraevViro.Star33BeforeJoinFinal
 import Lightlike.TuraevViro.BandRotationFree
 import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
