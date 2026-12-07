@@ -125,3 +125,28 @@ that hits its cap is reported as "unresolved within cap", never as unjoined.
 **Pass:** all 47 pairs joined up to isomorphism within the bound. Otherwise the counts of joined,
 unjoined within the bound, and unresolved pairs are reported. **Control:** the labelled join of the same
 pair (labels `0, …, 7`, depth 3 per side) must fail in at least 5 of the 47.
+
+## E5. Conjecture (a) off the sphere: S² × S¹ (added before running E5)
+
+Complexes. Triangulations of `S² × S¹`, smallest first. The minimum is 10 vertices (Walkup, 1970,
+*Acta Math.* 125; cited from memory, not read). They are generated, not taken from a census: randomised
+bistellar reduction (`followup.s2s1_reduced`, seeds 0–19: a 4-1 move when one exists, else a 3-2 move
+with probability 0.9, else a 2-3 move) from the 12-vertex staircase triangulation `S2xS1` of
+`forward_search.py`. Since every complex found is reached by bistellar moves, each is PL homeomorphic
+to `S² × S¹`. The reduction found 10 vertices and no fewer; the classes with the fewest tetrahedra, 10
+vertices and 30 tetrahedra, are the ten listed in `s2s1-complexes.txt` (indices 0–9). Checked before the
+run, for each: a closed combinatorial 3-manifold (every triangle in two tetrahedra, every vertex link a
+2-sphere), Euler characteristic 0, and integral homology `ℤ, ℤ, ℤ, ℤ` in degrees 0 to 3 (Smith normal
+form, `followup.homology`). The list is what the reduction found, not a claim that it is complete.
+
+Pairs: all 45 pairs of the ten. All have the same numbers of vertices and tetrahedra (`Δ = 0`).
+
+Bound: the exact bound with `Δ = 0`, depth `d` on each side, up to isomorphism. Tier 1: `d = 3`. Tier 2,
+only if tier 1 finished inside the caps: `d = 4` for the pairs tier 1 left unjoined. Caps: 60 minutes per
+complex and tier for its search, peak memory 8 GB, 0.3 parts in all (PROXY). A pair whose search hits a
+cap is "unresolved within cap".
+
+**Pass:** all 45 pairs joined up to isomorphism within the bound of the last tier run. Otherwise the
+counts of joined, unjoined within the bound, and unresolved pairs are reported. **Control:** the
+labelled join of the same pair (the labels of `s2s1-complexes.txt`, depth 2 per side) must fail in at
+least 5 of the 45 pairs.
