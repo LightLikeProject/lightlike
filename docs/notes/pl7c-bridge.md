@@ -416,6 +416,14 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   than intended: for the 7 failing pairs with `Δ ≤ 2` it allows less on the larger side than E3b's
   depth 4, so only the 2 failures with `Δ = 3, 4` are new evidence. No pair is shown unjoinable, and
   nothing here bears on (b), which is about labels.
+- **E3d, the 9 pairs E3c left unjoined: PASS** (MEASURED). With equal vertex counts both sides make
+  the same number of 1-4 moves, so depth `d` on the side with more tetrahedra is matched by exactly
+  `d + Δ` on the other; this exact bound also accounts for the 1-4 move a neighbourly sphere must make
+  first. At `d = 4` all 9 pairs are joined up to isomorphism (depth 5 on the smaller side for the 7 pairs
+  with `Δ ≤ 2`, 6 and 7 for the pairs with `Δ = 3, 4`); the labelled control fails in all 9. So (a)
+  holds, within finite bounds, on 694 of the 741 pairs of 8-vertex 3-spheres. The other 47 (tetrahedron
+  difference 5 or 6) were excluded by counting at depth 4 in E3b and have not been searched at a bound
+  that could join them.
 - **E4, conjecture (b): PASS on the two discriminating levels** (MEASURED). For every permutation `φ`
   (one per distinct `φX`), `X` and `φX` are labelled-joined at depth 3 exactly when the Wu classes agree:
   `C3*C3` 10 complexes, 9 Wu-obstructed and unjoined, 1 joined; `C3*C4` 105 complexes, 62 obstructed and
