@@ -1,0 +1,84 @@
+[    0.0s] E3c: conjecture (a), the 13 pairs open after E3b
+[    0.0s]   enumeration: 2 classes found
+[    0.0s]   enumeration: 4 classes found
+[    0.1s]   enumeration: 9 classes found
+[    0.1s]   enumeration: 15 classes found
+[    0.1s]   enumeration: 23 classes found
+[    0.2s]   enumeration: 31 classes found
+[    0.2s]   enumeration: 38 classes found
+[    0.3s]   enumeration: 43 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.4s]   open pairs: 13 (expected 13)
+[    0.5s]     pair 8,38: depth 1 on A done, 2 new states, 0s
+[    0.6s]     pair 8,38: depth 2 on A done, 12 new states, 0s
+[    0.7s]     pair 8,38: depth 3 on A done, 65 new states, 0s
+[    1.1s]     pair 8,38: depth 4 on A done, 380 new states, 1s
+[    2.6s]     pair 8,38: depth 5 on A done, 1623 new states, 2s
+[    7.4s]     pair 8,38: depth 6 on A done, 4936 new states, 7s
+[    8.8s]   pair 8,38 (tetrahedra 16, 20, delta 4): NOT joined within depth 6 on A and 2 on B; labelled join at depth 3: None
+[    8.9s]     pair 10,32: depth 1 on A done, 3 new states, 0s
+[    8.9s]     pair 10,32: depth 2 on A done, 31 new states, 0s
+[    9.0s]     pair 10,32: depth 3 on A done, 157 new states, 0s
+[    9.4s]     pair 10,32: depth 4 on A done, 715 new states, 1s
+[   10.8s]     pair 10,32: depth 5 on A done, 1976 new states, 2s
+[   11.7s]   pair 10,32 (tetrahedra 16, 19, delta 3): joined up to isomorphism: depth 5 on A, at most 2 on B; labelled join at depth 3: None
+[   11.7s]     pair 10,35: depth 1 on A done, 3 new states, 0s
+[   11.7s]     pair 10,35: depth 2 on A done, 31 new states, 0s
+[   11.9s]     pair 10,35: depth 3 on A done, 157 new states, 0s
+[   12.3s]     pair 10,35: depth 4 on A done, 715 new states, 1s
+[   14.1s]     pair 10,35: depth 5 on A done, 2250 new states, 2s
+[   15.4s]     pair 10,35: depth 6 on A done, 2178 new states, 4s
+[   16.4s]   pair 10,35 (tetrahedra 16, 20, delta 4): joined up to isomorphism: depth 6 on A, at most 2 on B; labelled join at depth 3: None
+[   16.4s]     pair 16,38: depth 1 on A done, 6 new states, 0s
+[   16.5s]     pair 16,38: depth 2 on A done, 58 new states, 0s
+[   16.8s]     pair 16,38: depth 3 on A done, 360 new states, 0s
+[   18.1s]     pair 16,38: depth 4 on A done, 1591 new states, 2s
+[   22.7s]     pair 16,38: depth 5 on A done, 4882 new states, 6s
+[   23.9s]   pair 16,38 (tetrahedra 17, 20, delta 3): NOT joined within depth 5 on A and 2 on B; labelled join at depth 3: None
+[   23.9s]     pair 20,35: depth 1 on A done, 8 new states, 0s
+[   24.0s]     pair 20,35: depth 2 on A done, 102 new states, 0s
+[   24.3s]     pair 20,35: depth 3 on A done, 594 new states, 0s
+[   25.9s]     pair 20,35: depth 4 on A done, 2087 new states, 2s
+[   27.9s]     pair 20,35: depth 5 on A done, 2873 new states, 4s
+[   29.0s]   pair 20,35 (tetrahedra 17, 20, delta 3): joined up to isomorphism: depth 5 on A, at most 2 on B; labelled join at depth 3: None
+[   29.0s]     pair 21,35: depth 1 on A done, 5 new states, 0s
+[   29.0s]     pair 21,35: depth 2 on A done, 61 new states, 0s
+[   29.3s]     pair 21,35: depth 3 on A done, 416 new states, 0s
+[   30.3s]     pair 21,35: depth 4 on A done, 1658 new states, 1s
+[   31.8s]     pair 21,35: depth 5 on A done, 2206 new states, 3s
+[   32.9s]   pair 21,35 (tetrahedra 17, 20, delta 3): joined up to isomorphism: depth 5 on A, at most 2 on B; labelled join at depth 3: None
+[   32.9s]     pair 24,35: depth 1 on A done, 8 new states, 0s
+[   33.0s]     pair 24,35: depth 2 on A done, 106 new states, 0s
+[   33.4s]     pair 24,35: depth 3 on A done, 705 new states, 0s
+[   35.2s]     pair 24,35: depth 4 on A done, 2608 new states, 2s
+[   36.4s]   pair 24,35 (tetrahedra 18, 20, delta 2): NOT joined within depth 4 on A and 2 on B; labelled join at depth 3: None
+[   36.4s]     pair 25,35: depth 1 on A done, 9 new states, 0s
+[   36.5s]     pair 25,35: depth 2 on A done, 108 new states, 0s
+[   36.9s]     pair 25,35: depth 3 on A done, 646 new states, 0s
+[   38.5s]     pair 25,35: depth 4 on A done, 2336 new states, 2s
+[   39.7s]   pair 25,35 (tetrahedra 18, 20, delta 2): NOT joined within depth 4 on A and 2 on B; labelled join at depth 3: None
+[   39.7s]     pair 25,38: depth 1 on A done, 9 new states, 0s
+[   39.7s]     pair 25,38: depth 2 on A done, 108 new states, 0s
+[   40.1s]     pair 25,38: depth 3 on A done, 646 new states, 0s
+[   42.0s]     pair 25,38: depth 4 on A done, 2336 new states, 2s
+[   43.3s]   pair 25,38 (tetrahedra 18, 20, delta 2): NOT joined within depth 4 on A and 2 on B; labelled join at depth 3: None
+[   43.4s]     pair 26,38: depth 1 on A done, 13 new states, 0s
+[   43.5s]     pair 26,38: depth 2 on A done, 178 new states, 0s
+[   44.1s]     pair 26,38: depth 3 on A done, 1054 new states, 1s
+[   46.8s]     pair 26,38: depth 4 on A done, 3723 new states, 3s
+[   47.9s]   pair 26,38 (tetrahedra 18, 20, delta 2): NOT joined within depth 4 on A and 2 on B; labelled join at depth 3: None
+[   48.0s]     pair 32,36: depth 1 on A done, 4 new states, 0s
+[   48.0s]     pair 32,36: depth 2 on A done, 38 new states, 0s
+[   48.1s]     pair 32,36: depth 3 on A done, 155 new states, 0s
+[   49.3s]   pair 32,36 (tetrahedra 19, 20, delta 1): NOT joined within depth 3 on A and 2 on B; labelled join at depth 3: None
+[   49.3s]     pair 32,37: depth 1 on A done, 4 new states, 0s
+[   49.4s]     pair 32,37: depth 2 on A done, 38 new states, 0s
+[   49.5s]     pair 32,37: depth 3 on A done, 155 new states, 0s
+[   50.6s]   pair 32,37 (tetrahedra 19, 20, delta 1): NOT joined within depth 3 on A and 2 on B; labelled join at depth 3: None
+[   50.6s]     pair 32,38: depth 1 on A done, 4 new states, 0s
+[   50.7s]     pair 32,38: depth 2 on A done, 38 new states, 0s
+[   50.8s]     pair 32,38: depth 3 on A done, 155 new states, 0s
+[   51.9s]   pair 32,38 (tetrahedra 19, 20, delta 1): NOT joined within depth 3 on A and 2 on B; labelled join at depth 3: None
+[   51.9s]   E3c: pairs 13, joined 4, cap reached 0, control (labelled) failed 13
+[   51.9s] done

@@ -75,3 +75,21 @@ level, so no level counted. E3b adds the level of all 3-spheres with 8 vertices 
 enumeration, which matches the known count): all pairs, depth 3 per side up to isomorphism, a pair not
 joined searched again at depth 4. Same pass rule and control as E3: every pair joined up to isomorphism,
 and the labelled join (labels `0, …, 7`, depth 3) fails in at least 5 pairs.
+
+## E3c. Conjecture (a), the 13 pairs E3b left open (added before running E3c)
+
+Cases: the 13 pairs marked "open at the bound" in `open-pairs-e3b.txt` (8-vertex 3-spheres `A`, `B`,
+`A` with fewer tetrahedra, difference `Δ` from 1 to 4); level = these 13 pairs.
+
+Bound. Equal vertex counts force equal numbers of 1-4 moves on the two sides, so the side with fewer
+tetrahedra makes `Δ` more 2-3 moves. The search therefore allows depth 2 on `B` and depth `Δ + 2` on
+`A`, up to isomorphism, and keeps only states of `A` with at most two 1-4 moves (at most 10 vertices),
+which is exact: no common descendant within the bound is lost. Runtime cap 60 minutes per pair; peak
+memory 8 GB; cap 0.5 parts in all (PROXY: tokens and wall time, as the other steps). A pair that hits a
+cap is reported as "cap reached", not as joined or unjoined.
+
+**Pass:** all 13 pairs are joined up to isomorphism within the bound; then (a) holds, within finite
+bounds, on all 741 pairs of 8-vertex 3-spheres. **Fail:** a pair not joined within the bound. That is
+evidence, not a counterexample: the report gives the two complexes, the moves searched and the depths,
+and says what it would sharpen in (b). **Control:** the labelled join of the same pair (labels
+`0, …, 7`, depth 3 per side, as in E3b) must fail in at least 5 of the 13 pairs.

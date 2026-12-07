@@ -387,7 +387,12 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   starting complex `K` and of `S`. Checked on all 306 edges of the six spheres, the two counterexample
   pairs, and all eight 3-spheres with at most 7 vertices (enumerated by bistellar moves; counts 1, 2, 5,
   and 39 with 8 vertices, as known). Control (`S` lacks the edge `ab` of `K`, so it is no forward
-  descendant of `K`) fails in all 306.
+  descendant of `K`) fails in all 306. This is the numerical confirmation of PL7a's piece p4, proven in
+  Lean on `main`: `Lightlike.PR.ofComplex3_move14_eq_starAt` (a tetrahedron),
+  `Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold` (a triangle),
+  `Lightlike.PR.commonForward_starAt_edge_of_isCombManifold` and `Lightlike.PR.commonForward_starAt_edge`
+  (an edge: the complex and its edge subdivision have a common forward descendant), and
+  `Lightlike.PR.not_forwardMoves_starAt_edge` (an edge subdivision is no forward descendant).
 - **Consequence (PROXY, a paper argument).** Every stellar move `T → T'` has a common forward descendant
   of `T` and `T'`. With Adiprasito–Pak (PL homeomorphic complexes have isomorphic stellar subdivisions),
   an induction along the two chains of stellar moves shows that **(a) is equivalent to (a₀): any two
@@ -402,6 +407,15 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   differ by 5 or 6 tetrahedra and cannot be joined within depth 4 at all (equal vertex counts force equal
   numbers of 1-4 moves, so the 2-3 moves must make up the difference); the other 13 (differences 1 to 4)
   are open at this bound. No pair is shown unjoinable.
+- **E3c, the 13 open pairs, deeper: pre-registered rule NOT met; no counterexample** (MEASURED). Up to
+  isomorphism, with depth 2 on the side with more tetrahedra and `Δ + 2` on the other: 4 pairs joined (3
+  with `Δ = 3` at depth 5, 1 with `Δ = 4` at depth 6), 9 not joined; the labelled control fails in all
+  13. All 9 have as larger side one of the four 8-vertex spheres with 20 tetrahedra, which are
+  neighbourly (their 1-skeleton is `K₈`, so no 2-3 move applies until a 1-4 move is made); these four
+  join each other at depth 4 (E3b), so neighbourliness alone is no obstruction. The bound was weaker
+  than intended: for the 7 failing pairs with `Δ ≤ 2` it allows less on the larger side than E3b's
+  depth 4, so only the 2 failures with `Δ = 3, 4` are new evidence. No pair is shown unjoinable, and
+  nothing here bears on (b), which is about labels.
 - **E4, conjecture (b): PASS on the two discriminating levels** (MEASURED). For every permutation `φ`
   (one per distinct `φX`), `X` and `φX` are labelled-joined at depth 3 exactly when the Wu classes agree:
   `C3*C3` 10 complexes, 9 Wu-obstructed and unjoined, 1 joined; `C3*C4` 105 complexes, 62 obstructed and
