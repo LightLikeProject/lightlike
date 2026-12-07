@@ -433,6 +433,97 @@ def e3c():
         + ("" if ctrl >= 5 else "  [non-discriminating level]"))
 
 
+def search_pair(A, B, dB, cap=3600):
+    """Least depth on A (at most dB + delta) at which A meets the dB-reach of B up to isomorphism, or
+    None; 'cap' if the time cap is hit. States of A that cannot reach the size of any B-state are pruned."""
+    delta = len(B) - len(A)
+    rB = reach_iso(B, dB)
+    sizes = {(len(fs.verts(B)) + 0, len(B))}
+    layerB = {iso_canon(B): B}
+    seenB = set(layerB)
+    for _ in range(dB):  # the sizes (vertices, tetrahedra) of B's reach
+        nxt = {}
+        for Y in layerB.values():
+            for Z in moves_iso(Y):
+                k = iso_canon(Z)
+                if k not in seenB:
+                    seenB.add(k)
+                    nxt[k] = Z
+                    sizes.add((len(fs.verts(Z)), len(Z)))
+        layerB = nxt
+
+    def feasible(T, left):
+        v, t = len(fs.verts(T)), len(T)
+        for vs, ts in sizes:
+            a = vs - v
+            b = ts - t - 3 * a
+            if a >= 0 and b >= 0 and a + b <= left:
+                return True
+        return False
+
+    dA = dB + delta
+    start = time.time()
+    layer = {iso_canon(A): A}
+    seen = set(layer)
+    if any(k in rB for k in layer):
+        return 0
+    for d in range(1, dA + 1):
+        nxt = {}
+        for Y in layer.values():
+            for Z in moves_iso(Y):
+                k = iso_canon(Z)
+                if k in seen:
+                    continue
+                seen.add(k)
+                if k in rB:
+                    return d
+                if feasible(Z, dA - d):
+                    nxt[k] = Z
+            if time.time() - start > cap:
+                return "cap"
+        watchdog()
+        log(f"      depth {d}/{dA} on A: {len(nxt)} states kept, {time.time() - start:.0f}s")
+        layer = nxt
+    return None
+
+
+def e3d():
+    log("E3d: conjecture (a), the 9 pairs E3c left unjoined")
+    Ts = [T for T in small_spheres(8, 8) if len(fs.verts(T)) == 8]
+    here = os.path.dirname(os.path.abspath(__file__))
+    pairs = []
+    for line in open(os.path.join(here, "results-followup-e3c.txt")):
+        if "NOT joined" in line:
+            i, j = line.split("pair ")[1].split(" ")[0].split(",")
+            pairs.append((int(i), int(j)))
+    log(f"  pairs: {len(pairs)} (expected 9)")
+    open_pairs = list(pairs)
+    all_in_caps = True
+    for dB in (4, 5):
+        if dB == 5 and (not all_in_caps or not open_pairs):
+            log("  tier 2 not run" + ("" if open_pairs else ": nothing left"))
+            break
+        log(f"  tier d_B = {dB}")
+        still = []
+        for i, j in open_pairs:
+            A, B = (Ts[i], Ts[j]) if len(Ts[i]) <= len(Ts[j]) else (Ts[j], Ts[i])
+            delta = len(B) - len(A)
+            r = search_pair(A, B, dB)
+            if r == "cap":
+                all_in_caps = False
+                still.append((i, j))
+                log(f"  pair {i},{j}: cap reached at bound ({dB}, {dB + delta})")
+            elif r is None:
+                still.append((i, j))
+                log(f"  pair {i},{j}: unjoined within bound ({dB}, {dB + delta})")
+            else:
+                log(f"  pair {i},{j}: joined up to isomorphism, depth {r} on the smaller side, at most {dB} on the larger")
+        open_pairs = still
+    ctrl = sum(fs.joined_depth(Ts[i], Ts[j], set(range(8)), 3, {}) is None for i, j in pairs)
+    log(f"  E3d: pairs {len(pairs)}, joined {len(pairs) - len(open_pairs)}, unjoined {len(open_pairs)}, "
+        f"control (labelled) failed {ctrl}" + ("" if ctrl >= 5 else "  [non-discriminating level]"))
+
+
 # --- E4 ----------------------------------------------------------------------------------------------
 
 def e4():
@@ -477,7 +568,7 @@ def e4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e4", e4)):
+    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e3d", e3d), ("e4", e4)):
         if which in (name, "all"):
             fn()
     log("done")
