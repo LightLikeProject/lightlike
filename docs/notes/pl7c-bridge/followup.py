@@ -376,6 +376,63 @@ def e3b():
         + ("" if ctrl >= 5 else "  [non-discriminating level]"))
 
 
+def e3c():
+    log("E3c: conjecture (a), the 13 pairs open after E3b")
+    Ts = [T for T in small_spheres(8, 8) if len(fs.verts(T)) == 8]
+    here = os.path.dirname(os.path.abspath(__file__))
+    pairs = []
+    for line in open(os.path.join(here, "open-pairs-e3b.txt")):
+        f = line.split()
+        if line.strip().endswith("open at the bound"):
+            pairs.append((int(f[0]), int(f[1])))
+    log(f"  open pairs: {len(pairs)} (expected 13)")
+    joined = ctrl = capped = 0
+    for i, j in pairs:
+        A, B = (Ts[i], Ts[j]) if len(Ts[i]) <= len(Ts[j]) else (Ts[j], Ts[i])
+        delta = len(B) - len(A)
+        rB = reach_iso(B, 2)
+        start = time.time()
+        layer = {iso_canon(A): A}
+        seen = set(layer)
+        hit = 0 if any(k in rB for k in layer) else None
+        d = 0
+        while hit is None and d < delta + 2 and layer:
+            d += 1
+            nxt = {}
+            for Y in layer.values():
+                for Z in moves_iso(Y):
+                    if len(fs.verts(Z)) > 10:
+                        continue
+                    k = iso_canon(Z)
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    if k in rB:
+                        hit = d
+                        break
+                    nxt[k] = Z
+                if hit is not None or time.time() - start > 3600:
+                    break
+            watchdog()
+            log(f"    pair {i},{j}: depth {d} on A done, {len(nxt)} new states, {time.time() - start:.0f}s")
+            if time.time() - start > 3600 and hit is None:
+                break
+            layer = nxt
+        lab = fs.joined_depth(Ts[i], Ts[j], set(range(8)), 3, {})
+        ctrl += lab is None
+        if hit is not None:
+            joined += 1
+            verdict = f"joined up to isomorphism: depth {hit} on A, at most 2 on B"
+        elif time.time() - start > 3600:
+            capped += 1
+            verdict = "cap reached"
+        else:
+            verdict = f"NOT joined within depth {delta + 2} on A and 2 on B"
+        log(f"  pair {i},{j} (tetrahedra {len(A)}, {len(B)}, delta {delta}): {verdict}; labelled join at depth 3: {lab}")
+    log(f"  E3c: pairs {len(pairs)}, joined {joined}, cap reached {capped}, control (labelled) failed {ctrl}"
+        + ("" if ctrl >= 5 else "  [non-discriminating level]"))
+
+
 # --- E4 ----------------------------------------------------------------------------------------------
 
 def e4():
@@ -420,7 +477,7 @@ def e4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e4", e4)):
+    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e4", e4)):
         if which in (name, "all"):
             fn()
     log("done")

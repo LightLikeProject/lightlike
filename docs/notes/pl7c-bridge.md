@@ -407,6 +407,15 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   differ by 5 or 6 tetrahedra and cannot be joined within depth 4 at all (equal vertex counts force equal
   numbers of 1-4 moves, so the 2-3 moves must make up the difference); the other 13 (differences 1 to 4)
   are open at this bound. No pair is shown unjoinable.
+- **E3c, the 13 open pairs, deeper: pre-registered rule NOT met; no counterexample** (MEASURED). Up to
+  isomorphism, with depth 2 on the side with more tetrahedra and `Δ + 2` on the other: 4 pairs joined (3
+  with `Δ = 3` at depth 5, 1 with `Δ = 4` at depth 6), 9 not joined; the labelled control fails in all
+  13. All 9 have as larger side one of the four 8-vertex spheres with 20 tetrahedra, which are
+  neighbourly (their 1-skeleton is `K₈`, so no 2-3 move applies until a 1-4 move is made); these four
+  join each other at depth 4 (E3b), so neighbourliness alone is no obstruction. The bound was weaker
+  than intended: for the 7 failing pairs with `Δ ≤ 2` it allows less on the larger side than E3b's
+  depth 4, so only the 2 failures with `Δ = 3, 4` are new evidence. No pair is shown unjoinable, and
+  nothing here bears on (b), which is about labels.
 - **E4, conjecture (b): PASS on the two discriminating levels** (MEASURED). For every permutation `φ`
   (one per distinct `φX`), `X` and `φX` are labelled-joined at depth 3 exactly when the Wu classes agree:
   `C3*C3` 10 complexes, 9 Wu-obstructed and unjoined, 1 joined; `C3*C4` 105 complexes, 62 obstructed and
