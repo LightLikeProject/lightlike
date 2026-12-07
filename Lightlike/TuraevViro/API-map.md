@@ -350,6 +350,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
     `TV.edgeStarTree`, `TV.edgeStar_pm`
 112. Lightlike/TuraevViro/CraneYetterCrossRemove.lean - `TemperleyLieb.bundleX_mul_inv`, `TV.closedVal_slot_braid_W_inv`,
     `TV.NodeKind.word_slot_unbraid`, `TV.StarTree.legs_parent_swap`, `TV.StarTree.vVal_gOf_crossed`
+113. Lightlike/TuraevViro/CraneYetterReRoot.lean - `TV.NodeKind.closedVal_word_reroot`,
+    `TV.GlueTree.closedVal_glueWord_reroot`
 
 ## References
 
