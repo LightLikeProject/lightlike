@@ -113,3 +113,15 @@ tier 1 left unjoined. Caps: 60 minutes per pair and tier, peak memory 8 GB, 0.3 
 not joined is reported as "unjoined within bound (`d_B`, `d_B + Δ`)", never as a counterexample.
 **Control:** the labelled join of the same pair (labels `0, …, 7`, depth 3 per side) must fail in at least
 5 of the 9 pairs.
+
+## E3e. Conjecture (a), the 47 pairs E3b excluded by counting (added before running E3e)
+
+Cases: the 47 pairs marked "excluded by counting" in `open-pairs-e3b.txt` (tetrahedron difference
+`Δ = 5` or `6`), searched in order of `Δ`, smallest first; level = these 47 pairs. Bound: the exact bound
+of E3d with `d = 4`: depth 4 on the side with more tetrahedra, `4 + Δ` on the other, up to isomorphism,
+with the same size pruning. Caps: 60 minutes per pair, peak memory 8 GB, 0.3 parts in all (PROXY). A pair
+that hits its cap is reported as "unresolved within cap", never as unjoined.
+
+**Pass:** all 47 pairs joined up to isomorphism within the bound. Otherwise the counts of joined,
+unjoined within the bound, and unresolved pairs are reported. **Control:** the labelled join of the same
+pair (labels `0, …, 7`, depth 3 per side) must fail in at least 5 of the 47.
