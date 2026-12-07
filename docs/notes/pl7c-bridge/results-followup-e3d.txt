@@ -1,0 +1,64 @@
+[    0.0s] E3d: conjecture (a), the 9 pairs E3c left unjoined
+[    0.0s]   enumeration: 2 classes found
+[    0.0s]   enumeration: 4 classes found
+[    0.1s]   enumeration: 9 classes found
+[    0.1s]   enumeration: 15 classes found
+[    0.1s]   enumeration: 23 classes found
+[    0.2s]   enumeration: 31 classes found
+[    0.2s]   enumeration: 38 classes found
+[    0.3s]   enumeration: 43 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.4s]   pairs: 9 (expected 9)
+[    0.4s]   tier d_B = 4
+[    5.8s]       depth 1/8 on A: 2 states kept, 0s
+[    5.9s]       depth 2/8 on A: 12 states kept, 0s
+[    6.1s]       depth 3/8 on A: 81 states kept, 0s
+[    7.0s]       depth 4/8 on A: 772 states kept, 1s
+[   15.8s]       depth 5/8 on A: 7390 states kept, 10s
+[   93.7s]       depth 6/8 on A: 61554 states kept, 88s
+[   95.3s]   pair 8,38: joined up to isomorphism, depth 7 on the smaller side, at most 4 on the larger
+[  100.7s]       depth 1/7 on A: 6 states kept, 0s
+[  100.8s]       depth 2/7 on A: 58 states kept, 0s
+[  101.3s]       depth 3/7 on A: 596 states kept, 1s
+[  106.7s]       depth 4/7 on A: 6679 states kept, 6s
+[  173.1s]       depth 5/7 on A: 58373 states kept, 72s
+[  178.5s]   pair 16,38: joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[  191.1s]       depth 1/6 on A: 8 states kept, 0s
+[  191.1s]       depth 2/6 on A: 106 states kept, 0s
+[  191.8s]       depth 3/6 on A: 1329 states kept, 1s
+[  201.9s]       depth 4/6 on A: 16506 states kept, 11s
+[  204.1s]   pair 24,35: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  217.4s]       depth 1/6 on A: 9 states kept, 0s
+[  217.5s]       depth 2/6 on A: 108 states kept, 0s
+[  218.2s]       depth 3/6 on A: 1303 states kept, 1s
+[  228.8s]       depth 4/6 on A: 15791 states kept, 11s
+[  230.2s]   pair 25,35: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  235.6s]       depth 1/6 on A: 9 states kept, 0s
+[  235.7s]       depth 2/6 on A: 108 states kept, 0s
+[  236.4s]       depth 3/6 on A: 1303 states kept, 1s
+[  246.4s]       depth 4/6 on A: 15791 states kept, 11s
+[  247.8s]   pair 25,38: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  253.0s]       depth 1/6 on A: 13 states kept, 0s
+[  253.1s]       depth 2/6 on A: 178 states kept, 0s
+[  254.2s]       depth 3/6 on A: 2272 states kept, 1s
+[  270.9s]       depth 4/6 on A: 28190 states kept, 18s
+[  272.5s]   pair 26,38: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  307.1s]       depth 1/5 on A: 4 states kept, 0s
+[  307.1s]       depth 2/5 on A: 38 states kept, 0s
+[  307.4s]       depth 3/5 on A: 397 states kept, 0s
+[  310.5s]       depth 4/5 on A: 4836 states kept, 3s
+[  310.5s]   pair 32,36: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  328.3s]       depth 1/5 on A: 4 states kept, 0s
+[  328.3s]       depth 2/5 on A: 38 states kept, 0s
+[  328.6s]       depth 3/5 on A: 397 states kept, 0s
+[  331.6s]       depth 4/5 on A: 4836 states kept, 3s
+[  331.7s]   pair 32,37: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  337.1s]       depth 1/5 on A: 4 states kept, 0s
+[  337.1s]       depth 2/5 on A: 38 states kept, 0s
+[  337.3s]       depth 3/5 on A: 397 states kept, 0s
+[  340.4s]       depth 4/5 on A: 4836 states kept, 3s
+[  342.3s]   pair 32,38: joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  342.3s]   tier 2 not run: nothing left
+[  353.5s]   E3d: pairs 9, joined 9, unjoined 0, control (labelled) failed 9
+[  353.5s] done
