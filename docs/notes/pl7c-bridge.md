@@ -387,7 +387,12 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   starting complex `K` and of `S`. Checked on all 306 edges of the six spheres, the two counterexample
   pairs, and all eight 3-spheres with at most 7 vertices (enumerated by bistellar moves; counts 1, 2, 5,
   and 39 with 8 vertices, as known). Control (`S` lacks the edge `ab` of `K`, so it is no forward
-  descendant of `K`) fails in all 306.
+  descendant of `K`) fails in all 306. This is the numerical confirmation of PL7a's piece p4, proven in
+  Lean on `main`: `Lightlike.PR.ofComplex3_move14_eq_starAt` (a tetrahedron),
+  `Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold` (a triangle),
+  `Lightlike.PR.commonForward_starAt_edge_of_isCombManifold` and `Lightlike.PR.commonForward_starAt_edge`
+  (an edge: the complex and its edge subdivision have a common forward descendant), and
+  `Lightlike.PR.not_forwardMoves_starAt_edge` (an edge subdivision is no forward descendant).
 - **Consequence (PROXY, a paper argument).** Every stellar move `T → T'` has a common forward descendant
   of `T` and `T'`. With Adiprasito–Pak (PL homeomorphic complexes have isomorphic stellar subdivisions),
   an induction along the two chains of stellar moves shows that **(a) is equivalent to (a₀): any two
