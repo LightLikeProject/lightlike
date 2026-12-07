@@ -1680,3 +1680,18 @@ reason, and what would have to change to reopen them.
 - **Key declarations:** `TV.cyVertexLoc`, `TV.cyVertexAt`
 - **Used in:** not applicable (no Lean code; numerical probes only)
 - **Notes:** Measured at a generic angle (θ = 0.37 and 0.91) for all four adjacent swaps and all sign choices: the best fit matches 6 of 12 colourings with |ratio| = 1, so no identity of this shape holds; the vertex harness agrees with the root-of-unity model to 6e-17. The near-pass at the root of unity of level 2 came from the small colour range there. Ordering independence goes through the edge star instead: the star of an edge sums to a network on its link, a 2-sphere (the Blob Lemma route of Crane–Kauffman–Yetter). Reopening would need a non-local gauge, not a per-simplex one.
+
+### Joining a cotree tetrahedron of an edge star through the glued 15j words
+
+- **Area:** TuraevViro
+- **Does:** Dead end. The approach: prove ordering independence of an edge star by the joins of Crane–Kauffman–Yetter (Lemma 3.5, Figs. 25 and 27) on the glued word of the star along a rooted dual tree. Each cotree tetrahedron is joined in turn: its two dumbbells and the band of a triangle `f` between them are removed and the other legs are joined. The step must be proved once, generically in the node kinds, slots and widths, for any edge star.
+- **Files:** `TuraevViro/CraneYetterGlueTree.lean`, `TuraevViro/GlobalJoinCut.lean`
+- **Key declarations:** `TV.GlueTree.glueD`, `TV.net15jShape`
+- **Used in:** not applicable (no join was built)
+- **Notes:**
+  - What holds generically: re-rooting. A node glued into a slot of another is the other glued into its slot (by cyclicity of the Markov trace), so any node can be put at the top of the closed word.
+  - What does not: the join itself. Along the leaf-zip order of the cotree, every join but the last has one six-leg shape as a graph. The last join has a second shape: two triangle bands and four legs, closing the sphere. This was measured on all 2160 zip orders of the edge stars of the boundary of the 5-simplex.
+  - For a leaf join the band of `f` runs through three glued networks: the two simplices of the tetrahedron and the middle simplex between them on the tree path around `f`. In each network the band joins two slots, and its shape depends on the pair. Traced through `net15jShape`, the ten bands end on the upper or lower legs of their slots in three combinations. Seven cross nothing, two cross one band and one crosses two (the network is `K₅`, which is not planar).
+  - So a generic join needs either a case split on the slot pair, with its own crossings, in each of the three networks, or a lemma bringing a band of a 15j word to a standard position. No such lemma exists. The one proved join (the 3-3 move at `012`, `star33Before_join_of_full`) is specific to its words.
+  - The last join also needs the ω-loop kill around a bundle inside a word. Only the kill on one band in standard position exists (`omega_hopf_root`).
+- **Reopening:** needs a planar-isotopy normal form for bands of a 15j word (one statement, generic in the slot pair), or the joins done in a model where isotopy is free (a skein module of the 3-sphere), not as words.
