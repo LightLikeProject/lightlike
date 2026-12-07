@@ -431,6 +431,13 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   at most 8 vertices** (all 741 pairs with 8 vertices, the 11 with 6 and 7, and `susp-octahedron`,
   `C3*C5`), while the labelled join at depth 3 fails on 521 of the 741 pairs with 8 vertices (E3b). This is evidence for (a), not a proof, and it
   says nothing about manifolds other than `S³`.
+- **E5, conjecture (a) on `S² × S¹`: PASS** (MEASURED). Ten triangulations of `S² × S¹` with 10 vertices
+  and 30 tetrahedra (the fewest the randomised bistellar reduction from the staircase triangulation
+  found; `s2s1-complexes.txt`), each checked to be a closed combinatorial 3-manifold with integral
+  homology `ℤ, ℤ, ℤ, ℤ`. All 45 pairs are joined up to isomorphism by depth 3 per side (19 at depth 1,
+  22 at depth 2, 4 at depth 3); the labelled control (depth 2) fails in 33. So (a) also holds, within
+  these bounds, on the first manifold other than `S³` tested. The ten are what the reduction found, not
+  a complete list.
 - **E4, conjecture (b): PASS on the two discriminating levels** (MEASURED). For every permutation `φ`
   (one per distinct `φX`), `X` and `φX` are labelled-joined at depth 3 exactly when the Wu classes agree:
   `C3*C3` 10 complexes, 9 Wu-obstructed and unjoined, 1 joined; `C3*C4` 105 complexes, 62 obstructed and
