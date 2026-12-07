@@ -424,6 +424,13 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   holds, within finite bounds, on 694 of the 741 pairs of 8-vertex 3-spheres. The other 47 (tetrahedron
   difference 5 or 6) were excluded by counting at depth 4 in E3b and have not been searched at a bound
   that could join them.
+- **E3e, those 47 pairs: PASS** (MEASURED). With the same exact bound (`d = 4`), all 47 are joined up to
+  isomorphism: 35 at depth 5 and 12 at depth 6 on the smaller side, in each case equal to `Δ`, so the
+  smaller sphere reaches the larger one itself, up to isomorphism, by `Δ` 2-3 moves. The labelled
+  control fails in all 47. **So (a) holds, within these finite bounds, on every pair of 3-spheres with
+  at most 8 vertices** (all 741 pairs with 8 vertices, the 11 with 6 and 7, and `susp-octahedron`,
+  `C3*C5`), while the labelled join at depth 3 fails on 521 of the 741 pairs with 8 vertices (E3b). This is evidence for (a), not a proof, and it
+  says nothing about manifolds other than `S³`.
 - **E4, conjecture (b): PASS on the two discriminating levels** (MEASURED). For every permutation `φ`
   (one per distinct `φX`), `X` and `φX` are labelled-joined at depth 3 exactly when the Wu classes agree:
   `C3*C3` 10 complexes, 9 Wu-obstructed and unjoined, 1 joined; `C3*C4` 105 complexes, 62 obstructed and

@@ -524,6 +524,37 @@ def e3d():
         f"control (labelled) failed {ctrl}" + ("" if ctrl >= 5 else "  [non-discriminating level]"))
 
 
+def e3e():
+    log("E3e: conjecture (a), the 47 pairs E3b excluded by counting")
+    Ts = [T for T in small_spheres(8, 8) if len(fs.verts(T)) == 8]
+    here = os.path.dirname(os.path.abspath(__file__))
+    pairs = []
+    for line in open(os.path.join(here, "open-pairs-e3b.txt")):
+        if line.strip().endswith("excluded by counting"):
+            f = line.split()
+            i, j = int(f[0]), int(f[1])
+            pairs.append((abs(len(Ts[i]) - len(Ts[j])), i, j))
+    pairs.sort()
+    log(f"  pairs: {len(pairs)} (expected 47)")
+    joined = unjoined = unresolved = ctrl = 0
+    for n, (delta, i, j) in enumerate(pairs):
+        A, B = (Ts[i], Ts[j]) if len(Ts[i]) <= len(Ts[j]) else (Ts[j], Ts[i])
+        r = search_pair(A, B, 4)
+        if r == "cap":
+            unresolved += 1
+            verdict = f"unresolved within cap at bound (4, {4 + delta})"
+        elif r is None:
+            unjoined += 1
+            verdict = f"unjoined within bound (4, {4 + delta})"
+        else:
+            joined += 1
+            verdict = f"joined up to isomorphism, depth {r} on the smaller side, at most 4 on the larger"
+        ctrl += fs.joined_depth(Ts[i], Ts[j], set(range(8)), 3, {}) is None
+        log(f"  [{n + 1}/{len(pairs)}] pair {i},{j} (delta {delta}): {verdict}")
+    log(f"  E3e: pairs {len(pairs)}, joined {joined}, unjoined {unjoined}, unresolved {unresolved}, "
+        f"control (labelled) failed {ctrl}" + ("" if ctrl >= 5 else "  [non-discriminating level]"))
+
+
 # --- E4 ----------------------------------------------------------------------------------------------
 
 def e4():
@@ -568,7 +599,7 @@ def e4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e3d", e3d), ("e4", e4)):
+    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e3d", e3d), ("e3e", e3e), ("e4", e4)):
         if which in (name, "all"):
             fn()
     log("done")
