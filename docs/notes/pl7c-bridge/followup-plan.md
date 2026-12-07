@@ -93,3 +93,23 @@ bounds, on all 741 pairs of 8-vertex 3-spheres. **Fail:** a pair not joined with
 evidence, not a counterexample: the report gives the two complexes, the moves searched and the depths,
 and says what it would sharpen in (b). **Control:** the labelled join of the same pair (labels
 `0, …, 7`, depth 3 per side, as in E3b) must fail in at least 5 of the 13 pairs.
+
+## E3d. Conjecture (a), the 9 pairs E3c left unjoined (added before running E3d)
+
+Cases: the 9 pairs that E3c reports "NOT joined" (`results-followup-e3c.txt`); level = these 9 pairs.
+
+Bound. With equal vertex counts both sides make the same number of 1-4 moves, so a common descendant
+reached in `d_B` moves on the side with more tetrahedra is reached in exactly `d_B + Δ` moves on the
+other. Hence the exact bound for depth `d_B` on the larger side is `d_B + Δ` on the smaller side; it
+contains the bound "`d_B` on the larger side, `Δ + 2` on the other", and it accounts for the 1-4 move that
+a neighbourly sphere must make first (that move counts in `d_B` and is matched on the other side). States
+of the smaller side that cannot reach the size (vertices, tetrahedra) of any state of the larger side's
+search in the moves left are pruned; this loses nothing.
+
+Tier 1: `d_B = 4`. Tier 2, only if every pair of tier 1 finished inside the caps: `d_B = 5` for the pairs
+tier 1 left unjoined. Caps: 60 minutes per pair and tier, peak memory 8 GB, 0.3 parts in all (PROXY).
+
+**Pass:** all 9 pairs joined up to isomorphism within the bound of the last tier run. **Fail:** a pair
+not joined is reported as "unjoined within bound (`d_B`, `d_B + Δ`)", never as a counterexample.
+**Control:** the labelled join of the same pair (labels `0, …, 7`, depth 3 per side) must fail in at least
+5 of the 9 pairs.
