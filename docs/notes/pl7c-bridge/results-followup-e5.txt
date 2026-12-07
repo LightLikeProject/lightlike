@@ -1,0 +1,91 @@
+[    0.0s] E5: conjecture (a) on S^2 x S^1
+[    0.0s]   complexes: 10 (expected 10)
+[    0.7s]   tier d = 3: 45 pairs
+[    0.7s]     complex 0
+[    0.7s]       depth 1: 4 classes, 0s
+[    0.8s]       depth 2: 86 classes, 0s
+[    1.9s]       depth 3: 1546 classes, 1s
+[    1.9s]     complex 1
+[    1.9s]       depth 1: 23 classes, 0s
+[    2.1s]       depth 2: 597 classes, 0s
+[    9.0s]       depth 3: 11765 classes, 7s
+[    9.0s]     complex 2
+[    9.1s]       depth 1: 24 classes, 0s
+[    9.3s]       depth 2: 599 classes, 0s
+[   16.0s]       depth 3: 11740 classes, 7s
+[   16.0s]     complex 3
+[   16.0s]       depth 1: 25 classes, 0s
+[   16.3s]       depth 2: 603 classes, 0s
+[   23.2s]       depth 3: 11803 classes, 7s
+[   23.2s]     complex 4
+[   23.2s]       depth 1: 42 classes, 0s
+[   23.6s]       depth 2: 1018 classes, 0s
+[   34.6s]       depth 3: 19699 classes, 11s
+[   34.6s]     complex 5
+[   34.6s]       depth 1: 21 classes, 0s
+[   34.8s]       depth 2: 518 classes, 0s
+[   40.5s]       depth 3: 9894 classes, 6s
+[   40.5s]     complex 6
+[   40.5s]       depth 1: 24 classes, 0s
+[   40.7s]       depth 2: 638 classes, 0s
+[   47.9s]       depth 3: 12618 classes, 7s
+[   47.9s]     complex 7
+[   47.9s]       depth 1: 21 classes, 0s
+[   48.1s]       depth 2: 519 classes, 0s
+[   53.6s]       depth 3: 9920 classes, 6s
+[   53.6s]     complex 8
+[   53.6s]       depth 1: 39 classes, 0s
+[   54.0s]       depth 2: 905 classes, 0s
+[   63.4s]       depth 3: 17022 classes, 10s
+[   63.4s]     complex 9
+[   63.5s]       depth 1: 23 classes, 0s
+[   63.7s]       depth 2: 560 classes, 0s
+[   69.7s]       depth 3: 10864 classes, 6s
+[   69.7s]   pair 0,1: joined up to isomorphism at depth 2
+[   69.7s]   pair 0,2: joined up to isomorphism at depth 2
+[   69.7s]   pair 0,3: joined up to isomorphism at depth 3
+[   69.7s]   pair 0,4: joined up to isomorphism at depth 3
+[   69.7s]   pair 0,5: joined up to isomorphism at depth 2
+[   69.7s]   pair 0,6: joined up to isomorphism at depth 1
+[   69.7s]   pair 0,7: joined up to isomorphism at depth 3
+[   69.7s]   pair 0,8: joined up to isomorphism at depth 3
+[   69.7s]   pair 0,9: joined up to isomorphism at depth 2
+[   69.7s]   pair 1,2: joined up to isomorphism at depth 2
+[   69.7s]   pair 1,3: joined up to isomorphism at depth 1
+[   69.7s]   pair 1,4: joined up to isomorphism at depth 2
+[   69.7s]   pair 1,5: joined up to isomorphism at depth 1
+[   69.7s]   pair 1,6: joined up to isomorphism at depth 1
+[   69.7s]   pair 1,7: joined up to isomorphism at depth 1
+[   69.7s]   pair 1,8: joined up to isomorphism at depth 2
+[   69.8s]   pair 1,9: joined up to isomorphism at depth 2
+[   69.8s]   pair 2,3: joined up to isomorphism at depth 1
+[   69.8s]   pair 2,4: joined up to isomorphism at depth 1
+[   69.8s]   pair 2,5: joined up to isomorphism at depth 2
+[   69.8s]   pair 2,6: joined up to isomorphism at depth 1
+[   69.8s]   pair 2,7: joined up to isomorphism at depth 2
+[   69.8s]   pair 2,8: joined up to isomorphism at depth 1
+[   69.8s]   pair 2,9: joined up to isomorphism at depth 2
+[   69.8s]   pair 3,4: joined up to isomorphism at depth 1
+[   69.8s]   pair 3,5: joined up to isomorphism at depth 2
+[   69.8s]   pair 3,6: joined up to isomorphism at depth 2
+[   69.8s]   pair 3,7: joined up to isomorphism at depth 2
+[   69.8s]   pair 3,8: joined up to isomorphism at depth 2
+[   69.8s]   pair 3,9: joined up to isomorphism at depth 2
+[   69.8s]   pair 4,5: joined up to isomorphism at depth 1
+[   69.8s]   pair 4,6: joined up to isomorphism at depth 2
+[   69.8s]   pair 4,7: joined up to isomorphism at depth 1
+[   69.9s]   pair 4,8: joined up to isomorphism at depth 1
+[   69.9s]   pair 4,9: joined up to isomorphism at depth 1
+[   69.9s]   pair 5,6: joined up to isomorphism at depth 1
+[   69.9s]   pair 5,7: joined up to isomorphism at depth 2
+[   69.9s]   pair 5,8: joined up to isomorphism at depth 2
+[   69.9s]   pair 5,9: joined up to isomorphism at depth 2
+[   69.9s]   pair 6,7: joined up to isomorphism at depth 2
+[   69.9s]   pair 6,8: joined up to isomorphism at depth 2
+[   69.9s]   pair 6,9: joined up to isomorphism at depth 1
+[   69.9s]   pair 7,8: joined up to isomorphism at depth 1
+[   69.9s]   pair 7,9: joined up to isomorphism at depth 1
+[   69.9s]   pair 8,9: joined up to isomorphism at depth 1
+[   69.9s]   tier d = 4 not run
+[   70.4s]   E5: pairs 45, joined 45, unjoined 0, unresolved 0, control (labelled) failed 33
+[   70.5s] done

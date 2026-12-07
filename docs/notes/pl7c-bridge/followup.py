@@ -555,6 +555,180 @@ def e3e():
         f"control (labelled) failed {ctrl}" + ("" if ctrl >= 5 else "  [non-discriminating level]"))
 
 
+def homology(T):
+    """Integral homology H_0..H_3 of the complex T: (rank, torsion coefficients) per degree (Smith normal
+    form over the integers, with sympy)."""
+    from sympy import Matrix, ZZ
+    from sympy.matrices.normalforms import smith_normal_form
+    simp = {k: sorted({tuple(sorted(f)) for t in T for f in combinations(t, k + 1)}) for k in range(4)}
+    idx = {k: {f: i for i, f in enumerate(simp[k])} for k in range(4)}
+    ranks, tors = {}, {}
+    for k in range(1, 4):  # boundary d_k : C_k -> C_{k-1}
+        M = [[0] * len(simp[k]) for _ in simp[k - 1]]
+        for j, f in enumerate(simp[k]):
+            for r in range(k + 1):
+                M[idx[k - 1][f[:r] + f[r + 1:]]][j] = (-1) ** r
+        D = smith_normal_form(Matrix(M), domain=ZZ)
+        diag = [abs(D[i, i]) for i in range(min(D.shape)) if D[i, i] != 0]
+        ranks[k] = len(diag)
+        tors[k - 1] = [x for x in diag if x != 1]
+    n = {k: len(simp[k]) for k in range(4)}
+    out = []
+    for k in range(4):
+        z = n[k] - (ranks[k] if k >= 1 else 0)
+        b = ranks.get(k + 1, 0)
+        out.append((z - b, tors.get(k, [])))
+    return out
+
+
+def s2s1_family(max_v=11, via=12):
+    """Triangulations of S^2 x S^1 with at most max_v vertices, up to isomorphism, by bistellar moves from
+    the 12-vertex staircase triangulation (forward_search.complexes()['S2xS1']) through complexes with at
+    most `via` vertices; the search is cut at 20000 classes."""
+    start = relabel(fs.complexes()["S2xS1"])
+    seen = {iso_canon(start): start}
+    frontier = [start]
+    while frontier and len(seen) < 20000:
+        nxt = []
+        for T in frontier:
+            for Z in bistellar_all(T):
+                if len(fs.verts(Z)) > via:
+                    continue
+                k = iso_canon(Z)
+                if k not in seen:
+                    seen[k] = relabel(Z)
+                    nxt.append(seen[k])
+        # explore the smaller complexes first, to reach the minimal ones quickly
+        frontier = sorted(nxt, key=lambda T: (len(fs.verts(T)), len(T)))[:2000]
+        watchdog()
+        by_v = {}
+        for T in seen.values():
+            by_v[len(fs.verts(T))] = by_v.get(len(fs.verts(T)), 0) + 1
+        log(f"  S2xS1 classes by vertices: {sorted(by_v.items())}")
+    return sorted((T for T in seen.values() if len(fs.verts(T)) <= max_v),
+                  key=lambda T: (len(fs.verts(T)), len(T), iso_canon(T)))
+
+
+def reduce_random(T, seed, steps=4000):
+    """Randomised bistellar simplification (in the spirit of Lutz's BISTELLAR): a 4-1 move when one
+    exists, else a 3-2 move, else a random 2-3 move; the complexes with fewest vertices seen are kept."""
+    import random
+    rnd = random.Random(seed)
+    best = {}
+    for _ in range(steps):
+        moves41, moves32 = [], []
+        for v in fs.verts(T):
+            star = [t for t in T if v in t]
+            if len(star) == 4:
+                base = frozenset().union(*star) - {v}
+                if len(base) == 4 and base not in T:
+                    moves41.append(frozenset((T - set(star)) | {base}))
+        if moves41:
+            T = rnd.choice(moves41)
+        else:
+            for ab in fs.edges(T):
+                if legal32(T, ab) is not None:
+                    moves32.append(apply32(T, ab))
+            if moves32 and rnd.random() < 0.9:
+                T = rnd.choice(moves32)
+            else:
+                ups = [Z for d, Z in fs.moves(T, set()) if d[0] == "23"]
+                if not ups:
+                    break
+                T = rnd.choice(ups)
+        n = len(fs.verts(T))
+        if n <= 11:
+            best.setdefault(iso_canon(T), relabel(T))
+    return list(best.values())
+
+
+def s2s1_reduced(seeds=range(40)):
+    start = relabel(fs.complexes()["S2xS1"])
+    found = {}
+    for sd in seeds:
+        for T in reduce_random(start, sd):
+            found.setdefault(iso_canon(T), T)
+        watchdog()
+        by_v = {}
+        for T in found.values():
+            by_v[len(fs.verts(T))] = by_v.get(len(fs.verts(T)), 0) + 1
+        log(f"  seed {sd}: classes with <= 11 vertices by vertices: {sorted(by_v.items())}")
+    return sorted(found.values(), key=lambda T: (len(fs.verts(T)), len(T), iso_canon(T)))
+
+
+def reach_iso_capped(T, depth, cap=3600):
+    start = time.time()
+    layer = {iso_canon(T): T}
+    seen = {k: 0 for k in layer}
+    for d in range(1, depth + 1):
+        nxt = {}
+        for Y in layer.values():
+            for Z in moves_iso(Y):
+                k = iso_canon(Z)
+                if k not in seen:
+                    seen[k] = d
+                    if d < depth:
+                        nxt[k] = Z
+            if time.time() - start > cap:
+                return None
+        layer = nxt
+        watchdog()
+        log(f"      depth {d}: {len(seen)} classes, {time.time() - start:.0f}s")
+    return seen
+
+
+def e5():
+    import ast
+    log("E5: conjecture (a) on S^2 x S^1")
+    here = os.path.dirname(os.path.abspath(__file__))
+    Ts = []
+    for line in open(os.path.join(here, "s2s1-complexes.txt")):
+        p = line.split(" ", 1)
+        if p[0].isdigit():
+            Ts.append(frozenset(frozenset(t) for t in ast.literal_eval(p[1])))
+    log(f"  complexes: {len(Ts)} (expected 10)")
+    for T in Ts:
+        assert fs.is_closed_3manifold(T) and homology(T) == [(1, [])] * 4
+    pairs = list(combinations(range(len(Ts)), 2))
+    status = {pr: "open" for pr in pairs}
+    in_caps = True
+    for d in (3, 4):
+        todo = [pr for pr in pairs if status[pr] != "joined"]
+        if not todo or (d == 4 and not in_caps):
+            log(f"  tier d = {d} not run")
+            break
+        log(f"  tier d = {d}: {len(todo)} pairs")
+        need = sorted({x for pr in todo for x in pr})
+        reach = {}
+        for x in need:
+            log(f"    complex {x}")
+            reach[x] = reach_iso_capped(Ts[x], d)
+            if reach[x] is None:
+                in_caps = False
+        for i, j in todo:
+            if reach[i] is None or reach[j] is None:
+                status[(i, j)] = f"unresolved within cap at bound ({d}, {d})"
+                continue
+            common = [max(reach[i][k], reach[j][k]) for k in reach[i] if k in reach[j]]
+            if common:
+                status[(i, j)] = "joined"
+                log(f"  pair {i},{j}: joined up to isomorphism at depth {min(common)}")
+            else:
+                status[(i, j)] = f"unjoined within bound ({d}, {d})"
+    lab_cache = {}
+    ctrl = 0
+    for i, j in pairs:
+        ctrl += fs.joined_depth(Ts[i], Ts[j], fs.verts(Ts[i]) | fs.verts(Ts[j]), 2, lab_cache) is None
+    for pr in pairs:
+        if status[pr] != "joined":
+            log(f"  pair {pr[0]},{pr[1]}: {status[pr]}")
+    j = sum(v == "joined" for v in status.values())
+    u = sum(v.startswith("unjoined") for v in status.values())
+    r = sum(v.startswith("unresolved") for v in status.values())
+    log(f"  E5: pairs {len(pairs)}, joined {j}, unjoined {u}, unresolved {r}, control (labelled) failed {ctrl}"
+        + ("" if ctrl >= 5 else "  [non-discriminating level]"))
+
+
 # --- E4 ----------------------------------------------------------------------------------------------
 
 def e4():
@@ -599,7 +773,7 @@ def e4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e3d", e3d), ("e3e", e3e), ("e4", e4)):
+    for name, fn in (("e1", e1), ("e2", e2), ("e3", e3), ("e3b", e3b), ("e3c", e3c), ("e3d", e3d), ("e3e", e3e), ("e4", e4), ("e5", e5)):
         if which in (name, "all"):
             fn()
     log("done")
