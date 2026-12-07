@@ -1,0 +1,261 @@
+[    0.0s] E3e: conjecture (a), the 47 pairs E3b excluded by counting
+[    0.0s]   enumeration: 2 classes found
+[    0.0s]   enumeration: 4 classes found
+[    0.1s]   enumeration: 9 classes found
+[    0.1s]   enumeration: 15 classes found
+[    0.1s]   enumeration: 23 classes found
+[    0.2s]   enumeration: 31 classes found
+[    0.2s]   enumeration: 38 classes found
+[    0.3s]   enumeration: 43 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.3s]   enumeration: 47 classes found
+[    0.4s]   pairs: 47 (expected 47)
+[   35.6s]       depth 1/9 on A: 8 states kept, 0s
+[   35.6s]       depth 2/9 on A: 55 states kept, 0s
+[   36.0s]       depth 3/9 on A: 305 states kept, 0s
+[   38.4s]       depth 4/9 on A: 2120 states kept, 3s
+[   39.4s]   [1/47] pair 0,30 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  105.2s]       depth 1/9 on A: 8 states kept, 0s
+[  105.2s]       depth 2/9 on A: 55 states kept, 0s
+[  105.6s]       depth 3/9 on A: 305 states kept, 0s
+[  107.9s]       depth 4/9 on A: 2120 states kept, 3s
+[  108.9s]   [2/47] pair 0,31 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  115.6s]       depth 1/9 on A: 8 states kept, 0s
+[  115.6s]       depth 2/9 on A: 55 states kept, 0s
+[  116.0s]       depth 3/9 on A: 305 states kept, 0s
+[  118.3s]       depth 4/9 on A: 2120 states kept, 3s
+[  119.1s]   [3/47] pair 0,32 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  155.1s]       depth 1/9 on A: 8 states kept, 0s
+[  155.2s]       depth 2/9 on A: 55 states kept, 0s
+[  155.5s]       depth 3/9 on A: 305 states kept, 0s
+[  157.8s]       depth 4/9 on A: 2120 states kept, 3s
+[  158.7s]   [4/47] pair 0,33 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  176.4s]       depth 1/9 on A: 8 states kept, 0s
+[  176.4s]       depth 2/9 on A: 55 states kept, 0s
+[  176.8s]       depth 3/9 on A: 305 states kept, 0s
+[  179.0s]       depth 4/9 on A: 2120 states kept, 3s
+[  179.9s]   [5/47] pair 0,34 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  214.6s]       depth 1/9 on A: 6 states kept, 0s
+[  214.6s]       depth 2/9 on A: 42 states kept, 0s
+[  214.9s]       depth 3/9 on A: 260 states kept, 0s
+[  216.8s]       depth 4/9 on A: 1940 states kept, 2s
+[  217.8s]   [6/47] pair 1,30 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  282.7s]       depth 1/9 on A: 6 states kept, 0s
+[  282.8s]       depth 2/9 on A: 42 states kept, 0s
+[  283.2s]       depth 3/9 on A: 260 states kept, 0s
+[  285.1s]       depth 4/9 on A: 1940 states kept, 2s
+[  286.1s]   [7/47] pair 1,31 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  293.0s]       depth 1/9 on A: 6 states kept, 0s
+[  293.0s]       depth 2/9 on A: 42 states kept, 0s
+[  293.3s]       depth 3/9 on A: 260 states kept, 0s
+[  295.2s]       depth 4/9 on A: 1940 states kept, 2s
+[  296.1s]   [8/47] pair 1,32 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  332.1s]       depth 1/9 on A: 6 states kept, 0s
+[  332.2s]       depth 2/9 on A: 42 states kept, 0s
+[  332.5s]       depth 3/9 on A: 260 states kept, 0s
+[  334.5s]       depth 4/9 on A: 1940 states kept, 2s
+[  335.4s]   [9/47] pair 1,33 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  353.1s]       depth 1/9 on A: 6 states kept, 0s
+[  353.1s]       depth 2/9 on A: 42 states kept, 0s
+[  353.4s]       depth 3/9 on A: 260 states kept, 0s
+[  355.2s]       depth 4/9 on A: 1940 states kept, 2s
+[  356.1s]   [10/47] pair 1,34 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  390.1s]       depth 1/9 on A: 5 states kept, 0s
+[  390.2s]       depth 2/9 on A: 40 states kept, 0s
+[  390.5s]       depth 3/9 on A: 245 states kept, 0s
+[  392.3s]       depth 4/9 on A: 1876 states kept, 2s
+[  393.3s]   [11/47] pair 2,30 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  456.0s]       depth 1/9 on A: 5 states kept, 0s
+[  456.0s]       depth 2/9 on A: 40 states kept, 0s
+[  456.4s]       depth 3/9 on A: 245 states kept, 0s
+[  458.2s]       depth 4/9 on A: 1876 states kept, 2s
+[  459.2s]   [12/47] pair 2,31 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  465.7s]       depth 1/9 on A: 5 states kept, 0s
+[  465.8s]       depth 2/9 on A: 40 states kept, 0s
+[  466.1s]       depth 3/9 on A: 245 states kept, 0s
+[  467.9s]       depth 4/9 on A: 1876 states kept, 2s
+[  468.9s]   [13/47] pair 2,32 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  504.6s]       depth 1/9 on A: 5 states kept, 0s
+[  504.6s]       depth 2/9 on A: 40 states kept, 0s
+[  504.9s]       depth 3/9 on A: 245 states kept, 0s
+[  506.8s]       depth 4/9 on A: 1876 states kept, 2s
+[  507.7s]   [14/47] pair 2,33 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  525.4s]       depth 1/9 on A: 5 states kept, 0s
+[  525.5s]       depth 2/9 on A: 40 states kept, 0s
+[  525.8s]       depth 3/9 on A: 245 states kept, 0s
+[  527.7s]       depth 4/9 on A: 1876 states kept, 2s
+[  528.6s]   [15/47] pair 2,34 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  541.1s]       depth 1/9 on A: 2 states kept, 0s
+[  541.1s]       depth 2/9 on A: 20 states kept, 0s
+[  541.3s]       depth 3/9 on A: 173 states kept, 0s
+[  542.6s]       depth 4/9 on A: 1742 states kept, 1s
+[  543.8s]   [16/47] pair 3,35 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  579.3s]       depth 1/9 on A: 2 states kept, 0s
+[  579.3s]       depth 2/9 on A: 20 states kept, 0s
+[  579.5s]       depth 3/9 on A: 173 states kept, 0s
+[  580.9s]       depth 4/9 on A: 1742 states kept, 2s
+[  582.0s]   [17/47] pair 3,36 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  600.4s]       depth 1/9 on A: 2 states kept, 0s
+[  600.5s]       depth 2/9 on A: 20 states kept, 0s
+[  600.6s]       depth 3/9 on A: 173 states kept, 0s
+[  601.9s]       depth 4/9 on A: 1742 states kept, 2s
+[  603.1s]   [18/47] pair 3,37 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  608.6s]       depth 1/9 on A: 2 states kept, 0s
+[  608.6s]       depth 2/9 on A: 20 states kept, 0s
+[  608.8s]       depth 3/9 on A: 173 states kept, 0s
+[  610.1s]       depth 4/9 on A: 1742 states kept, 2s
+[  611.2s]   [19/47] pair 3,38 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  624.0s]       depth 1/9 on A: 15 states kept, 0s
+[  624.1s]       depth 2/9 on A: 123 states kept, 0s
+[  624.8s]       depth 3/9 on A: 973 states kept, 1s
+[  631.6s]       depth 4/9 on A: 8388 states kept, 8s
+[  633.2s]   [20/47] pair 4,35 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  668.5s]       depth 1/9 on A: 15 states kept, 0s
+[  668.6s]       depth 2/9 on A: 123 states kept, 0s
+[  669.3s]       depth 3/9 on A: 973 states kept, 1s
+[  676.0s]       depth 4/9 on A: 8388 states kept, 7s
+[  677.0s]   [21/47] pair 4,36 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  695.2s]       depth 1/9 on A: 15 states kept, 0s
+[  695.2s]       depth 2/9 on A: 123 states kept, 0s
+[  695.9s]       depth 3/9 on A: 973 states kept, 1s
+[  702.5s]       depth 4/9 on A: 8388 states kept, 7s
+[  703.5s]   [22/47] pair 4,37 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  708.7s]       depth 1/9 on A: 15 states kept, 0s
+[  708.8s]       depth 2/9 on A: 123 states kept, 0s
+[  709.5s]       depth 3/9 on A: 973 states kept, 1s
+[  716.0s]       depth 4/9 on A: 8388 states kept, 7s
+[  716.9s]   [23/47] pair 4,38 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  729.4s]       depth 1/9 on A: 7 states kept, 0s
+[  729.4s]       depth 2/9 on A: 70 states kept, 0s
+[  729.8s]       depth 3/9 on A: 589 states kept, 0s
+[  733.7s]       depth 4/9 on A: 5574 states kept, 4s
+[  734.7s]   [24/47] pair 5,35 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  770.3s]       depth 1/9 on A: 7 states kept, 0s
+[  770.3s]       depth 2/9 on A: 70 states kept, 0s
+[  770.7s]       depth 3/9 on A: 589 states kept, 0s
+[  774.8s]       depth 4/9 on A: 5574 states kept, 4s
+[  775.8s]   [25/47] pair 5,36 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  794.1s]       depth 1/9 on A: 7 states kept, 0s
+[  794.1s]       depth 2/9 on A: 70 states kept, 0s
+[  794.5s]       depth 3/9 on A: 589 states kept, 0s
+[  798.6s]       depth 4/9 on A: 5574 states kept, 5s
+[  799.6s]   [26/47] pair 5,37 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  805.2s]       depth 1/9 on A: 7 states kept, 0s
+[  805.2s]       depth 2/9 on A: 70 states kept, 0s
+[  805.6s]       depth 3/9 on A: 589 states kept, 0s
+[  809.5s]       depth 4/9 on A: 5574 states kept, 4s
+[  810.6s]   [27/47] pair 5,38 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  823.2s]       depth 1/9 on A: 11 states kept, 0s
+[  823.3s]       depth 2/9 on A: 76 states kept, 0s
+[  823.9s]       depth 3/9 on A: 618 states kept, 1s
+[  828.8s]       depth 4/9 on A: 5423 states kept, 6s
+[  830.2s]   [28/47] pair 6,35 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  864.9s]       depth 1/9 on A: 11 states kept, 0s
+[  865.0s]       depth 2/9 on A: 76 states kept, 0s
+[  865.5s]       depth 3/9 on A: 618 states kept, 1s
+[  870.0s]       depth 4/9 on A: 5423 states kept, 5s
+[  871.0s]   [29/47] pair 6,36 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  888.9s]       depth 1/9 on A: 11 states kept, 0s
+[  889.0s]       depth 2/9 on A: 76 states kept, 0s
+[  889.4s]       depth 3/9 on A: 618 states kept, 1s
+[  893.9s]       depth 4/9 on A: 5423 states kept, 5s
+[  895.0s]   [30/47] pair 6,37 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  900.2s]       depth 1/9 on A: 11 states kept, 0s
+[  900.3s]       depth 2/9 on A: 76 states kept, 0s
+[  900.8s]       depth 3/9 on A: 618 states kept, 1s
+[  905.3s]       depth 4/9 on A: 5423 states kept, 5s
+[  906.4s]   [31/47] pair 6,38 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  918.5s]       depth 1/9 on A: 9 states kept, 0s
+[  918.6s]       depth 2/9 on A: 75 states kept, 0s
+[  919.0s]       depth 3/9 on A: 637 states kept, 0s
+[  923.2s]       depth 4/9 on A: 5880 states kept, 5s
+[  924.3s]   [32/47] pair 7,35 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  959.0s]       depth 1/9 on A: 9 states kept, 0s
+[  959.1s]       depth 2/9 on A: 75 states kept, 0s
+[  959.5s]       depth 3/9 on A: 637 states kept, 0s
+[  963.7s]       depth 4/9 on A: 5880 states kept, 5s
+[  964.6s]   [33/47] pair 7,36 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  982.2s]       depth 1/9 on A: 9 states kept, 0s
+[  982.2s]       depth 2/9 on A: 75 states kept, 0s
+[  982.6s]       depth 3/9 on A: 637 states kept, 0s
+[  986.8s]       depth 4/9 on A: 5880 states kept, 5s
+[  987.8s]   [34/47] pair 7,37 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[  993.0s]       depth 1/9 on A: 9 states kept, 0s
+[  993.1s]       depth 2/9 on A: 75 states kept, 0s
+[  993.5s]       depth 3/9 on A: 637 states kept, 0s
+[  997.7s]       depth 4/9 on A: 5880 states kept, 5s
+[  998.7s]   [35/47] pair 7,38 (delta 5): joined up to isomorphism, depth 5 on the smaller side, at most 4 on the larger
+[ 1011.0s]       depth 1/10 on A: 8 states kept, 0s
+[ 1011.0s]       depth 2/10 on A: 55 states kept, 0s
+[ 1011.4s]       depth 3/10 on A: 305 states kept, 0s
+[ 1013.6s]       depth 4/10 on A: 2120 states kept, 3s
+[ 1030.9s]       depth 5/10 on A: 11013 states kept, 20s
+[ 1031.8s]   [36/47] pair 0,35 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1067.9s]       depth 1/10 on A: 8 states kept, 0s
+[ 1067.9s]       depth 2/10 on A: 55 states kept, 0s
+[ 1068.3s]       depth 3/10 on A: 305 states kept, 0s
+[ 1070.6s]       depth 4/10 on A: 2120 states kept, 3s
+[ 1087.8s]       depth 5/10 on A: 11013 states kept, 20s
+[ 1088.8s]   [37/47] pair 0,36 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1106.5s]       depth 1/10 on A: 8 states kept, 0s
+[ 1106.5s]       depth 2/10 on A: 55 states kept, 0s
+[ 1106.9s]       depth 3/10 on A: 305 states kept, 0s
+[ 1109.1s]       depth 4/10 on A: 2120 states kept, 3s
+[ 1126.1s]       depth 5/10 on A: 11013 states kept, 20s
+[ 1127.1s]   [38/47] pair 0,37 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1132.4s]       depth 1/10 on A: 8 states kept, 0s
+[ 1132.4s]       depth 2/10 on A: 55 states kept, 0s
+[ 1132.8s]       depth 3/10 on A: 305 states kept, 0s
+[ 1134.9s]       depth 4/10 on A: 2120 states kept, 3s
+[ 1152.0s]       depth 5/10 on A: 11013 states kept, 20s
+[ 1153.0s]   [39/47] pair 0,38 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1165.2s]       depth 1/10 on A: 6 states kept, 0s
+[ 1165.3s]       depth 2/10 on A: 42 states kept, 0s
+[ 1165.5s]       depth 3/10 on A: 260 states kept, 0s
+[ 1167.3s]       depth 4/10 on A: 1940 states kept, 2s
+[ 1183.2s]       depth 5/10 on A: 10704 states kept, 18s
+[ 1184.2s]   [40/47] pair 1,35 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1218.9s]       depth 1/10 on A: 6 states kept, 0s
+[ 1218.9s]       depth 2/10 on A: 42 states kept, 0s
+[ 1219.2s]       depth 3/10 on A: 260 states kept, 0s
+[ 1221.1s]       depth 4/10 on A: 1940 states kept, 2s
+[ 1236.6s]       depth 5/10 on A: 10704 states kept, 18s
+[ 1237.5s]   [41/47] pair 1,36 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1255.3s]       depth 1/10 on A: 6 states kept, 0s
+[ 1255.4s]       depth 2/10 on A: 42 states kept, 0s
+[ 1255.6s]       depth 3/10 on A: 260 states kept, 0s
+[ 1257.5s]       depth 4/10 on A: 1940 states kept, 2s
+[ 1272.9s]       depth 5/10 on A: 10704 states kept, 18s
+[ 1273.8s]   [42/47] pair 1,37 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1279.1s]       depth 1/10 on A: 6 states kept, 0s
+[ 1279.1s]       depth 2/10 on A: 42 states kept, 0s
+[ 1279.4s]       depth 3/10 on A: 260 states kept, 0s
+[ 1281.2s]       depth 4/10 on A: 1940 states kept, 2s
+[ 1296.4s]       depth 5/10 on A: 10704 states kept, 17s
+[ 1297.4s]   [43/47] pair 1,38 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1309.5s]       depth 1/10 on A: 5 states kept, 0s
+[ 1309.6s]       depth 2/10 on A: 40 states kept, 0s
+[ 1309.9s]       depth 3/10 on A: 245 states kept, 0s
+[ 1311.7s]       depth 4/10 on A: 1876 states kept, 2s
+[ 1326.9s]       depth 5/10 on A: 10345 states kept, 17s
+[ 1327.8s]   [44/47] pair 2,35 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1362.9s]       depth 1/10 on A: 5 states kept, 0s
+[ 1362.9s]       depth 2/10 on A: 40 states kept, 0s
+[ 1363.3s]       depth 3/10 on A: 245 states kept, 0s
+[ 1365.1s]       depth 4/10 on A: 1876 states kept, 2s
+[ 1380.4s]       depth 5/10 on A: 10345 states kept, 17s
+[ 1381.3s]   [45/47] pair 2,36 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1399.4s]       depth 1/10 on A: 5 states kept, 0s
+[ 1399.4s]       depth 2/10 on A: 40 states kept, 0s
+[ 1399.8s]       depth 3/10 on A: 245 states kept, 0s
+[ 1401.6s]       depth 4/10 on A: 1876 states kept, 2s
+[ 1416.8s]       depth 5/10 on A: 10345 states kept, 17s
+[ 1417.8s]   [46/47] pair 2,37 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1423.1s]       depth 1/10 on A: 5 states kept, 0s
+[ 1423.2s]       depth 2/10 on A: 40 states kept, 0s
+[ 1423.5s]       depth 3/10 on A: 245 states kept, 0s
+[ 1425.4s]       depth 4/10 on A: 1876 states kept, 2s
+[ 1440.7s]       depth 5/10 on A: 10345 states kept, 18s
+[ 1441.7s]   [47/47] pair 2,38 (delta 6): joined up to isomorphism, depth 6 on the smaller side, at most 4 on the larger
+[ 1441.7s]   E3e: pairs 47, joined 47, unjoined 0, unresolved 0, control (labelled) failed 47
+[ 1441.7s] done
