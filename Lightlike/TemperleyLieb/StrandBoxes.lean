@@ -75,4 +75,88 @@ lemma gRunFrom_boxW_inputs (n : ℕ) :
   refine GState.ext' (by simp [windowState]) (fun u => ?_) (by simp [windowState])
   simp only [windowState, Nat.zero_le, true_and, zero_add, Nat.sub_zero]
 
+/-- Runs only prepend edges: the new edges join makers of the state or the run's own generators. If all makers of
+the open strands are at least `n` and the generators are numbered from `j ≥ n`, all makers stay at least `n` and
+every new edge joins vertices at least `n`. -/
+theorem gRunFrom_ge {n j : ℕ} (hj : n ≤ j) : ∀ (A : List SGen) (st st' : GState),
+    (∀ u, u < st.len → n ≤ st.src u) → gRunFrom j A st = some st' →
+      (∀ u, u < st'.len → n ≤ st'.src u) ∧ ∃ E, st'.edges = E ++ st.edges ∧ ∀ e ∈ E, n ≤ e.1 ∧ n ≤ e.2
+  | [], st, st', h, hr => by
+    simp only [gRunFrom, Option.some.injEq] at hr
+    subst hr
+    exact ⟨h, [], by simp, by simp⟩
+  | g :: A, st, st', h, hr => by
+    simp only [gRunFrom, Option.bind_eq_some_iff] at hr
+    obtain ⟨st1, h1, h2⟩ := hr
+    obtain ⟨hs1, E1, hE1, hE1n⟩ := gRunFrom_ge hj A st st1 h h1
+    cases g with
+    | cup i =>
+      simp only [gStep] at h2
+      split_ifs at h2 with hi
+      simp only [Option.some.injEq] at h2
+      subst h2
+      refine ⟨fun u hu => ?_, E1, hE1, hE1n⟩
+      simp only at hu ⊢
+      split_ifs <;> first | exact hs1 _ (by omega) | omega
+    | cap p =>
+      simp only [gStep] at h2
+      split_ifs at h2 with hp
+      simp only [Option.some.injEq] at h2
+      subst h2
+      refine ⟨fun u hu => hs1 _ (by simp only at hu; unfold liftPos; split_ifs <;> omega),
+        (st1.src (p + 1), j + A.length) :: (j + A.length, st1.src p) :: E1, by simp [hE1], ?_⟩
+      intro e he
+      simp only [List.mem_cons] at he
+      rcases he with rfl | rfl | he
+      · exact ⟨hs1 _ hp, by omega⟩
+      · exact ⟨by omega, hs1 _ (by omega)⟩
+      · exact hE1n e he
+
+/-- The marked generators of a marked box, by their index from `0` in the order of application: the cups of the
+input zigzags, the box's word, and the caps of the output zigzags. -/
+def markedLoc (σ : BoxSpec) (b k : ℕ) : Prop :=
+  (k < 2 * σ.nIn b ∧ k % 2 = 0) ∨ (2 * σ.nIn b ≤ k ∧ k < 2 * σ.nIn b + (σ.word b).length) ∨
+    (2 * σ.nIn b + (σ.word b).length ≤ k ∧ k < 2 * σ.nIn b + (σ.word b).length + 2 * σ.nOut b ∧
+      (k - 2 * σ.nIn b - (σ.word b).length) % 2 = 1)
+
+instance (σ : BoxSpec) (b k : ℕ) : Decidable (markedLoc σ b k) := by unfold markedLoc; infer_instance
+
+/-- The edges added by a block of zigzags. -/
+lemma mem_marksEdges {st : GState} {s j : ℕ} {e : ℕ × ℕ} : ∀ {t}, e ∈ marksEdges st s j t →
+    ∃ u < t, e = (j + 2 * u, j + 2 * u + 1) ∨ e = (j + 2 * u + 1, st.src (s + u))
+  | 0, h => by simp [marksEdges] at h
+  | t + 1, h => by
+    simp only [marksEdges, List.mem_cons] at h
+    rcases h with rfl | rfl | h
+    · exact ⟨t, by omega, Or.inl rfl⟩
+    · exact ⟨t, by omega, Or.inr rfl⟩
+    · obtain ⟨u, hu, h⟩ := mem_marksEdges h
+      exact ⟨u, by omega, h⟩
+
+/-- **The box touches the outside only through unmarked vertices**: in the local run of a marked box, an edge with a
+placeholder end has its other end unmarked (it is the cap of an input zigzag). -/
+theorem boxW_edges_placeholder (σ : BoxSpec) (b : ℕ) (ls : GState)
+    (h : gRunFrom (σ.nIn b) (boxW σ b) (windowState (σ.nIn b)) = some ls) :
+    ∀ e ∈ ls.edges, (e.1 < σ.nIn b → σ.nIn b ≤ e.2 ∧ ¬ markedLoc σ b (e.2 - σ.nIn b)) ∧
+      (e.2 < σ.nIn b → σ.nIn b ≤ e.1 ∧ ¬ markedLoc σ b (e.1 - σ.nIn b)) := by
+  set n := σ.nIn b
+  have h' := h
+  unfold boxW at h'
+  rw [gRunFrom_append] at h'
+  rw [show σ.nIn b = n from rfl, gRunFrom_boxW_inputs, Option.bind_some, marksW_length] at h'
+  clear h
+  have h := h'
+  obtain ⟨_, E, hE, hEn⟩ := gRunFrom_ge (n := n) (j := n + 2 * n) (by omega) _ _ _
+    (fun u hu => by simp only at hu ⊢; rw [ite_pos' hu]; omega) h
+  intro e he
+  rw [hE, List.mem_append] at he
+  rcases he with he | he
+  · have := hEn e he; exact ⟨fun h => by omega, fun h => by omega⟩
+  · obtain ⟨u, hu, rfl | rfl⟩ := mem_marksEdges he
+    · exact ⟨fun h => by simp at h, fun h => by simp at h; omega⟩
+    · simp only [windowState]
+      refine ⟨fun h => by omega, fun _ => ⟨by omega, ?_⟩⟩
+      unfold markedLoc
+      omega
+
 end Lightlike.TemperleyLieb
