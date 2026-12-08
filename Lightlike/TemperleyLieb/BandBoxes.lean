@@ -2,6 +2,7 @@ import Mathlib
 import Lightlike.TemperleyLieb.BandMap
 import Lightlike.TemperleyLieb.StrandBoxes
 import Lightlike.TemperleyLieb.CrossingRotate
+import Lightlike.TemperleyLieb.BoxLinear
 
 /-!
 # Band generators as bends and boxes
@@ -66,5 +67,80 @@ lemma BGenB.op_box (a : kˣ) (ν : L → ℕ) (bs : List L) (g : BGenB L) (hg : 
     simp only [BGenB.op, BGenB.boxExp, BGenB.pos, ← bundleX_eq_eval, sh_bundleX_gen]
   | cup i ℓ => simp [BGenB.isBend] at hg
   | cap i => simp [BGenB.isBend] at hg
+
+/-- The word with boxes of a band word with colours `ν`: bends for band cups and caps, the box named `nm j` for the
+`j`-th generator (in the order of application) otherwise. -/
+def BWord.toBox (ν : L → ℕ) (nm : ℕ → ℕ) : BWord L → List BGen
+  | [] => []
+  | g :: w =>
+    let bs := (BWord.bands w).getD []
+    (if g.isBend then (g.bendW ν bs).map SGen.toBGen else [BGen.box (nm w.length) (strandsBelow ν bs g.pos)]) ++
+      BWord.toBox ν nm w
+
+/-- What the box named `nm j` holds: the expansion of the `j`-th generator on its bands. -/
+noncomputable def BWord.boxContent (a : kˣ) (ν : L → ℕ) (nm : ℕ → ℕ) : BWord L → ℕ → SPoly k
+  | [], _ => [(1, [])]
+  | g :: w, b => if !g.isBend && nm w.length = b then g.boxExp a ν ((BWord.bands w).getD [])
+      else BWord.boxContent a ν nm w b
+
+/-- A bend word translated to generators of a word with boxes, evaluated with any box contents. -/
+lemma boxOp_bends (q : kˣ) (T : ℕ → Module.End k (ModelSpace k)) (t : List SGen) (w : List BGen) :
+    boxOp q T (t.map SGen.toBGen ++ w) = sWordEval q t * boxOp q T w := by
+  induction t with
+  | nil => simp [sWordEval]
+  | cons g t ih =>
+    cases g <;> simp [SGen.toBGen, boxOp, ih, sWordEval, SGen.op, mul_assoc]
+
+/-- Bends contribute no boxes. -/
+lemma boxesW_bends (t : List SGen) (w : List BGen) : boxesW (t.map SGen.toBGen ++ w) = boxesW w := by
+  induction t with
+  | nil => rfl
+  | cons g t ih => cases g <;> simpa [SGen.toBGen, boxesW] using ih
+
+/-- The boxes of the translation are named by the generators of the word. -/
+lemma boxesW_toBox (ν : L → ℕ) (nm : ℕ → ℕ) : ∀ (w : BWord L) {b : ℕ}, b ∈ boxesW (BWord.toBox ν nm w) →
+    ∃ j, j < w.length ∧ nm j = b
+  | [], b, h => by simp [BWord.toBox, boxesW] at h
+  | g :: w, b, h => by
+    simp only [BWord.toBox] at h
+    split_ifs at h
+    · rw [boxesW_bends] at h
+      obtain ⟨j, hj, hb⟩ := boxesW_toBox ν nm w h
+      exact ⟨j, by simp; omega, hb⟩
+    · simp only [List.singleton_append, boxesW, List.mem_cons] at h
+      rcases h with rfl | h
+      · exact ⟨w.length, by simp, rfl⟩
+      · obtain ⟨j, hj, hb⟩ := boxesW_toBox ν nm w h
+        exact ⟨j, by simp; omega, hb⟩
+
+/-- **A band word is its word with boxes**, each box holding its expansion, when the box names are distinct and the
+word fits its bands. -/
+theorem BWord.eval_eq_boxOp (a : kˣ) (ν : L → ℕ) (nm : ℕ → ℕ) : ∀ (w : BWord L),
+    (∀ i j, i < w.length → j < w.length → nm i = nm j → i = j) → (BWord.bands w).isSome →
+      (BWord.eval a ν w : Module.End k (ModelSpace k)) =
+        boxOp (a ^ 2) (fun b => SPoly.eval (a ^ 2) (BWord.boxContent a ν nm w b)) (BWord.toBox ν nm w)
+  | [], _, _ => by simp [BWord.eval, BWord.toBox, boxOp]
+  | g :: w, hnm, hb => by
+    obtain ⟨bs, hbs⟩ : ∃ bs, BWord.bands w = some bs := by
+      simp only [BWord.bands, Option.isSome_iff_exists, Option.bind_eq_some_iff] at hb
+      obtain ⟨_, bs, hbs, _⟩ := hb; exact ⟨bs, hbs⟩
+    have hnm' : ∀ i j, i < w.length → j < w.length → nm i = nm j → i = j :=
+      fun i j hi hj h => hnm i j (by simp; omega) (by simp; omega) h
+    have ih := BWord.eval_eq_boxOp a ν nm w hnm' (by simp [hbs])
+    -- the contents of the boxes of `w` are unchanged by the new generator
+    have hcongr : boxOp (a ^ 2) (fun b => SPoly.eval (a ^ 2) (BWord.boxContent a ν nm (g :: w) b))
+        (BWord.toBox ν nm w) =
+          boxOp (a ^ 2) (fun b => SPoly.eval (a ^ 2) (BWord.boxContent a ν nm w b)) (BWord.toBox ν nm w) := by
+      refine boxOp_congr _ _ fun b hbw => ?_
+      obtain ⟨j, hj, rfl⟩ := boxesW_toBox ν nm w hbw
+      have hne : nm w.length ≠ nm j := fun h => by
+        have := hnm w.length j (by simp) (by simp; omega) h; omega
+      simp [BWord.boxContent, hne]
+    simp only [BWord.eval, hbs, Option.map_some, Option.getD_some, BWord.toBox, Option.getD_some]
+    split_ifs with hg
+    · rw [boxOp_bends, hcongr, ← ih, BGenB.op_bend a ν bs g hg]
+    · simp only [List.singleton_append, boxOp]
+      rw [hcongr, ← ih, BGenB.op_box a ν bs g (by simpa using hg)]
+      simp [BWord.boxContent, hg, hbs]
 
 end Lightlike.TemperleyLieb
