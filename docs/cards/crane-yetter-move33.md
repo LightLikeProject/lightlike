@@ -60,9 +60,23 @@ The pieces:
    drawings of one trivalent network (18 vertices, 27 edges) with different crossings. Route: the generated band words
    (`BWord`) of both sides, the per-word bridge `w.eval a ν = <the Lean word>`, and a chain of ten crossing moves (two
    Reidemeister II and eight slides of a band across a vertex, through the general crossing lemmas), each step positioned
-   by drawing independence (`closedVal_eq_of_mapIso`, notes `qu2-p3/drawing_independence_card.md`). Its hypothesis
-   `w.Admissible ν` (`qAdm` at every `V`/`W` of the band word) is discharged from `star33BeforeBdry r c`: the 18 vertices
-   of the word are the 18 boundary triads.
+   by drawing independence (`TemperleyLieb.closedVal_eq_of_mapIso`, planned by regge on `regge/optionI-p1`, card
+   `qu2-p3/drawing_independence_card.md`), in the form
+
+   ```lean
+   theorem closedVal_eq_of_mapIso {k} [Field k] {L} [Inhabited L] (a : kˣ) (ν : L → ℕ) (code : L → ℕ)
+       (hcode : Function.Injective code) {w₁ w₂ : BWord L} (h₁ : BWord.bands w₁ = some [])
+       (h₂ : BWord.bands w₂ = some []) (hadm₁ : BWord.Admissible ν w₁) (hadm₂ : BWord.Admissible ν w₂) (pi : List ℕ)
+       (hiso : isoCheck (BWord.map code w₁) (BWord.map code w₂) pi = true)
+       (hloops : BWord.freeLoops w₁ = BWord.freeLoops w₂) :
+       closedVal (BWord.eval a ν w₁) = closedVal (BWord.eval a ν w₂)
+   ```
+
+   It relates drawings with the same crossings (the crossings are vertices of the map), so the ten crossing steps are
+   applied between its uses, at band level. `BWord.Admissible ν w` (parity and triangle inequalities at every `V`
+   and `W`, no level bound) is implied by `qAdm r`, so `hadm₁`, `hadm₂` are discharged from `star33BeforeBdry r c` and
+   `star33BeforeBdry r (star33Mirror c)` (`star33BeforeBdry_mirror`): the 18 vertices of the word are the 18 boundary
+   triads. The certificates `pi` are found outside Lean and checked by `decide +kernel`.
 4. Assembly: 1, 2 and 3 give `star33_move`; the move on a complex by `craneYetter_move33_of_local`.
 
 ## 3. Risk
