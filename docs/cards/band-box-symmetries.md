@@ -111,6 +111,9 @@ projector turns fail for `n ≥ r` (`r = 5, 6`), and `V1`, `W1` fail at `(x, y, 
 `W2` hold there (their bent band has one strand). On every width where the hypothesis holds, all seven identities agree
 to `1.1e-15` at a generic `q` and at `r = 5, 6`, and controls (the sub-projector left unturned, the vertex legs
 exchanged, the pair left unturned) differ by at least 10% on at least five widths each.
+The numbers were a pre-check, not the proof: the extra widths for the controls of `V2` and `W2` (where the exchanged
+vertex is the same operator at `f = 0`) were added after the first run, so that control is recorded as post hoc; the
+Lean proofs do not depend on it.
 
 ## 4. Differences from the source
 
