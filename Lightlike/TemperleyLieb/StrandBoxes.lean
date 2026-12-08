@@ -209,4 +209,158 @@ lemma tagAt_cons_ge (σ : BoxSpec) (g : BGen) (w : List BGen) {j : ℕ} (hj : (s
 def localEdges (σ : BoxSpec) (b : ℕ) : List (ℕ × ℕ) :=
   ((gRunFrom (σ.nIn b) (boxW σ b) (windowState (σ.nIn b))).map GState.edges).getD []
 
+/-- The tag of a generator of a box piece. -/
+lemma pieceTags_box_getD (σ : BoxSpec) (b s k : ℕ) :
+    (pieceTags σ (.box b s)).getD k none =
+      if k < (boxW σ b).length ∧ markedLoc σ b k then some (b, k) else none := by
+  simp only [pieceTags]
+  by_cases hk : k < (boxW σ b).length
+  · rw [List.getD_eq_getElem _ _ (by simpa using hk)]
+    simp [hk]
+  · rw [List.getD_eq_default _ _ (by simpa using hk)]
+    simp [hk]
+
+/-- A marked local generator lies within the box's word. -/
+lemma markedLoc_lt (σ : BoxSpec) {b k : ℕ} (h : markedLoc σ b k) : k < (boxW σ b).length := by
+  simp only [boxW, List.length_append, marksW_length]
+  unfold markedLoc at h; omega
+
+/-- The box `b` occurs in the word. -/
+def BoxIn (b : ℕ) (w : List BGen) : Prop := ∃ s, BGen.box b s ∈ w
+
+/-- The local runs of the boxes succeed and end on their output strands. -/
+def BoxSpec.Valid (σ : BoxSpec) : Prop :=
+  ∀ b, ∃ ls, gRunFrom (σ.nIn b) (boxW σ b) (windowState (σ.nIn b)) = some ls ∧ ls.len = σ.nOut b
+
+/-- **The marked part of the strand graph of a word with boxes**: when the bends and boxes fit, the strand word
+runs; an edge between two tagged generators joins two marked generators of one box and is one of the box's local
+edges; and every local edge between marked generators of a box of the word is an edge of the graph. -/
+theorem substW_run (σ : BoxSpec) (hσ : σ.Valid) : ∀ (w : List BGen) (len : ℕ), fitsW σ w = some len →
+    ∃ st, gRun (substW σ w) = some st ∧ st.len = len ∧
+      (∀ a c, (a, c) ∈ st.edges → ∀ t1 t2, tagAt σ w a = some t1 → tagAt σ w c = some t2 →
+        t1.1 = t2.1 ∧ (σ.nIn t1.1 + t1.2, σ.nIn t1.1 + t2.2) ∈ localEdges σ t1.1) ∧
+      (∀ b x y, BoxIn b w → (x, y) ∈ localEdges σ b → σ.nIn b ≤ x → σ.nIn b ≤ y →
+        markedLoc σ b (x - σ.nIn b) → markedLoc σ b (y - σ.nIn b) →
+          ∃ a c, (a, c) ∈ st.edges ∧ tagAt σ w a = some (b, x - σ.nIn b) ∧ tagAt σ w c = some (b, y - σ.nIn b))
+  | [], len, h => by
+    simp only [fitsW, Option.some.injEq] at h
+    subst h
+    refine ⟨⟨0, fun _ => 0, []⟩, rfl, rfl, fun a c he => by simp at he, fun b x y hb => ?_⟩
+    obtain ⟨s, hs⟩ := hb; simp at hs
+  | g :: w, len, h => by
+    simp only [fitsW, Option.bind_eq_some_iff] at h
+    obtain ⟨len0, h0, hg⟩ := h
+    obtain ⟨st0, hst0, hlen0, hI1, hI2⟩ := substW_run σ hσ w len0 h0
+    set L := (substW σ w).length with hL
+    obtain ⟨_, _, _, _, _, hsrc, hedge, _, _⟩ := gRun_inv (substW σ w) L le_rfl st0 hst0
+    have hrun : gRun (substW σ (g :: w)) = gRunFrom L (piece σ g) st0 := by
+      rw [substW, gRun_append, hst0, Option.bind_some]
+    -- old edges keep their tags
+    have old1 : ∀ a c, (a, c) ∈ st0.edges → ∀ t1 t2, tagAt σ (g :: w) a = some t1 →
+        tagAt σ (g :: w) c = some t2 → t1.1 = t2.1 ∧ (σ.nIn t1.1 + t1.2, σ.nIn t1.1 + t2.2) ∈ localEdges σ t1.1 := by
+      intro a c he t1 t2 h1 h2
+      have hb := hedge _ he
+      rw [tagAt_cons_lt σ g w hb.1] at h1
+      rw [tagAt_cons_lt σ g w hb.2] at h2
+      exact hI1 a c he t1 t2 h1 h2
+    have old2 : ∀ b x y, BoxIn b w → (x, y) ∈ localEdges σ b → σ.nIn b ≤ x → σ.nIn b ≤ y →
+        markedLoc σ b (x - σ.nIn b) → markedLoc σ b (y - σ.nIn b) →
+          ∃ a c, (a, c) ∈ st0.edges ∧ tagAt σ (g :: w) a = some (b, x - σ.nIn b) ∧
+            tagAt σ (g :: w) c = some (b, y - σ.nIn b) := by
+      intro b x y hb hxy hx hy mx my
+      obtain ⟨a, c, he, ha, hc⟩ := hI2 b x y hb hxy hx hy mx my
+      have hb' := hedge _ he
+      exact ⟨a, c, he, by rw [tagAt_cons_lt σ g w hb'.1]; exact ha, by rw [tagAt_cons_lt σ g w hb'.2]; exact hc⟩
+    have boxIn_cons : ∀ b, BoxIn b (g :: w) → (∃ s, g = .box b s) ∨ BoxIn b w := by
+      rintro b ⟨s, hs⟩
+      rcases List.mem_cons.1 hs with hs | hs
+      · exact Or.inl ⟨s, hs.symm⟩
+      · exact Or.inr ⟨s, hs⟩
+    cases g with
+    | cup i =>
+      simp only at hg
+      split_ifs at hg with hi
+      simp only [Option.some.injEq] at hg
+      subst hg
+      have hr : gRun (substW σ (.cup i :: w)) = gStep L (.cup i) st0 := by rw [hrun]; simp [piece, gRunFrom]
+      rw [gStep, ite_pos' (show i ≤ st0.len by omega)] at hr
+      refine ⟨_, hr, by simp only; omega, ?_, ?_⟩
+      · intro a c he; exact old1 a c he
+      · intro b x y hb
+        rcases boxIn_cons b hb with ⟨s, hs⟩ | hb
+        · cases hs
+        · exact old2 b x y hb
+    | cap p =>
+      simp only at hg
+      split_ifs at hg with hp
+      simp only [Option.some.injEq] at hg
+      subst hg
+      have hr : gRun (substW σ (.cap p :: w)) = gStep L (.cap p) st0 := by rw [hrun]; simp [piece, gRunFrom]
+      rw [gStep, ite_pos' (show p + 1 < st0.len by omega)] at hr
+      refine ⟨_, hr, by simp only; omega, ?_, ?_⟩
+      · intro a c he t1 t2 h1 h2
+        simp only [List.mem_cons, Prod.mk.injEq] at he
+        have hLt : tagAt σ (.cap p :: w) L = none := by
+          rw [tagAt_cons_ge σ _ w le_rfl, Nat.sub_self]; rfl
+        rcases he with ⟨_, rfl⟩ | ⟨rfl, _⟩ | he
+        · simp [hLt] at h2
+        · simp [hLt] at h1
+        · exact old1 a c he t1 t2 h1 h2
+      · intro b x y hb
+        rcases boxIn_cons b hb with ⟨s, hs⟩ | hb
+        · cases hs
+        · intro hxy hx hy mx my
+          obtain ⟨a, c, he, ha, hc⟩ := old2 b x y hb hxy hx hy mx my
+          exact ⟨a, c, by simp [he], ha, hc⟩
+    | box b s =>
+      simp only at hg
+      split_ifs at hg with hfit
+      simp only [Option.some.injEq] at hg
+      subst hg
+      obtain ⟨ls, hls, hlsl⟩ := hσ b
+      have hloc : localEdges σ b = ls.edges := by simp [localEdges, hls]
+      have hglob := gRunFrom_shift st0 s (σ.nIn b) L (by omega) (boxW σ b) ls hls
+      refine ⟨_, by rw [hrun]; exact hglob, by simp [embedState, hlen0, hlsl], ?_, ?_⟩
+      · intro a c he t1 t2 h1 h2
+        simp only [embedState, List.mem_append, List.mem_map] at he
+        rcases he with ⟨⟨x, y⟩, hxy, he⟩ | he
+        · simp only [Prod.mk.injEq] at he
+          obtain ⟨rfl, rfl⟩ := he
+          have hpl := boxW_edges_placeholder σ b ls hls (x, y) hxy
+          have tagNew : ∀ z, σ.nIn b ≤ z → tagAt σ (.box b s :: w) (relabel st0 s (σ.nIn b) L z) =
+              if z - σ.nIn b < (boxW σ b).length ∧ markedLoc σ b (z - σ.nIn b) then some (b, z - σ.nIn b)
+                else none := by
+            intro z hz
+            simp only [relabel, ite_neg' (show ¬ z < σ.nIn b by omega)]
+            rw [tagAt_cons_ge σ _ w (by omega), pieceTags_box_getD, show L + (z - σ.nIn b) - L = z - σ.nIn b by omega]
+          by_cases hx : x < σ.nIn b
+          · obtain ⟨hy, my⟩ := hpl.1 hx
+            rw [tagNew y hy] at h2; simp [my] at h2
+          by_cases hy : y < σ.nIn b
+          · obtain ⟨hx', mx⟩ := hpl.2 hy
+            rw [tagNew x hx'] at h1; simp [mx] at h1
+          push Not at hx hy
+          rw [tagNew x hx] at h1
+          rw [tagNew y hy] at h2
+          split_ifs at h1 h2 with c1 c2 <;> simp only [Option.some.injEq, reduceCtorEq] at h1 h2
+          subst h1; subst h2
+          refine ⟨rfl, ?_⟩
+          simp only
+          rw [hloc, show σ.nIn b + (x - σ.nIn b) = x by omega, show σ.nIn b + (y - σ.nIn b) = y by omega]
+          exact hxy
+        · exact old1 a c he t1 t2 h1 h2
+      · intro b' x y hb hxy hx hy mx my
+        rcases boxIn_cons b' hb with ⟨s', hs⟩ | hb
+        · cases hs
+          refine ⟨L + (x - σ.nIn b), L + (y - σ.nIn b), ?_, ?_, ?_⟩
+          · simp only [embedState, List.mem_append, List.mem_map]
+            refine Or.inl ⟨(x, y), by rw [← hloc]; exact hxy, ?_⟩
+            simp [relabel, show ¬ x < σ.nIn b by omega, show ¬ y < σ.nIn b by omega]
+          · rw [tagAt_cons_ge σ _ w (by omega), pieceTags_box_getD, show L + (x - σ.nIn b) - L = x - σ.nIn b by omega,
+              ite_pos' ⟨markedLoc_lt σ mx, mx⟩]
+          · rw [tagAt_cons_ge σ _ w (by omega), pieceTags_box_getD, show L + (y - σ.nIn b) - L = y - σ.nIn b by omega,
+              ite_pos' ⟨markedLoc_lt σ my, my⟩]
+        · obtain ⟨a, c, he, ha, hc⟩ := old2 b' x y hb hxy hx hy mx my
+          exact ⟨a, c, by simp [embedState, he], ha, hc⟩
+
 end Lightlike.TemperleyLieb
