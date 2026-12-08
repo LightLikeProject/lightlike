@@ -1,5 +1,6 @@
 import Mathlib
 import Lightlike.TemperleyLieb.StrandMarks
+import Lightlike.TemperleyLieb.MarkedComponents
 
 /-!
 # Strand words with boxes
@@ -469,5 +470,115 @@ lemma tagAt_inj (σ : BoxSpec) : ∀ (w : List BGen), (boxesW w).Nodup → ∀ {
     · obtain ⟨_, _, _, _, e1⟩ := hnew j (by omega) h
       obtain ⟨_, _, _, _, e2⟩ := hnew j' (by omega) h'
       omega
+
+/-- The marked generators of a word with boxes, as vertices of its strand graph. -/
+def MarkedV (σ : BoxSpec) (w : List BGen) (x : Fin (substW σ w).length) : Prop := (tagAt σ w x.1).isSome
+
+/-- The tags of the boxes of a word: one per marked generator of each box. -/
+def BoxTags (σ : BoxSpec) (w : List BGen) : Type := {t : ℕ × ℕ // t.1 ∈ boxesW w ∧ markedLoc σ t.1 t.2}
+
+/-- The tag of a marked vertex. -/
+def markedTag (σ : BoxSpec) (w : List BGen) (x : {x // MarkedV σ w x}) : BoxTags σ w :=
+  ⟨(tagAt σ w x.1.1).get x.2, (tagAt_some σ w (Option.some_get x.2).symm).1,
+    (tagAt_some σ w (Option.some_get x.2).symm).2.1⟩
+
+/-- Marked vertices correspond to the tags of the boxes. -/
+lemma markedTag_bijective (σ : BoxSpec) (w : List BGen) (hnd : (boxesW w).Nodup) :
+    Function.Bijective (markedTag σ w) := by
+  constructor
+  · intro x y hxy
+    have hx := (Option.some_get x.2).symm
+    have hy := (Option.some_get y.2).symm
+    have : (tagAt σ w x.1.1).get x.2 = (tagAt σ w y.1.1).get y.2 := congrArg Subtype.val hxy
+    rw [this] at hx
+    exact Subtype.ext (Fin.ext (tagAt_inj σ w hnd hx hy))
+  · rintro ⟨t, ht1, ht2⟩
+    obtain ⟨j, hj, htj⟩ := tagAt_exists σ w ht1 ht2
+    exact ⟨⟨⟨j, hj⟩, by simp [MarkedV, htj]⟩, Subtype.ext (by simp [markedTag, htj])⟩
+
+/-- The marked edges of the strand graph, read on tags: two generators of one box joined by a local edge. -/
+def LocalLink (σ : BoxSpec) (t1 t2 : ℕ × ℕ) : Prop :=
+  t1.1 = t2.1 ∧ (σ.nIn t1.1 + t1.2, σ.nIn t1.1 + t2.2) ∈ localEdges σ t1.1
+
+/-- **The marked edges of a word with boxes are the local links of their tags.** -/
+lemma markedEdge_iff_localLink (σ : BoxSpec) (hσ : σ.Valid) {w : List BGen} (hnd : (boxesW w).Nodup)
+    {st : GState} (hfit : fitsW σ w = some 0) (hst : gRun (substW σ w) = some st)
+    (u v : {x // MarkedV σ w x}) :
+    markedEdge (edgeRel _ st.edges) (MarkedV σ w) u.1 v.1 ↔
+      LocalLink σ (markedTag σ w u).1 (markedTag σ w v).1 := by
+  obtain ⟨st', hst', _, hI1, hI2⟩ := substW_run σ hσ w 0 hfit
+  rw [hst, Option.some.injEq] at hst'
+  subst hst'
+  have hu := (Option.some_get u.2).symm
+  have hv := (Option.some_get v.2).symm
+  constructor
+  · rintro ⟨he, _, _⟩
+    exact hI1 _ _ he _ _ hu hv
+  · intro hL
+    change LocalLink σ ((tagAt σ w u.1.1).get u.2) ((tagAt σ w v.1.1).get v.2) at hL
+    generalize ht1 : (tagAt σ w u.1.1).get u.2 = t1 at hL hu
+    generalize ht2 : (tagAt σ w v.1.1).get v.2 = t2 at hL hv
+    obtain ⟨hb, hl⟩ := hL
+    have hbu := tagAt_some σ w hu
+    have hbv := tagAt_some σ w hv
+    obtain ⟨a, c, he, ha, hc⟩ := hI2 t1.1 (σ.nIn t1.1 + t1.2) (σ.nIn t1.1 + t2.2)
+      ((boxIn_iff _ w).2 hbu.1) hl (by omega) (by omega)
+      (by rw [Nat.add_sub_cancel_left]; exact hbu.2.1)
+      (by rw [Nat.add_sub_cancel_left, hb]; exact hbv.2.1)
+    rw [Nat.add_sub_cancel_left] at ha hc
+    have e1 : a = u.1.1 := tagAt_inj σ w hnd ha hu
+    have e2 : c = v.1.1 := tagAt_inj σ w hnd (by rw [hc, hb]) hv
+    subst e1; subst e2
+    exact ⟨he, u.2, v.2⟩
+
+/-- **Drawing independence through the wiring**: two closed words with the same boxes, each once, whose marked
+vertices have the same connectivity through the bends (`ho`) and which have the same number of components
+without marked vertices (`hu`), have the same closed value. -/
+theorem closedVal_substW_eq {k : Type*} [Field k] (q : kˣ) (σ : BoxSpec) (hσ : σ.Valid) {w₁ w₂ : List BGen}
+    (h₁ : fitsW σ w₁ = some 0) (h₂ : fitsW σ w₂ = some 0) (hnd₁ : (boxesW w₁).Nodup) (hnd₂ : (boxesW w₂).Nodup)
+    (hbox : ∀ b, b ∈ boxesW w₁ ↔ b ∈ boxesW w₂) {st₁ st₂ : GState}
+    (hst₁ : gRun (substW σ w₁) = some st₁) (hst₂ : gRun (substW σ w₂) = some st₂)
+    (ho : ∀ (u₁ v₁ : Fin (substW σ w₁).length) (u₂ v₂ : Fin (substW σ w₂).length),
+      MarkedV σ w₁ u₁ → MarkedV σ w₁ v₁ → tagAt σ w₁ u₁ = tagAt σ w₂ u₂ → tagAt σ w₁ v₁ = tagAt σ w₂ v₂ →
+        (Relation.EqvGen (outerEdge (edgeRel _ st₁.edges) (MarkedV σ w₁)) u₁ v₁ ↔
+          Relation.EqvGen (outerEdge (edgeRel _ st₂.edges) (MarkedV σ w₂)) u₂ v₂))
+    (hu : Nat.card {c : Quot (edgeRel _ st₁.edges) // ∀ x, MarkedV σ w₁ x → Quot.mk _ x ≠ c} =
+      Nat.card {c : Quot (edgeRel _ st₂.edges) // ∀ x, MarkedV σ w₂ x → Quot.mk _ x ≠ c}) :
+    closedVal (sWordEval q (substW σ w₁) : Module.End k (ModelSpace k)) =
+      closedVal (sWordEval q (substW σ w₂)) := by
+  obtain ⟨s₁, hs₁, hl₁, _, _⟩ := substW_run σ hσ w₁ 0 h₁
+  obtain ⟨s₂, hs₂, hl₂, _, _⟩ := substW_run σ hσ w₂ 0 h₂
+  rw [hst₁, Option.some.injEq] at hs₁
+  rw [hst₂, Option.some.injEq] at hs₂
+  subst hs₁; subst hs₂
+  rw [closedVal_sWordEval_eq_pow_ncomp q hst₁ hl₁, closedVal_sWordEval_eq_pow_ncomp q hst₂ hl₂]
+  congr 1
+  let T₂₁ : BoxTags σ w₂ ≃ BoxTags σ w₁ := Equiv.subtypeEquivRight fun t => by rw [hbox]
+  let φ : {x // MarkedV σ w₁ x} ≃ {y // MarkedV σ w₂ y} :=
+    (Equiv.ofBijective _ (markedTag_bijective σ w₁ hnd₁)).trans
+      ((Equiv.ofBijective _ (markedTag_bijective σ w₂ hnd₂)).trans T₂₁).symm
+  have hφ : ∀ x, (markedTag σ w₂ (φ x)).1 = (markedTag σ w₁ x).1 := by
+    intro x
+    have := ((Equiv.ofBijective _ (markedTag_bijective σ w₂ hnd₂)).trans T₂₁).apply_symm_apply
+      (markedTag σ w₁ x)
+    exact congrArg Subtype.val this
+  have htag : ∀ x, tagAt σ w₂ (φ x).1.1 = tagAt σ w₁ x.1.1 := by
+    intro x
+    rw [← Option.some_get (φ x).2, ← Option.some_get x.2]
+    exact congrArg some (hφ x)
+  refine natCard_quot_eq_of_marked φ (fun u v => ?_) (fun u v => ?_) hu
+  · rw [markedEdge_iff_localLink σ hσ hnd₁ h₁ hst₁, markedEdge_iff_localLink σ hσ hnd₂ h₂ hst₂, hφ, hφ]
+  · exact ho u.1 v.1 (φ u).1 (φ v).1 u.2 v.2 (htag u).symm (htag v).symm
+
+/-- Non-vacuity: a box that caps two strands. -/
+def capBox : BoxSpec := ⟨fun _ => 2, fun _ => 0, fun _ => [.cap 0]⟩
+
+/-- A cup closed by the box, drawn without and with an extra zigzag bend on its right strand: both fit, close, and
+give one loop; a control with a different wiring (the box closes an inner cup, a bend cap the outer one) gives
+two. -/
+example : fitsW capBox [.box 0 0, .cup 0] = some 0 ∧ fitsW capBox [.box 0 0, .cap 1, .cup 2, .cup 0] = some 0 ∧
+    sRun (substW capBox [.box 0 0, .cup 0]) = some (1, []) ∧
+    sRun (substW capBox [.box 0 0, .cap 1, .cup 2, .cup 0]) = some (1, []) ∧
+    sRun (substW capBox [.cap 0, .box 0 1, .cup 1, .cup 0]) = some (2, []) := by decide
 
 end Lightlike.TemperleyLieb
