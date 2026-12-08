@@ -159,4 +159,54 @@ theorem boxW_edges_placeholder (σ : BoxSpec) (b : ℕ) (ls : GState)
       unfold markedLoc
       omega
 
+/-- The number of open strands after a word with boxes, checking that each bend and each box fits; `none` when one
+does not. -/
+def fitsW (σ : BoxSpec) : List BGen → Option ℕ
+  | [] => some 0
+  | g :: w => (fitsW σ w).bind fun len => match g with
+    | .cup i => if i ≤ len then some (len + 2) else none
+    | .cap p => if p + 1 < len then some (len - 2) else none
+    | .box b s => if s + σ.nIn b ≤ len then some (len - σ.nIn b + σ.nOut b) else none
+
+/-- The tags of the generators of one piece, in the order of application: `some (b, k)` for the `k`-th generator of
+the box `b` when it is marked, `none` otherwise. -/
+def pieceTags (σ : BoxSpec) : BGen → List (Option (ℕ × ℕ))
+  | .cup _ => [none]
+  | .cap _ => [none]
+  | .box b _ => (List.range (boxW σ b).length).map fun k => if markedLoc σ b k then some (b, k) else none
+
+/-- The tags of the generators of the strand word of a word with boxes, in the order of application. -/
+def tagsW (σ : BoxSpec) : List BGen → List (Option (ℕ × ℕ))
+  | [] => []
+  | g :: w => tagsW σ w ++ pieceTags σ g
+
+/-- The tag of the generator numbered `j`. -/
+def tagAt (σ : BoxSpec) (w : List BGen) (j : ℕ) : Option (ℕ × ℕ) := (tagsW σ w).getD j none
+
+/-- A piece has as many tags as generators. -/
+lemma pieceTags_length (σ : BoxSpec) (g : BGen) : (pieceTags σ g).length = (piece σ g).length := by
+  cases g <;> simp [pieceTags, piece]
+
+/-- A word has as many tags as generators. -/
+lemma tagsW_length (σ : BoxSpec) : ∀ w, (tagsW σ w).length = (substW σ w).length
+  | [] => rfl
+  | g :: w => by rw [tagsW, substW, List.length_append, List.length_append, tagsW_length σ w, pieceTags_length,
+      Nat.add_comm]
+
+/-- Tags of the earlier generators are unchanged by a new piece. -/
+lemma tagAt_cons_lt (σ : BoxSpec) (g : BGen) (w : List BGen) {j : ℕ} (hj : j < (substW σ w).length) :
+    tagAt σ (g :: w) j = tagAt σ w j := by
+  simp only [tagAt, tagsW]
+  rw [List.getD_append _ _ _ _ (by rw [tagsW_length]; exact hj)]
+
+/-- Tags of the new piece. -/
+lemma tagAt_cons_ge (σ : BoxSpec) (g : BGen) (w : List BGen) {j : ℕ} (hj : (substW σ w).length ≤ j) :
+    tagAt σ (g :: w) j = (pieceTags σ g).getD (j - (substW σ w).length) none := by
+  simp only [tagAt, tagsW]
+  rw [List.getD_append_right _ _ _ _ (by rw [tagsW_length]; exact hj), tagsW_length]
+
+/-- The local edges of a box: the edges of its local run (empty when the run fails). -/
+def localEdges (σ : BoxSpec) (b : ℕ) : List (ℕ × ℕ) :=
+  ((gRunFrom (σ.nIn b) (boxW σ b) (windowState (σ.nIn b))).map GState.edges).getD []
+
 end Lightlike.TemperleyLieb
