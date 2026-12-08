@@ -10,7 +10,7 @@
 # Per milestone (the key is its ID in milestones.md):
 #   issue:    the number of its GitHub issue. Written once by scripts/sync_github.py when it opens
 #             the issue, so a second run never opens a second one. Never edited by hand.
-#   ranking:  v1.0 only: its place in the order in which the streams take milestones (1 = first),
+#   ranking:  v1.0, and QU6 of v2.0 (worked before v1.0 closes): its place in the order in which the streams take milestones (1 = first),
 #             kept by the maintainers (milestones that unblock others come first).
 #   items:    v1.0 and v2.0 only: the checklist, built from the done-when and the trust checks. Each item:
 #     id:              unique within the milestone (m = main theorem, p = piece, t = trust check,
@@ -35,7 +35,7 @@ v1.0:
   sizes: [S, M, L]
   count: 55
   # Milestones in these areas and sizes that are scheduled after v1.0, not part of it (owner, 27 Nov 2026).
-  later: [GE16]
+  later: [GE16, QU6]
 
 # v2.0 (owner decision, 2 Dec 2026): the Tier 2 foundations, worked when v1.0 closes: the S, M and L
 # milestones of the six areas that v1.0 does not feed (CFT; QFT and RG; gauge and constrained
@@ -45,11 +45,13 @@ v1.0:
 v2.0:
   areas: [cft, qft-rg, gauge-constrained, random-geometry, dynamics, twistors]
   sizes: [S, M, L]
-  count: 25
+  count: 26
   # In these areas and sizes but not in v2.0: Hodges' formula is not a twistor foundation.
   later: [TW5]
+  # Outside the six areas, in v2.0 all the same: the string-diagram engine (quantum-groups), worked now.
+  include: [QU6]
   milestones: [CF1, CF2, CF3, CF4, CF5, FT1, FT2, FT3, FT4, FT5, FT6, GC1, GC2, GC3, GC4, GC5,
-               RN1, RN2, RN3, RN4, DS1, DS2, TW1, TW2, TW4]
+               RN1, RN2, RN3, RN4, DS1, DS2, TW1, TW2, TW4, QU6]
 
 milestones:
   GE1:
@@ -1469,6 +1471,61 @@ milestones:
         kind: review
         text: "The scope of the milestone (the six bullets of ‘what is proven’ in docs/tasks/milestones.md, QU5) is covered by m1 and p1 to p6, and nothing in them claims triangulation independence"
         review_evidence: "Compared the QU5 text of docs/tasks/milestones.md ('what is proven' and 'what it does not give') with the items. Proven clauses: the 1-4 move (p1: weight_move14, amplitude_move14); invariance along chains of 2-3, 3-2, 1-4, 4-1 moves, also with a maximal tree (m1: amplitudeGF_eqvGen, amplitudeGF_eqvGen_tree, catalogued as LL-0027); recognition of the 3-2 and 4-1 moves on any complex (p2: IsMove32, amplitudeGF_move32, amplitudeGF_move41); tree exchanges leave the amplitude unchanged for every cutoff (p3: amplitudeGF_exchange, amplitudeGF_eqvGen_exchange, LL-0028); closed combinatorial 3-manifolds preserved by the moves (p4: isCombManifold_move23_iff, isCombManifold_move14_iff, isCombManifold_iff_of_eqvGen); combinatorial 2-spheres are connected closed pseudo-surfaces of Euler characteristic 2 and exactly the intrinsic spheres (p5: IsSphere2.invariants, isSphere2_iff_isSurfaceSphere); the partial answers (p6: amplitudeGF_of_forcesAll, amplitudeGF_S3_star, amplitudeGF_tree_dependent, not_eqvGen_exchange_T1_T2). Every clause of the milestone text has an item. None of the item texts, docstrings or catalogue notes claims triangulation independence: LL-0027 states that independence of the gauge tree in general and removal of the cutoff are not proven, and the entry for the tree-dependence counterexample says the ring of three tetrahedra is not a manifold, outside the assumptions of Freidel-Louapre tree independence, which is stated for triangulated 3-manifolds. Nothing is missing and nothing is overclaimed; no difference to report."
+      - id: c1
+        kind: catalogue
+        text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
+        decls: []
+  QU6:
+    ranking: 56
+    items:
+      - id: m1
+        kind: main
+        text: "The free ribbon category on labelled strands and coupons evaluates into the Temperley–Lieb model, well defined on the quotient, with drawing independence of planar networks and sound certificate replay (docs/cards/string-diagram-engine.md, (a))"
+        decls: []
+        hint: "Items p1 to p6 together; statement card docs/cards/string-diagram-engine.md."
+      - id: p1
+        kind: piece
+        text: "Engine words of slices, their typing, and FreeRibbon as their quotient by the planar rules, with Mathlib's Category and MonoidalCategory instances and an ExactPairing [ℓ] [ℓ] for every label"
+        decls: []
+        hint: "Size 0.8–1.5 parts (estimate)."
+      - id: p2
+        kind: piece
+        text: "The evaluation into the Temperley–Lieb model respects identities, composition and tensor products, and every planar rule (swap, zig, zag, loop, jwAbs, bendV, bendW, rotJw) is sound (eval_congr)"
+        decls: []
+        hint: "Size 0.6–1.2 parts (estimate)."
+      - id: p3
+        kind: piece
+        text: "Two closed crossing-free words with isomorphic labelled maps have the same closed value (closedVal_eval_eq_of_mapIso), with the kernel checker of map isomorphisms"
+        decls: []
+        hint: "Size 2.95–5.85 parts (estimate); off the critical path if certificates cover every planar gap."
+      - id: p4
+        kind: piece
+        text: "The braided layer: BraidedCategory, the twist with twist_tensor, and soundness of R2, R3, natV, natW, natJw, natCup, natCap, legBraid and curl"
+        decls: []
+        hint: "Size 1.0–2.0 parts (estimate); new on the way: bundle R3, the W vertex crossed from the left, the strand curl."
+      - id: p5
+        kind: piece
+        text: "Certificate replay: replay and replay_sound, by structural recursion so that the kernel reduces it"
+        decls: []
+        hint: "Size 0.8–1.5 parts (estimate)."
+      - id: p6
+        kind: piece
+        text: "Bridges: the Gen words and the glued 15j words are engine terms (eval_eq_evalWordQ, closedVal_word_eq_eval), and the crossing generator evaluates to bundleX"
+        decls: []
+        hint: "Size 0.4–0.8 parts (estimate)."
+      - id: t1
+        kind: trust
+        text: "A certificate found outside Lean for the two drawings of JB(c) = JB(mirror c), at least 50 slices, replays in the kernel"
+        decls: []
+        hint: "Size with t2, t3: 0.2–0.4 parts (estimate)."
+      - id: t2
+        kind: trust
+        text: "The same certificate with one crossing sense flipped is rejected by replay, and the flipped identity is false at r = 4 on a discriminating colouring"
+        decls: []
+      - id: t3
+        kind: trust
+        text: "The evaluation of the loop and of the Hopf link agrees with closedVal_trace_jw and the Hopf-link values on main"
+        decls: []
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
