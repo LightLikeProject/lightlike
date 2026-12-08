@@ -1744,3 +1744,17 @@ reason, and what would have to change to reopen them.
   - Limit: the move search is greedy with one step of lookahead; a block interchange is counted as one move; the hypotheses of the Lean lemmas were checked numerically, not symbolically.
   - Where the before gate `star33JoinAdm r c` holds and the gate at the mirror colouring does not, the joined word is `0` (40 of 40 colourings at r = 4, 6 of 6 at r = 5) by a cancellation of 2 or 3 nonzero terms of the sum over the inner colours; the cancellation is not the orthogonality of any single inner face, and its mechanism is not identified.
 - **Reopening:** a normal form for the closed value of a planar Temperley–Lieb word (any two drawings of one planar map have the same closed value), or a lemma that the closed value of a network does not depend on its drawing; or a route to the mirror symmetry by 6j/15j algebra that does not pass through isotopy.
+
+### A rewrite certificate for the mirror symmetry of the 3-3 joined word in a free ribbon category
+
+- **Area:** TuraevViro
+- **Does:** Dead end. The approach: write the Lean word of `star33JoinBefore r c` and the word at the mirror colouring (`star33Mirror`, `F ↦ 5 - F`) as words of the free ribbon category (labelled strands, cups and caps, coupons for the projectors and the vertices `V`, `W`, crossings `X±`, twists) and find a certificate, a list of rule instances (snakes, naturality of cups, caps and coupons, slice swaps, Reidemeister II and III, naturality of crossings over coupons, twists), of length at most `N = 150` that turns one word into the other; the certificate would then be checked in Lean by a rewriting engine.
+- **Files:** `TuraevViro/Star33BeforeJoinSum.lean`, `TuraevViro/Star33AfterMirror.lean`
+- **Key declarations:** `TV.star33JoinBefore`, `TV.star33Mirror`
+- **Used in:** not applicable (numerical probes only)
+- **Notes:**
+  - No certificate of length at most 150 was found. A lower bound with the slice swap of two slices as one instance: at least 125 instances (75 swaps, the Kendall distance of the heights of the 18 vertices; 24 to 30 bends; 18 instances on projectors, whose 9 labels differ between the two words; 4 crossing moves). The unbounded face is a different face in the two words (the face `25` and the face `03`, at dual distance 2); no planar rule changes it, and the braided move that does is estimated at about 32 more instances. If a block interchange of disjoint pieces counts as one instance, the bound is 53 and a certificate of length at most 150 is not excluded; it was not found.
+  - The two end words agree with each other (relative 2.6e-13) and with the Lean words (2.7e-13) at r = 4 (20 colourings) and r = 5 (9); at r = 6 every word is wider than the cap of 30 strands.
+  - Control fault: the control that exchanges the vertices `0` and `1` is a symmetry of the star around `012` (all three 4-simplices contain `012`) and gives the same value everywhere (relative 1.4e-14), so it controls nothing.
+  - What it does not refute: a comparison of the two networks as maps on the sphere up to isomorphism, in which neither the number of moves nor the choice of the unbounded face enters.
+- **Reopening:** a rule set in which a block interchange of disjoint pieces and a move of the unbounded face (a sphere move) are single instances, with a search that finds a certificate under the bound; or a proof that closed values of planar maps depend only on the map up to isomorphism.
