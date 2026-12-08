@@ -2929,6 +2929,7 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
+import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
 import Lightlike.TemperleyLieb.VertexBendCup
