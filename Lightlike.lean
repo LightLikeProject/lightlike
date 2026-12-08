@@ -2634,6 +2634,7 @@ import Lightlike.TuraevViro.CraneYetterStarSum
 import Lightlike.TuraevViro.CraneYetterLinkTree
 import Lightlike.TuraevViro.CraneYetterEdgeStarTree
 import Lightlike.TuraevViro.CraneYetterCrossRemove
+import Lightlike.TuraevViro.BundleXWopInv
 import Lightlike.TuraevViro.CraneYetterReRoot
 import Lightlike.TuraevViro.CraneYetterNet15jQ
 import Lightlike.TuraevViro.CraneYetterNet15jR
