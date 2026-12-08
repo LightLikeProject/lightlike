@@ -2,6 +2,7 @@ import Mathlib
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.MirrorTree
 import Lightlike.TemperleyLieb.ReflectionQ
+import Lightlike.TuraevViro.FusionRootGlue
 
 /-!
 # A band word seen from behind
@@ -29,6 +30,11 @@ behind are the same operator (`BWord.eval_behind`) and have the same closed valu
 Use beyond the present networks: any two drawings of one network whose vertex rotations are mirror images (one is
 the other seen from behind) have the same value, so a statement proved for one drawing transfers to the other; the
 operator lemmas apply to any word in these generators, open or closed, at any `q` and for either crossing sense.
+
+The hypothesis `BWord.Fits` is discharged by `BWord.fits_of_widthAdm`: every cap closes two bands with the same
+label (`BWord.capsMatch`, a property of the word alone, closed by `decide`), the widths at every vertex satisfy the
+parity and triangle conditions (`BWord.WidthAdm`), and every projector is defined. At a root of unity this is a
+colouring admissible within the level (`BWord.fits_of_qAdm`, `BWord.closedVal_behind_of_qAdm`).
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -396,6 +402,150 @@ theorem BWord.closedVal_behind [Inhabited L] (a : kˣ) (ν : L → ℕ) (w : BWo
     (hfit : BWord.Fits a ν w) :
     closedVal (BWord.eval a ν (BWord.behind w)) = closedVal (BWord.eval (k := k) a ν w) := by
   rw [BWord.eval_behind a ν w hw hfit]
+
+/-! ## Discharging `BWord.Fits`
+
+`BWord.Fits a ν w` splits into two conditions on the widths, separate from the level, and the level bound:
+* `BWord.WidthAdm ν w`: equal widths at every cap, and the parity and triangle conditions at every vertex, written
+  as a vertex argument `f` with `c + 2f = x + y`, `f ≤ x`, `f ≤ y` (`BGenB.WidthAdm`);
+* every projector defined: `JWOk (a ^ 2) (ν ℓ)` for every label, true within the level at a root of unity
+  (`jwOk_root`).
+`BWord.widthAdm_of_triads` gives the first from a property of the word alone (`BWord.capsMatch`: every cap closes two
+bands with the same label, closed by `decide`) and the triangle conditions on its label triples (`BWord.triads`).
+-/
+
+section Fits
+
+variable [Inhabited L]
+
+/-- The widths at the generator `g` on the bands `bs`: equal widths at a cap; at a vertex `V` (band `i` opens into
+`x`, `y`) and a dual vertex `W` (bands `i`, `i + 1` fuse into `e`) a vertex argument `f` with the triangle and parity
+conditions `c + 2f = x + y`, `f ≤ x`, `f ≤ y`. -/
+def BGenB.WidthAdm (ν : L → ℕ) (bs : List L) : BGenB L → Prop
+  | .cap i => ν (bs.getD i default) = ν (bs.getD (i + 1) default)
+  | .V i x y => ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν (bs.getD i default) + 2 * f = ν x + ν y
+  | .W i e => ∃ f, f ≤ ν (bs.getD i default) ∧ f ≤ ν (bs.getD (i + 1) default) ∧
+      ν e + 2 * f = ν (bs.getD i default) + ν (bs.getD (i + 1) default)
+  | _ => True
+
+/-- Every generator of the word has admissible widths on the bands below it (`BGenB.WidthAdm`). -/
+def BWord.WidthAdm (ν : L → ℕ) : BWord L → Prop
+  | [] => True
+  | g :: w => BWord.WidthAdm ν w ∧ ∀ bs, BWord.bands w = some bs → g.WidthAdm ν bs
+
+/-- The vertex argument form of the triangle and parity conditions. -/
+lemma bandTriangle_iff_exists {x y c : ℕ} : BandTriangle x y c ↔ ∃ f, f ≤ x ∧ f ≤ y ∧ c + 2 * f = x + y := by
+  constructor
+  · rintro ⟨⟨t, ht⟩, h1, h2, h3⟩
+    exact ⟨(x + y - c) / 2, by omega, by omega, by omega⟩
+  · rintro ⟨f, hx, hy, h⟩
+    exact ⟨⟨x + y - f, by omega⟩, by omega, by omega, by omega⟩
+
+lemma BGenB.fits_of_widthAdm (a : kˣ) (ν : L → ℕ) {bs : List L} {g : BGenB L} (hadm : g.WidthAdm ν bs)
+    (hjw : ∀ ℓ, JWOk (a ^ 2) (ν ℓ)) : g.Fits a ν bs := by
+  cases g with
+  | cap i => exact hadm
+  | V i x y => exact ⟨bandTriangle_iff_exists.mpr hadm, hjw _, hjw _, hjw _⟩
+  | W i e => exact ⟨bandTriangle_iff_exists.mpr hadm, hjw _, hjw _, hjw _⟩
+  | jw i => exact hjw _
+  | cup _ _ => trivial
+  | X _ _ => trivial
+
+/-- **`BWord.Fits` from admissible widths and defined projectors.** A word with equal widths at every cap and the
+parity and triangle conditions at every vertex (`BWord.WidthAdm`, no condition on `q`), whose projectors are all
+defined (the level bound, the only condition on `q`), fits.
+
+For: discharging the hypothesis of `BWord.eval_behind`, `BWord.closedVal_behind` and of any other statement over
+fitting band words, at any `q`; at a root of unity `BWord.fits_of_qAdm`. -/
+theorem BWord.fits_of_widthAdm (a : kˣ) (ν : L → ℕ) : ∀ w : BWord L,
+    BWord.WidthAdm ν w → (∀ ℓ, JWOk (a ^ 2) (ν ℓ)) → BWord.Fits a ν w
+  | [], _, _ => trivial
+  | _ :: w, hadm, hjw =>
+    ⟨BWord.fits_of_widthAdm a ν w hadm.1 hjw, fun bs hbs => BGenB.fits_of_widthAdm a ν (hadm.2 bs hbs) hjw⟩
+
+/-- The generator `g` on the bands `bs` does not cap two bands of different labels. -/
+def BGenB.capsMatch [DecidableEq L] (bs : List L) : BGenB L → Bool
+  | .cap i => decide (bs.getD i default = bs.getD (i + 1) default)
+  | _ => true
+
+/-- Every cap of the word closes two bands with the same label: a property of the word alone. -/
+def BWord.capsMatch [DecidableEq L] : BWord L → Bool
+  | [] => true
+  | g :: w => BWord.capsMatch w && (BWord.bands w).all fun bs => g.capsMatch bs
+
+/-- The labels at the vertex `g` on the bands `bs`: the two legs and the band they meet in. -/
+def BGenB.triads (bs : List L) : BGenB L → List (L × L × L)
+  | .V i x y => [(x, y, bs.getD i default)]
+  | .W i e => [(bs.getD i default, bs.getD (i + 1) default, e)]
+  | _ => []
+
+/-- The label triples at the vertices of the word: the two legs and the band they meet in. -/
+def BWord.triads : BWord L → List (L × L × L)
+  | [] => []
+  | g :: w => ((BWord.bands w).map g.triads).getD [] ++ BWord.triads w
+
+/-- **Admissible widths from the word and its label triples**: caps closing equal labels (`BWord.capsMatch`, decided
+on the word, for every colouring at once) and the triangle and parity conditions on the label triples. -/
+theorem BWord.widthAdm_of_triads [DecidableEq L] (ν : L → ℕ) : ∀ w : BWord L, BWord.capsMatch w = true →
+    (∀ t ∈ BWord.triads w, BandTriangle (ν t.1) (ν t.2.1) (ν t.2.2)) → BWord.WidthAdm ν w
+  | [], _, _ => trivial
+  | g :: w, hc, h => by
+    simp only [BWord.capsMatch, Bool.and_eq_true] at hc
+    refine ⟨BWord.widthAdm_of_triads ν w hc.1 fun t ht => h t ?_, fun bs hbs => ?_⟩
+    · simp [BWord.triads, ht]
+    · have h' : ∀ t ∈ g.triads bs, BandTriangle (ν t.1) (ν t.2.1) (ν t.2.2) := fun t ht =>
+        h t (by simp [BWord.triads, hbs, ht])
+      have hg := hc.2
+      rw [hbs] at hg
+      cases g with
+      | V i x y => exact bandTriangle_iff_exists.mp (h' _ (List.mem_singleton_self _))
+      | W i e => exact bandTriangle_iff_exists.mp (h' _ (List.mem_singleton_self _))
+      | cap i =>
+        simp only [Option.all_some, BGenB.capsMatch, decide_eq_true_eq] at hg
+        simp only [BGenB.WidthAdm, hg]
+      | cup _ _ => trivial
+      | jw _ => trivial
+      | X _ _ => trivial
+
+/-- At a root of unity `q = e^{± iπ/r}` the projectors on at most `r - 1` strands are defined. -/
+lemma jwOk_root {r : ℕ} {θ₀ : ℝ} (hθ : TV.IsRootAngle r θ₀) (hr : 2 ≤ r) {n : ℕ} (hn : n ≤ r - 1) :
+    JWOk (TV.qE θ₀) n :=
+  fun _ hj => hθ.chebD_ne hr (by omega)
+
+/-- A triple admissible within the level satisfies the parity and triangle conditions, each width `≤ r - 2`. -/
+lemma BandTriangle.of_qAdm {r x y c : ℕ} (h : TV.qAdm r x y c) :
+    BandTriangle x y c ∧ x ≤ r - 2 ∧ y ≤ r - 2 ∧ c ≤ r - 2 := by
+  obtain ⟨⟨hp, h1, h2, h3⟩, hs⟩ := h
+  exact ⟨⟨Nat.even_iff.mpr hp, h1, h2, h3⟩, by omega, by omega, by omega⟩
+
+/-- **`BWord.Fits` at a root of unity from a colouring within the level.** At `a ^ 2 = e^{± iπ/r}`, a word whose caps
+close equal labels fits every colouring `ν` with colours `≤ r - 2` that is admissible within the level
+(`TV.qAdm r`) at the label triple of every vertex.
+
+For: networks of the Turaev–Viro and Crane–Yetter state sums drawn as band words, where the labels are the simplices
+carrying colours and the vertex triples are triangles of the colouring. -/
+theorem BWord.fits_of_qAdm [DecidableEq L] {r : ℕ} {θ₀ : ℝ} (hθ : TV.IsRootAngle r θ₀) (hr : 2 ≤ r) (a : ℂˣ)
+    (ha : a ^ 2 = TV.qE θ₀) (ν : L → ℕ) (w : BWord L) (hc : BWord.capsMatch w = true)
+    (hq : ∀ t ∈ BWord.triads w, TV.qAdm r (ν t.1) (ν t.2.1) (ν t.2.2)) (hν : ∀ ℓ, ν ℓ ≤ r - 2) :
+    BWord.Fits a ν w :=
+  BWord.fits_of_widthAdm a ν w
+    (BWord.widthAdm_of_triads ν w hc fun t ht => (BandTriangle.of_qAdm (hq t ht)).1)
+    fun ℓ => ha ▸ jwOk_root hθ hr (by have := hν ℓ; omega)
+
+/-- **A closed band word and its view from behind have the same closed value at a root of unity**, for a colouring
+within the level admissible at every vertex and a word whose caps close equal labels. -/
+theorem BWord.closedVal_behind_of_qAdm [DecidableEq L] {r : ℕ} {θ₀ : ℝ} (hθ : TV.IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (a : ℂˣ) (ha : a ^ 2 = TV.qE θ₀) (ν : L → ℕ) (w : BWord L) (hw : BWord.bands w = some [])
+    (hc : BWord.capsMatch w = true) (hq : ∀ t ∈ BWord.triads w, TV.qAdm r (ν t.1) (ν t.2.1) (ν t.2.2))
+    (hν : ∀ ℓ, ν ℓ ≤ r - 2) :
+    closedVal (BWord.eval a ν (BWord.behind w)) = closedVal (BWord.eval a ν w) :=
+  BWord.closedVal_behind a ν w hw (BWord.fits_of_qAdm hθ hr a ha ν w hc hq hν)
+
+end Fits
+
+/-- Non-vacuity: a cap of two bands of one label passes the cap check; a cap of a band `1` with a band `0` fails it. -/
+example : BWord.capsMatch ([.cap 0, .cup 0 (0 : ℕ)] : BWord ℕ) = true ∧
+    BWord.capsMatch ([.cap 0, .cap 1, .cup 0 1, .cup 0 (0 : ℕ)] : BWord ℕ) = false := by decide
 
 /-- Non-vacuity: seen from behind, a vertex on the right band of a cup moves to the left band, its legs exchanged. -/
 example : BWord.behind ([.V 1 (1 : ℕ) 2, .cup 0 3] : BWord ℕ) = [.V 0 2 1, .cup 0 3] := rfl
