@@ -2917,6 +2917,7 @@ import Lightlike.TemperleyLieb.StrandGraph
 import Lightlike.TemperleyLieb.EdgeComponents
 import Lightlike.TemperleyLieb.StrandExpansion
 import Lightlike.TemperleyLieb.MarkedComponents
+import Lightlike.TemperleyLieb.StrandLocal
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
