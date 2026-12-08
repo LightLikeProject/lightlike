@@ -2257,6 +2257,9 @@ milestones:
     refs:
       - {ref: barrett-naish-guzman-2009, location: "§2.2.1", check: "Pachner moves"}
       - {ref: freidel-louapre-2004, location: "Section III", check: "gauge"}
+  QU6:
+    class: exploratory
+    reason: "infrastructure milestone: a free ribbon category on labelled strands and coupons, its evaluation in the Temperley–Lieb model and certificate replay; its done-when is a Lean interface (docs/cards/string-diagram-engine.md), not a published theorem"
   RC4:
     class: sourced
     refs:

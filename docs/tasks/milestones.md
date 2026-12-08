@@ -360,6 +360,7 @@ Folder `Lightlike/TuraevViro/`.
 | QU3 | Modular tensor categories from `U_q(sl₂)` at roots of unity, and the Reshetikhin–Turaev invariant from surgery | the RT invariant of closed 3-manifolds given by surgery on framed links is defined and proven invariant under the Kirby moves | `S³`, `S²×S¹` and lens spaces `L(p,1)` against published values; a non-modular S-matrix shown to break invariance | R | QU1 |
 | QU4 | Biedenharn–Elliott identity for all spins; Ponzano–Regge amplitude; invariance under the 2-3 move at the level of the weight (exact for the gauge-fixed amplitude below) | the Biedenharn–Elliott identity for the SU(2) 6j symbols is proven for all spins, the Ponzano–Regge amplitude is defined, and its weight is proven invariant under the 2-3 move, exactly for the gauge-fixed amplitude, i.e. `amplitudeGF K T cut` is unchanged by the 2-3 move under `T ⊆ K.edges` and the cutoff inequality | a known 6j value; a wrong sign convention in the 6j symbol shown to break the Biedenharn–Elliott identity | M | HA4 |
 | QU5 | Triangulation independence of the regularised Ponzano–Regge amplitude as far as it goes without Pachner's theorem | the statements of **QU5, what is proven** below hold: the 1-4 move; the gauge-fixed amplitude is invariant along chains of 2-3, 3-2, 1-4 and 4-1 moves, also with a maximal tree; 3-2 and 4-1 moves are recognised on any complex; a tree change by triangle exchange leaves the amplitude unchanged; closed combinatorial 3-manifolds are preserved by all four moves; combinatorial 2-spheres have `χ = 2` | - | - | - |
+| QU6 | A braided string-diagram engine: the free ribbon category on labelled self-dual strands and coupons, its evaluation in the Temperley–Lieb/Jones–Wenzl model, drawing independence of planar networks, and replay of equality certificates | below | below | L | `TemperleyLieb/` |
 
 - **QU1, done when**: for every `r ≥ 4`, `qBiedenharnElliott` and `qOrthogonality` are theorems
   without hypotheses, and `turaevViro_move23` and `turaevViro_move14` hold at level `r` without
@@ -371,6 +372,17 @@ Folder `Lightlike/TuraevViro/`.
   (Crane–Kauffman–Yetter, *J. Knot Theory Ramif.* 6 (1997) 177), and a wrong `q` shown to break
   invariance.
 
+- **QU6, done when:** for a label type, a coupon signature and colours `ν` (statement card
+  docs/cards/string-diagram-engine.md): `FreeRibbon`, the words of cups, caps, projectors, vertices, crossings, twists
+  and coupons modulo the planar and braided rewrite rules, carries Mathlib's `Category`, `MonoidalCategory` and
+  `BraidedCategory` instances and an `ExactPairing` for every label, and its twist satisfies `twist_tensor`; the
+  evaluation into the Temperley–Lieb model is well defined on the quotient and respects composition and tensor
+  products (`eval_congr`, `eval_comp`, `eval_tensor`); two closed crossing-free words with isomorphic labelled maps
+  have the same closed value (`closedVal_eval_eq_of_mapIso`); a replayed certificate gives the equality it records
+  (`replay_sound`); and the 15j glued words and the `Gen` words are engine terms (`closedVal_word_eq_eval`,
+  `eval_eq_evalWordQ`). Trust checks: a certificate for the two drawings of `JB(c) = JB(mirror c)` (at least 50
+  slices) replays in the kernel; the same certificate with one crossing sense flipped is rejected and the flipped
+  identity is false at `r = 4`; the loop and the Hopf link evaluate to the values on `main`.
 - **QU5, what is proven:** the 1-4 move; the gauge-fixed amplitude is invariant along chains of
   2-3, 3-2, 1-4 and 4-1 moves, also with a maximal tree as gauge set; the 3-2 and 4-1 moves are
   recognised on any complex; changing the maximal tree by triangle exchanges leaves the amplitude
