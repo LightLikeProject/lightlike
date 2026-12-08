@@ -342,7 +342,7 @@ theorem substW_run (σ : BoxSpec) (hσ : σ.Valid) : ∀ (w : List BGen) (len : 
           push Not at hx hy
           rw [tagNew x hx] at h1
           rw [tagNew y hy] at h2
-          split_ifs at h1 h2 with c1 c2 <;> simp only [Option.some.injEq, reduceCtorEq] at h1 h2
+          split_ifs at h1 h2 with c1 c2; simp only [Option.some.injEq] at h1 h2
           subst h1; subst h2
           refine ⟨rfl, ?_⟩
           simp only
@@ -362,5 +362,112 @@ theorem substW_run (σ : BoxSpec) (hσ : σ.Valid) : ∀ (w : List BGen) (len : 
               ite_pos' ⟨markedLoc_lt σ my, my⟩]
         · obtain ⟨a, c, he, ha, hc⟩ := old2 b' x y hb hxy hx hy mx my
           exact ⟨a, c, by simp [embedState, he], ha, hc⟩
+
+/-- The box names of a word with boxes. -/
+def boxesW : List BGen → List ℕ
+  | [] => []
+  | .box b _ :: w => b :: boxesW w
+  | _ :: w => boxesW w
+
+/-- A box occurs in the word exactly when its name is among the box names. -/
+lemma boxIn_iff (b : ℕ) : ∀ w, BoxIn b w ↔ b ∈ boxesW w
+  | [] => by simp [BoxIn, boxesW]
+  | g :: w => by
+    have ih := boxIn_iff b w
+    cases g with
+    | cup i => simp only [boxesW, ← ih, BoxIn, List.mem_cons, reduceCtorEq, false_or]
+    | cap i => simp only [boxesW, ← ih, BoxIn, List.mem_cons, reduceCtorEq, false_or]
+    | box c s =>
+      simp only [boxesW, List.mem_cons, ← ih, BoxIn, BGen.box.injEq]
+      constructor
+      · rintro ⟨s', ⟨hb, _⟩ | hs⟩
+        · exact Or.inl hb
+        · exact Or.inr ⟨s', hs⟩
+      · rintro (hb | ⟨s', hs⟩)
+        · exact ⟨s, Or.inl ⟨hb, rfl⟩⟩
+        · exact ⟨s', Or.inr hs⟩
+
+/-- **What a tag says**: a tagged generator is a marked generator of a box of the word. -/
+lemma tagAt_some (σ : BoxSpec) : ∀ (w : List BGen) {j : ℕ} {t : ℕ × ℕ}, tagAt σ w j = some t →
+    t.1 ∈ boxesW w ∧ markedLoc σ t.1 t.2 ∧ j < (substW σ w).length
+  | [], j, t, h => by simp [tagAt, tagsW] at h
+  | g :: w, j, t, h => by
+    by_cases hj : j < (substW σ w).length
+    · rw [tagAt_cons_lt σ g w hj] at h
+      obtain ⟨h1, h2, h3⟩ := tagAt_some σ w h
+      refine ⟨?_, h2, by simp [substW]; omega⟩
+      cases g <;> simp [boxesW, h1]
+    · push Not at hj
+      rw [tagAt_cons_ge σ g w hj] at h
+      cases g with
+      | cup i => simp [pieceTags, List.getD] at h
+      | cap i => simp [pieceTags, List.getD] at h
+      | box b s =>
+        rw [pieceTags_box_getD] at h
+        split_ifs at h with hc
+        simp only [Option.some.injEq] at h
+        subst h
+        refine ⟨by simp [boxesW], hc.2, ?_⟩
+        simp only [substW, piece, List.length_append, List.length_map]
+        omega
+
+/-- **Every marked generator of every box is tagged.** -/
+lemma tagAt_exists (σ : BoxSpec) : ∀ (w : List BGen) {b k : ℕ}, b ∈ boxesW w → markedLoc σ b k →
+    ∃ j, j < (substW σ w).length ∧ tagAt σ w j = some (b, k)
+  | [], b, k, h, _ => by simp [boxesW] at h
+  | g :: w, b, k, h, hk => by
+    have lift : ∀ j, j < (substW σ w).length → tagAt σ w j = some (b, k) →
+        ∃ j, j < (substW σ (g :: w)).length ∧ tagAt σ (g :: w) j = some (b, k) := fun j hj ht =>
+      ⟨j, by simp [substW]; omega, by rw [tagAt_cons_lt σ g w hj]; exact ht⟩
+    cases g with
+    | cup i => obtain ⟨j, hj, ht⟩ := tagAt_exists σ w (by simpa [boxesW] using h) hk; exact lift j hj ht
+    | cap i => obtain ⟨j, hj, ht⟩ := tagAt_exists σ w (by simpa [boxesW] using h) hk; exact lift j hj ht
+    | box c s =>
+      by_cases hc : b = c
+      · subst hc
+        refine ⟨(substW σ w).length + k, ?_, ?_⟩
+        · have := markedLoc_lt σ hk
+          simp only [substW, piece, List.length_append, List.length_map]; omega
+        · rw [tagAt_cons_ge σ _ w (by omega), pieceTags_box_getD, Nat.add_sub_cancel_left,
+            ite_pos' ⟨markedLoc_lt σ hk, hk⟩]
+      · obtain ⟨j, hj, ht⟩ := tagAt_exists σ w (by simp [boxesW, hc] at h; exact h) hk
+        exact lift j hj ht
+
+/-- **Tags are unique** when every box occurs once. -/
+lemma tagAt_inj (σ : BoxSpec) : ∀ (w : List BGen), (boxesW w).Nodup → ∀ {j j' : ℕ} {t : ℕ × ℕ},
+    tagAt σ w j = some t → tagAt σ w j' = some t → j = j'
+  | [], _, j, j', t, h, _ => by simp [tagAt, tagsW] at h
+  | g :: w, hnd, j, j', t, h, h' => by
+    have hnd' : (boxesW w).Nodup := by cases g <;> simp_all [boxesW]
+    have hnew : ∀ i, (substW σ w).length ≤ i → tagAt σ (g :: w) i = some t →
+        (∃ b s, g = .box b s ∧ t.1 = b ∧ i = (substW σ w).length + t.2) := by
+      intro i hi hti
+      rw [tagAt_cons_ge σ g w hi] at hti
+      cases g with
+      | cup _ => simp [pieceTags, List.getD] at hti
+      | cap _ => simp [pieceTags, List.getD] at hti
+      | box b s =>
+        rw [pieceTags_box_getD] at hti
+        split_ifs at hti with hc
+        simp only [Option.some.injEq] at hti
+        subst hti
+        exact ⟨b, s, rfl, rfl, by omega⟩
+    by_cases hj : j < (substW σ w).length <;> by_cases hj' : j' < (substW σ w).length
+    · rw [tagAt_cons_lt σ g w hj] at h
+      rw [tagAt_cons_lt σ g w hj'] at h'
+      exact tagAt_inj σ w hnd' h h'
+    · rw [tagAt_cons_lt σ g w hj] at h
+      obtain ⟨b, s, rfl, hb, _⟩ := hnew j' (by omega) h'
+      have := (tagAt_some σ w h).1
+      simp [boxesW] at hnd
+      exact absurd (hb ▸ this) hnd.1
+    · rw [tagAt_cons_lt σ g w hj'] at h'
+      obtain ⟨b, s, rfl, hb, _⟩ := hnew j (by omega) h
+      have := (tagAt_some σ w h').1
+      simp [boxesW] at hnd
+      exact absurd (hb ▸ this) hnd.1
+    · obtain ⟨_, _, _, _, e1⟩ := hnew j (by omega) h
+      obtain ⟨_, _, _, _, e2⟩ := hnew j' (by omega) h'
+      omega
 
 end Lightlike.TemperleyLieb
