@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Result | planned, restated: `Lightlike.TV.star33JoinWord_eq_zero` (the ungated joined word vanishes off the gate when the boundary triads are admissible), `Lightlike.TV.star33BeforeBdry_mirror` (the boundary triads are mirror invariant); the statement first asked for (no boundary hypothesis) is **false as stated**, numerically (section 3) |
+| Result | planned: `Lightlike.TV.star33JoinWord_eq_zero` (the ungated joined word vanishes off the gate when the boundary triads are admissible; the statement with the hypothesis `star33BeforeBdry r c`, approved), `Lightlike.TV.star33BeforeBdry_of_joinAdm` (the gate gives the boundary triads), `Lightlike.TV.star33BeforeBdry_mirror` (the boundary triads are mirror invariant); the statement without the boundary hypothesis is **false**, numerically (section 3) |
 | Files | planned: `Lightlike/TuraevViro/Star33BeforeGateVanish.lean` |
 | Source | none of its own: an internal step of the 3-3 move of `crane-yetter-move33.md` (L. Crane, L. H. Kauffman and D. N. Yetter, *State-sum invariants of 4-manifolds*, J. Knot Theory Ramif. 6 (1997) 177-234, arXiv:hep-th/9409167, Lemma 3.5) |
 | Card written | from the Lean statements of `Star33BeforeCY.lean`, `Star33BeforeCYLabels.lean`, `Star33BeforeJoinSum.lean`, `Star33BeforeJoinVanish.lean`, `Star33BeforeJoinFinal.lean`, `OutOfLevelCut.lean` on main at 9b08d25; nothing is proved yet |
@@ -91,9 +91,9 @@ definitions of `Vop` and `Wop` for this vertex, not a Lean computation).
   `Q(x, y)`, `closedVal_star33DumbW_Qab`, takes `star33BeforeAdm` (it uses the slot colours to build the full
   `Net15jQAdm` for `isTLWord_cut1RState0W`). Not covered as stated.
 
-Verdict: class B is non-empty and class A is not covered (A-tri is a counterexample). No Lean before a decision.
+Verdict: class B is non-empty and class A is not covered (A-tri is a counterexample). The vanishing lemma therefore carries the boundary triads as a hypothesis (section 5), and only class B is proved.
 
-## 5. Proposed restatement
+## 5. The statement, with the boundary hypothesis (approved)
 
 ```lean
 /-- The boundary triads of the star before the move: the six triads of each 4-simplex away from `3̂` and `4̂`. -/
@@ -107,26 +107,47 @@ theorem star33JoinWord_eq_zero (r : ℕ) (c : Finset (Fin 6) → ℕ) (hc : ∀ 
       sh (revJ (locCol v01245 c) {0, 2, 4} + c {0, 2, 3}) (Qab (qE (-(Real.pi / r))) (c {1, 2, 3}) (c {0, 1, 3})) *
       star33DumbBW r c) = 0
 
+theorem star33BeforeBdry_of_joinAdm {r : ℕ} {c : Finset (Fin 6) → ℕ} (h : star33JoinAdm r c) :
+    star33BeforeBdry r c
+
 theorem star33BeforeBdry_mirror (r : ℕ) (c : Finset (Fin 6) → ℕ) :
     star33BeforeBdry r (star33Mirror c) ↔ star33BeforeBdry r c
 ```
 
-This is enough for the mirror step: the gate implies `star33BeforeBdry`, and the 18 boundary triads are permuted by
-`Fin.rev` on the six vertices (checked on the list), so where `star33BeforeBdry r c` fails both
-`star33JoinBefore r c` and `star33JoinBefore r (star33Mirror c)` are `0` by their gates, and the ungated word is used
-only where the boundary triads hold. There `star33JoinWord_eq_zero` covers class B. Its proof:
+- `star33BeforeBdry_of_joinAdm` is a projection: from `⟨e, _, w, _, oA, oB, oC, _, _⟩ := h`, the host part is `oA` and
+  each guest part is the first six components of `oB`, `oC`, after `simp` with `locCol`, `locTet`, `star33ColB1` and
+  `Function.update_apply` (none of the 18 triads reads `012` or `0123`). Checked: this proof compiles against the
+  library at 9b08d25, axioms `propext`, `Classical.choice`, `Quot.sound`.
+- `star33BeforeBdry_mirror`: `star33Mirror c = c ∘ rev` permutes the 18 boundary triads (checked on the list of
+  section 2: the set of pairs of triangles with their tetrahedron is invariant under `v ↦ 5 - v`).
+
+## 6. The route to 3a
+
+Write `G c` for `2 ≤ r ∧ star33JoinAdm r c` (the gate of `star33JoinBefore`) and `m c` for `star33Mirror c`; the
+mirror step needs `star33JoinBefore r c = star33JoinBefore r (m c)`, from the identity of the two ungated words. The
+hypothesis `star33BeforeBdry` is discharged inside piece 3, in three cases:
+
+1. `G c` and not `G (m c)`: `G c` gives `star33BeforeBdry r c` (`star33BeforeBdry_of_joinAdm`), hence
+   `star33BeforeBdry r (m c)` (`star33BeforeBdry_mirror`); `2 ≤ r` holds, so `star33JoinAdm r (m c)` fails and `m c`
+   is in class B. `star33JoinWord_eq_zero` at `m c` makes the ungated word at `m c` zero; by the word identity so is the
+   ungated word at `c`, which is `star33JoinBefore r c`; and `star33JoinBefore r (m c) = 0` by its gate.
+2. Not `G c` and `G (m c)`: case 1 with `c := m c`, since `m (m c) = c` (`star33Mirror_mirror`).
+3. Neither gate: both sides are `0`.
+
+When both gates hold, both sides are the ungated words.
+
+The proof of `star33JoinWord_eq_zero` (class B):
 
 1. `closedVal_star33DumbW_Qab_off`: the fusion of `Q(x, y)` between `star33DumbTW` and `star33DumbBW` under
-   `star33BeforeBdry`. This needs the `_off` versions of `isTLWord_cut1RState0W`, `entryCont_cut1RState0W`,
-   `isTLWord_cut01DumbTW` and `entryCont_cut01DumbTW`, through `Net15jAdmOff1` and `Net15jAdmOff01` as in
-   `Star33BeforeJoinFinal.lean`.
+   `star33BeforeBdry`. This needs the `_off` versions of four word lemmas, the hypothesis `Net15jAdmissible` replaced
+   by `Net15jAdmOff1` (guests) and `Net15jAdmOff01` (host), as in `Star33BeforeJoinFinal.lean`:
+   `isTLWord_cut1RState0W_off`, `entryCont_cut1RState0W_off`, `isTLWord_cut01DumbTW_off`, `entryCont_cut01DumbTW_off`.
 2. Each channel `e`: the argument of `closedVal_star33DumbW_channel_eq_zero` with its base colouring replaced by
    `star33BeforeBdry` (giving `star33BeforeAdmOff r (star33ColB1 c e w)` at every channel pair), then
    `star33Dumb_I0_vertex_off`, `closedVal_star33Dumb_Qab_off`, `closedVal_star33Dumb_slotless_off`. The slot failure
    at every channel pair is `hJA` with the boundary triads.
 
-## 6. Risk
+## 7. Risk
 
-The restatement is a change of the statement of piece 3a and is for the maintainers to approve. Its proof restates
-existing proofs with weaker hypotheses (step 1 is the larger part, four word lemmas). The counterexample rests on the
-transcription of the Lean word; a Lean check of one counterexample colouring is not planned.
+The proof restates existing proofs with weaker hypotheses; step 1 is the larger part. The counterexample of section 3
+rests on the transcription of the Lean word; a Lean check of one counterexample colouring is not planned.
