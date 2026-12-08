@@ -47,45 +47,54 @@ The pieces:
    ```
 
    Write `JW r c` for the ungated word inside `star33JoinBefore` (`closedVal (star33DumbTW r c * sh _ (Qab _ _ _) *
-   star33DumbBW r c)`). By the gates, three cases:
-   - both gates hold: `JW r c = JW r (star33Mirror c)` from piece 3b below, with the hypothesis `star33BeforeBdry r c`
-     discharged by `star33BeforeBdry_of_joinAdm`;
-   - exactly one gate holds, say at `c` (the other case is the same with `star33Mirror c`, an involution): the gated
-     value at the mirror is `0`, and `JW r c = JW r (star33Mirror c) = 0` by 3b and 3a;
-   - neither: both sides are `0`.
+   star33DumbBW r c)`). Written up to one identity (`Star33JoinBand.lean`, `Star33JoinMirrorMap.lean`):
+   - the word as a band word over the faces: `star33JoinWord_eq_eval` (`hr`, `hc`, `star33BeforeBdry r c`) gives
+     `JW`'s operator as `BWord.eval (aHalf (-(π/r))) c star33JBWord`, and `star33JoinWord_mirror_eq_eval` the operator at
+     `star33Mirror c` as the evaluation of `star33JBWordMirror`, the same word relabelled by `Fin.rev` (`BWord.eval_relabel`);
+     both words are closed. No crossing move enters this bridge;
+   - `star33JoinBefore_mirror_of_map`: `star33JoinBefore r (star33Mirror c) = star33JoinBefore r c` from
+     `star33BeforeBdry r c → Star33JBWordsAgree r c`, where `Star33JBWordsAgree r c` says the two band words have equal
+     closed values. By the gates, three cases: both gates hold (the hypothesis, with `star33BeforeBdry_of_joinAdm`);
+     exactly one holds (3a at the one side, the mirror being an involution); neither (both sides `0`).
 3a. The vanishing off the gate (proved, `Star33BeforeGateVanish.lean`): `star33JoinWord_eq_zero`: `hc`,
    `star33BeforeBdry r c` and `¬ star33JoinAdm r c` give `JW r c = 0`; with `star33BeforeBdry_of_joinAdm` and
-   `star33BeforeBdry_mirror`.
-3b. The ungated words agree (planned): for `hc` and `star33BeforeBdry r c`, `JW r c = JW r (star33Mirror c)`. Both are
-   drawings of one trivalent network (18 vertices, 27 edges) with different crossings. Route: the generated band words
-   (`BWord`) of both sides, the per-word bridge `w.eval a ν = <the Lean word>`, and a chain of ten crossing moves (two
-   Reidemeister II and eight slides of a band across a vertex, through the general crossing lemmas), each step positioned
-   by drawing independence (`TemperleyLieb.closedVal_eq_of_mapIso`, planned by regge on `regge/optionI-p1`, card
-   `qu2-p3/drawing_independence_card.md`), in the form
+   `star33BeforeBdry_mirror`. It is an instance of the general `eq_zero_of_fusion_colours` (`ChannelVanish.lean`).
+3b. The band words agree (planned): `Star33JBWordsAgree r c` for `hc` and `star33BeforeBdry r c`. Both words draw one
+   trivalent network (18 vertices, 27 edges). Route: rewrite `star33JBWordMirror` by general band-word rewrites into a
+   word `w₂'`, then compare `star33JBWord` with `w₂'` by drawing independence:
 
    ```lean
    theorem closedVal_eq_of_mapIso {k} [Field k] {L} [Inhabited L] (a : kˣ) (ν : L → ℕ) (code : L → ℕ)
        (hcode : Function.Injective code) {w₁ w₂ : BWord L} (h₁ : BWord.bands w₁ = some [])
-       (h₂ : BWord.bands w₂ = some []) (hadm₁ : BWord.Admissible ν w₁) (hadm₂ : BWord.Admissible ν w₂) (pi : List ℕ)
+       (h₂ : BWord.bands w₂ = some []) (hadm₁ : BWord.WidthAdm ν w₁) (hadm₂ : BWord.WidthAdm ν w₂) (pi : List ℕ)
        (hiso : isoCheck (BWord.map code w₁) (BWord.map code w₂) pi = true)
-       (hloops : BWord.freeLoops w₁ = BWord.freeLoops w₂) :
+       (hloops : BWord.freeLoopLabels code w₁ = BWord.freeLoopLabels code w₂) :
        closedVal (BWord.eval a ν w₁) = closedVal (BWord.eval a ν w₂)
    ```
 
-   It relates drawings with the same crossings (the crossings are vertices of the map), so the ten crossing steps are
-   applied between its uses, at band level. `BWord.Admissible ν w` (parity and triangle inequalities at every `V`
-   and `W`, no level bound) is implied by `qAdm r`, so `hadm₁`, `hadm₂` are discharged from `star33BeforeBdry r c` and
-   `star33BeforeBdry r (star33Mirror c)` (`star33BeforeBdry_mirror`): the 18 vertices of the word are the 18 boundary
-   triads. The certificates `pi` are found outside Lean and checked by `decide +kernel`.
+   The map labels every box dart by its band, and `freeLoopLabels` lists the sorted label codes of the free loops. The
+   map records the kind and the port order of every box (vertices, projectors, crossings), so the theorem relates only
+   drawings whose boxes face the same way and that have the same crossings. `WidthAdm` (equal widths at every cap,
+   parity and triangle inequalities at every vertex) comes from `BWord.widthAdm_of_triads`: the caps close equal labels
+   (`capsMatch`, by `decide`) and the vertex triples are the boundary triads, admissible by `star33BeforeBdry` and its
+   mirror. The certificates `pi` are found outside Lean and checked by `decide +kernel`.
+
+   As the two words stand there is no dart bijection (MEASURED). The rewrites from `star33JBWordMirror` to `w₂'` are:
+   four block passes, each a band passing under a whole sub-word (`c014`, `c015`, `c045`, `c145`;
+   `BWord.bundleX_evalFrom_right`/`_left`), two Reidemeister II moves, vertex turns for 10 of the 18 vertices (a `V`
+   into a `W` and back: `BWord.eval_boxV1`, `_V2`, `_W1`, `_W2`), crossing quarter turns (`BWord.eval_crossCupRot`,
+   `_crossCapRot`), and the absorption of the 18 projectors into the vertices next to them (the band form of
+   `sh_jwAt_mul_Vop`, `jwAt_mul_Wop`; planned). The sequence is a checked chain of turns (`BWord.turnChain`), not a
+   hand-written chain of crossing steps.
 4. Assembly: 1, 2 and 3 give `star33_move`; the move on a complex by `craneYetter_move33_of_local`.
 
 ## 3. Risk
 
 The recorded dead ends: planar isotopy inside the glued-slot presentation (`docs/methods.md`, B3, 3 Dec), the crossing
 chain on the Lean word with hand-made positioning (the start, end and meeting gaps need a planar normal form), and a
-rewrite certificate in a free ribbon category longer than its bound. Piece 3b uses drawing independence for exactly those
-gaps; the interior crossing moves pass numerically (every step of the chain, relative 7.6e-13 or less at r = 4, 5; a
-slide with the wrong crossing sense changes the value at every step). The junk vertices of the Lean words off the
+rewrite certificate in a free ribbon category longer than its bound. Piece 3b uses general band-word rewrites and drawing
+independence for exactly those gaps; the earlier ten-step crossing chain is three block passes in the generated drawings
+and is not written by hand. The junk vertices of the Lean words off the
 boundary triads are nonzero (`move33/gate_vanish_result.md`), so 3b carries `star33BeforeBdry`.
 
 ## 4. Differences from the source
