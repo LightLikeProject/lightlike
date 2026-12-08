@@ -63,6 +63,7 @@ and checklist stay as they are. The criterion, and the audit of every milestone 
 | PL7d | For every cutoff `L`, the set of gauge-fixed Ponzano–Regge values at cuts `≤ L` is unchanged by all four 3D Pachner moves: no cited source states it. Freidel–Louapre (2003, §IV) give the gauge-fixed amplitude, and the forward inclusions are on `main`; the backward inclusion (the bigger complex has no value at cuts `≤ L` outside the smaller one's) has numerical support only | passed on 2 Dec 2026 (numerics, not proof): over all spanning trees of the rank-3 ambients (enumeration equal to Kirchhoff's count), for the 2-3 and 1-4 moves and their inverses, the value sets at cuts `≤ L` are equal for `L = 3, 4` (84 and 165 values for 2-3, 168 and 345 for 1-4, also with the new edge cut up to `2L`), with no value outside, while the truncation binds; `L = 5` was checked only on sampled ambients of cycle rank 1 and 2 |
 | CO27 | "The generic loop has one [cusp]": the cited source (Hindmarsh–Kibble 1995, after (3.17)) calls cusps generic only "in a loose sense" and says that the curves can avoid each other | done: false as worded in the open-dense sense; an explicit loop whose `a′` and `−b′` curves stay 0.30 apart has no cusp, and so has every loop near it ([docs/notes/conjecture-audit.md](../notes/conjecture-audit.md), §3) |
 | PL7c | `PachnerForwardHyp` (two triangulations of one closed combinatorial 3-manifold have a common descendant under forward 2-3 and 1-4 moves) is stated in no cited source; Adiprasito–Pak, Theorems 1.1 and 1.3, give common stellar subdivisions, which are not chains of forward Pachner moves | done: false as restated, by two counterexamples proven on paper and confirmed numerically ([docs/notes/pl7c-bridge.md](../notes/pl7c-bridge.md)) |
+| PL7e | Two triangulations of one closed combinatorial 3-manifold have isomorphic descendants under forward 2-3 and 1-4 moves: no cited or found source states it. Adiprasito–Pak, Theorem 1.3, give common stellar subdivisions up to isomorphism, which delete edges; the labelled form (PL7c) is false | passed (numerics, not proof): every pair of non-isomorphic combinatorial 3-spheres with the same number of vertices, at most 8 (752 pairs), has isomorphic forward descendants within finite bounds, each search pre-registered, while the labelled join at depth 3 fails on 521 of the 741 pairs with 8 vertices; on `S² × S¹`, ten 10-vertex triangulations found by bistellar reduction (one size, not a census) are joined up to isomorphism in all 45 pairs at depth `≤ 3`, while the labelled join fails on 33. Pairs with different numbers of vertices were not tested ([docs/notes/pl7c-bridge.md](../notes/pl7c-bridge.md), §6) |
 
 ## Gravity and cosmology
 
@@ -303,6 +304,7 @@ it to PL topology, layer 3 to topological 3-manifolds.
 | PL7b | - | Assembly up to homeomorphism: homeomorphic closed 3-manifolds have triangulations related by the moves on `Complex3` (needs Moise's theorem, PL6); consequences for the state sums | R |
 | PL7c | - | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an infinite vertex type (or with the common complex over `V ⊕ ℕ`) | R |
 | PL7d | - | The value sets of the gauge-fixed Ponzano–Regge amplitude at each cutoff are unchanged by the four 3D Pachner moves | R |
+| PL7e | - | Forward confluence up to relabelling: two triangulations of one closed combinatorial 3-manifold on `Complex3` have isomorphic descendants under forward 2-3 and 1-4 moves (an open problem) | R |
 
 - **PL1, done when:** the definitions of the title (complexes in every dimension; links, stars,
   joins, cones; stellar subdivisions and welds; bistellar moves; combinatorial manifolds and PL
@@ -348,6 +350,19 @@ it to PL topology, layer 3 to topological 3-manifolds.
   starts before it passes. Trust checks: the two value sets computed and equal in a small case where
   states are truncated on the new edge; a deliberately wrong comparison (the cut-offs `L` and `L + 1`)
   shown to differ.
+- **PL7e, done when:** either the theorem `forwardConfluent_upToIso` is proven: for an infinite vertex
+  type `V` and closed combinatorial 3-manifolds `K₁`, `K₂ : Complex3 V` (`IsCombManifold`) whose
+  realisations are PL-homeomorphic (`PLHomeomorphic (ofComplex3 K₁) (ofComplex3 K₂)`), there are
+  `Z₁`, `Z₂` and a bijection `e : V ≃ V` with `ForwardMoves K₁ Z₁`, `ForwardMoves K₂ Z₂` and
+  `mapComplex3 Z₁ e.toEmbedding = Z₂`; or a counterexample is proven and recorded in
+  docs/notes/pl7c-bridge.md. It is a conjecture (section "Conjectures"), an open problem with no known proof
+  route; its truth check has passed (docs/notes/pl7c-bridge.md, §6). Pieces: forward chains for the
+  stellar subdivisions (PL7a's p4, on `main`); forward chains transported along a relabelling
+  (`ForwardMoves.map`, on `main`); the open core, that two forward descendants of one complex have
+  isomorphic forward descendants; and the reduction of the theorem to that core through common stellar
+  subdivisions (Adiprasito–Pak, Theorem 1.3, with PL4). Trust checks: two non-isomorphic triangulations
+  of S³ with isomorphic forward descendants, decided in Lean; the labelled form fails (PL7c's
+  counterexample `C₃ ⋆ C₃` with `(0 3)`). Statement card: docs/cards/forward-confluence-up-to-iso.md.
 
 ### Quantum groups and state-sum TQFTs
 
