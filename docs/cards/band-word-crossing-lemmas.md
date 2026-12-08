@@ -21,7 +21,7 @@ All in `namespace Lightlike.TemperleyLieb`, over `{k} [Field k] (a : kˣ)`, the 
 `bundleX (a : k) (eA a) s m n` (direct) and `bundleX ((a : k)⁻¹) (eA a) s m n` (inverse), the frozen `BWord` interface of
 `BandWord.lean` (no new constructor).
 
-### (W) A band crosses the legs of a dual vertex from the left, direct crossing  (`TemperleyLieb/WopSlideLeft.lean`)
+### (W) A band crosses the legs of a dual vertex from the left, direct crossing  (`Lightlike/Diagram/WopSlideLeft.lean`)
 
 ```lean
 /-- **A band of `c` strands crosses the legs of a dual vertex from the left as it crosses its channel** (direct
@@ -57,19 +57,24 @@ X_d(0; |bs|, n)`, `|bs| = ∑ ν`. Hypotheses: the triangle conditions at every 
 mirrored statement moves a band on the left. For: every isotopy that passes a strand bundle over or under a part of a
 network: reduces each such move to one rewrite, whatever the part contains (cups, caps, projectors, vertices,
 crossings). -/
-theorem BWord.bundleX_evalFrom (a : kˣ) (d : Bool) (ν : L → ℕ) {bs bs' : List L} {w : BWord L}
-    (h : BWord.bandsFrom bs w = some bs') (hadm : BWord.AdmissibleFrom ν bs w) (n : ℕ) :
-    bundleX (crossCoef a d) (eA a) 0 (strandsBelow ν bs' bs'.length) n * BWord.evalFrom a ν bs w =
-      sh n (BWord.evalFrom a ν bs w) * bundleX (crossCoef a d) (eA a) 0 (strandsBelow ν bs bs.length) n
+theorem BWord.bundleX_evalFrom_right (a : kˣ) (d : Bool) (ν : L → ℕ) {bs bs' : List L} {w : BWord L}
+    (h : BWord.bandsFrom bs w = some bs') (hadm : BWord.AdmFrom ν bs w) (s : ℕ) :
+    bundleX (crossCoef a d) (eA a) 0 (bandStrands ν bs') s * BWord.evalFrom a ν bs w =
+      sh s (BWord.evalFrom a ν bs w) * bundleX (crossCoef a d) (eA a) 0 (bandStrands ν bs) s
 ```
-Route: induction on `w`; one case per generator, each the shifted form of a lemma on main, pushed past the other
+(and `BWord.bundleX_evalFrom_left`, the band on the left). Route taken: a band word satisfying its conditions is a
+Temperley–Lieb word (`BWord.isTLWord_evalFrom`, one case per generator from the `isTLWord_*` lemmas of
+`WordMembership`); the left pass with the direct crossing over any such word is `bundleX_mul_sh_of_word` on main; the
+right pass with the direct crossing is one new induction over the word (`bundleX_mul_word_crossed`); the two inverse
+senses follow by cancelling crossings. A crossing inside the block lies in the subalgebra, so no bundle Yang–Baxter
+relation is needed. The route first sized was: induction on `w`; one case per generator, each the shifted form of a lemma on main, pushed past the other
 bands of the block (`push_far_left`, `push_far_right_*`, `sh_bundleX_add`): cup `bundleX_cup_crossed`, cap
 `bundleX_cap_crossed` / `bundleX_nestCap_crossed`, projector `bundleX_jwAt_crossed`, `V` `bundleX_Vop_crossed`, `W`
 `bundleX_Wop_crossed`, crossing in the block: the bundle Yang–Baxter relation (`cross_braid` lifted to bundles;
 PROXY: not on main as a bundle statement, so part of this item). Both crossing senses: the inverse forms of (W) and
 of each generator case.
 
-### (R) The drawing seen from behind  (`Lightlike/Diagram/BandReflect.lean`)
+### (R) The drawing seen from behind  (`Lightlike/TemperleyLieb/BandReflect.lean`)
 
 ```lean
 /-- The band word seen from behind: positions reflected left to right within its width, the two legs of every
@@ -78,9 +83,14 @@ def BWord.behind [Inhabited L] (w : BWord L) : BWord L
 
 /-- **A closed band word and its view from behind have the same closed value.** For: comparing two drawings of a
 network whose vertex rotations are mirror images; any statement made for one drawing transfers to the other. -/
-theorem BWord.closedVal_behind (a : kˣ) (ν : L → ℕ) (w : BWord L) (hw : BWord.bands w = some []) :
+theorem BWord.closedVal_behind (a : kˣ) (ν : L → ℕ) (w : BWord L) (hw : BWord.bands w = some [])
+    (hfit : BWord.Fits a ν w) :
     closedVal (BWord.eval a ν (BWord.behind w)) = closedVal (BWord.eval a ν w)
 ```
+The hypothesis `BWord.Fits a ν w`: caps close bands of equal width, parity and triangle conditions at every `V` and
+`W`, and the quantum integers nonzero below the projector widths; it holds within the level. The stronger
+`BWord.eval_behind` (the same operator, not only the closed value) is proved with it.
+
 Route (PROXY): the strand reversal `ρ_N` of the first `N` positions of the model (fixes the vacuum) conjugates
 `modelE q i` to `modelE q⁻¹ (N - 2 - i)`; with `q ↦ q⁻¹` turning each crossing into the other sense, the reflected word
 with kept crossing senses evaluates at `a` as the word at `a`. Each generator needs its conjugation lemma (cups and caps
