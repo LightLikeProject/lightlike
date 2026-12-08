@@ -1317,6 +1317,11 @@ milestones:
     reason: "its done-when (the value sets at each cutoff are unchanged by all four 3D Pachner moves) is stated in no cited source; the backward inclusion has numerical support only (docs/tasks/milestones.md, Conjectures)"
     refs:
       - {ref: freidel-louapre-2003, location: "Section IV"}
+  PL7e:
+    class: conjecture
+    reason: "its done-when (isomorphic descendants under forward 2-3 and 1-4 moves) is stated in no cited source; the cited theorem gives common stellar subdivisions up to isomorphism (docs/tasks/milestones.md, Conjectures)"
+    refs:
+      - {ref: adiprasito-pak-2024, location: "Theorem 1.3", check: "stellar"}
   SP1:
     class: sourced
     refs:
@@ -2257,6 +2262,9 @@ milestones:
     refs:
       - {ref: barrett-naish-guzman-2009, location: "§2.2.1", check: "Pachner moves"}
       - {ref: freidel-louapre-2004, location: "Section III", check: "gauge"}
+  QU6:
+    class: exploratory
+    reason: "infrastructure milestone: a free ribbon category on labelled strands and coupons, its evaluation in the Temperley–Lieb model and certificate replay; its done-when is a Lean interface (docs/cards/string-diagram-engine.md), not a published theorem"
   RC4:
     class: sourced
     refs:

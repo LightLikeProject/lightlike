@@ -2912,6 +2912,7 @@ import Lightlike.TemperleyLieb.Gram
 import Lightlike.TemperleyLieb.GramVanish
 import Lightlike.TemperleyLieb.Expansion
 import Lightlike.TemperleyLieb.ShiftComm
+import Lightlike.TemperleyLieb.StrandWord
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
@@ -3538,3 +3539,4 @@ import Lightlike.TuraevViro.Star33Flip1345
 import Lightlike.TuraevViro.Star33Cut01
 import Lightlike.TuraevViro.CraneYetterVertexReversal
 import Lightlike.TuraevViro.Star33AfterMirror
+import Lightlike.TuraevViro.CraneYetterReversal

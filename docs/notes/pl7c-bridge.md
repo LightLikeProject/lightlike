@@ -428,7 +428,7 @@ Owner's order of 3 December 2026: numbers only. Rules, cases and controls were f
   isomorphism: 35 at depth 5 and 12 at depth 6 on the smaller side, in each case equal to `Δ`, so the
   smaller sphere reaches the larger one itself, up to isomorphism, by `Δ` 2-3 moves. The labelled
   control fails in all 47. **So (a) holds, within these finite bounds, on every pair of 3-spheres with
-  at most 8 vertices** (all 741 pairs with 8 vertices, the 11 with 6 and 7, and `susp-octahedron`,
+  the same number of vertices, at most 8** (all 741 pairs with 8 vertices, the 11 with 6 and 7, and `susp-octahedron`,
   `C3*C5`), while the labelled join at depth 3 fails on 521 of the 741 pairs with 8 vertices (E3b). This is evidence for (a), not a proof, and it
   says nothing about manifolds other than `S³`.
 - **E5, conjecture (a) on `S² × S¹`: PASS** (MEASURED). Ten triangulations of `S² × S¹` with 10 vertices

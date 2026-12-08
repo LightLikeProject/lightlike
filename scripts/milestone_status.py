@@ -90,7 +90,7 @@ def schema_problems(ms, data, v1):
             probs.append(f"{where}: not a milestone of milestones.md")
             continue
         e = e or {}
-        allowed = {"issue", "ranking", "items"} if mid in v1 else {"issue", "items"} if mid in v2 else {"issue"}
+        allowed = {"issue", "ranking", "items"} if mid in v1 or mid in v2 else {"issue"}
         for k in e:
             if k not in allowed:
                 probs.append(f"{where}: key {k!r} is not allowed" + ("" if mid in v1 or mid in v2
@@ -119,11 +119,15 @@ def schema_problems(ms, data, v1):
 
 def v2_ids(ms, data):
     """The v2.0 milestones: the areas and sizes under `v2.0:` of docs/tasks/checklists.yaml, minus
-    its `later:` (owner, 2 Dec 2026). Planning only: v2.0 checklists are checked for their format
+    its `later:`, plus its `include:` (owner, 2 Dec 2026). Planning only: v2.0 checklists are checked for their format
     here and computed like v1.0 (owner, 2 Dec 2026: the board counts them, and their issues say the
     project works on them, not open for /claim); tasks.py still lists them as not scheduled."""
     v2 = data.get("v2.0")
-    return {m["id"] for m in ms.values() if T.in_v1(m, v2)} if v2 else set()
+    if not v2:
+        return set()
+    # `include:` adds milestones outside the v2.0 areas (QU6, the string-diagram engine, is in quantum-groups).
+    extra = {i for i in (v2.get("include") or []) if i in ms and i not in (v2.get("later") or [])}
+    return {m["id"] for m in ms.values() if T.in_v1(m, v2)} | extra
 
 
 def v2_problems(v2, ids, v1):
@@ -571,6 +575,9 @@ def selftest():
     ids2 = v2_ids(ms2, {"v2.0": good})
     if ids2 != {"A1"} or v2_problems(good, ids2, set()):
         fails.append(f"v2.0: a consistent block gave {ids2} and {v2_problems(good, ids2, set())}")
+    inc = dict(good, count=2, include=["A2"], milestones=["A1", "A2"])
+    if v2_ids(ms2, {"v2.0": inc}) != {"A1", "A2"} or v2_problems(inc, v2_ids(ms2, {"v2.0": inc}), set()):
+        fails.append(f"v2.0: `include:` gave {v2_ids(ms2, {'v2.0': inc})}, not A1 A2")
     bad2 = dict(good, count=2, milestones=["A1", "A2"])
     if len(v2_problems(bad2, ids2, {"A1"})) != 3:
         fails.append(f"v2.0: a planted bad block gave {v2_problems(bad2, ids2, {'A1'})}")

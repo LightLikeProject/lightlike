@@ -315,8 +315,8 @@ Done-when texts and trust checks: [milestones.md](milestones.md#pl-topology).
 
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
-| [`T-PL1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL1%22) | Simplicial complexes in every dimension; links, stars, joins, cones; stellar subdivisions and welds; … | lickorish-1999 | M | intermediate |  |
 | [`T-PL2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL2%22) | Pachner's theorem: closed combinatorial manifolds are stellar-equivalent exactly when they are related by … | lickorish-1999 | L | advanced |  |
+| [`T-PL1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL1%22) | Simplicial complexes in every dimension; links, stars, joins, cones; stellar subdivisions and welds; … | lickorish-1999 | M | intermediate |  |
 | [`T-PL4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL4%22) | Geometric realisations, PL maps and PL homeomorphisms; Newman's theorem: PL-homeomorphic realisations exactly … | lickorish-1999 | L | advanced | PL2 |
 | [`T-PL7a`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7a%22) | Assembly up to PL homeomorphism: PL-homeomorphic closed combinatorial 3-manifolds have triangulations related … | turaev-1994, lickorish-1999 | M | intermediate | PL2, PL4 |
 | [`T-PL5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL5%22) | The topology Moise's proof needs: Jordan curve and Schoenflies theorems in the plane, and the 3-dimensional … | moise-1977, mccleary-2006 | R | research-level |  |
@@ -324,6 +324,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#pl-topology).
 | [`T-PL7b`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7b%22) | Assembly up to homeomorphism: homeomorphic closed 3-manifolds have triangulations related by the moves on … | turaev-1994, lickorish-1999 | R | research-level | PL7a, PL6 |
 | [`T-PL3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL3%22) | The classification of closed combinatorial surfaces up to 2D bistellar moves | lickorish-1999, moise-1977 | L | advanced |  |
 | [`T-PL7c`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7c%22) | Unconditional triangulation independence of the regularised Ponzano–Regge amplitude on the PL side, for an … | conjecture | R | research-level | PL2, PL4, PL7a |
+| [`T-PL7e`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7e%22) | Forward confluence up to relabelling: two triangulations of one closed combinatorial 3-manifold on `Complex3` … | conjecture | R | research-level | PL2, PL4, PL7a |
 | [`T-PL7d`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-PL7d%22) | The value sets of the gauge-fixed Ponzano–Regge amplitude at each cutoff are unchanged by the four 3D Pachner … | conjecture | R | research-level |  |
 
 ### Quantum groups and state-sum TQFTs
@@ -337,6 +338,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#quantum-groups-a
 | [`T-QU4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU4%22) | Biedenharn–Elliott identity for all spins; Ponzano–Regge amplitude; invariance under the 2-3 move at the … | edmonds-1957, varshalovich-1988, barrett-naish-guzman-2009, … | M | intermediate | HA4 |
 | [`T-QU5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU5%22) | Triangulation independence of the regularised Ponzano–Regge amplitude as far as it goes without Pachner's … | barrett-naish-guzman-2009, freidel-louapre-2004 | M | intermediate |  |
 | [`T-QU2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU2%22) | The Crane–Yetter state sum: quantum 15j symbols at roots of unity, invariance under the 4D Pachner moves | cky-1997 | L | advanced | QU1, SF3 |
+| [`T-QU6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU6%22) | A braided string-diagram engine: the free ribbon category on labelled self-dual strands and coupons, its … | exploratory | L | advanced |  |
 
 ### Random geometry
 
