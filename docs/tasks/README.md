@@ -337,6 +337,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#quantum-groups-a
 | [`T-QU4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU4%22) | Biedenharn–Elliott identity for all spins; Ponzano–Regge amplitude; invariance under the 2-3 move at the … | edmonds-1957, varshalovich-1988, barrett-naish-guzman-2009, … | M | intermediate | HA4 |
 | [`T-QU5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU5%22) | Triangulation independence of the regularised Ponzano–Regge amplitude as far as it goes without Pachner's … | barrett-naish-guzman-2009, freidel-louapre-2004 | M | intermediate |  |
 | [`T-QU2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU2%22) | The Crane–Yetter state sum: quantum 15j symbols at roots of unity, invariance under the 4D Pachner moves | cky-1997 | L | advanced | QU1, SF3 |
+| [`T-QU6`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-QU6%22) | A braided string-diagram engine: the free ribbon category on labelled self-dual strands and coupons, its … | exploratory | L | advanced |  |
 
 ### Random geometry
 

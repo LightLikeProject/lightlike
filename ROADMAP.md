@@ -141,7 +141,7 @@ Each foundation is cut to what the areas that use it need, so that no area build
   invariants. Used by 3D and 4D state sums and low-dimensional gravity.
 - **Open:** in the plan, the triangulation independence of the Ponzano–Regge amplitude (it needs
   the PL chain PL4–PL7 and the removal of the spin cutoff), and the quantum identities for `r ≥ 4`.
-- **Milestones:** 5 · [milestones](docs/tasks/milestones.md#quantum-groups-and-state-sum-tqfts) · [tasks](docs/tasks/README.md#quantum-groups-and-state-sum-tqfts) · [done](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+is%3Aclosed+reason%3Acompleted+label%3Amilestone+label%3A%22area%3A+quantum-groups%22)
+- **Milestones:** 6 · [milestones](docs/tasks/milestones.md#quantum-groups-and-state-sum-tqfts) · [tasks](docs/tasks/README.md#quantum-groups-and-state-sum-tqfts) · [done](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+is%3Aclosed+reason%3Acompleted+label%3Amilestone+label%3A%22area%3A+quantum-groups%22)
 
 ### Random geometry
 

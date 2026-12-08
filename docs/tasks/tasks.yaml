@@ -2,13 +2,13 @@
 # Do not edit by hand.
 # The plan only: who works on a task, and whether it is done, is on its GitHub issue.
 summary:
-  tasks: 307
-  by_kind: {"milestone": 219, "proof": 65, "upstream": 23}
-  by_size: {"S": 23, "M": 122, "L": 112, "R": 49}
-  by_difficulty: {"intermediate": 145, "advanced": 81, "research-level": 81}
-  by_area: {"geometry": 51, "cosmology": 29, "semiclassical": 9, "cft": 5, "dynamics": 3, "gauge-constrained": 5, "harmonic-analysis": 17, "operator-algebras": 22, "asymptotics": 5, "qft-rg": 6, "pl-topology": 14, "quantum-groups": 10, "random-geometry": 5, "asymptotic-safety": 4, "canonical-qg": 16, "causal-sets": 12, "dynamical-triangulations": 5, "gft-tensor": 8, "holography": 8, "low-dim-gravity": 7, "matrix-models": 5, "ncg": 6, "perturbative-qg": 8, "regge": 6, "spin-foams": 20, "string-theory": 11, "twistors": 6, "other": 4}
-  by_source_class: {"sourced": 281, "structural": 23, "conjecture": 3}
-  by_priority_basis: {"canonical": 134, "highly cited": 83, "unlocks many": 5, "recent": 13, "other": 49}
+  tasks: 308
+  by_kind: {"milestone": 220, "proof": 65, "upstream": 23}
+  by_size: {"S": 23, "M": 122, "L": 113, "R": 49}
+  by_difficulty: {"intermediate": 145, "advanced": 82, "research-level": 81}
+  by_area: {"geometry": 51, "cosmology": 29, "semiclassical": 9, "cft": 5, "dynamics": 3, "gauge-constrained": 5, "harmonic-analysis": 17, "operator-algebras": 22, "asymptotics": 5, "qft-rg": 6, "pl-topology": 14, "quantum-groups": 11, "random-geometry": 5, "asymptotic-safety": 4, "canonical-qg": 16, "causal-sets": 12, "dynamical-triangulations": 5, "gft-tensor": 8, "holography": 8, "low-dim-gravity": 7, "matrix-models": 5, "ncg": 6, "perturbative-qg": 8, "regge": 6, "spin-foams": 20, "string-theory": 11, "twistors": 6, "other": 4}
+  by_source_class: {"sourced": 281, "structural": 23, "exploratory": 1, "conjecture": 3}
+  by_priority_basis: {"canonical": 134, "highly cited": 83, "unlocks many": 5, "recent": 13, "other": 50}
 tasks:
   - id: "T-GE1"
     kind: "milestone"
@@ -3298,6 +3298,36 @@ tasks:
       - {"id": "p5", "kind": "piece", "text": "Combinatorial 2-spheres are connected closed pseudo-surfaces with Euler characteristic 2, and are exactly the intrinsic triangulated 2-spheres", "decls": ["Lightlike.PR.IsSphere2.invariants", "Lightlike.PR.isSphere2_iff_isSurfaceSphere"]}
       - {"id": "p6", "kind": "piece", "text": "Partial answers: the cutoff is irrelevant when the gauge set forces every edge (amplitude 1), and the amplitude with finite cutoffs depends on the maximal tree on a ring of three tetrahedra", "decls": ["Lightlike.PR.amplitudeGF_of_forcesAll", "Lightlike.PR.Test.Manifold.amplitudeGF_S3_star", "Lightlike.PR.Test.Ring.amplitudeGF_tree_dependent", "Lightlike.PR.Test.Ring.not_eqvGen_exchange_T1_T2"]}
       - {"id": "r1", "kind": "review", "text": "The scope of the milestone (the six bullets of ‘what is proven’ in docs/tasks/milestones.md, QU5) is covered by m1 and p1 to p6, and nothing in them claims triangulation independence", "review_evidence": "Compared the QU5 text of docs/tasks/milestones.md ('what is proven' and 'what it does not give') with the items. Proven clauses: the 1-4 move (p1: weight_move14, amplitude_move14); invariance along chains of 2-3, 3-2, 1-4, 4-1 moves, also with a maximal tree (m1: amplitudeGF_eqvGen, amplitudeGF_eqvGen_tree, catalogued as LL-0027); recognition of the 3-2 and 4-1 moves on any complex (p2: IsMove32, amplitudeGF_move32, amplitudeGF_move41); tree exchanges leave the amplitude unchanged for every cutoff (p3: amplitudeGF_exchange, amplitudeGF_eqvGen_exchange, LL-0028); closed combinatorial 3-manifolds preserved by the moves (p4: isCombManifold_move23_iff, isCombManifold_move14_iff, isCombManifold_iff_of_eqvGen); combinatorial 2-spheres are connected closed pseudo-surfaces of Euler characteristic 2 and exactly the intrinsic spheres (p5: IsSphere2.invariants, isSphere2_iff_isSurfaceSphere); the partial answers (p6: amplitudeGF_of_forcesAll, amplitudeGF_S3_star, amplitudeGF_tree_dependent, not_eqvGen_exchange_T1_T2). Every clause of the milestone text has an item. None of the item texts, docstrings or catalogue notes claims triangulation independence: LL-0027 states that independence of the gauge tree in general and removal of the cutoff are not proven, and the entry for the tree-dependence counterexample says the ring of three tetrahedra is not a manifold, outside the assumptions of Freidel-Louapre tree independence, which is stated for triangulated 3-manifolds. Nothing is missing and nothing is overclaimed; no difference to report."}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
+  - id: "T-QU6"
+    kind: "milestone"
+    title: "A braided string-diagram engine: the free ribbon category on labelled self-dual strands and coupons, its evaluation in the Temperley–Lieb/Jones–Wenzl model, drawing independence of planar networks, and replay of equality certificates"
+    milestone: "QU6"
+    area: "quantum-groups"
+    tier: "established"
+    source_class: "exploratory"
+    source: "exploratory: infrastructure milestone: a free ribbon category on labelled strands and coupons, its evaluation in the Temperley–Lieb model and certificate replay; its done-when is a Lean interface (docs/cards/string-diagram-engine.md), not a published theorem"
+    priority: 6
+    priority_basis: "other"
+    size: "L"
+    difficulty: "advanced"
+    mode: "exclusive"
+    deps: []
+    checks: ["a certificate for the two drawings of `JB(c) = JB(mirror c)` (at least 50 slices) replays in the kernel", "the same certificate with one crossing sense flipped is rejected and the flipped identity is false at `r = 4`", "the loop and the Hopf link evaluate to the values on `main`"]
+    release: "not-scheduled"
+    ranking: 56
+    labels: ["milestone", "area: quantum-groups", "size: L", "advanced"]
+    checklist:
+      - {"id": "m1", "kind": "main", "text": "The free ribbon category on labelled strands and coupons evaluates into the Temperley–Lieb model, well defined on the quotient, with drawing independence of planar networks and sound certificate replay (docs/cards/string-diagram-engine.md, (a))", "decls": [], "hint": "Items p1 to p6 together; statement card docs/cards/string-diagram-engine.md."}
+      - {"id": "p1", "kind": "piece", "text": "Engine words of slices, their typing, and FreeRibbon as their quotient by the planar rules, with Mathlib's Category and MonoidalCategory instances and an ExactPairing [ℓ] [ℓ] for every label", "decls": [], "hint": "Size 0.8–1.5 parts (estimate)."}
+      - {"id": "p2", "kind": "piece", "text": "The evaluation into the Temperley–Lieb model respects identities, composition and tensor products, and every planar rule (swap, zig, zag, loop, jwAbs, bendV, bendW, rotJw) is sound (eval_congr)", "decls": [], "hint": "Size 0.6–1.2 parts (estimate)."}
+      - {"id": "p3", "kind": "piece", "text": "Two closed crossing-free words with isomorphic labelled maps have the same closed value (closedVal_eval_eq_of_mapIso), with the kernel checker of map isomorphisms", "decls": [], "hint": "Size 2.95–5.85 parts (estimate); off the critical path if certificates cover every planar gap."}
+      - {"id": "p4", "kind": "piece", "text": "The braided layer: BraidedCategory, the twist with twist_tensor, and soundness of R2, R3, natV, natW, natJw, natCup, natCap, legBraid and curl", "decls": [], "hint": "Size 1.0–2.0 parts (estimate); new on the way: bundle R3, the W vertex crossed from the left, the strand curl."}
+      - {"id": "p5", "kind": "piece", "text": "Certificate replay: replay and replay_sound, by structural recursion so that the kernel reduces it", "decls": [], "hint": "Size 0.8–1.5 parts (estimate)."}
+      - {"id": "p6", "kind": "piece", "text": "Bridges: the Gen words and the glued 15j words are engine terms (eval_eq_evalWordQ, closedVal_word_eq_eval), and the crossing generator evaluates to bundleX", "decls": [], "hint": "Size 0.4–0.8 parts (estimate)."}
+      - {"id": "t1", "kind": "trust", "text": "A certificate found outside Lean for the two drawings of JB(c) = JB(mirror c), at least 50 slices, replays in the kernel", "decls": [], "hint": "Size with t2, t3: 0.2–0.4 parts (estimate)."}
+      - {"id": "t2", "kind": "trust", "text": "The same certificate with one crossing sense flipped is rejected by replay, and the flipped identity is false at r = 4 on a discriminating colouring", "decls": []}
+      - {"id": "t3", "kind": "trust", "text": "The evaluation of the loop and of the Hopf link agrees with closedVal_trace_jw and the Hopf-link values on main", "decls": []}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-RN1"
     kind: "milestone"
