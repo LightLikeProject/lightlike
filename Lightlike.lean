@@ -2913,6 +2913,16 @@ import Lightlike.TemperleyLieb.GramVanish
 import Lightlike.TemperleyLieb.Expansion
 import Lightlike.TemperleyLieb.ShiftComm
 import Lightlike.TemperleyLieb.StrandWord
+import Lightlike.TemperleyLieb.StrandGraph
+import Lightlike.TemperleyLieb.EdgeComponents
+import Lightlike.TemperleyLieb.StrandExpansion
+import Lightlike.TemperleyLieb.MarkedComponents
+import Lightlike.TemperleyLieb.StrandLocal
+import Lightlike.TemperleyLieb.StrandMarks
+import Lightlike.TemperleyLieb.StrandBoxes
+import Lightlike.TemperleyLieb.DartMap
+import Lightlike.TemperleyLieb.BandWord
+import Lightlike.TemperleyLieb.BandMap
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
