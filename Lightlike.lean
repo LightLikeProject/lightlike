@@ -2892,6 +2892,7 @@ import Lightlike.TemperleyLieb.Contraction
 import Lightlike.TemperleyLieb.Kappa
 import Lightlike.TemperleyLieb.QNumbers
 import Lightlike.TemperleyLieb.ChannelFusion
+import Lightlike.TemperleyLieb.ChannelVanish
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.MarkovTrace
@@ -2923,6 +2924,7 @@ import Lightlike.TemperleyLieb.StrandBoxes
 import Lightlike.TemperleyLieb.DartMap
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.BandMap
+import Lightlike.TemperleyLieb.BandBoxSymm
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
