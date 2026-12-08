@@ -2634,6 +2634,7 @@ import Lightlike.TuraevViro.CraneYetterStarSum
 import Lightlike.TuraevViro.CraneYetterLinkTree
 import Lightlike.TuraevViro.CraneYetterEdgeStarTree
 import Lightlike.TuraevViro.CraneYetterCrossRemove
+import Lightlike.TuraevViro.BundleXWopInv
 import Lightlike.TuraevViro.CraneYetterReRoot
 import Lightlike.TuraevViro.CraneYetterNet15jQ
 import Lightlike.TuraevViro.CraneYetterNet15jR
@@ -3535,3 +3536,5 @@ import Lightlike.Poincare.PauliLubanskiMasslessSq
 import Lightlike.SU2.UpstreamBridge
 import Lightlike.TuraevViro.Star33Flip1345
 import Lightlike.TuraevViro.Star33Cut01
+import Lightlike.TuraevViro.CraneYetterVertexReversal
+import Lightlike.TuraevViro.Star33AfterMirror
