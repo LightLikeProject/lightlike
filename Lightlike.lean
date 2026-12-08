@@ -2948,6 +2948,7 @@ import Lightlike.TuraevViro.Star33BeforeJoin
 import Lightlike.TuraevViro.Star33BeforeJoinSum
 import Lightlike.TuraevViro.Star33BeforeJoinVanish
 import Lightlike.TuraevViro.Star33BeforeJoinFinal
+import Lightlike.TuraevViro.Star33BeforeGateVanish
 import Lightlike.TuraevViro.BandRotationFree
 import Lightlike.TuraevViro.NetFMove
 import Lightlike.TuraevViro.MidBandRect
