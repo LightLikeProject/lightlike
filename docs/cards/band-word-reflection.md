@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Result | `BWord.behind`, `BWord.eval_behind`, `BWord.closedVal_behind` (namespace `Lightlike.TemperleyLieb`), proved; no catalogue entry |
+| Result | `BWord.behind`, `BWord.eval_behind`, `BWord.closedVal_behind`, and the discharge of their hypothesis `BWord.fits_of_admissible`, `BWord.fits_of_qAdm`, `BWord.closedVal_behind_of_qAdm` (namespace `Lightlike.TemperleyLieb`), proved; no catalogue entry |
 | Files | `Lightlike/TemperleyLieb/BandReflect.lean` |
 | Source | L. H. Kauffman and S. Lins, *Temperley–Lieb recoupling theory and invariants of 3-manifolds*, Annals of Mathematics Studies 134, Princeton (1994), Chap. 4 (the value of a network depends only on its isotopy class in 3-space; a rotation by `π` about a vertical axis in the plane of the drawing is such an isotopy) |
 | Card written | before the proofs; the statements below are proved as written |
@@ -128,3 +128,27 @@ The pass of run 2 is post hoc and is supporting evidence only. The Lean proof is
 1. Kauffman–Lins state isotopy invariance for whole networks; here it is the single rotation about the vertical axis,
    for every band word, as an identity of operators.
 2. The hypothesis `BWord.Fits` (section 4).
+
+## 6. Discharging the hypothesis
+
+`BWord.Fits a ν w` is split into two conditions on the widths, which do not involve `q`, and the level bound:
+
+```lean
+/-- equal widths at a cap; at a vertex a vertex argument f with c + 2f = x + y, f ≤ x, f ≤ y -/
+def BGenB.Admissible (ν : L → ℕ) (bs : List L) : BGenB L → Prop
+def BWord.Admissible (ν : L → ℕ) : BWord L → Prop
+
+theorem BWord.fits_of_admissible (a : kˣ) (ν : L → ℕ) : ∀ w : BWord L,
+    BWord.Admissible ν w → (∀ ℓ, JWOk (a ^ 2) (ν ℓ)) → BWord.Fits a ν w
+
+theorem BWord.fits_of_qAdm [DecidableEq L] {r : ℕ} {θ₀ : ℝ} (hθ : TV.IsRootAngle r θ₀) (hr : 2 ≤ r) (a : ℂˣ)
+    (ha : a ^ 2 = TV.qE θ₀) (ν : L → ℕ) (w : BWord L) (hc : BWord.capsMatch w = true)
+    (hq : ∀ t ∈ BWord.triads w, TV.qAdm r (ν t.1) (ν t.2.1) (ν t.2.2)) (hν : ∀ ℓ, ν ℓ ≤ r - 2) :
+    BWord.Fits a ν w
+```
+
+`BWord.capsMatch w` (every cap closes two bands with the same label) is a property of the word alone and is closed by
+`decide`; `BWord.triads w` lists the label triples (two legs and the band they meet in) at the vertices. With both,
+`BWord.admissible_of_triads` gives `BWord.Admissible ν w` for every colouring with the triangle conditions on the
+triples. Within the level, `TV.qAdm r` at a triple gives the triangle conditions and each width `≤ r - 2`, and the
+projectors on at most `r - 1` strands are defined at `q = e^{± iπ/r}` (`jwOk_root`).
