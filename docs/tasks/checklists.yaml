@@ -1392,8 +1392,8 @@ milestones:
       - id: t1
         kind: trust
         text: "The invariant of S⁴ and of CP² agrees with the known values (Crane–Kauffman–Yetter, J. Knot Theory Ramif. 6 (1997) 177)"
-        decls: []
-        hint: "Missing: no triangulation of S⁴ or CP² and no evaluation of the state sum."
+        decls: [Lightlike.TV.craneYetter_three_bd7_cky, Lightlike.TV.craneYetter_three_sub7_cky, Lightlike.TV.craneYetter_three_cp2, Lightlike.TV.craneYetter_three_cp2_neg, Lightlike.TV.ckyValue]
+        hint: "Lean at r = 3; r = 4 numerically (card). Each state sum is compared with the closed form CY(W) = N^{χ/2} κ^σ (Lightlike.TV.ckyValue): S⁴ as the boundary of the 5-simplex and its 1-5 subdivision (χ = 2, σ = 0), and Kühnel's 9-vertex CP² (Lightlike.TV.cp2_9, χ = 3) in both orientations (σ = 1 and -1, values 2 - 2i and 2 + 2i). At r = 4 the card docs/cards/crane-yetter-s4-cp2-values.md records S⁴ = 4 and CP² = 8e^{-5iπ/8} numerically, the CP² value under a stated sector-invariance assumption."
       - id: t2
         kind: trust
         text: "A wrong q breaks invariance of the state sum under a 4D Pachner move"
