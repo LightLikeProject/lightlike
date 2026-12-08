@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Result | `BWord.behind`, `BWord.eval_behind`, `BWord.closedVal_behind` (namespace `Lightlike.TemperleyLieb`), planned; no catalogue entry |
+| Result | `BWord.behind`, `BWord.eval_behind`, `BWord.closedVal_behind` (namespace `Lightlike.TemperleyLieb`), proved; no catalogue entry |
 | Files | `Lightlike/TemperleyLieb/BandReflect.lean` |
 | Source | L. H. Kauffman and S. Lins, *Temperley–Lieb recoupling theory and invariants of 3-manifolds*, Annals of Mathematics Studies 134, Princeton (1994), Chap. 4 (the value of a network depends only on its isotopy class in 3-space; a rotation by `π` about a vertical axis in the plane of the drawing is such an isotopy) |
-| Card written | before the proofs |
+| Card written | before the proofs; the statements below are proved as written |
 
 ## 1. The statement
 
@@ -49,7 +49,7 @@ On `n` bands (the bands below the generator, `bs`, of length `n`), with the band
 
 Here `q = a²`, `N = (bs.map ν).sum` is the number of strands below, `c` the width of the band `i`, `x, y` the widths
 of the bands `i, i + 1` (for `V`, the legs), `f` the vertex argument of `BGenB.op`, and `c_true = a`, `c_false = a⁻¹`.
-The bands after the reflected generator are the reversed bands after the generator (`BGenB.bands_behind`).
+The bands after the reflected generator are the reversed bands after the generator (the first half of `BGenB.reflectOp_op`).
 
 ## 3. The conjugation lemmas
 
@@ -105,6 +105,15 @@ The planned statement had no hypothesis. Without the cap and triangle conditions
 change the number of strands as its bands do, and the reflection is taken at the wrong width; without `JWOk` the
 projector is the junk value of its recursion (a division by zero read as `0`), which is not mirror symmetric. At a
 root of unity `q = e^{iπ/r}` the conditions hold for every network within the level (widths `≤ r - 2`).
+
+Numbers before the proofs (not the proof): on the model space truncated to the strands in use, at a generic `q` and
+at `q = e^{iπ/r}`, `r = 5, 6` (widths `≤ r - 2`), the six band generators (30 placements each) and the operator lemmas
+of section 3 (20 instances each) agree to `1e-15`, and 24 random fitting closed words per parameter, with crossings
+of both senses, vertices with unequal legs and projectors, have the closed value of their view from behind to
+`2e-14`. Controls differ by at least 10% on most words with a nonzero value: the view from behind with every crossing
+sense flipped, and with the vertex legs not exchanged. The word sampler that keeps enough words with a nonzero value
+was set after a first run in which most random words had the value `0` (a fresh cup fused into a nonzero channel);
+that sampler is post hoc, the identities held in both runs.
 
 ## 5. Differences from the source
 
