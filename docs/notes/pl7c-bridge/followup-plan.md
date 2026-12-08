@@ -128,8 +128,8 @@ pair (labels `0, …, 7`, depth 3 per side) must fail in at least 5 of the 47.
 
 ## E5. Conjecture (a) off the sphere: S² × S¹ (added before running E5)
 
-Complexes. Triangulations of `S² × S¹`, smallest first. The minimum is 10 vertices (Walkup, 1970,
-*Acta Math.* 125; cited from memory, not read). They are generated, not taken from a census: randomised
+Complexes. Triangulations of `S² × S¹`, smallest first. (Walkup, 1970, *Acta Math.* 125, was not read,
+and nothing here is taken from it.) They are generated, not taken from a census: randomised
 bistellar reduction (`followup.s2s1_reduced`, seeds 0–19: a 4-1 move when one exists, else a 3-2 move
 with probability 0.9, else a 2-3 move) from the 12-vertex staircase triangulation `S2xS1` of
 `forward_search.py`. Since every complex found is reached by bistellar moves, each is PL homeomorphic
