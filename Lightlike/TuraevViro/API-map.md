@@ -92,9 +92,10 @@ Pachner move (3-3, 2-4, 4-2, 1-5, 5-1) leaves it unchanged once the local sums a
 changes [42]; the local identities themselves are hypotheses there. At r = 3 with colours 0, 1 the weight of a colouring
 is an integer times a power of q^{1/2} [43], and the state sum of the boundary of the 5-simplex is 2 = N [44]. On the
 3-3 move of the boundary of the 5-simplex at r = 3 the two local sums agree on a boundary colouring, and with the
-quantum dimensions taken at a wrong q they differ [45]. The invariance under the 4D Pachner moves (the local
-identities) and the values on CP² and the comparison of the value on S⁴ with {2} are not yet formalized (the closed form
-of the vertex is checked numerically only). [TODO]
+quantum dimensions taken at a wrong q they differ [45]. At r = 3 the state sum of S⁴, triangulated as the boundary of
+the 5-simplex or as its 1-5 subdivision, is the closed form N^{χ/2} κ^{σ} of {2} at χ = 2 and σ = 0, that is N = 2
+[114]. The invariance under the 4D Pachner moves (the local identities) is not yet formalized (the closed form of the
+vertex is checked numerically only). [TODO]
 
 Towards the vertex as the evaluation of the 15j network of Fig. 23 of {2}, the following steps are proven; they do
 not yet give the equality of the network with the closed form, and they are not the invariance under the moves.
@@ -175,8 +176,17 @@ the weights `cyTetWeight` of the glued tetrahedra [109]. The dual graph of a tri
 through an edge) is connected [110]. Its rooted dual tree lifts to the rooted tree of the edge star that the glued
 family consumes [111]. A crossed node is a twist phase times the Crane–Yetter vertex of its colouring [112]. A network glued
 into a slot of another is the other glued into its slot, so any node of a glued tree can be put at the top of the closed
-word [113]. The
-invariance itself is not yet formalized. [TODO]
+word [113].
+
+On the 3-3 move of the boundary of the 5-simplex, for every r and every colouring of the star within the level, the
+following parts of the local 3-3 identity are proven; the identity itself, and the invariance of the state sum under
+the moves, are not. Before the move, the local sum of the star around 012 is the sum over the colours of 0123 and 012
+of the loop value, the tetrahedron weight and the gated glued host 01245, and in the other orientation its complex
+conjugate [115]; that sum is the gated joined word, with no condition on the colouring [116]. After the move, the
+local sum of the star around 345 is the corresponding sum of the gated glued hosts 01345 [117]; the reversal of the
+six vertices maps it to the star around 012, so it is the joined word, and the local sum, before the move at the
+mirror colouring [118]. When no colouring of 0123 and 012 admits the glued host, the ungated joined word vanishes for
+every colouring with admissible boundary triads [119]. The invariance itself is not yet formalized. [TODO]
 
 At a root of unity, inside a closed word, the tree vector of three blocks bracketed as (a b) c equals the sum over the
 colours F of the blocks b, c with both new triads within the level of the F-move coefficient
@@ -231,7 +241,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 35. Lightlike/TuraevViro/SOrthogonal.lean - `TV.sum_sin_mul_sin_orth`, `TV.sMat_mul_self`
 36. Lightlike/TuraevViro/Hexagon.lean - `TV.Rbr`, `TV.sixJ_half_00`, `TV.sixJ_half_02`, `TV.sixJ_half_22`, `TV.fMat_half_00`, `TV.fMat_half_02`, `TV.fMat_half_22`, `TV.hexagon_half`
 37. Lightlike/TuraevViro/CraneYetter.lean - `TV.cyVertexLoc_zero`, `TV.cyVertexAt_neg`,
-    `TV.craneYetterWeight_zero`
+    `TV.craneYetterWeight_zero`, `TV.craneYetter`, `TV.craneYetterWeight`, `TV.tlDelta`, `TV.tlTheta`, `TV.tlTet`,
+    `TV.cyVertexLoc`, `TV.cyVertexAt`, `TV.cyTetWeight`, `TV.cyN`, `TV.tlDelta_zero`, `TV.tlTheta_zero`, `TV.tlTet_zero`
 38. Lightlike/TuraevViro/QBiedenharnElliott.lean - `TV.qBiedenharnElliott_all`
 39. Lightlike/TuraevViro/TuraevViroMoves.lean - `TV.turaevViro_move23_all`, `TV.turaevViro_move14_all`
 40. Lightlike/TuraevViro/QFifteenJ.lean - `TV.qFifteenJ`, `TV.qFifteenJ_zero`
@@ -354,6 +365,15 @@ colours F of the blocks b, c with both new triads within the level of the F-move
     `TV.NodeKind.word_slot_unbraid`, `TV.StarTree.legs_parent_swap`, `TV.StarTree.vVal_gOf_crossed`
 113. Lightlike/TuraevViro/CraneYetterReRoot.lean - `TV.NodeKind.closedVal_word_reroot`,
     `TV.GlueTree.closedVal_glueWord_reroot`
+114. Lightlike/TuraevViro/CraneYetterCKY.lean - `TV.ckyKappa`, `TV.ckyValue`, `TV.craneYetter_three_bd7_cky`,
+    `TV.craneYetter_three_sub7_cky`
+115. Lightlike/TuraevViro/Star33BeforeCY.lean - `TV.star33GBefore`, `TV.star33Sum_before`, `TV.star33Sum_conj`,
+    `TV.star33Sum_before_one`
+116. Lightlike/TuraevViro/Star33BeforeJoinFinal.lean - `TV.star33Before_join`
+117. Lightlike/TuraevViro/Star33AfterCY.lean - `TV.star33Sum_after`
+118. Lightlike/TuraevViro/Star33AfterMirror.lean - `TV.star33Mirror`, `TV.star33JoinAfter`, `TV.star33After_join`,
+    `TV.star33Sum_345_eq_mirror`
+119. Lightlike/TuraevViro/Star33BeforeGateVanish.lean - `TV.star33JoinWord_eq_zero`
 
 ## References
 
