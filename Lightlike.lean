@@ -2921,6 +2921,7 @@ import Lightlike.TemperleyLieb.StrandLocal
 import Lightlike.TemperleyLieb.StrandMarks
 import Lightlike.TemperleyLieb.StrandBoxes
 import Lightlike.TemperleyLieb.DartMap
+import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
