@@ -2892,6 +2892,7 @@ import Lightlike.TemperleyLieb.Contraction
 import Lightlike.TemperleyLieb.Kappa
 import Lightlike.TemperleyLieb.QNumbers
 import Lightlike.TemperleyLieb.ChannelFusion
+import Lightlike.TemperleyLieb.ChannelVanish
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Negligible
 import Lightlike.TemperleyLieb.MarkovTrace

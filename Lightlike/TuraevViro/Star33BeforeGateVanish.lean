@@ -1,5 +1,6 @@
 import Lightlike.TuraevViro.Star33BeforeJoinFinal
 import Lightlike.TuraevViro.Star33AfterMirror
+import Lightlike.TemperleyLieb.ChannelVanish
 
 /-!
 # The joined word before the 3-3 move vanishes when no colouring of `0123` and `012` admits the glued host
@@ -17,6 +18,9 @@ and for which no colouring of `0123` and `012` admits the glued host (`star33Joi
   colouring admissible away from the slots (`star33BeforeAdmOff_of_bdry`); a channel `e` with no `w` admitting the
   glued host then vanishes as in `closedVal_star33DumbW_channel_eq_zero`
   (`closedVal_star33DumbW_channel_eq_zero_bdry`).
+* Both steps are instances of the general vanishing of a pair projector that fuses only into vanishing channels
+  (`Lightlike.TemperleyLieb.eq_zero_of_fusion_channels`, `Lightlike.TemperleyLieb.eq_zero_of_fusion_colours`): the
+  channels `w` of `Q(g, e)` by index, the channels `e` of `Q(x, y)` by colour.
 * The boundary triads hold for every colouring that admits the glued host (`star33BeforeBdry_of_joinAdm`) and are
   invariant under the mirror `v ↦ 5 - v` (`star33BeforeBdry_mirror`).
 -/
@@ -529,15 +533,12 @@ theorem closedVal_star33DumbW_channel_eq_zero_bdry (hr3 : 3 ≤ r) (c : Finset (
       by_cases h0 : c₁ {0, 2, 3} = 0 ∨ c₁ {0, 1, 2, 3} = 0
       · exact closedVal_mid_band_Qab_zero_leg (θ₀ := -(Real.pi / r)) (Or.inr rfl) (by omega) h0 hg he1
       · exact closedVal_star33Dumb_Qab_off hr3 c₁ hc1 hA1 (by omega) (by omega)
-    rw [hR]
-    refine Finset.sum_eq_zero fun i hi => ?_
-    simp only [Finset.mem_filter, Finset.mem_range] at hi
-    have := min_le_left (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
-    have := min_le_right (c₁ {0, 2, 3}) (c₁ {0, 1, 2, 3})
-    have hig : i ≤ c₁ {0, 2, 3} := by omega
-    have hie : i ≤ c₁ {0, 1, 2, 3} := by omega
-    have hq := qAdm_channel hig hie hi.2
-    refine mul_eq_zero_of_right _ (closedVal_star33Dumb_slotless_off hr3 c₁ hc1 hA1 hig hie hi.2 ?_)
+    refine eq_zero_of_fusion_channels (qE (-(Real.pi / r))) (L := r - 2)
+      (fun Y => closedVal (star33DumbT r c₁ * sh (revJ (locCol v01245 c₁) {0, 2, 4}) Y *
+        cut1RState0 (revJ (locCol v01235 c₁)) (revI (locTet v01235 c₁)) (qE (-(Real.pi / r)))
+          ((aHalf (-(Real.pi / r)) : ℂ))⁻¹)) hR fun i hig hie hle => ?_
+    have hq := qAdm_channel hig hie hle
+    refine closedVal_star33Dumb_slotless_off hr3 c₁ hc1 hA1 hig hie hle ?_
     by_contra hcon
     obtain ⟨h1, h2⟩ := not_or.mp hcon
     obtain ⟨z, hz1, hz2⟩ := not_not.mp h1
@@ -559,7 +560,8 @@ theorem closedVal_star33DumbW_channel_eq_zero_bdry (hr3 : 3 ≤ r) (c : Finset (
 colouring within the level with its 18 boundary triads, `⟨T'' · sh_s Q(x, y) · B''⟩ = 0` at `q = e^{-iπ/r}`
 (`T'' = star33DumbTW`, `B'' = star33DumbBW`, `s = 024 + c {0, 2, 3}`, `x = c {1, 2, 3}`, `y = c {0, 1, 3}`). The
 bundle `(x, y)` fuses (`closedVal_star33DumbW_Qab_off`, at one recolouring admissible away from the slots), and every
-channel vanishes (`closedVal_star33DumbW_channel_eq_zero_bdry`). For `r ≤ 2` the zero colouring admits the glued
+channel vanishes (`closedVal_star33DumbW_channel_eq_zero_bdry`), so the word vanishes
+(`Lightlike.TemperleyLieb.eq_zero_of_fusion_colours`). For `r ≤ 2` the zero colouring admits the glued
 host, so the hypothesis is empty. -/
 theorem star33JoinWord_eq_zero (r : ℕ) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2)
     (hB : star33BeforeBdry r c) (hJA : ¬ star33JoinAdm r c) :
@@ -593,21 +595,12 @@ theorem star33JoinWord_eq_zero (r : ℕ) (c : Finset (Fin 6) → ℕ) (hc : ∀ 
   obtain ⟨t1, b1, p1⟩ := star33DumbW_colB1 r c e0 w0
   obtain ⟨-, -, f3, f4, -⟩ := star33ColB1_faces c e0 w0
   rw [t1, b1, p1, f3, f4] at key
-  rw [key]
-  refine Finset.sum_eq_zero fun j hj => ?_
-  simp only [Finset.mem_filter, Finset.mem_range] at hj
-  have := min_le_left (c {1, 2, 3}) (c {0, 1, 3})
-  have := min_le_right (c {1, 2, 3}) (c {0, 1, 3})
-  have hjx : j ≤ c {1, 2, 3} := by omega
-  have hjy : j ≤ c {0, 1, 3} := by omega
-  have hq := qAdm_channel hjx hjy hj.2
-  have hno : ¬ ∃ w, qAdm r (c {0, 2, 3}) (c {1, 2, 3} + c {0, 1, 3} - 2 * j) w ∧
-      star33BeforeAdm r (star33ColB1 c (c {1, 2, 3} + c {0, 1, 3} - 2 * j) w) := by
-    rintro ⟨w, hgw, hA⟩
-    exact hJA ⟨_, by omega, w, by unfold qAdm Lightlike.Pentagon.Tri at hgw; omega, hA⟩
-  have hz := closedVal_star33DumbW_channel_eq_zero_bdry hr3 c hc hB (by omega) hq hno
-  rw [show (c {1, 2, 3} + c {0, 1, 3} - (c {1, 2, 3} + c {0, 1, 3} - 2 * j)) / 2 = j by omega] at hz
-  exact mul_eq_zero_of_right _ hz
+  refine eq_zero_of_fusion_colours (qE (-(Real.pi / r))) (L := r - 2)
+    (fun Y => closedVal (star33DumbTW r c * sh (revJ (locCol v01245 c) {0, 2, 4} + c {0, 2, 3}) Y *
+      star33DumbBW r c)) key fun e h1 h2 h3 h4 h5 =>
+    closedVal_star33DumbW_channel_eq_zero_bdry hr3 c hc hB (by omega) ⟨⟨h1, h2, h3, h4⟩, h5⟩ ?_
+  rintro ⟨w, hgw, hA⟩
+  exact hJA ⟨e, by omega, w, by unfold qAdm Lightlike.Pentagon.Tri at hgw; omega, hA⟩
 
 end vanish
 
