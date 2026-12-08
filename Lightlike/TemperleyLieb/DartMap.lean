@@ -24,6 +24,7 @@ structure DartMap where
   alpha : List ℕ
   /-- the label of each dart -/
   lab : List ℕ
+  deriving DecidableEq
 
 /-- The number of darts. -/
 def DartMap.n (M : DartMap) : ℕ := M.rot.length
