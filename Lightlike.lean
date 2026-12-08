@@ -2912,6 +2912,7 @@ import Lightlike.TemperleyLieb.Gram
 import Lightlike.TemperleyLieb.GramVanish
 import Lightlike.TemperleyLieb.Expansion
 import Lightlike.TemperleyLieb.ShiftComm
+import Lightlike.TemperleyLieb.StrandWord
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.TemperleyLieb.CrossingCapMoving
