@@ -3088,6 +3088,7 @@ tasks:
     deps: ["T-PL2", "T-PL4", "T-PL7a"]
     checks: ["two non-isomorphic triangulations of S³ with isomorphic forward descendants, decided in Lean", "the labelled form fails (PL7c's counterexample `C₃ ⋆ C₃` with `(0 3)`)"]
     release: "not-scheduled"
+    issue: 519
     labels: ["milestone", "area: pl-topology", "size: R", "research-level"]
   - id: "T-QU1"
     kind: "milestone"
@@ -3332,6 +3333,7 @@ tasks:
     deps: []
     checks: ["a certificate for the two drawings of `JB(c) = JB(mirror c)` (at least 50 slices) replays in the kernel", "the same certificate with one crossing sense flipped is rejected and the flipped identity is false at `r = 4`", "the loop and the Hopf link evaluate to the values on `main`"]
     release: "not-scheduled"
+    issue: 520
     ranking: 56
     labels: ["milestone", "area: quantum-groups", "size: L", "advanced"]
     checklist:
