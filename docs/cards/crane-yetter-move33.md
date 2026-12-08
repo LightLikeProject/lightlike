@@ -47,16 +47,27 @@ The pieces:
    with `star33JoinAfter r c` the gated closed value of the glued host `01345` with the two dumbbells of `2345` and the
    band of `345` removed and their legs joined (to be defined with the proof, gated like `star33JoinBefore`).
    With `star33Sum_after` this is `star33Sum r {3, 4, 5} 1 c = star33JoinAfter r c`.
-3. The two joined words (planned): `star33JoinBefore r c = star33JoinAfter r c` for `hc`. Both are closed words of the
-   network of the common boundary; the equality is an isotopy of closed words (sphere moves, bends and the orientation
-   conjugation between `q = e^{-iπ/r}` on both sides), with the gates matched.
-4. Assembly: 1, 2 and 3 give `star33_move`.
+3. The two joined words (planned): `star33JoinBefore r c = star33JoinAfter r c` for `hc`, where both gates hold.
+   Both are closed words of one trivalent network (18 vertices, 27 edges, the same cyclic order at every vertex), drawn
+   with different crossings: the before word crosses the strands of `123` and `124` over others, the after word those of
+   `234` and `134`. Planar moves (bends, rotations, snakes) do not change which strands cross, so the equality is a chain
+   of crossing moves: one Reidemeister II move (`bundleX_inv_mul`) and ten slides of a strand across a vertex
+   (`bundleX_Vop`, `bundleX_Vop_crossed`, `bundleX_Wop_crossed`, and the slide across `Wop` on the left band, planned as
+   the generic lemma `bundleX_Wop_inv`), with bends that bring each vertex into position. The after word on the Lean
+   host carries a band wrap; it is related to the crossing-free word by `closedVal_mid_band_eq_mtr_rect_gen`, one stated
+   lemma per slot.
+3a. The gates (planned): when the before gate `star33JoinAdm r c` holds and the after gate does not, `star33JoinBefore r c
+   = 0`. Numerically this case occurs (about 1.6% of random colourings at r = 4, 5), with both local sums zero there.
+4. Assembly: 1, 2, 3 and 3a give `star33_move`.
 
 ## 3. Risk
 
-Piece 3 is the risky one: a dead end is recorded for word isotopy inside the glued-slot presentation
-(`docs/methods.md`, B3, 3 Dec), and piece 3 is an isotopy between two different hosts. Before any Lean on it, a numbers
-check (pre-registered, `~/lightlike-ops/state/notes/qu2-m1/move33/rule.md`) evaluates both joined words.
+Piece 3 is not a planar isotopy, so the recorded dead end for word isotopy inside the glued-slot presentation
+(`docs/methods.md`, B3, 3 Dec) does not apply to it as it stands; its risk is the positioning bends before the slides,
+which were checked numerically by re-drawing each map, not as enumerated moves. Numbers (pre-registered,
+`~/lightlike-ops/state/notes/qu2-m1/move33/rule.md`): the two joined words agree with the two local sums (r = 4, 5);
+every one of the eleven steps of the chain agrees (relative 4e-14 or less); a slide with the wrong crossing sense and a
+Reidemeister II move with one crossing flipped change the value.
 
 ## 4. Differences from the source
 
