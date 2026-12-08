@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Result | planned: the operator identities `nestCap_jwAt_nestCup_bend_right`, `nestCap_jwAt_nestCup_bend_left`, `nestCap_sh_Vop_rot_left`, `nestCap_sh_Vop_rot_right`, `sh_Wop_nestCup_rot_left`, `sh_Wop_nestCup_rot_right`, `nestCap_Qab_nestCup_bend` (namespace `Lightlike.TemperleyLieb`); no catalogue entry |
-| Files | planned: `Lightlike/TemperleyLieb/BandBoxSymm.lean` |
+| Result | the operator identities `nestCap_jwAt_nestCup_bend_right`, `nestCap_jwAt_nestCup_bend_left`, `nestCap_sh_Vop_rot_left`, `nestCap_sh_Vop_rot_right`, `sh_Wop_nestCup_rot_left`, `sh_Wop_nestCup_rot_right`, `nestCap_Qab_nestCup_bend` (namespace `Lightlike.TemperleyLieb`), proved; no catalogue entry |
+| Files | `Lightlike/TemperleyLieb/BandBoxSymm.lean` |
 | Source | L. H. Kauffman and S. Lins, *Temperley–Lieb recoupling theory and invariants of 3-manifolds*, Annals of Mathematics Studies 134, Princeton (1994), Chap. 4 (the projector and the trivalent vertex are invariant under planar isotopy) |
-| Card written | 8 Dec 2026; the statements below are planned, not yet proved |
+| Card written | 8 Dec 2026, before the proofs; the statements below are proved as written |
 
 ## 1. The source
 
@@ -22,7 +22,7 @@ This card gives, for each box, the patterns `p`, `p'` and the identity of operat
 ones `BGenB.op` uses (at `q = a²`): `nestCup q l n`, `nestCap q l n`, `jwAt q s n`, `sh s (Vop …)`, `sh s (Wop …)`
 and `Qab`. The lift from the operator identity to the band words is a separate append lemma for `BWord.eval`.
 
-## 2. The patterns and the Lean statements (planned)
+## 2. The patterns and the Lean statements
 
 Lists are band words, the head acting last. Widths: `n = ν ℓ`, `x = ν x`, `y = ν y`, `e = ν e` (the same letter for a
 label and its width).
@@ -106,7 +106,11 @@ No scalar in any of the seven: both snakes of a rainbow are the identity in the 
 The hypotheses are the parity and triangle conditions at the vertex, and `chebD (loopVal q) j ≠ 0` for `j` below the
 width of the bent band (for `Q`, both bands). The latter is not a level hypothesis on the network: it says the
 projector on the bent band is the Jones–Wenzl projector and not the junk value of its recursion (a division by zero
-read as `0`). Whether it can be dropped is checked numerically at the roots `r = 5, 6` on widths past `r - 1`.
+read as `0`). It cannot be dropped (numerical evidence, not proof): on the model space at `q = e^{iπ/r}`, the two
+projector turns fail for `n ≥ r` (`r = 5, 6`), and `V1`, `W1` fail at `(x, y, e) = (5, 1, 4)` for `r = 5`, while `V2`,
+`W2` hold there (their bent band has one strand). On every width where the hypothesis holds, all seven identities agree
+to `1.1e-15` at a generic `q` and at `r = 5, 6`, and controls (the sub-projector left unturned, the vertex legs
+exchanged, the pair left unturned) differ by at least 10% on at least five widths each.
 
 ## 4. Differences from the source
 
