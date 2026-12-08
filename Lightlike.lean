@@ -3539,3 +3539,4 @@ import Lightlike.TuraevViro.Star33Flip1345
 import Lightlike.TuraevViro.Star33Cut01
 import Lightlike.TuraevViro.CraneYetterVertexReversal
 import Lightlike.TuraevViro.Star33AfterMirror
+import Lightlike.TuraevViro.CraneYetterReversal
