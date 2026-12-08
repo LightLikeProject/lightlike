@@ -106,14 +106,22 @@ change the number of strands as its bands do, and the reflection is taken at the
 projector is the junk value of its recursion (a division by zero read as `0`), which is not mirror symmetric. At a
 root of unity `q = e^{iπ/r}` the conditions hold for every network within the level (widths `≤ r - 2`).
 
-Numbers before the proofs (not the proof): on the model space truncated to the strands in use, at a generic `q` and
-at `q = e^{iπ/r}`, `r = 5, 6` (widths `≤ r - 2`), the six band generators (30 placements each) and the operator lemmas
-of section 3 (20 instances each) agree to `1e-15`, and 24 random fitting closed words per parameter, with crossings
-of both senses, vertices with unequal legs and projectors, have the closed value of their view from behind to
-`2e-14`. Controls differ by at least 10% on most words with a nonzero value: the view from behind with every crossing
-sense flipped, and with the vertex legs not exchanged. The word sampler that keeps enough words with a nonzero value
-was set after a first run in which most random words had the value `0` (a fresh cup fused into a nonzero channel);
-that sampler is post hoc, the identities held in both runs.
+Numbers before the proofs (not the proof). Model: the model space truncated to the strands in use, at a generic `q`
+and at `q = e^{iπ/r}`, `r = 5, 6` (widths `≤ r - 2`). The pass rule was written before any data.
+
+* Run 1 (the pre-registered run) **FAILED** its non-triviality guard. The identities held: the six band generators
+  (30 placements each) and the operator lemmas of section 3 (20 instances each) agree to `1e-15`, and 24 random fitting
+  closed words per parameter, with crossings of both senses, vertices with unequal legs and projectors, have the closed
+  value of their view from behind to `2e-14`. But only 4, 11 and 10 of the 24 words (generic, `r = 5`, `r = 6`) had a
+  nonzero value, where the rule asked for 12; most random words fuse the two bands of a fresh cup into a nonzero
+  channel, which is `0`. At the generic `q` the controls could be counted on 4 words, fewer than the 5 the rule asked for.
+* Run 2 changed the word sampler after the data (post hoc): a word of value `0` is kept only while there are fewer of
+  them than of nonzero ones. The thresholds were not changed. The identities held as in run 1, 12, 15 and 13 of the 24
+  words were nonzero, and the controls differ by at least 10% on most of the counted words, as they must: the view from
+  behind with every crossing sense flipped (11 of 12, 13 of 15, 8 of 13) and with the vertex legs not exchanged (11 of
+  12, 14 of 15, 12 of 13).
+
+The pass of run 2 is post hoc and is supporting evidence only. The Lean proof is the proof.
 
 ## 5. Differences from the source
 
