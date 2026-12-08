@@ -12,6 +12,8 @@ Cups and caps of bands are bends: following the pairing through bends (`follow`)
 cycles made of bends only are the free loops (`BWord.map`, `BWord.freeLoops`). The result is a `DartMap` on the
 ports of the boxes, each dart labelled by its port, its box's kind and the label of its band, which `isoCheck`
 compares in the kernel; the free loops are counted with their labels (`BWord.freeLoopLabels`).
+
+Beyond QU2: the combinatorial map of any band word, to compare drawings of one network.
 -/
 
 namespace Lightlike.TemperleyLieb

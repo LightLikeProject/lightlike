@@ -8,6 +8,8 @@ import Lightlike.TemperleyLieb.StrandBoxes
 strands. With strand words in the boxes it is the operator of the marked strand word (`sWordEval_substW`), since
 the marks are the identity. When a box occurs once, the operator is linear in what the box holds
 (`boxOp_update_add`, `boxOp_update_smul`), and does not depend on boxes that do not occur (`boxOp_update_not_mem`).
+
+Beyond QU2: multilinearity in coupons, to pass from single diagrams to linear combinations in any network.
 -/
 
 namespace Lightlike.TemperleyLieb

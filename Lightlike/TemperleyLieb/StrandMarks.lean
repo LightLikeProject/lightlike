@@ -9,6 +9,8 @@ can be put on any strand of a word without changing its value (`sWordEval_zigzag
 two new vertices on the strand: the cap, joined to the old maker of the strand, and the cup, joined to the cap and
 now the maker of the strand (`gStep_zigzag`). Zigzags on the port strands of a box separate the box's part of the
 graph from the wiring: every path from the box to the rest passes through the outer vertex of a zigzag.
+
+Beyond QU2: marks separate any box (coupon) of a network word from its wiring.
 -/
 
 namespace Lightlike.TemperleyLieb

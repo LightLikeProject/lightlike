@@ -11,6 +11,8 @@ A cup or a cap of a band of `n` strands is `n` single cups or caps, the bends of
 (`BGenB.bendW`, `BGenB.op_bend`). A projector, a vertex, a dual vertex or a crossing of bands is a box on the strands
 of its bands: its operator is its expansion into strand words (`BGenB.boxExp`, from `StrandExpansion.lean`),
 translated to its strands (`BGenB.op_box`).
+
+Beyond QU2: any band word as a word with boxes, the bridge from network syntax to drawing independence.
 -/
 
 namespace Lightlike.TemperleyLieb

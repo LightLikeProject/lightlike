@@ -9,6 +9,8 @@ import Lightlike.TemperleyLieb.StrandLocal
 `i` needs `i ≤` the strands, a cap at `p` needs `p + 1 <` the strands. The strand graph run succeeds exactly when
 the word is valid, and ends on the same number of strands (`gRunFrom_isSome_of_validW`). Concatenations of valid
 words are valid (`validW_append`).
+
+Beyond QU2: validity of strand words on given numbers of strands, for any expansion of a network generator.
 -/
 
 namespace Lightlike.TemperleyLieb
