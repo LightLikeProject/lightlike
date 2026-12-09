@@ -2924,6 +2924,7 @@ import Lightlike.TemperleyLieb.StrandBoxes
 import Lightlike.TemperleyLieb.DartMap
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.BandMap
+import Lightlike.Diagram.PachnerWords
 import Lightlike.TemperleyLieb.BandBoxSymm
 import Lightlike.TemperleyLieb.BandReflect
 import Lightlike.TemperleyLieb.CapShift
