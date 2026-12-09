@@ -40,7 +40,7 @@ claude "Read AGENTS.md and follow it. Pick a ready proof task, prove it, and ope
 
 ## How work is tracked
 
-The [Project board](https://github.com/orgs/LightLikeProject/projects/1) is the plan: one issue per [milestone](docs/tasks/milestones.md), in the columns Ready, In progress, Done and Not scheduled. The [v1.0](https://github.com/LightLikeProject/lightlike/issues?q=is%3Aissue+milestone%3Av1.0) milestones are worked in ranking order. The 25 v2.0 milestones (the list `v2.0:` of [docs/tasks/checklists.yaml](docs/tasks/checklists.yaml)) are being worked on by the project and are not open for `/claim`. Each issue holds the milestone's checklist, ticked by a script from `main`; nobody edits a status by hand. A milestone is done, and its issue closed, once every item is ticked; review items are ticked by the evidence written into them. Proof tasks link to their milestone. Details: [CONTRIBUTING.md](CONTRIBUTING.md#how-work-is-tracked).
+The [Project board](https://github.com/orgs/LightLikeProject/projects/1) is the plan: one issue per [milestone](docs/tasks/milestones.md), in the columns Ready, In progress, Done and Not scheduled. The [v1.0](https://github.com/LightLikeProject/lightlike/issues?q=is%3Aissue+milestone%3Av1.0) milestones are worked in ranking order. The 26 v2.0 milestones (the list `v2.0:` of [docs/tasks/checklists.yaml](docs/tasks/checklists.yaml)) are being worked on by the project and are not open for `/claim`. Each issue holds the milestone's checklist, ticked by a script from `main`; nobody edits a status by hand. A milestone is done, and its issue closed, once every item is ticked; review items are ticked by the evidence written into them. Proof tasks link to their milestone. Details: [CONTRIBUTING.md](CONTRIBUTING.md#how-work-is-tracked).
 
 ## Use
 
@@ -51,7 +51,7 @@ git = "https://github.com/LightLikeProject/lightlike"
 rev = "v0.3.0"
 ```
 
-Lean and Mathlib `v4.35.0`, Physlib at `cdfa609`. A full build from source needs about 38 GB of disk (`.lake/build` about 24 GB, `.lake/packages` about 14 GB); see [Building](CONTRIBUTING.md#building).
+Lean and Mathlib `v4.35.0`, Physlib at `cdfa609`. A full build from source needs about 45 GB of disk (`.lake/build` about 31 GB, `.lake/packages` about 14 GB); see [Building](CONTRIBUTING.md#building).
 
 ## More
 
