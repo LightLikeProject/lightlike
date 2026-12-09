@@ -2933,6 +2933,7 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
+import Lightlike.Diagram.BandBlockPass
 import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandCrossRotate
