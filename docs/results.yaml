@@ -1642,7 +1642,7 @@
   title: Colored graphs and the Euler characteristic of their dual complex in dimension 2, checked on the 2-sphere and the torus
   area: GFT
   file: Lightlike/GFT/ColoredGraph.lean
-  decls: [Lightlike.GFT.ColoredGraph, Lightlike.GFT.ColoredGraph.bubble, Lightlike.GFT.ColoredGraph.nBubbles, Lightlike.GFT.ColoredGraph.mem_bubble_iff, Lightlike.GFT.ColoredGraph.nBubbles_empty, Lightlike.GFT.ColoredGraph.even_card, Lightlike.GFT.not_nonempty_coloredGraph_fin3, Lightlike.GFT.ColoredGraph.twoChi2, Lightlike.GFT.twoChi2_theta, Lightlike.GFT.twoChi2_torus, Lightlike.GFT.badLines_not_proper, Lightlike.GFT.ColoredGraph.eulerChar_dual]
+  decls: [Lightlike.GFT.ColoredGraph, Lightlike.GFT.ColoredGraph.bubble, Lightlike.GFT.ColoredGraph.nBubbles, Lightlike.GFT.ColoredGraph.mem_bubble_iff, Lightlike.GFT.ColoredGraph.nBubbles_empty, Lightlike.GFT.ColoredGraph.even_card, Lightlike.GFT.not_nonempty_coloredGraph_fin3, Lightlike.GFT.ColoredGraph.twoChi2, Lightlike.GFT.twoChi2_theta, Lightlike.GFT.twoChi2_torus, Lightlike.GFT.badLines_not_proper]
   status: proven
   tier: frontier
   kind: supporting
@@ -3227,7 +3227,7 @@
   title: The twistor Hermitian form has signature (2,2); the twistor line of a point is null iff the point is real; the stabilizer of the infinity twistor in SU(2,2) is the Poincaré group SL(2,C) ⋉ {Hermitian translations}
   area: GR
   file: Lightlike/GR/TwistorConformal.lean
-  decls: [Lightlike.twistorNorm_inc_eq_zero_iff, Lightlike.twistorLine_null_iff, Lightlike.isSU22_and_fixesInfinity_iff, Lightlike.twistorHerm_signature]
+  decls: [Lightlike.twistorNorm_inc_eq_zero_iff, Lightlike.twistorLine_null_iff, Lightlike.isSU22_and_fixesInfinity_iff]
   status: proven
   tier: established
   source:
@@ -4637,7 +4637,7 @@
   title: "Constraint counting: a second-class set has an even number of constraints, the Dirac bracket of a function with a constraint vanishes where the constraint matrix is invertible, for a linear symplectic action at a zero of its moment map the reduced tangent space has dimension dim E − 2 dim(orbit), and for the particle on a circle the constraints |q|² − 1 and ⟨p,q⟩ are second class"
   area: Gauge
   file: Lightlike/Gauge/ConstraintsAPI.lean
-  decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent, Lightlike.Gauge.circle_isSecondClass]
+  decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent]
   status: proven
   tier: established
   source:
@@ -6664,7 +6664,7 @@
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at five gluons: the class Gen5 of generic five-gluon kinematics (bracket conditions, three-particle propagators, distinct poles, pole spinors of the channel [1,3]) is closed under the reductions of the induction, and an explicit rational five-gluon point lies in it for every position of the second negative gluon"
   area: GR
   file: Lightlike/GR/MHVFive.lean
-  decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five, Lightlike.SpinorHelicity.Tests.gen5_point]
+  decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five]
   status: proven
   tier: established
   source: pending
