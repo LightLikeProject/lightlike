@@ -2643,7 +2643,7 @@ milestones:
       - id: m1
         kind: main
         text: "A hyperbolic equilibrium of a planar linear system is classified by the trace and determinant of its matrix as a node, a saddle or a spiral, with its stability"
-        decls: [Lightlike.PlanarDynamics.isHyperbolic_iff, Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus, Lightlike.PlanarDynamics.isAsymptoticallyStable_iff]
+        decls: [Lightlike.PlanarDynamics.isHyperbolic_iff, Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus, Lightlike.PlanarDynamics.isAsymptoticallyStable_iff, Lightlike.PlanarDynamics.isSaddle_iff, Lightlike.PlanarDynamics.isNode_iff, Lightlike.PlanarDynamics.isFocus_iff]
       - id: p1
         kind: piece
         text: "The ω-limit set of a bounded forward orbit of a C¹ planar flow is non-empty, compact, connected and invariant"
@@ -2652,7 +2652,7 @@ milestones:
       - id: p2
         kind: piece
         text: "Transversal sections exist at regular points, and an orbit crosses a transversal monotonically (the step that uses the Jordan curve theorem)"
-        decls: [Lightlike.PlanarDynamics.exists_transversal]
+        decls: [Lightlike.PlanarDynamics.exists_transversal, Lightlike.PlanarDynamics.crossings_monotone]
         hint: "Our Jordan curve theorem LL-0125 (Lightlike.PL.jordan_curve_theorem, Lightlike/PL/JordanCurve.lean); Isabelle/HOL has Poincaré–Bendixson (Immler–Tan, CPP 2020) as a model"
       - id: m2
         kind: main
@@ -2666,7 +2666,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A linear centre has no limit cycle, and a saddle is excluded from the stable cases"
-        decls: [Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle]
+        decls: [Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle, Lightlike.PlanarDynamics.IsSaddle.not_isAsymptoticallyStable]
       - id: r1
         kind: review
         text: "The classification and Poincaré–Bendixson match Perko, Differential Equations and Dynamical Systems, chapters 2 and 3, in their hypotheses"
