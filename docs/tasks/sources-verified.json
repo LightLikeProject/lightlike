@@ -3646,7 +3646,7 @@
   "citations_via": "OpenAlex"
  },
  "klazar-2026": {
-  "checked": "2026-11-16",
+  "checked": "2026-12-10",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem",
@@ -3655,10 +3655,15 @@
     "verified": true,
     "snippet": "2 Thomassen’s proof of the WJT 10 3 Filippov’s proof of the WJT",
     "why": null
+   },
+   "Theorem 1.1": {
+    "verified": true,
+    "snippet": "Theorem 1.1 (Jordan, 1887) For any circuit f : I → R2 , the complement R2 \\ f [I] = A ∪ B is a disjoint union of two nonempty open connected sets A and B such that A is bounded, B is unbounded, and ∂A = ∂B = f [I]. We ex",
+    "why": null
    }
   },
   "citations": 0,
-  "citations_via": "OpenAlex"
+  "citations_via": "Semantic Scholar"
  },
  "knapp-1986": {
   "checked": "2026-11-08",
@@ -3810,6 +3815,21 @@
   "citations": 40,
   "citations_via": "OpenAlex"
  },
+ "kupitz-martini-perles-2010": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane",
+  "locations": {
+   "Theorem 1.2": {
+    "verified": true,
+    "snippet": "Theorem 1.2. (The piecewise affine Jordan theorem) Let p0 , p1 , . . . , pn−1, pn = p0 , n ≥ 3, be (n distinct) points in R2 . Assume that the polygon P =def Sn [pi−1 , pi ] is simple, i.e., the segments [pi−1 , pi ] do",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "OpenAlex"
+ },
  "landsman-1998": {
   "checked": "2026-11-19",
   "exists": true,
@@ -3946,7 +3966,7 @@
   "citations_via": "Semantic Scholar"
  },
  "lickorish-1999": {
-  "checked": "2026-11-10",
+  "checked": "2026-12-10",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Simplicial moves on complexes and manifolds",
@@ -3954,6 +3974,26 @@
    "Definition 2.2": {
     "verified": true,
     "snippet": "Definition 2.2 A combinatorial n–ball is a simplicial complex B n piece- wise linearly homeomorphic to ∆n . A combinatorial n–sphere is a simplicial complex S n piecewise linearly homeomorphic to ∂∆n+1 . A combinatorial",
+    "why": null
+   },
+   "Definition 2.3": {
+    "verified": true,
+    "snippet": "Definition 2.3 Suppose that A is an r–simplex in an abstract simplicial complex K and that lk (A, K) = ∂B for some (n − r)–simplex B ∈ / K . The bistellar move κ(A, B) consists of changing K by removing A⋆∂B and insertin",
+    "why": null
+   },
+   "Definition 3.1": {
+    "verified": true,
+    "snippet": "Definition 3.1 A stellar n–ball is a simplicial complex B n stellar equivalent to ∆n . A stellar n–sphere is a simplicial complex S n stellar equivalent to ∂∆n+1 . A stellar n–manifold is a simplicial complex M such that",
+    "why": null
+   },
+   "Definition 5.1": {
+    "verified": true,
+    "snippet": "Definition 5.1 Let A be a non-empty simplex in a combinatorial n–manifold M such that lk (A, M ) = ∂B ⋆ L for some simplex B with ∅ 6= B ∈/ M and some complex L. Then M is related to M ′ by the stellar exchange κ(A, B),",
+    "why": null
+   },
+   "Lemma 3.2": {
+    "verified": true,
+    "snippet": "Lemma 3.2 Suppose M is a stellar n–manifold. (1) If A is an s–simplex of M then lk (A, M ) is a stellar (n − s − 1)–ball or (n − s − 1)–sphere. (2) If M ∼ M ′ then M ′ is a stellar n–manifold. Proof Assume inductively th",
     "why": null
    },
    "Theorem 4.5": {
@@ -4677,6 +4717,21 @@
   },
   "citations": 55,
   "citations_via": "Semantic Scholar"
+ },
+ "radchenko-2010": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "On two-dimensional shape-preserving approximation",
+  "locations": {
+   "Proposition 1, Appendix (Section 4)": {
+    "verified": true,
+    "snippet": "Proposition 1. (PL Schoenflies theorem) Let ∆ be a nondegenerate triangle and f : ∂∆ → R2 be a piecewise linear (PL) homeomorphism. Then there exists a PL homeomorphism h : ∆ → R2 such that h|∂∆ = f . The proof is found",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "OpenAlex"
  },
  "rangamani-takayanagi-2016": {
   "checked": "2026-11-08",
