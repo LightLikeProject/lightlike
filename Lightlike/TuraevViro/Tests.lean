@@ -288,7 +288,13 @@ lemma qnum5_three_ne_one : qnum 5 3 ≠ 1 := by
 /-- **Wrong value of `q`:** the `r = 4` identities with the quantum numbers `[n]` taken at
 `q = e^{iπ/5}` instead of `e^{iπ/4}` fail. Both instances reduce to `[3] = 1`: orthogonality at
 `(1, 1, 1, 1, 0)` gives `([1] + [3])/2 ≠ 1`, and Biedenharn–Elliott at
-`(1, 1, 1, 1, 1, 1, 0, 0, 0)` gives `(√2/4)(1 + [3]) ≠ √2/2`. -/
+`(1, 1, 1, 1, 1, 1, 0, 0, 0)` gives `(√2/4)(1 + [3]) ≠ √2/2`.
+
+The changed `q` enters the quantum numbers only, while the 6j symbols stay at `q = e^{iπ/4}`. A
+change of `q` in both, to another `e^{iπ/r'}` together with the colour range of that level, gives the
+level-`r'` identities, which hold at every `r' ≥ 2` (`qOrthogonality_proved`,
+`qBiedenharnElliott_all`). So a wrong value of `q` is one that differs from the `q` of the 6j
+symbols, as here. -/
 theorem tv4_wrong_q_fails :
     ∑ x ∈ range 3, qnum 5 (x + 1) * qSixJ 4 1 1 x 1 1 0 ^ 2 ≠ 1 ∧
       ∑ x ∈ range 3, (-1 : ℝ) ^ ((1 + 1 + 1 + 1 + 1 + 1 + 0 + 0 + 0 + x) / 2) * qnum 5 (x + 1) *
