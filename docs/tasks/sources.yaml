@@ -1239,6 +1239,10 @@ references:
     cite: "Y. U. Taylor and C. T. Woodward, 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra (2005)"
     title: "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra"
     arxiv: math/0305113
+  barrett-garcia-islas-martins-2007:
+    cite: "J. W. Barrett, J. M. García-Islas and J. Faria Martins, Observables in the Turaev-Viro and Crane-Yetter models (2007)"
+    title: "Observables in the Turaev-Viro and Crane-Yetter models"
+    arxiv: math/0411281
   crane-yetter-1993:
     cite: "L. Crane and D. Yetter, A categorical construction of 4D topological quantum field theories (1993)"
     title: "A categorical construction of 4D TQFTs"
