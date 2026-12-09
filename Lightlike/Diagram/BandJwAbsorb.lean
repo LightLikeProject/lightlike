@@ -1,0 +1,162 @@
+import Mathlib
+import Lightlike.Diagram.BandBoxRewrite
+import Lightlike.TemperleyLieb.FusionIdentity
+
+/-!
+# Projectors absorbed by vertices in band words
+
+At a trivalent vertex of a spin network, the Jones–Wenzl projectors on its three bands are redundant: the vertex
+operators `V_i` and `W_i` of `FusionIdentity.lean` already carry them. This file makes these absorptions rewrites of
+band words (`BWord`, `BandWord.lean`), at band position `i = l₁.length` of the bands `l₁ ++ … ++ l₂`:
+
+* **the projector on the merged band** (`BWord.eval_jwAbsorbW`, `BWord.eval_jwAbsorbV`): a projector `jw i` on the
+  band that a dual vertex `W i e` produces, or on the band that a vertex `V i x y` splits, is absorbed by the vertex
+  (`p W = W`, `V p = V`);
+* **the projectors on the two legs** (`BWord.eval_jwAbsorbQV`, `BWord.eval_jwAbsorbWQ`): the projector pair
+  `jw i, jw (i + 1)` on the two bands that `V i x y` produces, or on the two bands that `W i e` joins, is absorbed
+  (`Q V = V`, `W Q = W`).
+
+Each is an identity of `bandsFrom` and `evalFrom`, and a rewrite `eval (A ++ p ++ B) = eval (A ++ p' ++ B)` inside any
+word, with no scalar. The hypotheses are those of the operator identities: `chebD (loopVal (a ^ 2)) j ≠ 0` up to the
+sum of the two leg widths, and parity and the triangle conditions at the vertex for the merged-band moves; no level
+hypothesis.
+
+Use beyond any single computation: two drawings of one spin network or state sum (Turaev–Viro, Crane–Yetter) often
+differ by projectors drawn on some vertex bands and not on others; these rewrites remove them before the drawings are
+compared.
+
+## References
+
+* L. H. Kauffman and S. Lins, *Temperley–Lieb recoupling theory and invariants of 3-manifolds*, Annals of Mathematics
+  Studies 134, Princeton (1994), Chap. 4.
+-/
+
+namespace Lightlike.TemperleyLieb
+
+variable {k : Type*} [Field k] {L : Type*} [Inhabited L]
+
+section Absorb
+
+variable (a : kˣ) (ν : L → ℕ) (l₁ l₂ : List L)
+
+/-! ### The projector on the merged band -/
+
+/-- **`p W = W`, bands**: `[jw i, W i e]` and `[W i e]` have the same bands from `l₁ ++ x :: y :: l₂`. -/
+theorem BWord.bandsFrom_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) :
+    BWord.bandsFrom (l₁ ++ x :: y :: l₂) [.jw i, .W i e] = BWord.bandsFrom (l₁ ++ x :: y :: l₂) [.W i e] := by
+  subst hi; box_simp
+
+/-- **`p W = W`**: a projector on the band that a dual vertex produces is absorbed, on the bands
+`l₁ ++ x :: y :: l₂`, `i = |l₁|` (`jwAt_mul_Wop`). -/
+theorem BWord.evalFrom_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
+    (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.jw i, .W i e] =
+      BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e] := by
+  subst hi; box_simp
+  obtain ⟨m, hm⟩ := hp
+  have h := jwAt_mul_Wop (a ^ 2) (ν x) (ν y) hd (i := (ν x + ν y - ν e) / 2) (by omega) (by omega)
+  rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega] at h
+  have h' := congrArg (sh (bandStrands ν l₁)) h
+  rw [sh_mul, sh_jwAt, zero_add] at h'
+  exact h'
+
+/-- **`V p = V`, bands**: `[V i x y, jw i]` and `[V i x y]` have the same bands from `l₁ ++ e :: l₂`. -/
+theorem BWord.bandsFrom_jwAbsorbV (x y e : L) {i : ℕ} (hi : l₁.length = i) :
+    BWord.bandsFrom (l₁ ++ e :: l₂) [.V i x y, .jw i] = BWord.bandsFrom (l₁ ++ e :: l₂) [.V i x y] := by
+  subst hi; box_simp
+
+/-- **`V p = V`**: a projector on the band that a vertex splits is absorbed, on the bands `l₁ ++ e :: l₂`,
+`i = |l₁|` (`Vop_mul_jwAt`). -/
+theorem BWord.evalFrom_jwAbsorbV (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
+    (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y, .jw i] = BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y] := by
+  subst hi; box_simp
+  obtain ⟨m, hm⟩ := hp
+  have h := Vop_mul_jwAt (a ^ 2) (ν x) (ν y) hd (i := (ν x + ν y - ν e) / 2) (by omega) (by omega)
+  rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega] at h
+  have h' := congrArg (sh (bandStrands ν l₁)) h
+  rw [sh_mul, sh_jwAt, zero_add] at h'
+  exact h'
+
+/-! ### The projectors on the two legs -/
+
+/-- **`Q V = V`, bands**: `[jw i, jw (i + 1), V i x y]` and `[V i x y]` have the same bands from `l₁ ++ e :: l₂`. -/
+theorem BWord.bandsFrom_jwAbsorbQV (x y e : L) {i : ℕ} (hi : l₁.length = i) :
+    BWord.bandsFrom (l₁ ++ e :: l₂) [.jw i, .jw (i + 1), .V i x y] =
+      BWord.bandsFrom (l₁ ++ e :: l₂) [.V i x y] := by
+  subst hi; box_simp
+
+/-- **`Q V = V`**: the projectors on the two legs of a vertex are absorbed, on the bands `l₁ ++ e :: l₂`,
+`i = |l₁|` (`Qab_mul_Vop`). -/
+theorem BWord.evalFrom_jwAbsorbQV (x y e : L) {i : ℕ} (hi : l₁.length = i)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν (l₁ ++ e :: l₂) [.jw i, .jw (i + 1), .V i x y] =
+      BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y] := by
+  subst hi; box_simp
+  have h := Qab_mul_Vop (a ^ 2) (ν x) (ν y) hd ((ν x + ν y - ν e) / 2)
+  have h' := congrArg (sh (bandStrands ν l₁)) h
+  rw [Qab, sh_mul, sh_mul, sh_jwAt, sh_jwAt, zero_add, add_comm (ν x) (bandStrands ν l₁)] at h'
+  simpa only [mul_assoc] using h'
+
+/-- **`W Q = W`, bands**: `[W i e, jw i, jw (i + 1)]` and `[W i e]` have the same bands from
+`l₁ ++ x :: y :: l₂`. -/
+theorem BWord.bandsFrom_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i) :
+    BWord.bandsFrom (l₁ ++ x :: y :: l₂) [.W i e, .jw i, .jw (i + 1)] =
+      BWord.bandsFrom (l₁ ++ x :: y :: l₂) [.W i e] := by
+  subst hi; box_simp
+
+/-- **`W Q = W`**: the projectors on the two bands that a dual vertex joins are absorbed, on the bands
+`l₁ ++ x :: y :: l₂`, `i = |l₁|` (`Wop_mul_Qab`). -/
+theorem BWord.evalFrom_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e, .jw i, .jw (i + 1)] =
+      BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e] := by
+  subst hi; box_simp
+  have h := Wop_mul_Qab (a ^ 2) (ν x) (ν y) hd ((ν x + ν y - ν e) / 2)
+  have h' := congrArg (sh (bandStrands ν l₁)) h
+  rw [Qab, sh_mul, sh_mul, sh_jwAt, sh_jwAt, zero_add, add_comm (ν x) (bandStrands ν l₁)] at h'
+  simpa only [mul_assoc] using h'
+
+/-! ### The four absorptions inside any word
+
+For every word `A` on top and every word `B` below ending on the bands of the vertex. The bands stay the same by
+`BWord.bands_rewrite` with the `bandsFrom_jwAbsorb…` lemma. -/
+
+theorem BWord.eval_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
+    (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ x :: y :: l₂)) :
+    BWord.eval a ν (A ++ [.jw i, .W i e] ++ B) = BWord.eval a ν (A ++ [.W i e] ++ B) :=
+  BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbW l₁ l₂ x y e hi)
+    (BWord.evalFrom_jwAbsorbW a ν l₁ l₂ x y e hi hp hxy hx hy hd) A hB
+
+theorem BWord.eval_jwAbsorbV (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
+    (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ e :: l₂)) :
+    BWord.eval a ν (A ++ [.V i x y, .jw i] ++ B) = BWord.eval a ν (A ++ [.V i x y] ++ B) :=
+  BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbV l₁ l₂ x y e hi)
+    (BWord.evalFrom_jwAbsorbV a ν l₁ l₂ x y e hi hp hxy hx hy hd) A hB
+
+theorem BWord.eval_jwAbsorbQV (x y e : L) {i : ℕ} (hi : l₁.length = i)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ e :: l₂)) :
+    BWord.eval a ν (A ++ [.jw i, .jw (i + 1), .V i x y] ++ B) = BWord.eval a ν (A ++ [.V i x y] ++ B) :=
+  BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbQV l₁ l₂ x y e hi)
+    (BWord.evalFrom_jwAbsorbQV a ν l₁ l₂ x y e hi hd) A hB
+
+theorem BWord.eval_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i)
+    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ x :: y :: l₂)) :
+    BWord.eval a ν (A ++ [.W i e, .jw i, .jw (i + 1)] ++ B) = BWord.eval a ν (A ++ [.W i e] ++ B) :=
+  BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbWQ l₁ l₂ x y e hi)
+    (BWord.evalFrom_jwAbsorbWQ a ν l₁ l₂ x y e hi hd) A hB
+
+end Absorb
+
+/-- Non-vacuity: the two leg projectors and the vertex splitting the band `[2]` fit, with the bands of the vertex. -/
+example : BWord.bandsFrom ([2] : List ℕ) [.jw 0, .jw 1, .V 0 1 1] = some [1, 1] := by decide
+
+end Lightlike.TemperleyLieb
