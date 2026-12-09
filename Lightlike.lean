@@ -2931,12 +2931,14 @@ import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
 import Lightlike.Diagram.BandBoxRewrite
+import Lightlike.Diagram.BandCrossRotate
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
 import Lightlike.TemperleyLieb.VertexBendCup
 import Lightlike.TemperleyLieb.VertexBendChannel
 import Lightlike.TemperleyLieb.CrossingRotate
 import Lightlike.TemperleyLieb.CrossingInverse
+import Lightlike.TemperleyLieb.CrossingRotateCap
 import Lightlike.TemperleyLieb.RungRecoupling
 import Lightlike.TemperleyLieb.RungRecouplingMirror
 import Lightlike.TemperleyLieb.RungRecouplingZero
