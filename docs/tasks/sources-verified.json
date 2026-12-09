@@ -2054,7 +2054,7 @@
   "citations_via": "Semantic Scholar"
  },
  "dittrich-freidel-speziale-2007": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-10",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Linearized dynamics from the 4-simplex Regge action",
@@ -2062,6 +2062,11 @@
    "eq. (1)": {
     "verified": true,
     "snippet": "(1) h∈∆ where Vh is the (n − 2)-volumeP of the hinge h and the deficit angles ǫh represent the curvature. They are defined as ǫh = 2π − σ θhσ , where θhσ is the dihedral angle of the n-simplex σ sharing the hinge h. This",
+    "why": null
+   },
+   "eq. (17)": {
+    "verified": true,
+    "snippet": "(17) ∂Vkl 9 sin θij V 2 with C the same matrix as before, and the following notation has been introduced: kl is the edge opposite to kl, and Ak Al the (unique) pair of triangles different from Ak Al . Notice that the nee",
     "why": null
    },
    "eq. (6)": {
@@ -2080,8 +2085,8 @@
     "why": null
    }
   },
-  "citations": 73,
-  "citations_via": "Semantic Scholar"
+  "citations": 80,
+  "citations_via": "OpenAlex"
  },
  "dkrv-2016": {
   "checked": "2026-11-08",

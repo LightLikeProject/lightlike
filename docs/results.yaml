@@ -564,9 +564,9 @@
   main: true
   source:
     refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (8)", check: "Schläfli identity"}
+      - {ref: dittrich-freidel-speziale-2007, location: "eq. (17)", check: "3d Schläfli identity"}
   review: kernel-checked
-  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. The cited identity, eq. (8) of Dittrich, Freidel and Speziale, holds for an n-simplex; the general case, which the 4-simplex needs, is not formalized here."
+  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. This is the 3d Schläfli identity of Dittrich, Freidel and Speziale, Section 3 (after eq. (17)); their eq. (8) is the n-simplex identity, whose general case, which the 4-simplex needs, is not formalized here."
   since: 0.1.0
 - id: LL-0043
   title: The Regge equations are the vanishing of the interior deficit angles, in 3D
