@@ -2637,7 +2637,7 @@
   title: An irreducible regular representation of the Weyl relations of a finite-dimensional symplectic space on a nonzero Hilbert space is unitarily equivalent to the Fock representation
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/StoneVN.lean
-  decls: [Lightlike.OperatorAlgebras.stone_von_neumann_irreducible]
+  decls: [Lightlike.OperatorAlgebras.stone_von_neumann_irreducible, Lightlike.OperatorAlgebras.stone_von_neumann_irreducible_symplectic]
   status: proven
   tier: established
   source:
@@ -2645,7 +2645,7 @@
       - {ref: derezinski-2006, location: "Corollary 1, p. 12", check: "Corollary 1"}
       - {ref: faulhuber-2022, location: "Theorem 7.32, p. 90", check: "Stone-von Neumann"}
   review: kernel-checked
-  note: "Compared with Derezinski, Corollary 1, p. 12, and Faulhuber, Theorem 7.32, pp. 90-94 (read): with the same representation of the symplectic space and of the reference representation as LL-0198, for nonzero spaces."
+  note: "Compared with Derezinski, Corollary 1, p. 12, and Faulhuber, Theorem 7.32, pp. 90-94 (read): for an arbitrary finite-dimensional real symplectic space (V, omega) (stone_von_neumann_irreducible_symplectic, through the linear Darboux theorem exists_linearEquiv_symp, as in LL-0198), with the Fock representation as the reference representation, for nonzero spaces."
   since: unreleased
 - id: LL-0200
   title: A representation of the Weyl relations with a cyclic quasi-free vector is regular
