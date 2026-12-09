@@ -11,7 +11,9 @@ is the search of scripts/AxiomAudit.lean, in its per-declaration mode, not a tex
 catalogue item also needs each declaration in an entry of docs/results.yaml with `status: proven`
 and cited in an API map. A review item (a comparison with a source) is ticked when its
 `review_evidence` in docs/tasks/checklists.yaml holds the evidence, written by whoever did the
-work: what was compared with what, and the result.
+work: what was compared with what, and the result. An item with a `gap` (its declarations are
+narrower than what the item and its source claim) is never ticked, whatever its declarations: it is
+partial until the gap is closed and the `gap` removed.
 
 A milestone is done when every item of its checklist is ticked; scripts/sync_github.py then closes
 its issue. There is no separate review step (owner, 25 Nov 2026): a review happens only when the
@@ -55,7 +57,7 @@ STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 KINDS = {"main": "m", "piece": "p", "trust": "t", "catalogue": "c", "review": "r"}
 KIND_TITLE = {"main": "Main theorem", "piece": "Piece", "trust": "Trust check", "catalogue": "Catalogue",
               "review": "Review"}
-ITEM_KEYS = {"id", "kind", "text", "decls", "hint", "review_evidence"}
+ITEM_KEYS = {"id", "kind", "text", "decls", "hint", "review_evidence", "gap"}
 FULL_NAME = re.compile(r"^Lightlike\.[^\s.][^\s]*$")
 MARK = "<!-- milestone-status"
 FRESH_HOURS = 24  # a stream's claim counts while its status file is at most this old
@@ -186,6 +188,9 @@ def item_problems(where, items):
                 for d in decls:
                     if not (isinstance(d, str) and FULL_NAME.match(d)):
                         probs.append(f"{w}: {d!r} is not a full name starting with Lightlike.")
+        if "gap" in it and not (isinstance(it["gap"], str) and it["gap"].strip()):
+            probs.append(f"{w}: gap is the gap itself (what the declarations miss of the item and its source), "
+                         "or absent")
         ev = it.get("review_evidence")
         if ev is not None and not (isinstance(ev, str) and len(ev.strip()) >= MIN_EVIDENCE):
             probs.append(f"{w}: review_evidence is null or the evidence itself (what was compared with "
@@ -312,6 +317,18 @@ def fresh(s, now):
 def item_status(it, aud, proven, other, cited, core):
     kind = it.get("kind")
     r = dict(id=it.get("id"), kind=kind, text=it.get("text", ""), hint=it.get("hint"), decls=[], ticked=False, why="")
+    gap = it.get("gap")
+    if gap is not None:
+        r["gap"] = gap
+    r = _item_status(it, kind, r, aud, proven, other, cited, core)
+    if gap is not None:
+        # A narrower statement never ticks an item (the done-when is not met), whatever its declarations.
+        r["ticked"] = False
+        r["why"] = f"partial: gap: {' '.join(str(gap).split())}"
+    return r
+
+
+def _item_status(it, kind, r, aud, proven, other, cited, core):
     if kind == "review":
         ev = it.get("review_evidence")
         r["review_evidence"] = ev
@@ -323,7 +340,8 @@ def item_status(it, aud, proven, other, cited, core):
         s, detail = decl_state(d, aud)
         if s == "ok" and kind == "catalogue":
             if d not in proven:
-                s, detail = "uncatalogued", ("its entries " + ", ".join(other[d]) + " are not proven"
+                s, detail = "uncatalogued", ("its entries " + ", ".join(other[d]) + " are not proven (partial, "
+                                             "conditional, stated or retired)"
                                              if d in other else "no entry of docs/results.yaml names it")
             elif d not in cited:
                 s, detail = "uncatalogued", "no API map cites it"
@@ -563,12 +581,25 @@ def selftest():
               (it(id="r1", kind="review", review_evidence=None)["ticked"], False),
               (it(id="r1", kind="review", review_evidence="ok")["ticked"], False),
               (it(id="r1", kind="review", review_evidence="Source eq. (3.12) compared with weylOf: same sign")["ticked"],
+               True),
+              (it(id="m1", kind="main", decls=["Lightlike.a"], gap="r = 3 only; the source has every level")["ticked"],
+               False),
+              (it(id="c1", kind="catalogue", decls=[], gap="one chart only")["ticked"], False),
+              (it(id="r1", kind="review", review_evidence="Source eq. (3.12) compared with weylOf: same sign",
+                  gap="the source also has the massive case")["ticked"], False),
+              (it(id="m1", kind="main", decls=["Lightlike.a"], gap="one level only")["why"].startswith("partial: gap:"),
                True)]
     fails += [f"item check {i}: {got} != {w}" for i, (got, w) in enumerate(checks) if got != w]
     bad = item_problems("x", [dict(id="m1", kind="main", text="t", decls=["short_name"]),
                               dict(id="p1", kind="review", text="t", decls=[])])
     if len(bad) < 3:
         fails.append(f"schema: planted bad items gave only {bad}")
+    good_gap = item_problems("x", [dict(id="m1", kind="main", text="t", decls=["Lightlike.a"], gap="one level"),
+                                   dict(id="c1", kind="catalogue", text="t", decls=[])])
+    bad_gap = item_problems("x", [dict(id="m1", kind="main", text="t", decls=["Lightlike.a"], gap=" "),
+                                  dict(id="c1", kind="catalogue", text="t", decls=[], gap=None)])
+    if good_gap or len(bad_gap) != 2:
+        fails.append(f"schema: a gap gave {good_gap}; planted empty gaps gave {bad_gap}")
     ms2 = {"A1": dict(id="A1", area="a", size="M"), "A2": dict(id="A2", area="a", size="R"),
            "A3": dict(id="A3", area="a", size="L")}
     good = {"areas": ["a"], "sizes": ["S", "M", "L"], "count": 1, "later": ["A3"], "milestones": ["A1"]}
@@ -599,6 +630,14 @@ def selftest():
         st = run()
         if not st["done"] or st["ticked"] != 2:
             fails.append(f"review item: with the evidence done={st['done']} ticked={st['ticked']}")
+        # A gap on the main item keeps the milestone open, though its declaration passes the audit.
+        data_["milestones"]["R"]["items"][0]["gap"] = "one level only; the source has every level"
+        st = run()
+        if st["done"] or st["ticked"] != 1:
+            fails.append(f"gap: a partial main item gave done={st['done']} ticked={st['ticked']}")
+        b = body(st, "0" * 40, "2026-12-09")
+        if "- [ ] **Main theorem** (m1)" not in b or "partial: gap: one level only" not in b:
+            fails.append("gap: the issue body does not show the partial item with its gap")
         f = pathlib.Path(d) / "c.yaml"
         f.write_text("milestones:\n  A:\n    issue: 1\n    ranking: 3\n  B:\n    ranking: null\n  C:\n    issue: 3\n")
         n = write_rankings(["B", "A"], f)

@@ -4,9 +4,11 @@
 # - IDs are `LL-` and four digits, assigned in increasing order, never reused or renumbered.
 # - A result that is withdrawn keeps its entry, with `status: retired` and a `note` saying why.
 # - `decls` are full Lean names; each must exist in `file` (checked by `scripts/NameCheck.lean`).
-# - `status` is `proven` (no hypotheses beyond the statement's own), `conditional` (the listed
-#   `hypotheses`, Lean propositions, are assumed), `stated` (the statement is defined, not proven)
-#   or `retired`.
+# - `status` is `proven` (no hypotheses beyond the statement's own), `partial` (proven, but narrower
+#   than the title or source: fewer cases, a hypothesis the source does not make, a special case, a
+#   weaker conclusion, or one level or parameter where the source has all; `gap` names what is missing),
+#   `conditional` (the listed `hypotheses`, Lean propositions, are assumed), `stated` (the statement
+#   is defined, not proven) or `retired`. A partial entry is not proven: it ticks no milestone item.
 # - `area` is a folder of `Lightlike/` with an `API-map.md`.
 # - `tier` is `established`, `frontier` or `exploratory` (defined in docs/RESULTS.md); an exploratory
 #   result lives in an `Exploratory/` folder.
