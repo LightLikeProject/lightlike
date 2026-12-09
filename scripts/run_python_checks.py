@@ -108,6 +108,9 @@ CHECKS = [
     ("scripts/spinfoam/eprl_node_check.py", False), ("scripts/spinfoam/eprl_high_check.py", False), ("scripts/spinfoam/u1_bubble.py", False),
     ("scripts/spinfoam/eprl_order_check.py", False),
     ("scripts/spinfoam/eprl_free_gluing_check.py", False),
+    ("scripts/diagram/bandword.py", False), ("scripts/diagram/net15j.py", False), ("scripts/diagram/netmap.py", False),
+    ("scripts/diagram/pachner_cases.py", False), ("scripts/diagram/case_numbers.py", False),
+    ("scripts/diagram/crossing_moves.py", False), ("scripts/diagram/block_pass.py", False),
 ]
 # Scripts that are not cross-checks (tools, the gate itself)
 NOT_CHECKS = {"scripts/ci_check.py", "scripts/prune_docs.py", "scripts/gate.py", "scripts/sixj_support.py", "scripts/tooling_selftest.py",
@@ -130,6 +133,9 @@ NOT_CHECKS = {"scripts/ci_check.py", "scripts/prune_docs.py", "scripts/gate.py",
               "scripts/pl/check_chain.py",  # a library of surf_chains.py
               "scripts/pl/surf_search.py",  # a search tool; its results are checked by surf_chains.py
               "scripts/spinfoam/exact3j.py",  # a library of gauge_cutoff_limit.py (exact 3j symbols)
+              "scripts/diagram/emit_lean.py",  # generator of Lightlike/Diagram/PachnerWords.lean (its words are checked by case_numbers.py)
+              "scripts/diagram/run_cases.py",  # a driver of case_numbers.py over the registered seeds; the check is case_numbers.py
+              "scripts/diagram/group_cases.py",  # a search tool over crossing_moves.py; its moves are checked by crossing_moves.py
               # q-Racah certificate pipeline: generators that write Lightlike/TuraevViro/Reflect/Racah*.lean
               # from intermediate files (parts.pkl, facs.out), run by hand from scripts/qracah
               "scripts/qracah/wz8.py", "scripts/qracah/size.py", "scripts/qracah/size2.py",
