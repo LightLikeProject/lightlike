@@ -132,6 +132,24 @@ theorem eprlVertex_spinZero_ne_zero : eprlVertex 0 (fun _ => 0) (fun _ _ => 1) �
   rw [eprlVertex_spinZero]
   exact_mod_cast integral_sphLinks_zero_pos.ne'
 
+/-- **Engle and Pereira's vertex at spin zero** is the spin-zero vertex `eprlVertex 0`, for every
+`γ` (their label `ρ = γj` vanishes at `j = 0`) and the sign `s = 1` of `ε`. -/
+theorem epVertex_spinZero (γ : ℝ) :
+    epVertex γ (fun _ _ => 1) (fun _ => 0) (fun _ _ => 1) =
+      eprlVertex 0 (fun _ => 0) (fun _ _ => 1) := by
+  rw [epVertex, twistVertex, eprlVertex, magBox_spinZero, sum_singleton, sum_singleton]
+  congr 1
+  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+  have hρ : γ * (((0 : ℕ) : ℝ) / 2) = eprlRho 0 0 := by simp [eprlRho]
+  simp only [twistLinks, eprlLinks, eprlCoeff, one_smul, Nat.sub_zero, hρ, labVec_eprlRho]
+
+/-- **Non-vacuity of Engle and Pereira's vertex**: at spin zero, with unit intertwiner coefficients,
+it is not zero, for every `γ`. -/
+theorem epVertex_spinZero_ne_zero (γ : ℝ) :
+    epVertex γ (fun _ _ => 1) (fun _ => 0) (fun _ _ => 1) ≠ 0 := by
+  rw [epVertex_spinZero]
+  exact eprlVertex_spinZero_ne_zero
+
 /-! ## Non-vacuity for a nonzero Barbero–Immirzi parameter -/
 
 /-- `φ_ρ(r) = r sinc(ρ r) / sinh r` for `r ≠ 0`, uniformly in `ρ` (including `ρ = 0`). -/
