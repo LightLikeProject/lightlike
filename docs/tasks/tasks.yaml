@@ -2463,7 +2463,7 @@ tasks:
     ranking: 26
     labels: ["milestone", "area: operator-algebras", "size: M", "intermediate"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "For a faithful state (positive definite density matrix) on a matrix algebra, the state is KMS at beta = 1 for its modular flow", "decls": ["Lightlike.OperatorAlgebras.isKMS_modular_one", "Lightlike.OperatorAlgebras.modular_flow_eq_modGroup"]}
+      - {"id": "m1", "kind": "main", "text": "For a faithful state (positive definite density matrix) on a matrix algebra, the state is KMS at beta = 1 for its modular flow", "decls": ["Lightlike.OperatorAlgebras.isKMS_modular_one", "Lightlike.OperatorAlgebras.modular_flow_eq_modGroup", "Lightlike.OperatorAlgebras.kms"]}
       - {"id": "p1", "kind": "piece", "text": "The modular operator of a faithful state on a matrix algebra is defined (Delta xi = rho xi rho^-1)", "decls": ["Lightlike.OperatorAlgebras.modOp", "Lightlike.OperatorAlgebras.modOpSqrt", "Lightlike.OperatorAlgebras.modOpSqrt_modOpSqrt", "Lightlike.OperatorAlgebras.modConj_modOp_sqrt"], "hint": "modOp is stated for rho = e^{-H}; the rho form is modOpSqrt squared. No single lemma ties modOp(-log rho) to Delta_rho."}
       - {"id": "p2", "kind": "piece", "text": "Tomita-Takesaki: Delta = S^dagger S and S(a rho^{1/2}) = a^dagger rho^{1/2}", "decls": ["Lightlike.OperatorAlgebras.inner_tomita", "Lightlike.OperatorAlgebras.tomita_apply"]}
       - {"id": "p3", "kind": "piece", "text": "The modular flow is defined, and Delta^{it} implements it", "decls": ["Lightlike.OperatorAlgebras.modGroup", "Lightlike.OperatorAlgebras.modOpPow", "Lightlike.OperatorAlgebras.modOpPow_mul_modOpPow_neg"]}
