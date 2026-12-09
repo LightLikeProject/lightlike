@@ -226,6 +226,14 @@ references:
     cite: "C. Thomassen, The Jordan-Schönflies theorem and the classification of surfaces, Amer. Math. Monthly 99 (1992) 116-130"
     title: "The Jordan-Schönflies Theorem and the Classification of Surfaces"
     doi: 10.1080/00029890.1992.11995820
+  kupitz-martini-perles-2010:
+    cite: "Y. S. Kupitz, H. Martini and M. A. Perles, On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane, arXiv:1012.3541 (2010)"
+    title: "On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane"
+    arxiv: "1012.3541"
+  radchenko-2010:
+    cite: "D. Radchenko, On two-dimensional shape-preserving approximation, arXiv:1010.5448 (2010)"
+    title: "On two-dimensional shape-preserving approximation"
+    arxiv: "1010.5448"
   klazar-2026:
     cite: "M. Klazar, Thomassen's proof and Filippov's proof of the Weak Jordan Theorem, arXiv:2604.04296 (2026)"
     title: "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem"
