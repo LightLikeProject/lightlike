@@ -28,6 +28,10 @@ sector: the translations of the little group `ISO(2)` act non-trivially). The di
 `MasslessNotHelicity` is only characterised negatively and by the support of the spectral measures in the
 light cone; this is the honest content of the statement in this code base.
 
+`WignerInequivalence` states the converse uniqueness: the case and its parameters (mass, spin,
+helicity) are determined by the representation. `WignerClassificationUnique` is the conjunction of the
+two statements.
+
 **Status.** `WignerClassification` is a statement, **not** a theorem here: its proof needs Mackey's
 imprimitivity theorem and the spectral theorem for the translations. The sanity result
 `trivialRep_admissible` shows that the hypotheses are satisfied by an example (so the definition is not
@@ -130,6 +134,32 @@ def WignerClassification : Prop :=
       (∃ (m : ℝ) (hm : 0 < m) (n : ℕ), EquivMassive ρ hm n) ∨
       (∃ h : ℤ, EquivMassless ρ h) ∨
       MasslessNotHelicity ρ
+
+/-- **Inequivalence of the classes (statement, not proved here).** For an irreducible, strongly
+continuous, unitary, positive-energy representation `ρ`, the case of `WignerClassification` and its
+parameters are determined by `ρ`: the mass `m` and the spin `n/2` of a massive equivalence are unique,
+the helicity `h/2` of a massless equivalence is unique, a massive representation is not massless, and a
+representation that is trivial on the translations is neither massive nor massless. (Case (d) of
+`WignerClassification` does not exclude case (a): the spectrum `{0}` of a translation-trivial
+representation lies in `lightCone ∪ {0}`.) -/
+def WignerInequivalence : Prop :=
+  ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (ρ : ISL2C →* (H ≃ₗᵢ[ℂ] H)),
+    IsStronglyContinuous ρ → HasPositiveEnergy ρ → IsIrreducible ρ →
+      (∀ (m m' : ℝ) (hm : 0 < m) (hm' : 0 < m') (n n' : ℕ),
+          EquivMassive ρ hm n → EquivMassive ρ hm' n' → m = m' ∧ n = n') ∧
+      (∀ h h' : ℤ, EquivMassless ρ h → EquivMassless ρ h' → h = h') ∧
+      (∀ (m : ℝ) (hm : 0 < m) (n : ℕ), EquivMassive ρ hm n → ¬ MasslessNotHelicity ρ ∧
+          ∀ h : ℤ, ¬ EquivMassless ρ h) ∧
+      ((∀ a : Herm2, ρ (transl a) = 1) →
+          (∀ (m : ℝ) (hm : 0 < m) (n : ℕ), ¬ EquivMassive ρ hm n) ∧
+          ∀ h : ℤ, ¬ EquivMassless ρ h)
+
+/-- **Wigner's classification with uniqueness (statement, not proved here)**: every admissible
+representation falls in one of the four cases of `WignerClassification`, and the case and its
+parameters are unique (`WignerInequivalence`). -/
+def WignerClassificationUnique : Prop :=
+  WignerClassification ∧ WignerInequivalence
 
 /-! ## Non-vacuity: the trivial representation on `ℂ` -/
 

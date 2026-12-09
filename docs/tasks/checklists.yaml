@@ -787,7 +787,7 @@ milestones:
       - id: m3
         kind: main
         text: "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement"
-        decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified]
+        decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified, Lightlike.Lorentz.Poincare.WignerInequivalence, Lightlike.Lorentz.Poincare.WignerClassificationUnique]
         hint: "Stated only, not proven, by design (registry LL-0313 status stated). trivialRep_classified is a non-vacuity check."
       - id: p1
         kind: piece
