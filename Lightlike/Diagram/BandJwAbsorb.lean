@@ -17,9 +17,9 @@ band words (`BWord`, `BandWord.lean`), at band position `i = l₁.length` of the
   (`Q V = V`, `W Q = W`).
 
 Each is an identity of `bandsFrom` and `evalFrom`, and a rewrite `eval (A ++ p ++ B) = eval (A ++ p' ++ B)` inside any
-word, with no scalar. The hypotheses are those of the operator identities: `chebD (loopVal (a ^ 2)) j ≠ 0` up to the
-sum of the two leg widths, and parity and the triangle conditions at the vertex for the merged-band moves; no level
-hypothesis.
+word, with no scalar. The hypotheses are those of the idempotents: `chebD (loopVal (a ^ 2)) j ≠ 0` below the width of the
+merged band (`p W = W`, `V p = V`, with parity and the triangle conditions at the vertex) or below the larger leg width
+(`Q V = V`, `W Q = W`); no level hypothesis, so all four hold at a root of unity for every admissible colouring.
 
 Use beyond any single computation: two drawings of one spin network or state sum (Turaev–Viro, Crane–Yetter) often
 differ by projectors drawn on some vertex bands and not on others; these rewrites remove them before the drawings are
@@ -50,13 +50,15 @@ theorem BWord.bandsFrom_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) :
 `l₁ ++ x :: y :: l₂`, `i = |l₁|` (`jwAt_mul_Wop`). -/
 theorem BWord.evalFrom_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
     (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    (hd : ∀ j, j < ν e → chebD (loopVal (a ^ 2)) j ≠ 0) :
     BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.jw i, .W i e] =
       BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e] := by
   subst hi; box_simp
   obtain ⟨m, hm⟩ := hp
-  have h := jwAt_mul_Wop (a ^ 2) (ν x) (ν y) hd (i := (ν x + ν y - ν e) / 2) (by omega) (by omega)
-  rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega] at h
+  have hp := jwAt_idem (k := k) (a ^ 2) (c := ν e) (N := ν e) le_rfl hd
+  have h : jwAt (a ^ 2) 0 (ν e) * Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) =
+      Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) := by
+    unfold Wop; rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega, ← mul_assoc, ← mul_assoc, hp]
   have h' := congrArg (sh (bandStrands ν l₁)) h
   rw [sh_mul, sh_jwAt, zero_add] at h'
   exact h'
@@ -70,12 +72,14 @@ theorem BWord.bandsFrom_jwAbsorbV (x y e : L) {i : ℕ} (hi : l₁.length = i) :
 `i = |l₁|` (`Vop_mul_jwAt`). -/
 theorem BWord.evalFrom_jwAbsorbV (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
     (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    (hd : ∀ j, j < ν e → chebD (loopVal (a ^ 2)) j ≠ 0) :
     BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y, .jw i] = BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y] := by
   subst hi; box_simp
   obtain ⟨m, hm⟩ := hp
-  have h := Vop_mul_jwAt (a ^ 2) (ν x) (ν y) hd (i := (ν x + ν y - ν e) / 2) (by omega) (by omega)
-  rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega] at h
+  have hp := jwAt_idem (k := k) (a ^ 2) (c := ν e) (N := ν e) le_rfl hd
+  have h : Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) * jwAt (a ^ 2) 0 (ν e) =
+      Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) := by
+    unfold Vop; rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega, mul_assoc, hp]
   have h' := congrArg (sh (bandStrands ν l₁)) h
   rw [sh_mul, sh_jwAt, zero_add] at h'
   exact h'
@@ -91,11 +95,14 @@ theorem BWord.bandsFrom_jwAbsorbQV (x y e : L) {i : ℕ} (hi : l₁.length = i) 
 /-- **`Q V = V`**: the projectors on the two legs of a vertex are absorbed, on the bands `l₁ ++ e :: l₂`,
 `i = |l₁|` (`Qab_mul_Vop`). -/
 theorem BWord.evalFrom_jwAbsorbQV (x y e : L) {i : ℕ} (hi : l₁.length = i)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0) :
     BWord.evalFrom a ν (l₁ ++ e :: l₂) [.jw i, .jw (i + 1), .V i x y] =
       BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y] := by
   subst hi; box_simp
-  have h := Qab_mul_Vop (a ^ 2) (ν x) (ν y) hd ((ν x + ν y - ν e) / 2)
+  have hQ := Qab_idem (k := k) (a ^ 2) (ν x) (ν y) hd
+  have h : Qab (a ^ 2) (ν x) (ν y) * Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) =
+      Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) := by
+    unfold Vop; rw [← mul_assoc, ← mul_assoc, hQ]
   have h' := congrArg (sh (bandStrands ν l₁)) h
   rw [Qab, sh_mul, sh_mul, sh_jwAt, sh_jwAt, zero_add, add_comm (ν x) (bandStrands ν l₁)] at h'
   simpa only [mul_assoc] using h'
@@ -110,11 +117,14 @@ theorem BWord.bandsFrom_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i) 
 /-- **`W Q = W`**: the projectors on the two bands that a dual vertex joins are absorbed, on the bands
 `l₁ ++ x :: y :: l₂`, `i = |l₁|` (`Wop_mul_Qab`). -/
 theorem BWord.evalFrom_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0) :
     BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e, .jw i, .jw (i + 1)] =
       BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e] := by
   subst hi; box_simp
-  have h := Wop_mul_Qab (a ^ 2) (ν x) (ν y) hd ((ν x + ν y - ν e) / 2)
+  have hQ := Qab_idem (k := k) (a ^ 2) (ν x) (ν y) hd
+  have h : Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) * Qab (a ^ 2) (ν x) (ν y) =
+      Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) := by
+    unfold Wop; rw [mul_assoc, hQ]
   have h' := congrArg (sh (bandStrands ν l₁)) h
   rw [Qab, sh_mul, sh_mul, sh_jwAt, sh_jwAt, zero_add, add_comm (ν x) (bandStrands ν l₁)] at h'
   simpa only [mul_assoc] using h'
@@ -126,7 +136,7 @@ For every word `A` on top and every word `B` below ending on the bands of the ve
 
 theorem BWord.eval_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
     (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hd : ∀ j, j < ν e → chebD (loopVal (a ^ 2)) j ≠ 0)
     (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ x :: y :: l₂)) :
     BWord.eval a ν (A ++ [.jw i, .W i e] ++ B) = BWord.eval a ν (A ++ [.W i e] ++ B) :=
   BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbW l₁ l₂ x y e hi)
@@ -134,21 +144,21 @@ theorem BWord.eval_jwAbsorbW (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : 
 
 theorem BWord.eval_jwAbsorbV (x y e : L) {i : ℕ} (hi : l₁.length = i) (hp : Even (ν x + ν y + ν e))
     (hxy : ν e ≤ ν x + ν y) (hx : ν x ≤ ν y + ν e) (hy : ν y ≤ ν x + ν e)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hd : ∀ j, j < ν e → chebD (loopVal (a ^ 2)) j ≠ 0)
     (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ e :: l₂)) :
     BWord.eval a ν (A ++ [.V i x y, .jw i] ++ B) = BWord.eval a ν (A ++ [.V i x y] ++ B) :=
   BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbV l₁ l₂ x y e hi)
     (BWord.evalFrom_jwAbsorbV a ν l₁ l₂ x y e hi hp hxy hx hy hd) A hB
 
 theorem BWord.eval_jwAbsorbQV (x y e : L) {i : ℕ} (hi : l₁.length = i)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0)
     (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ e :: l₂)) :
     BWord.eval a ν (A ++ [.jw i, .jw (i + 1), .V i x y] ++ B) = BWord.eval a ν (A ++ [.V i x y] ++ B) :=
   BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbQV l₁ l₂ x y e hi)
     (BWord.evalFrom_jwAbsorbQV a ν l₁ l₂ x y e hi hd) A hB
 
 theorem BWord.eval_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i)
-    (hd : ∀ j, j ≤ ν x + ν y → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0)
     (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ x :: y :: l₂)) :
     BWord.eval a ν (A ++ [.W i e, .jw i, .jw (i + 1)] ++ B) = BWord.eval a ν (A ++ [.W i e] ++ B) :=
   BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbWQ l₁ l₂ x y e hi)
