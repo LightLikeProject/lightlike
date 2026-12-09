@@ -58,7 +58,8 @@ A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron is o
 10. Lightlike/PonzanoRegge/SphereInvariants.lean - `PR.IsSphere2.invariants`
 11. Lightlike/PonzanoRegge/SphereRecognition.lean - `PR.isSphere2_iff_isSurfaceSphere`
 12. Lightlike/PonzanoRegge/Asymptotics.lean - `PR.vol2`, `PR.dihedral`, `PR.reggeAction`,
-    `PR.PonzanoReggeFormula`
+    `PR.PonzanoReggeFormula`, `PR.lengthsD`, `PR.PonzanoReggeFormulaD` (the last two in
+    Lightlike/Asymptotics/PonzanoReggeHalf.lean)
 13. Lightlike/Tests/Forcing.lean - `PR.Test.Manifold.amplitudeGF_S3_star`
 14. Lightlike/Tests/TreeDependence.lean - `PR.Test.Ring.amplitudeGF_tree_dependent`,
     `PR.Test.Ring.not_eqvGen_exchange_T1_T2`

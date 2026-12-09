@@ -262,7 +262,8 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
    `Asymptotics.scaledKernel`, `Asymptotics.exists_norm_scaledKernel_le`,
    `Asymptotics.IsEuclid.prefactorRate_smul`, `Asymptotics.IsEuclid.reggeAction_smul`,
    `Asymptotics.abs_lead_sub_le`, `Asymptotics.IsEuclid.outer_side`,
-   `Asymptotics.racahSumAsymptotics`, `Asymptotics.ponzanoReggeFormula`
+   `Asymptotics.racahSumAsymptotics`, `Asymptotics.ponzanoReggeFormula`,
+   `Asymptotics.racahSumAB_asymptotics`
 37. Lightlike/Asymptotics/SaddleAssemblyTests.lean -
    `Asymptotics.racahSumAsymptotics_regular`, `Asymptotics.not_ponzanoReggeFormulaWith_zero`,
    `Asymptotics.not_ponzanoReggeFormulaWith_neg_quarter`, `Asymptotics.ponzanoReggeFormula_regular`,
@@ -309,6 +310,10 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
 62. Lightlike/Asymptotics/EulerPrimitive.lean - `eulerPrimitive`, `fderiv_eulerPrimitive_apply_self`, `radialAverage`, `fderiv_radialAverage_apply_self`, `fderiv_transportSolution_apply_self`: smooth solutions of the radial (Euler) transport equations DU(v) v + (k − H(v)) U(v) = F(v) on ℝⁿ for H(0) = 0.
 63. Lightlike/Asymptotics/EulerPrimitiveTests.lean - `EulerPrimitiveTests.radialAverage_two_coord`: the order-2 radial average of v₀ is v₀/3.
 64. Lightlike/Asymptotics/EPRL/Suppression15j.lean - `Asymptotics.EPRL.coh15j_suppression`, `Asymptotics.EPRL.coh15j_smul_eq_integral`, `Asymptotics.EPRL.contDiff_gaugeF_chartMap`
+65. Lightlike/Asymptotics/PonzanoReggeHalf.lean - `Asymptotics.sixJSym_scaled_eq`,
+   `Asymptotics.tendsto_racahDeltaD_mul_exp`, `Asymptotics.ponzanoReggeFormulaD` (half-integer base spins)
+66. Lightlike/Asymptotics/PonzanoReggeHalfTests.lean - `Asymptotics.ponzanoReggeFormulaD_half`,
+   `Asymptotics.ponzanoReggeFormulaD_regular`
 
 ## References
 
