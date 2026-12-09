@@ -53,20 +53,20 @@ def ORun.cap (p : ℕ) (o : ORun) : ORun :=
   let o' := o.merge a b
   ⟨o'.ends.take p ++ o'.ends.drop (p + 2), o'.marks, o.loops + if a = b ∧ a.isRight then 1 else 0⟩
 
-/-- The first `t` inputs of the box `b` on the strands from `s`, the lowest first: each input port joins the class
-of its strand. -/
-def ORun.boxIns (b s : ℕ) : ℕ → ORun → ORun
-  | 0, o => o
-  | t + 1, o =>
-    let o1 := ORun.boxIns b s t o
-    ORun.merge (.inl (b, t)) (o1.ends.getD (s + t) (.inr 0))
-      ⟨o1.ends, ((b, t), .inl (b, t)) :: o1.marks, o1.loops⟩
+/-- The keys after the first `t` inputs of the box `b` on the strands from `s` of the ends `E`: the key of each
+input's strand becomes the input's port, the last such input winning. -/
+def ORun.boxKey (E : List OKey) (b s : ℕ) : ℕ → OKey → OKey
+  | 0, z => z
+  | t + 1, z => if z = E.getD (s + t) (.inr 0) then .inl (b, t) else ORun.boxKey E b s t z
 
-/-- The box `b` with `n` inputs and `m` outputs on the strands from `s`. -/
+/-- The box `b` with `n` inputs and `m` outputs on the strands from `s`: each input port joins the class of its
+strand, each output port starts a strand. -/
 def ORun.box (n m b s : ℕ) (o : ORun) : ORun :=
-  let o1 := ORun.boxIns b s n o
-  ⟨o1.ends.take s ++ (List.range m).map (fun u => .inl (b, n + u)) ++ o1.ends.drop (s + n),
-    (List.range m).map (fun u => ((b, n + u), .inl (b, n + u))) ++ o1.marks, o1.loops⟩
+  let G := ORun.boxKey o.ends b s n
+  ⟨(o.ends.map G).take s ++ (List.range m).map (fun u => .inl (b, n + u)) ++ (o.ends.map G).drop (s + n),
+    (List.range m).map (fun u => ((b, n + u), .inl (b, n + u))) ++
+      (List.range n).map (fun t => ((b, t), G (o.ends.getD (s + t) (.inr 0)))) ++
+        o.marks.map (fun d => (d.1, G d.2)), o.loops⟩
 
 /-- One generator of a word with boxes, the `j`-th of the word. -/
 def oStep (σ : BoxSpec) (j : ℕ) : BGen → ORun → Option ORun
@@ -83,9 +83,9 @@ def oRun (σ : BoxSpec) : List BGen → Option ORun
 
 /-- Non-vacuity: a cup closed by a box that caps two strands, with and without a zigzag bend, wires the box's two
 inputs together; a bare loop of bends is one loop. -/
-example : (oRun capBox [.box 0 0, .cup 0]).map (·.marks) = some [((0, 1), .inl (0, 1)), ((0, 0), .inl (0, 1))] ∧
+example : (oRun capBox [.box 0 0, .cup 0]).map (·.marks) = some [((0, 0), .inl (0, 1)), ((0, 1), .inl (0, 1))] ∧
     (oRun capBox [.box 0 0, .cap 1, .cup 2, .cup 0]).map (·.marks) =
-      some [((0, 1), .inl (0, 1)), ((0, 0), .inl (0, 1))] ∧
+      some [((0, 0), .inl (0, 1)), ((0, 1), .inl (0, 1))] ∧
     (oRun capBox [.cap 0, .cup 0]).map (·.loops) = some 1 := by decide
 
 /-! ### The invariant -/
