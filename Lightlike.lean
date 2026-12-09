@@ -2937,6 +2937,7 @@ import Lightlike.Diagram.BandBlockPass
 import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandJwAbsorb
+import Lightlike.Diagram.BandVertexTurn
 import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
 import Lightlike.Diagram.BandCrossQuarter
