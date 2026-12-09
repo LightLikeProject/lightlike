@@ -15,9 +15,10 @@ finite-dimensional real symplectic space `(V, ω)`.
   `SympCCRRep.toCCRRep` along such a `T` to a representation of the Weyl relations of `ℂ^d`.
 * `stone_von_neumann_symplectic`: every regular representation of the Weyl relations of `(V, ω)` is a Hilbert sum
   of closed invariant subspaces, on each of which it is unitarily equivalent to the Fock representation
-  (composed with `T`).
-* `stone_von_neumann_irreducible_symplectic`: an irreducible one on a nonzero space is unitarily equivalent to the
-  Fock representation.
+  (composed with `T`); `stone_von_neumann_symplectic_of_equiv` is the same for any fixed `T`.
+* `stone_von_neumann_irreducible_symplectic` (and `_of_equiv` for a fixed `T`): an irreducible one on a nonzero space
+  is unitarily equivalent to the Fock representation; `SympCCRRep.unitarilyEquivalent_of_isIrreducible`: any two
+  such are unitarily equivalent (Dereziński, Corollary 1).
 * `SympCCRRep.isIrreducible_iff_finrank_vnRange`: on a nonzero space it is irreducible iff the multiplicity space
   (the range of the Gaussian projection) is one-dimensional.
 -/
@@ -218,22 +219,22 @@ section StoneVonNeumann
 variable {V : Type u} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {ω : LinearMap.BilinForm ℝ V}
 variable {K : Type uK} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- **The Stone-von Neumann theorem for a finite-dimensional symplectic space** (Dereziński, Theorem 4, p. 12;
-Faulhuber, Theorems 7.32 and 7.35): for a regular representation `W` of the Weyl relations of a finite-dimensional real
-symplectic space `(V, ω)` on a Hilbert space `K` there are a symplectic isomorphism `T : (V, ω) ≃ (ℂ^d, Im⟪·,·⟫)` and
-a Hilbert sum decomposition of `K` into closed `W`-invariant subspaces `M i`, on each of which `W` is unitarily
-equivalent to the Fock representation `v ↦ fockW (T v)`. -/
-theorem stone_von_neumann_symplectic (hω : IsSymplecticForm ω) (R : SympCCRRep ω K) :
-    ∃ (d : ℕ) (T : V ≃ₗ[ℝ] EuclideanSpace ℂ (Fin d)), (∀ x y, ω x y = symp _ (T x) (T y)) ∧
-      ∃ (ι : Type uK) (M : ι → Submodule ℂ K),
-        (∀ i, IsClosed (M i : Set K) ∧ ∀ v, ∀ w ∈ M i, R.W v w ∈ M i) ∧
-        IsHilbertSum ℂ (fun i => M i) (fun i => (M i).subtypeₗᵢ) ∧
-        ∀ i, ∃ U : M i ≃ₗᵢ[ℂ] FockSpace (EuclideanSpace ℂ (Fin d)),
-          ∀ v φ, ((U.symm (fockW (T v) φ) : M i) : K) = R.W v (U.symm φ) := by
-  obtain ⟨d, T, hT⟩ := exists_linearEquiv_symp hω
+omit [FiniteDimensional ℝ V] in
+/-- **The Stone-von Neumann theorem for a fixed identification** (Dereziński, Theorem 4, p. 12: "Suppose that we fix an
+identification of `Y` with `X^# ⊕ X`"): for a regular representation `W` of the Weyl relations of a real symplectic
+space `(V, ω)` on a Hilbert space `K` and any symplectic isomorphism `T : (V, ω) ≃ (ℂ^d, Im⟪·,·⟫)`, there is a Hilbert
+sum decomposition of `K` into closed `W`-invariant subspaces `M i`, on each of which `W` is unitarily equivalent to the
+Fock representation `v ↦ fockW (T v)`. -/
+theorem stone_von_neumann_symplectic_of_equiv (R : SympCCRRep ω K) {d : ℕ}
+    (T : V ≃ₗ[ℝ] EuclideanSpace ℂ (Fin d)) (hT : ∀ x y, ω x y = symp _ (T x) (T y)) :
+    ∃ (ι : Type uK) (M : ι → Submodule ℂ K),
+      (∀ i, IsClosed (M i : Set K) ∧ ∀ v, ∀ w ∈ M i, R.W v w ∈ M i) ∧
+      IsHilbertSum ℂ (fun i => M i) (fun i => (M i).subtypeₗᵢ) ∧
+      ∀ i, ∃ U : M i ≃ₗᵢ[ℂ] FockSpace (EuclideanSpace ℂ (Fin d)),
+        ∀ v φ, ((U.symm (fockW (T v) φ) : M i) : K) = R.W v (U.symm φ) := by
   set R' := R.toCCRRep T hT
   obtain ⟨ι, g, -, hsum, hS⟩ := stone_von_neumann R'
-  refine ⟨d, T, hT, ι, fun i => orbitSpan R' (g i), fun i => ⟨isClosed_orbitSpan R' (g i),
+  refine ⟨ι, fun i => orbitSpan R' (g i), fun i => ⟨isClosed_orbitSpan R' (g i),
     (R.invariant_iff T hT _).1 (orbitSpan_invariant R' (g i))⟩, hsum, fun i => ?_⟩
   obtain ⟨S, hS⟩ := hS i
   have : CompleteSpace (orbitSpan R' (g i)) := (isClosed_orbitSpan R' (g i)).completeSpace_coe
@@ -248,6 +249,34 @@ theorem stone_von_neumann_symplectic (hω : IsSymplecticForm ω) (R : SympCCRRep
   show R'.W (T v) _ = _
   rw [R.toCCRRep_W]
 
+/-- **The Stone-von Neumann theorem for a finite-dimensional symplectic space** (Dereziński, Theorem 4, p. 12;
+Faulhuber, Theorems 7.32 and 7.35): for a regular representation `W` of the Weyl relations of a finite-dimensional real
+symplectic space `(V, ω)` on a Hilbert space `K` there are a symplectic isomorphism `T : (V, ω) ≃ (ℂ^d, Im⟪·,·⟫)` and
+a Hilbert sum decomposition of `K` into closed `W`-invariant subspaces `M i`, on each of which `W` is unitarily
+equivalent to the Fock representation `v ↦ fockW (T v)`. -/
+theorem stone_von_neumann_symplectic (hω : IsSymplecticForm ω) (R : SympCCRRep ω K) :
+    ∃ (d : ℕ) (T : V ≃ₗ[ℝ] EuclideanSpace ℂ (Fin d)), (∀ x y, ω x y = symp _ (T x) (T y)) ∧
+      ∃ (ι : Type uK) (M : ι → Submodule ℂ K),
+        (∀ i, IsClosed (M i : Set K) ∧ ∀ v, ∀ w ∈ M i, R.W v w ∈ M i) ∧
+        IsHilbertSum ℂ (fun i => M i) (fun i => (M i).subtypeₗᵢ) ∧
+        ∀ i, ∃ U : M i ≃ₗᵢ[ℂ] FockSpace (EuclideanSpace ℂ (Fin d)),
+          ∀ v φ, ((U.symm (fockW (T v) φ) : M i) : K) = R.W v (U.symm φ) := by
+  obtain ⟨d, T, hT⟩ := exists_linearEquiv_symp hω
+  exact ⟨d, T, hT, stone_von_neumann_symplectic_of_equiv R T hT⟩
+
+omit [FiniteDimensional ℝ V] in
+/-- **An irreducible regular representation is unitarily equivalent to the Fock representation, for a fixed
+identification** (Dereziński, Corollary 1, p. 12): for an irreducible regular representation `W` of the Weyl relations
+of `(V, ω)` on a nonzero Hilbert space `K` and any symplectic isomorphism `T : (V, ω) ≃ (ℂ^d, Im⟪·,·⟫)` there is a
+unitary `U : K ≃ F(ℂ^d)` with `U ∘ W v = fockW (T v) ∘ U`. -/
+theorem stone_von_neumann_irreducible_symplectic_of_equiv [Nontrivial K] (R : SympCCRRep ω K)
+    (hR : R.IsIrreducible) {d : ℕ} (T : V ≃ₗ[ℝ] EuclideanSpace ℂ (Fin d))
+    (hT : ∀ x y, ω x y = symp _ (T x) (T y)) :
+    ∃ U : K ≃ₗᵢ[ℂ] FockSpace (EuclideanSpace ℂ (Fin d)), ∀ v ψ, U (R.W v ψ) = fockW (T v) (U ψ) := by
+  obtain ⟨U, hU⟩ := stone_von_neumann_irreducible (R.toCCRRep T hT) ((R.isIrreducible_toCCRRep_iff T hT).2 hR)
+  refine ⟨U, fun v ψ => ?_⟩
+  rw [← hU, R.toCCRRep_W]
+
 /-- **An irreducible regular representation of the Weyl relations of a finite-dimensional symplectic space on a nonzero
 Hilbert space is unitarily equivalent to the Fock representation** (Dereziński, Corollary 1, p. 12; Faulhuber,
 Theorem 7.32): for a symplectic isomorphism `T : (V, ω) ≃ (ℂ^d, Im⟪·,·⟫)` there is a unitary `U : K ≃ F(ℂ^d)` with
@@ -257,9 +286,20 @@ theorem stone_von_neumann_irreducible_symplectic [Nontrivial K] (hω : IsSymplec
     ∃ (d : ℕ) (T : V ≃ₗ[ℝ] EuclideanSpace ℂ (Fin d)), (∀ x y, ω x y = symp _ (T x) (T y)) ∧
       ∃ U : K ≃ₗᵢ[ℂ] FockSpace (EuclideanSpace ℂ (Fin d)), ∀ v ψ, U (R.W v ψ) = fockW (T v) (U ψ) := by
   obtain ⟨d, T, hT⟩ := exists_linearEquiv_symp hω
-  obtain ⟨U, hU⟩ := stone_von_neumann_irreducible (R.toCCRRep T hT) ((R.isIrreducible_toCCRRep_iff T hT).2 hR)
-  refine ⟨d, T, hT, U, fun v ψ => ?_⟩
-  rw [← hU, R.toCCRRep_W]
+  exact ⟨d, T, hT, stone_von_neumann_irreducible_symplectic_of_equiv R hR T hT⟩
+
+/-- **Any two irreducible regular representations of the Weyl relations of a finite-dimensional symplectic space on
+nonzero Hilbert spaces are unitarily equivalent** (Dereziński, Corollary 1, p. 12). -/
+theorem SympCCRRep.unitarilyEquivalent_of_isIrreducible {K₂ : Type uK} [NormedAddCommGroup K₂]
+    [InnerProductSpace ℂ K₂] [CompleteSpace K₂] [Nontrivial K] [Nontrivial K₂] (hω : IsSymplecticForm ω)
+    (R₁ : SympCCRRep ω K) (R₂ : SympCCRRep ω K₂) (h₁ : R₁.IsIrreducible) (h₂ : R₂.IsIrreducible) :
+    ∃ U : K ≃ₗᵢ[ℂ] K₂, ∀ v ψ, U (R₁.W v ψ) = R₂.W v (U ψ) := by
+  obtain ⟨d, T, hT⟩ := exists_linearEquiv_symp hω
+  obtain ⟨U₁, hU₁⟩ := stone_von_neumann_irreducible_symplectic_of_equiv R₁ h₁ T hT
+  obtain ⟨U₂, hU₂⟩ := stone_von_neumann_irreducible_symplectic_of_equiv R₂ h₂ T hT
+  refine ⟨U₁.trans U₂.symm, fun v ψ => ?_⟩
+  simp only [LinearIsometryEquiv.trans_apply, hU₁, LinearIsometryEquiv.symm_apply_eq, hU₂,
+    LinearIsometryEquiv.apply_symm_apply]
 
 omit [FiniteDimensional ℝ V] in
 /-- **Dereziński, Theorem 4, p. 12, for a finite-dimensional symplectic space: the representation is irreducible iff
