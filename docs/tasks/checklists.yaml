@@ -1355,7 +1355,7 @@ milestones:
         kind: trust
         text: "Known q-6j values at a root of unity, and the q-Biedenharn–Elliott and q-orthogonality identities on concrete instances, agree with the Lean definitions"
         decls: [Lightlike.TV.Test.q6j4_110_110, Lightlike.TV.Test.q6j4_112_110, Lightlike.TV.Test.q6j4_121_121, Lightlike.TV.Test.q6j4_000_111_sq, Lightlike.TV.Test.tv4_orth_instance, Lightlike.TV.Test.tv4_be_instance]
-        hint: "Level r = 4 only; no check against a published table of q-6j values at other levels (q6j4_* are hand-computed values)."
+        hint: "Level r = 4. The four values q6j4_* agree with the table of the 36 level-2 q-6j symbols at q = e^{iπ/4} in Coquereaux, arXiv:hep-th/0511293, §2.2.4 (the A3 case), as the docstring of Lightlike/TuraevViro/Tests.lean records; no other level is compared."
       - id: t2
         kind: trust
         text: "A wrong value of q makes one of the identities (q-Biedenharn–Elliott or q-orthogonality) fail"

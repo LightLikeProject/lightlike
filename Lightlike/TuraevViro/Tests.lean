@@ -3,8 +3,8 @@ import Lightlike.TuraevViro.LevelOne
 /-!
 # Trust checks for the Turaev–Viro model
 
-Checks of `TuraevViro/` against values computed by hand and by an independent script, each with a
-deliberately wrong model that gives a different answer.
+Checks of `TuraevViro/` against values computed by hand, by an independent script and, at `r = 4`,
+a published table, each with a deliberately wrong model that gives a different answer.
 
 ## Main results
 
@@ -31,6 +31,14 @@ on explicit spins.
 | orthogonality at `(B, A, E, F, q) = (1, 2, 1, 2, 1)` | `√2/2 = 1/[2]` | `tv4_orth_predicts` | `tv4_orth_direct`; together `tv4_orth_instance` |
 | orthogonality at `(1, 1, 1, 1, 0)` | `1/2 + [3]/2 = 1` | | `tv4_orth_instance'` |
 | Biedenharn–Elliott at `a = … = f = 1`, `p = q = r = 0` | `√2/4 + √2/4 = √2/2` | `tv4_be_predicts` | `tv4_be_direct`; together `tv4_be_instance` |
+
+Comparison with a published table: Coquereaux (arXiv:hep-th/0511293, §2.2.4, the case `A₃`, where
+`q = e^{iπ/4}`) lists the values of the nine classes of admissible level-2 tetrahedra in doubled
+spins. Its arrays `[1 1 0; 1 1 0]`, `[1 1 2; 1 1 0]` and `[1 2 1; 1 2 1]` have the values `−1/√2`,
+`1/√2` and `1/√2`, as `q6j4_110_110`, `q6j4_112_110` and `q6j4_121_121`; its `[0 1 1; 1 0 0]`, the
+tetrahedron of `{0 0 0; 1 1 1}` up to tetrahedral symmetry, has the value `−1/2^{1/4}`, whose square
+is `√2/2`, as `q6j4_000_111_sq`. The signs agree, so the normalisation and phase of `qSixJ` agree
+with that table at these values.
 
 Wrong model: with the classical dimensions `x + 1` in place of `[x + 1]`, orthogonality at
 `(1, 2, 1, 2, 1)` gives `1` where that model's own identity asks for `1/(1 + 1) = 1/2`, and
