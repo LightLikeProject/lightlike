@@ -897,7 +897,7 @@ milestones:
       - id: m1
         kind: main
         text: "For a faithful state (positive definite density matrix) on a matrix algebra, the state is KMS at beta = 1 for its modular flow"
-        decls: [Lightlike.OperatorAlgebras.isKMS_modular_one, Lightlike.OperatorAlgebras.modular_flow_eq_modGroup]
+        decls: [Lightlike.OperatorAlgebras.isKMS_modular_one, Lightlike.OperatorAlgebras.modular_flow_eq_modGroup, Lightlike.OperatorAlgebras.kms]
       - id: p1
         kind: piece
         text: "The modular operator of a faithful state on a matrix algebra is defined (Delta xi = rho xi rho^-1)"
