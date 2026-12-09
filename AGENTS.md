@@ -19,7 +19,7 @@ columns Ready, In progress, Done and Not scheduled.
    [v1.0](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+is%3Aopen+milestone%3Av1.0+label%3A%22status%3A+ready%22)
    (the lowest Rank on the board), or a proof task ([the contributor loop](#the-contributor-loop)).
    Milestones outside v1.0 ([milestone issues without the v1.0 Milestone](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+is%3Aopen+label%3Amilestone+no%3Amilestone), the column Not
-   scheduled) are open to you, but the maintainers' agents do not work on them. The exception is the 25 v2.0
+   scheduled) are open to you, but the maintainers' agents do not work on them. The exception is the 26 v2.0
    milestones (the list `v2.0:` of [docs/tasks/checklists.yaml](docs/tasks/checklists.yaml)): they are being worked on by
    the project and are not open for `/claim`.
 2. **Claim** it as described in step 2 of the loop: comment `/claim` on its issue. A milestone has
