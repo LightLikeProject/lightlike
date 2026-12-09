@@ -2934,6 +2934,9 @@ import Lightlike.Diagram.BlockPass
 import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandCrossRotate
+import Lightlike.Diagram.BandZigzag
+import Lightlike.Diagram.BandCrossQuarter
+import Lightlike.Diagram.TurnChain
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
 import Lightlike.TemperleyLieb.VertexBendCup
