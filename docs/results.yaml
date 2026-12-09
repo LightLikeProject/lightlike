@@ -224,7 +224,7 @@
   title: The Casimirs of the principal series (k, ρ) are k² − ρ² − 1 and kρ
   area: Lorentz
   file: Lightlike/Lorentz/Homogeneous.lean
-  decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq]
+  decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
   status: proven
   tier: established
   source:
