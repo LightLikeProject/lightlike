@@ -51,6 +51,10 @@ poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of
 
 Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling [48].
 
+The BPHZ counterterm of a character `φ` for a Rota–Baxter projection `T` is the antipode twisted by `T`: the character with `S_R^φ(t) = −T(φ(t) + Σ' S_R^φ(t') φ(t''))` on trees, equal to `−T(R̄)` on the whole augmentation ideal for the Bogoliubov preparation `R̄`, and the renormalized character is the convolution `S_R^φ ⋆ φ`, with `R = R̄ − T(R̄)` on trees [49] {9}.
+
+The renormalization-group flow of finitely many couplings is the autonomous ODE `dg/dl = β(g)`; its fixed points are the constant trajectories, the linearization at a fixed point is the derivative of `β`, the critical exponents are the complex eigenvalues of the linearization, and `ν` is the inverse of the largest positive real one [50]. The one-loop φ⁴ flow of the `O(N)` model in `4 − ε` dimensions has exactly the Gaussian and the Wilson–Fisher zeros, and the Wilson–Fisher point is hyperbolic for `0 < ε < 2(N+8)/(N+2)`, with eigenvalues `λ₊ > 0` and `−ε` [51]; `ν` is `1/λ₊` there and `1/2` at the Gaussian point [50]. Near a hyperbolic fixed point of a `C¹` flow the real eigenvectors with positive eigenvalues span the unstable directions, the trajectories that stay near the fixed point in the past (future) start on a Lipschitz graph over the unstable (stable) subspace tangent to it, and `ν` is the inverse of the largest unstable eigenvalue [52]. A conjugacy of the flow to its linearization is not covered. [TODO]
+
 ## Lean References
 
 1. Lightlike/FieldTheory/Gaussian/Density.lean - `FieldTheory.pi_gaussianReal_eq_withDensity`, `FieldTheory.integral_stdGaussian`
@@ -146,6 +150,10 @@ Legs and source vertices: graphs with l listed legs correspond bijectively to gr
     `Lightlike.FieldTheory.DimReg.analyticAt_tadpole`, `Lightlike.FieldTheory.DimReg.cutoffTadpole_eq`,
     `Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne`
 48. Lightlike/FieldTheory/ZeroDim/LegSource.lean - `FieldTheory.GraphAlg.legSourceEquiv`, `FieldTheory.GraphAlg.attach`, `FieldTheory.GraphAlg.detach`, `FieldTheory.GraphAlg.detach_attach`, `FieldTheory.GraphAlg.attach_detach`, `FieldTheory.GraphAlg.attach_relabel`
+49. Lightlike/FieldTheory/RootedTrees/BPHZ.lean - `FieldTheory.RootedTrees.counterterm`, `FieldTheory.RootedTrees.counterterm_X_mk`, `FieldTheory.RootedTrees.counterterm_eq_neg_T`, `FieldTheory.RootedTrees.renormalized`, `FieldTheory.RootedTrees.renormalized_eq_convMul`, `FieldTheory.RootedTrees.renormalized_X_mk`
+50. Lightlike/FieldTheory/RG/Flow.lean - `FieldTheory.RG.IsRGTrajectory`, `FieldTheory.RG.IsFixedPoint`, `FieldTheory.RG.isFixedPoint_iff_const`, `FieldTheory.RG.linearization`, `FieldTheory.RG.hasFDerivAt_linearization`, `FieldTheory.RG.criticalExponents`, `FieldTheory.RG.mem_criticalExponents_iff`, `FieldTheory.RG.nuExponent`, `FieldTheory.RG.nuExponent_wilsonFisher`, `FieldTheory.RG.nuExponent_gaussian`
+51. Lightlike/FieldTheory/RG/OneLoop.lean - `FieldTheory.RG.oneLoopFlow`, `FieldTheory.RG.wilsonFisher`, `FieldTheory.RG.oneLoopFlow_eq_zero_iff`, `FieldTheory.RG.hasFDerivAt_oneLoopFlow`, `FieldTheory.RG.wilsonFisher_hyperbolic`
+52. Lightlike/FieldTheory/RG/Manifolds.lean - `FieldTheory.RG.flow_near_hyperbolic_fixedPoint`, `FieldTheory.RG.nuExponent_eq_inv_sSup_unstable`, `ODE.hyperbolic_local_manifolds`
 
 ## References
 
