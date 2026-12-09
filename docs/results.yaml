@@ -1642,7 +1642,7 @@
   title: Colored graphs and the Euler characteristic of their dual complex in dimension 2, checked on the 2-sphere and the torus
   area: GFT
   file: Lightlike/GFT/ColoredGraph.lean
-  decls: [Lightlike.GFT.ColoredGraph, Lightlike.GFT.ColoredGraph.bubble, Lightlike.GFT.ColoredGraph.nBubbles, Lightlike.GFT.ColoredGraph.mem_bubble_iff, Lightlike.GFT.ColoredGraph.nBubbles_empty, Lightlike.GFT.ColoredGraph.even_card, Lightlike.GFT.not_nonempty_coloredGraph_fin3, Lightlike.GFT.ColoredGraph.twoChi2, Lightlike.GFT.twoChi2_theta, Lightlike.GFT.twoChi2_torus, Lightlike.GFT.badLines_not_proper]
+  decls: [Lightlike.GFT.ColoredGraph, Lightlike.GFT.ColoredGraph.bubble, Lightlike.GFT.ColoredGraph.nBubbles, Lightlike.GFT.ColoredGraph.mem_bubble_iff, Lightlike.GFT.ColoredGraph.nBubbles_empty, Lightlike.GFT.ColoredGraph.even_card, Lightlike.GFT.not_nonempty_coloredGraph_fin3, Lightlike.GFT.ColoredGraph.twoChi2, Lightlike.GFT.twoChi2_theta, Lightlike.GFT.twoChi2_torus, Lightlike.GFT.badLines_not_proper, Lightlike.GFT.ColoredGraph.eulerChar_dual]
   status: proven
   tier: frontier
   kind: supporting
@@ -3227,7 +3227,7 @@
   title: The twistor Hermitian form has signature (2,2); the twistor line of a point is null iff the point is real; the stabilizer of the infinity twistor in SU(2,2) is the Poincaré group SL(2,C) ⋉ {Hermitian translations}
   area: GR
   file: Lightlike/GR/TwistorConformal.lean
-  decls: [Lightlike.twistorNorm_inc_eq_zero_iff, Lightlike.twistorLine_null_iff, Lightlike.isSU22_and_fixesInfinity_iff]
+  decls: [Lightlike.twistorNorm_inc_eq_zero_iff, Lightlike.twistorLine_null_iff, Lightlike.isSU22_and_fixesInfinity_iff, Lightlike.twistorHerm_signature]
   status: proven
   tier: established
   source:
@@ -4469,7 +4469,7 @@
   title: "The Sorkin-Johnston state of a finite causal set is pure: |iD| is the positive square root of -D^2, the Pauli-Jordan matrix is a(C - C^T) for the causal matrix C, and the quasi-free state of (D, |iD|) is pure for every a"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/QuasiFreeState/SorkinJohnston.lean
-  decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_causalSet, Lightlike.OperatorAlgebras.QuasiFreeState.exists_pjData]
+  decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_causalSet, Lightlike.OperatorAlgebras.QuasiFreeState.exists_pjData, Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan]
   status: proven
   tier: frontier
   source:
@@ -4637,7 +4637,7 @@
   title: "Constraint counting: a second-class set has an even number of constraints, the Dirac bracket of a function with a constraint vanishes where the constraint matrix is invertible, for a linear symplectic action at a zero of its moment map the reduced tangent space has dimension dim E − 2 dim(orbit), and for the particle on a circle the constraints |q|² − 1 and ⟨p,q⟩ are second class"
   area: Gauge
   file: Lightlike/Gauge/ConstraintsAPI.lean
-  decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent]
+  decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent, Lightlike.Gauge.circle_isSecondClass]
   status: proven
   tier: established
   source:
@@ -5072,7 +5072,7 @@
   title: "Fermionic Shale theorem in infinitely many modes (Shale 1962 for the CAR): a surjective real-linear map R of a complex Hilbert space Z preserving the real part of the inner product is implemented by a unitary of the fermionic Fock space, U phi(w) = phi(R w) U, if and only if its antilinear part is Hilbert-Schmidt (sum of |beta b_j|^2 over the Fock basis converges). Sufficiency, in detail: a surjective real-linear map R of a complex Hilbert space Z preserving the real part of the inner product, whose antilinear part beta (R w + i R(i w))/2 is Hilbert-Schmidt, is implemented by a unitary of the fermionic Fock space, U phi(w) = phi(R w) U; and for any such R, a unit vector killed by the transformed annihilation operators gives such a unitary"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARShaleNec.lean
-  decls: [Lightlike.OperatorAlgebras.CARShale.fermionic_shale_iff, Lightlike.OperatorAlgebras.CARShale.summable_beta_of_implementer]
+  decls: [Lightlike.OperatorAlgebras.CARShale.fermionic_shale_iff, Lightlike.OperatorAlgebras.CARShale.summable_beta_of_implementer, Lightlike.OperatorAlgebras.CARShale.fermionic_shale_of_HS, Lightlike.OperatorAlgebras.CARShale.exists_implementer]
   status: proven
   tier: established
   source:
@@ -5256,7 +5256,7 @@
   title: "The colour-ordered Feynman amplitude does not depend on the reference spinors of the polarization vectors: for conserved null momenta, nonvanishing channel propagators and nonvanishing reference brackets, changing the references |q] of the negative-helicity and <q| of the positive-helicity polarizations leaves bgAmplitude unchanged; and the three-gluon amplitudes for any helicities on conserved kinematics are <12>[q3]^2/([q1][q2]) for (-,-,+) and [12]<q'3>^2/(<q'1><q'2>) for (+,+,-)"
   area: GR
   file: Lightlike/GR/MHVRefs.lean
-  decls: [Lightlike.SpinorHelicity.bgAmplitude_refs]
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_refs, Lightlike.SpinorHelicity.bgAmplitude_three_mmp_gen, Lightlike.SpinorHelicity.bgAmplitude_three_ppm_gen]
   status: proven
   tier: established
   source:
@@ -6639,7 +6639,7 @@
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at six gluons: the maximal closed class Gmax (all the reductions of the induction satisfy their hypotheses) is closed under the reductions, and an explicit rational six-gluon point lies in Gmax 3 j for every position j = 1, ..., 5 of the second negative gluon, so that the theorem trueAmp_eq_ptN applies to it"
   area: GR
   file: Lightlike/GR/TestsMHVSix.lean
-  decls: [Lightlike.SpinorHelicity.Tests.gmax_six]
+  decls: [Lightlike.SpinorHelicity.Tests.gmax_six, Lightlike.SpinorHelicity.closedClass_Gmax]
   status: proven
   tier: established
   source: pending
@@ -6664,7 +6664,7 @@
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at five gluons: the class Gen5 of generic five-gluon kinematics (bracket conditions, three-particle propagators, distinct poles, pole spinors of the channel [1,3]) is closed under the reductions of the induction, and an explicit rational five-gluon point lies in it for every position of the second negative gluon"
   area: GR
   file: Lightlike/GR/MHVFive.lean
-  decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five]
+  decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five, Lightlike.SpinorHelicity.Tests.gen5_point]
   status: proven
   tier: established
   source: pending
@@ -8583,7 +8583,7 @@
   title: The horizon generator χ = ∂_t + Ω_H ∂_φ of Kerr is a Killing field, and the surface gravity computed from it, as the limit (∇N·∇N)/(−4N) of N = χ·χ at the outer horizon, is κ = √(M² − a²)/(2 M r₊)
   area: GR
   file: Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean
-  decls: [Lightlike.kerr_surfaceGravity, Lightlike.kerr_inv_rr, Lightlike.kerr_inv_θθ, Lightlike.kerrChiQ_rplus, Lightlike.schwarzschild_surfaceGravity_limit]
+  decls: [Lightlike.kerr_surfaceGravity, Lightlike.kerr_inv_rr, Lightlike.kerr_inv_θθ, Lightlike.kerrChiQ_rplus, Lightlike.schwarzschild_surfaceGravity_limit, Lightlike.kerr_chi_isKilling, Lightlike.kerrKappa_eq]
   status: proven
   tier: established
   source:
