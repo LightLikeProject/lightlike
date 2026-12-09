@@ -1772,3 +1772,53 @@ reason, and what would have to change to reopen them.
   - The moves themselves are sound: along a random walk of 14 moves the value is unchanged by Reidemeister II and III and by the slides, and changes by a unit phase at a curl or a half-twist (r = 4, three colourings).
   - The rewrite certificate entry above is the same kind of search on one pair of words; with this one, a local move-path search between two drawings of a network has failed twice.
 - **Reopening:** macro-moves that make the paths short: a strand or band passing over or under a whole sub-diagram as one step (naturality of the crossing over any band word), and a reflection statement for the closed value of a band word; or a proof that the closed value of a network depends only on its labelled map and its crossing data up to isotopy.
+
+### Clasp of two bands in a generated Pachner word removed by a pass round the back of the sphere
+
+- **Area:** TemperleyLieb
+- **Does:** Dead end. The approach: in the after word of the 2-4 Pachner placement `0145` (`scripts/diagram/pachner_cases.py`), the bands of the faces `024` and `025` cross twice with the same sign and opposite tops (a clasp: `025` loops once round `024`), which the before word does not have; remove the clasp by passing one band round the back of the sphere.
+- **Files:** `Diagram/BlockPass.lean`
+- **Key declarations:** `TemperleyLieb.bundleX_mul_word_crossed`
+- **Used in:** not applicable (numerical probes only)
+- **Notes:** A pass round the back of the sphere is a block pass over the complementary sub-word. It keeps one band above the other at all the crossings it moves, so it can neither create nor remove a clasp, whose two crossings have opposite tops. Measured on the map of the after word: both crossings of the clasp have sign −1, with `025` on top at one and `024` on top at the other, and a self-crossing of `025` is a lasso whose loop holds both, so `025` winds once round `024`. The two words agree in value at generic q on every colouring tried (no differing colouring at r = 4 and 5), so the clasp is undone by an isotopy that is not a back-of-sphere pass.
+- **Reopening:** none in this form; the isotopy must reroute bands through nodes (slides past a node), see "Rerouting a generated Pachner word by a greedy beam search over the named crossing moves".
+
+### Removal of a two-band clasp as a local twist with curl factors
+
+- **Area:** TemperleyLieb
+- **Does:** Dead end. The approach: read the clasp of the faces `024` and `025` in the after word of the placement `0145` as the full twist of a two-band bundle, and remove it with the ribbon identity "squared crossing = twist of the fused band times the inverse twists of the two bands", the curls being removed by the curl lemmas.
+- **Files:** `Diagram/BandCurl.lean`
+- **Key declarations:** `TemperleyLieb.bundleX_curl_cup`, `TemperleyLieb.twistEig_self`
+- **Used in:** not applicable (numerical probes only)
+- **Notes:** Two attempts, closed after two failures. First, the clasp removed with the curl of `024` and the lasso of `025` dissolved: the value at generic q changes on 5 of 5 colourings (relative change 0.63 to 1.61 at one generic point, 0.86 to 1.37 at another). Second, the framing: the curl of `024` alone is an exact curl scalar (constant per colour, spread at most 4.7e-9), but the ratio of the values with and without the whole configuration is not the product of the two band twists (relative 0.05 to 1.06), and three colourings with the same colours on the two bands give three different ratios. So the clasp is not a framing artefact: the lasso is essential. The squared-crossing identity itself needs the twist of an unprojected two-band bundle, that is fusion and the node twist, not RI, RII, RIII and slides alone (read from the statements, not proved).
+- **Reopening:** an isotopy of the whole word that undoes the lasso (slides past nodes), not a local removal.
+
+### Screening block-pass sets by value over deletion subsets
+
+- **Area:** TemperleyLieb
+- **Does:** Dead end. The approach: to choose the set P of bands that a block pass moves (`scripts/diagram/block_pass.py`), compare the before and after words at generic q with the bands of P outside a subset S deleted (colour 0), for every subset S, and keep the sets P that agree on every subset.
+- **Files:** `Diagram/BlockPass.lean`
+- **Key declarations:** `TemperleyLieb.bundleX_mul_word_crossed`
+- **Used in:** not applicable (numerical probes only)
+- **Notes:** When the before and after words are isotopic, deleting the same bands from both keeps them isotopic, so every subset agrees for every P and the screen cannot separate pass sets. Measured on the placement `0145`: 14 pass sets, no differing subset; the only failures were ambiguous values (relative differences 1e-8 to 1.3e-7). The screen only rejects edited (non-isotopic) words. The run found a hole in the layering test of `block_pass.py`: the bands `024` and `025` cross `034` and `035` once each in the after word and zero times in the before word, so a pass set that matches the layer tops can still change the parity of crossing counts. A same-layer pair must also have the same crossing count mod 2.
+- **Reopening:** none as a screen; the decision is an actual rerouting compared with the target map (`crossing_moves.canon`).
+
+### Rerouting a generated Pachner word by a greedy beam search over the named crossing moves
+
+- **Area:** TemperleyLieb
+- **Does:** Dead end in the tested form. The approach: turn the map of the after word of the placement `0145` into the map of the before word seen from behind (`NetMap.behind()`), by a best-first beam search over the moves of `scripts/diagram/crossing_moves.py` (RII, RIII, slides past a node, RI, node twist). The score is the symmetric difference of the crossing counts per band pair plus the gap in crossing number, and the goal is the same canonical map (`crossing_moves.canon`).
+- **Files:** `Diagram/BlockPass.lean`, `Diagram/PachnerWords.lean`
+- **Key declarations:** `TemperleyLieb.bundleX_mul_word_crossed`
+- **Used in:** not applicable (numerical probes only)
+- **Notes:** The after map has 32 crossings and the target 4 (score 64 at the start). With insertion moves and a beam of 300, the search exceeded its 6 GB memory guard at depth 2. Without insertions (RII and RI removals, RIII, slides in both directions, node twist removals) and with a beam of 100, the search used all 80 levels (100 489 states, 56 s). The score fell by 2 per level to 8 at depth 50, then stalled at 6 to 8 with 3 or 4 crossings; the closest state had score 4. The search lowers the crossing number to the target's while the crossing band pairs still differ: a crossing removed early cannot come back without an insertion, and the parity of the counts of `024`/`025` against `034`/`035` (once each in the after map, zero in the target) changes only through slides past a node. Tie order in the beam depends on the hash seed, so runs differ in detail. This refutes the greedy search, not the isotopy: the two words agree in value at generic q on every colouring tried.
+- **Reopening:** a guided rerouting that fixes the parity first was tried and failed in its search forms (see "Fixing crossing parity of a generated Pachner word by searching over slides past a node"); a complete invariant of the maps up to the named moves in place of a search.
+
+### Fixing crossing parity of a generated Pachner word by searching over slides past a node
+
+- **Area:** TemperleyLieb
+- **Does:** Dead end in the tested forms. The approach is a rerouting in two phases. Phase 1 searches over slides past a node (`crossing_moves.r5_contractions`, `r5_expansions`) until every band pair has the target's crossing count mod 2. Phase 2 then removes crossings by the beam search of the previous entry. The same function was meant to cover every placement whose same-layer parity differs (`0145`, `025`, `0135`, `014`, `015`, `0125`). It ran only on `0145`; the others wait on a pass there.
+- **Files:** `Diagram/BlockPass.lean`, `Diagram/PachnerWords.lean`
+- **Key declarations:** `TemperleyLieb.bundleX_mul_word_crossed`
+- **Used in:** not applicable (numerical probes only)
+- **Notes:** On `0145` the after map (32 crossings) and the target (4 crossings) differ in parity on 24 band pairs over 11 bands. A slide of a band e past a trivalent node changes e's crossing counts with exactly the node's three bands; at the start every such slide toggles exactly 3 pairs. So each slide changes the number of mismatched pairs by an odd amount of at most 3, and at least 8 slides are needed. The first form was a breadth-first search over slides of bands of mismatched pairs, capped at depth 6. That cap could never be enough, a design flaw found only from this bound: plan the depth from the bound before searching. That form stopped at its time cap in level 6 (182 949 states, no goal at depth 5). The target parity lies in the span over GF(2) of the node stars (rank 240 of 276 pairs), so slides can fix it in principle. One plan found has 23 slides, counted without the moves that bring a band to the node. That plan slides bands outside the mismatched pairs. The second form was a beam of 2000 over slides of any band, scored by the number of mismatched pairs. Every first slide raises the score. The score fell about 0.5 per level (24 to 16 at depth 15), and the search hit its 6 GB memory guard in level 16. Neither form reached phase 2, so there is no value check. This refutes the blind and the parity-scored searches, not the isotopy.
+- **Reopening:** a rerouter that follows a plan. Solve the GF(2) system for a short multiset of (band, node) slides, then carry out each slide by moving the band to the node along a path of faces. Each move of that path toggles pairs as well, and moving back cancels them.
