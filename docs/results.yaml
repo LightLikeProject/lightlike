@@ -127,7 +127,7 @@
   title: The derivative of the spin-n/2 representation is Physlib's sl₂-module V(n)
   area: SU2
   file: Lightlike/SU2/LieBridge.lean
-  decls: [Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H]
+  decls: [Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H, Lightlike.SU2.hasDerivAt_spinMat]
   status: proven
   tier: established
   source:
@@ -247,7 +247,7 @@
   title: Orthogonality of the 3j symbols
   area: Recoupling
   file: Lightlike/Recoupling/ThreeJ.lean
-  decls: [Lightlike.Recoupling.sum_threeJ_mul_threeJ]
+  decls: [Lightlike.Recoupling.sum_threeJ_mul_threeJ, Lightlike.Recoupling.sum_threeJ_complete]
   status: proven
   tier: established
   source:
@@ -564,9 +564,9 @@
   main: true
   source:
     refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (8)", check: "Schläfli identity"}
+      - {ref: dittrich-freidel-speziale-2007, location: "eq. (17)", check: "3d Schläfli identity"}
   review: kernel-checked
-  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. The cited identity, eq. (8) of Dittrich, Freidel and Speziale, holds for an n-simplex; the general case, which the 4-simplex needs, is not formalized here."
+  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. This is the 3d Schläfli identity of Dittrich, Freidel and Speziale, Section 3 (after eq. (17)); their eq. (8) is the n-simplex identity, whose general case, which the 4-simplex needs, is not formalized here."
   since: 0.1.0
 - id: LL-0043
   title: The Regge equations are the vanishing of the interior deficit angles, in 3D
@@ -3821,7 +3821,7 @@
   title: "The characters e^{inθ} of U(1) form a Hilbert basis of L²(U(1)), and the irreducible unitary representations of the circle are the characters"
   area: SU2
   file: Lightlike/HarmonicAnalysis/PeterWeylCircle.lean
-  decls: [Lightlike.HarmonicAnalysis.circle_hilbertBasis, Lightlike.HarmonicAnalysis.orthonormal_circleMonoLp, Lightlike.HarmonicAnalysis.circle_irreducible_classification]
+  decls: [Lightlike.HarmonicAnalysis.circle_hilbertBasis, Lightlike.HarmonicAnalysis.orthonormal_circleMonoLp, Lightlike.HarmonicAnalysis.circle_irreducible_classification, Lightlike.HarmonicAnalysis.circle_isIrreducible_iff, Lightlike.HarmonicAnalysis.circleChar_not_equivalent]
   status: proven
   tier: established
   source:
@@ -3834,7 +3834,7 @@
   title: "Schur orthogonality of the matrix coefficients and of the characters of the spin-n/2 representations of SU(2)"
   area: SU2
   file: Lightlike/HarmonicAnalysis/PeterWeylSU2.lean
-  decls: [Lightlike.HarmonicAnalysis.su2_schur_orthogonality, Lightlike.HarmonicAnalysis.su2_character_orthogonality]
+  decls: [Lightlike.HarmonicAnalysis.su2_schur_orthogonality, Lightlike.HarmonicAnalysis.su2_character_orthogonality, Lightlike.HarmonicAnalysis.su2_schur_orthogonality_ne]
   status: proven
   tier: established
   source:
@@ -5980,7 +5980,7 @@
   title: Every finite-dimensional irreducible sl₂-module is the differential of a spin representation, in suitable coordinates, with e, f, h acting as the matrices E, F, H
   area: SU2
   file: Lightlike/SU2/LieBridge.lean
-  decls: [Lightlike.SU2.exists_dSpin_equiv]
+  decls: [Lightlike.SU2.exists_dSpin_equiv, Lightlike.SU2.hasDerivAt_spinMat]
   status: proven
   tier: established
   source:
@@ -6408,7 +6408,7 @@
   title: "The trace of a trace-class operator is the diagonal sum in every Hilbert basis"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/TraceClass/GeneralIdeal.lean
-  decls: [Lightlike.OperatorAlgebras.TraceClass.trace_eq_of_hilbertBasis]
+  decls: [Lightlike.OperatorAlgebras.TraceClass.trace_eq_of_hilbertBasis, Lightlike.OperatorAlgebras.TraceClass.hasSum_trace_of_hilbertBasis]
   status: proven
   tier: established
   source: pending

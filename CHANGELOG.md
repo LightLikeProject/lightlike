@@ -21,8 +21,9 @@ sources and review status in [docs/RESULTS.md](docs/RESULTS.md). Versions follow
   the new one. Imports of moved files must use the new paths.
 - A CI step keeps planning IDs out of Lean folder, file and declaration names (under `Lightlike/`;
   the proof-task files in `Tasks/` keep their task-ID names).
-- `IsClosedTrappedSurface` is marked as under revision: as written it does not force the surface
-  to be spacelike.
+- `IsClosedTrappedSurface` does not force the surface to be spacelike: its expansion clause is
+  vacuous at points where the tangent space of the surface contains a null or timelike vector.
+  `IsClosedTrappedSpacelikeSurface` adds the spacelike clause; the old definition is unchanged.
 
 ### Process
 
