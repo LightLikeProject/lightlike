@@ -10,6 +10,14 @@ of `π` (`isotypic`); it is the span of the coefficients of any representation i
 
 `peterWeyl_isHilbertSum`: `L²(G, μ)` is the Hilbert sum of the isotypic components.
 
+The isotypic component of `π` is `End(V_π)`: for the representative `ρ` on `V_π = ℂ^ι`, the map
+`A ↦ [g ↦ tr(A ∘ ρ(g))]` is a linear isomorphism `End(V_π) ≃ₗ[ℂ] isotypic μ π`
+(`endIsotypicEquiv`; `matrixIsotypicEquiv` for `ι × ι` matrices), with the norm formula
+`‖[tr(A ρ(·))]‖ = ‖A‖_HS / √(dim π)` (`norm_matrixIsotypicEquiv`). Injectivity is Schur orthogonality
+(orthonormality of `√(dim π) · ρ_{ij}`), surjectivity is the equality of the dimensions `(dim π)²`.
+`peterWeyl_isHilbertSum_end`: `L²(G, μ)` is the Hilbert sum over the classes `π` of the Hilbert–Schmidt matrices
+`End(V_π)` embedded by `T ↦ √(dim π) · [tr(T ρ(·))]`.
+
 ## References
 
 * T. Tao, *The Peter–Weyl theorem, and non-abelian Fourier analysis on compact groups* (blog post,
@@ -337,6 +345,63 @@ theorem norm_matrixIsotypicEquiv (π : IrrClass G) (A : Matrix (Quotient.out π 
   show ‖matrixCoeffToLp μ (Quotient.out π) A‖ = _
   rw [matrixCoeffToLp_out_eq, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _),
     Submodule.norm_coe, LinearIsometryEquiv.norm_map, inv_mul_eq_div]
+
+/-- The isometric embedding of the Hilbert–Schmidt matrices of `π` into `L²(G, μ)`,
+`T ↦ ∑ T_{ij} · √(dim π) · π_{ji} = √(dim π) · tr(T π(·))`, with the isotypic component of `π` as range. -/
+def endEmbed (π : IrrClass G) :
+    EuclideanSpace ℂ ((Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι) →ₗᵢ[ℂ] Lp ℂ 2 μ :=
+  (isotypic μ π).subtypeₗᵢ.comp (isotypicIso μ π).toLinearIsometry
+
+/-- The isometric embedding `endEmbed` is `√(dim π)` times the linear isomorphism `matrixIsotypicEquiv`:
+`endEmbed μ π (A_{ij}) = √(dim π) · [g ↦ tr(A ρ(g))]`. -/
+lemma endEmbed_matrix (π : IrrClass G) (A : Matrix (Quotient.out π : IrrRep G).ι
+    (Quotient.out π : IrrRep G).ι ℂ) :
+    endEmbed μ π (WithLp.toLp 2 fun ij => A ij.1 ij.2) =
+      ((Real.sqrt (Fintype.card (Quotient.out π : IrrRep G).ι) : ℝ) : ℂ) •
+        ((matrixIsotypicEquiv μ π A : isotypic μ π) : Lp ℂ 2 μ) := by
+  show ((isotypicIso μ π (WithLp.toLp 2 fun ij => A ij.1 ij.2) : isotypic μ π) : Lp ℂ 2 μ) =
+    _ • matrixCoeffToLp μ (Quotient.out π) A
+  rw [matrixCoeffToLp_out_eq, smul_smul, mul_inv_cancel₀ (sqrt_card_ne_zero (Quotient.out π)), one_smul]
+
+/-- The range of `endEmbed μ π` is the isotypic component of `π`. -/
+lemma range_endEmbed (π : IrrClass G) :
+    LinearMap.range (endEmbed μ π).toLinearMap = isotypic μ π := by
+  ext x
+  constructor
+  · rintro ⟨T, rfl⟩
+    exact (isotypicIso μ π T).2
+  · intro hx
+    exact ⟨(isotypicIso μ π).symm ⟨x, hx⟩, by simp [endEmbed]⟩
+
+/-- **Peter–Weyl theorem, with the summands `End(V_π)`.** `L²(G, μ)` is the Hilbert sum, over the classes `π`
+of irreducible unitary representations, of the spaces `End(V_π)` of operators on the representation space of the
+representative, as `ι × ι` matrices with the Hilbert–Schmidt inner product, embedded by the isometries
+`endEmbed μ π : T ↦ √(dim π) · [g ↦ tr(T π(g))]`. -/
+theorem peterWeyl_isHilbertSum_end :
+    IsHilbertSum ℂ (fun π : IrrClass G =>
+      EuclideanSpace ℂ ((Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι)) (endEmbed μ) := by
+  have hV := peterWeyl_isHilbertSum μ
+  refine IsHilbertSum.mk ?_ ?_
+  · intro π π' hne x y
+    exact Submodule.isOrtho_iff_inner_eq.1 (isOrtho_isotypic μ hne) _ (isotypicIso μ π x).2 _
+      (isotypicIso μ π' y).2
+  · have h1 : (⊤ : Submodule ℂ (Lp ℂ 2 μ)) =
+        LinearMap.range hV.OrthogonalFamily.linearIsometry.toLinearMap :=
+      (LinearMap.range_eq_top.2 hV.surjective_isometry).symm
+    rw [hV.OrthogonalFamily.range_linearIsometry] at h1
+    simp only [range_endEmbed]
+    simpa [Submodule.range_subtype] using h1.le
+
+/-- **Peter–Weyl theorem: `L²(G, μ) = ⊕_π End(V_π)`.** `L²(G, μ)` is the Hilbert sum of the isotypic components
+of the classes of irreducible unitary representations, and for each class `π` the map
+`A ↦ [g ↦ tr(A ∘ ρ(g))]` (`endIsotypicEquiv`) is a linear isomorphism from `End(V_π)`, for `V_π = ℂ^ι` the
+representation space of the representative `ρ` of `π`, onto the isotypic component of `π`. -/
+theorem peterWeyl_isHilbertSum_endEquiv :
+    IsHilbertSum ℂ (fun π : IrrClass G => isotypic μ π) (fun π => (isotypic μ π).subtypeₗᵢ) ∧
+      ∀ (π : IrrClass G) (A : Module.End ℂ ((Quotient.out π : IrrRep G).ι → ℂ)),
+        ((endIsotypicEquiv μ π A : isotypic μ π) : Lp ℂ 2 μ) =ᵐ[μ]
+          fun g => LinearMap.trace ℂ _ (A ∘ₗ Matrix.toLin' ((Quotient.out π : IrrRep G).ρ.mat g)) :=
+  ⟨peterWeyl_isHilbertSum μ, endIsotypicEquiv_apply_ae μ⟩
 
 end
 
