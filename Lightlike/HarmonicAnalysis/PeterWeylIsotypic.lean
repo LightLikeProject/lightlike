@@ -127,6 +127,217 @@ theorem peterWeyl_isHilbertSum :
   rw [← hdense]
   exact Submodule.topologicalClosure_mono hle
 
+/-- The continuous function `g ↦ tr(A ρ(g))` attached to a matrix `A ∈ End(ℂ^ι)`: the matrix coefficient of
+`ρ` along the operator `A`. It is linear in `A`. -/
+def IrrRep.traceCoeff (ρ : IrrRep G) : Matrix ρ.ι ρ.ι ℂ →ₗ[ℂ] C(G, ℂ) where
+  toFun A := ⟨fun g => (A * ρ.ρ.mat g).trace,
+    (continuous_const.matrix_mul ρ.ρ.continuous_toHom).matrix_trace⟩
+  map_add' A B := ContinuousMap.ext fun g => by
+    show ((A + B) * ρ.ρ.mat g).trace = (A * ρ.ρ.mat g).trace + (B * ρ.ρ.mat g).trace
+    rw [Matrix.add_mul, Matrix.trace_add]
+  map_smul' c A := ContinuousMap.ext fun g => by
+    show ((c • A) * ρ.ρ.mat g).trace = c • (A * ρ.ρ.mat g).trace
+    rw [Matrix.smul_mul, Matrix.trace_smul]
+
+omit [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] in
+/-- The value of `IrrRep.traceCoeff` at `g` is `tr(A ρ(g))`. -/
+lemma IrrRep.traceCoeff_apply (ρ : IrrRep G) (A : Matrix ρ.ι ρ.ι ℂ) (g : G) :
+    ρ.traceCoeff A g = (A * ρ.ρ.mat g).trace := rfl
+
+omit [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] in
+/-- `tr(A ρ(g)) = ∑ i j, A_{ij} ρ(g)_{ji}`. -/
+lemma IrrRep.traceCoeff_eq_sum (ρ : IrrRep G) (A : Matrix ρ.ι ρ.ι ℂ) :
+    ρ.traceCoeff A = ∑ ij : ρ.ι × ρ.ι, A ij.1 ij.2 • coeffFun ρ ij.2 ij.1 := by
+  ext g
+  simp [IrrRep.traceCoeff_apply, Matrix.trace, Matrix.mul_apply, coeffFun, Fintype.sum_prod_type]
+
+/-- The matrix-coefficient map `A ↦ [g ↦ tr(A ρ(g))]` from `End(ℂ^ι)`, as `ι × ι` matrices, to `L²(G, μ)`. -/
+def matrixCoeffToLp (ρ : IrrRep G) : Matrix ρ.ι ρ.ι ℂ →ₗ[ℂ] Lp ℂ 2 μ :=
+  (ContinuousMap.toLp (E := ℂ) 2 μ ℂ).toLinearMap ∘ₗ ρ.traceCoeff
+
+omit [IsTopologicalGroup G] [T2Space G] [μ.IsHaarMeasure] in
+/-- `matrixCoeffToLp` is the class in `L²` of the function `IrrRep.traceCoeff`. -/
+lemma matrixCoeffToLp_apply (ρ : IrrRep G) (A : Matrix ρ.ι ρ.ι ℂ) :
+    matrixCoeffToLp μ ρ A = ContinuousMap.toLp (E := ℂ) 2 μ ℂ (ρ.traceCoeff A) := rfl
+
+omit [IsTopologicalGroup G] [T2Space G] [μ.IsHaarMeasure] in
+/-- `matrixCoeffToLp ρ A = ∑ i j, A_{ij} · [ρ_{ji}]`. -/
+lemma matrixCoeffToLp_eq_sum (ρ : IrrRep G) (A : Matrix ρ.ι ρ.ι ℂ) :
+    matrixCoeffToLp μ ρ A =
+      ∑ ij : ρ.ι × ρ.ι, A ij.1 ij.2 • ContinuousMap.toLp (E := ℂ) 2 μ ℂ (coeffFun ρ ij.2 ij.1) := by
+  rw [matrixCoeffToLp_apply, IrrRep.traceCoeff_eq_sum, map_sum]
+  simp only [map_smul]
+
+/-- The coefficients `√(dim π) · π_{ji}` of the representative of `π`, indexed by `(i, j)`, form an orthonormal
+basis of the isotypic component of `π`. -/
+def isotypicBasis (π : IrrClass G) :
+    OrthonormalBasis ((Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι) ℂ (isotypic μ π) :=
+  have hmem : ∀ ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι,
+      coeffFamily μ ⟨π, (ij.2, ij.1)⟩ ∈ isotypic μ π :=
+    fun ij => coeffFamily_mem_isotypic μ ⟨π, (ij.2, ij.1)⟩
+  have hw : Orthonormal ℂ (fun ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι =>
+      (⟨coeffFamily μ ⟨π, (ij.2, ij.1)⟩, hmem ij⟩ : isotypic μ π)) := by
+    have h := (orthonormal_coeffFamily μ).comp
+      (fun ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι =>
+        (⟨π, (ij.2, ij.1)⟩ : CoeffIdx G))
+      fun a b hab => by simpa [Prod.ext_iff, and_comm] using hab
+    rw [orthonormal_iff_ite] at h ⊢
+    intro a b
+    exact h a b
+  have hspan : ⊤ ≤ Submodule.span ℂ (Set.range (fun ij : (Quotient.out π : IrrRep G).ι ×
+      (Quotient.out π : IrrRep G).ι => (⟨coeffFamily μ ⟨π, (ij.2, ij.1)⟩, hmem ij⟩ : isotypic μ π))) := by
+    rintro ⟨x, hx⟩ -
+    have hx' : x ∈ Submodule.span ℂ (Set.range fun ij : (Quotient.out π : IrrRep G).ι ×
+        (Quotient.out π : IrrRep G).ι => coeffFamily μ ⟨π, (ij.2, ij.1)⟩) := by
+      have hr : Set.range (fun ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι =>
+          coeffFamily μ ⟨π, (ij.2, ij.1)⟩) =
+          Set.range fun ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι =>
+            coeffFamily μ ⟨π, ij⟩ :=
+        (Equiv.prodComm _ _).surjective.range_comp (fun ij => coeffFamily μ ⟨π, ij⟩)
+      rw [hr]
+      exact hx
+    have hmap : Submodule.map (isotypic μ π).subtype (Submodule.span ℂ (Set.range
+        (fun ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι =>
+          (⟨coeffFamily μ ⟨π, (ij.2, ij.1)⟩, hmem ij⟩ : isotypic μ π)))) =
+        Submodule.span ℂ (Set.range fun ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι =>
+          coeffFamily μ ⟨π, (ij.2, ij.1)⟩) := by
+      rw [Submodule.map_span, ← Set.range_comp]
+      rfl
+    rw [← hmap] at hx'
+    obtain ⟨y, hy, hyx⟩ := hx'
+    have hyeq : y = ⟨x, hx⟩ := Subtype.ext hyx
+    rwa [hyeq] at hy
+  OrthonormalBasis.mk hw hspan
+
+/-- The basis vector of index `(i, j)` is `√(dim π) · π_{ji}`. -/
+lemma isotypicBasis_apply (π : IrrClass G)
+    (ij : (Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι) :
+    ((isotypicBasis μ π ij : isotypic μ π) : Lp ℂ 2 μ) = coeffFamily μ ⟨π, (ij.2, ij.1)⟩ := by
+  simp [isotypicBasis]
+
+/-- The linear isometry from the Hilbert–Schmidt matrices `EuclideanSpace ℂ (ι × ι)` of the representative of
+`π` onto the isotypic component, `T ↦ ∑ T_{ij} · √(dim π) · π_{ji} = √(dim π) · tr(T π(·))`. -/
+def isotypicIso (π : IrrClass G) :
+    EuclideanSpace ℂ ((Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι) ≃ₗᵢ[ℂ]
+      isotypic μ π :=
+  (isotypicBasis μ π).repr.symm
+
+/-- The formula for `isotypicIso`. -/
+lemma isotypicIso_apply (π : IrrClass G)
+    (T : EuclideanSpace ℂ ((Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι)) :
+    ((isotypicIso μ π T : isotypic μ π) : Lp ℂ 2 μ) =
+      ∑ ij, T ij • coeffFamily μ ⟨π, (ij.2, ij.1)⟩ := by
+  rw [isotypicIso, ← (isotypicBasis μ π).sum_repr_symm T, Submodule.coe_sum]
+  exact Finset.sum_congr rfl fun ij _ => by rw [Submodule.coe_smul, isotypicBasis_apply]
+
+/-- The matrix-coefficient map of the representative of `π` is `(√(dim π))⁻¹` times the isometry
+`isotypicIso` applied to the entries of `A`. -/
+lemma matrixCoeffToLp_out_eq (π : IrrClass G) (A : Matrix (Quotient.out π : IrrRep G).ι
+    (Quotient.out π : IrrRep G).ι ℂ) :
+    matrixCoeffToLp μ (Quotient.out π) A =
+      ((Real.sqrt (Fintype.card (Quotient.out π : IrrRep G).ι) : ℝ) : ℂ)⁻¹ •
+        ((isotypicIso μ π (WithLp.toLp 2 fun ij => A ij.1 ij.2) : isotypic μ π) : Lp ℂ 2 μ) := by
+  rw [matrixCoeffToLp_eq_sum, isotypicIso_apply, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun ij _ => ?_
+  show _ = ((Real.sqrt (Fintype.card (Quotient.out π : IrrRep G).ι) : ℝ) : ℂ)⁻¹ •
+    (A ij.1 ij.2 • (((Real.sqrt (Fintype.card (Quotient.out π : IrrRep G).ι) : ℝ) : ℂ) • _))
+  rw [smul_comm (A ij.1 ij.2), smul_smul, inv_mul_cancel₀ (sqrt_card_ne_zero (Quotient.out π)), one_smul]
+
+/-- The matrix-coefficient function of any operator on the representative of `π` lies in the isotypic
+component of `π`. -/
+lemma matrixCoeffToLp_out_mem (π : IrrClass G) (A : Matrix (Quotient.out π : IrrRep G).ι
+    (Quotient.out π : IrrRep G).ι ℂ) : matrixCoeffToLp μ (Quotient.out π) A ∈ isotypic μ π := by
+  rw [matrixCoeffToLp_eq_sum]
+  exact Submodule.sum_mem _ fun ij _ =>
+    Submodule.smul_mem _ _ (toLp_coeffFun_out_mem_isotypic μ π ij.2 ij.1)
+
+/-- The matrix-coefficient map of the representative of `π` is injective: a matrix is determined by its
+matrix-coefficient function (Schur orthogonality). -/
+lemma matrixCoeffToLp_out_injective (π : IrrClass G) :
+    Function.Injective (matrixCoeffToLp μ (Quotient.out π : IrrRep G)) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro A hA
+  rw [matrixCoeffToLp_out_eq, smul_eq_zero] at hA
+  rcases hA with h | h
+  · exact absurd (inv_eq_zero.1 h) (sqrt_card_ne_zero (Quotient.out π))
+  · have h1 : isotypicIso μ π (WithLp.toLp 2 fun ij => A ij.1 ij.2) = 0 := Subtype.ext h
+    have h2 := (isotypicIso μ π).injective (h1.trans (map_zero _).symm)
+    ext i j
+    exact congrFun (congrArg WithLp.ofLp h2) (i, j)
+
+/-- The matrix-coefficient map of the representative of `π`, with values in the isotypic component. -/
+def matrixCoeffToIsotypic (π : IrrClass G) :
+    Matrix (Quotient.out π : IrrRep G).ι (Quotient.out π : IrrRep G).ι ℂ →ₗ[ℂ] isotypic μ π :=
+  LinearMap.codRestrict (isotypic μ π) (matrixCoeffToLp μ (Quotient.out π : IrrRep G))
+    (matrixCoeffToLp_out_mem μ π)
+
+/-- `matrixCoeffToIsotypic` is injective. -/
+lemma matrixCoeffToIsotypic_injective (π : IrrClass G) :
+    Function.Injective (matrixCoeffToIsotypic μ π) := fun _ _ h =>
+  matrixCoeffToLp_out_injective μ π (congrArg Subtype.val h)
+
+/-- `matrixCoeffToIsotypic` is surjective: it is injective between spaces of the same finite dimension
+`(dim π)²`. -/
+lemma matrixCoeffToIsotypic_surjective (π : IrrClass G) :
+    Function.Surjective (matrixCoeffToIsotypic μ π) := by
+  refine (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).1
+    (matrixCoeffToIsotypic_injective μ π)
+  rw [finrank_isotypic, Module.finrank_matrix, Module.finrank_self, mul_one, sq]
+
+/-- **The isotypic component is `End(V_π)`.** For a class `π` of irreducible representations, with
+representative `ρ` on `ℂ^ι`, the map `A ↦ [g ↦ tr(A ρ(g))]` is a linear isomorphism from `End(ℂ^ι)`, as
+`ι × ι` matrices, onto the isotypic component of `π` in `L²(G, μ)`. -/
+def matrixIsotypicEquiv (π : IrrClass G) :
+    Matrix (Quotient.out π : IrrRep G).ι (Quotient.out π : IrrRep G).ι ℂ ≃ₗ[ℂ] isotypic μ π :=
+  LinearEquiv.ofBijective (matrixCoeffToIsotypic μ π)
+    ⟨matrixCoeffToIsotypic_injective μ π, matrixCoeffToIsotypic_surjective μ π⟩
+
+/-- The formula for `matrixIsotypicEquiv`: the class of the continuous function `g ↦ tr(A ρ(g))`. -/
+theorem matrixIsotypicEquiv_apply (π : IrrClass G) (A : Matrix (Quotient.out π : IrrRep G).ι
+    (Quotient.out π : IrrRep G).ι ℂ) :
+    ((matrixIsotypicEquiv μ π A : isotypic μ π) : Lp ℂ 2 μ) =
+      ContinuousMap.toLp (E := ℂ) 2 μ ℂ ((Quotient.out π : IrrRep G).traceCoeff A) := rfl
+
+/-- The function `tr(A ρ(g))` represents `matrixIsotypicEquiv μ π A` almost everywhere. -/
+theorem matrixIsotypicEquiv_apply_ae (π : IrrClass G) (A : Matrix (Quotient.out π : IrrRep G).ι
+    (Quotient.out π : IrrRep G).ι ℂ) :
+    ((matrixIsotypicEquiv μ π A : isotypic μ π) : Lp ℂ 2 μ) =ᵐ[μ]
+      fun g => (A * (Quotient.out π : IrrRep G).ρ.mat g).trace :=
+  ContinuousMap.coeFn_toLp (E := ℂ) (p := 2) (μ := μ) (𝕜 := ℂ) _
+
+/-- **The isotypic component is `End(V_π)` for `V_π = ℂ^ι`.** The linear isomorphism
+`End(V_π) → isotypic μ π`, `A ↦ [g ↦ tr(A ∘ ρ(g))]`, where `ρ` is the representative of `π`, acting on
+`V_π = ℂ^ι` through `Matrix.toLin'`. -/
+def endIsotypicEquiv (π : IrrClass G) :
+    Module.End ℂ ((Quotient.out π : IrrRep G).ι → ℂ) ≃ₗ[ℂ] isotypic μ π :=
+  LinearMap.toMatrix'.trans (matrixIsotypicEquiv μ π)
+
+/-- The formula for `endIsotypicEquiv`: an element `A` of `End(V_π)` goes to the class of
+`g ↦ tr(A ∘ ρ(g))`. -/
+theorem endIsotypicEquiv_apply_ae (π : IrrClass G)
+    (A : Module.End ℂ ((Quotient.out π : IrrRep G).ι → ℂ)) :
+    ((endIsotypicEquiv μ π A : isotypic μ π) : Lp ℂ 2 μ) =ᵐ[μ]
+      fun g => LinearMap.trace ℂ _ (A ∘ₗ Matrix.toLin' ((Quotient.out π : IrrRep G).ρ.mat g)) := by
+  refine (matrixIsotypicEquiv_apply_ae μ π (LinearMap.toMatrix' A)).mono fun g hg => ?_
+  refine hg.trans ?_
+  have h : A ∘ₗ Matrix.toLin' ((Quotient.out π : IrrRep G).ρ.mat g) =
+      Matrix.toLin' (LinearMap.toMatrix' A * (Quotient.out π : IrrRep G).ρ.mat g) := by
+    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+  show _ = LinearMap.trace ℂ _ (A ∘ₗ Matrix.toLin' ((Quotient.out π : IrrRep G).ρ.mat g))
+  rw [h, Matrix.trace_toLin'_eq]
+
+/-- The norm of `matrixIsotypicEquiv μ π A` in `L²(G, μ)` is the Hilbert–Schmidt norm of `A` divided by
+`√(dim π)`. -/
+theorem norm_matrixIsotypicEquiv (π : IrrClass G) (A : Matrix (Quotient.out π : IrrRep G).ι
+    (Quotient.out π : IrrRep G).ι ℂ) :
+    ‖(matrixIsotypicEquiv μ π A : isotypic μ π)‖ =
+      ‖(WithLp.toLp 2 fun ij => A ij.1 ij.2 :
+        EuclideanSpace ℂ ((Quotient.out π : IrrRep G).ι × (Quotient.out π : IrrRep G).ι))‖ /
+        Real.sqrt (Fintype.card (Quotient.out π : IrrRep G).ι) := by
+  show ‖matrixCoeffToLp μ (Quotient.out π) A‖ = _
+  rw [matrixCoeffToLp_out_eq, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _),
+    Submodule.norm_coe, LinearIsometryEquiv.norm_map, inv_mul_eq_div]
+
 end
 
 end Lightlike.HarmonicAnalysis
