@@ -850,7 +850,7 @@ milestones:
       - id: t2
         kind: trust
         text: "On L2[0,1] without boundary conditions -i d/dx has deficiency indices (1,1)"
-        decls: [Lightlike.OperatorAlgebras.StoneMomentum.momentumMin_deficiency_indices, Lightlike.OperatorAlgebras.deficiency_indices_momentumMin]
+        decls: [Lightlike.OperatorAlgebras.StoneMomentum.momentumMin_deficiency_indices, Lightlike.OperatorAlgebras.deficiency_indices_momentumMin, Lightlike.OperatorAlgebras.deficiency_indices_momentumSmooth]
         hint: "The operator is on C^2 functions with support inside (0,1); equality of closure with the C_c^infinity version is proven (Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq)."
       - id: c1
         kind: catalogue

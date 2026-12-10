@@ -1168,6 +1168,7 @@ import Lightlike.OperatorAlgebras.MomentumDeficiency
 import Lightlike.OperatorAlgebras.MomentumInterval
 import Lightlike.OperatorAlgebras.MomentumMollify
 import Lightlike.OperatorAlgebras.MomentumSmooth
+import Lightlike.OperatorAlgebras.MomentumSmoothDeficiency
 import Lightlike.OperatorAlgebras.MomentumSpectrum
 import Lightlike.OperatorAlgebras.MomentumTheta
 import Lightlike.OperatorAlgebras.FockShale.Summary
