@@ -1080,6 +1080,7 @@ import Lightlike.ODE.Gronwall
 import Lightlike.ODE.GlobalLipschitz
 import Lightlike.ODE.HigherVariational
 import Lightlike.ODE.Instability
+import Lightlike.ODE.OpenDomain
 import Lightlike.ODE.InvolutiveFrame
 import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
