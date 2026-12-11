@@ -59,6 +59,53 @@ theorem kerr_first_law (M a : ℝ → ℝ) (s : ℝ) (hM : DifferentiableAt ℝ 
     deriv M s = kerrKappa (M s) (a s) / (8 * Real.pi) *
         deriv (fun u => 4 * Real.pi * (kerrRplus (M u) (a u) ^ 2 + a u ^ 2)) s +
       kerrOmega (M s) (a s) * deriv (fun u => M u * a u) s := by
-  sorry
+  have hsq : 0 < M s ^ 2 - a s ^ 2 := by linarith [hlt]
+  have hwne : Real.sqrt (M s ^ 2 - a s ^ 2) ≠ 0 := by
+    intro h0
+    have h2 := Real.sq_sqrt hsq.le
+    rw [h0] at h2
+    norm_num at h2
+    linarith [hsq]
+  have hw : Real.sqrt (M s ^ 2 - a s ^ 2) = kerrRplus (M s) (a s) - M s := by
+    unfold kerrRplus
+    simp
+  have hrm : kerrRplus (M s) (a s) - M s ≠ 0 := by rw [← hw]; exact hwne
+  have h1 := rplus_sq_add (M s) (a s) hlt.le
+  have hrpos : 0 < kerrRplus (M s) (a s) := by
+    unfold kerrRplus
+    have := Real.sqrt_nonneg (M s ^ 2 - a s ^ 2)
+    linarith
+  have h2mr : 2 * M s * kerrRplus (M s) (a s) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) hpos.ne') hrpos.ne'
+  -- the derivative of `r₊ = M + √(M² - a²)` along the family
+  have hd1 : HasDerivAt (fun u => M u ^ 2 - a u ^ 2) (2 * M s * deriv M s - 2 * a s * deriv a s) s := by
+    have hp1 := (hM.hasDerivAt).pow 2
+    have hp2 := (ha.hasDerivAt).pow 2
+    refine (hp1.sub hp2).congr_deriv ?_
+    simp
+  have hR : HasDerivAt (fun u => kerrRplus (M u) (a u))
+      (deriv M s + (M s * deriv M s - a s * deriv a s) / (kerrRplus (M s) (a s) - M s)) s := by
+    have hds := hd1.sqrt hsq
+    refine (hM.hasDerivAt.add hds).congr_deriv ?_
+    rw [hw]
+    field_simp
+    ring
+  -- the derivative of `A = 4π(r₊² + a²)`
+  have hA : HasDerivAt (fun u => 4 * Real.pi * (kerrRplus (M u) (a u) ^ 2 + a u ^ 2))
+      (4 * Real.pi * (2 * kerrRplus (M s) (a s) * deriv (fun u => kerrRplus (M u) (a u)) s
+        + 2 * a s * deriv a s)) s := by
+    refine (((hR.pow 2).add (ha.hasDerivAt.pow 2)).const_mul (4 * Real.pi)).congr_deriv ?_
+    simp
+  -- the derivative of `J = M a`
+  have hJ : HasDerivAt (fun u => M u * a u) (deriv M s * a s + M s * deriv a s) s :=
+    hM.hasDerivAt.mul ha.hasDerivAt
+  have hκ := kerrKappa_eq (M s) (a s) hpos hlt.le
+  rw [hA.deriv, hR.deriv, hJ.deriv, hκ, hw]
+  -- pure algebra: the identity reduces to `r₊² + a² = 2 M r₊`
+  have hπ : Real.pi ≠ 0 := Real.pi_pos.ne'
+  have h8pi : (8:ℝ) * Real.pi ≠ 0 := mul_ne_zero (by norm_num) hπ
+  field_simp
+  rw [h1.symm]
+  ring
 
 end Lightlike
