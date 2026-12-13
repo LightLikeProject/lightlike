@@ -1,0 +1,13 @@
+- id: LL-XXXX-t
+  title: "The SU(2) level-(r - 2) fusion count at every angle (n + 1)π/r, the Verlinde formula N_ab^c = Σ_n S_an S_bn S_cn / S_0n for all colours, associativity of the fusion ring at every level, and H² = N·1 for the Hopf-link matrix H_jk = (-1)^{j+k} [(j+1)(k+1)]"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/Verlinde.lean
+  decls: [Lightlike.TV.verlinde, Lightlike.TV.fusion_assoc, Lightlike.TV.sum_hopf_mul_hopf, Lightlike.TV.fusion_chi, Lightlike.TV.sum_qAdm_chi]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (9.50a), p. 158", check: "SU(2)"}
+  review: kernel-checked
+  note: "For r ≥ 2 and colours a, b, c, d, j, l ≤ r - 2 (doubled spins). With χ_n(k) = sin(k(n+1)π/r)/sin((n+1)π/r), the truncated fusion count Σ_c N_ab^c χ_n(c+1) = χ_n(a+1) χ_n(b+1) holds for every n ≤ r - 2 (fusion_chi, sum_qAdm_chi; the case n = 0 is fusion_dim), since the proof at π/r uses only sin θ ≠ 0 and cos(2rθ - x) = cos x. With S_an = S_0n χ_n(a+1) and S² = 1 (sMat_mul_self) this gives the Verlinde formula N_ab^c = Σ_n S_an S_bn S_cn / S_0n (verlinde; Ginsparg (9.57) with S real symmetric, so S† = S), and associativity Σ_e N_ab^e N_ec^d = Σ_f N_bc^f N_af^d at every level (fusion_assoc), both sides being Σ_n S_an S_bn S_cn S_dn / S_0n². The signed Hopf-link matrix H_jk = (-1)^{j+k} [(j+1)(k+1)] is S up to signs and the constant √(2/r) sin(π/r), so Σ_k H_jk H_kl = N δ_jl with N = r/(2 sin²(π/r)) (sum_hopf_mul_hopf, Barrett–García-Islas–Martins §4.4; sum_tlDelta_hopf is the row j = 0). Lemmas it uses from other files: fusionN, fusion_dim (FusionRing.lean), sMat, sMat_comm (SMatrix.lean), sMat_mul_self (SOrthogonal.lean), qnum, qAdm (QNumber.lean), cyN, tlDelta (CraneYetterDims.lean, CraneYetter.lean). The source refs for (9.57), (5.15) and BGM §4.4 are added with plan's verified records."
+  since: unreleased
