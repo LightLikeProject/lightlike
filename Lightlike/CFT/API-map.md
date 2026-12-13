@@ -46,7 +46,8 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.virasoroCocycle_not_coboundary`, `Lightlike.CFT.quintic_not_cocycle`
 2. Lightlike/CFT/KacDeterminant.lean - `Lightlike.CFT.IsHighestWeight`, `Lightlike.CFT.IsContravariant`,
    `Lightlike.CFT.gram_level_one`, `Lightlike.CFT.gram_level_two`, `Lightlike.CFT.det_gram_level_two`,
-   `Lightlike.CFT.det_gram_level_two_factor`, `Lightlike.CFT.triv_highestWeight_contravariant`
+   `Lightlike.CFT.det_gram_level_two_factor`, `Lightlike.CFT.det_gram_level_two_factor_real`,
+   `Lightlike.CFT.triv_highestWeight_contravariant`
 3. Lightlike/CFT/Verma.lean - `Lightlike.CFT.verma`, `Lightlike.CFT.rel_single`, `Lightlike.CFT.vL_comm`,
    `Lightlike.CFT.rho`, `Lightlike.CFT.vermaVac_isHighestWeight`, `Lightlike.CFT.shap_contra_single`,
    `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
