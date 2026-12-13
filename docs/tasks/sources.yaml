@@ -1212,6 +1212,22 @@ references:
     cite: "L. J. Dixon, Calculating scattering amplitudes efficiently, lectures at TASI 95: QCD and Beyond, arXiv:hep-ph/9601359 (1996)"
     title: "Calculating Scattering Amplitudes Efficiently"
     arxiv: hep-ph/9601359
+  barnich-troessaert-2016:
+    cite: "G. Barnich and C. Troessaert, Finite BMS transformations (2016)"
+    title: "Finite BMS transformations"
+    arxiv: "1601.04090"
+  oblak-2015:
+    cite: "B. Oblak, From the Lorentz Group to the Celestial Sphere (2015)"
+    title: "From the Lorentz Group to the Celestial Sphere"
+    arxiv: "1508.00920"
+  townsend-1997:
+    cite: "P. K. Townsend, Black Holes, lecture notes, DAMTP, University of Cambridge, arXiv:gr-qc/9707012 (1997)"
+    title: "Black Holes"
+    arxiv: gr-qc/9707012
+  wang-li-2024:
+    cite: "Liqiang Wang and Ran Li, Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes, arXiv:2406.13949 (2024)"
+    title: "Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes"
+    arxiv: "2406.13949"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]

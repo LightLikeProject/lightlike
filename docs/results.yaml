@@ -2232,8 +2232,9 @@
   source:
     refs:
       - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
+      - {ref: derezinski-2006, location: "Theorem 21, p. 25", check: "Fock"}
   review: kernel-checked
-  note: "For a complex inner product space h, fockRepOf h is a Fock representation: Weyl unitaries W(f) satisfying the Weyl relations, with a unit vector Omega that is cyclic for them and has <Omega, W(f) Omega> = exp(-|f|^2 / 4). The Hilbert space is the reproducing kernel Hilbert space of the Fock kernel (Mathlib's RKHS.OfKernel). The representation difference is approved by the maintainers (18 November 2026): a Fock representation is characterised by its cyclic vacuum and vacuum expectation, not built on the symmetric Fock space; any two such representations are unitarily equivalent (uniqueness of the Fock representation). The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there."
+  note: "For a complex inner product space h, fockRepOf h is a Fock representation: Weyl unitaries W(f) satisfying the Weyl relations, with a unit vector Omega that is cyclic for them and has <Omega, W(f) Omega> = exp(-|f|^2 / 4). The Hilbert space is the reproducing kernel Hilbert space of the Fock kernel (Mathlib's RKHS.OfKernel). The representation difference is approved by the maintainers (18 November 2026): a Fock representation is characterised by its cyclic vacuum and vacuum expectation, not built on the symmetric Fock space; any two such representations are unitarily equivalent (uniqueness of the Fock representation). Compared with Dereziński, Theorem 21, p. 25 (read): Theorem 21 states that the Fock representation y ↦ W(y) = e^{iφ(y)} on Γs(Z) is a regular irreducible representation of the CCR; fockRepOf gives the existence part, the irreducibility (commutant_scalar) is not among this entry's declarations, and Bratteli–Robinson, cited at chapter level, was not read."
   since: 0.3.0
 - id: LL-0169
   title: Any two Fock representations of the Weyl relations are unitarily equivalent
@@ -4446,9 +4447,9 @@
   tier: established
   source:
     refs:
-      - {ref: derezinski-2006, location: "Theorem 24, p. 27", check: "Shale"}
+      - {ref: derezinski-2006, location: "Theorem 24 1), p. 27, with Theorem 23 2)", check: "Shale"}
   review: kernel-checked
-  note: "Restates the OP2 done-when and trust checks (milestones.md, OP2) from shale_criterion, Bogoliubov.norm_alpha_sq_sub_norm_beta_sq, not_implements_squeezeEllTwo and implements_squeeze, so a change in any of them breaks the file. The comparison with Dereziński is the one of the Shale entry already catalogued (Theorem 24, p. 27, read there); Shale's own paper (1962) was not read. The proof of necessity and sufficiency is this library's (ShaleSufficiency, ShaleNecessity)."
+  note: "Restates the OP2 done-when and trust checks (milestones.md, OP2) from shale_criterion, Bogoliubov.norm_alpha_sq_sub_norm_beta_sq, not_implements_squeezeEllTwo and implements_squeeze, so a change in any of them breaks the file. Compared with Dereziński, Theorem 24 1), p. 27, with Theorem 23 2) (read): Theorem 24 1) states that r ∈ Sp(Y) is implemented by a unitary U with U W(y) U* = W(ry) iff r ∈ Sp2(Y), which fockRepOf_implements_iff states without a separability assumption; parts 2) and 3) of Theorem 24 are not stated here, and Shale's own paper (1962) was not read. The proof of necessity and sufficiency is this library's (ShaleSufficiency, ShaleNecessity)."
   since: unreleased
 - id: LL-0334
   title: "A quasi-free state of the Weyl algebra of a finite-dimensional symplectic space with a compatible complex structure (J^2 = -1, eta J-invariant and positive definite, omega(x,y) = -eta(x,Jy)) is pure; the degenerate-omega case factors through a surjection onto such a space"
@@ -5935,6 +5936,10 @@
   source:
     refs:
       - {ref: visser-2007, location: "Section 9", check: "Boyer"}
+      - {ref: wang-li-2024, location: "eqs. (2.2)-(2.3), Section II.A, p. 7", check: "surface gravity"}
+      - {ref: carroll-1997, location: "eq. (7.142)", check: "Killing"}
+      - {ref: carroll-1997, location: "eq. (7.155)", check: "surface gravity"}
+      - {ref: townsend-1997, location: "eqs. (4.31)-(4.32), pp. 84-85", check: "Killing horizon"}
   review: kernel-checked
   note: "Compared with Visser, arXiv:0706.0622v3: r_plus = m + sqrt(m^2 - a^2), Omega_H = a/(2 m r_plus) (eq. 112) and the null generator (1, 0, 0, Omega_H) (eqs. 113-114, p. 26) (read). Surface gravity: kerrKappa is DEFINED by the closed form Delta'(r_plus)/(2 (r_plus^2 + a^2)), the standard value, and kerrKappa_eq computes it; it is not derived from chi^mu nabla_mu chi^nu = kappa chi^nu (the Boyer-Lindquist chart is singular at the horizon, and the Killing equation, the geodesic equation and the Killing-horizon property of r = r_plus are not formalized). Compared with Altas, arXiv:2208.12993, eq. (29), kappa = (r_H^2 - a^2)/(2 r_H (r_H^2 + a^2)) (read; the same value, kerrKappa_eq_altas). With a = 0 this is Schwarzschild with kappa = 1/(4M) (kerr_schwarzschild_limit). The null statement is the vanishing of g_tt + 2 Omega_H g_t phi + Omega_H^2 g_phi phi on the horizon points of the chart."
   since: unreleased
@@ -7052,9 +7057,11 @@
   decls: [Lightlike.scriAct, Lightlike.scriAct_comp, Lightlike.nullDirFactor_mul, Lightlike.nullDirMap_mul]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: barnich-troessaert-2016, location: "eqs. (6.72), (6.75), (6.77), (6.81)-(6.83), §6.4, pp. 32-33", check: "BMS4"}
   review: kernel-checked
-  note: "GE7 m1, second layer; the milestone m1 stays open. Comparison pending (no source was read at a cited location): this is the standard action of the Poincaré group on retarded time and the celestial sphere (the BMS supertranslations are not included). The retarded time of x along the direction (1, n) is u = t - n · x⃗; the formula is u' = -(1, n') · (Λ x + a) = u / K - (1, n') · a, since the Minkowski product of (1, n') with Λ x is the Minkowski product of (1, n) with x divided by K (minkDot_mulVec). The group law follows from the cocycle rule K(Λ₁ Λ₂, n) = K(Λ₂, n) K(Λ₁, n₂') and the same invariance. Non-vacuity: the boost with cosh = 5/4, sinh = 3/4 sends (u, e₁) to (u / 2, e₁) (scriAct_boostX). Limits: an action on ℝ × (Fin 3 → ℝ) restricted to unit directions; no relation yet to the compactified chart scriPoint, no metric on the sphere and no conformal factor, and no statement about the limit of the action on the bulk; the product of orthochronous matrices is not proved orthochronous here (the group law needs only the Lorentz property of each factor)."
+  note: "GE7 m1, second layer; the milestone m1 stays open. Compared with Barnich and Troessaert (arXiv:1601.04090), section 6.4, eqs. (6.72), (6.75), (6.77) and (6.81)-(6.83), pp. 32-33 (read): at future null infinity (the paper restricts to I+) the Poincaré case of the finite BMS4 transformations is u' = e^{E_R}(u + α) with ζ' a Möbius map of ζ, e^{E_R} = (1 + ζζ̄)/((aζ+b)(āζ̄+b̄) + (cζ+d)(c̄ζ̄+d̄)), the ordinary translations the l = 0, 1 functions α of (6.83), and the composition law (6.72), (6.75); this agrees with the action here, whose 1/K is e^{E_R} after the change from the stereographic coordinate ζ to unit vectors n (an identification by hand, not stated in the source), and the statement here also covers improper orthochronous Λ (the BMS supertranslations are not included). The retarded time of x along the direction (1, n) is u = t - n · x⃗; the formula is u' = -(1, n') · (Λ x + a) = u / K - (1, n') · a, since the Minkowski product of (1, n') with Λ x is the Minkowski product of (1, n) with x divided by K (minkDot_mulVec). The group law follows from the cocycle rule K(Λ₁ Λ₂, n) = K(Λ₂, n) K(Λ₁, n₂') and the same invariance. Non-vacuity: the boost with cosh = 5/4, sinh = 3/4 sends (u, e₁) to (u / 2, e₁) (scriAct_boostX). Limits: an action on ℝ × (Fin 3 → ℝ) restricted to unit directions; no relation yet to the compactified chart scriPoint, no metric on the sphere and no conformal factor, and no statement about the limit of the action on the bulk; the product of orthochronous matrices is not proved orthochronous here (the group law needs only the Lorentz property of each factor)."
   since: unreleased
 - id: LL-0543
   title: "A Lorentz transformation acts conformally on the sphere of null directions: the direction map n ↦ n' with Λ (1, n) = K (1, n') has at a unit vector n the derivative (R K - w D) / K² in a direction v, where (D, R) = Λ (0, v) and w = Λ (1, n), and for v tangent to the sphere its squared length is |v|² / K²"
@@ -7063,9 +7070,12 @@
   decls: [Lightlike.hasDerivAt_nullDirMap, Lightlike.sum_sq_nullDirDeriv]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: barnich-troessaert-2016, location: "eqs. (6.78), (6.81)-(6.82), §6.4, p. 33", check: "unit sphere"}
+      - {ref: oblak-2015, location: "eq. (4.8), §4.2.3, p. 46", check: "stereographic"}
   review: kernel-checked
-  note: "GE7 m1, third layer; the milestone m1 stays open. Comparison pending (no source was read at a cited location): this is the standard fact that the Möbius action of the Lorentz group on the celestial sphere is conformal with factor K⁻¹ on lengths. hasDerivAt_nullDirMap is the quotient rule for t ↦ (w + t q) / (w₀ + t q₀) with q = Λ (0, v); sum_sq_nullDirDeriv uses that Λ preserves the Minkowski square of (0, v), the Minkowski product of (1, n) with (0, v) (which is n · v = 0) and the null vector (1, n): with A = Σ wᵢ² = K², B = Σ wᵢ qᵢ = K q₀ and C = Σ qᵢ² = q₀² + |v|², the sum of squares of (qᵢ K - wᵢ q₀) is K² |v|². Non-vacuity: the boost with cosh = 5/4, sinh = 3/4 sends e₂ at e₁ to e₂ / 2 (nullDirDeriv_boostX). Limits: the derivative is the one of the formula n ↦ w⃗ / w₀ along the line n + t v in the ambient space, evaluated at a unit n; the round sphere is not given as a manifold and the pullback of the metric is stated through the squared length of the differential, not as an equation of metrics; K⁻² is the conformal factor on the metric dΩ²; no relation to the compactified chart yet."
+  note: "GE7 m1, third layer; the milestone m1 stays open. Compared with Barnich and Troessaert (arXiv:1601.04090), section 6.4, eqs. (6.78) and (6.81)-(6.82), p. 33, and Oblak (arXiv:1508.00920), section 4.2.3, eq. (4.8), p. 46 (read): Lorentz transformations coincide with conformal transformations of the celestial sphere, with the unit-sphere factor e^{E_R} of (6.82), which is 1/K here (an identification by hand from the stereographic to the unit-vector form), so the Möbius action is conformal with factor K⁻¹ on lengths as stated here; the explicit derivative (RK - wD)/K² is not stated in the sources and goes beyond them. hasDerivAt_nullDirMap is the quotient rule for t ↦ (w + t q) / (w₀ + t q₀) with q = Λ (0, v); sum_sq_nullDirDeriv uses that Λ preserves the Minkowski square of (0, v), the Minkowski product of (1, n) with (0, v) (which is n · v = 0) and the null vector (1, n): with A = Σ wᵢ² = K², B = Σ wᵢ qᵢ = K q₀ and C = Σ qᵢ² = q₀² + |v|², the sum of squares of (qᵢ K - wᵢ q₀) is K² |v|². Non-vacuity: the boost with cosh = 5/4, sinh = 3/4 sends e₂ at e₁ to e₂ / 2 (nullDirDeriv_boostX). Limits: the derivative is the one of the formula n ↦ w⃗ / w₀ along the line n + t v in the ambient space, evaluated at a unit n; the round sphere is not given as a manifold and the pullback of the metric is stated through the squared length of the differential, not as an equation of metrics; K⁻² is the conformal factor on the metric dΩ²; no relation to the compactified chart yet."
   since: unreleased
 - id: LL-0544
   title: "The action of the Poincaré group on null infinity is the limit of its action on Minkowski space: along the outgoing null ray s ↦ u e₀ + s (1, n), the retarded time t - |x⃗| and the direction x⃗ / |x⃗| of the image Λ x(s) + a of an orthochronous Poincaré transformation converge, as s tends to infinity, to the image of (u, n) under the action (u, n) ↦ (u / K + a₀ - n' · a⃗, n')"

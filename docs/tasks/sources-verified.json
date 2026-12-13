@@ -509,6 +509,26 @@
   "citations": 1436,
   "citations_via": "Semantic Scholar"
  },
+ "barnich-troessaert-2016": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Finite BMS transformations",
+  "locations": {
+   "eqs. (6.72), (6.75), (6.77), (6.81)-(6.83), §6.4, pp. 32-33": {
+    "verified": true,
+    "snippet": "(6.72) E c pu2 , ζ 2, ζ q “ E s pu2 , ζ 2 , ζ q ` Epu1 , ζ 1, ζ q. F INITE BMS TRANSFORMATIONS 33 Alternatively, one can define 1 1 Upu, ζ, ζq “ pP P q´ 2 u r, αpu, ζ, ζq “ pP P q´ 2 β, (6.73) and parametrize the extende",
+    "why": null
+   },
+   "eqs. (6.78), (6.81)-(6.82), §6.4, p. 33": {
+    "verified": true,
+    "snippet": "(6.78) P F pζ 1 , ζ q Bζ In this case, a pure supertranslation is characterized by ζ 1 “ ζ, eE “ 1, u1 pu, ζ, ζq “ u ` α, e´ER ðu1 “ ðα, (6.79) while a pure superrotation is characterized by P F pζ, ζq Bζ 1 ζ 1 “ ζ 1 pζq",
+    "why": null
+   }
+  },
+  "citations": 94,
+  "citations_via": "Semantic Scholar"
+ },
  "barrett-2007": {
   "checked": "2026-11-08",
   "exists": true,
@@ -1658,6 +1678,11 @@
     "verified": true,
     "snippet": "(8.59) Λ 3 8 COSMOLOGY 228 These solutions are a little misleading. In fact the three solutions for Λ > 0 — (8.57), (8.58), and (8.59) — all represent the same spacetime, just in different coordinates. This spacetime, kn",
     "why": null
+   },
+   "eq. (7.155)": {
+    "verified": true,
+    "snippet": "(7.155) 2GM(GM + G2 M 2 − a2 ) The quantity κ is known as the surface gravity of the black hole. It was equations like (7.154) that first started people thinking about the relationship between black holes and thermodynam",
+    "why": null
    }
   },
   "citations": 433,
@@ -2127,6 +2152,16 @@
    "Theorem 4, p. 12": {
     "verified": true,
     "snippet": "Theorem 4 (The Stone–von Neumann theorem). Suppose that (Y, ω) is a finite dimensional symplectic space and (18) a regular representation of the CCR. Suppose that we fix an identification of Y with X # ⊕ X . Then, there",
+    "why": null
+   },
+   "Theorem 21, p. 25": {
+    "verified": true,
+    "snippet": "Theorem 21. The map Y ∋ y 7→ W (y) := eiφ(y) ∈ U (Γs (Z)) (40) is a regular irreducible representation of the CCR. (40) is called the Fock representation of the CCR. One often identifies the spaces Y and Z through 1 Z ∋",
+    "why": null
+   },
+   "Theorem 24 1), p. 27, with Theorem 23 2)": {
+    "verified": true,
+    "snippet": "Theorem 24 (Shale Theorem). 1) Let r ∈ Sp(Y). Then the following conditions are equivalent: a) There exists U ∈ U (Γs (Z)) such that U W (y)U ∗ = W (ry), y ∈ Y. (45) b) r ∈ Sp2 (Y). 2) If the above conditions are satisfi",
     "why": null
    }
   },
@@ -4564,6 +4599,21 @@
   "citations": 1180,
   "citations_via": "OpenAlex"
  },
+ "oblak-2015": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "From the Lorentz Group to the Celestial Sphere",
+  "locations": {
+   "eq. (4.8), §4.2.3, p. 46": {
+    "verified": true,
+    "snippet": "(4.8) for certain specific examples of Lorentz transformations. Namely, recall that the homomorphism (2.30) allowed us to represent rotations and boosts by the SL(2, C) matrices (2.31) and (2.32), respectively. We can th",
+    "why": null
+   }
+  },
+  "citations": 33,
+  "citations_via": "Semantic Scholar"
+ },
  "ooguri-1992": {
   "checked": "2026-11-08",
   "exists": true,
@@ -5531,6 +5581,21 @@
   "citations": 31,
   "citations_via": "Semantic Scholar"
  },
+ "townsend-1997": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Black Holes",
+  "locations": {
+   "eqs. (4.31)-(4.32), pp. 84-85": {
+    "verified": true,
+    "snippet": "(4.31) 84 where a J ΩH = 2 + a2 = h √ i (4.32) r+ 2M M2 + M4 − J2 In coordinates for which k = ∂/∂t and m = ∂/∂φ we have that ξ µ ∂µ (φ − ΩH t) = 0 (4.33) i.e. φ = ΩH t + constant, on orbits of ξ, whereas φ is constant o",
+    "why": null
+   }
+  },
+  "citations": 112,
+  "citations_via": "Semantic Scholar"
+ },
  "tubaro-zanella-2025": {
   "checked": "2026-12-02",
   "exists": true,
@@ -5694,6 +5759,21 @@
   },
   "citations": 242,
   "citations_via": "Semantic Scholar"
+ },
+ "wang-li-2024": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes",
+  "locations": {
+   "eqs. (2.2)-(2.3), Section II.A, p. 7": {
+    "verified": true,
+    "snippet": "(2.2) Here M is the mass of the Kerr black hole and a is its rotation parameter. When M > a, there are two solutions r+ and r− to the equation ∆ = 0. The metric (2.1) describes the non-extremal Kerr black holes and r+ an",
+    "why": null
+   }
+  },
+  "citations": 19,
+  "citations_via": "OpenAlex"
  },
  "weinberg-1989": {
   "checked": "2026-11-17",
