@@ -360,6 +360,7 @@ import Lightlike.FourD.Relabel
 import Lightlike.FourD.Pachner
 import Lightlike.FourD.Tests
 import Lightlike.FourD.ComplexProjectivePlane
+import Lightlike.Geometry.HeatKernel.AsymptoticUnique
 import Lightlike.Geometry.HeatKernel.ConformalCurvature
 import Lightlike.Geometry.HeatKernel.Consistency
 import Lightlike.Geometry.HeatKernel.EulerMaclaurin
