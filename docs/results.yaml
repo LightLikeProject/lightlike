@@ -5649,7 +5649,9 @@
   decls: [Lightlike.Spin4.isEPRLLabel_iff]
   status: proven
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "eq. (130)", check: "Case γ < 1"}
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper solves the diagonal simplicity constraint by (j+)^2 = ((gamma+1)/(gamma-1))^2 (j-)^2 (eq. (25)) and selects the SU(2) spin k = j+ + j- for 0 < gamma < 1 (eq. (27)); in the vertex amplitude the spins are (1+gamma) j / 2 and |1-gamma| j / 2 (eq. (31)). The statement here is that relation written in doubled integers (J = n + m and gamma J = n - m); the paper notes that j+ and j- being half-integers imposes a quantization condition on gamma, but does not give the doubled-integer form. The spins are doubled natural numbers J, n, m; the condition IsEPRLLabel says that (n/2, m/2) are the labels |1 + gamma| J/4 and |1 - gamma| J/4 in half-integer form; the Lean statement is the equivalence with the two linear equations. Hypotheses 0 < gamma < 1 are stated in the theorem. No unproved hypothesis."
   since: unreleased
@@ -5660,7 +5662,7 @@
   decls: [Lightlike.Spin4.eprlAdmissible_iff, Lightlike.Spin4.eprlAdmissible_rat_iff, Lightlike.Spin4.eprlAdmissible_irrational_iff]
   status: proven
   tier: frontier
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper remarks only that eq. (25) imposes a quantization condition on gamma because the labels j+ and j- are half-integers (pointing to an earlier paper); it does not state the set of admissible spins. The classification here (gamma J = p natural with J + p even; J = q t with (p + q) t even for gamma = p/q; only J = 0 for irrational gamma) is the library's own working-out of that remark. The set is determined by the requirement that j+ and j- are half-integers (isEPRLLabel_iff); the rational statement is for coprime p, q with 0 < p < q, and the irrational one shows that for irrational gamma the EPRL condition is empty except at J = 0. Hypotheses on gamma are stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
@@ -5671,7 +5673,7 @@
   decls: [Lightlike.Spin4.eprlMap_unique, Lightlike.Spin4.mem_range_eprlMap_iff]
   status: proven
   tier: frontier
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper defines the projection of L2(Spin(4)) onto the constrained subspace by the Clebsch-Gordan embedding of the highest SU(2) irreducible into (j+, j-) (eq. (29), with k = j+ + j- from eq. (27)), the map of this entry; it does not state its uniqueness up to a scalar or the Casimir eigenspace description. Both are the library's own statements (Schur's lemma on the multiplicity-free decomposition). Uniqueness is Schur's lemma applied to the multiplicity-free decomposition of V_{j+} (x) V_{j-} under the diagonal SU(2) action (spin j = j+ + j- occurs once); the image statement is stated with the matrix casDiag n m of the diagonal Casimir. No hypotheses beyond equivariance in eprlMap_unique."
   since: unreleased
@@ -5682,7 +5684,10 @@
   decls: [Lightlike.Spin4.eprl_weak_simplicity_inner]
   status: proven
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "eq. (127)", check: "simplicity"}
+      - {ref: perez-2013, location: "eq. (130)", check: "Case γ < 1"}
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper imposes the simplicity constraints on the EPRL map weakly, by choosing the irreducible of eq. (27) (the master constraint of eq. (20), the matrix elements vanishing on the image up to hbar corrections); the matrix-element form here, for every X of the Lie algebra with X11 = -X00, is the library's way of writing it, proved in the entry LL-0037. This is the same statement written as the vanishing of star(eprlMap v) . (simplicityOp X (eprlMap w)); it follows from eprl_weak_simplicity. Hypotheses 0 < gamma < 1 and IsEPRLLabel are stated in the theorem."
   since: unreleased
