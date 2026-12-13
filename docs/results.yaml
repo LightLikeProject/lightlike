@@ -5368,9 +5368,9 @@
   decls: [Lightlike.FourD.Complex4.isClosed4_iff, Lightlike.FourD.Complex4.even_card_bdryTets, Lightlike.FourD.Complex4.boundary_simplex_closed, Lightlike.FourD.Complex4.isClosed4_sphere]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). Pseudo-manifold is the combinatorial condition that every tetrahedron lies in at most two 4-simplices (closed: exactly two); it is not the topological notion, and no link or connectedness condition is imposed. The parity statement is the double count of (tetrahedron, 4-simplex) pairs over a triangle."
+  note: "Library route lemma (of LL-0407, the cited result it serves); no published source states it in this form. Pseudo-manifold is the combinatorial condition that every tetrahedron lies in at most two 4-simplices (closed: exactly two); it is not the topological notion, and no link or connectedness condition is imposed. The parity statement is the double count of (tetrahedron, 4-simplex) pairs over a triangle."
   since: unreleased
 - id: LL-0406
   title: "The boundary of a 5-simplex is coherently oriented: the incidence numbers relSign S of the 4-simplices form an orientation whose fundamental chain is the boundary chain of the 5-simplex"
@@ -5729,9 +5729,9 @@
   decls: [Lightlike.Regge4.dihedral4_dist]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). For lengths that are the distances of an embedding x of the vertices into a real inner product space, and for a triangle pqr with nonzero Gram determinant (gram2 ℓ p q r ≠ 0); the vertices s and u are the apexes of the two tetrahedra."
+  note: "Library route lemma (of LL-0434, the cited result it serves); no published source states it in this form. For lengths that are the distances of an embedding x of the vertices into a real inner product space, and for a triangle pqr with nonzero Gram determinant (gram2 ℓ p q r ≠ 0); the vertices s and u are the apexes of the two tetrahedra."
   since: unreleased
 - id: LL-0436
   title: "The boundary of the 5-simplex with unit edge lengths is curved: every triangle has deficit angle 2 pi - 3 arccos(1/4) > 0, and the Regge action is 20 (sqrt 3 / 4)(2 pi - 3 arccos(1/4))"
@@ -6814,9 +6814,9 @@
   decls: [Lightlike.PR.ampValues_mono_forward, Lightlike.PR.ampValues_move32_subset, Lightlike.PR.ampValues_move41_subset]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for these statements; they are statements about this library's regularised amplitude. ampValues K is the set of values of the gauge-fixed amplitude amplitudeGF K T cut over maximal trees T of K and cut-offs cut. A forward move (2-3 or 1-4) lets every gauge-fixed amplitude of K be written as a gauge-fixed amplitude of the new complex at a new maximal tree and cut-off (exists_amplitudeGF_eq), so the value sets grow; the 3-2 and 4-1 statements follow because those moves are the inverses of forward moves. The values are real numbers (the amplitude is real-valued here), and the cut-off is a regulator, so this says nothing about the cut-off removed. No unproved hypothesis."
+  note: "Library route lemma (of LL-0522, the cited result it serves); no published source states it in this form. They are statements about this library's regularised amplitude. ampValues K is the set of values of the gauge-fixed amplitude amplitudeGF K T cut over maximal trees T of K and cut-offs cut. A forward move (2-3 or 1-4) lets every gauge-fixed amplitude of K be written as a gauge-fixed amplitude of the new complex at a new maximal tree and cut-off (exists_amplitudeGF_eq), so the value sets grow; the 3-2 and 4-1 statements follow because those moves are the inverses of forward moves. The values are real numbers (the amplitude is real-valued here), and the cut-off is a regulator, so this says nothing about the cut-off removed. No unproved hypothesis."
   since: unreleased
 - id: LL-0522
   title: "Triangulation independence of the regularised Ponzano–Regge amplitude, given Pachner's theorem in its forward form: if two triangulations are related by Same and Same-related complexes have a common forward descendant under Pachner moves, then every gauge-fixed amplitude of each is a gauge-fixed amplitude, at some maximal tree and cut-off, of one common complex"
@@ -6951,9 +6951,9 @@
   decls: [Lightlike.Asymptotics.racahKernel_eq_lead, Lightlike.Asymptotics.norm_racahKernel_sub_lead_le]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. psi is the phase (phaseC A B), P_A the amplitude (leadP A), E the Stirling error (kernelErr). Hypotheses stated in the Lean theorems: the balance condition ΣA = ΣB, Im Z > 0 for the exact form, and for the rescaled bound Im x ≥ y > 0, the norms of x, x − A_i, x − B_k at most R and N large in terms of y and R, with an explicit constant C(y, R) = kernelLeadC y R. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. psi is the phase (phaseC A B), P_A the amplitude (leadP A), E the Stirling error (kernelErr). Hypotheses stated in the Lean theorems: the balance condition ΣA = ΣB, Im Z > 0 for the exact form, and for the rescaled bound Im x ≥ y > 0, the norms of x, x − A_i, x − B_k at most R and N large in terms of y and R, with an explicit constant C(y, R) = kernelLeadC y R. No unproved hypothesis."
   since: unreleased
 - id: LL-0533
   title: "A descent path from a point of the upper half-plane below the saddle level of the phase of a Euclidean tetrahedron exists and lands at a real point x: it is a lift of the descent field on [0, T) converging to x, with phase(x) = phase(z₀) − T, bdry(x) = Im phase(z₀) and Re phase(x) < Re phase(z₀)"
@@ -7641,9 +7641,9 @@
   decls: [Lightlike.PR.CommonForward.ampValues_subset]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a statement about this library's regularised amplitude. CommonForward K K' is an antecedent of the theorem, not an open hypothesis: the theorem says nothing about whether two triangulations of one manifold have a common forward descendant. That is the proposition PachnerForwardHyp, which the conditional entry LL-0522 assumes and which the milestone PL7c is to prove (Adiprasito–Pak, arXiv:2404.05930, common stellar subdivisions). No equality of the value sets of K and K' follows."
+  note: "Library route lemma (of LL-0522, the cited result it serves); no published source states it in this form. It is a statement about this library's regularised amplitude. CommonForward K K' is an antecedent of the theorem, not an open hypothesis: the theorem says nothing about whether two triangulations of one manifold have a common forward descendant. That is the proposition PachnerForwardHyp, which the conditional entry LL-0522 assumes and which the milestone PL7c is to prove (Adiprasito–Pak, arXiv:2404.05930, common stellar subdivisions). No equality of the value sets of K and K' follows."
   since: unreleased
 - id: LL-0592
   title: The q-Biedenharn–Elliott identity holds at every level r ≥ 2
