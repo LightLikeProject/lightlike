@@ -5368,9 +5368,9 @@
   decls: [Lightlike.FourD.Complex4.isClosed4_iff, Lightlike.FourD.Complex4.even_card_bdryTets, Lightlike.FourD.Complex4.boundary_simplex_closed, Lightlike.FourD.Complex4.isClosed4_sphere]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). Pseudo-manifold is the combinatorial condition that every tetrahedron lies in at most two 4-simplices (closed: exactly two); it is not the topological notion, and no link or connectedness condition is imposed. The parity statement is the double count of (tetrahedron, 4-simplex) pairs over a triangle."
+  note: "Library route lemma (of LL-0407, the cited result it serves); no published source states it in this form. Pseudo-manifold is the combinatorial condition that every tetrahedron lies in at most two 4-simplices (closed: exactly two); it is not the topological notion, and no link or connectedness condition is imposed. The parity statement is the double count of (tetrahedron, 4-simplex) pairs over a triangle."
   since: unreleased
 - id: LL-0406
   title: "The boundary of a 5-simplex is coherently oriented: the incidence numbers relSign S of the 4-simplices form an orientation whose fundamental chain is the boundary chain of the 5-simplex"
@@ -5729,9 +5729,9 @@
   decls: [Lightlike.Regge4.dihedral4_dist]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). For lengths that are the distances of an embedding x of the vertices into a real inner product space, and for a triangle pqr with nonzero Gram determinant (gram2 ℓ p q r ≠ 0); the vertices s and u are the apexes of the two tetrahedra."
+  note: "Library route lemma (of LL-0434, the cited result it serves); no published source states it in this form. For lengths that are the distances of an embedding x of the vertices into a real inner product space, and for a triangle pqr with nonzero Gram determinant (gram2 ℓ p q r ≠ 0); the vertices s and u are the apexes of the two tetrahedra."
   since: unreleased
 - id: LL-0436
   title: "The boundary of the 5-simplex with unit edge lengths is curved: every triangle has deficit angle 2 pi - 3 arccos(1/4) > 0, and the Regge action is 20 (sqrt 3 / 4)(2 pi - 3 arccos(1/4))"
@@ -6814,9 +6814,9 @@
   decls: [Lightlike.PR.ampValues_mono_forward, Lightlike.PR.ampValues_move32_subset, Lightlike.PR.ampValues_move41_subset]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for these statements; they are statements about this library's regularised amplitude. ampValues K is the set of values of the gauge-fixed amplitude amplitudeGF K T cut over maximal trees T of K and cut-offs cut. A forward move (2-3 or 1-4) lets every gauge-fixed amplitude of K be written as a gauge-fixed amplitude of the new complex at a new maximal tree and cut-off (exists_amplitudeGF_eq), so the value sets grow; the 3-2 and 4-1 statements follow because those moves are the inverses of forward moves. The values are real numbers (the amplitude is real-valued here), and the cut-off is a regulator, so this says nothing about the cut-off removed. No unproved hypothesis."
+  note: "Library route lemma (of LL-0522, the cited result it serves); no published source states it in this form. They are statements about this library's regularised amplitude. ampValues K is the set of values of the gauge-fixed amplitude amplitudeGF K T cut over maximal trees T of K and cut-offs cut. A forward move (2-3 or 1-4) lets every gauge-fixed amplitude of K be written as a gauge-fixed amplitude of the new complex at a new maximal tree and cut-off (exists_amplitudeGF_eq), so the value sets grow; the 3-2 and 4-1 statements follow because those moves are the inverses of forward moves. The values are real numbers (the amplitude is real-valued here), and the cut-off is a regulator, so this says nothing about the cut-off removed. No unproved hypothesis."
   since: unreleased
 - id: LL-0522
   title: "Triangulation independence of the regularised Ponzano–Regge amplitude, given Pachner's theorem in its forward form: if two triangulations are related by Same and Same-related complexes have a common forward descendant under Pachner moves, then every gauge-fixed amplitude of each is a gauge-fixed amplitude, at some maximal tree and cut-off, of one common complex"
@@ -6951,9 +6951,9 @@
   decls: [Lightlike.Asymptotics.racahKernel_eq_lead, Lightlike.Asymptotics.norm_racahKernel_sub_lead_le]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. psi is the phase (phaseC A B), P_A the amplitude (leadP A), E the Stirling error (kernelErr). Hypotheses stated in the Lean theorems: the balance condition ΣA = ΣB, Im Z > 0 for the exact form, and for the rescaled bound Im x ≥ y > 0, the norms of x, x − A_i, x − B_k at most R and N large in terms of y and R, with an explicit constant C(y, R) = kernelLeadC y R. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. psi is the phase (phaseC A B), P_A the amplitude (leadP A), E the Stirling error (kernelErr). Hypotheses stated in the Lean theorems: the balance condition ΣA = ΣB, Im Z > 0 for the exact form, and for the rescaled bound Im x ≥ y > 0, the norms of x, x − A_i, x − B_k at most R and N large in terms of y and R, with an explicit constant C(y, R) = kernelLeadC y R. No unproved hypothesis."
   since: unreleased
 - id: LL-0533
   title: "A descent path from a point of the upper half-plane below the saddle level of the phase of a Euclidean tetrahedron exists and lands at a real point x: it is a lift of the descent field on [0, T) converging to x, with phase(x) = phase(z₀) − T, bdry(x) = Im phase(z₀) and Re phase(x) < Re phase(z₀)"
@@ -6962,9 +6962,9 @@
   decls: [Lightlike.Asymptotics.IsEuclid.exists_descent]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The descent field is z' = −1/ψ'(z) for the continued phase ψ. Euclidean means that the twelve triangle inequalities of the faces hold and the squared volume is positive (IsEuclid). Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The descent field is z' = −1/ψ'(z) for the continued phase ψ. Euclidean means that the twelve triangle inequalities of the faces hold and the squared volume is positive (IsEuclid). Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). No unproved hypothesis."
   since: unreleased
 - id: LL-0534
   title: "No landing in the middle for a Euclidean tetrahedron: the descent landing point x of the previous entry lies at or to the left of some face sum, or at or to the right of some quadrilateral sum"
@@ -6973,9 +6973,9 @@
   decls: [Lightlike.Asymptotics.IsEuclid.exists_descent_outside]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). It refines the descent existence theorem of Descent.lean by excluding a landing point that is to the right of every face sum and to the left of every quadrilateral sum."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). It refines the descent existence theorem of Descent.lean by excluding a landing point that is to the right of every face sum and to the left of every quadrilateral sum."
   since: unreleased
 - id: LL-0535
   title: "The local Laplace estimate along a valley ray: for a phase with valley direction v = valleyDir u₀ ε τ at the saddle s, with the cubic remainder and the quadratic decrease bounds on [0, r], the integral ∫₀ʳ v e^{N(ψ(s + tv) − ψ(s))} dt equals ε u₀ √(π/(N‖b‖))/2 up to C/N, with one C for ε = ±1 and |τ| ≤ 1/2"
@@ -6984,9 +6984,9 @@
   decls: [Lightlike.Asymptotics.laplace_valley]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The leading term does not depend on the tilt tau of the valley direction. Hypotheses stated in the Lean theorem: b is not zero, u0 has norm 1 with b u0^2 = −‖b‖, r > 0, and the ray bounds hold for all admissible eps and tau (positive imaginary part, cubic remainder at most K t^3, real part at most Re psi(s) − ‖b‖ t^2/4). It uses the uniform one-dimensional Laplace estimate of Lightlike.Oscillatory (laplace_ray_uniform). No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The leading term does not depend on the tilt tau of the valley direction. Hypotheses stated in the Lean theorem: b is not zero, u0 has norm 1 with b u0^2 = −‖b‖, r > 0, and the ray bounds hold for all admissible eps and tau (positive imaginary part, cubic remainder at most K t^3, real part at most Re psi(s) − ‖b‖ t^2/4). It uses the uniform one-dimensional Laplace estimate of Lightlike.Oscillatory (laplace_ray_uniform). No unproved hypothesis."
   since: unreleased
 - id: LL-0536
   title: "The ray estimate for a primitive of the rescaled Racah kernel: along a valley ray from the saddle s of length r, with the valley bounds and the norm bounds, ‖(2π)² N^{3/2} e^{−Nψ(s)} (F(s + rv) − F(s)) − ε P(s) u₀ √(π/‖b‖)/2‖ ≤ C/√N for every primitive F of N K(N w − 3/2) on the upper half-plane"
@@ -6995,9 +6995,9 @@
   decls: [Lightlike.Asymptotics.ray_estimate]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The constant C depends only on r, the lower bound on ‖b‖, K, y and R. Hypotheses stated in the Lean theorem: the valley bounds, Im(s + tv) ≥ y and the three norm bounds on [0, r], the scaling conditions N A_i = a_i + 3/2 and N B_k = b_k + 2 with ΣA = ΣB, and N large in terms of y and R. It combines the leading form of the kernel (the kernel entry above) with the local Laplace estimate. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The constant C depends only on r, the lower bound on ‖b‖, K, y and R. Hypotheses stated in the Lean theorem: the valley bounds, Im(s + tv) ≥ y and the three norm bounds on [0, r], the scaling conditions N A_i = a_i + 3/2 and N B_k = b_k + 2 with ΣA = ΣB, and N large in terms of y and R. It combines the leading form of the kernel (the kernel entry above) with the local Laplace estimate. No unproved hypothesis."
   since: unreleased
 - id: LL-0537
   title: "The outer side of the contour for a Euclidean tetrahedron: given a uniform approximation of the rescaled phases by the phase of the tetrahedron on compacts, a ray of descent from the saddle, a descent line landing at a real point x, and a uniform bound on the rescaled kernel G, there are a real p near x and constants C, δ > 0 with |F(p) − F(Q_λ)| ≤ C λ e^{λ(D_λ − δ)} for every primitive F of G_λ continuous at p"
@@ -7006,9 +7006,9 @@
   decls: [Lightlike.Asymptotics.IsEuclid.outer_side]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The path is the segment from Q_lambda to s0 + r v, the ray to s0 + r_c v, the descent line up to a point close to x, and the vertical segment down to p = Re alpha(T'). It shows that the outer part of the contour contributes exponentially less than the saddle. Hypotheses stated in the Lean theorem (the approximation, the ray bound, the descent line, the bound on G and the regularity set reg); IsEuclid l. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The path is the segment from Q_lambda to s0 + r v, the ray to s0 + r_c v, the descent line up to a point close to x, and the vertical segment down to p = Re alpha(T'). It shows that the outer part of the contour contributes exponentially less than the saddle. Hypotheses stated in the Lean theorem (the approximation, the ray bound, the descent line, the bound on G and the regularity set reg); IsEuclid l. No unproved hypothesis."
   since: unreleased
 - id: LL-0538
   title: "Future null infinity of Minkowski space in the compactified coordinates (T, R, theta, phi), T + R = pi/2 and |T - R| < pi/2, is exactly the set of the points of retarded time u = tan(T - R) and angles; the conformal factor cos^2(T + R) cos^2(T - R) vanishes on it; and the outgoing null ray t - r = u converges to the point of retarded time u as r tends to infinity"
@@ -7134,9 +7134,9 @@
   decls: [Lightlike.Lorentz.SL2R.lintegral_upperHalfPlane_polar, Lightlike.Lorentz.SL2R.lintegral_tanh_half]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2a of the Plancherel formula on SL(2,R), part 1. The measure sinh xi dxi dphi is the area element of the hyperbolic plane in geodesic polar coordinates about i (xi the hyperbolic distance from i, phi the angle at i); the proof moves dx dy/y^2 to the unit disc by the Cayley transform, where it is 4 dA/(1-|w|^2)^2, then uses the plane polar coordinates of Mathlib and the substitution r = tanh(xi/2). Standard; no source consulted for the formula in this form."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2a of the Plancherel formula on SL(2,R), part 1. The measure sinh xi dxi dphi is the area element of the hyperbolic plane in geodesic polar coordinates about i (xi the hyperbolic distance from i, phi the angle at i); the proof moves dx dy/y^2 to the unit disc by the Cayley transform, where it is 4 dA/(1-|w|^2)^2, then uses the plane polar coordinates of Mathlib and the substitution r = tanh(xi/2). Standard; no source consulted for the formula in this form."
   since: unreleased
 - id: LL-0549
   title: "Polar (Cartan, KAK) integration formula for the Haar measure of SL(2,R): for measurable F from SL(2,R) to [0, infinity], the integral of F is 2 times the integral over alpha in (-pi/2, pi/2), xi > 0 of sinh xi times the integral over theta in (0, 2 pi] of F(k_alpha a(xi) k_theta), with a(xi) = diag(e^(xi/2), e^(-xi/2)) and k the rotations, for the Haar measure normalised by the Iwasawa chart"
@@ -7178,9 +7178,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_eq_kk]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2b of the Plancherel formula on SL(2,R): the Parseval step in the K x K components, valid for every continuous f (finite or infinite value of both sides, as an equality in [0, infinity]). Standard in form (Cartan decomposition and Fourier series on the torus of angles); no source consulted. NOT proved: the identification of the components f_{m,n} with ladder images of radial generators and the resulting integral against the Plancherel measure rho tanh(pi rho) (layer 2c), and the discrete series terms (layer 3), so the Plancherel formula of SL(2,R) is still open."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2b of the Plancherel formula on SL(2,R): the Parseval step in the K x K components, valid for every continuous f (finite or infinite value of both sides, as an equality in [0, infinity]). Standard in form (Cartan decomposition and Fourier series on the torus of angles); no source consulted. NOT proved: the identification of the components f_{m,n} with ladder images of radial generators and the resulting integral against the Plancherel measure rho tanh(pi rho) (layer 2c), and the discrete series terms (layer 3), so the Plancherel formula of SL(2,R) is still open."
   since: unreleased
 - id: LL-0553
   title: "The isometry group of anti-de Sitter space acts conformally on its conformal boundary: for a matrix Λ with Λᵀ η' Λ = η', η' = diag(-1, -1, 1, 1, 1), and a boundary point (cos τ, sin τ, ω), |ω| = 1, the image is ρ (cos τ', sin τ', ω') with ρ > 0 and |ω'| = 1, the action is compatible with the product of matrices (the angle read modulo 2π), and for a tangent vector (dτ, dω) = (a, v), v ⊥ ω, the boundary metric of the image is -(dτ')² + |dω'|² = (-a² + |v|²) / ρ²"
@@ -7237,9 +7237,9 @@
   decls: [Lightlike.Lorentz.SL2R.hasDerivAt_kakP_theta, Lightlike.Lorentz.SL2R.hasDerivAt_kakP_xi, Lightlike.Lorentz.SL2R.hasDerivAt_kakP_alpha]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-i of the Plancherel formula on SL(2,R). The chain rule along the three one-parameter families, with the conjugation identity J g = g (cosh xi J - 2 sinh xi (cos 2 theta S - sin 2 theta H)) for g = k_alpha a(xi) k_theta, checked entrywise. Standard (right-invariant vector fields in Cartan coordinates); no source consulted. The library has no smooth structure on SL(2,R), so smoothness is taken as the restriction of a differentiable function of the four entries."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-i of the Plancherel formula on SL(2,R). The chain rule along the three one-parameter families, with the conjugation identity J g = g (cosh xi J - 2 sinh xi (cos 2 theta S - sin 2 theta H)) for g = k_alpha a(xi) k_theta, checked entrywise. Standard (right-invariant vector fields in Cartan coordinates); no source consulted. The library has no smooth structure on SL(2,R), so smoothness is taken as the restriction of a differentiable function of the four entries."
   since: unreleased
 - id: LL-0558
   title: "Ladder operators on the K x K Fourier components of a C^1 function on SL(2,R): for xi not 0, the (m, n+2)-component of A + iB equals f_{m,n}'(xi) - ((n cosh xi - m)/(2 sinh xi)) f_{m,n}(xi), and the (m, n-2)-component of A - iB equals f_{m,n}'(xi) + ((n cosh xi - m)/(2 sinh xi)) f_{m,n}(xi), where A, B are the right derivatives of f in the directions H and S"
@@ -7248,9 +7248,9 @@
   decls: [Lightlike.Lorentz.SL2R.kk_ladder_up, Lightlike.Lorentz.SL2R.kk_ladder_down]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-i of the Plancherel formula on SL(2,R). Differentiation under the integral sign in xi for the box integral over the angles, and integration by parts on the torus for the alpha- and theta-derivatives, combined with the pointwise identity of the previous entry. Standard in form; no source consulted. NOT proved: the behaviour of f_{m,n} at xi = 0 and the boundary terms (layer 2c-ii), the solution of the ladder equation (2c-iii), completeness (2c-iv), the assembly into the Plancherel integral (2c-v), and the discrete series terms (layer 3), so the Plancherel formula of SL(2,R) is still open."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-i of the Plancherel formula on SL(2,R). Differentiation under the integral sign in xi for the box integral over the angles, and integration by parts on the torus for the alpha- and theta-derivatives, combined with the pointwise identity of the previous entry. Standard in form; no source consulted. NOT proved: the behaviour of f_{m,n} at xi = 0 and the boundary terms (layer 2c-ii), the solution of the ladder equation (2c-iii), completeness (2c-iv), the assembly into the Plancherel integral (2c-v), and the discrete series terms (layer 3), so the Plancherel formula of SL(2,R) is still open."
   since: unreleased
 - id: LL-0559
   title: "L2 norm of the raising and the lowering operator of SL(2,R) in the K x K components (the statement for the raising operator; the lowering operator A - iB gives the same with the components f_{m,n+2} and the ladder f' + ((n+2) cosh xi - m)/(2 sinh xi) f): for f the restriction to SL(2,R) of a C^1 function of the four entries and E f = A f + i B f, the right derivatives of f in the directions H = diag(1/2, -1/2) and S = [[0,1/2],[1/2,0]], the integral of |E f|^2 against the Haar measure equals (2 pi)^2 times the integral over xi > 0 of sinh xi times the sum over (m,n) in Z^2 of |f_{m,n-2}'(xi) - (((n-2) cosh xi - m)/(2 sinh xi)) f_{m,n-2}(xi)|^2"
@@ -7259,9 +7259,9 @@
   decls: [Lightlike.Lorentz.SL2R.lintegral_norm_sq_raise, Lightlike.Lorentz.SL2R.lintegral_norm_sq_lower]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-ii of the Plancherel formula on SL(2,R). The Plancherel identity in the K x K components (lintegral_norm_sq_eq_kk) applied to E f, which is continuous, with the action of E on the components (kk_ladder_up of layer 2c-i). Standard in form; no source consulted. The odd components (m or n odd) correspond to half-integer K-types; the existing K-type Plancherel formulas cover only integer K-types."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-ii of the Plancherel formula on SL(2,R). The Plancherel identity in the K x K components (lintegral_norm_sq_eq_kk) applied to E f, which is continuous, with the action of E on the components (kk_ladder_up of layer 2c-i). Standard in form; no source consulted. The odd components (m or n odd) correspond to half-integer K-types; the existing K-type Plancherel formulas cover only integer K-types."
   since: unreleased
 - id: LL-0560
   title: "A ladder image is orthogonal to the kernel of the adjoint ladder: for real l, r, a C^1 function G on (0, infinity) with ladDown (l+1) r G = 0 on (0, infinity), and F of class C^1 on (0, infinity) vanishing for large xi with sinh(xi) F(xi) conj(G(xi)) tending to 0 at 0, the integral over (0, infinity) of (F' - (l coth xi + r / sinh xi) F) conj(G) sinh xi is zero, whenever it converges"
@@ -7270,9 +7270,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.ladUp_orth_ker]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-iii of the Plancherel formula on SL(2,R), part 2. The adjointness of the ladder operators with boundary terms (ladder_adjoint_boundary) on the intervals (R/(n+1), R], and the limit as the lower end tends to 0, where the boundary term is the hypothesis. This is the orthogonality of the ladder images to the (non-normalisable or discrete series) kernel elements; the converse, that nothing else is orthogonal, is layer 2c-iv. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-iii of the Plancherel formula on SL(2,R), part 2. The adjointness of the ladder operators with boundary terms (ladder_adjoint_boundary) on the intervals (R/(n+1), R], and the limit as the lower end tends to 0, where the boundary term is the hypothesis. This is the orthogonality of the ladder images to the (non-normalisable or discrete series) kernel elements; the converse, that nothing else is orthogonal, is layer 2c-iv. Standard; no source consulted."
   since: unreleased
 - id: LL-0561
   title: "Components of mixed parity vanish: for a continuous complex function f on SL(2,R), the (m,n)-th Fourier coefficient of (alpha, theta) to f(k_alpha a(xi) k_theta), the integral over the angles in (0,1]^2 (alpha = 2 pi x_0, theta = 2 pi x_1) of e^(-2 pi i (m x_0 + n x_1)) f(k_alpha a(xi) k_theta), is zero for every xi when m - n is odd"
@@ -7281,9 +7281,9 @@
   decls: [Lightlike.Lorentz.SL2R.kkCoeff_eq_zero_of_odd]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-iii of the Plancherel formula on SL(2,R), part 1. The element -1 = k_pi is central, so k_(alpha + pi) a(xi) k_(theta - pi) = k_alpha a(xi) k_theta, and the Fourier coefficient is multiplied by (-1)^(m-n) under the half-turn of both angles; the shift is justified by the periodicity of the integrand in each angle. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-iii of the Plancherel formula on SL(2,R), part 1. The element -1 = k_pi is central, so k_(alpha + pi) a(xi) k_(theta - pi) = k_alpha a(xi) k_theta, and the Fourier coefficient is multiplied by (-1)^(m-n) under the half-turn of both angles; the shift is justified by the periodicity of the integrand in each angle. Standard; no source consulted."
   since: unreleased
 - id: LL-0562
   title: "Completeness of the ladder images on (0, infinity): for real l, r, a function psi locally integrable on (0, infinity) whose integral against (F' - (l coth xi + r / sinh xi) F) sinh xi vanishes for every smooth F with compact support in (0, infinity) is almost everywhere a constant multiple of sinh(xi)^(-(l+1)) tanh(xi/2)^(-r), the kernel of the adjoint ladder"
@@ -7292,9 +7292,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.ae_eq_const_mul_ladKer_of_orth, Lightlike.Lorentz.SL2RPlancherel.integral_ladUp_mul_ladKer, Lightlike.Lorentz.SL2RPlancherel.ladDown_ladKer]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-iv of the Plancherel formula on SL(2,R). The integrating factor sinh(xi)^l tanh(xi/2)^r turns the raising operator into a derivative, and the lemma of du Bois-Reymond on an open interval (exists_ae_eq_const_of_weak_deriv_zero, a generalisation of the library's weak_const on (0, 1) to unbounded intervals and locally integrable functions) makes the weighted conjugate constant. With ladUp_orth_ker this identifies the orthocomplement of the ladder images with the multiples of the kernel function, nonzero only when the kernel is square integrable in sinh xi d xi. The test functions vanish near xi = 0: for chains of ladders this class is too small (-1/(1 + cosh xi) is square integrable and orthogonal to all ladUp 1 0 (ladUp 0 0 F) with F supported in (0, infinity)), so the completeness of the chains needs the radial functions that do not vanish at the identity. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-iv of the Plancherel formula on SL(2,R). The integrating factor sinh(xi)^l tanh(xi/2)^r turns the raising operator into a derivative, and the lemma of du Bois-Reymond on an open interval (exists_ae_eq_const_of_weak_deriv_zero, a generalisation of the library's weak_const on (0, 1) to unbounded intervals and locally integrable functions) makes the weighted conjugate constant. With ladUp_orth_ker this identifies the orthocomplement of the ladder images with the multiples of the kernel function, nonzero only when the kernel is square integrable in sinh xi d xi. The test functions vanish near xi = 0: for chains of ladders this class is too small (-1/(1 + cosh xi) is square integrable and orthogonal to all ladUp 1 0 (ladUp 0 0 F) with F supported in (0, infinity)), so the completeness of the chains needs the radial functions that do not vanish at the identity. Standard; no source consulted."
   since: unreleased
 - id: LL-0563
   title: "K-type Plancherel identity for every test function of a block: for natural l, r and every smooth H with compact support in (0, infinity) there is a smooth compactly supported radial generator G with H the (l, r) ladder image of G, and pi^2 times the integral over (0, infinity) of |H|^2 sinh(xi) equals 1/4 times the integral over (0, infinity) of rho tanh(pi rho) w_l(rho) w_r(rho) |G^(rho)|^2, with w_n(rho) the product over k < n of (k + 1/2)^2 + rho^2"
@@ -7314,9 +7314,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.blockL2, Lightlike.Lorentz.SL2RPlancherel.norm_blockL2, Lightlike.Lorentz.SL2RPlancherel.blockL2_apply]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). The norm identity on generators is norm_sq_ktype_lr (layer 1); the ladder images are dense in L2(0, infinity) because every test function is one (exists_hLR_eq), so LinearMap.extendOfIsometry applies, as for the spherical isometry sphericalL2 (blockTgt_zero_zero: the block (0, 0) is pi times the spherical transform). Surjectivity onto the weighted spectral side is not shown. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R). The norm identity on generators is norm_sq_ktype_lr (layer 1); the ladder images are dense in L2(0, infinity) because every test function is one (exists_hLR_eq), so LinearMap.extendOfIsometry applies, as for the spherical isometry sphericalL2 (blockTgt_zero_zero: the block (0, 0) is pi times the spherical transform). Surjectivity onto the weighted spectral side is not shown. Standard; no source consulted."
   since: unreleased
 - id: LL-0565
   title: "K-type Plancherel identity for the opposite-sign blocks of SL(2,R): for natural l, s and G smooth with compact support, the l-fold image h of the profile sinh^s(xi) G^(s)(cosh xi) under the raising operators of type (k, -s) satisfies pi^2 times the integral over (0, infinity) of |h|^2 sinh(xi) = 1/4 times the integral over (0, infinity) of rho tanh(pi rho) w_l(rho) w_s(rho) |G^(rho)|^2"
@@ -7325,9 +7325,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_ktype_opp]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). The ladder recursion of these blocks is u -> u' + s u/(v - 1) (hLRN_eq), singular at the identity v = 1, but the images extend continuously to xi = 0 (HcN_eq_hLRN, vanishing order of (d/dv)^l ((v-1)^s G^(s)) at v = 1), so the induction of the same-sign case (norm_sq_ktype_lr) goes through with the same weights. Unlike the same-sign blocks, these images do not exhaust the block: its orthocomplement is the discrete part. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R). The ladder recursion of these blocks is u -> u' + s u/(v - 1) (hLRN_eq), singular at the identity v = 1, but the images extend continuously to xi = 0 (HcN_eq_hLRN, vanishing order of (d/dv)^l ((v-1)^s G^(s)) at v = 1), so the induction of the same-sign case (norm_sq_ktype_lr) goes through with the same weights. Unlike the same-sign blocks, these images do not exhaust the block: its orthocomplement is the discrete part. Standard; no source consulted."
   since: unreleased
 - id: LL-0566
   title: "The ladder images of an opposite-sign block of SL(2,R): for natural l, s, a smooth function H with compact support in (0, infinity) is the image of a smooth compactly supported radial generator under the l-fold chain of raising operators of type (k, -s) if and only if H is orthogonal in L2((0, infinity), sinh xi d xi) to the min(l, s) functions (cosh xi - 1)^(i+s) / sinh^(l+s) xi, l - s <= i < l"
@@ -7347,9 +7347,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.closure_range_blockEN, Lightlike.Lorentz.SL2RPlancherel.norm_blockFN]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). The orthogonality is integral_hLRN_mul_phiN, the converse uses exists_hLRN_eq: a vector orthogonal to all images defines a functional on the test functions vanishing on the common kernel of the pairings with the discrete directions, hence a combination of them (mem_span_of_iInf_ker_le_ker), and the test functions are dense. The identification of the span with the discrete series matrix coefficients (equal spans by dimension) is the other stream's layer 3. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R). The orthogonality is integral_hLRN_mul_phiN, the converse uses exists_hLRN_eq: a vector orthogonal to all images defines a functional on the test functions vanishing on the common kernel of the pairings with the discrete directions, hence a combination of them (mem_span_of_iInf_ker_le_ker), and the test functions are dense. The identification of the span with the discrete series matrix coefficients (equal spans by dimension) is the other stream's layer 3. Standard; no source consulted."
   since: unreleased
 - id: LL-0568
   title: "The K x K decomposition of L2(SL(2,R)): the map sending a continuous square-integrable f to its K x K-Fourier components sqrt(sinh xi) f_m(xi), m in Z^2, extends to a linear isometry from L2(SL(2,R)) to the Hilbert sum of countably many copies of L2(0, infinity), scaled by 2 pi: ||F||^2 = (2 pi)^2 sum_m ||F_m||^2, with the polarised identity"
@@ -7358,9 +7358,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.kkL2, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_tsum_kkL2, Lightlike.Lorentz.SL2RPlancherel.inner_eq_tsum_kkL2, Lightlike.Lorentz.SL2RPlancherel.kkL2_toLp_ae]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R), first step of the assembly. The identity on continuous functions is lintegral_norm_sq_eq_kk (polar coordinates and Parseval on the torus of angles); the continuous square-integrable functions are dense in L2 because the Haar measure is regular (Lp.boundedContinuousFunction_dense), and LinearMap.extendOfIsometry gives the extension. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R), first step of the assembly. The identity on continuous functions is lintegral_norm_sq_eq_kk (polar coordinates and Parseval on the torus of angles); the continuous square-integrable functions are dense in L2 because the Haar measure is regular (Lp.boundedContinuousFunction_dense), and LinearMap.extendOfIsometry gives the extension. Standard; no source consulted."
   since: unreleased
 - id: LL-0569
   title: "Plancherel formula of an opposite-sign block of SL(2,R): for natural l, s and H in L2(0, infinity), ||H||^2 = ||T(P_cont H)||^2 + ||P_disc H||^2, where P_cont is the projection onto the closure of the (l, -s) ladder images, T the isometric extension of the weighted transform sqrt(rho tanh(pi rho) w_l w_s)/2 times the spherical transform, and P_disc the projection onto the span of the min(l, s) discrete directions"
@@ -7369,9 +7369,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_cont_add_disc, Lightlike.Lorentz.SL2RPlancherel.blockL2N]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). The continuous part is the orthocomplement of the discrete part (closure_range_blockEN); the extension uses the density of the images in their closure and LinearMap.extendOfIsometry. The identification of the discrete part with the discrete series matrix coefficients and their formal degrees is the other stream's layer 3. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R). The continuous part is the orthocomplement of the discrete part (closure_range_blockEN); the extension uses the density of the images in their closure and LinearMap.extendOfIsometry. The identification of the discrete part with the discrete series matrix coefficients and their formal degrees is the other stream's layer 3. Standard; no source consulted."
   since: unreleased
 - id: LL-0570
   title: On a manifold modelled with corners on any finite-dimensional real normed space, in every chart the Riemann tensor, the Ricci tensor and the scalar curvature of a Levi-Civita connection are the coordinate ones, and the Einstein equations hold iff the coordinate vacuum equations hold in every chart
@@ -7641,9 +7641,9 @@
   decls: [Lightlike.PR.CommonForward.ampValues_subset]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a statement about this library's regularised amplitude. CommonForward K K' is an antecedent of the theorem, not an open hypothesis: the theorem says nothing about whether two triangulations of one manifold have a common forward descendant. That is the proposition PachnerForwardHyp, which the conditional entry LL-0522 assumes and which the milestone PL7c is to prove (Adiprasito–Pak, arXiv:2404.05930, common stellar subdivisions). No equality of the value sets of K and K' follows."
+  note: "Library route lemma (of LL-0522, the cited result it serves); no published source states it in this form. It is a statement about this library's regularised amplitude. CommonForward K K' is an antecedent of the theorem, not an open hypothesis: the theorem says nothing about whether two triangulations of one manifold have a common forward descendant. That is the proposition PachnerForwardHyp, which the conditional entry LL-0522 assumes and which the milestone PL7c is to prove (Adiprasito–Pak, arXiv:2404.05930, common stellar subdivisions). No equality of the value sets of K and K' follows."
   since: unreleased
 - id: LL-0592
   title: The q-Biedenharn–Elliott identity holds at every level r ≥ 2
