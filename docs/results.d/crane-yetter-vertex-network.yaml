@@ -1,0 +1,13 @@
+- id: LL-XXXX-a
+  title: "The closed-form Crane–Yetter vertex of an ordered 4-simplex is the evaluation of the braided 15j network of Crane–Kauffman–Yetter (Fig. 23) in the Temperley–Lieb model, for every colouring within the level: the network of the reversed vertex order at q = e^{-iπ/r} when the ten triads are admissible, and 0 otherwise; its complex conjugate is the network with all crossings inverted"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/Star33AfterCYVertex.lean
+  decls: [Lightlike.TV.cyVertexLoc_eq_ite, Lightlike.TV.conj_cyVertexLoc_eq_ite]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: cky-1997, location: "Figure 23, p. 21", check: "generalized 15-j symbol"}
+  review: kernel-checked
+  note: "For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex with all colours ≤ r - 2: cyVertexLoc r J I = closedVal (net15j a (revJ J) (revI I)) with a = e^{-iπ/(2r)} if the ten vertex triads are admissible within the level (Net15jQAdm), and 0 otherwise (cyVertexLoc_eq_ite); the conjugate of cyVertexLoc is the same network at a⁻¹, every crossing inverted (conj_cyVertexLoc_eq_ite). net15j (CraneYetterNet15j.lean) is the word of the Temperley–Lieb model read from Fig. 23 of cky-1997: five dumbbells (one per tetrahedron), ten face arcs, the arc of 123 crossing those of 134 and 034, crossings crossA a = a + a⁻¹ e. revJ, revI reverse the vertex order (m ↦ 4 - m). This closes the gap that the closed form was checked against the diagram only numerically. Comparison pending: that net15j is a faithful transcription of Fig. 23 (orientation conventions, the vertex-order reversal and a = e^{-iπ/(2r)} against the A of cky-1997) was not compared by a non-author; the figure was not read by the author of this entry."
+  since: unreleased
