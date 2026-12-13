@@ -1192,6 +1192,10 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  coquereaux-2007:
+    cite: "R. Coquereaux, Racah-Wigner quantum 6j symbols, Ocneanu cells for A_N diagrams and quantum groupoids, arXiv:hep-th/0511293"
+    title: "Racah - Wigner quantum 6j Symbols, Ocneanu Cells for A_N diagrams and quantum groupoids"
+    arxiv: hep-th/0511293
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
