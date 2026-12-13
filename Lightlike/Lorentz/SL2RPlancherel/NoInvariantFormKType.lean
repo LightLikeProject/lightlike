@@ -40,6 +40,7 @@ lemma ofReal_add_I_ne (x : ℝ) : (x : ℂ) + I ≠ 0 := by
 /-- The phase `q(x) = (x - i)/(x + i)`, of modulus one. -/
 def qPh (x : ℝ) : ℂ := ((x : ℂ) - I) / ((x : ℂ) + I)
 
+/-- `q(x) ≠ 0`. -/
 lemma qPh_ne_zero (x : ℝ) : qPh x ≠ 0 :=
   div_ne_zero (ofReal_sub_I_ne x) (ofReal_add_I_ne x)
 
@@ -47,6 +48,7 @@ lemma qPh_ne_zero (x : ℝ) : qPh x ≠ 0 :=
 lemma sub_I_mul_add_I (x : ℝ) : ((x : ℂ) - I) * ((x : ℂ) + I) = 1 + (x : ℂ) ^ 2 := by
   linear_combination -Complex.I_sq
 
+/-- `1 + x² ≠ 0` in `ℂ` for real `x`. -/
 lemma one_add_sq_ne_zero (x : ℝ) : (1 + (x : ℂ) ^ 2) ≠ 0 := by
   rw [← sub_I_mul_add_I]
   exact mul_ne_zero (ofReal_sub_I_ne x) (ofReal_add_I_ne x)
@@ -85,12 +87,15 @@ lemma hasDerivAt_qPh (x : ℝ) :
 /-- **The `K`-type vectors** `w_k = (1+x²)^{-(τ+1)/2} q^k` of the model `|cx+d|^{-τ-1}`. -/
 def wK (τ : ℝ) (k : ℤ) (x : ℝ) : ℂ := sphericalVec τ x * qPh x ^ k
 
+/-- `w_0` is the `K`-fixed vector `(1 + x²)^{-(τ+1)/2}`. -/
 lemma wK_zero (τ : ℝ) : wK τ 0 = sphericalVec τ := by
   funext x; rw [wK, zpow_zero, mul_one]
 
+/-- `w_{k-1} = w_k q⁻¹`. -/
 lemma wK_sub_one (τ : ℝ) (k : ℤ) (x : ℝ) : wK τ (k - 1) x = wK τ k x * (qPh x)⁻¹ := by
   rw [wK, wK, zpow_sub_one₀ (qPh_ne_zero x), mul_assoc]
 
+/-- `w_{k+1} = w_k q`. -/
 lemma wK_add_one (τ : ℝ) (k : ℤ) (x : ℝ) : wK τ (k + 1) x = wK τ k x * qPh x := by
   rw [wK, wK, zpow_add_one₀ (qPh_ne_zero x), mul_assoc]
 
@@ -131,6 +136,7 @@ lemma hasDerivAt_wK (τ : ℝ) (k : ℤ) (x : ℝ) :
   push_cast
   field_simp
 
+/-- The derivative of `w_k` (`hasDerivAt_wK`). -/
 lemma deriv_wK (τ : ℝ) (k : ℤ) (x : ℝ) :
     deriv (wK τ k) x = wK τ k x * ((-(τ + 1) * x + 2 * I * k) / (1 + (x : ℂ) ^ 2)) :=
   (hasDerivAt_wK τ k x).deriv
@@ -204,6 +210,7 @@ lemma opH_wK (τ : ℝ) (k : ℤ) :
 /-- **The `K`-finite vectors**: the span of the `w_k` in the smooth functions. -/
 def kFin (τ : ℝ) : Submodule ℂ smoothFns := Submodule.span ℂ (Set.range (wKS τ))
 
+/-- Each `w_k` is a `K`-finite vector. -/
 lemma wKS_mem (τ : ℝ) (k : ℤ) : wKS τ k ∈ kFin τ := Submodule.subset_span ⟨k, rfl⟩
 
 /-- A linear map of the smooth functions that sends every `w_k` into the span preserves it. -/
@@ -240,8 +247,10 @@ def kH (τ : ℝ) : kFin τ →ₗ[ℂ] kFin τ :=
 /-- `w_k` as a `K`-finite vector. -/
 def wKF (τ : ℝ) (k : ℤ) : kFin τ := ⟨wKS τ k, wKS_mem τ k⟩
 
+/-- The function underlying `wKF τ k` is `w_k`. -/
 lemma coe_wKF (τ : ℝ) (k : ℤ) : ((wKF τ k : smoothFns) : ℝ → ℂ) = wK τ k := rfl
 
+/-- `w_k ≠ 0`. -/
 lemma wKF_ne_zero (τ : ℝ) (k : ℤ) : wKF τ k ≠ 0 := by
   intro h
   have := congrFun (congrArg (fun f : kFin τ => ((f : smoothFns) : ℝ → ℂ)) h) 0
