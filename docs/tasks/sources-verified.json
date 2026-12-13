@@ -29,6 +29,21 @@
   "citations": 162,
   "citations_via": "Semantic Scholar"
  },
+ "abmp-2010": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Asymptotics of LQG fusion coefficients",
+  "locations": {
+   "eq. (7)": {
+    "verified": true,
+    "snippet": "(7) where qiiL iR is given by the following 9j-symbol + j2 j1 − (1+γ)j2 |1−γ|j1 −  |1−γ| |1−γ|  2 2  2 j1  iL 2 j2  qiiL iR (j1 , j2 ) = |1−γ|j2 2 (1+γ)j1 2 = 1+γ 2 j1 iR 1+γ 2 j2 . (8)   j1 i j2   i + + iL iR",
+    "why": null
+   }
+  },
+  "citations": 17,
+  "citations_via": "Semantic Scholar"
+ },
  "adamo-2018": {
   "checked": "2026-11-19",
   "exists": true,
@@ -1469,9 +1484,9 @@
   "citations_via": "Semantic Scholar"
  },
  "carroll-1997": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Lecture Notes on General Relativity",
   "locations": {
    "Chapter 3": {
@@ -1683,9 +1698,24 @@
     "verified": true,
     "snippet": "(7.155) 2GM(GM + G2 M 2 − a2 ) The quantity κ is known as the surface gravity of the black hole. It was equations like (7.154) that first started people thinking about the relationship between black holes and thermodynam",
     "why": null
+   },
+   "eq. (3.105)": {
+    "verified": true,
+    "snippet": "(3.105) a2 Therefore the Ricci scalar, which for a two-dimensional manifold completely characterizes the curvature, is a constant over this two-sphere. This is a reflection of the fact that the manifold is “maximally sym",
+    "why": null
+   },
+   "eq. (3.64)": {
+    "verified": true,
+    "snippet": "(3.64) (Of course, if (3.63) is taken as a definition of the Riemann tensor, there is a convention that needs to be chosen for the ordering of the indices. There is no agreement at all on what this convention should be,",
+    "why": null
+   },
+   "§3": {
+    "verified": true,
+    "snippet": "3 CURVATURE 77 and thinking of the Riemann tensor as a map from three vector fields to a fourth one, we have R(X,",
+    "why": null
    }
   },
-  "citations": 433,
+  "citations": 439,
   "citations_via": "Semantic Scholar"
  },
  "carrozza-oriti-rivasseau-2014": {
@@ -2198,6 +2228,21 @@
   "citations": 1102,
   "citations_via": "Semantic Scholar"
  },
+ "ding-rovelli-2010": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Physical boundary Hilbert space and volume operator in the Lorentzian new spin-foam theory",
+  "locations": {
+   "eq. (24)": {
+    "verified": true,
+    "snippet": "(24) for the representations and f(jl ) : InvSU (2) (⊗4a=1 Hja ) −→ InvSL(2,C) (⊗4a=1 H(ja ,γ(ja +1)) ), Z \u0010Y 4 \u0011 ′ ′ im1 m2 m3 m4 7−→ dg D(ja ,γ(ja +1)) (g)(ja ,ma ) (ja ,ma ) im1 m2 m3 m4 , (25) a=1 SL(2,C) ′ ′ for int",
+    "why": null
+   }
+  },
+  "citations": 55,
+  "citations_via": "Semantic Scholar"
+ },
  "disertori-gurau-magnen-rivasseau-2007": {
   "checked": "2026-11-08",
   "exists": true,
@@ -2666,6 +2711,21 @@
   "citations": 625,
   "citations_via": "Semantic Scholar"
  },
+ "etingof-2011": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Introduction to representation theory",
+  "locations": {
+   "Theorem 2.26": {
+    "verified": true,
+    "snippet": "Theorem 2.26. (i) Let V be an irreducible finite dimensional representation of A and W an irreducible finite dimensional representation of B. Then V ⊗ W is an irreducible representation of A ⊗ B. (ii) Any irreducible fin",
+    "why": null
+   }
+  },
+  "citations": 60,
+  "citations_via": "OpenAlex"
+ },
  "even-zohar-lakrec-tessler-2025": {
   "checked": "2026-11-08",
   "exists": true,
@@ -3005,7 +3065,7 @@
   "citations_via": "OpenAlex"
  },
  "gourgoulhon-2007": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "3+1 Formalism and Bases of Numerical Relativity",
@@ -3020,6 +3080,16 @@
     "snippet": "(2.101) This is the Codazzi relation, also called Codazzi-Mainardi relation in the mathematical litterature [52]. Remark : Thanks to the symmetries of the Riemann tensor (cf. Sec. 2.2.3), changing the index contracted wi",
     "why": null
    },
+   "eq. (2.30)": {
+    "verified": true,
+    "snippet": "(2.30) with the sign + for a timelike hypersurface and the sign − for a spacelike one. The vector n is by construction a unit vector: n · n = −1 if Σ is spacelike, (2.31) n·n=1 if Σ is timelike. (2.32) n is one of the tw",
+    "why": null
+   },
+   "eq. (2.31)": {
+    "verified": true,
+    "snippet": "(2.31) n·n=1 if Σ is timelike. (2.32) n is one of the two unit vectors normal to Σ, the other one being n′ = −n. In the case where ~ · ∇t Σ is a null hypersurface, such a construction is not possible since ∇t ~ = 0. Ther",
+    "why": null
+   },
    "eq. (2.92)": {
     "verified": true,
     "snippet": "(2.92) This is the Gauss relation. If we contract the Gauss relation on the indices γ and α and use γ µα γ αρ = γ µρ = δµρ + nµnρ , we obtain an expression that lets appear the Ricci tensors 4R and R associated with g an",
@@ -3029,9 +3099,14 @@
     "verified": true,
     "snippet": "(B.8) A vector field which obeys Eq. (B.8) is called a conformal Killing vector. It is the generator of some conformal isometry of (Σ, γ̃). A conformal isometry is a diffeomorphism Φ : Σ → Σ for which there exists some s",
     "why": null
+   },
+   "§2.3.2": {
+    "verified": true,
+    "snippet": "2.3.2 Normal vector Given a scalar field t on M such that the hypersurface Σ is defined as a level surface of t [cf. Eq. (2.21)], the gradient 1-form dt is normal to Σ, in the sense that for every vector v tangent",
+    "why": null
    }
   },
-  "citations": 404,
+  "citations": 408,
   "citations_via": "Semantic Scholar"
  },
  "grosse-wulkenhaar-2005": {
@@ -3936,19 +4011,39 @@
   "citations_via": "OpenAlex"
  },
  "kontou-sanders-2020": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Energy conditions in general relativity and quantum field theory",
   "locations": {
+   "eq. (106)": {
+    "verified": true,
+    "snippet": "(106) dτ 3 so θ−1 ≥ (θ−1 |Σ + τ/3) where θ|Σ is the initial expansion on Σ. For negative initial expansion, θ diverges after finite time no larger than 3/|θ|Σ |. Now we need the well-known property of timelike geodesics",
+    "why": null
+   },
+   "eq. (35)": {
+    "verified": true,
+    "snippet": "(35) 2 When V ≥ 0 the DEC holds, but the SEC can be violated when V . 0. When V ≤ 0, on the other hand, the SEC holds, but the WEC can be violated when V . 0. Let us next examine the Proca and Maxwell fields. The stress",
+    "why": null
+   },
+   "eq. (36)": {
+    "verified": true,
+    "snippet": "(36) 4 µ=0 ν=0 2 µ=0 where we used the antisymmetry of Fab . The energy density of the Proca and Maxwell fields also takes a sum of squares form, just like the minimally coupled scalar field. Thus the WEC holds and hence",
+    "why": null
+   },
+   "§2.1": {
+    "verified": true,
+    "snippet": "2.1 Overview of pointwise energy conditions The first energy conditions that appeared in the literature are of a pointwise nature: they restrict some contraction of the stress tensor at every spacetime point. The fou",
+    "why": null
+   },
    "§2.3": {
     "verified": true,
     "snippet": "2.3 Examples and counter-examples of pointwise energy conditions Here we discuss matter models that obey or violate the main pointwise energy conditions introduced in Section 2.1. A summary of examples and counter-exa",
     "why": null
    }
   },
-  "citations": 247,
-  "citations_via": "Semantic Scholar"
+  "citations": 340,
+  "citations_via": "OpenAlex"
  },
  "krajewski-1998": {
   "checked": "2026-11-19",
@@ -4206,9 +4301,9 @@
   "citations_via": "Semantic Scholar"
  },
  "livine-speziale-2007": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "A new spinfoam vertex for quantum gravity",
   "locations": {
    "Abstract": {
@@ -4226,9 +4321,19 @@
     "snippet": "(15) Consequently, the relative weight of these states will depend on the configuration of the n̂i . As we show below, the norm is exponentially smaller when the closure condition (11) is not satisfied. To give a simple",
     "why": null
    },
+   "eq. (20)": {
+    "verified": true,
+    "snippet": "(20) 2 2 where we parametrized SU(2) group elements as h(γ, û) = cos γ 1 + i sin γ û · ~σ , γ ∈ [0, π], û ∈ S 2 . (21) It is convenient to introduce the vector p~ = sin γ û. In these variables, the Haar measure split",
+    "why": null
+   },
    "eq. (3)": {
     "verified": true,
     "snippet": "(3) i=1 This formula can be used in the edge integrations instead of (1). The combinatorics is the same as before. In particular, notice that (3) assigns to a triangle t a normal n̂t (τ ) for each tetrahedron sharing t.",
+    "why": null
+   },
+   "eq. (44)": {
+    "verified": true,
+    "snippet": "(44) m=−j where s (2j)! ζ j−m θ am (n̂) = , ζ = tan e−iφ . (j − m)!(j + m)! (1 + |ζ|2)j 2 These states are normalized but not orthogonal, the scalar product between two of them being \u0012 \u0013j \u0012 \u0013 1 + n̂1 · n̂2 ijA(z,n̂1 ,n̂2",
     "why": null
    },
    "eq. (8)": {
@@ -4242,8 +4347,8 @@
     "why": null
    }
   },
-  "citations": 430,
-  "citations_via": "OpenAlex"
+  "citations": 393,
+  "citations_via": "Semantic Scholar"
  },
  "loll-2019": {
   "checked": "2026-11-08",
@@ -4454,6 +4559,76 @@
   },
   "citations": 2096,
   "citations_via": "OpenAlex"
+ },
+ "minguzzi-sanchez-2008": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The causal hierarchy of spacetimes",
+  "locations": {
+   "Definition 3.74": {
+    "verified": true,
+    "snippet": "Definition 3.74. A Cauchy hypersurface of a spacetime (M, g) is, alternatively: (i) A subset S ⊂ M which is intersected exactly once by any inextendible time- like curve. (ii) An achronal subset S, with D(S) = M . (iii)",
+    "why": null
+   },
+   "Proposition 2.10": {
+    "verified": true,
+    "snippet": "Proposition 2.10. Let (M, g) be a spacetime, expp the exponential map at p ∈ M , and U a convex neighborhood. Regarding U as a spacetime, given p 6= q, p, q ∈ U : 1. q ∈ I + (p, U ) (resp. q ∈ J + (p, U ) ; q ∈ E + (p, U",
+    "why": null
+   },
+   "Proposition 2.16": {
+    "verified": true,
+    "snippet": "Proposition 2.16. The set I + is open in M × M . In what follows we claim that p ≪ r and r ≤ q (or the other way round) implies p ≪ q (see Proposition 2.31 for a more accurate result). In general, J + (p) ⊂ I¯+ (p) but t",
+    "why": null
+   },
+   "Proposition 2.3": {
+    "verified": true,
+    "snippet": "Proposition 2.3. A Lorentzian manifold is time-orientable if and only if it admits a globally defined timelike vector field X (which can be chosen complete3 ). Recall that this vector field X can be defined to be future-",
+    "why": null
+   },
+   "Proposition 2.31": {
+    "verified": true,
+    "snippet": "Proposition 2.31. Two events p, q are horismotically related if and only if they can be joined by a maximizing lightlike geodesic. Thus: (i) If p ≪ r and r ≤ q then p ≪ q (analogously, if p ≤ r and r ≪ q then p ≪ q). (ii",
+    "why": null
+   },
+   "Proposition 3.57": {
+    "verified": true,
+    "snippet": "Proposition 3.57. Stable causality implies strong causality. Proof. Let t be a time function and let us see that condition (ii) in Lemma 3.21 holds at any p ∈ M . Let U ∋ p a neighborhood and assume, without loss of gene",
+    "why": null
+   },
+   "Proposition 3.61": {
+    "verified": true,
+    "snippet": "Proposition 3.61. Any causally continuous spacetime is stably causal. Remark 3.62. (1) The converse does not hold, as the example in Fig. 8 shows. (2) Until stable causality, all the levels in the hierarchy of causality,",
+    "why": null
+   },
+   "Proposition 3.71": {
+    "verified": true,
+    "snippet": "Proposition 3.71. Condition (b) implies both, J + (p) and J − (p) are closed for all p ∈ M . Proof. Assume that J + (p) is not closed and choose r ∈ J¯+ (p)\\J + (p) and q ∈ I + (r). Take a sequence {rn } → r with rn ∈ I",
+    "why": null
+   },
+   "Proposition 3.87": {
+    "verified": true,
+    "snippet": "Proposition 3.87. Any standard static spacetime (M, g) is causally continuous, and the following properties are equivalent: (i) (M, g) is globally hyperbolic. 52 E. Minguzzi and M. Sánchez (ii) The conformal metric gS∗",
+    "why": null
+   },
+   "Section 3": {
+    "verified": true,
+    "snippet": "3. The causal hierarchy As explained in the Introduction, the aim of this section is to construct the causal ladder, a hierarchy of spacetimes according to strictly increasing requirements on its conformal structure.",
+    "why": null
+   },
+   "§2.3": {
+    "verified": true,
+    "snippet": "2.3. Causal relations. Local properties. Given a spacetime (M, g) the event p is chronologically (resp. strictly causally; causally; horismotically) related to the event q, denoted p ≪ q (resp. p < q; p ≤ q; p → q) if",
+    "why": null
+   },
+   "§3.6.3": {
+    "verified": true,
+    "snippet": "3.6.3. Limits of causal curves. In the remaining of this subsection we will consider continuous causal curves5 , according to Definition 3.15. Definition 3.31. Let {γk }k be a sequence of causal curves in a spacetime (M",
+    "why": null
+   }
+  },
+  "citations": 295,
+  "citations_via": "Semantic Scholar"
  },
  "moise-1977": {
   "checked": "2026-11-15",
@@ -4779,11 +4954,31 @@
   "citations_via": "OpenAlex"
  },
  "perez-2013": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "The Spin Foam Approach to Quantum Gravity",
   "locations": {
+   "eq. (127)": {
+    "verified": true,
+    "snippet": "(127) in expectation values, namely hj, nef |Dfi |j, nef i = = hj, nef |(1 − γ)Jf+i + (1 + γ)Jf−i |j, nef i = 0. (174) Thus the coherent states participating in the above representation of the EPRL amplitudes solve the l",
+    "why": null
+   },
+   "eq. (129)": {
+    "verified": true,
+    "snippet": "(129) j(j + 1) There are two cases: 1. Case γ < 1: Following [136], in this case one restricts the Spin(4) representations to j j ± = (1 ± γ) , (130) 2 which amounts to choosing the maximum weight component j = j + + j −",
+    "why": null
+   },
+   "eq. (130)": {
+    "verified": true,
+    "snippet": "(130) 2 which amounts to choosing the maximum weight component j = j + + j − in the expansion (183). Simple algebra shows that condition (189) is met. There are indeed other solutions [134] of the Gupta–Bleuler criterion",
+    "why": null
+   },
+   "eq. (172)": {
+    "verified": true,
+    "snippet": "(172) where we used in the last line the fact that for γ < 1 the representations j of the subgroup SU (2) ∈ Spin(4) are maximum weight, i.e., j = j + + j − . Doing this at each edge we get X Y E Zeprl (∆) = dj − dj + f f",
+    "why": null
+   },
    "§2.3.8": {
     "verified": true,
     "snippet": "2.3.8 The Engle–Pereira–Rovelli–Livine (EPRL) A modiﬁcation of the Barrett–Crane model was recently introduced in [162, 163] and extended for arbitrary Immirzi parameter in [158]. The basic idea was to relax the impo",
@@ -4793,10 +4988,15 @@
     "verified": true,
     "snippet": "6.1.3 SU (2) BF theory: The Oouguri model In four dimensions the structure is essentially the same. Now edges are shared by four repre- sentations. In the case of G = SU (2) the vector space Inv[j1 ⊗ j2 ⊗ j3 ⊗ j4 ] h",
     "why": null
+   },
+   "§7.1": {
+    "verified": true,
+    "snippet": "7.1 Representation theory of Spin(4) and the canonical basis In order to introduce the deﬁnition of the EPRL model we need to brieﬂy review the representation theory of Spin(4). The group Spin(4) = SU (2) × SU (2) wi",
+    "why": null
    }
   },
-  "citations": 755,
-  "citations_via": "OpenAlex"
+  "citations": 665,
+  "citations_via": "Semantic Scholar"
  },
  "perko-2001": {
   "checked": "2026-12-02",
