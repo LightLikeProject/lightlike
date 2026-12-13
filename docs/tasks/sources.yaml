@@ -1192,6 +1192,14 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  banica-2022:
+    cite: "T. Banica, Principles of operator algebras (2022), arXiv:2208.03600"
+    title: "Principles of operator algebras"
+    arxiv: "2208.03600"
+  landsman-2026:
+    cite: "K. Landsman, The Okinawa lectures on entropy (2026), arXiv:2608.14523"
+    title: "The Okinawa Lectures on Entropy"
+    arxiv: "2608.14523"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
