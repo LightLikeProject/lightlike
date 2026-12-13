@@ -18,8 +18,9 @@ of `FormalLegendre.lean`, `ε` the coupling with `ε² = 0`: evaluated at a real
 (`coeff_quarticW_eq_zero`). So `quarticW` is `log Z` of the quartic integral to first order in the coupling, normalised
 by the free Gaussian, and `legendre_quartic` computes the Legendre transform of this `W`.
 
-The first-order expansion of `Z(g, J)` itself (differentiation in `g` under the integral) is not stated here: the
-relation is through the moments `Z₀`, `Z₁`, i.e. the formal expansion of `exp(−g x⁴/4!)` to first order.
+The expansion of `Z(g, J)` itself is `quarticZ_first_order`: for `g ≥ 0`,
+`|Z(g, J) − e^{J²/2} (1 − g (J⁴ + 6J² + 3)/24)| ≤ g² ∫ (x⁴/4!)² e^{Jx} dN(0, 1)`, from `0 ≤ e^{−a} − 1 + a ≤ a²` for
+`a ≥ 0`. The integral diverges for `g < 0`, so the expansion is one-sided.
 -/
 
 open MeasureTheory ProbabilityTheory PowerSeries Real
@@ -151,5 +152,69 @@ theorem quarticW_snd_eval (J : ℝ) :
   field_simp
   push_cast
   ring
+
+/-! ### The quartic integral to first order in the coupling -/
+
+/-- `0 ≤ e^{-a} − 1 + a ≤ a²` for `a ≥ 0`. -/
+lemma abs_exp_neg_sub_one_add_le {a : ℝ} (ha : 0 ≤ a) : |rexp (-a) - 1 + a| ≤ a ^ 2 := by
+  rcases le_or_gt a 1 with h1 | h1
+  · have := Real.abs_exp_sub_one_sub_id_le (x := -a) (by rw [abs_neg, abs_of_nonneg ha]; exact h1)
+    simpa [sub_neg_eq_add, neg_sq] using this
+  · have h0 : 0 ≤ rexp (-a) - 1 + a := by linarith [Real.add_one_le_exp (-a)]
+    rw [abs_of_nonneg h0]
+    have : rexp (-a) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+    nlinarith
+
+/-- Integrability of `xⁿ e^{Jx}` under `N(0, 1)`. -/
+lemma integrable_pow_mul_exp_gaussian (n : ℕ) (J : ℝ) :
+    Integrable (fun x => x ^ n * rexp (J * x)) (gaussianReal 0 1) := by
+  simpa using integrable_pow_mul_exp_of_mem_interior_integrableExpSet (X := id) (μ := gaussianReal 0 1)
+    (v := J) (by simp) n
+
+/-- **The quartic partition function to first order in the coupling**: for `g ≥ 0`,
+`|∫ e^{Jx − g x⁴/4!} dN(0, 1) − e^{J²/2} (1 − g (J⁴ + 6J² + 3)/24)| ≤ g² ∫ (x⁴/4!)² e^{Jx} dN(0, 1)`.
+So `Z(g, J) = e^{W₀(J)} (1 + g W₁(J)) + O(g²)` as `g → 0⁺`, with `W₀ = J²/2` and `W₁ = −(J⁴ + 6J² + 3)/24` the real and
+`ε`-parts of `quarticW` (`quarticW_fst_eval`, `quarticW_snd_eval`); `Z(g, J)` diverges for `g < 0`. -/
+theorem quarticZ_first_order {g : ℝ} (hg : 0 ≤ g) (J : ℝ) :
+    |∫ x, rexp (J * x - g * (x ^ 4 / 24)) ∂(gaussianReal 0 1) -
+        rexp (J ^ 2 / 2) * (1 - g * ((J ^ 4 + 6 * J ^ 2 + 3) / 24))| ≤
+      g ^ 2 * ∫ x, x ^ 8 / 576 * rexp (J * x) ∂(gaussianReal 0 1) := by
+  have i0 := integrable_pow_mul_exp_gaussian 0 J
+  have i4 := integrable_pow_mul_exp_gaussian 4 J
+  have i8 := integrable_pow_mul_exp_gaussian 8 J
+  simp only [pow_zero, one_mul] at i0
+  have iZ : Integrable (fun x => rexp (J * x - g * (x ^ 4 / 24))) (gaussianReal 0 1) := by
+    refine i0.mono' (by fun_prop) (Filter.Eventually.of_forall fun x => ?_)
+    rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    exact Real.exp_le_exp.2 (by nlinarith [pow_nonneg (sq_nonneg x) 2, sq_nonneg (x ^ 2)])
+  have hlin : rexp (J ^ 2 / 2) * (1 - g * ((J ^ 4 + 6 * J ^ 2 + 3) / 24)) =
+      ∫ x, (rexp (J * x) - g * (x ^ 4 / 24 * rexp (J * x))) ∂(gaussianReal 0 1) := by
+    rw [integral_sub i0 ((i4.div_const 24).const_mul g |>.congr (Filter.Eventually.of_forall fun x => by
+      simp only; ring)), integral_const_mul, integral_exp_mul_gaussian]
+    have h4 : ∫ x, x ^ 4 / 24 * rexp (J * x) ∂(gaussianReal 0 1) =
+        (J ^ 4 + 6 * J ^ 2 + 3) * rexp (J ^ 2 / 2) / 24 := by
+      simp_rw [div_mul_eq_mul_div]
+      rw [integral_div, integral_pow_four_mul_exp_gaussian]
+    rw [h4]
+    ring
+  have iL : Integrable (fun x => rexp (J * x) - g * (x ^ 4 / 24 * rexp (J * x))) (gaussianReal 0 1) := by
+    refine i0.sub ?_
+    exact ((i4.div_const 24).const_mul g).congr (Filter.Eventually.of_forall fun x => by simp only; ring)
+  rw [hlin, ← integral_sub iZ iL, ← integral_const_mul]
+  refine (abs_integral_le_integral_abs).trans (integral_mono_of_nonneg
+    (Filter.Eventually.of_forall fun x => abs_nonneg _) ((i8.div_const 576).const_mul (g ^ 2) |>.congr
+      (Filter.Eventually.of_forall fun x => by simp only; ring)) (Filter.Eventually.of_forall fun x => ?_))
+  have ha : 0 ≤ g * (x ^ 4 / 24) := mul_nonneg hg (by positivity)
+  have key := abs_exp_neg_sub_one_add_le ha
+  have e : rexp (J * x - g * (x ^ 4 / 24)) - (rexp (J * x) - g * (x ^ 4 / 24 * rexp (J * x))) =
+      rexp (J * x) * (rexp (-(g * (x ^ 4 / 24))) - 1 + g * (x ^ 4 / 24)) := by
+    rw [sub_eq_add_neg (J * x), Real.exp_add]
+    ring
+  simp only
+  rw [e, abs_mul, abs_of_pos (Real.exp_pos _)]
+  calc rexp (J * x) * |rexp (-(g * (x ^ 4 / 24))) - 1 + g * (x ^ 4 / 24)|
+      ≤ rexp (J * x) * (g * (x ^ 4 / 24)) ^ 2 := mul_le_mul_of_nonneg_left key (Real.exp_pos _).le
+    _ = g ^ 2 * (x ^ 8 / 576 * rexp (J * x)) := by ring
+
 
 end Lightlike.FieldTheory
