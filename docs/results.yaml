@@ -2386,7 +2386,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.dust_energyConditions, Lightlike.cosmo_energyConditions, Lightlike.scalar_negative_potential_violates_weak, Lightlike.fluid_weakEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.em_nullEC]
-  status: proven
+  status: partial
+  gap: "Kontou-Sanders eq. (35) and Curiel state the violations in any dimension; the Lean is four-dimensional and pointwise."
   tier: established
   source:
     refs:
@@ -4766,7 +4767,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditionsField.lean
   decls: [Lightlike.LorentzianMetric.scalarField_const_violates_weak, Lightlike.LorentzianMetric.emField_nullEC]
-  status: proven
+  status: partial
+  gap: "the sources state the energy-condition violation in dimension n, with the Proca mass term and all four conditions; the Lean has dimension four, the null condition only and a constant Klein-Gordon field."
   tier: established
   source:
     refs:
@@ -4903,7 +4905,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonNEC.lean
   decls: [Lightlike.scalar_nullEC, Lightlike.scalarField_nullECField, Lightlike.scalarField_const_nullEC_not_weakEC]
-  status: proven
+  status: partial
+  gap: "the sources state it in dimension n; all three declarations are four-dimensional."
   tier: established
   source:
     refs:
@@ -5882,7 +5885,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.fluid_nullEC_iff, Lightlike.fluid_strongEC_iff]
-  status: proven
+  status: partial
+  gap: "the sources treat dimension n and distinct principal pressures; the Lean has an isotropic perfect fluid in dimension four, pointwise on a vector space."
   tier: established
   source:
     refs:
