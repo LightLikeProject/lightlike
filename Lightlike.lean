@@ -766,6 +766,7 @@ import Lightlike.Lorentz.SL2C
 import Lightlike.Lorentz.SL2R
 import Lightlike.Lorentz.SL2RBergman
 import Lightlike.Lorentz.SL2RCasimir
+import Lightlike.Lorentz.SL2RGeneratorL2
 import Lightlike.Lorentz.SL2RDiscrete
 import Lightlike.Lorentz.SL2RIrreducible.Criterion
 import Lightlike.Lorentz.SL2RIrreducible.Discrete
