@@ -6744,7 +6744,8 @@
   area: PL
   file: Lightlike/PL/Complex.lean
   decls: [Lightlike.PL.SComplex.star_eq_join, Lightlike.PL.SComplex.link_cone_apex, Lightlike.PL.SComplex.link_link]
-  status: proven
+  status: partial
+  gap: "The identity lk(a, a ⋆ K) = K for the apex of a cone is stated in neither cited source; it is a case of the link of a join, Lk(K ⋆ L, s ⊔ t) = Lk(K, s) ⋆ Lk(L, t) (Cunningham, Zach and Friedl 2026, Proposition 2.29), which is not formalized."
   tier: established
   source:
     refs:
@@ -8917,7 +8918,8 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/Legendre/FormalLegendre.lean
   decls: [Lightlike.FieldTheory.legendre, Lightlike.FieldTheory.legendreSource, Lightlike.FieldTheory.legendreSource_spec, Lightlike.FieldTheory.legendreSource_unique, Lightlike.FieldTheory.derivative_legendre, Lightlike.FieldTheory.constantCoeff_legendre, Lightlike.FieldTheory.legendre_propagator]
-  status: proven
+  status: partial
+  gap: "Jackson, Kempf and Morales (2017), Theorem 1, define the algebraic Legendre transform for formal power series in several commuting indeterminates; here only one variable is treated."
   tier: established
   source:
     refs:
