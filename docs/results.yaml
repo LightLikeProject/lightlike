@@ -82,6 +82,7 @@
       - {ref: carroll-1997, location: "eq. (7.29)", check: "Schwarzschild metric"}
       - {ref: hawking-ellis-1973, location: "Chapter: Exact solutions|10.1017/CBO9780511524646.006"}
   review: kernel-checked
+  note: "Compared with Carroll (1997), eq. (7.29) (read): the Schwarzschild metric, a vacuum solution for every M > 0, here on the exterior chart r > 2M, 0 < θ < π. Hawking and Ellis (1973), chapter on exact solutions, is not compared (no open copy)."
   since: 0.1.0
 - id: LL-0006
   title: Unitary evolution solves the Schrödinger equation
@@ -6071,13 +6072,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.evolve_add, Lightlike.QM.inner_evolve]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "Theorem 5.1", check: "unitary"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "On a finite-dimensional complex inner product space, for a self-adjoint operator Hm, U(t) = exp(-i t Hm) (built as Mathlib's selfAdjoint.expUnitary of -t Hm, so U(t) is unitary by construction) satisfies U(s + t) = U(s) U(t) (evolve_add; with evolve_zero a one-parameter group) and ⟨U(t) φ, U(t) ψ⟩ = ⟨φ, ψ⟩ (inner_evolve: transition amplitudes are preserved; the norm case is norm_evolve in LL-0006). The Schrödinger equation is schrodinger (LL-0006). The source location is the chapter on quantum mechanics of Hall's book, chapter level only: no statement was compared at a section or equation number."
+  note: "Compared with Teschl (2009), Theorem 5.1 (i), p. 123 (read): for every self-adjoint A, exp(−itA) is a strongly continuous one-parameter unitary group, on any Hilbert space; this entry is the finite-dimensional case (partial). Hall (2013) is not compared. On a finite-dimensional complex inner product space, for a self-adjoint operator Hm, U(t) = exp(-i t Hm) (built as Mathlib's selfAdjoint.expUnitary of -t Hm, so U(t) is unitary by construction) satisfies U(s + t) = U(s) U(t) (evolve_add; with evolve_zero a one-parameter group) and ⟨U(t) φ, U(t) ψ⟩ = ⟨φ, ψ⟩ (inner_evolve: transition amplitudes are preserved; the norm case is norm_evolve in LL-0006). The Schrödinger equation is schrodinger (LL-0006). The source location is the chapter on quantum mechanics of Hall's book, chapter level only: no statement was compared at a section or equation number."
   since: unreleased
 
 - id: LL-0464
@@ -6085,13 +6088,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.sum_bornProb]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "eq. (4.1)", check: "probability"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "For a self-adjoint operator A on a finite-dimensional complex Hilbert space with eigenvalues μ and orthogonal projections P_μ onto the eigenspaces, the Born probability of the outcome μ in the state ψ is bornProb A ψ μ = ‖P_μ ψ‖², it is nonnegative, and for a unit vector ψ the probabilities sum to 1 (sum_bornProb; Parseval for the eigenspace decomposition, sum_bornProb_eq_norm_sq, from Mathlib's spectral theorem). They form a probability distribution bornPMF on the eigenvalues. The probability is defined with the eigenspace projection, so it does not depend on a choice of eigenvectors in a degenerate eigenspace. This is the Born rule as a definition plus a normalisation theorem: the statement that measurement outcomes occur with these probabilities is a postulate and is not proved. Source location chapter-level only (Hall 2013, chapter on a first approach to quantum mechanics)."
+  note: "Compared with Teschl (2009), Section 3.1 (the spectral measure μ_ψ(Ω) = ‖P(Ω)ψ‖² with μ_ψ(ℝ) = ‖ψ‖²) and eq. (4.1), p. 111 (read): the probability for a measurement to lie in Ω is ⟨ψ, χ_Ω(A)ψ⟩, and these sum to ‖ψ‖² = 1 for a unit state, on any Hilbert space; this entry is the finite-dimensional case with Ω the eigenvalues (partial). Hall (2013) is not compared. For a self-adjoint operator A on a finite-dimensional complex Hilbert space with eigenvalues μ and orthogonal projections P_μ onto the eigenspaces, the Born probability of the outcome μ in the state ψ is bornProb A ψ μ = ‖P_μ ψ‖², it is nonnegative, and for a unit vector ψ the probabilities sum to 1 (sum_bornProb; Parseval for the eigenspace decomposition, sum_bornProb_eq_norm_sq, from Mathlib's spectral theorem). They form a probability distribution bornPMF on the eigenvalues. The probability is defined with the eigenspace projection, so it does not depend on a choice of eigenvectors in a degenerate eigenspace. This is the Born rule as a definition plus a normalisation theorem: the statement that measurement outcomes occur with these probabilities is a postulate and is not proved. Source location chapter-level only (Hall 2013, chapter on a first approach to quantum mechanics)."
   since: unreleased
 
 - id: LL-0465
@@ -6099,13 +6104,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.expectation_eq_sum]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "eq. (4.2)", check: "spectral"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "For a self-adjoint operator A on a finite-dimensional complex Hilbert space and any vector ψ, ⟨ψ, A ψ⟩ = Σ_μ μ ‖P_μ ψ‖² over the eigenvalues μ of A, with P_μ the orthogonal projection onto the eigenspace (expectation_eq_sum), by the spectral theorem isometry H ≅ ⊕ E_μ. For a unit vector the weights are the Born probabilities of LL-0464. Source location chapter-level only (Hall 2013)."
+  note: "Compared with Teschl (2009), eqs. (3.50) and (4.2), pp. 97 and 112 (read): ⟨ψ, Aψ⟩ = ∫ λ dμ_ψ(λ), on any Hilbert space; this entry is the finite-dimensional case, where μ_ψ is the Born-weighted sum over the eigenvalues (partial). Hall (2013) is not compared. For a self-adjoint operator A on a finite-dimensional complex Hilbert space and any vector ψ, ⟨ψ, A ψ⟩ = Σ_μ μ ‖P_μ ψ‖² over the eigenvalues μ of A, with P_μ the orthogonal projection onto the eigenspace (expectation_eq_sum), by the spectral theorem isometry H ≅ ⊕ E_μ. For a unit vector the weights are the Born probabilities of LL-0464. Source location chapter-level only (Hall 2013)."
   since: unreleased
 
 - id: LL-0466
@@ -6113,13 +6120,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.bornProb_evolve_of_commute]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "Theorem 8.1", check: "conserved"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "If the self-adjoint operator A commutes with the self-adjoint Hamiltonian Hm, then for every real t, vector ψ and eigenvalue μ of A, bornProb A (U(t) ψ) μ = bornProb A ψ μ, where U(t) = exp(-i t Hm) (bornProb_evolve_of_commute). Proof: U(t) commutes with A, so it maps each eigenspace into itself, commutes with each eigenspace projection P_μ and preserves the norm. Source location chapter-level only (Hall 2013)."
+  note: "Compared with Teschl (2009), Theorem 8.1 (Noether) (read): if A commutes with H, then e^{−itH} commutes with A and the expectation ⟨ψ(t), Aψ(t)⟩ is conserved, on any Hilbert space; this entry proves the stronger conservation of every Born probability, in finite dimensions only (partial for the dimension). Hall (2013) is not compared. If the self-adjoint operator A commutes with the self-adjoint Hamiltonian Hm, then for every real t, vector ψ and eigenvalue μ of A, bornProb A (U(t) ψ) μ = bornProb A ψ μ, where U(t) = exp(-i t Hm) (bornProb_evolve_of_commute). Proof: U(t) commutes with A, so it maps each eigenspace into itself, commutes with each eigenspace projection P_μ and preserves the norm. Source location chapter-level only (Hall 2013)."
   since: unreleased
 - id: LL-0467
   title: The map from the ten squared edge lengths of a 4-simplex to the ten squared areas of its triangles is strictly differentiable at every point, with derivative the Jacobian matrix of the squared areas

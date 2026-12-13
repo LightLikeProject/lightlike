@@ -5150,7 +5150,7 @@
   "citations_via": "Semantic Scholar"
  },
  "teschl-2009": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "Open Library",
   "fetched_title": "Mathematical Methods in Quantum Mechanics With Applications to Schrödinger Operators",
@@ -5173,6 +5173,12 @@
     "why": null,
     "page": 142
    },
+   "Theorem 5.1": {
+    "verified": true,
+    "snippet": "Theorem 5.1. Let A be self-adjoint and let U (t) = exp(−itA). (i) U (t) is a strongly continuous one-parameter unitary group. 123",
+    "why": null,
+    "page": 123
+   },
    "Theorem 6.6, p. 136": {
     "verified": true,
     "snippet": "Theorem 6.6 (Spectral theorem for compact operators). Suppose the op- erator K is self-adjoint and compact. Then the spectrum of K consists of an at most countable number of eigenvalues which can only cluster at 0. Moreo",
@@ -5184,6 +5190,24 @@
     "snippet": "Theorem 6.7 (Canonical form of compact operators). Let K be compact. There exist orthonormal sets {φ̂j }, {φj } and positive numbers sj = sj (K) such that X X K= sj hφ",
     "why": null,
     "page": 137
+   },
+   "Theorem 8.1": {
+    "verified": true,
+    "snippet": "Theorem 8.1 (Noether). Suppose A is a self-adjoint operator which com- mutes with a self-adjoint operator H. Then D(A) is invariant under e−itH , that is, e−itH D(A) = D(A), and A is a conserved quantity, that is,",
+    "why": null,
+    "page": 174
+   },
+   "eq. (4.1)": {
+    "verified": true,
+    "snippet": "(4.1) 111",
+    "why": null,
+    "page": 111
+   },
+   "eq. (4.2)": {
+    "verified": true,
+    "snippet": "(4.2) Ω where hull(Ω) is the convex hull of Ω. The space Ran χ{λ0 } (A) is called the eigenspace corresponding to λ0 since we have Z Z hϕ",
+    "why": null,
+    "page": 112
    }
   },
   "citations": null,
