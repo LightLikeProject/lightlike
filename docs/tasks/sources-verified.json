@@ -4230,6 +4230,21 @@
   "citations": 2096,
   "citations_via": "OpenAlex"
  },
+ "minguzzi-2016": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The conformal transformation of the night sky",
+  "locations": {
+   "Section 2, p. 4": {
+    "verified": true,
+    "snippet": "2. A differential geometric argument Let (M, g) be a spacetime, namely a time oriented Lorentzian manifold, and let us place our considerations on just a tangent space V := Tx M, where x ∈ M is the event of observation",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
  "moise-1977": {
   "checked": "2026-11-15",
   "exists": true,
@@ -4984,6 +4999,21 @@
   },
   "citations": 231,
   "citations_via": "Semantic Scholar"
+ },
+ "sleight-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Lectures on Higher Spin Holography",
+  "locations": {
+   "Section 1.2": {
+    "verified": true,
+    "snippet": "1.2 The Conformal Boundary Towards the AdSd+1 boundary, the hyperboloid (1.2) asymptotes to a light cone in the flat ambient space (see fig. 1). While this limit does not yield a well-defined boundary metric (see (1.",
+    "why": null
+   }
+  },
+  "citations": 25,
+  "citations_via": "OpenAlex"
  },
  "sorkin-2019": {
   "checked": "2026-11-15",

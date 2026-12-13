@@ -1192,6 +1192,14 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  minguzzi-2016:
+    cite: "E. Minguzzi, The conformal transformation of the night sky (2016)"
+    title: "The conformal transformation of the night sky"
+    arxiv: "1606.07665"
+  sleight-2017:
+    cite: "C. Sleight, Lectures on higher spin holography, notes for the XII Modave School in Mathematical Physics (2017)"
+    title: "Lectures on Higher Spin Holography"
+    arxiv: "1701.08360"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
