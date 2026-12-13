@@ -5527,9 +5527,11 @@
   decls: [Lightlike.Lorentz.principalSeries_one, Lightlike.Lorentz.principalSeries_norm, Lightlike.Lorentz.principalSeries_inner]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for these three statements (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3, for the unitarity of the principal series in LL-0015, whose theorems are the bundled forms principalSeries_mem_unitary and principalSeries_mul). Here n is an integer and rho a real number; the representation is the one defined in PrincipalSeries.lean on L2 of the plane C. Proved for all n, rho, g and functions, with no hypotheses."
+  note: "Martin-Dussaud §7.2 states that the principal series (ρ, m) on L²(C) is unitary, in the sense of §2.8 (homomorphism, continuous action, scalar product preserved); these three statements are the unit and the preservation of norm and inner product, the homomorphism is LL-0015 and continuity LL-0420 (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3, for the unitarity of the principal series in LL-0015, whose theorems are the bundled forms principalSeries_mem_unitary and principalSeries_mul). Here n is an integer and rho a real number; the representation is the one defined in PrincipalSeries.lean on L2 of the plane C. Proved for all n, rho, g and functions, with no hypotheses."
   since: unreleased
 - id: LL-0420
   title: "The principal series of SL(2,ℂ) is strongly continuous: g ↦ π_{n,ρ}(g) f is continuous in g for every f ∈ L²(ℂ), and the action map (g, f) ↦ π_{n,ρ}(g) f is jointly continuous"
@@ -5538,9 +5540,11 @@
   decls: [Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location. The proof is the standard density argument: continuity on compactly supported continuous functions plus the uniform bound from unitarity (principalSeries_norm). Proved for all n, rho, with no hypotheses."
+  note: "Martin-Dussaud §2.8 includes the continuity of the action map in the definition of a representation and §7.3.1 states that the principal series is a unitary representation; this entry is the continuity part. The proof is the standard density argument: continuity on compactly supported continuous functions plus the uniform bound from unitarity (principalSeries_norm). Proved for all n, rho, with no hypotheses."
   since: unreleased
 - id: LL-0421
   title: "The principal series (n, ρ) restricted to SU(2): the spin-(|n|/2 + ℓ) vectors are carried equivariantly into L²(ℂ), and a linear map from a spin-m/2 space that intertwines SU(2) with the principal series is zero unless m = 2ℓ + |n| for some ℓ"
@@ -5549,9 +5553,11 @@
   decls: [Lightlike.Lorentz.principalSeries_suV, Lightlike.Lorentz.intertwiner_eq_zero]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3.4, for the decomposition itself in LL-0017). The statement intertwiner_eq_zero has the hypotheses that m is not of the form 2 l + |n| for any natural number l and that S is an SU(2) intertwiner of the spin-m/2 representation with the principal series (IsPSIntertwiner), both stated in the Lean theorem; it is a theorem about all such S, not conditional on an unproved proposition. With principalSeries_isHilbertSum and intertwiner_eq_smul (LL-0017) it gives that each spin occurs once."
+  note: "Martin-Dussaud §7.3.5, eq. (38), states the full SU(2) decomposition; this entry gives the embeddings and the vanishing of intertwiners for other spins, while spanning and multiplicity one are principalSeries_isHilbertSum and intertwiner_eq_smul (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3.4, for the decomposition itself in LL-0017). The statement intertwiner_eq_zero has the hypotheses that m is not of the form 2 l + |n| for any natural number l and that S is an SU(2) intertwiner of the spin-m/2 representation with the principal series (IsPSIntertwiner), both stated in the Lean theorem; it is a theorem about all such S, not conditional on an unproved proposition. With principalSeries_isHilbertSum and intertwiner_eq_smul (LL-0017) it gives that each spin occurs once."
   since: unreleased
 - id: LL-0422
   title: "The Haar measure of SL(2,ℂ) has infinite total volume: haar univ = ⊤"
@@ -5571,9 +5577,11 @@
   decls: [Lightlike.Lorentz.isHaarMeasure_haarC]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§2.7", check: "invariant"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for the chart density |d|^-2 (the library cites Knapp 1986, Chapter II, in LL-0014 for unimodularity). Proved by the explicit chart computation in HaarChart.lean; the Lean declaration is an instance (haarC.IsHaarMeasure). No hypotheses."
+  note: "Martin-Dussaud §2.7, eq. (59), gives the Haar measure in the chart a12 ≠ 0 with density |a12|^-2; the chart d ≠ 0 with density |d|^-2 used here is its image under left multiplication by [[0,1],[-1,0]], which the source does not state (the library cites Knapp 1986, Chapter II, in LL-0014 for unimodularity). Proved by the explicit chart computation in HaarChart.lean; the Lean declaration is an instance (haarC.IsHaarMeasure). No hypotheses."
   since: unreleased
 - id: LL-0424
   title: In a geometric triangulation of a region of 3-space every interior edge has deficit angle zero, and the Regge action is a pure boundary term
@@ -8574,7 +8582,9 @@
   decls: [Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.eprlAmplitude_eq_integral, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
   status: proven
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
   review: kernel-checked
   note: "The twist ε: e_m ↦ (-1)^m e_{J−m} on the legs b > a is moved onto the coefficients (eprlTwist), so the twisted amplitude is the untwisted vertex of another coefficient array, and the finiteness of LL-0046, which holds for every array, applies. The convention follows the module docstring of Lightlike/Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41)) and arXiv:0705.2388 were read and do not define ε, so the convention is not matched against a source. Finiteness does not depend on the convention."
   since: unreleased
