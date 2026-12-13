@@ -7057,11 +7057,14 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/NullDirection.lean
   decls: [Lightlike.nullDirFactor_pos, Lightlike.mulVec_nullVec_eq, Lightlike.sum_sq_nullDirMap]
-  status: proven
+  status: partial
+  gap: "four dimensions only: the source states the positive rescaling of null directions in any dimension"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: minguzzi-2016, location: "Section 2, p. 4", check: "conformal"}
   review: kernel-checked
-  note: "GE7 m1, first layer (the action of the Lorentz group on future null infinity); the milestone m1 stays open. Comparison pending (no source was read at a cited location): this is the standard action of the Lorentz group on the celestial sphere of null directions. For Λ with Λᵀ η Λ = η and Λ 0 0 > 0 the first row gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1 (lorentz_row_zero, from Λ η Λᵀ = η), and Cauchy-Schwarz gives |Σ_j Λ₀ⱼ nⱼ| < Λ₀₀, so the time component of Λ (1, n) is positive; the spatial part over K has unit length because Λ preserves the Minkowski square (minkSq_mulVec) and (1, n) is null. Non-vacuity: a boost along the first axis with cosh = 5/4, sinh = 3/4 is a Lorentz matrix and multiplies (1, e₁) by 2 and (1, -e₁) by 1/2 (nullDirFactor_boostX_pos, nullDirFactor_boostX_neg). Limits: no action on the retarded time, no conformal factor on the sphere and no relation to the compactified chart yet; the matrix is arbitrary with the stated hypotheses, not an element of a group type."
+  note: "GE7 m1, first layer (the action of the Lorentz group on future null infinity); the milestone m1 stays open. Compared with Minguzzi (2016), Section 2, p. 4 (read): for two observers u, u′ and a future null direction y normalised by g(y, u) = g(y′, u′) = −1 the paper states that there is some s > 0 with y′ = sy, in any dimension; with u′ = Λ⁻¹e₀ this is Λ (1, n) = K (1, n′) with K > 0 and |n′| = 1. Narrower than the source: four dimensions only. For Λ with Λᵀ η Λ = η and Λ 0 0 > 0 the first row gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1 (lorentz_row_zero, from Λ η Λᵀ = η), and Cauchy-Schwarz gives |Σ_j Λ₀ⱼ nⱼ| < Λ₀₀, so the time component of Λ (1, n) is positive; the spatial part over K has unit length because Λ preserves the Minkowski square (minkSq_mulVec) and (1, n) is null. Non-vacuity: a boost along the first axis with cosh = 5/4, sinh = 3/4 is a Lorentz matrix and multiplies (1, e₁) by 2 and (1, -e₁) by 1/2 (nullDirFactor_boostX_pos, nullDirFactor_boostX_neg). Limits: no action on the retarded time, no conformal factor on the sphere and no relation to the compactified chart yet; the matrix is arbitrary with the stated hypotheses, not an element of a group type."
   since: unreleased
 - id: LL-0542
   title: "The Poincaré transformations x ↦ Λ x + a (Λ orthochronous Lorentz) act on the points (u, n) of future null infinity, u a retarded time and n a unit vector, by (u, n) ↦ (u / K + a₀ - n' · a⃗, n') with Λ (1, n) = K (1, n'); the factor and the direction satisfy the cocycle rule, and acting by (Λ₂, a₂) and then by (Λ₁, a₁) is acting by (Λ₁ Λ₂, Λ₁ a₂ + a₁)"
@@ -7196,11 +7199,14 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/NullConeSummary.lean
   decls: [Lightlike.ads_isometry_conformal_boundary]
-  status: proven
+  status: partial
+  gap: "d = 3 only: the source states the conformal action of SO(d, 2) on the boundary for every d"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: sleight-2017, location: "Section 1.2", check: "light cone"}
   review: kernel-checked
-  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Comparison pending (no source was read at a cited location): the embedding of anti-de Sitter space as the quadric in R^{2,3} and of its conformal boundary as the projectivised null cone is Blau, Lecture Notes on General Relativity, Section 39.1 and 39.3.2, to be read before the comparison is claimed. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean."
+  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Compared with Sleight (2017), Section 1.2, eqs. (1.17)-(1.19), p. 5 (read): the boundary of AdS_{d+1} is the projective null cone P² = 0, P ∼ λP in R^{d,2}, and the SO(d, 2) isometry of AdS acts on it as a group of conformal symmetries, a rescaling of P rescaling the metric by an overall factor. Narrower than the source: d = 3 only. Blau, Lecture Notes on General Relativity, Sections 39.1 and 39.3.2, is not read. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean."
   since: unreleased
 - id: LL-0554
   title: The round 2-sphere of radius r has scalar curvature 2/r^2 at every point, for the intrinsic scalar curvature of every locally smooth Levi-Civita connection
