@@ -4874,7 +4874,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Raychaudhuri/HawkingFLRW.lean
   decls: [Lightlike.hawking_bound_flrw]
-  status: proven
+  status: partial
+  gap: "Kontou-Sanders eq. (106) bounds the proper time for every hypersurface-orthogonal timelike geodesic congruence (LL-0364 in the library); the Lean covers the comoving FLRW congruence only."
   tier: established
   source:
     refs:
