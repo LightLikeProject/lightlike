@@ -7243,9 +7243,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.ladUp_orth_ker]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-iii of the Plancherel formula on SL(2,R), part 2. The adjointness of the ladder operators with boundary terms (ladder_adjoint_boundary) on the intervals (R/(n+1), R], and the limit as the lower end tends to 0, where the boundary term is the hypothesis. This is the orthogonality of the ladder images to the (non-normalisable or discrete series) kernel elements; the converse, that nothing else is orthogonal, is layer 2c-iv. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-iii of the Plancherel formula on SL(2,R), part 2. The adjointness of the ladder operators with boundary terms (ladder_adjoint_boundary) on the intervals (R/(n+1), R], and the limit as the lower end tends to 0, where the boundary term is the hypothesis. This is the orthogonality of the ladder images to the (non-normalisable or discrete series) kernel elements; the converse, that nothing else is orthogonal, is layer 2c-iv. Standard; no source consulted."
   since: unreleased
 - id: LL-0561
   title: "Components of mixed parity vanish: for a continuous complex function f on SL(2,R), the (m,n)-th Fourier coefficient of (alpha, theta) to f(k_alpha a(xi) k_theta), the integral over the angles in (0,1]^2 (alpha = 2 pi x_0, theta = 2 pi x_1) of e^(-2 pi i (m x_0 + n x_1)) f(k_alpha a(xi) k_theta), is zero for every xi when m - n is odd"
@@ -7254,9 +7254,9 @@
   decls: [Lightlike.Lorentz.SL2R.kkCoeff_eq_zero_of_odd]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-iii of the Plancherel formula on SL(2,R), part 1. The element -1 = k_pi is central, so k_(alpha + pi) a(xi) k_(theta - pi) = k_alpha a(xi) k_theta, and the Fourier coefficient is multiplied by (-1)^(m-n) under the half-turn of both angles; the shift is justified by the periodicity of the integrand in each angle. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-iii of the Plancherel formula on SL(2,R), part 1. The element -1 = k_pi is central, so k_(alpha + pi) a(xi) k_(theta - pi) = k_alpha a(xi) k_theta, and the Fourier coefficient is multiplied by (-1)^(m-n) under the half-turn of both angles; the shift is justified by the periodicity of the integrand in each angle. Standard; no source consulted."
   since: unreleased
 - id: LL-0562
   title: "Completeness of the ladder images on (0, infinity): for real l, r, a function psi locally integrable on (0, infinity) whose integral against (F' - (l coth xi + r / sinh xi) F) sinh xi vanishes for every smooth F with compact support in (0, infinity) is almost everywhere a constant multiple of sinh(xi)^(-(l+1)) tanh(xi/2)^(-r), the kernel of the adjoint ladder"
@@ -7265,9 +7265,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.ae_eq_const_mul_ladKer_of_orth, Lightlike.Lorentz.SL2RPlancherel.integral_ladUp_mul_ladKer, Lightlike.Lorentz.SL2RPlancherel.ladDown_ladKer]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-iv of the Plancherel formula on SL(2,R). The integrating factor sinh(xi)^l tanh(xi/2)^r turns the raising operator into a derivative, and the lemma of du Bois-Reymond on an open interval (exists_ae_eq_const_of_weak_deriv_zero, a generalisation of the library's weak_const on (0, 1) to unbounded intervals and locally integrable functions) makes the weighted conjugate constant. With ladUp_orth_ker this identifies the orthocomplement of the ladder images with the multiples of the kernel function, nonzero only when the kernel is square integrable in sinh xi d xi. The test functions vanish near xi = 0: for chains of ladders this class is too small (-1/(1 + cosh xi) is square integrable and orthogonal to all ladUp 1 0 (ladUp 0 0 F) with F supported in (0, infinity)), so the completeness of the chains needs the radial functions that do not vanish at the identity. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-iv of the Plancherel formula on SL(2,R). The integrating factor sinh(xi)^l tanh(xi/2)^r turns the raising operator into a derivative, and the lemma of du Bois-Reymond on an open interval (exists_ae_eq_const_of_weak_deriv_zero, a generalisation of the library's weak_const on (0, 1) to unbounded intervals and locally integrable functions) makes the weighted conjugate constant. With ladUp_orth_ker this identifies the orthocomplement of the ladder images with the multiples of the kernel function, nonzero only when the kernel is square integrable in sinh xi d xi. The test functions vanish near xi = 0: for chains of ladders this class is too small (-1/(1 + cosh xi) is square integrable and orthogonal to all ladUp 1 0 (ladUp 0 0 F) with F supported in (0, infinity)), so the completeness of the chains needs the radial functions that do not vanish at the identity. Standard; no source consulted."
   since: unreleased
 - id: LL-0563
   title: "K-type Plancherel identity for every test function of a block: for natural l, r and every smooth H with compact support in (0, infinity) there is a smooth compactly supported radial generator G with H the (l, r) ladder image of G, and pi^2 times the integral over (0, infinity) of |H|^2 sinh(xi) equals 1/4 times the integral over (0, infinity) of rho tanh(pi rho) w_l(rho) w_r(rho) |G^(rho)|^2, with w_n(rho) the product over k < n of (k + 1/2)^2 + rho^2"
@@ -7287,9 +7287,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.blockL2, Lightlike.Lorentz.SL2RPlancherel.norm_blockL2, Lightlike.Lorentz.SL2RPlancherel.blockL2_apply]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). The norm identity on generators is norm_sq_ktype_lr (layer 1); the ladder images are dense in L2(0, infinity) because every test function is one (exists_hLR_eq), so LinearMap.extendOfIsometry applies, as for the spherical isometry sphericalL2 (blockTgt_zero_zero: the block (0, 0) is pi times the spherical transform). Surjectivity onto the weighted spectral side is not shown. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R). The norm identity on generators is norm_sq_ktype_lr (layer 1); the ladder images are dense in L2(0, infinity) because every test function is one (exists_hLR_eq), so LinearMap.extendOfIsometry applies, as for the spherical isometry sphericalL2 (blockTgt_zero_zero: the block (0, 0) is pi times the spherical transform). Surjectivity onto the weighted spectral side is not shown. Standard; no source consulted."
   since: unreleased
 - id: LL-0565
   title: "K-type Plancherel identity for the opposite-sign blocks of SL(2,R): for natural l, s and G smooth with compact support, the l-fold image h of the profile sinh^s(xi) G^(s)(cosh xi) under the raising operators of type (k, -s) satisfies pi^2 times the integral over (0, infinity) of |h|^2 sinh(xi) = 1/4 times the integral over (0, infinity) of rho tanh(pi rho) w_l(rho) w_s(rho) |G^(rho)|^2"
@@ -7298,9 +7298,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_ktype_opp]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Layer 2c-v of the Plancherel formula on SL(2,R). The ladder recursion of these blocks is u -> u' + s u/(v - 1) (hLRN_eq), singular at the identity v = 1, but the images extend continuously to xi = 0 (HcN_eq_hLRN, vanishing order of (d/dv)^l ((v-1)^s G^(s)) at v = 1), so the induction of the same-sign case (norm_sq_ktype_lr) goes through with the same weights. Unlike the same-sign blocks, these images do not exhaust the block: its orthocomplement is the discrete part. Standard; no source consulted."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. Layer 2c-v of the Plancherel formula on SL(2,R). The ladder recursion of these blocks is u -> u' + s u/(v - 1) (hLRN_eq), singular at the identity v = 1, but the images extend continuously to xi = 0 (HcN_eq_hLRN, vanishing order of (d/dv)^l ((v-1)^s G^(s)) at v = 1), so the induction of the same-sign case (norm_sq_ktype_lr) goes through with the same weights. Unlike the same-sign blocks, these images do not exhaust the block: its orthocomplement is the discrete part. Standard; no source consulted."
   since: unreleased
 - id: LL-0566
   title: "The ladder images of an opposite-sign block of SL(2,R): for natural l, s, a smooth function H with compact support in (0, infinity) is the image of a smooth compactly supported radial generator under the l-fold chain of raising operators of type (k, -s) if and only if H is orthogonal in L2((0, infinity), sinh xi d xi) to the min(l, s) functions (cosh xi - 1)^(i+s) / sinh^(l+s) xi, l - s <= i < l"
