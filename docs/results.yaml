@@ -9201,7 +9201,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms. The general form of Weinzierl (2.63), with the numerator power and U, is integral_oneLoop_general (Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean, its own entry)."
   since: unreleased
 - id: LL-0720
   title: "The master formula continued in the dimension: F(D) = π^{D/2} Γ(ν − D/2)/Γ(ν) · a^{D/2 − ν} is meromorphic on ℂ, equals the master integral at its integer dimensions, and its poles are exactly the points D = 2ν + 2j, j ∈ ℕ, all simple"

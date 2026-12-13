@@ -44,7 +44,8 @@ One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and 
 
 One-loop integrals in dimensional regularisation: the Euclidean master integral `∫ dᵈk (k² + 2k·q + M)^{-ν}` equals
 `π^{d/2} Γ(ν - d/2)/Γ(ν) · (M - |q|²)^{d/2 - ν}` in every integer dimension `0 < d < 2ν` (Schwinger's representation,
-Tonelli and the Gaussian integral) [45]; as a function of the dimension it continues to a meromorphic function on `ℂ`
+Tonelli and the Gaussian integral) [45], and with a numerator power `(k²)^b` and a coefficient `U` of `k²`,
+Weinzierl's (2.63), through the radial moments of the Gaussian in polar coordinates [49]; as a function of the dimension it continues to a meromorphic function on `ℂ`
 whose poles are exactly the points `2ν + 2j`, all simple [46]. The massive tadpole `π^{d/2} Γ(1 - d/2) m^{d-2}` has its
 poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of a hard cutoff by
 `π² m² (γ - 1 + log π)` [47]. The Feynman parametrisation is not covered yet. [TODO]
@@ -146,6 +147,8 @@ Legs and source vertices: graphs with l listed legs correspond bijectively to gr
     `Lightlike.FieldTheory.DimReg.analyticAt_tadpole`, `Lightlike.FieldTheory.DimReg.cutoffTadpole_eq`,
     `Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne`
 48. Lightlike/FieldTheory/ZeroDim/LegSource.lean - `FieldTheory.GraphAlg.legSourceEquiv`, `FieldTheory.GraphAlg.attach`, `FieldTheory.GraphAlg.detach`, `FieldTheory.GraphAlg.detach_attach`, `FieldTheory.GraphAlg.attach_detach`, `FieldTheory.GraphAlg.attach_relabel`
+49. Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean - `Lightlike.FieldTheory.DimReg.integral_gaussian_moment`,
+    `Lightlike.FieldTheory.DimReg.lintegral_oneLoop_general`, `Lightlike.FieldTheory.DimReg.integral_oneLoop_general`
 
 ## References
 
