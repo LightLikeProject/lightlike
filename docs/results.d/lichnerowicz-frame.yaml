@@ -3,7 +3,8 @@
   area: GR
   file: Lightlike/Dirac/LichnerowiczFrame.lean
   decls: [Lightlike.Dirac.lichnerowicz_frame_general]
-  status: proven
+  status: partial
+  gap: "operator form on a spin manifold (spinor bundle, Dirac operator on sections); the library has the local-frame identity on ℝⁿ"
   tier: established
   source:
     refs:
