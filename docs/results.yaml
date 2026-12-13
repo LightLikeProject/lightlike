@@ -1025,7 +1025,8 @@
   area: PL
   file: Lightlike/PL/PolygonJordan.lean
   decls: [Lightlike.PL.Polygon.polygon_jordan, Lightlike.PL.Polygon.frontier_class]
-  status: proven
+  status: partial
+  gap: "The title's clause 'with the inside of a triangle' is not among this entry's declarations: inside_eq_interior_hull proves it in Lightlike/PL/PolygonTriangle.lean, which the entry's file cannot import; the polygonal Jordan theorem itself matches Kupitz, Martini and Perles (2010), Theorem 1.2."
   tier: established
   main: true
   source:
@@ -1125,7 +1126,8 @@
   area: PL
   file: Lightlike/PL/PolygonBoundary.lean
   decls: [Lightlike.PL.Polygon.polygon_schoenflies, Lightlike.PL.Polygon.mem_bd_closure_iff, Lightlike.PL.Polygon.bd_space_eq_carrier, Lightlike.PL.Polygon.unique_triangle_of_ball]
-  status: proven
+  status: partial
+  gap: "Radchenko (2010), Proposition 1 (the PL Schoenflies theorem) gives a PL homeomorphism of a triangle onto the closed region extending any given PL homeomorphism of its boundary onto the polygon; here only a triangulation of the region that is a combinatorial ball with the polygon as boundary is proved."
   tier: established
   main: true
   source:
@@ -6784,7 +6786,8 @@
   area: PL
   file: Lightlike/PL/Links.lean
   decls: [Lightlike.PL.SComplex.IsPLSphere.isClosedCombManifold, Lightlike.PL.SComplex.IsClosedCombManifold.link_face]
-  status: proven
+  status: partial
+  gap: "Lickorish (1999), Lemma 3.2 (1), states that the link of an s-simplex of any stellar n-manifold is a stellar (n − s − 1)-ball or sphere; here only the closed case, where the link is a sphere, is in the entry (the general IsCombManifold.link_face has no catalogue entry)."
   tier: established
   source:
     refs:
