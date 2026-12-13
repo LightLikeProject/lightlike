@@ -14,6 +14,11 @@ square integrable on `ℂ × ℂ`, `Σᵢ ‖T bᵢ‖² = ∫∫ |K(z, w)|² d�
   of the squared kernel.
 * `plancherel_hilbertSchmidt`: the Plancherel formula of `SL(2,ℂ)` with the Hilbert–Schmidt square sums of
   `π_{n,ρ}(f)` in any Hilbert basis.
+* `inner_piOp_selfConv`, `plancherel_trace_operator`: `⟪φ, π(f* ∗ f) φ⟫ = ‖π(f) φ‖²`, so the trace
+  sums of `π(f* ∗ f)` in any Hilbert basis are `∫ K(z, z) d²z`, and the trace form of the formula
+  holds with operator traces for functions `f* ∗ f`.
+* `plancherel_hilbertSchmidt_perezRovelli`, `plancherel_hilbertSchmidt_ruhl`: the Hilbert–Schmidt
+  form in the variables of Perez–Rovelli and of Rühl.
 -/
 
 open MeasureTheory Filter Topology
@@ -150,7 +155,7 @@ supported function on `2 × 2` arrays and every Hilbert basis `(bᵢ)` of `L²(�
 `Σ_n ∫ (n² + 4ρ²) ‖π_{n,ρ}(f)‖²_HS dρ = 16 π⁴ ∫ |f|² dg`. -/
 theorem plancherel_hilbertSchmidt {f : SL2C → ℂ} {F : (Fin 2 → Fin 2 → ℂ) → ℂ} (hF : ContDiff ℝ ∞ F)
     (hs : HasCompactSupport F) (hfF : ∀ g : SL2C, f g = F (toArr g)) {ι : Type*} (b : HilbertBasis ι ℂ L2C) :
-    (∀ (n : ℤ) (ρ : ℝ), HasSum (fun i => ‖piOp n ρ f (b i)‖ ^ 2) (∫ z, ∫ w, ‖psKernel n ρ f z w‖ ^ 2)) ∧
+    (∀ (n : ℤ) (ρ : ℝ), HasSum (fun i => ‖piOp n ρ f (b i)‖ ^ 2) (∫ z, ∫ z', ‖psKernel n ρ f z' z‖ ^ 2)) ∧
     HasSum (fun n : ℤ => ∫ ρ : ℝ, ((n : ℝ) ^ 2 + 4 * ρ ^ 2) * ∑' i, ‖piOp n ρ f (b i)‖ ^ 2)
       (16 * Real.pi ^ 4 * ∫ g, ‖f g‖ ^ 2 ∂haarC) := by
   have hf : Continuous f := by
@@ -171,7 +176,7 @@ theorem plancherel_hilbertSchmidt {f : SL2C → ℂ} {F : (Fin 2 → Fin 2 → �
       (∫ z, ∫ w, ‖psKernel n ρ f z w‖ ^ 2) := fun n ρ =>
     hasSum_norm_sq_kernel (psKernel n ρ f) (piOp n ρ f) (aestronglyMeasurable_psKernel n ρ hf) (hKi n ρ)
       (hT n ρ) b
-  refine ⟨hHS, ?_⟩
+  refine ⟨fun n ρ => hswap n ρ ▸ hHS n ρ, ?_⟩
   have e : (fun n : ℤ => ∫ ρ : ℝ, ((n : ℝ) ^ 2 + 4 * ρ ^ 2) * ∑' i, ‖piOp n ρ f (b i)‖ ^ 2) =
       fun n : ℤ => ∫ ρ : ℝ, ((n : ℝ) ^ 2 + 4 * ρ ^ 2) * ∫ z, ∫ z', ‖psKernel n ρ f z' z‖ ^ 2 := by
     funext n
@@ -181,5 +186,161 @@ theorem plancherel_hilbertSchmidt {f : SL2C → ℂ} {F : (Fin 2 → Fin 2 → �
   rw [e]
   exact h4
 
+/-- The integrand of `π_{n,ρ}(f* ∗ f) φ` as a function of the pair `(h, g)`,
+`(h, g) ↦ conj f(h) f(h g) π(g) φ`, is integrable for `f` continuous with compact support: it is
+continuous and vanishes off `K × K⁻¹K`, `K` the support of `f`. -/
+lemma integrable_selfConv_smul (n : ℤ) (ρ : ℝ) {f : SL2C → ℂ} (hf : Continuous f)
+    (hfc : HasCompactSupport f) (φ : L2C) :
+    Integrable (Function.uncurry fun (h g : SL2C) =>
+      (conj (f h) * f (h * g)) • principalSeries n ρ g φ) (haarC.prod haarC) := by
+  have hK : IsCompact (tsupport f) := hfc
+  refine Continuous.integrable_of_hasCompactSupport ?_ ?_
+  · exact ((Complex.continuous_conj.comp (hf.comp continuous_fst)).mul
+      (hf.comp (continuous_fst.mul continuous_snd))).smul
+      ((continuous_principalSeries n ρ φ).comp continuous_snd)
+  · refine HasCompactSupport.intro (hK.prod (hK.inv.mul hK)) fun p hp => ?_
+    obtain ⟨h, g⟩ := p
+    simp only [Function.uncurry_apply_pair]
+    by_cases h1 : f h = 0
+    · simp [h1]
+    by_cases h2 : f (h * g) = 0
+    · simp [h2]
+    refine absurd ⟨subset_tsupport f h1, ?_⟩ hp
+    have hg : g = h⁻¹ * (h * g) := by group
+    rw [hg]
+    exact Set.mul_mem_mul (Set.inv_mem_inv.2 (subset_tsupport f h1)) (subset_tsupport f h2)
+
+/-- **`π_{n,ρ}(f* ∗ f)` is `π(f)* π(f)` on the diagonal**: for `f` continuous with compact support,
+`⟪φ, π(f* ∗ f) φ⟫ = ‖π(f) φ‖²`. The proof writes `π(f* ∗ f) φ = ∫ conj f(h) π(h⁻¹) π(f) φ dh` by Fubini
+and the left invariance of the Haar measure, and uses the unitarity of `π(h)`. -/
+theorem inner_piOp_selfConv (n : ℤ) (ρ : ℝ) {f : SL2C → ℂ} (hf : Continuous f)
+    (hfc : HasCompactSupport f) (φ : L2C) :
+    ⟪φ, piOp n ρ (selfConv f) φ⟫_ℂ = ((‖piOp n ρ f φ‖ ^ 2 : ℝ) : ℂ) := by
+  set ψ := piOp n ρ f φ with hψ
+  have hΦ := integrable_selfConv_smul n ρ hf hfc φ
+  have hrow : ∀ h : SL2C, ∫ g, (conj (f h) * f (h * g)) • principalSeries n ρ g φ ∂haarC =
+      conj (f h) • principalSeries n ρ h⁻¹ ψ := by
+    intro h
+    simp_rw [mul_smul]
+    rw [integral_smul]
+    congr 1
+    have hG : ∀ g : SL2C, f (h * g) • principalSeries n ρ g φ =
+        (fun k => principalSeries n ρ h⁻¹ (f k • principalSeries n ρ k φ)) (h * g) := by
+      intro g
+      simp only [map_smul]
+      congr 1
+      rw [show principalSeries n ρ h⁻¹ (principalSeries n ρ (h * g) φ) =
+          (principalSeries n ρ h⁻¹ * principalSeries n ρ (h * g)) φ from rfl,
+        ← principalSeries_mul, inv_mul_cancel_left]
+    simp_rw [hG]
+    rw [integral_mul_left_eq_self (fun k => principalSeries n ρ h⁻¹ (f k • principalSeries n ρ k φ)) h,
+      ContinuousLinearMap.integral_comp_comm _ (integrable_piOp_integrand n ρ hf hfc φ)]
+    rfl
+  have hop : piOp n ρ (selfConv f) φ = ∫ h, conj (f h) • principalSeries n ρ h⁻¹ ψ ∂haarC := by
+    have e1 : piOp n ρ (selfConv f) φ =
+        ∫ g, ∫ h, (conj (f h) * f (h * g)) • principalSeries n ρ g φ ∂haarC ∂haarC := by
+      simp only [piOp, selfConv]
+      congr 1
+      funext g
+      exact (integral_smul_const _ _).symm
+    rw [e1, ← integral_integral_swap hΦ]
+    exact integral_congr_ae (Eventually.of_forall hrow)
+  have hint : Integrable (fun h => conj (f h) • principalSeries n ρ h⁻¹ ψ) haarC :=
+    hΦ.integral_prod_left.congr (Eventually.of_forall hrow)
+  have hpt : ∀ h : SL2C, ⟪φ, conj (f h) • principalSeries n ρ h⁻¹ ψ⟫_ℂ =
+      conj ⟪ψ, f h • principalSeries n ρ h φ⟫_ℂ := by
+    intro h
+    have hu : principalSeries n ρ h (principalSeries n ρ h⁻¹ ψ) = ψ := by
+      rw [show principalSeries n ρ h (principalSeries n ρ h⁻¹ ψ) =
+          (principalSeries n ρ h * principalSeries n ρ h⁻¹) ψ from rfl,
+        ← principalSeries_mul, mul_inv_cancel, principalSeries_one]
+      rfl
+    rw [inner_smul_right, inner_smul_right, map_mul, ← principalSeries_inner n ρ h, hu,
+      inner_conj_symm]
+  rw [hop, ← integral_inner hint, integral_congr_ae (Eventually.of_forall hpt), integral_conj,
+    integral_inner (integrable_piOp_integrand n ρ hf hfc φ),
+    show (∫ g, f g • principalSeries n ρ g φ ∂haarC) = ψ from rfl, inner_self_eq_norm_sq_to_K]
+  simp [map_pow]
+
+/-- **The operator trace of `π_{n,ρ}(f* ∗ f)`**: for `f` smooth with compact support on `SL(2, ℂ)` and
+every Hilbert basis `(bᵢ)` of `L²(ℂ)`, `Σᵢ ⟪bᵢ, π(f* ∗ f) bᵢ⟫ = ∫ K_{f*∗f}(z, z) d²z`. The trace
+sum is `Σᵢ ‖π(f) bᵢ‖²` (`inner_piOp_selfConv`), the Hilbert–Schmidt square sum of `π(f)`, and the
+diagonal of the kernel is `∫ |K_f(z', z)|² d²z'` (`psKernel_selfConv_diag`). Together with
+`plancherel_trace` this gives the trace form of the Plancherel formula with operator traces,
+for functions of the form `f* ∗ f`. -/
+theorem plancherel_trace_operator {F : (Fin 2 → Fin 2 → ℂ) → ℂ} (hF : ContDiff ℝ ∞ F)
+    (hs : HasCompactSupport F) {ι : Type*} (b : HilbertBasis ι ℂ L2C) :
+    (∀ (n : ℤ) (ρ : ℝ), HasSum
+      (fun i => ⟪b i, piOp n ρ (selfConv fun g => F (toArr g)) (b i)⟫_ℂ)
+      (∫ z, psKernel n ρ (selfConv fun g => F (toArr g)) z z)) ∧
+    HasSum (fun n : ℤ => ∫ ρ : ℝ, ((n : ℂ) ^ 2 + 4 * (ρ : ℂ) ^ 2) *
+        ∑' i, ⟪b i, piOp n ρ (selfConv fun g => F (toArr g)) (b i)⟫_ℂ)
+      (16 * Real.pi ^ 4 * selfConv (fun g => F (toArr g)) 1) := by
+  set f : SL2C → ℂ := fun g => F (toArr g) with hfdef
+  have hf : Continuous f := hF.continuous.comp isClosedEmbedding_toArr.continuous
+  have hfc : HasCompactSupport f := hs.comp_isClosedEmbedding isClosedEmbedding_toArr
+  have hHS := (plancherel_hilbertSchmidt hF hs (fun g => rfl) b).1
+  have htr : ∀ (n : ℤ) (ρ : ℝ), HasSum (fun i => ⟪b i, piOp n ρ (selfConv f) (b i)⟫_ℂ)
+      (∫ z, psKernel n ρ (selfConv f) z z) := by
+    intro n ρ
+    simp_rw [inner_piOp_selfConv n ρ hf hfc, psKernel_selfConv_diag n ρ hf hfc]
+    rw [integral_complex_ofReal]
+    exact Complex.hasSum_ofReal.2 (hHS n ρ)
+  refine ⟨htr, ?_⟩
+  obtain ⟨-, h2⟩ := plancherel_trace (contDiff_selfConvExt hF hs) (hasCompactSupport_selfConvExt hs)
+  simp_rw [selfConvExt_toArr] at h2
+  rw [← toArr_one, selfConvExt_toArr] at h2
+  convert h2 using 4 with n ρ
+  rw [(htr n ρ).tsum_eq]
+
+/-- **The Plancherel formula with Hilbert–Schmidt norms in the variables of Perez–Rovelli**
+(gr-qc/0011037, App. A, `σ = 2ρ`, `T_{n,σ} = π_{n,σ/2}`, see `prKernel_eq_psKernel`): for `f` smooth
+with compact support and every Hilbert basis `(bᵢ)` of `L²(ℂ)`,
+`Σ_n ∫_ℝ (n² + σ²) ‖T_{n,σ}(f)‖²_HS dσ = 32 π⁴ ∫ |f|² dg`. -/
+theorem plancherel_hilbertSchmidt_perezRovelli {f : SL2C → ℂ} {F : (Fin 2 → Fin 2 → ℂ) → ℂ}
+    (hF : ContDiff ℝ ∞ F) (hs : HasCompactSupport F) (hfF : ∀ g : SL2C, f g = F (toArr g))
+    {ι : Type*} (b : HilbertBasis ι ℂ L2C) :
+    HasSum (fun n : ℤ => ∫ σ : ℝ, ((n : ℝ) ^ 2 + σ ^ 2) * ∑' i, ‖piOp n (σ / 2) f (b i)‖ ^ 2)
+      (32 * Real.pi ^ 4 * ∫ g, ‖f g‖ ^ 2 ∂haarC) := by
+  have hP := (plancherel_hilbertSchmidt hF hs hfF b).2
+  have hint : ∀ n : ℤ, ∫ σ : ℝ, ((n : ℝ) ^ 2 + σ ^ 2) * ∑' i, ‖piOp n (σ / 2) f (b i)‖ ^ 2 =
+      2 * ∫ ρ : ℝ, ((n : ℝ) ^ 2 + 4 * ρ ^ 2) * ∑' i, ‖piOp n ρ f (b i)‖ ^ 2 := fun n => by
+    have e : (fun σ : ℝ => ((n : ℝ) ^ 2 + σ ^ 2) * ∑' i, ‖piOp n (σ / 2) f (b i)‖ ^ 2) =
+        fun σ => (fun ρ : ℝ => ((n : ℝ) ^ 2 + 4 * ρ ^ 2) * ∑' i, ‖piOp n ρ f (b i)‖ ^ 2) (σ / 2) := by
+      funext σ
+      dsimp only
+      congr 1
+      ring
+    rw [e]
+    refine (Measure.integral_comp_div (fun ρ : ℝ => ((n : ℝ) ^ 2 + 4 * ρ ^ 2) *
+      ∑' i, ‖piOp n ρ f (b i)‖ ^ 2) 2).trans ?_
+    rw [abs_two, smul_eq_mul]
+  simp_rw [hint]
+  convert hP.mul_left 2 using 1
+  ring
+
+/-- **The Plancherel formula with Hilbert–Schmidt norms in the conventions of Rühl**, as quoted by
+Simão (arXiv:2405.01360, App. B.3): with `dg_R = (2π)⁻⁴ dg`, `ρ_R = σ`, `ν = -n`, the operator
+`D^χ(f) = ∫ f(g) D^χ(g) dg_R` is `(2π)⁻⁴ π_{-ν,σ/2}(f)`, and
+`Σ_ν ∫_ℝ (ν² + ρ_R²) ‖D^χ(f)‖²_HS dρ_R = 2 ∫ |f|² dg_R`, i.e. `‖f‖² = ½ Σ_ν ∫ (ν² + ρ_R²) ‖D^χ(f)‖²_HS dρ_R`
+in `L²(dg_R)`. -/
+theorem plancherel_hilbertSchmidt_ruhl {f : SL2C → ℂ} {F : (Fin 2 → Fin 2 → ℂ) → ℂ}
+    (hF : ContDiff ℝ ∞ F) (hs : HasCompactSupport F) (hfF : ∀ g : SL2C, f g = F (toArr g))
+    {ι : Type*} (b : HilbertBasis ι ℂ L2C) :
+    HasSum (fun ν : ℤ => ∫ σ : ℝ, ((ν : ℝ) ^ 2 + σ ^ 2) *
+        ∑' i, ‖((2 * Real.pi) ^ 4)⁻¹ • piOp (-ν) (σ / 2) f (b i)‖ ^ 2)
+      (2 * (((2 * Real.pi) ^ 4)⁻¹ * ∫ g, ‖f g‖ ^ 2 ∂haarC)) := by
+  have hP := (Equiv.neg ℤ).hasSum_iff.2 (plancherel_hilbertSchmidt_perezRovelli hF hs hfF b)
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  convert hP.mul_left ((((2 * Real.pi) ^ 4)⁻¹) ^ 2) using 1
+  · funext ν
+    simp only [Function.comp_apply, Equiv.neg_apply, Int.cast_neg, neg_sq, norm_smul,
+      Real.norm_eq_abs, mul_pow, sq_abs, tsum_mul_left]
+    rw [← integral_const_mul]
+    congr 1
+    funext σ
+    ring
+  · field_simp
+    ring
 
 end Lightlike.Lorentz
