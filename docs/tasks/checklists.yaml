@@ -2579,7 +2579,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The Dedekind η and the theta functions θ₂, θ₃, θ₄ are defined with their transformations under τ ↦ τ + 1 and τ ↦ −1/τ"
-        decls: []
+        decls: [Lightlike.HarmonicAnalysis.theta2, Lightlike.HarmonicAnalysis.theta3, Lightlike.HarmonicAnalysis.theta4, Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S, Lightlike.HarmonicAnalysis.eta_add_one, Lightlike.HarmonicAnalysis.eta_S]
         hint: "Mathlib ModularForm.eta and eta_comp_eq_csqrt_I_inv, jacobiTheta and jacobiTheta_S_smul; Tau Ceti JacobiTheta/Basic.lean (407), JacobiTheta/Periodicity.lean (285), DedekindEta/Transformation.lean (468)"
       - id: m1
         kind: main
@@ -2589,7 +2589,7 @@ milestones:
       - id: m2
         kind: main
         text: "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ holds on the upper half-plane"
-        decls: []
+        decls: [Lightlike.HarmonicAnalysis.jacobi_theta_identity]
         hint: "Tau Ceti siegelFunction_pow_four_add_add (SiegelFunction/GammaTwo.lean, 281) is an equivalent eta-quotient form (Weber's identity)"
       - id: t1
         kind: trust
