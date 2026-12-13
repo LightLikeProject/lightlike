@@ -2621,9 +2621,10 @@
 - id: LL-0198
   title: The Stone-von Neumann theorem - a regular representation of the Weyl relations of a finite-dimensional symplectic space is a Hilbert sum of copies of the Fock (Schrodinger) representation, and it is irreducible iff the multiplicity space is one-dimensional
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/StoneVN.lean
+  file: Lightlike/OperatorAlgebras/StoneVNSymplectic.lean
   decls: [Lightlike.OperatorAlgebras.stone_von_neumann, Lightlike.OperatorAlgebras.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic, Lightlike.OperatorAlgebras.SympCCRRep.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.exists_linearEquiv_symp, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic_of_equiv]
-  status: proven
+  status: partial
+  gap: "Theorem 4 gives the decomposition with the Schrödinger representation e^{i(ηx + qD)} on L²(X) as the reference representation; the Lean statement uses the Fock representation, and the unitary equivalence of the Fock and Schrödinger representations (Derezinski, Theorem 3, p. 11) is not formalized."
   tier: established
   main: true
   source:
@@ -2636,7 +2637,7 @@
 - id: LL-0199
   title: An irreducible regular representation of the Weyl relations of a finite-dimensional symplectic space on a nonzero Hilbert space is unitarily equivalent to the Fock representation
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/StoneVN.lean
+  file: Lightlike/OperatorAlgebras/StoneVNSymplectic.lean
   decls: [Lightlike.OperatorAlgebras.stone_von_neumann_irreducible, Lightlike.OperatorAlgebras.stone_von_neumann_irreducible_symplectic, Lightlike.OperatorAlgebras.stone_von_neumann_irreducible_symplectic_of_equiv, Lightlike.OperatorAlgebras.SympCCRRep.unitarilyEquivalent_of_isIrreducible]
   status: proven
   tier: established
