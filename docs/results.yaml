@@ -4878,8 +4878,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005), the FLRW check: on the open FLRW manifold an integral curve of ∂_t with Ric(∂_t,∂_t) ≥ 0 along it and ȧ/a ≤ -h < 0 at the start has L ≤ 1/h (hawking_bound_flrw, Hubble-time bound). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4890,9 +4889,7 @@
   decls: [Lightlike.focusing_twisted]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
+  source: structural
   review: kernel-checked
   note: "GE3 (G1-005), the twisted Raychaudhuri inequality: for m > 0 and b ≥ 0, if Θ' ≤ -(Θ² - b²)/m on [0,L) and Θ(0) < -b then L ≤ m/(-b - Θ(0)); with b = √m ω this is the inequality with rotation. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
