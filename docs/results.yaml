@@ -9129,9 +9129,11 @@
   decls: [Lightlike.FieldTheory.GraphAlg.IsOnePI, Lightlike.FieldTheory.GraphAlg.cutEdge, Lightlike.FieldTheory.GraphAlg.cutEdge_smul, Lightlike.FieldTheory.GraphAlg.isOnePI_smul, Lightlike.FieldTheory.GraphAlg.melon_isOnePI, Lightlike.FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "§2, p. 9", check: "one particle irreducible"}
   review: kernel-checked
-  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
+  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs). Compared with Connes and Kreimer (2000), §2, p. 9 (read): 'A Feynman graph Γ is called one particle irreducible (1PI) if it is connected and cannot be disconnected by removing a single line'; removing an external line never disconnects a graph, so cutting only internal edges, as here, is the same condition. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry."
   since: unreleased
 - id: LL-0714
   title: "The Connes–Kreimer Hopf algebra of rooted forests over ℚ: the coproduct Δ(t) = Σ_C P^C(t) ⊗ R^C(t) over the admissible cuts (the empty and the total cut included) is a coassociative algebra map, with the counit vanishing on trees a bialgebra, and with the antipode S(t) = −t − Σ_C S(P^C(t)) R^C(t) over the proper admissible cuts a Hopf algebra"
@@ -9140,9 +9142,13 @@
   decls: [Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts, Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
+      - {ref: connes-kreimer-1998, location: "eqs. (52)–(55)", check: "antipode"}
+      - {ref: connes-kreimer-1998, location: "Lemma 1, Section 3", check: "coassociative"}
   review: kernel-checked
-  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes–Kreimer arXiv:hep-th/9808042v1 §2, eqs. (44)–(51), read from the arXiv PDF: (50) is the defining recursion and (51) the cut formula; that source is not yet in the registered source list, so the source field is pending. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
+  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes and Kreimer (1998) (read): over Q, the counit vanishes on trees and Δ is defined by (48)–(50), (51) is the cut formula, coassociativity is Lemma 1 of Section 3, and the antipode is (52)–(53), S(t) = −t − Σ_C S[P^C(t)] R^C(t) over the proper admissible cuts, with (54)–(55) one of the antipode identities. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
   since: unreleased
 - id: LL-0715
   title: "The Connes–Kreimer coproduct of rooted forests is coassociative, and with the counit that vanishes on every tree the algebra of rooted forests over ℚ is a bialgebra; the coproduct of a tree is the sum over its admissible cuts"
@@ -9151,9 +9157,12 @@
   decls: [Lightlike.FieldTheory.RootedTrees.comul_coassoc, Lightlike.FieldTheory.RootedTrees.instBialgebraForests]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
+      - {ref: connes-kreimer-1998, location: "Lemma 1, Section 3", check: "coassociative"}
   review: kernel-checked
-  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Source as in the Hopf algebra entry (Connes–Kreimer arXiv:hep-th/9808042 §2, pending registration). No unproved hypothesis."
+  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Compared with Connes and Kreimer (1998) (read): the bialgebra of §2 with the counit vanishing on trees ((48)–(50)), the cut formula (51), and coassociativity, Lemma 1 of Section 3. No unproved hypothesis."
   since: unreleased
 - id: LL-0716
   title: "The coproduct of a rooted tree is the sum over its admissible cuts: Δ(t) = Σ_C P^C(t) ⊗ R^C(t), the empty cut giving 1 ⊗ t and the total cut t ⊗ 1"
@@ -9162,7 +9171,9 @@
   decls: [Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
   review: kernel-checked
   note: "FT2 p1. The admissible cuts of node(t₁, …, tₙ) are defined recursively (cutsT, choices): the total cut, or for every child a cut of it, cutting the edge above a child being that child's total cut; this is Connes–Kreimer's 'at most one elementary cut on any path to the root' (arXiv:hep-th/9808042 §2, (47), (51)). empty_mem_cutsT and total_mem_cutsT give the two trivial terms. No unproved hypothesis."
   since: unreleased
@@ -9380,9 +9391,9 @@
   decls: [Lightlike.FieldTheory.GraphAlg.legSourceEquiv, Lightlike.FieldTheory.GraphAlg.attach, Lightlike.FieldTheory.GraphAlg.detach, Lightlike.FieldTheory.GraphAlg.detach_attach, Lightlike.FieldTheory.GraphAlg.attach_detach, Lightlike.FieldTheory.GraphAlg.attach_relabel]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. Comparison with the source at a cited location pending."
+  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. The bijection is between two encodings of labelled graphs in this library, so no external source applies; Connes and Kreimer (2000), §2, describe external lines as lines attached to only one vertex, which is the source-vertex encoding."
   since: unreleased
 - id: LL-0734
   title: "The Crane–Yetter invariant of CP² at r = 3 is the closed form of Crane, Kauffman and Yetter: for the 9-vertex triangulation of Kühnel and Banchoff with the orientation of signature +1 the state sum is N^{3/2} κ = 2 − 2i, and 2 + 2i = N^{3/2} κ⁻¹ for the opposite orientation"
