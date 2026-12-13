@@ -1646,6 +1646,7 @@ import Lightlike.Poincare.PauliLubanskiStone
 import Lightlike.Poincare.ConeGeneratorL2
 import Lightlike.Poincare.ConePauliLubanskiStone
 import Lightlike.Poincare.ConeTestDense
+import Lightlike.Poincare.ChartTestDense
 import Lightlike.Poincare.RestSpin
 import Lightlike.Poincare.RestStabiliser
 import Lightlike.Poincare.ShellChart
