@@ -3,7 +3,8 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean
   decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop_general, Lightlike.FieldTheory.DimReg.lintegral_oneLoop_general, Lightlike.FieldTheory.DimReg.integral_gaussian_moment]
-  status: proven
+  status: partial
+  gap: "integer dimensions only: the continuation in D of eq. (2.63) is proven only for b = 0, U = 1 (LL-0720)"
   tier: established
   source:
     refs:
