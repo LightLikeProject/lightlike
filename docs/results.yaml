@@ -8261,9 +8261,9 @@
   status: proven
   tier: established
   kind: supporting
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "For every Complex4 K, orientation o and colouring col with values in {0, 1}, craneYetterWeight 3 K o col is the integer (Π_triangles (-1)^col) (Π_tetrahedra tetEps3) (Π_4-simplices vertexEps3) times qHalf 3 to the sum of the vertex exponents vertexExp3 (craneYetterWeight_three). A supporting lemma for the value on S⁴ (LL-0639). Comparison pending: no source was read at a cited location for this entry."
+  note: "Library route lemma (of LL-0639, the value on the boundary of the 5-simplex at r = 3); no published source states it in this form. For every Complex4 K, orientation o and colouring col with values in {0, 1}, craneYetterWeight 3 K o col is the integer (Π_triangles (-1)^col) (Π_tetrahedra tetEps3) (Π_4-simplices vertexEps3) times qHalf 3 to the sum of the vertex exponents vertexExp3 (craneYetterWeight_three). A supporting lemma for the value on S⁴ (LL-0639). Comparison pending: no source was read at a cited location for this entry."
   since: unreleased
 - id: LL-0639
   title: The Crane–Yetter state sum of the boundary of the 5-simplex (a triangulated S⁴) at r = 3 is 2 = N
@@ -9460,9 +9460,9 @@
   decls: [Lightlike.TV.craneYetterWeight_three_gaugeCol, Lightlike.TV.cyPhase3_gaugeCol, Lightlike.TV.craneYetterWeight_three_eq_phase]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "At r = 3 the weight of a colouring by {0, 1} with the theta parities is i^{cyPhase3}. The edge move adds 1 to the triangles through the edge; on each 4-simplex through it the vertex phase changes by a sum of terms of its three tetrahedra through the edge (vph3_gauge, 1280 cases by kernel decide), and the two terms of a tetrahedron and its own change add up to 2 (kK_pair). The parity hypothesis holds when the link of the edge is a triangulated 2-sphere. Comparison pending: no source was read for this statement."
+  note: "Library route lemma (of LL-0734, the value on CP² at r = 3); no published source states it in this form. At r = 3 the weight of a colouring by {0, 1} with the theta parities is i^{cyPhase3}. The edge move adds 1 to the triangles through the edge; on each 4-simplex through it the vertex phase changes by a sum of terms of its three tetrahedra through the edge (vph3_gauge, 1280 cases by kernel decide), and the two terms of a tetrahedron and its own change add up to 2 (kK_pair). The parity hypothesis holds when the link of the edge is a triangulated 2-sphere. Comparison pending: no source was read for this statement."
   since: unreleased
 - id: LL-0736
   title: "The ingredients of the Crane–Yetter state sum at q = e^{iπ/r}: the Kauffman–Lins loop, theta and tetrahedral evaluations, the braided vertex of a 4-simplex, the tetrahedron weight and the normalisation N; on the zero colouring the loop, theta, tetrahedron and vertex are 1"
@@ -9500,9 +9500,9 @@
   decls: [Lightlike.TV.craneYetterFourLow_move15_ne]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "QU2 t2 for the 1-5 move. craneYetterFourLow bd7 (relSign {0, …, 5}) ≠ craneYetterFourLow (bd7.move isMove_bd7) o7: the level-3 colour set {0, 1} with every weight (Δ, θ, the tetrahedron factor, the braided vertex) at q = e^{iπ/4} and the normalisation N = 1 + [2]² = 3 gives 3⁻⁹ · 7835/4 before the move and 3⁻¹³ · 903661/32 after it. Equality would need N⁴ = 903661/62680, so no choice N = 2, 3, 4 restores it. craneYetterFourLow is not the level-4 invariant craneYetter 4, which sums over {0, 1, 2}. At the right q the move keeps the state sum (the next entry). Comparison with the source at a cited location pending."
+  note: "Library route lemma (of LL-0739, as its wrong-model control); no published source states it in this form. QU2 t2 for the 1-5 move. craneYetterFourLow bd7 (relSign {0, …, 5}) ≠ craneYetterFourLow (bd7.move isMove_bd7) o7: the level-3 colour set {0, 1} with every weight (Δ, θ, the tetrahedron factor, the braided vertex) at q = e^{iπ/4} and the normalisation N = 1 + [2]² = 3 gives 3⁻⁹ · 7835/4 before the move and 3⁻¹³ · 903661/32 after it. Equality would need N⁴ = 903661/62680, so no choice N = 2, 3, 4 restores it. craneYetterFourLow is not the level-4 invariant craneYetter 4, which sums over {0, 1, 2}. At the right q the move keeps the state sum (the next entry). Comparison with the source at a cited location pending."
   since: unreleased
 - id: LL-0739
   title: "At r = 3 the Crane–Yetter state sum of the boundary of the 5-simplex on Fin 7 is 2, and the 1-5 Pachner move keeps it"
@@ -9522,9 +9522,9 @@
   decls: [Lightlike.TV.star33Sum_before, Lightlike.TV.star33Sum_conj, Lightlike.TV.star33Sum_before_one]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "The before half of the 3-3 move, first step. For every r and every colouring c of the faces with colours ≤ r - 2: star33Sum r {0, 1, 2} (-1) c, the local sum of the star with core 012 in the orientation o33 (-1), is Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(0123) · star33GBefore r (c with 0123 ↦ x, 012 ↦ w), where star33GBefore is the closed value of the glued host 01245 with the guests 01234 and 01235 in its slots, at q = e^{-iπ/r} in reversed colourings, and 0 off its admissibility gate (star33Sum_before). star33Sum_conj: the local sum in o33 1 is the complex conjugate of that in o33 (-1); star33Sum_before_one combines the two. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The before half of the 3-3 move, first step. For every r and every colouring c of the faces with colours ≤ r - 2: star33Sum r {0, 1, 2} (-1) c, the local sum of the star with core 012 in the orientation o33 (-1), is Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(0123) · star33GBefore r (c with 0123 ↦ x, 012 ↦ w), where star33GBefore is the closed value of the glued host 01245 with the guests 01234 and 01235 in its slots, at q = e^{-iπ/r} in reversed colourings, and 0 off its admissibility gate (star33Sum_before). star33Sum_conj: the local sum in o33 1 is the complex conjugate of that in o33 (-1); star33Sum_before_one combines the two. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
   since: unreleased
 - id: LL-0741
   title: "Before the 3-3 move the sum over the colours of 0123 and 012 of the gated glued hosts is the joined word, for every colouring within the level"
@@ -9533,9 +9533,9 @@
   decls: [Lightlike.TV.star33Before_join]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "The before half of the 3-3 move, second step. For every r and every colouring c with colours ≤ r - 2, Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(0123) · star33GBefore r (c with 0123 ↦ x, 012 ↦ w) = star33JoinBefore r c, the closed value at q = e^{-iπ/r} of the joined word ⟨T'' · sh_s Q(x, y) · B''⟩ (the glued host with the two dumbbells of 0123 and the band of 012 removed and their legs joined), gated by the existence of a colouring of 0123 and 012 that admits the glued host. No hypothesis on c beyond the level: a colour of 0123 with no admitting colour of 012 contributes 0 on both sides. With star33Sum_before this writes the local sum before the move as one joined word. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The before half of the 3-3 move, second step. For every r and every colouring c with colours ≤ r - 2, Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(0123) · star33GBefore r (c with 0123 ↦ x, 012 ↦ w) = star33JoinBefore r c, the closed value at q = e^{-iπ/r} of the joined word ⟨T'' · sh_s Q(x, y) · B''⟩ (the glued host with the two dumbbells of 0123 and the band of 012 removed and their legs joined), gated by the existence of a colouring of 0123 and 012 that admits the glued host. No hypothesis on c beyond the level: a colour of 0123 with no admitting colour of 012 contributes 0 on both sides. With star33Sum_before this writes the local sum before the move as one joined word. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
   since: unreleased
 - id: LL-0742
   title: "The local sum of the Crane–Yetter state sum on the 3-3 star around 345 is the sum over the colours of 2345 and 345 of the gated glued host 01345"
