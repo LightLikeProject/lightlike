@@ -638,19 +638,20 @@ milestones:
       - id: m1
         kind: main
         text: "For f the restriction of a smooth compactly supported function on 2x2 arrays, the sum over n in Z of the integral over rho of (n^2 + 4 rho^2) times the squared Hilbert-Schmidt norm of pi_{n,rho}(f) equals 16 pi^4 times the integral of |f|^2 over SL(2,C), with every integrand integrable"
-        decls: [Lightlike.Lorentz.plancherel]
+        decls: [Lightlike.Lorentz.plancherel, Lightlike.Lorentz.plancherel_hilbertSchmidt, Lightlike.Lorentz.hasSum_norm_sq_kernel]
       - id: p1
         kind: piece
         text: "The trace form: the sum over n and integral over rho of (n^2 + 4 rho^2) tr pi_{n,rho}(F) equals 16 pi^4 F(1)"
-        decls: [Lightlike.Lorentz.plancherel_trace]
+        decls: [Lightlike.Lorentz.plancherel_trace, Lightlike.Lorentz.inner_piOp_selfConv, Lightlike.Lorentz.plancherel_trace_operator]
+        gap: "only for F = f* ∗ f with f smooth and compactly supported, while the done-when's F is any smooth compactly supported function: for general F, plancherel_trace has only the diagonal ∫K(z, z) of the kernel, not an operator trace (every such F is a finite sum of convolutions by Dixmier–Malliavin, not formalized)"
       - id: p2
         kind: piece
         text: "pi_{n,rho}(f) = integral of f(g) pi_{n,rho}(g) dg is the kernel operator used in the formula (psKernel), and the formula holds for it"
-        decls: [Lightlike.Lorentz.piOp, Lightlike.Lorentz.psKernel, Lightlike.Lorentz.plancherel_piOp]
+        decls: [Lightlike.Lorentz.piOp, Lightlike.Lorentz.psKernel, Lightlike.Lorentz.plancherel_piOp, Lightlike.Lorentz.plancherel_hilbertSchmidt]
       - id: p3
         kind: piece
         text: "The formula in the variables of Perez-Rovelli (sigma = 2 rho) and of Ruhl, with the constants 1/(32 pi^4) and 1/2"
-        decls: [Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl]
+        decls: [Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl, Lightlike.Lorentz.plancherel_hilbertSchmidt_perezRovelli, Lightlike.Lorentz.plancherel_hilbertSchmidt_ruhl]
       - id: p4
         kind: piece
         text: "The radial (spherical) form of the Plancherel formula"
