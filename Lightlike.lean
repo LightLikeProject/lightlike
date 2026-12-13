@@ -1632,6 +1632,7 @@ import Lightlike.Poincare.OrbitMeasureClass
 import Lightlike.Poincare.OrbitMeasureClassConverse
 import Lightlike.Poincare.Orbits
 import Lightlike.Poincare.PauliLubanskiAlgebra
+import Lightlike.Poincare.PauliLubanskiBridge
 import Lightlike.Poincare.PauliLubanskiCasimir
 import Lightlike.Poincare.PauliLubanskiGenerators
 import Lightlike.Poincare.PauliLubanskiL2
