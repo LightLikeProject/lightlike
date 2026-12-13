@@ -2693,7 +2693,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FermiFockGeneral.lean
   decls: [Lightlike.OperatorAlgebras.fockField_anticomm, Lightlike.OperatorAlgebras.isSelfAdjoint_fockField, Lightlike.OperatorAlgebras.fockField_irreducible]
-  status: proven
+  status: partial
+  gap: "the antisymmetric Fock space Γ_a(Z) itself (Dereziński Sec. 5.3): the CAR and irreducibility are proved on a Hilbert space with a basis indexed by finite subsets, a model of Γ_a(Z) without the identification"
   tier: established
   source:
     refs:
@@ -3462,7 +3463,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantRank.lean
   decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsFieldAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.rankOp, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.rankOp_comp, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator]
-  status: proven
+  status: partial
+  gap: "dΓ(h) for every bounded h on the Fock space of Sects. 5.2/5.5: only finite-rank h = Σ |uₖ⟩⟨vₖ| in an abstract algebra with the CAR/CCR relations"
   tier: established
   source:
     refs:
@@ -3560,7 +3562,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantFock.lean
   decls: [Lightlike.OperatorAlgebras.SecondQuantFock.Statistics, Lightlike.OperatorAlgebras.SecondQuantFock.theta, Lightlike.OperatorAlgebras.SecondQuantFock.theta_theta, Lightlike.OperatorAlgebras.SecondQuantFock.adjoint_theta, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_theta, Lightlike.OperatorAlgebras.SecondQuantFock.adjoint_dGammaT, Lightlike.OperatorAlgebras.SecondQuantFock.creF, Lightlike.OperatorAlgebras.SecondQuantFock.annF, Lightlike.OperatorAlgebras.SecondQuantFock.creF_of_theta, Lightlike.OperatorAlgebras.SecondQuantFock.theta_creF, Lightlike.OperatorAlgebras.SecondQuantFock.theta_annF, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_creF, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_annF, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_comm, Lightlike.OperatorAlgebras.SecondQuantFock.embCLM_creW, Lightlike.OperatorAlgebras.SecondQuantFock.embCLM_dGammaFock]
-  status: proven
+  status: partial
+  gap: "Γ_{s/a}(Z) as the direct sum of the n-particle spaces (Dereziński Sec. 5.3): a*, a and dΓ(h) are proved sector by sector in a coordinate model"
   tier: established
   source:
     refs:
