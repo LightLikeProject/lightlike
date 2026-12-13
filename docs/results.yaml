@@ -8270,7 +8270,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterSphereSum.lean
   decls: [Lightlike.TV.craneYetter_sphere_three]
-  status: proven
+  status: partial
+  gap: "one level r = 3 and one triangulation (∂Δ⁵) of S⁴: a special case of the CKY closed form CY(W) = N^{χ(W)/2} κ^{σ(W)} (§5.2), which is not proved in general"
   tier: established
   source: pending
   review: kernel-checked
@@ -9447,7 +9448,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterCP2Sum.lean
   decls: [Lightlike.TV.craneYetter_three_cp2, Lightlike.TV.craneYetter_three_cp2_neg]
-  status: proven
+  status: partial
+  gap: "r = 3 only, and σ(CP²) = ±1 is an input of ckyValue, not computed for the orientation oCP2"
   tier: established
   source: pending
   review: kernel-checked
@@ -9487,7 +9489,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterCKY.lean
   decls: [Lightlike.TV.craneYetter_three_bd7_cky, Lightlike.TV.craneYetter_three_sub7_cky, Lightlike.TV.ckyValue, Lightlike.TV.ckyKappa]
-  status: proven
+  status: partial
+  gap: "r = 3 only and two triangulations of S⁴, with σ = 0 supplied as an argument, not computed; the CKY closed form is not proved in general"
   tier: established
   source: pending
   review: kernel-checked
@@ -9509,7 +9512,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean
   decls: [Lightlike.TV.craneYetter_three_move15, Lightlike.TV.craneYetter_three_bd7]
-  status: proven
+  status: partial
+  gap: "r = 3, one complex (bd7) and one 1-5 move only: instances of CKY Theorem 3.2 (invariance under the moves) and of the §5.2 closed form, neither proved in general"
   tier: established
   source: pending
   review: kernel-checked
