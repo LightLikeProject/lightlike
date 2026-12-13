@@ -8819,12 +8819,13 @@
   title: "The second cohomology of the Witt algebra with trivial coefficients is one-dimensional: in characteristic zero every 2-cocycle is a unique multiple of the Virasoro cocycle (m³ − m)/12 · δ_{m+n,0} plus a coboundary"
   area: CFT
   file: Lightlike/CFT/WittCohomology.lean
-  decls: [Lightlike.CFT.witt_twoCocycle_eq, Lightlike.CFT.witt_twoCocycle_unique, Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.cv_diag, Lightlike.CFT.normalize_L0, Lightlike.CFT.symmDelta_not_twoCochain, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section]
-  status: proven
+  decls: [Lightlike.CFT.witt_twoCocycle_eq, Lightlike.CFT.witt_twoCocycle_unique, Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.cv_diag, Lightlike.CFT.normalize_L0, Lightlike.CFT.symmDelta_not_twoCochain, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section, Lightlike.CFT.deltaCochain_mem_twoCocycle_iff, Lightlike.CFT.deltaCochain_coboundary_iff]
+  status: partial
+  gap: "Rosellen (2006), §2.1.5, Lemma, is stated for any trivial Witt-module h (H²(Witt, h) = h); here the values are in the trivial module K only."
   tier: established
   source: pending
   review: kernel-checked
-  note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. The comparison with Rosellen was made by another session (plan) at the cited location, not re-read for this entry; the source key and its verification are pending. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain."
+  note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. The comparison with Rosellen was made by another session (plan) at the cited location, not re-read for this entry; the source key and its verification are pending. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain. In Rosellen's own normalisation (§2.1.5, Lemma (ii)): the diagonal cochain ℓₘ ∧ ℓₙ ↦ c_m δ_{m+n,0} is a cocycle if and only if c_n = n³a + nb (deltaCochain_mem_twoCocycle_iff), and then a coboundary if and only if a = 0 (deltaCochain_coboundary_iff). Limits: the values here are in K, while the Lemma allows any trivial Witt-module."
   since: unreleased
 - id: LL-0686
   title: "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate"
