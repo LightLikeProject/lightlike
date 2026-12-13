@@ -410,6 +410,7 @@ theorem nodeCount_succ (n : ℕ) : nodeCount (n + 1) = catalan n := by
   rw [nodeCount, ← count_eq_catalan, count]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun t => by rw [OrderedTree.nodes_eq]; omega)
 
+/-- No plane tree has `0` nodes: `G₀ = 0`. -/
 theorem nodeCount_zero : nodeCount 0 = 0 := by
   rw [nodeCount, Nat.card_eq_zero]
   left
