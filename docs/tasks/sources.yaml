@@ -1227,6 +1227,7 @@ milestones:
     class: sourced
     refs:
       - {ref: carroll-1997, location: "Chapter 5", check: "Killing"}
+      - {ref: carroll-1997, location: "Section 8", check: "maximally symmetric"}
   GE13:
     class: sourced
     refs:
