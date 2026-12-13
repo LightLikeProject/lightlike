@@ -3286,7 +3286,7 @@
     refs:
       - {ref: adamo-2018, location: "eq. (3.15)", check: "helicity"}
   review: kernel-checked
-  note: "Compared with Adamo (3.15), p. 25, and the exercise 'momentum eigenstates', item 3, p. 32 (read). The wave-equation theorem is added (not stated in the source); C² is its hypothesis (Mathlib has holomorphic ⇒ C^∞ in one variable only)."
+  note: "Compared with Adamo (3.15), p. 25, and the exercise 'momentum eigenstates', item 3, p. 32 (read). IsZrmNeg and IsZrmPos require every component to be holomorphic (ℂ-differentiable) on the open set U, as well as totally symmetric, besides the equations, so the fderiv in the equations is the holomorphic derivative. The wave-equation theorem is added (not stated in the source); C² is its hypothesis (Mathlib has holomorphic ⇒ C^∞ in one variable only)."
   since: unreleased
 - id: LL-0248
   title: Tensors with the symmetries of a Weyl tensor are exactly ε ε Ψ̃ + ε̄ ε̄ Ψ with Ψ, Ψ̃ totally symmetric (the Weyl spinor decomposition)
