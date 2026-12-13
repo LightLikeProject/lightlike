@@ -2069,7 +2069,7 @@ milestones:
       - id: m1
         kind: main
         text: "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary"
-        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex]
+        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.virasoro_universal, Lightlike.CFT.virasoro_perfect, Lightlike.CFT.witt_perfect]
         hint: "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"
       - id: p2
         kind: piece

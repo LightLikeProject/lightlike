@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: "The Virasoro algebra is the universal central extension of the Witt algebra: in characteristic zero both are perfect, every 2-cocycle of the Witt algebra with values in a trivial module V is vir ⊗ a plus a coboundary with a ∈ V unique, and every central extension of the Witt algebra receives exactly one Lie algebra homomorphism from the Virasoro algebra over the Witt algebra"
+  area: CFT
+  file: Lightlike/CFT/WittUniversal.lean
+  decls: [Lightlike.CFT.virasoro_universal, Lightlike.CFT.virasoro_isCentralExtension, Lightlike.CFT.witt_perfect, Lightlike.CFT.virasoro_perfect, Lightlike.CFT.witt_twoCocycle_eq_vec, Lightlike.CFT.witt_twoCocycle_unique_vec]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "§2.1.5, Lemma and Proposition"}
+  review: kernel-checked
+  note: "Rosellen (math/0607270), §2.1.5, read (PDF pp. 9-11): the Lemma for any trivial Witt-module h, the Remark (at most one morphism over g between central extensions of a perfect g) and the Proposition (the universal central extension of Witt is given by the 2-cocycle n³ δ_{n+m}). The Lean extension uses the cocycle (n³ − n)/12 δ_{n+m,0}, cohomologous to n³ δ/12 by the coboundary n δ (shiftCochain_eq_d₁₂); the field K is any field of characteristic zero. A central extension is stated unbundled (Mathlib has no central extensions): a surjective Lie homomorphism p : E → witt K whose kernel is central."
+  since: unreleased
