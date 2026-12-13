@@ -5211,14 +5211,14 @@
   title: "The three-gluon MHV amplitudes from the colour-ordered Feynman rules: for conserved spinor kinematics, the amplitude bgAmplitude with the polarization vectors epsMinus, epsPlus (a common reference square spinor for the negative legs, an angle reference for the positive leg) is <12>^3/(<23><31>) for 1-2-3+ and <31>^3/(<12><23>) for 1-2+3-, the base cases of the BCFW family"
   area: GR
   file: Lightlike/GR/MHVTrue.lean
-  decls: [Lightlike.SpinorHelicity.bgAmplitude_three_mmp, Lightlike.SpinorHelicity.bgAmplitude_three_mpm]
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_three_mmp, Lightlike.SpinorHelicity.bgAmplitude_three_mpm, Lightlike.SpinorHelicity.bgAmplitude_three_mmp_refs, Lightlike.SpinorHelicity.bgAmplitude_three_mpm_refs]
   status: proven
   tier: established
   source:
     refs:
       - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "A3"}
   review: kernel-checked
-  note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
+  note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. With independent references for every leg (|q₁], |q₂] and ⟨q₃| for 1⁻2⁻3⁺, as in (2.73)-(2.77)) the same values hold (bgAmplitude_three_mmp_refs, bgAmplitude_three_mpm_refs), from the reference independence bgAmplitude_refs and momentum conservation, which makes the common-reference brackets nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
   since: unreleased
 - id: LL-0394
   title: "The BCFW large-z falloff for the colour-ordered Feynman amplitudes in the MHV configuration: under the [0,1> shift |0^] = |0] + z|1], |1^> = |1> - z|0> of a negative gluon 0 and its positive neighbour 1, with the second negative gluon at any position j ≥ 2 and the polarizations of Elvang-Huang (2.49)-(2.50) with constant reference spinors, the Berends-Giele amplitude of any number of gluons tends to 0 as z tends to infinity (generic kinematics)"
