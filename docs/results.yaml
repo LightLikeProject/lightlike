@@ -5495,10 +5495,7 @@
   decls: [Lightlike.SpinFoam.Move33.inner_eq, Lightlike.SpinFoam.Move33.lhs_eq_ev_NL, Lightlike.SpinFoam.Move33.ev_NL_rev]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
-      - {ref: perez-2013, location: "§6.1.3", check: "BF theory"}
+  source: structural
   review: kernel-checked
   note: "Compared with Ooguri (1992), the part on the Alexander moves, eqs. (10) and (11) (read): the paper lists the basic moves of a four-dimensional complex (1 to 5, 2 to 4 and 3 to 3, and the reverses of the first two), says that the 15j symbols of the model can be written as sums of products of 6j symbols so that the Biedenharn-Elliott identity and the orthonormality of the 6j symbols show that the partition function is invariant up to a multiplicative factor, and then gives a different proof, writing the model as an integral over group elements on the tetrahedra whose spin sums over triangles produce delta functions (flat bundle); the divergent factor delta(1,1) of the 1-5 move is regularised by a cutoff on the spins, referring to another paper, and is not treated in detail. It does not display the identity of this entry. Representation: the identity here is the finite-cutoff recoupling form of the Biedenharn-Elliott step, with explicit cutoff inequalities; that form is the library's own. For each of the 20 cases c, with the inner triangle colour weighted by its dimension jA + 1, lhs_eq_ev_NL expresses the left side as the evaluation (NL c).ev of the reduced network once the cutoffs exceed the triangle inequalities (hypotheses h1, h2, hA, h3); inner_eq is the same for colourings of the vertex set V, and ev_NL_rev says (NL c).ev = (NL c.rev).ev (a gauge transformation and a relabelling). The 3-3 invariance of the state sum, LL-0049, is built from these. The networks are the library's own encoding (Recoupling.fifteenJSimplex_eq identifies the vertex amplitude with the 15j symbol). Checked in the kernel on 4-spheres (amplitudeGF_move33_example)."
   since: unreleased
@@ -5509,10 +5506,7 @@
   decls: [Lightlike.SpinFoam.Move24.lhs_eq_ev_NL24, Lightlike.SpinFoam.Move24.sumB_eq_ev_QB]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
-      - {ref: perez-2013, location: "§6.1.3", check: "BF theory"}
+  source: structural
   review: kernel-checked
   note: "Compared with Ooguri (1992), the part on the Alexander moves, eqs. (10) and (11) (read): the paper lists the basic moves of a four-dimensional complex (1 to 5, 2 to 4 and 3 to 3, and the reverses of the first two), says that the 15j symbols of the model can be written as sums of products of 6j symbols so that the Biedenharn-Elliott identity and the orthonormality of the 6j symbols show that the partition function is invariant up to a multiplicative factor, and then gives a different proof, writing the model as an integral over group elements on the tetrahedra whose spin sums over triangles produce delta functions (flat bundle); the divergent factor delta(1,1) of the 1-5 move is regularised by a cutoff on the spins, referring to another paper, and is not treated in detail. It does not display the identity of this entry. Representation: the identity here is the finite-cutoff recoupling form of the Biedenharn-Elliott step, with explicit cutoff inequalities; that form is the library's own. For each of the 15 cases c, lhs_eq_ev_NL24 evaluates the union of the four vertex networks, summed over the colours of the inner triangles (weights x + 1) and the six inner tetrahedra, as the reduced network (NL c).ev, under nine cutoff inequalities; sumB_eq_ev_QB evaluates the union of the two vertex networks summed over the colour of the inner tetrahedron as (QB c).ev under one triangle inequality; the reduced networks NL and QB are related by ev_NL_eq_QB in the same file (not catalogued separately). The 2-4 invariance of the state sum, LL-0050, is built from these. Checked in the kernel on a 4-sphere (amplitudeGF_move24_example)."
   since: unreleased
@@ -5523,10 +5517,7 @@
   decls: [Lightlike.SpinFoam.Move15.lhs_eq_ev_NL15, Lightlike.SpinFoam.Move15.ev_NL_eq_QB]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
-      - {ref: perez-2013, location: "§6.1.3", check: "BF theory"}
+  source: structural
   review: kernel-checked
   note: "Compared with Ooguri (1992), the part on the Alexander moves, eqs. (10) and (11) (read): the paper lists the basic moves of a four-dimensional complex (1 to 5, 2 to 4 and 3 to 3, and the reverses of the first two), says that the 15j symbols of the model can be written as sums of products of 6j symbols so that the Biedenharn-Elliott identity and the orthonormality of the 6j symbols show that the partition function is invariant up to a multiplicative factor, and then gives a different proof, writing the model as an integral over group elements on the tetrahedra whose spin sums over triangles produce delta functions (flat bundle); the divergent factor delta(1,1) of the 1-5 move is regularised by a cutoff on the spins, referring to another paper, and is not treated in detail. It does not display the identity of this entry. Representation: the identity here is the finite-cutoff recoupling form of the Biedenharn-Elliott step, with explicit cutoff inequalities; that form is the library's own. For each of the 6 cases c, lhs_eq_ev_NL15 evaluates the union of the five vertex networks, summed over the colours of the six inner triangles (weights x + 1) and the ten inner tetrahedra, as the reduced network (NL c).ev under sixteen cutoff inequalities; ev_NL_eq_QB says (NL c).ev col = prod_{j=0..3} (col(trT c j) + 1) * (QB c).ev col, the dimensions of the four free triangles {b, a_0, a_j} times the one-simplex network. The 1-5 invariance of the state sum, LL-0051, is built from these. Checked in the kernel on the boundary of the 5-simplex (amplitudeGF_move15_example)."
   since: unreleased
