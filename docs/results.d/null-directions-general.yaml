@@ -15,7 +15,7 @@
   title: "For every d ≥ 1, the isometry group of anti-de Sitter space AdS_{d+1} acts conformally on its conformal boundary: for Λ with Λᵀ η' Λ = η', η' = diag(-1, -1, 1, …, 1) on ℝ^{2,d}, and a boundary point (cos τ, sin τ, ω), ω ∈ S^{d-1}, the image is ρ (cos τ', sin τ', ω') with ρ > 0 and |ω'| = 1, this is a group action, and the boundary metric -dτ² + dΩ² is multiplied by ρ⁻²"
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/AdSBoundaryGeneral.lean
-  decls: [Lightlike.AdSGen.ads_isometry_conformal_boundary, Lightlike.AdSGen.bdyMetric_conformal, Lightlike.AdSGen.factor_mul]
+  decls: [Lightlike.AdSGen.ads_isometry_conformal_boundary, Lightlike.AdSGen.bdyMetric_conformal, Lightlike.AdSGen.factor_mul, Lightlike.AdSGen.hasDerivAt_dirCurve, Lightlike.AdSGen.hasDerivAt_cos_curve, Lightlike.AdSGen.hasDerivAt_sin_curve]
   status: proven
   tier: established
   source:
