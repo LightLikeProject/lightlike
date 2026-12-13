@@ -1804,11 +1804,31 @@
   "citations_via": "OpenAlex"
  },
  "cky-1997": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv abs page",
   "fetched_title": "State-Sum Invariants of 4-Manifolds I",
   "locations": {
+   "Definition 3.3, p. 22": {
+    "verified": true,
+    "snippet": "Definition 3.3 A d-blob is a d-cell equipped with an ordered triangulation of its boundary. Although the initial verification of the invariance of the Crane-Yetter state-sum [CY] was carried out using Pachner’s moves, th",
+    "why": null
+   },
+   "Figure 19, p. 12": {
+    "verified": true,
+    "snippet": "Figure 19, in which θ(a, b, c) is the TL evaluation of a theta-net and we indicate the theory by a label on the vertex. Note that the KR vertex now has a distinguished direction (since the label on the downward leg is di",
+    "why": null
+   },
+   "Figure 23, p. 21": {
+    "verified": true,
+    "snippet": "Figure 23 if the orientation of ξ induced by the ordering of the vertices is the same as the ambient orientation, and by the endomorphism of I represented graphically by the network obtained from that in Figure 23 by mir",
+    "why": null
+   },
+   "Lemma 3.5, p. 23": {
+    "verified": true,
+    "snippet": "Lemma 3.5 “The Blob Lemma” If M is a 4-manifold equipped with an ordered triangulation T, and D is a 4-blob formed by the union of 4-simplices in T, then the state-sum X Y Y Y N n0 −n1 dim(λ(σ)) dim(λ(τ ))−1 kλ, ξk λ∈ΛCS",
+    "why": null
+   },
    "Proposition 6.2, p. 38": {
     "verified": true,
     "snippet": "Proposition 6.2 If C is a semi-simple tortile category with trivial center, then C is 3- and 4-conformed, with N = b = x2 . Moreover, the generalized Broda invariant BC associated to C satisfies BC (W ) = y σ(W ) and the",
@@ -1819,38 +1839,23 @@
     "snippet": "Theorem 3.2 The state-sum X CYC (M ) = ≪λ≫ λ∈ΛCSB (T) is independent of the choice of ordered triangulation T, of representative simple objects S and of bases B. Thus for any semisimple tortile category C, CYC (−) is an",
     "why": null
    },
+   "Theorem 3.2, p. 20": {
+    "verified": true,
+    "snippet": "Theorem 3.2 The state-sum X CYC (M ) = ≪λ≫ λ∈ΛCSB (T) is independent of the choice of ordered triangulation T, of representative simple objects S and of bases B. Thus for any semisimple tortile category C, CYC (−) is an",
+    "why": null
+   },
    "§5": {
     "verified": true,
     "snippet": "5 TL translation of CY (W ) and Roberts’ Chainmail Method 5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invarian",
-    "why": null
-   },
-   "Figure 19, p. 12": {
-    "verified": true,
-    "snippet": "Figure 19, in which θ(a, b, c) is the TL evaluation of a theta-net and we indicate the theory by a label on the vertex. Note that the KR vertex now has a distinguished direction (since the label on the downward leg is di",
     "why": null
    },
    "§5.1, p. 34": {
     "verified": true,
     "snippet": "5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invariant in the case of Uq (sl2 ). In order to accomplish this connect",
     "why": null
-   },
-   "Definition 3.3, p. 22": {
-    "verified": true,
-    "snippet": "Definition 3.3 A d-blob is a d-cell equipped with an ordered triangulation of its boundary. Although the initial verification of the invariance of the Crane-Yetter state-sum [CY] was carried out using Pachner’s moves, th",
-    "why": null
-   },
-   "Lemma 3.5, p. 23": {
-    "verified": true,
-    "snippet": "Lemma 3.5 “The Blob Lemma” If M is a 4-manifold equipped with an ordered triangulation T, and D is a 4-blob formed by the union of 4-simplices in T, then the state-sum X Y Y Y N n0 −n1 dim(λ(σ)) dim(λ(τ ))−1 kλ, ξk λ∈ΛCS",
-    "why": null
-   },
-   "Theorem 3.2, p. 20": {
-    "verified": true,
-    "snippet": "Theorem 3.2 The state-sum X CYC (M ) = ≪λ≫ λ∈ΛCSB (T) is independent of the choice of ordered triangulation T, of representative simple objects S and of bases B. Thus for any semisimple tortile category C, CYC (−) is an",
-    "why": null
    }
   },
-  "citations": 172,
+  "citations": 174,
   "citations_via": "Semantic Scholar"
  },
  "clason-2017": {
