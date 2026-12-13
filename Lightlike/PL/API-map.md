@@ -223,7 +223,8 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
     `PL.joinedIn_compl_range`
 66. Lightlike/PL/IndexTriangle.lean - `PL.logInc_segPath`, `PL.triangle_log_sum`,
     `PL.loopIndex_triangle`, `PL.loopIndex_eq_zero_of_above`, `PL.loopIndex_eq_zero_of_below`,
-    `PL.loopIndex_eq_zero_of_far`
+    `PL.loopIndex_eq_zero_of_far`, `PL.loopIndex_triangle_neg`, `PL.triangle_log_sum_neg`,
+    `PL.loopIndex_eq_zero_of_joinedIn_far`
 67. Lightlike/PL/JordanCurve.lean - `PL.jordan_at_most_two`, `PL.jordan_at_most_two_prod`,
     `PL.jordan_curve_theorem`
 68. Lightlike/PL/PachnerMoves.lean - `PL.pachner3`, `PL.pachner4`
