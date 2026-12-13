@@ -2115,7 +2115,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/MinkowskiFuture.lean
   decls: [Lightlike.Causal.minkowski_causalFuture_eq]
-  status: proven
+  status: partial
+  gap: "the Lean covers Minkowski space (R^{d+1}, eta) only, a special case of the Minguzzi-Sanchez statement; causal curves are Lipschitz, not piecewise smooth."
   tier: established
   source:
     refs:
@@ -2128,7 +2129,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/MinkowskiGH.lean
   decls: [Lightlike.Causal.minkowski_globallyHyperbolic]
-  status: proven
+  status: partial
+  gap: "the Lean covers Minkowski space only (R x R^d with beta = 1), and its global hyperbolicity adds strong causality to Minguzzi-Sanchez Def. 3.70."
   tier: established
   source:
     refs:
@@ -2154,7 +2156,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/SmoothOrientation.lean
   decls: [Lightlike.Causal.exists_smooth_field]
-  status: proven
+  status: partial
+  gap: "the Lean assumes a second countable manifold; Minguzzi-Sanchez Def. 2.1 assumes only Hausdorff and paracompact."
   tier: established
   source:
     refs:
@@ -7906,7 +7909,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/LimitCurveStep.lean
   decls: [Lightlike.Causal.exists_inextendible_limit_curve_of_step]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez state the limit curve theorem two-sided (curves inextendible in both directions); the Lean treats future-inextendible curves only, without control of the past end."
   tier: established
   source:
     refs:
@@ -8041,7 +8045,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/PointReach.lean
   decls: [Lightlike.Causal.isOpen_chronFuture_aux]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ by piecewise smooth timelike curves; the library uses timelike curves with a margin, and the equality is not formalised."
   tier: established
   source:
     refs:
