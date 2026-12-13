@@ -104,6 +104,7 @@ CHECKS = [
     ("scripts/spinfoam/robust_counterexample_verify.py", False),
     ("scripts/spinfoam/forcing_repair_check.py", False),
     ("scripts/spinfoam/gauge_independence_check.py", True),
+    ("scripts/spinfoam/gauge_chain_uniform_cutoff.py", False),
     ("scripts/spinfoam/tetra_partition_check.py", False),
     ("scripts/spinfoam/eprl_node_check.py", False), ("scripts/spinfoam/eprl_high_check.py", False), ("scripts/spinfoam/u1_bubble.py", False),
     ("scripts/spinfoam/eprl_order_check.py", False),

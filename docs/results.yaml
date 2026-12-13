@@ -910,15 +910,16 @@
   title: "The gauge-fixed Ooguri state sum at finite cutoff is constant along every chain of 4D Pachner moves, and a gauge set that forces every triangle gives 1 at every cutoff (a new result, not from the literature)"
   area: SpinFoam
   file: Lightlike/SpinFoam/GaugeChain.lean
-  decls: [Lightlike.SpinFoam.amplitudeGF_congr_cut, Lightlike.SpinFoam.GFStep4.isGauge, Lightlike.SpinFoam.amplitudeGF_eqvGen4, Lightlike.SpinFoam.amplitudeGF_tendsto_one_of_forces]
-  status: proven
+  decls: [Lightlike.SpinFoam.amplitudeGF_congr_cut, Lightlike.SpinFoam.GFStep4.isGauge, Lightlike.SpinFoam.amplitudeGF_eqvGen4, Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces, Lightlike.SpinFoam.amplitudeGF_tendsto_one_of_forces]
+  status: partial
+  gap: "the state sum is constant only along chains of GFStep4 steps, whose cutoffs are re-chosen per move under the move inequalities (3-3 moves also need the removed triangle outside the gauge set); along a chain at one uniform cutoff it is not constant (3-3 and 2-4 counterexamples in scripts/spinfoam/gauge_chain_uniform_cutoff.py)"
   tier: frontier
   main: true
   source:
     refs:
       - {ref: freidel-louapre-2003, location: "Section IV", check: "GAUGE SYMMETRIES AND DIVERGENCES"}
   review: kernel-checked
-  note: "The three moves 3-3, 2-4 and 1-5 (LL-0049 to LL-0051) are put into one relation GFStep4 on triples (complex, gauge set, cutoffs), with the hypotheses of the three move theorems and a step recut that changes the cutoffs on faces that are not summed (amplitudeGF_congr_cut). A step takes a gauge set to a gauge set (GFStep4.isGauge), and the gauge-fixed amplitude is constant along every chain of steps and their inverses, which are the 4-2 and 5-1 moves (amplitudeGF_eqvGen4). If a gauge set T forces every triangle, the state sum is 1 at every constant cutoff, so it converges as the cutoff is removed (amplitudeGF_tendsto_one_of_forces). Non-vacuity: amplitudeGF_chain_example runs a 1-5 move followed by a 2-4 move on the boundary of the 5-simplex with ten gauge triangles; amplitudeGF_tendsto_starT is the forcing case on the boundary of the 5-simplex. A new result, not from the literature; the gauge fixing generalizes Freidel–Louapre's 3D construction (gr-qc/0212001 §IV): the gauge rule is this library's 4D analogue of their maximal tree (Section IV.B of the paper, the gauge-fixing procedure; the location checked in the registry is the title of Section IV); their independence of the choice of tree is argued there by BRST invariance and is formal. Not proven: finite cutoff only, the cutoffs must be re-chosen by recut between moves and the cutoff conditions are sufficient, not necessary; independence of the gauge set is not proven for gauge sets that do not force every triangle (numerical examples in scripts/spinfoam/gauge_independence_check.py show finite-cutoff dependence for non-forcing sets); the second tree, the global symmetry left at the root vertex, the Faddeev-Popov measure and the limit of the ungauged sum are not treated. Observation, not a proof: for the gauge set of the closed 4-sphere with 24 4-simplices in scripts/spinfoam/gauge_manifold_check.py, which obeys the gauge rule but forces only 38 of its 62 triangles, the cutoff state sum at doubled cutoffs 2, 4, ..., 40 (scripts/spinfoam/gauge_cutoff_limit.py; exact 3j symbols, double-precision contraction, summation-order spread 3e-15 at cutoff 10 and 8e-14 at cutoff 20, not measured at larger cutoffs) changes sign seven times and its largest absolute value grows from 6.0 (cutoffs up to 8) to 33.8 (cutoffs from 12), so numerically the cutoff sums do not settle for that gauge set. The check at 32 and above in higher precision is open. On the boundary of the 5-simplex and on two small 4-spheres every sampled gauge set (3000, 2000 and 2000 random sets) forces every triangle. That a gauge set forcing every triangle gives 1 at every cutoff is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces` in Lightlike/SpinFoam/Ooguri.lean."
+  note: "The three moves 3-3, 2-4 and 1-5 (LL-0049 to LL-0051) are put into one relation GFStep4 on triples (complex, gauge set, cutoffs), with the hypotheses of the three move theorems and a step recut that changes the cutoffs on faces that are not summed (amplitudeGF_congr_cut). A step takes a gauge set to a gauge set (GFStep4.isGauge), and the gauge-fixed amplitude is constant along every chain of steps and their inverses, which are the 4-2 and 5-1 moves (amplitudeGF_eqvGen4). If a gauge set T forces every triangle, the state sum is 1 at every constant cutoff, so it converges as the cutoff is removed (amplitudeGF_tendsto_one_of_forces). Non-vacuity: amplitudeGF_chain_example runs a 1-5 move followed by a 2-4 move on the boundary of the 5-simplex with ten gauge triangles; amplitudeGF_tendsto_starT is the forcing case on the boundary of the 5-simplex. A new result, not from the literature; the gauge fixing generalizes Freidel–Louapre's 3D construction (gr-qc/0212001 §IV): the gauge rule is this library's 4D analogue of their maximal tree (Section IV.B of the paper, the gauge-fixing procedure; the location checked in the registry is the title of Section IV); their independence of the choice of tree is argued there by BRST invariance and is formal. Not proven: finite cutoff only, the cutoffs must be re-chosen by recut between moves and the cutoff conditions are sufficient, not necessary; independence of the gauge set is not proven for gauge sets that do not force every triangle (numerical examples in scripts/spinfoam/gauge_independence_check.py show finite-cutoff dependence for non-forcing sets); the second tree, the global symmetry left at the root vertex, the Faddeev-Popov measure and the limit of the ungauged sum are not treated. Observation, not a proof: for the gauge set of the closed 4-sphere with 24 4-simplices in scripts/spinfoam/gauge_manifold_check.py, which obeys the gauge rule but forces only 38 of its 62 triangles, the cutoff state sum at doubled cutoffs 2, 4, ..., 40 (scripts/spinfoam/gauge_cutoff_limit.py; exact 3j symbols, double-precision contraction, summation-order spread 3e-15 at cutoff 10 and 8e-14 at cutoff 20, not measured at larger cutoffs) changes sign seven times and its largest absolute value grows from 6.0 (cutoffs up to 8) to 33.8 (cutoffs from 12), so numerically the cutoff sums do not settle for that gauge set. The check at 32 and above in higher precision is open. On the boundary of the 5-simplex and on two small 4-spheres every sampled gauge set (3000, 2000 and 2000 random sets) forces every triangle. That a gauge set forcing every triangle gives 1 at every cutoff is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces` in Lightlike/SpinFoam/Ooguri.lean. At one uniform cutoff the state sum is not constant along Pachner moves (numerical, scripts/spinfoam/gauge_chain_uniform_cutoff.py): on the 4-sphere with 24 4-simplices and the non-forcing gauge set of gauge_manifold_check.py, with doubled spins at most 2 on the triangles and virtual spins at most 4, a 3-3 move with the removed triangle outside the gauge set takes the state sum from 3.5 to 1, and a 2-4 move with its prescribed gauge triangle takes it from 3.5 to 151/36; with cutoffs that satisfy the GFStep4 hypotheses the same moves give equal sums (1 and 1, 3.5 and 3.5)."
   since: 0.3.0
 - id: LL-0069
   title: "A set of triangles that forces every triangle of a closed 4D complex still forces every triangle after a 1-5 Pachner move, when the four gauge triangles of the move are added"
@@ -5403,7 +5404,9 @@
   decls: [Lightlike.Spin4.spin4Mat_mem_unitaryGroup, Lightlike.Spin4.continuous_spin4Rep, Lightlike.Spin4.inner_spin4Unitary]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "§7.1", check: "Spin(4)"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location for this statement; it is the standard fact that the external tensor product of unitary representations of SU(2) and SU(2) is a unitary representation of SU(2) x SU(2), cf. Barrett-Crane 1998 and Perez 2013 for the labelling by (j+, j-)). Spin(4) is the product SU(2) x SU(2) (Lightlike.Spin4); the representation is the external tensor product of the spin n/2 and spin m/2 representations, for every n, m in N. No hypotheses."
   since: unreleased
@@ -5414,7 +5417,9 @@
   decls: [Lightlike.Spin4.spin4Tensor_isIrreducible, Lightlike.Spin4.spin4Representation_isIrreducible, Lightlike.Spin4.isInvariant_eq_bot_or_eq_top]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "§7.1", check: "Spin(4)"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). The general statement isIrreducible_extTprod (Lightlike/Spin4/Burnside.lean) is the external tensor product of irreducible representations of two groups over an algebraically closed field, proved with Burnside's theorem; the SU(2) spin representations are irreducible by spinRepresentation_isIrreducible. The converse (these are all the irreducible representations) is Lightlike.Spin4.spin4Rep_complete (Completeness.lean). No hypotheses. isIrreducible_extTprod (the external tensor product of irreducible representations is irreducible) is declared in Lightlike/Spin4/Burnside.lean and has its own entry."
   since: unreleased
@@ -5426,7 +5431,7 @@
   status: proven
   tier: established
   kind: elementary
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location); the dimension of a tensor product is the product of the dimensions. Proved as the complex finrank of TensorSpace n m and of the index space Idx n m -> C. No hypotheses."
   since: unreleased
@@ -5663,7 +5668,9 @@
   decls: [Lightlike.Spin4.isEPRLLabel_iff]
   status: proven
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "eq. (130)", check: "Case γ < 1"}
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper solves the diagonal simplicity constraint by (j+)^2 = ((gamma+1)/(gamma-1))^2 (j-)^2 (eq. (25)) and selects the SU(2) spin k = j+ + j- for 0 < gamma < 1 (eq. (27)); in the vertex amplitude the spins are (1+gamma) j / 2 and |1-gamma| j / 2 (eq. (31)). The statement here is that relation written in doubled integers (J = n + m and gamma J = n - m); the paper notes that j+ and j- being half-integers imposes a quantization condition on gamma, but does not give the doubled-integer form. The spins are doubled natural numbers J, n, m; the condition IsEPRLLabel says that (n/2, m/2) are the labels |1 + gamma| J/4 and |1 - gamma| J/4 in half-integer form; the Lean statement is the equivalence with the two linear equations. Hypotheses 0 < gamma < 1 are stated in the theorem. No unproved hypothesis."
   since: unreleased
@@ -5674,7 +5681,7 @@
   decls: [Lightlike.Spin4.eprlAdmissible_iff, Lightlike.Spin4.eprlAdmissible_rat_iff, Lightlike.Spin4.eprlAdmissible_irrational_iff]
   status: proven
   tier: frontier
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper remarks only that eq. (25) imposes a quantization condition on gamma because the labels j+ and j- are half-integers (pointing to an earlier paper); it does not state the set of admissible spins. The classification here (gamma J = p natural with J + p even; J = q t with (p + q) t even for gamma = p/q; only J = 0 for irrational gamma) is the library's own working-out of that remark. The set is determined by the requirement that j+ and j- are half-integers (isEPRLLabel_iff); the rational statement is for coprime p, q with 0 < p < q, and the irrational one shows that for irrational gamma the EPRL condition is empty except at J = 0. Hypotheses on gamma are stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
@@ -5685,7 +5692,7 @@
   decls: [Lightlike.Spin4.eprlMap_unique, Lightlike.Spin4.mem_range_eprlMap_iff]
   status: proven
   tier: frontier
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper defines the projection of L2(Spin(4)) onto the constrained subspace by the Clebsch-Gordan embedding of the highest SU(2) irreducible into (j+, j-) (eq. (29), with k = j+ + j- from eq. (27)), the map of this entry; it does not state its uniqueness up to a scalar or the Casimir eigenspace description. Both are the library's own statements (Schur's lemma on the multiplicity-free decomposition). Uniqueness is Schur's lemma applied to the multiplicity-free decomposition of V_{j+} (x) V_{j-} under the diagonal SU(2) action (spin j = j+ + j- occurs once); the image statement is stated with the matrix casDiag n m of the diagonal Casimir. No hypotheses beyond equivariance in eprlMap_unique."
   since: unreleased
@@ -5696,7 +5703,10 @@
   decls: [Lightlike.Spin4.eprl_weak_simplicity_inner]
   status: proven
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "eq. (127)", check: "simplicity"}
+      - {ref: perez-2013, location: "eq. (130)", check: "Case γ < 1"}
   review: kernel-checked
   note: "Compared with Engle, Pereira, Rovelli, Livine (2008), Section III (read): the paper imposes the simplicity constraints on the EPRL map weakly, by choosing the irreducible of eq. (27) (the master constraint of eq. (20), the matrix elements vanishing on the image up to hbar corrections); the matrix-element form here, for every X of the Lie algebra with X11 = -X00, is the library's way of writing it, proved in the entry LL-0037. This is the same statement written as the vanishing of star(eprlMap v) . (simplicityOp X (eprlMap w)); it follows from eprl_weak_simplicity. Hypotheses 0 < gamma < 1 and IsEPRLLabel are stated in the theorem."
   since: unreleased
@@ -6362,7 +6372,10 @@
   decls: [Lightlike.Hypersurface.exists_isUnitNormal, Lightlike.Hypersurface.isUnitNormal_gradField]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: gourgoulhon-2007, location: "eq. (2.30)", check: "unit vector"}
+      - {ref: gourgoulhon-2007, location: "eq. (2.31)", check: "spacelike"}
   review: kernel-checked
   note: "Comparison pending for this statement: the Gauss and Codazzi relations of LL-0174, which take the unit normal as a hypothesis (IsUnitNormal), were compared with Gourgoulhon, 3+1 Formalism (gr-qc/0703035); the existence of the unit normal of a level set was not compared with a source for this entry. Hypotheses stated in the Lean theorem: g is a nondegenerate metric on a manifold M modelled on a normed space E (as in Hypersurface.lean), phi is smooth near x0, and every vector xi at x0 with g(xi, .) = d phi has g(xi, xi) not zero, so the hypersurface is non-null at x0. The conclusion IsUnitNormal g phi n eps x0 includes smoothness of n near x0, g(n, n) = eps with eps = 1 or -1, and the kernel of d phi being the g-orthogonal of n. No unproved hypothesis; this removes the assumption on the unit normal in LL-0174. The induced metric on a leaf is not an object of this development (leaves have no manifold structure); see the limits of LL-0174."
   since: unreleased
@@ -6535,7 +6548,9 @@
   decls: [Lightlike.Hypersurface.inducedMetric_separating_of_isUnitNormal, Lightlike.Hypersurface.inducedMetric_separating_of_nonnull]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: gourgoulhon-2007, location: "§2.3.2", check: "degenerate"}
   review: kernel-checked
   note: "Comparison pending: no source was read at a cited location for this entry. The leaves are not given a manifold structure: at a point p the tangent space of the level set of phi is levelTangent phi p, the kernel of d phi(p) inside the ambient tangent space, and inducedMetric g phi p is the bilinear form g_p restricted to it. Nondegeneracy: if n is a unit normal near p with g(n, n) = eps = 1 or -1 (IsUnitNormal), or if the gradient of phi at p is not null (the unit normal then exists by exists_isUnitNormal), then v in levelTangent with g_p(v, w) = 0 for all w in levelTangent is zero; the proof splits an arbitrary vector u into u - eps g(n, u) n, which is tangent, and a multiple of n. Non-vacuity: the sphere in a Euclidean space; wrong-model control: for the null hyperplane t = x of the Minkowski plane the tangent vector (1, 1) is orthogonal to all tangent vectors, so the induced metric is degenerate (Lightlike/Spacetime/HypersurfaceInducedTests.lean). Limits: the induced metric is a bilinear form at each point, not a metric on a manifold; whether the tangential connection D of Hypersurface.lean is its Levi-Civita connection is not stated. Hypotheses stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
@@ -6894,7 +6909,7 @@
   decls: [Lightlike.contMDiffAt_leviCivitaW]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
   note: "For a manifold modelled with corners on Fin n → R (any ModelWithCorners, derivatives in the chart within the range of the model), C², and a non-degenerate metric g, the section ∇σ of the bundle of endomorphisms of the tangent bundle is C^∞ at p for every vector field σ that is smooth near p (contMDiffAt_leviCivitaW); this is the local smoothness that the Corners layer uses (LocallySmoothConnectionW of leviCivita g). The proof reads ∇σ in the trivialization at p as D σ̂(∂_a) + Γ̂(σ̂, a), with Γ̂ the Christoffel symbol of the smooth coordinate metric. This is a regularity statement of the construction, not a statement of a source; no source location applies. Limits: the model space is Fin n → R, not an arbitrary finite-dimensional space (the generalisation to any finite-dimensional model space is open, see GE11 m4 and m5)."
   since: unreleased
@@ -7200,7 +7215,9 @@
   decls: [Lightlike.roundSphere2_scalarCurvatureAt, Lightlike.roundSphere2_exists_leviCivita]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (3.105)", check: "two-sphere"}
   review: kernel-checked
   note: "Trust check (a worked example). The manifold is the whole unit 2-sphere of Mathlib (EuclideanSpace.sphere in R^3, atlas of the two stereographic charts) with the model transported to Fin 2 -> R (I2), and the metric is r^2 times the pullback of the Euclidean inner product by the inclusion (roundMetric2I). For every locally smooth connection that is Levi-Civita for it, scalarCurvatureAt equals 2/r^2 at every point. Proof: scalarCurvatureAt_coordW (the intrinsic scalar curvature is the coordinate one in every chart), the conformal factor 16 r^2/(|y|^2+4)^2 of the stereographic chart from the antipode on its whole target R^2 (the chart sends the point to the origin), and the coordinate scalar curvature of f delta at a critical point of f. KIND representation: the sphere of radius r is the unit sphere with the metric r^2 h (isometric to it), r nonzero; Mathlib's atlas has no sphere of radius r. Non-vacuity: roundSphere2_exists_leviCivita, the Levi-Civita connection of the metric is locally smooth and Levi-Civita."
   since: unreleased
@@ -7433,7 +7450,7 @@
   decls: [Lightlike.inTangentCoordinates_dι, Lightlike.inTangentCoordinates_dι_hat, Lightlike.contMDiffAt_section_of_immersion, Lightlike.contMDiff_linearField]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Infrastructure for the whole-space de Sitter and anti-de Sitter manifolds. On a manifold with corners modelled on a finite-dimensional space, for a smooth map iota into a finite-dimensional normed space V with injective derivative at p, a vector field X is smooth at p when q -> d iota_q (X q) is smooth at p (contMDiffAt_section_of_immersion): in the trivialization of the tangent bundle at p, the components of X are (P D_q)^(-1) P (d iota X), with D_q the derivative of iota in that trivialization (inTangentCoordinates_dι_hat) and P a fixed linear left inverse of D_p, and the inverse is smooth near p (Ring.inverse at the unit 1). This makes the restrictions of ambient linear fields to a quadric smooth vector fields. Non-vacuity: contMDiff_linearField, a linear field of V with iota the identity."
   since: unreleased
