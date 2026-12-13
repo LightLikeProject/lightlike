@@ -3882,14 +3882,14 @@
   "fetched_title": "Triangulation and Classification of 2-Manifolds",
   "locations": {
    "Theorem 4.4.1": {
-    "verified": false,
-    "snippet": null,
-    "why": "label not found"
+    "verified": true,
+    "snippet": "Theorem 4.4.1. Let M1 and M2 be two compact surfaces. The Euler characteristic of M1 #M2 is given by (4.4.2) χ(M1 #M2 ) = χ(M1 ) + χ(M2 ) − 2. Proof. Let M1 and M2 be two compact surfaces. Then M1 #M2 is formed by re- mo",
+    "why": null
    },
    "Theorem 5.2.4": {
-    "verified": false,
-    "snippet": null,
-    "why": "label not found"
+    "verified": true,
+    "snippet": "Theorem 5.2.4. χ(Σg,k ) = 2 − 2g − k and χ(Ug,k ) = 2 − g − k. Proof. We know that χ(Σ0 ) = 2. Also χ(Σg,k ) is the surface homeomorphic to connected sum of g copies of torus and k boundary components. And corresponding",
+    "why": null
    }
   },
   "citations": 0,
@@ -4042,9 +4042,9 @@
     "why": null
    },
    "Section 2": {
-    "verified": false,
-    "snippet": null,
-    "why": "label not found"
+    "verified": true,
+    "snippet": "2 Notation and other preliminaries Some standard notational conventions that will be used will now be outlined, but it is hoped that basic ideas of simplicial complexes will be familiar. Simpli- cial complexes ar",
+    "why": null
    },
    "Section 3": {
     "verified": true,
