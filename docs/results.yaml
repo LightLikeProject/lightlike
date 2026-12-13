@@ -8059,7 +8059,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/StablyCausalSimple.lean
   decls: [Lightlike.Causal.isStablyCausal_of_isCausallySimple_euclid]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.52 defines stable causality by cone widening; the Lean concludes the existence of a time function, and Thm 3.56 linking the two is not formalised."
   tier: established
   source:
     refs:
@@ -8138,7 +8139,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/PointReach.lean
   decls: [Lightlike.Causal.chronFuture_causalFuture_trans_of_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ and J+ by piecewise smooth curves; the library uses timelike curves with a margin and Lipschitz causal curves, and the equality is not formalised."
   tier: established
   source:
     refs:
@@ -8151,7 +8153,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/PointReach.lean
   decls: [Lightlike.Causal.causalFuture_chronFuture_trans_of_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ and J+ by piecewise smooth curves; the library uses timelike curves with a margin and Lipschitz causal curves, and the equality is not formalised."
   tier: established
   source:
     refs:
