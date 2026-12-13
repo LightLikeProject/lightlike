@@ -1784,22 +1784,32 @@
   "citations_via": "OpenAlex"
  },
  "connes-kreimer-1998": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Hopf Algebras, Renormalization and Noncommutative Geometry",
   "locations": {
+   "Lemma 1, Section 3": {
+    "verified": true,
+    "snippet": "Lemma 1. The coproduct ∆ is coassociative. Proof. It is enough to check the equality (1 ⊗ ∆) ∆ δT = (∆ ⊗ 1) ∆ δT ∀ T ∈ Σn , (72) 31 one can do it directly by introducing the notion of a double cut of T , but we shall use",
+    "why": null
+   },
    "eqs. (47)–(51)": {
     "verified": true,
     "snippet": "(47) i=1 Note that precisely one of these trees tji will contain the root of t. Let us denote this distinguished tree by RC (t). The monomial which is delivered by the n − 1 other factors is denoted by P C (t). The defin",
     "why": null
+   },
+   "eqs. (52)–(55)": {
+    "verified": true,
+    "snippet": "(52) X C C S(t) = −t − S[P (t)]R (t), (53) adm. cuts C of t 19 and one immediately checks that X m[(S ⊗ id)∆(t)] = t + S(t) + S[P C (t)]RC (t) (54) adm. cuts C of t = 0 = ǫ(t) . (55) To show that m[(id ⊗ S)∆(t)] = 0 one",
+    "why": null
    }
   },
-  "citations": 917,
+  "citations": 918,
   "citations_via": "Semantic Scholar"
  },
  "connes-kreimer-2000": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem",
@@ -1808,9 +1818,14 @@
     "verified": true,
     "snippet": "this paper gives a complete selfcontained proof of our result announced in hep th 9909126 showing that renormalization in quantum field theory is a special instance of a general mathematical procedure",
     "why": null
+   },
+   "§2, p. 9": {
+    "verified": true,
+    "snippet": "2 Our results extend in a straightforward manner to any theory renormalizable by local counterterms. 3 In the case of a massless theory, there will be only two kinds, as the two-line vertex corresponding",
+    "why": null
    }
   },
-  "citations": 949,
+  "citations": 957,
   "citations_via": "Semantic Scholar"
  },
  "conrady-freidel-2009": {
