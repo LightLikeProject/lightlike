@@ -5125,7 +5125,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FermionWick.lean
   decls: [Lightlike.OperatorAlgebras.wick, Lightlike.OperatorAlgebras.A_pass, Lightlike.OperatorAlgebras.expect_prod, Lightlike.OperatorAlgebras.wick_pair, Lightlike.OperatorAlgebras.wick_single]
-  status: proven
+  status: partial
+  gap: "the source's form (Molinari, Corollary IV.6, (28)): the expectation as the sum over all pairings with the sign of the pairing permutation, and the operator identity (22) and bosons; the Lean states the first-row (Pfaffian) recursion, whose equality with the pairing sum is not proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -5136,7 +5137,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARWick.lean
   decls: [Lightlike.OperatorAlgebras.carField, Lightlike.OperatorAlgebras.carField_anticomm, Lightlike.OperatorAlgebras.car_wick, Lightlike.OperatorAlgebras.car_wick_two]
-  status: proven
+  status: partial
+  gap: "the sum over pairings with the sign of the pairing permutation (Molinari (28)) and a reference state with infinitely many modes; the Lean has the first-row recursion for finitely many modes (Fin n)"
   tier: established
   source: pending
   review: kernel-checked
@@ -5333,7 +5335,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARWickFour.lean
   decls: [Lightlike.OperatorAlgebras.wick_four, Lightlike.OperatorAlgebras.pairOf_carField, Lightlike.OperatorAlgebras.car_wick_four]
-  status: proven
+  status: partial
+  gap: "the four-point formula as the case of the general pairing-sum theorem for any reference state (Molinari, Example IV.7, (30)); the Lean has the expansion of the first-row recursion for four fields and its finite-mode CAR instance"
   tier: established
   source: pending
   review: kernel-checked
