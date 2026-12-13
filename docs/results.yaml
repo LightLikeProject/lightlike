@@ -9253,22 +9253,31 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/OneLoop.lean
   decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop, Lightlike.FieldTheory.DimReg.lintegral_oneLoop, Lightlike.FieldTheory.DimReg.schwinger_rpow_neg]
-  status: proven
+  status: partial
+  gap: "the case a = 0, U = 1 of the source's master formula, in Euclidean form: no numerator power (-k^2)^a and no general U"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
+      - {ref: weinzierl-2006, location: "eq. (2.40)", check: "Euclidean"}
   review: kernel-checked
-  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Compared with Weinzierl (2006), eq. (2.63), p. 15, and eq. (2.40), p. 12 (read): the master formula ∫ d^Dk/(iπ^{D/2}) (−k²)^a/[−Uk² + F]^ν = Γ(D/2 + a)Γ(ν − D/2 − a)/(Γ(D/2)Γ(ν)) U^{−D/2−a}/F^{ν−D/2−a}, after the Wick rotation (2.40) and the shift of the loop momentum, gives at a = 0, U = 1, F = M − |q|² the formula here, constants included. Narrower than the source: a = 0 and U = 1 only. The source states the formula formally; here integrability is proved for integer 0 < d < 2ν."
   since: unreleased
 - id: LL-0720
   title: "The master formula continued in the dimension: F(D) = π^{D/2} Γ(ν − D/2)/Γ(ν) · a^{D/2 − ν} is meromorphic on ℂ, equals the master integral at its integer dimensions, and its poles are exactly the points D = 2ν + 2j, j ∈ ℕ, all simple"
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/Continuation.lean
   decls: [Lightlike.FieldTheory.DimReg.dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster, Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster]
-  status: proven
+  status: partial
+  gap: "the case a = 0, U = 1 of the source's master formula, in Euclidean form: no numerator power (-k^2)^a and no general U"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
+      - {ref: weinzierl-2006, location: "eq. (2.40)", check: "Euclidean"}
+      - {ref: weinzierl-2006, location: "eq. (2.54)", check: "Laurent expansion"}
   review: kernel-checked
-  note: "For ν > 0 and a = M − |q|² > 0. Simple poles as meromorphicOrderAt = −1; analytic at every other point. The continuation is through the Gamma function, not an axiomatic D-dimensional integral. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  note: "For ν > 0 and a = M − |q|² > 0. Simple poles as meromorphicOrderAt = −1; analytic at every other point. The continuation is through the Gamma function, not an axiomatic D-dimensional integral. Compared with Weinzierl (2006), eq. (2.63), p. 15, Section 2.4.5 and eq. (2.54), p. 13 (read): the source continues the integer-D results through the Gamma function, whose poles are at 0, −1, −2, …, with Γ(ε) = 1/ε − γ_E + O(ε). Narrower than the source: the case a = 0, U = 1 of (2.63), as in LL-0719. That every pole is simple is proved here; the source shows it at ε = 0 only."
   since: unreleased
 - id: LL-0721
   title: "The massive tadpole π^{d/2} Γ(1 − d/2) m^{d−2}: the case ν = 1, q = 0, M = m² of the master integral, with simple poles at d = 2, 4, 6, …; at d = 4 its dimensionally regularised finite part π² m² (γ − 1 + log π + log m²) differs from the hard-cutoff finite part π² m² log m²"
@@ -9277,9 +9286,11 @@
   decls: [Lightlike.FieldTheory.DimReg.tadpole, Lightlike.FieldTheory.DimReg.integral_tadpole_eq, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole, Lightlike.FieldTheory.DimReg.analyticAt_tadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole_eq, Lightlike.FieldTheory.DimReg.tendsto_cutoffTadpole_finitePart, Lightlike.FieldTheory.DimReg.tendsto_tadpole_finitePart, Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
   review: kernel-checked
-  note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. Source pending: the tadpole value is to be registered with Weinzierl, arXiv:hep-ph/0604068, at a location its record confirms; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
+  note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. The tadpole value is the case ν = 1, a = 0, U = 1, F = m² of Weinzierl (2006), eq. (2.63), p. 15 (read), as the title says; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
   since: unreleased
 - id: LL-0722
   title: Trust checks of linearized stability, ẋ = −x stable and ẋ = x unstable, the centre outside both theorems, and a non-normal Jordan block stable

@@ -6045,14 +6045,24 @@
   "citations_via": "OpenAlex"
  },
  "weinzierl-2006": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "The Art of Computing Loop Integrals",
   "locations": {
    "eq. (2.27)": {
     "verified": true,
     "snippet": "(2.27) i=1 The proof of this formula can be found in many text books and is not repeated here. The price we have to pay for converting the product into a sum are (n − 1) additional integrations. Let us look at the exampl",
+    "why": null
+   },
+   "eq. (2.40)": {
+    "verified": true,
+    "snippet": "(2.40) iπ D/2 π D/2 whenever there are no poles inside the contour of fig. 2 and the arcs at infinity give a vanishing contribution. The integral on the r.h.s. is now over D-dimensional Euclidean space. Eq. (2.40) justif",
+    "why": null
+   },
+   "eq. (2.54)": {
+    "verified": true,
+    "snippet": "(2.54) ε 14 Stefan Weinzierl Euler’s Beta function is defined for Re(x) > 0 and Re(y) > 0 by Z1 B(x, y) = tx−1 (1 − t)y−1 dt, (2.55) 0 or equivalently by Z∞ tx−1 B(x, y) = dt. (2.56) (1 + t)x+y 0 The Beta function can be",
     "why": null
    },
    "eq. (2.63)": {
