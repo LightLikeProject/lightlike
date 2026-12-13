@@ -225,7 +225,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/Homogeneous.lean
   decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
-  status: proven
+  status: partial
+  gap: "Martin-Dussaud §7.3.6 states the Casimir values for the operators of the principal series on its representation space; the Lean values are for the differential operators on homogeneous C² functions and on functions of the chart z ∈ ℂ, not for the Casimir operators on L²(ℂ) with their domains."
   tier: established
   source:
     refs:
