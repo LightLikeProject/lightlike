@@ -737,7 +737,7 @@
   title: The Dehn–Sommerville relations 2N₃ = 5N₄ and 2N₁ − 3N₂ + 6N₃ − 10N₄ = 0 for closed combinatorial 4-manifolds
   area: DynamicalTriangulations
   file: Lightlike/DynamicalTriangulations/DehnSommerville.lean
-  decls: [Lightlike.PL.SComplex.IsClosedCombManifold.two_mul_card_eq, Lightlike.PL.SComplex.IsClosedCombManifold.dehnSommerville]
+  decls: [Lightlike.PL.SComplex.IsClosedCombManifold.two_mul_card_eq, Lightlike.PL.SComplex.IsClosedCombManifold.dehnSommerville, Lightlike.PL.SComplex.IsClosedCombManifold.euler_relation, Lightlike.PL.SComplex.IsClosedCombManifold.euler_relation_eq]
   status: proven
   tier: established
   main: true
@@ -745,7 +745,7 @@
     refs:
       - {ref: ambjorn-jurkiewicz-loll-2001, location: "Section 3.2, eq. (26)", check: "Dehn-Sommerville"}
   review: kernel-checked
-  note: "N_k is the number of faces with k + 1 vertices of a complex in Lightlike.PL. In every dimension n, a face with n vertices of a closed combinatorial n-manifold lies in exactly two top faces and 2N_{n-1} = (n + 1)N_n; in dimension 4 the second relation follows from the Euler characteristic 0 of the vertex links, which are PL 3-spheres. As checks, the boundary of the 5-simplex is a closed combinatorial 4-manifold with N = (6, 15, 20, 15, 6), computed by the kernel, and two 4-simplices glued along a tetrahedron are not a manifold and violate 2N₃ = 5N₄. These are the combinatorial input of four-dimensional dynamical triangulations; the Einstein–Regge action, causal triangulations and ergodicity of the moves are not formalized here. The first relation of the cited eq. (26), the Euler relation N₀ − N₁ + N₂ − N₃ + N₄ = χ, is not included."
+  note: "N_k is the number of faces with k + 1 vertices of a complex in Lightlike.PL. In every dimension n, a face with n vertices of a closed combinatorial n-manifold lies in exactly two top faces and 2N_{n-1} = (n + 1)N_n; in dimension 4 the second relation follows from the Euler characteristic 0 of the vertex links, which are PL 3-spheres. As checks, the boundary of the 5-simplex is a closed combinatorial 4-manifold with N = (6, 15, 20, 15, 6), computed by the kernel, and two 4-simplices glued along a tetrahedron are not a manifold and violate 2N₃ = 5N₄. These are the combinatorial input of four-dimensional dynamical triangulations; the Einstein–Regge action, causal triangulations and ergodicity of the moves are not formalized here. The first relation of the cited eq. (26), the Euler relation N₀ − N₁ + N₂ − N₃ + N₄ = χ, is euler_relation, with χ the Euler characteristic SComplex.euler; it is a topological invariant: stellar equivalent closed combinatorial 4-manifolds, equivalently PL homeomorphic ones (Newman's theorem, LL-0064), have the same alternating count (euler_relation_eq, through StellarEquiv.euler_eq). For the boundary of the 5-simplex, 6 − 15 + 20 − 15 + 6 = 2, the Euler characteristic of S⁴."
   since: 0.2.0
 - id: LL-0056
   title: Expansion of the squared geodesic distance about the midpoint to sixth order, uniformly on compact sets, with the order sharp
@@ -788,7 +788,7 @@
   title: "The Einstein–Regge action of dynamical triangulations in terms of N₀, N₄ and χ, and its change under the 1-5, 2-4, 3-3 and 4-2 Pachner moves"
   area: DynamicalTriangulations
   file: Lightlike/DynamicalTriangulations/Action.lean
-  decls: [Lightlike.DynamicalTriangulations.dtAction_eq, Lightlike.DynamicalTriangulations.dtAction_move, Lightlike.DynamicalTriangulations.dtAction_move_one_five]
+  decls: [Lightlike.DynamicalTriangulations.dtAction_eq, Lightlike.DynamicalTriangulations.dtAction_move, Lightlike.DynamicalTriangulations.dtAction_move_one_five, Lightlike.PL.IsCombManifold4.euler4_eq_euler, Lightlike.PL.IsCombManifold4.euler4_eq_of_stellarEquiv]
   status: proven
   tier: established
   source:
@@ -796,7 +796,7 @@
       - {ref: ambjorn-jurkiewicz-loll-2001, location: "eq. (42)", check: "standard form of the action"}
       - {ref: ambjorn-jurkiewicz-loll-2001, location: "Section 3.2, eq. (26)", check: "Dehn-Sommerville"}
   review: kernel-checked
-  note: "For a closed combinatorial 4-manifold the action −κ₂N₂ + κ₄N₄ equals −2κ₂N₀ + (κ₄ − 2κ₂)N₄ + 2κ₂χ, through N₂ = 2N₀ + 2N₄ − 2χ from the Dehn–Sommerville relations (LL-0055). A move with 2 ≤ #σ and 2 ≤ #τ keeps N₀ and χ and changes the action by (#σ − #τ)(κ₄ − 2κ₂), so the 3-3 move leaves it unchanged; the 1-5 move adds one vertex and changes it by −2κ₂ + 4(κ₄ − 2κ₂) (dtAction_move_one_five). Kernel checks: the boundary of the 5-simplex has action −20κ₂ + 6κ₄ (dtAction_sphere), and the formula without the χ term gives −24κ₂ + 6κ₄ there, the wrong value. Not covered: the Lorentzian action of causal dynamical triangulations, which weighs (4,1) and (3,2) simplices differently. As a non-vacuity check, the 1-5 move of the boundary of the 5-simplex with a new vertex changes the action by −2κ₂ + 4(κ₄ − 2κ₂) (sphere7_dtAction_move), and a 2-4 move on the result by 2(κ₄ − 2κ₂), the formula with #σ = 4 and #τ = 2 (sphere7_dtAction_move24)."
+  note: "For a closed combinatorial 4-manifold the action −κ₂N₂ + κ₄N₄ equals −2κ₂N₀ + (κ₄ − 2κ₂)N₄ + 2κ₂χ, through N₂ = 2N₀ + 2N₄ − 2χ from the Dehn–Sommerville relations (LL-0055). A move with 2 ≤ #σ and 2 ≤ #τ keeps N₀ and χ and changes the action by (#σ − #τ)(κ₄ − 2κ₂), so the 3-3 move leaves it unchanged; the 1-5 move adds one vertex and changes it by −2κ₂ + 4(κ₄ − 2κ₂) (dtAction_move_one_five). Kernel checks: the boundary of the 5-simplex has action −20κ₂ + 6κ₄ (dtAction_sphere), and the formula without the χ term gives −24κ₂ + 6κ₄ there, the wrong value. The χ here, euler4, is the Euler characteristic of the generated complex (euler4_eq_euler) and the same for stellar equivalent, equivalently PL homeomorphic, closed combinatorial 4-manifolds (euler4_eq_of_stellarEquiv), so at fixed topology the action depends on N₀ and N₄ only. Not covered: the Lorentzian action of causal dynamical triangulations, which weighs (4,1) and (3,2) simplices differently. As a non-vacuity check, the 1-5 move of the boundary of the 5-simplex with a new vertex changes the action by −2κ₂ + 4(κ₄ − 2κ₂) (sphere7_dtAction_move), and a 2-4 move on the result by 2(κ₄ − 2κ₂), the formula with #σ = 4 and #τ = 2 (sphere7_dtAction_move24)."
   since: 0.2.0
 - id: LL-0060
   title: At a flat SU(2) connection on a 2-complex the twisted coboundary d1 is the differential of the holonomy map, so H² = 0 iff every face-holonomy variation is realised
