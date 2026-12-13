@@ -6598,7 +6598,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/BarrettCrane.lean
   decls: [Lightlike.SpinFoam.BC.simple_iff]
-  status: proven
+  status: partial
+  gap: "Perez eq. (129) states the weak simplicity criterion for every Barbero-Immirzi parameter gamma; the Lean covers gamma = 0 only."
   tier: frontier
   source:
     refs:
