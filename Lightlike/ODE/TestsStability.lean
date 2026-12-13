@@ -1,4 +1,4 @@
-import Lightlike.ODE.OpenDomain
+import Lightlike.ODE.Instability
 
 /-!
 # Trust checks for linearized stability

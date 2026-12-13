@@ -44,12 +44,12 @@ exponentially stable at 0 by the open-set form [5].
 1. Lightlike/ODE/LinearizedStability.lean - `ODE.IsLyapunovStable`, `ODE.IsAsymptoticallyStable`,
    `ODE.IsExponentiallyStable`, `ODE.IsExponentiallyStable.isAsymptoticallyStable`,
    `ODE.exists_genEigen_decomposition`, `ODE.exists_norm_exp_smul_le`, `ODE.norm_exp_le_of_re_neg`
-2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`
+2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`,
+   `ODE.isExponentiallyStable_of_re_neg_of_contDiffOn`
 3. Lightlike/ODE/Instability.lean - `ODE.exists_spectral_split`, `ODE.exists_spectral_gap`,
-   `ODE.not_isLyapunovStable_of_re_pos`
+   `ODE.not_isLyapunovStable_of_re_pos`, `ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn`
 4. Lightlike/ODE/OpenDomain.lean - `ODE.IsExponentiallyStable.of_eqOn_ball`, `ODE.IsLyapunovStable.of_eqOn_ball`,
-   `ODE.exists_contDiff_eventuallyEq`, `ODE.isExponentiallyStable_of_re_neg_of_contDiffOn`,
-   `ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn`
+   `ODE.exists_contDiff_eventuallyEq`
 5. Lightlike/ODE/TestsStability.lean - `ODE.neg_isAsymptoticallyStable`, `ODE.id_not_isLyapunovStable`,
    `ODE.centre_not_re_neg`, `ODE.centre_not_re_pos`, `ODE.jordan_symm_not_negDef`,
    `ODE.jordan_isAsymptoticallyStable`, `ODE.cutoffNeg_isExponentiallyStable`

@@ -1,4 +1,4 @@
-import Lightlike.ODE.Instability
+import Lightlike.ODE.LinearizedStability
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
@@ -16,10 +16,14 @@ set agrees near `x₀` with a field of class `C¹` on the whole space, its produ
 
 ## Main results
 
-* `Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn`: Teschl, Theorem 6.10, for `f` of class `C¹` on an
-  open set containing `x₀`.
-* `Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn`: Berglund, Corollary 2.2.11, for `f` of class `C¹`
-  on an open set containing `x₀`.
+* `IsExponentiallyStable.of_eqOn_ball`, `IsLyapunovStable.of_eqOn_ball`: stability depends only on the field near the
+  equilibrium.
+* `exists_contDiff_eventuallyEq`: a field of class `C¹` on an open set agrees near a point with a field of class `C¹`
+  everywhere.
+
+They give `isExponentiallyStable_of_re_neg_of_contDiffOn` (Teschl, Theorem 6.10, in `Linearization.lean`) and
+`not_isLyapunovStable_of_re_pos_of_contDiffOn` (Berglund, Corollary 2.2.11, in `Instability.lean`) for `f` of class
+`C¹` on an open set containing `x₀`.
 
 The values of `f` outside the open set play no role: the stability notions only see solutions that start near `x₀`,
 and those that stay near `x₀`.
@@ -176,39 +180,5 @@ theorem exists_contDiff_eventuallyEq [FiniteDimensional ℝ E] {f : E → E} {U 
         simp [hy]
       exact contDiffAt_const.congr_of_eventuallyEq hz
   · simp [φ.one_of_mem_closedBall (mem_closedBall.2 (le_of_lt (mem_ball.1 hx)))]
-
-variable {n : ℕ}
-
-/-- **Linearized stability on an open set (Teschl, Theorem 6.10).** For `f` of class `C¹` on an open set `U ∋ x₀`
-with `f x₀ = 0`, if every complex eigenvalue of `Df(x₀)` has negative real part, then `x₀` is exponentially stable,
-and in particular asymptotically stable. The values of `f` outside `U` play no role. -/
-theorem isExponentiallyStable_of_re_neg_of_contDiffOn {f : (Fin n → ℝ) → Fin n → ℝ} {x₀ : Fin n → ℝ}
-    {U : Set (Fin n → ℝ)} (hU : IsOpen U) (hx₀ : x₀ ∈ U) (hf : ContDiffOn ℝ 1 f U) (h0 : f x₀ = 0)
-    (hre : ∀ μ, IsComplexEigenvalue (LinearMap.toMatrix' (fderiv ℝ f x₀ : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))) μ →
-      μ.re < 0) :
-    IsExponentiallyStable f x₀ ∧ IsAsymptoticallyStable f x₀ := by
-  obtain ⟨g, hg, r, hr, hfg⟩ := exists_contDiff_eventuallyEq hU hx₀ hf
-  have hev : g =ᶠ[𝓝 x₀] f := Filter.eventuallyEq_of_mem (ball_mem_nhds x₀ hr) fun x hx => (hfg hx).symm
-  have hD : fderiv ℝ g x₀ = fderiv ℝ f x₀ := hev.fderiv_eq
-  have hg0 : g x₀ = 0 := by rw [← hfg (mem_ball_self hr), h0]
-  have hexp := (isExponentiallyStable_of_re_neg hg hg0 (by rw [hD]; exact hre)).1
-  have hf' := hexp.of_eqOn_ball hr hfg
-  exact ⟨hf', hf'.isAsymptoticallyStable⟩
-
-/-- **Linearized instability on an open set (Berglund, Corollary 2.2.11).** For `f` of class `C¹` on an open set
-`U ∋ x₀` with `f x₀ = 0`, if some complex eigenvalue of `Df(x₀)` has positive real part, then `x₀` is not Lyapunov
-stable. The values of `f` outside `U` play no role. -/
-theorem not_isLyapunovStable_of_re_pos_of_contDiffOn {f : (Fin n → ℝ) → Fin n → ℝ} {x₀ : Fin n → ℝ}
-    {U : Set (Fin n → ℝ)} (hU : IsOpen U) (hx₀ : x₀ ∈ U) (hf : ContDiffOn ℝ 1 f U) (h0 : f x₀ = 0)
-    (hre : ∃ μ, IsComplexEigenvalue (LinearMap.toMatrix' (fderiv ℝ f x₀ : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))) μ ∧
-      0 < μ.re) :
-    ¬ IsLyapunovStable f x₀ := by
-  obtain ⟨g, hg, r, hr, hfg⟩ := exists_contDiff_eventuallyEq hU hx₀ hf
-  have hev : g =ᶠ[𝓝 x₀] f := Filter.eventuallyEq_of_mem (ball_mem_nhds x₀ hr) fun x hx => (hfg hx).symm
-  have hD : fderiv ℝ g x₀ = fderiv ℝ f x₀ := hev.fderiv_eq
-  have hg0 : g x₀ = 0 := by rw [← hfg (mem_ball_self hr), h0]
-  intro hst
-  exact not_isLyapunovStable_of_re_pos hg hg0 (by rw [hD]; exact hre)
-    (hst.of_eqOn_ball hr (fun x hx => (hfg hx).symm))
 
 end Lightlike.ODE
