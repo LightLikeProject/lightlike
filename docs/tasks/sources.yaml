@@ -1192,6 +1192,14 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  wilde-2017:
+    cite: "M. M. Wilde, From classical to quantum Shannon theory, Cambridge University Press (2017), arXiv:1106.1445"
+    title: "From Classical to Quantum Shannon Theory"
+    arxiv: "1106.1445"
+  witten-mini-2018:
+    cite: "E. Witten, A mini-introduction to information theory (2018), arXiv:1805.11965"
+    title: "A Mini-Introduction To Information Theory"
+    arxiv: "1805.11965"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
