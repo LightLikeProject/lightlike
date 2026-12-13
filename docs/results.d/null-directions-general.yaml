@@ -1,0 +1,26 @@
+- id: LL-XXXX-a
+  title: "In every dimension d + 1 ≥ 2, a Lorentz matrix Λ of ℝ^{1,d} with Λ₀₀ > 0 sends the future null vector (1, n), n a unit vector of ℝ^d, to K (1, n') with K > 0 the time component of Λ (1, n) and n' a unit vector"
+  area: GR
+  file: Lightlike/GR/AdSConformalBoundary/NullDirectionGeneral.lean
+  decls: [Lightlike.NullDir.nullDirFactor_pos, Lightlike.NullDir.mulVec_nullVec_eq, Lightlike.NullDir.sum_sq_nullDirMap]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: minguzzi-2016, location: "Section 2, p. 4", check: "conformal"}
+  review: kernel-checked
+  note: "The every-dimension form of LL-0541. Minguzzi (2016), Section 2, p. 4, states for two observers and a future null direction y normalised against each that y' = s y with s > 0, on a tangent space of any dimension; with u' = Λ⁻¹e₀ this is Λ (1, n) = K (1, n') with K > 0 and |n'| = 1. Proof as for d = 3: the first row of Λ η Λᵀ = η gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1, Cauchy-Schwarz makes K positive, and the Minkowski square makes n' a unit vector. For d = 3 the factor and the map are those of LL-0541 (nullDirFactor_three, nullDirMap_three, by rfl); non-vacuity in ℝ^{1,1}: the boost with cosh = 5/4 sends the direction +1 to itself with factor 2 (nullDirFactor_boost_two)."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "For every d ≥ 1, the isometry group of anti-de Sitter space AdS_{d+1} acts conformally on its conformal boundary: for Λ with Λᵀ η' Λ = η', η' = diag(-1, -1, 1, …, 1) on ℝ^{2,d}, and a boundary point (cos τ, sin τ, ω), ω ∈ S^{d-1}, the image is ρ (cos τ', sin τ', ω') with ρ > 0 and |ω'| = 1, this is a group action, and the boundary metric -dτ² + dΩ² is multiplied by ρ⁻²"
+  area: GR
+  file: Lightlike/GR/AdSConformalBoundary/AdSBoundaryGeneral.lean
+  decls: [Lightlike.AdSGen.ads_isometry_conformal_boundary, Lightlike.AdSGen.bdyMetric_conformal, Lightlike.AdSGen.factor_mul]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: sleight-2017, location: "Section 1.2", check: "light cone"}
+  review: kernel-checked
+  note: "The every-dimension form of LL-0553. Sleight (2017), Section 1.2: the AdS_{d+1} boundary is the projectivised light cone of ℝ^{2,d}, on which SO(d, 2) acts conformally; the section (cos τ, sin τ, ω) fixes the representative with conformal-boundary metric -dτ² + dΩ² of S¹ × S^{d-1}. Proof as for d = 3, with the sum over the d sphere components in place of three terms: the image is never zero (Λ is injective and the point is not 0), so ρ > 0; ω' is a unit vector because Λ preserves η'; the group law follows by uniqueness of the positive scaling; conformality from the derivative of the image curve Λ (X + t T), with Lagrange's identity in the (X₀, X₁) plane. For d = 3 the form, the section and the factor are those of LL-0553 (eta2_three, nullVec_three, factor_three). The angle τ' is read through (cos τ', sin τ'), as in LL-0553."
+  since: unreleased
