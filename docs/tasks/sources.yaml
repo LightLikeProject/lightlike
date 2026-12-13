@@ -226,6 +226,22 @@ references:
     cite: "C. Thomassen, The Jordan-Schönflies theorem and the classification of surfaces, Amer. Math. Monthly 99 (1992) 116-130"
     title: "The Jordan-Schönflies Theorem and the Classification of Surfaces"
     doi: 10.1080/00029890.1992.11995820
+  bouchitte-2006:
+    cite: "G. Bouchitté, Convex analysis and duality, Encyclopedia of Mathematical Physics (2006) 642-652, arXiv:2004.09330"
+    title: "Convex analysis and duality"
+    arxiv: "2004.09330"
+  jackson-kempf-morales-2017:
+    cite: "D. M. Jackson, A. Kempf and A. H. Morales, A robust generalization of the Legendre transform for QFT, arXiv:1612.00462"
+    title: "A robust generalization of the Legendre transform for QFT"
+    arxiv: "1612.00462"
+  lalwani-2014:
+    cite: "K. Lalwani, Triangulation and classification of 2-manifolds, M.Phil. dissertation, University of Delhi (2014), arXiv:1407.8478"
+    title: "Triangulation and classification of 2-manifolds"
+    arxiv: "1407.8478"
+  cunningham-zach-friedl-2026:
+    cite: "G. Cunningham, D. Zach and S. Friedl, Formalizing abstract simplicial complexes and stellar subdivisions in Lean, arXiv:2607.10216 (2026)"
+    title: "Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean"
+    arxiv: "2607.10216"
   klazar-2026:
     cite: "M. Klazar, Thomassen's proof and Filippov's proof of the Weak Jordan Theorem, arXiv:2604.04296 (2026)"
     title: "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem"
