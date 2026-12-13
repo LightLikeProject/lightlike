@@ -6553,7 +6553,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Curvature.lean
   decls: [Lightlike.minkowski_flat]
-  status: proven
+  status: partial
+  gap: "Carroll (p. 77) states flatness for every metric with constant components in some coordinate system; the Lean proves it for the Minkowski metric eta only."
   tier: established
   kind: elementary
   source:
