@@ -199,7 +199,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The formula D² = ∇*∇ + R/2 is shown to fail on the 2-sphere"
-        decls: [Lightlike.Dirac.sphere_half_formula_fails, Lightlike.Dirac.stereo_two_half_fails, Lightlike.Dirac.curvatureTerm_sphere]
+        decls: [Lightlike.Dirac.sphere_half_operator_fails, Lightlike.Dirac.sphere_half_formula_fails, Lightlike.Dirac.stereo_two_half_fails, Lightlike.Dirac.curvatureTerm_sphere]
         hint: "Weak: scalar inequality s/2 ≠ s/4 for s = 2, not a failure of an operator identity."
       - id: c1
         kind: catalogue

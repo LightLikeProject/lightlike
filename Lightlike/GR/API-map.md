@@ -295,7 +295,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 72. Lightlike/Dirac/SpinLichnerowicz.lean - `Dirac.SpinStructure.dirac_sq_eq_rough_add_scal_div_four`,
     `Dirac.SpinStructure.dirac_sq`
 73. Lightlike/Dirac/SpinorLichnerowicz.lean - `Dirac.SpinorSection.dirac_dirac`
-74. Lightlike/Dirac/SphereSpectrumSections.lean - `Dirac.sphere_dirac_spectrum_sections`, `Dirac.eigenSections`,
+74. Lightlike/Dirac/SphereSpectrumSections.lean - `Dirac.sphere_dirac_spectrum_sections`, `Dirac.sphere_half_operator_fails`, `Dirac.eigenSections`,
     `Dirac.mem_eigenSections`
 75. Lightlike/Geometry/Riemannian/HeatTrace.lean - `Riemannian.heatTrace_hasHeatExpansion`
 76. Lightlike/Geometry/Riemannian/HeatTraceGeneral.lean - `Riemannian.heatTrace_hasHeatExpansion_general`
