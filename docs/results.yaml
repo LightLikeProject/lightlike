@@ -176,8 +176,9 @@
     refs:
       - {ref: brocker-tom-dieck-1985, location: "Chapter: Elementary Representation Theory|10.1007/978-3-662-12918-0_2"}
       - {ref: lawson-michelsohn-1989, location: "Chapter: I. Clifford Algebras, Spin Groups and Their Representations|10.1515/9781400883912-004"}
+      - {ref: martin-dussaud-2019, location: "§7.1", check: "cartesian product"}
   review: kernel-checked
-  note: "T-UP-10 (G3-149) is not started: the upstream form needs the classification of the representations of SU(2) and the double cover in Mathlib first (T-UP-2, T-UP-8), which this project has not upstreamed."
+  note: "T-UP-10 (G3-149) is not started: the upstream form needs the classification of the representations of SU(2) and the double cover in Mathlib first (T-UP-2, T-UP-8), which this project has not upstreamed. Martin-Dussaud (arXiv:1902.08439) §7.1 (read): the Lie algebra of SU(2) × SU(2) and sl2(C)_R share their finite-dimensional representation theory, and by Peter-Weyl the irreps of a cartesian product are the tensor products of irreps of the factors, the representations (j1, j2) on Q_j1 ⊗ Q_j2; spin4Rep_complete states this for continuous irreducible representations of Spin4 = SU(2) × SU(2) on ℂ^d, with spin4Mat n m the (n/2, m/2) representation."
   since: 0.1.0
 - id: LL-0013
   title: Clebsch–Gordan decomposition of (j₊, j₋) on the diagonal SU(2)
@@ -190,8 +191,9 @@
     refs:
       - {ref: edmonds-1957, location: "Chapter: Chapter 3. The Coupling of Angular Momentum Vectors|10.1515/9781400884186-004"}
       - {ref: varshalovich-1988, location: "Chapter: Clebsch-Gordan Coefficients and 3jm Symbols|10.1142/9789814415491_0009"}
+      - {ref: martin-dussaud-2019, location: "eq. (7)", check: "direct sum of irreps"}
   review: kernel-checked
-  note: "The comparison with Edmonds (1957) and Varshalovich et al. (1988) is pending: the books were not read at the cited locations."
+  note: "The comparison with Edmonds (1957) and Varshalovich et al. (1988) is pending: the books were not read at the cited locations. Martin-Dussaud (arXiv:1902.08439) §5.1, eq. (7) (read): Q_j1 ⊗ Q_j2 is equivalent, as a representation of SU(2), to the direct sum of Q_k for k from |j1 - j2| to j1 + j2; spin4_diag_clebschGordan is this for the restriction of the (n/2, m/2) representation of Spin4 to the diagonal SU(2), with the blocks of spin (n + m)/2 - k for k ≤ min(n, m) (cgMat)."
   since: 0.1.0
 - id: LL-0014
   title: SL(2,ℂ) is unimodular
