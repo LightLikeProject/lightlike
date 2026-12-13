@@ -538,7 +538,8 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 130. Lightlike/OperatorAlgebras/CARWick.lean - `OperatorAlgebras.carField`,
      `OperatorAlgebras.carField_anticomm`, `OperatorAlgebras.car_wick`, `OperatorAlgebras.car_wick_two`
 131. Lightlike/OperatorAlgebras/StoneMomentum/MomentumCapstone.lean -
-     `OperatorAlgebras.StoneMomentum.stone_theorem`
+     `OperatorAlgebras.StoneMomentum.stone_theorem`, `OperatorAlgebras.UnitaryGroup.eq_expUnitary_generator`,
+     `OperatorAlgebras.UnitaryGroup.generator_invariant`, `OperatorAlgebras.UnitaryGroup.neg_generator_apply`
 132. Lightlike/OperatorAlgebras/EntropyBell.lean - `OperatorAlgebras.strong_subadditivity`,
      `OperatorAlgebras.bell_entropies`, `OperatorAlgebras.bell_conditional_entropy_neg`, `OperatorAlgebras.bell_conditional_entropy`
 133. Lightlike/OperatorAlgebras/CompactDualIso.lean - `OperatorAlgebras.compact_dual_eq_traceClass_proof`
