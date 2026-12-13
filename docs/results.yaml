@@ -3617,27 +3617,27 @@
   title: "First law of Kerr black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H dJ, with kappa the closed form sqrt(M^2 - a^2)/(2 M r_plus), along any differentiable family of non-extremal Kerr black holes"
   area: GR
   file: Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean
-  decls: [Lightlike.GR.KerrFirstLaw.kerr_first_law]
+  decls: [Lightlike.GR.KerrFirstLaw.kerr_first_law, Lightlike.GR.KerrFirstLaw.kn_first_law, Lightlike.GR.KerrFirstLaw.kn_first_law_of_le]
   status: proven
   tier: established
   source:
     refs:
-      - {ref: carlip-2014, location: "Section 2", check: "first law"}
+      - {ref: carlip-2014, location: "eq. (2.1)", check: "first law"}
   review: kernel-checked
-  note: "Geometric units G = c = 1, 0 < M and a^2 < M^2 along the family (M t, a t). A = 4 pi (r_+^2 + a^2) is the exact Kerr horizon area (kerrArea), J = M a, with kappa and Omega_H as in Lightlike/GR/KerrHorizon.lean. Curve form: A and J are differentiable and the identity holds for their derivatives. Row G1-066, milestone GE6. Here kappa is the surface gravity of the Killing horizon: kerr_surfaceGravity (Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean) shows that kerrKappa^2 is the limit (grad N . grad N)/(-4N) of N = chi.chi at r = r_+ for the Killing field chi = d_t + Omega_H d_phi (kerr_chi_isKilling), for a^2 < M^2."
+  note: "Geometric units G = c = 1, 0 < M and a^2 < M^2 along the family (M t, a t). A = 4 pi (r_+^2 + a^2) is the exact Kerr horizon area (kerrArea), J = M a, with kappa and Omega_H as in Lightlike/GR/KerrHorizon.lean. Curve form: A and J are differentiable and the identity holds for their derivatives. Row G1-066, milestone GE6. Here kappa is the surface gravity of the Killing horizon: kerr_surfaceGravity (Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean) shows that kerrKappa^2 is the limit (grad N . grad N)/(-4N) of N = chi.chi at r = r_+ for the Killing field chi = d_t + Omega_H d_phi (kerr_chi_isKilling), for a^2 < M^2. The charged case (2.1), δM = κ/(8π) δA + Ω_H δJ + Φ_H δQ, is kn_first_law: along every differentiable family (M t, a t, Q t) with 0 < M and a² + Q² < M², with the Kerr–Newman closed forms r₊ = M + √(M² − a² − Q²), A = 4π(r₊² + a²), J = Ma, Ω_H = a/(r₊² + a²), κ = (r₊ − M)/(r₊² + a²), Φ_H = Q r₊/(r₊² + a²) (knArea, knOmega, knKappa, knPhi in KerrArea.lean); at Q = 0 these are the Kerr forms (knRplus_zero, knKappa_zero, knOmega_zero), so kerr_first_law is its uncharged case. Extremal families are included by kn_first_law_of_le: for a family with a² + Q² ≤ M² near t along which √(M² − a² − Q²) is differentiable at t, the same identity holds (κ = 0 at an extremal point)."
   since: unreleased
 - id: LL-0271
   title: "Smarr formula for Kerr, M = 2 Omega_H J + kappa A/(4 pi), with kappa the closed form sqrt(M^2 - a^2)/(2 M r_plus), for 0 < M and a^2 <= M^2"
   area: GR
   file: Lightlike/GR/KerrFirstLaw/KerrArea.lean
-  decls: [Lightlike.GR.KerrFirstLaw.kerr_smarr]
+  decls: [Lightlike.GR.KerrFirstLaw.kerr_smarr, Lightlike.GR.KerrFirstLaw.kn_smarr]
   status: proven
   tier: established
   source:
     refs:
-      - {ref: carlip-2014, location: "Section 2", check: "Smarr"}
+      - {ref: townsend-1997, location: "eq. (6.77)", check: "Smarr"}
   review: kernel-checked
-  note: "Uses the exact Kerr area 4 pi (r_+^2 + a^2); a control (kerr_smarr_wrongArea_fails in Lightlike/GR/KerrControl.lean) shows the Schwarzschild area 4 pi r_+^2 makes the formula fail for a != 0. Row G1-066, milestone GE6. Here kappa is the surface gravity of the Killing horizon: kerr_surfaceGravity (Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean) shows that kerrKappa^2 is the limit (grad N . grad N)/(-4N) of N = chi.chi at r = r_+ for the Killing field chi = d_t + Omega_H d_phi (kerr_chi_isKilling), for a^2 < M^2. At a^2 = M^2 (extremal) kappa = 0 is the closed form only."
+  note: "Uses the exact Kerr area 4 pi (r_+^2 + a^2); a control (kerr_smarr_wrongArea_fails in Lightlike/GR/KerrControl.lean) shows the Schwarzschild area 4 pi r_+^2 makes the formula fail for a != 0. Row G1-066, milestone GE6. Here kappa is the surface gravity of the Killing horizon: kerr_surfaceGravity (Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean) shows that kerrKappa^2 is the limit (grad N . grad N)/(-4N) of N = chi.chi at r = r_+ for the Killing field chi = d_t + Omega_H d_phi (kerr_chi_isKilling), for a^2 < M^2. At a^2 = M^2 (extremal) kappa = 0 is the closed form only. The charged Smarr formula M = 2 Ω_H J + κ A/(4π) + Φ_H Q for Kerr–Newman is kn_smarr, for 0 < M and a² + Q² ≤ M², with the closed forms r₊ = M + √(M² − a² − Q²), A = 4π(r₊² + a²), J = Ma, Ω_H = a/(r₊² + a²), κ = (r₊ − M)/(r₊² + a²), Φ_H = Q r₊/(r₊² + a²); at Q = 0 these are the Kerr forms (knRplus_zero, knKappa_zero, knOmega_zero), so kerr_smarr is its uncharged case. The charged formula is Townsend (1997), eq. (6.77): M = κA/4π + 2Ω_H J + Φ_H Q."
   since: unreleased
 - id: LL-0272
   title: A faithful state of a finite matrix algebra is KMS at inverse temperature beta = -1 for its modular dynamics, generated by log rho
@@ -8016,14 +8016,14 @@
   title: "g_tt = a² sin²θ/ρ² ≥ 0 where Δ = 0 (Carroll (7.126))"
   area: GR
   file: Lightlike/GR/KerrHorizon.lean
-  decls: [Lightlike.kerrMetric_tt_of_kerrD_eq_zero]
+  decls: [Lightlike.kerrMetric_tt_of_kerrD_eq_zero, Lightlike.kerrMetric_tt_of_kerrD_eq_zero_of_ne]
   status: proven
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (7.126)", check: "Killing"}
   review: kernel-checked
-  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Carroll (7.125), g_tt = −(Δ − a² sin²θ)/ρ², read at Δ = 0: kerrMetric_tt_of_kerrD_eq_zero_of_ne gives g_tt = a² sin²θ/ρ² ≥ 0 at every zero of Δ with ρ² ≠ 0 (r of any sign), through kerrMetric_tt_eq_of_ne (LL-0620); kerrMetric_tt_of_kerrD_eq_zero is the case r > 0."
   since: unreleased
 - id: LL-0622
   title: "The Kerr metric at M = 0 is flat space in ellipsoidal coordinates, diagonal form (Carroll (7.117))"

@@ -237,8 +237,8 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 32. Lightlike/GR/ParkeTaylorAll.lean - `SpinorHelicity.IsBCFWFamilyMHV`,
     `SpinorHelicity.parkeTaylor_bcfw_far`, `SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv`,
     `SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv'`
-33. Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean - `GR.KerrFirstLaw.kerr_first_law`
-34. Lightlike/GR/KerrFirstLaw/KerrArea.lean - `GR.KerrFirstLaw.kerr_smarr`
+33. Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean - `GR.KerrFirstLaw.kerr_first_law`, `GR.KerrFirstLaw.kn_first_law`, `GR.KerrFirstLaw.kn_first_law_of_le`
+34. Lightlike/GR/KerrFirstLaw/KerrArea.lean - `GR.KerrFirstLaw.kerr_smarr`, `GR.KerrFirstLaw.kn_smarr`
 35. Lightlike/Dirac/LichnerowiczGeneral.lean - `Dirac.lichnerowicz_general`
 36. Lightlike/Dirac/StereoFriedrich.lean - `Dirac.eigen_sq_ge_friedrich_stereo`
 37. Lightlike/Dirac/EigenGeneralK.lean - `Dirac.diracF_stereo_eigen_general`
@@ -271,7 +271,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `HeatKernel.abs_tsum_shift_sub_le`, `HeatKernel.gaussTail`
 53. Lightlike/GR/Kerr.lean - `kerrMetric`, `kerrU`, `isCoordMetric_kerr`
 54. Lightlike/GR/KerrRicci.lean - `kerr_isVacuumSolution`
-55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerr_chi_null_inner`, `kerrMetric_tt_eq`, `kerrMetric_tt_eq_of_ne`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
+55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerr_chi_null_inner`, `kerrMetric_tt_eq`, `kerrMetric_tt_eq_of_ne`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_tt_of_kerrD_eq_zero_of_ne`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
 56. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravity.lean - `kerrChiNorm_eq`
 57. Lightlike/Geometry/HeatKernel/Unique.lean - `HeatKernel.HasHeatExpansionTo.coeff_unique`,
     `HeatKernel.HasHeatExpansion.coeff_unique`

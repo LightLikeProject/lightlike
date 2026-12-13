@@ -201,6 +201,17 @@ theorem kerrMetric_tt_of_kerrD_eq_zero (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 <
     rw [hgtt]
     exact div_nonneg (mul_nonneg (sq_nonneg a) (sq_nonneg (Real.sin (y 2)))) (kerrS_pos a hr).le⟩
 
+/-- **`g_tt = a² sin²θ/ρ² ≥ 0` at every zero of `Δ`** where the metric is defined (`ρ² ≠ 0`), `r` of any sign: the value of
+(7.125)/(7.126) at `Δ = 0` (Carroll). -/
+theorem kerrMetric_tt_of_kerrD_eq_zero_of_ne (M a : ℝ) {y : Fin 4 → ℝ} (hS : kerrS a y ≠ 0) (hD : kerrD M a y = 0) :
+    kerrMetric M a y 0 0 = a ^ 2 * Real.sin (y 2) ^ 2 / kerrS a y ∧ 0 ≤ kerrMetric M a y 0 0 := by
+  have hgtt : kerrMetric M a y 0 0 = a ^ 2 * Real.sin (y 2) ^ 2 / kerrS a y := by
+    rw [kerrMetric_tt_eq_of_ne M a hS, hD, zero_sub, neg_neg]
+  have hS0 : 0 ≤ kerrS a y := by
+    show 0 ≤ y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2
+    positivity
+  exact ⟨hgtt, by rw [hgtt]; exact div_nonneg (by positivity) hS0⟩
+
 end Lightlike
 
 end
