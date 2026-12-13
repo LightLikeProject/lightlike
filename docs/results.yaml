@@ -4471,7 +4471,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/QuasiFreeState/SorkinJohnston.lean
   decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_causalSet, Lightlike.OperatorAlgebras.QuasiFreeState.exists_pjData, Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan]
-  status: proven
+  status: partial
+  gap: "only the massless two-dimensional retarded matrix K_R = a C (b = 0 in Johnston (16)) is built; the massive and four-dimensional ones are not"
   tier: frontier
   source:
     refs:
