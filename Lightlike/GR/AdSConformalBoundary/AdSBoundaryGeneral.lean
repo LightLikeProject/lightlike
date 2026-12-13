@@ -266,6 +266,7 @@ def dirDeriv (Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ) (τ : ℝ) (ω : Fin 
         ((Λ *ᵥ nullVec τ ω) 0 * (Λ *ᵥ tan τ a v) 0 + (Λ *ᵥ nullVec τ ω) 1 * (Λ *ᵥ tan τ a v) 1)) /
     factor Λ τ ω ^ 3
 
+/-- The `k`-th component of the image curve over `ρ(t)` has derivative `(q_k ρ² - w_k (w₀ q₀ + w₁ q₁)) / ρ³` at `0`. -/
 theorem hasDerivAt_curveRatio {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ : Λᵀ * eta2 * Λ = eta2) (τ : ℝ)
     {ω : Fin d → ℝ} (hω : ∑ i, ω i ^ 2 = 1) (a : ℝ) (v : Fin d → ℝ) (k : Fin (d + 2)) :
     HasDerivAt (fun t : ℝ => curve Λ τ ω a v t k /
@@ -283,6 +284,8 @@ theorem hasDerivAt_curveRatio {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ
   convert h using 1
   simp only [factor]
 
+/-- **The direction of the image curve has velocity `dirDeriv`**: `dω'ᵢ` is the derivative at `0` of
+`(Λ (X + tT))_{i+2} / ρ(t)`. -/
 theorem hasDerivAt_dirCurve {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ : Λᵀ * eta2 * Λ = eta2) (τ : ℝ)
     {ω : Fin d → ℝ} (hω : ∑ i, ω i ^ 2 = 1) (a : ℝ) (v : Fin d → ℝ) (i : Fin d) :
     HasDerivAt (fun t : ℝ => curve Λ τ ω a v t i.succ.succ /
@@ -290,6 +293,7 @@ theorem hasDerivAt_dirCurve {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ :
       (dirDeriv Λ τ ω a v i) 0 :=
   hasDerivAt_curveRatio hΛ τ hω a v i.succ.succ
 
+/-- **`d cos τ' = -sin τ' dτ'`**: the derivative at `0` of `(Λ (X + tT))₀ / ρ(t)` is `-sin τ' · angleDeriv`. -/
 theorem hasDerivAt_cos_curve {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ : Λᵀ * eta2 * Λ = eta2) (τ : ℝ)
     {ω : Fin d → ℝ} (hω : ∑ i, ω i ^ 2 = 1) (a : ℝ) (v : Fin d → ℝ) :
     HasDerivAt (fun t : ℝ => curve Λ τ ω a v t 0 /
@@ -305,6 +309,7 @@ theorem hasDerivAt_cos_curve {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ 
   rw [h2]
   ring
 
+/-- **`d sin τ' = cos τ' dτ'`**: the derivative at `0` of `(Λ (X + tT))₁ / ρ(t)` is `cos τ' · angleDeriv`. -/
 theorem hasDerivAt_sin_curve {Λ : Matrix (Fin (d + 2)) (Fin (d + 2)) ℝ} (hΛ : Λᵀ * eta2 * Λ = eta2) (τ : ℝ)
     {ω : Fin d → ℝ} (hω : ∑ i, ω i ^ 2 = 1) (a : ℝ) (v : Fin d → ℝ) :
     HasDerivAt (fun t : ℝ => curve Λ τ ω a v t 1 /
