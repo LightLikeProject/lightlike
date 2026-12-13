@@ -138,7 +138,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 20. Lightlike/PL/SubdivCells.lean - `PL.SComplex.exists_cutting`,
     `PL.SComplex.cell_le_iff_segments`, `PL.SComplex.stellarEquiv_of_cutting`,
     `PL.SComplex.subdivStellar`
-21. Lightlike/PL/Newman.lean - `PL.SComplex.StellarEquiv.of_plHomeomorphic`,
+21. Lightlike/PL/Newman.lean - `PL.SComplex.StellarEquiv.of_plHomeomorphic`, `PL.SComplex.plHomeomorphic_iff_stellarEquiv`,
     `PL.SComplex.not_plHomeomorphic_of_euler_ne`,
     `PL.SComplex.derivedBoundary_isSphere_of_infinite`, `PL.SComplex.cutSpheres_of_infinite`,
     `PL.SComplex.isSB_of_polytope_boundary_of_infinite`
