@@ -140,6 +140,74 @@ theorem map_superN_apply {B : Set α} (hB : MeasurableSet B) (hfin : lam B < ∞
   simp only [Function.comp_def, hlaw] at hlim1
   exact tendsto_nhds_unique hlim1 hlim2
 
+/-- The Poisson mass of `{0, …, n}` tends to `0` as the rate tends to infinity. -/
+lemma tendsto_poissonMeasure_Iic_atTop (n : ℕ) :
+    Tendsto (fun r : ℝ≥0 => poissonMeasure r (Iic n)) atTop (𝓝 0) := by
+  have hset : (Iic n : Set ℕ) = ↑(Finset.range (n + 1)) := by
+    ext k; simp
+  have h : ∀ r : ℝ≥0, poissonMeasure r (Iic n) =
+      ∑ k ∈ Finset.range (n + 1), ENNReal.ofReal (Real.exp (-r) * r ^ k / k !) := fun r => by
+    rw [hset, ← sum_measure_singleton]
+    exact Finset.sum_congr rfl fun k _ => poissonMeasure_singleton r k
+  simp_rw [h]
+  rw [show (0 : ℝ≥0∞) = ∑ k ∈ Finset.range (n + 1), ENNReal.ofReal 0 by simp]
+  refine tendsto_finsetSum _ fun k _ => ENNReal.tendsto_ofReal ?_
+  have h1 := ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero k).comp (NNReal.tendsto_coe_atTop.2 tendsto_id)).div_const
+    (k ! : ℝ)
+  rw [zero_div] at h1
+  refine h1.congr fun r => ?_
+  simp only [Function.comp_apply, id]
+  ring
+
+/-- **A set of infinite intensity has infinitely many points**: if `λ(B) = ∞`, then `N(B) = ∞` almost surely, since
+the partial counts are Poisson with means tending to infinity. -/
+theorem superN_eq_top_ae {B : Set α} (hB : MeasurableSet B) (hinf : lam B = ∞) :
+    ∀ᵐ ω ∂(superposition lam a₀), superN ω B = ∞ := by
+  set P := superposition lam a₀
+  set r : ℕ → ℝ≥0 := fun j => (sfiniteSeq lam j B).toNNReal
+  have hsum : lam B = ∑' j, sfiniteSeq lam j B := by
+    conv_lhs => rw [← sum_sfiniteSeq lam]
+    exact Measure.sum_apply _ hB
+  have hcoe : ∀ j, (r j : ℝ≥0∞) = sfiniteSeq lam j B := fun j => ENNReal.coe_toNNReal (measure_ne_top _ _)
+  have htend : Tendsto (fun m => ∑ j ∈ Finset.range m, r j) atTop atTop := by
+    refine tendsto_atTop_atTop.2 fun b => ?_
+    have hb : (b : ℝ≥0∞) < ⨆ m, ∑ j ∈ Finset.range m, (r j : ℝ≥0∞) := by
+      rw [← ENNReal.tsum_eq_iSup_nat]
+      simp_rw [hcoe, ← hsum, hinf]
+      exact ENNReal.coe_lt_top
+    obtain ⟨m, hm⟩ := lt_iSup_iff.1 hb
+    refine ⟨m, fun m' hm' => ?_⟩
+    have h2 : (b : ℝ≥0∞) < ∑ j ∈ Finset.range m', (r j : ℝ≥0∞) :=
+      hm.trans_le (Finset.sum_le_sum_of_subset (Finset.range_mono hm'))
+    rw [← ENNReal.ofNNReal_finsetSum, ENNReal.coe_lt_coe] at h2
+    exact h2.le
+  set S : ℕ → (ℕ → ℕ × (ℕ → α)) → ℕ := fun m => ∑ j ∈ Finset.range m, pieceCount B j
+  have hS : ∀ m, Measurable (S m) := fun m => measurable_partialCount hB m
+  have hSapp : ∀ m ω, S m ω = ∑ j ∈ Finset.range m, pieceCount B j ω := fun m ω => Finset.sum_apply _ _ _
+  have hN : ∀ ω, superN ω B = ⨆ m, (S m ω : ℝ≥0∞) := fun ω => by
+    rw [superN_apply _ hB, ENNReal.tsum_eq_iSup_nat]
+    congr 1
+    funext m
+    rw [hSapp, Nat.cast_sum]
+    rfl
+  have hle : ∀ n : ℕ, P {ω | superN ω B ≤ n} = 0 := by
+    intro n
+    have hbound : ∀ m, P {ω | superN ω B ≤ n} ≤ poissonMeasure (∑ j ∈ Finset.range m, r j) (Iic n) := by
+      intro m
+      calc P {ω | superN ω B ≤ n} ≤ P (S m ⁻¹' Iic n) := measure_mono fun ω hω => by
+              simp only [mem_ofPred_eq, hN, iSup_le_iff] at hω
+              simp only [mem_preimage, mem_Iic]
+              exact_mod_cast hω m
+        _ = poissonMeasure (∑ j ∈ Finset.range m, r j) (Iic n) := by
+              rw [← Measure.map_apply (hS m) MeasurableSet.of_discrete]
+              exact congrArg (· (Iic n)) (map_partialCount lam a₀ hB m)
+    exact le_antisymm (ge_of_tendsto' ((tendsto_poissonMeasure_Iic_atTop n).comp htend) hbound) bot_le
+  rw [ae_iff]
+  refine measure_mono_null (fun ω hω => ?_) (measure_iUnion_null hle)
+  simp only [mem_ofPred_eq] at hω
+  obtain ⟨n, hn⟩ := ENNReal.exists_nat_gt hω
+  exact mem_iUnion.2 ⟨n, hn.le⟩
+
 /-! ### Independence on disjoint sets -/
 
 section Indep
@@ -245,24 +313,27 @@ theorem iIndepFun_superN {k : ℕ} {B : Fin k → Set α} (hB : ∀ i, Measurabl
 /-! ### Existence -/
 
 /-- **Existence of Poisson processes with s-finite intensity** (Last–Penrose, Theorem 3.6): for every s-finite
-measure `λ` there is a Poisson process with intensity `λ` (`IsPoissonProcess`, without the clause `N(B) = ∞` a.s. for
-`λ(B) = ∞`). -/
+measure `λ` there is a Poisson process with intensity `λ` (`IsPoissonProcess`, with `N(B) = ∞` a.s. for `λ(B) = ∞`). -/
 theorem exists_isPoissonProcess_of_sFinite {α : Type u} [MeasurableSpace α] (lam : Measure α) [SFinite lam] :
     ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P ∧
       ∃ N : Ω → Measure α, IsPoissonProcess P N lam := by
   rcases isEmpty_or_nonempty α with hα | ⟨⟨a₀⟩⟩
   · -- the empty space: the zero measure
     refine ⟨PUnit, ⊤, Measure.dirac PUnit.unit, inferInstance, fun _ => 0,
-      measurable_const, fun ω B _ => ⟨0, by simp⟩, fun B _ _ => ?_, fun k B _ _ => ?_⟩
+      measurable_const, fun ω B _ => ⟨0, by simp⟩, fun B _ _ => ?_, fun k B _ _ => ?_, fun B _ hinf => ?_,
+      fun _ => IsCountingSum.of_finite fun B _ => ⟨0, by simp⟩⟩
     · have hB : B = ∅ := Set.eq_empty_of_isEmpty B
       subst hB
       simp only [measure_empty, ENNReal.toNNReal_zero, poissonMeasure_zero_eq]
       rw [Measure.map_const, measure_univ, one_smul, Measure.map_dirac' measurable_from_top]
       simp
     · simpa using iIndepFun_const_fun (Measure.dirac PUnit.unit) (fun _ : Fin k => (0 : ℝ≥0∞))
+    · rw [Set.eq_empty_of_isEmpty B, measure_empty] at hinf
+      exact absurd hinf ENNReal.zero_ne_top
   · refine ⟨ℕ → ℕ × (ℕ → α), inferInstance, superposition lam a₀, inferInstance, superN,
       measurable_superN, fun ω B hB => superN_mem_range ω hB, fun B hB hfin => map_superN_apply lam a₀ hB hfin,
-      fun k B hB hd => iIndepFun_superN lam a₀ hB hd⟩
+      fun k B hB hd => iIndepFun_superN lam a₀ hB hd, fun B hB hinf => superN_eq_top_ae lam a₀ hB hinf,
+      isCountingSum_superN⟩
 
 /-- **Existence of Poisson processes with σ-finite intensity** (the RN1 main theorem): for every σ-finite measure
 `λ` on a measurable space there is a Poisson process with intensity `λ`. A corollary of the s-finite case. -/
