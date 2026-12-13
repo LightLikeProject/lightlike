@@ -2089,7 +2089,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension"
-        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂]
+        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section]
         hint: "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"
       - id: r1
         kind: review
