@@ -11,11 +11,6 @@ characteristic `f₀ - f₁ + f₂` of the pseudo-complex `Δ_G` satisfies `2 χ
 Gurau 2010, Section 2, eq. (6) for the definition). The count `twoChi2` is thus twice the Euler characteristic
 of the dual complex, not only a count of faces.
 
-The colored-graph facts used come from `ColoredGraph.lean`: bubbles and their count (`mem_bubble_iff`, `even_card`),
-no colored graph on three vertices (`not_nonempty_coloredGraph_fin3`), the values of `twoChi2` on the theta graph and
-on a torus graph (`twoChi2_theta`, `twoChi2_torus`), and an improperly colored line set that is not proper
-(`badLines_not_proper`).
-
 ## Not proved here
 
 That the geometric realization of the dual is a closed surface and that `χ` is even for a connected graph, so
