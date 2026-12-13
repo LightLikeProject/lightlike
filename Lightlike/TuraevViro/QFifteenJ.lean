@@ -5,16 +5,18 @@ import Lightlike.TuraevViro.QSixJ
 
 The 15j symbol of the first kind (`Lightlike.Recoupling.fifteenJ`, a sum over one spin `x` of five 6j symbols) with the
 6j symbols replaced by the quantum 6j symbols `qSixJ` at `q = e^{iπ/r}` and the weight `x + 1` by the quantum dimension
-`[x + 1]_q`: the vertex weight of the Crane-Yetter state sum (Crane, Kauffman, Yetter, *J. Knot Theory Ramifications* 6
-(1997) 177; not read, no comparison with it is claimed).
+`[x + 1]_q`. It has no braiding, so it is NOT the vertex of the Crane-Yetter state sum: the 15j symbol of
+Crane, Kauffman and Yetter (*J. Knot Theory Ramifications* 6 (1997) 177, Fig. 23) is a network with crossings, whose
+evaluation carries a braiding eigenvalue inside the sum over the cut spin. That braided vertex is `cyVertexLoc` and
+`cyVertexAt` (`Lightlike.TuraevViro.CraneYetter`).
 
 * `qFifteenJ r a b c`: `(-1)^(S/2) Σ_x [x+1] Π_t {a_t b_t x; b_{t+1} a_{t+1} c_t}_q`, closure `(a₅, b₅) = (b₀, a₀)`;
 * `qFifteenJ_eq_zero_of_not_adm`: the symbol vanishes unless every term has admissible triads, here the triad `(a₀ b₀ x)`
   restricted to the first six-j symbol (for all `x` the first factor needs `qAdm r (a 0) (b 0) x`);
 * `qFifteenJ_zero`: all spins zero give `1` at every level `r ≥ 2`.
 
-The Crane-Yetter state sum on a 4-complex and its invariance under the Pachner moves are NOT here; invariance needs the
-q-Biedenharn-Elliott identity (`qBiedenharnElliott`, `Lightlike.TV`), a hypothesis of this library.
+The Crane-Yetter state sum (`craneYetter`) is in `Lightlike.TuraevViro.CraneYetter`, built from the braided vertex and
+not from this symbol.
 -/
 
 open Finset
