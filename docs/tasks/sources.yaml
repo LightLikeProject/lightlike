@@ -1196,6 +1196,14 @@ references:
     cite: "R. Coquereaux, Racah-Wigner quantum 6j symbols, Ocneanu cells for A_N diagrams and quantum groupoids, arXiv:hep-th/0511293"
     title: "Racah - Wigner quantum 6j Symbols, Ocneanu Cells for A_N diagrams and quantum groupoids"
     arxiv: hep-th/0511293
+  bonzom-livine-speziale-2009:
+    cite: "V. Bonzom, E. R. Livine, S. Speziale, Recurrence relations for spin foam vertices (2009)"
+    title: "Recurrence relations for spin foam vertices"
+    arxiv: "0911.2204"
+  taylor-woodward-2005:
+    cite: "Y. U. Taylor and C. T. Woodward, 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra (2005)"
+    title: "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra"
+    arxiv: math/0305113
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]

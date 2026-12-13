@@ -1158,6 +1158,21 @@
   "citations": 367,
   "citations_via": "Semantic Scholar"
  },
+ "bonzom-livine-speziale-2009": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Recurrence relations for spin foam vertices",
+  "locations": {
+   "eq. (14), Section II.B": {
+    "verified": true,
+    "snippet": "(14) k a b f d c d a g c b j f k h l \u001a \u001b j h g where S is the sum of the nine fixed spins. Geometrically, the 6j-symbol can be seen as a tetrahedron whose k a b edges are labelled by the representations, with lengths lj",
+    "why": null
+   }
+  },
+  "citations": 60,
+  "citations_via": "OpenAlex"
+ },
  "borinsky-2018": {
   "checked": "2026-11-08",
   "exists": true,
@@ -1733,6 +1748,16 @@
     "verified": true,
     "snippet": "5 TL translation of CY (W ) and Roberts’ Chainmail Method 5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invarian",
     "why": null
+   },
+   "Figure 19, p. 12": {
+    "verified": true,
+    "snippet": "Figure 19, in which θ(a, b, c) is the TL evaluation of a theta-net and we indicate the theory by a label on the vertex. Note that the KR vertex now has a distinguished direction (since the label on the downward leg is di",
+    "why": null
+   },
+   "§5.1, p. 34": {
+    "verified": true,
+    "snippet": "5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invariant in the case of Uq (sl2 ). In order to accomplish this connect",
+    "why": null
    }
   },
   "citations": 172,
@@ -1860,6 +1885,41 @@
   "fetched_title": "Racah - Wigner quantum 6j Symbols, Ocneanu Cells for AN diagrams, and quantum groupoids",
   "locations": {
    "§2.6.1, pp. 15-16": {
+    "verified": true,
+    "snippet": "2.6.1 Orthogonality For quantum 6J symbols. We start from an admissible tetrahedron, represented for instance by the 6J symbol [ad cb xn ]. For every choice of a quadrilateral (three possibilities),",
+    "why": null
+   },
+   "§2.1, pp. 5-8": {
+    "verified": true,
+    "snippet": "2.1 Triangular theta functions and tetrahedral normalizing factors 2.1.1 Quantum numbers and factorials The quantum numbers and quantum factorial are defined by q n − q −n",
+    "why": null
+   },
+   "§2.1.4, p. 7": {
+    "verified": true,
+    "snippet": "2.1.4 The tetrahedral normalizing factor Given a tetrahedra (four triangles), there is a quantity called the “tetrahedral normalizing factor” N T [{a, b, n}, {d, c, x}]; it is equal to the square root of the product",
+    "why": null
+   },
+   "§2.2, pp. 8-9": {
+    "verified": true,
+    "snippet": "2.2 Tetrahedral function and quantum 6J symbols 2.2.1 The tetrahedral function T ET There is a function which, in theory of spin networks is given by the value of a tetrahedral net. We ca",
+    "why": null
+   },
+   "§2.2.1, p. 8": {
+    "verified": true,
+    "snippet": "2.2.1 The tetrahedral function T ET There is a function which, in theory of spin networks is given by the value of a tetrahedral net. We call it T ET and take the following formula (adapted from [23",
+    "why": null
+   },
+   "§2.2.2, p. 9": {
+    "verified": true,
+    "snippet": "2.2.2 The quantum 6J symbols They are defined as the quotient of the function T ET by the tetrahedral normalizing factor N T . \u0014 \u0015",
+    "why": null
+   },
+   "§2.3.1, p. 11": {
+    "verified": true,
+    "snippet": "2.3.1 Quantum standard Racah function associated with a quadrilateral : definition Given an admissible tetrahedron described by some 6J symbol, for instance [ad cb xn ] we choose a (skew) quadrila",
+    "why": null
+   },
+   "§2.6.1, p. 16": {
     "verified": true,
     "snippet": "2.6.1 Orthogonality For quantum 6J symbols. We start from an admissible tetrahedron, represented for instance by the 6J symbol [ad cb xn ]. For every choice of a quadrilateral (three possibilities),",
     "why": null
@@ -2769,6 +2829,16 @@
    "§4.2": {
     "verified": true,
     "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
+    "why": null
+   },
+   "eq. (9.48), p. 157": {
+    "verified": true,
+    "snippet": "(9.48) and similarly for M kH , implies that tr χ†G/H χG/H is modular invariant. More with (M kG )a b a unitary matrix (see e.g. [97][83]). But from (9.47) we also have generally given any two modular invariants for G an",
+    "why": null
+   },
+   "eq. (9.50a), p. 158": {
+    "verified": true,
+    "snippet": "(9.50a) k+2 k+2 It follows from (9.41) and (9.52) that modular invariants for SU (2) at levels with j, j ′ = 0, . . . , k2 (and we use the notation S ≡ M (γ : τ → −1/τ )). In 1, k, and k +1 can be used to construct modul",
     "why": null
    }
   },
@@ -5177,6 +5247,26 @@
    }
   },
   "citations": 352,
+  "citations_via": "Semantic Scholar"
+ },
+ "taylor-woodward-2005": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+  "locations": {
+   "§2.2, p. 8": {
+    "verified": true,
+    "snippet": "2.2. The 6j symbols. 6j symbols for sl2 were introduced as a tool in atomic spectroscopy by Racah [33], and then studied mathematically by Wigner; see [42]. 6j symbols for Uq (sl2 ) were introduced by Kirillov and Reshe",
+    "why": null
+   },
+   "§2.2, pp. 8-9": {
+    "verified": true,
+    "snippet": "2.2. The 6j symbols. 6j symbols for sl2 were introduced as a tool in atomic spectroscopy by Racah [33], and then studied mathematically by Wigner; see [42]. 6j symbols for Uq (sl2 ) were introduced by Kirillov and Reshe",
+    "why": null
+   }
+  },
+  "citations": 53,
   "citations_via": "Semantic Scholar"
  },
  "teschl-2009": {
