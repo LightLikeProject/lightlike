@@ -7920,7 +7920,7 @@
     refs:
       - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Surya (2019), §4.1, eq. (18) (read): ⟨R⟩/⟨n⟩² = Γ(d+1)Γ(d/2)/(4Γ(3d/2)) for an Alexandrov interval of d-dimensional Minkowski space; relProb d here is that value at d + 1, d counting space dimensions."
   since: unreleased
 - id: LL-0616
   title: "The Myrheim–Meyer relation probability in four dimensions is 1/20"
@@ -7933,7 +7933,7 @@
     refs:
       - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Surya (2019), §4.1, eq. (18) (read): in four dimensions Γ(5)Γ(2)/(4Γ(6)) = 1/20."
   since: unreleased
 - id: LL-0617
   title: "A rectangle instead of the diamond gives a different relation probability"
@@ -9356,9 +9356,9 @@
   kind: supporting
   source:
     refs:
-      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Theorem 14.5", check: "partition function"}
   review: kernel-checked
-  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. The comparison with Janson is pending: the author of this entry has not read the source."
+  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. Compared with Janson (2011), Theorem 14.5 (read): Z_n = (1/n) Z(n − 1, n), with Z(m, n) the coefficient of x^m in Φ(x)^n; Janson proves it by cyclic shifts and remarks that Lagrange inversion gives it too. Janson takes nonnegative weights; the statement here holds for any real weights."
   since: unreleased
 - id: LL-0732
   title: "A subcritical Galton–Watson tree dies out, and is finite, almost surely"
@@ -9369,9 +9369,9 @@
   tier: established
   source:
     refs:
-      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Section 2", check: "subcritical"}
   review: kernel-checked
-  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. The comparison with Janson is pending: the author of this entry has not read the source."
+  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. Compared with Janson (2011), Section 2 (read): 'T is finite a.s. if E ξ ⩽ 1 (i.e., in the subcritical and critical cases)', a standard fact quoted there from Athreya and Ney. Limits: the subcritical case only; the critical case E ξ = 1 is not proved."
   since: unreleased
 - id: LL-0733
   title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
