@@ -9365,7 +9365,8 @@
   area: RandomGeometry
   file: Lightlike/RandomGeometry/GaltonWatson/Extinction.lean
   decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen]
-  status: proven
+  status: partial
+  gap: "Janson (2011), Section 2, states that the Galton–Watson tree is finite almost surely when E ξ ⩽ 1; the critical case E ξ = 1 is not proved here, only the subcritical case E ξ < 1."
   tier: established
   source:
     refs:
