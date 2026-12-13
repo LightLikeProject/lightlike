@@ -8010,7 +8010,7 @@
     refs:
       - {ref: carroll-1997, location: "eq. (7.125)", check: "Killing"}
   review: kernel-checked
-  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending. kerrMetric_tt_eq_of_ne: the same formula at every point with ρ² ≠ 0, r of any sign (off the ring singularity); kerrMetric_tt_eq is its case r > 0."
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Compared with Carroll (1997), eq. (7.125), p. 209 (read): ζ^μ ζ_μ = −(Δ − a² sin²θ)/ρ² for the time-translation Killing field ζ = ∂_t, which is g_tt. kerrMetric_tt_eq_of_ne: the same formula at every point with ρ² ≠ 0, r of any sign (off the ring singularity); kerrMetric_tt_eq is its case r > 0."
   since: unreleased
 - id: LL-0621
   title: "g_tt = a² sin²θ/ρ² ≥ 0 where Δ = 0 (Carroll (7.126))"
