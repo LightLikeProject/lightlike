@@ -5420,7 +5420,7 @@
   "citations_via": "Semantic Scholar"
  },
  "teschl-2009": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "Open Library",
   "fetched_title": "Mathematical Methods in Quantum Mechanics With Applications to Schrödinger Operators",
@@ -5442,6 +5442,12 @@
     "snippet": "Lemma 6.13. An operator is trace class if and only if it can be written as the product of two Hilbert–Schmidt operators, K = K1 K2 , and in this case",
     "why": null,
     "page": 142
+   },
+   "Theorem 3.7": {
+    "verified": true,
+    "snippet": "Theorem 3.7 (Spectral theorem). To every self-adjoint operator A there corresponds a unique projection-valued measure PA such that Z A= λdPA (λ).",
+    "why": null,
+    "page": 96
    },
    "Theorem 6.6, p. 136": {
     "verified": true,

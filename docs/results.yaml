@@ -7877,22 +7877,23 @@
     refs:
       - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
-      - {ref: moretti-2016, location: "Theorem 142", check: "Stone"}
+      - {ref: teschl-2009, location: "Theorem 3.7", check: "spectral"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Teschl, Mathematical Methods in Quantum Mechanics (2009), Theorem 3.7, eq. (3.49) (read): to every self-adjoint operator A there corresponds a unique projection-valued measure P_A with A = ∫ λ dP_A(λ). The Lean states it on every complex Hilbert space; Teschl assumes all Hilbert spaces separable (Section 1.2: \"We will assume all Hilbert spaces to be separable\"), so the Lean is at least as general. Moretti, Theorem 142 (Stone's theorem), previously cited here, does not state it. Hall (2013) is not compared (no open copy)."
   since: unreleased
 - id: LL-0611
   title: "Every nonzero vector of a Fock representation is cyclic for the Weyl unitaries (the Fock representation is irreducible)"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FockIrreducible.lean
-  decls: [Lightlike.OperatorAlgebras.fockRep_cyclic]
+  decls: [Lightlike.OperatorAlgebras.fockRep_cyclic, Lightlike.OperatorAlgebras.commutant_scalar]
   status: proven
   tier: established
   source:
     refs:
       - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
+      - {ref: derezinski-2006, location: "Theorem 21, p. 25", check: "Fock"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Dereziński (2006), Theorem 21, p. 25 (read): the Fock representation y ↦ W(y) = e^{iφ(y)} of the CCR is regular and irreducible. Here irreducibility is stated as: every nonzero vector is cyclic for the Weyl unitaries (fockRep_cyclic), with the commutant of the representation the scalars (commutant_scalar), for every Fock representation (Weyl unitaries with a cyclic vacuum of the Fock expectation), which contains the source's concrete one. Existence is LL-0168. Bratteli-Robinson is not compared (no open copy)."
   since: unreleased
 - id: LL-0612
   title: "A Bogoliubov transformation is implemented in a Fock representation iff there is a vector with Gaussian characteristic function exp(-|T f|^2/4)"
