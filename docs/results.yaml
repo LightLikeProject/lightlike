@@ -5525,7 +5525,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/PrincipalSeries.lean
   decls: [Lightlike.Lorentz.principalSeries_one, Lightlike.Lorentz.principalSeries_norm, Lightlike.Lorentz.principalSeries_inner]
-  status: proven
+  status: partial
+  gap: "the cited statement is that the principal series is a unitary representation (homomorphism, continuous action and preserved scalar product, Martin-Dussaud §2.8 and §7.3); these declarations give the unit and the preservation of norm and inner product only, the homomorphism and the continuity being separate entries"
   tier: established
   source:
     refs:
@@ -5538,7 +5539,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/Continuity.lean
   decls: [Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
-  status: proven
+  status: partial
+  gap: "the cited statement is that the principal series is a unitary representation (Martin-Dussaud §2.8 and §7.3); these declarations give the continuity of the action only, not the homomorphism and unitarity parts"
   tier: established
   source:
     refs:
@@ -5551,7 +5553,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SU2Decomposition.lean
   decls: [Lightlike.Lorentz.principalSeries_suV, Lightlike.Lorentz.intertwiner_eq_zero]
-  status: proven
+  status: partial
+  gap: "the cited decomposition (Martin-Dussaud §7.3.5, eq. (38)) states that the spin |k| + l subspaces, each once, span the representation; these declarations give the SU(2) embeddings and the vanishing of intertwiners for other spins, not the spanning or multiplicity one"
   tier: established
   source:
     refs:
@@ -5575,7 +5578,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/HaarChart.lean
   decls: [Lightlike.Lorentz.isHaarMeasure_haarC]
-  status: proven
+  status: partial
+  gap: "the cited Haar measure (Martin-Dussaud §2.7, eq. (59)) is in the chart a12 ≠ 0 with density |a12|^-2; the Lean statement is the chart d ≠ 0 with density |d|^-2, and their equivalence by left multiplication by [[0,1],[-1,0]] is not stated in the source or the Lean"
   tier: established
   source:
     refs:
@@ -8580,7 +8584,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/EPRLTwisted.lean
   decls: [Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.eprlAmplitude_eq_integral, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
-  status: proven
+  status: partial
+  gap: "Engle and Pereira (Section 4) prove the finiteness of the vertex for all labels {ρ, N, k, i} before the simplicity constraints and every finite Immirzi parameter; these declarations give it only for the labels k = j, ρ = γ(j+1)"
   tier: frontier
   source:
     refs:
