@@ -635,7 +635,7 @@ def selftest():
         st = run()
         if st["done"] or st["ticked"] != 1:
             fails.append(f"gap: a partial main item gave done={st['done']} ticked={st['ticked']}")
-        b = body(st, "0" * 40, "2026-12-09")
+        b = body(st, "0" * 40, "1999-12-31")
         if "- [ ] **Main theorem** (m1)" not in b or "partial: gap: one level only" not in b:
             fails.append("gap: the issue body does not show the partial item with its gap")
         f = pathlib.Path(d) / "c.yaml"
