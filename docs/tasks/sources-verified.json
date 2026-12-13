@@ -3468,14 +3468,24 @@
   "citations_via": "Semantic Scholar"
  },
  "janson-2011": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation",
   "locations": {
    "Abstract": {
     "verified": true,
     "snippet": "we give a unified treatment of the limit as the size tends to infinity of simply generated random trees including both the well known result in the standard case of critical galton watson trees and si",
+    "why": null
+   },
+   "Section 2": {
+    "verified": true,
+    "snippet": "2. Simply generated trees 4 2.1. Ordered rooted trees",
+    "why": null
+   },
+   "Theorem 14.5": {
+    "verified": true,
+    "snippet": "Theorem 14.5. 1 Zn = Z(n − 1, n). n Proof. By Corollary 14.4, the mapping (T, j) 7→ Λ(T )(j) , where (j) denotes a cyclic shift as in Lemma 14.3, is a bijection of Tn ×{1, . . . , n} → Bn−1,n . Con- sequently, by (10.4),",
     "why": null
    },
    "Theorem 14.5, p. 63": {
