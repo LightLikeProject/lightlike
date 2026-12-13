@@ -1159,7 +1159,7 @@
   "citations_via": "Semantic Scholar"
  },
  "borinsky-2018": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Graphs in perturbation theory: Algebraic structure and asymptotics",
@@ -1168,10 +1168,30 @@
     "verified": true,
     "snippet": "this thesis provides an extension of the work of dirk kreimer and alain connes on the hopf algebra structure of feynman graphs and renormalization to general graphs additionally an algebraic structure",
     "why": null
+   },
+   "Proposition 3.1.1": {
+    "verified": true,
+    "snippet": "Proposition 3.1.1. If S(x) = − 2a + ∞ λd d d=3 d! x with a > 0, then Q √ √ X |EΓ |−|VΓ | a|EΓ | v∈VΓ λd(v) F[S(x)](~) = aφS (X) = a ~ . | Aut Γ| Γ∈G |HΓlegs |=0 This identity can also be used as deﬁnition of F. It is wel",
+    "why": null
+   },
+   "Section 7.1": {
+    "verified": true,
+    "snippet": "7.1 Partition function in ϕ3 -theory. . . . . . . . . . . . . . . . . . . . . . . . . 127 7.2 Free energy in ϕ3 -theory. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129 7.3 Eﬀective action in ϕ3 -theory.",
+    "why": null
+   },
+   "Theorem 2.4.1": {
+    "verified": true,
+    "snippet": "Theorem 2.4.1. The following algebraic identity holds in G: c X = eX Xc = log(X). (2.4.7) Proof. For the sum over all graphs with n connected components, we have X X n Y Γ 1 γi = , | Aut Γ| n! | Aut γi | Γ∈G γ1 ,...,γn ∈",
+    "why": null
+   },
+   "eq. (3.1.8)": {
+    "verified": true,
+    "snippet": "(3.1.8) 96 64 8 16 8 12 8 1 1 1 1 1 1 \u0011 + + + + + + + ··· 128 48 16\u0012\u0012 12\u0013 16 \u001348 √ \u0010 1 1 1 = a 1+ + λ23 a3 + λ4 a2 ~ 8 12 8 \u0012 \u0013 \u0011 385 4 6 35 2 5 35 2 4 7 4 1 3 + λ3 a + λ3 λ4 a + λ4 a + λ3 λ5 a + λ6 a ~2 + · · · . 1152 6",
+    "why": null
    }
   },
-  "citations": 1,
-  "citations_via": "Semantic Scholar"
+  "citations": 11,
+  "citations_via": "OpenAlex"
  },
  "bouchard-2007": {
   "checked": "2026-11-08",
