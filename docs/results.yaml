@@ -409,7 +409,8 @@
   area: PonzanoRegge
   file: Lightlike/Asymptotics/SaddleAssembly.lean
   decls: [Lightlike.Asymptotics.ponzanoReggeFormula, Lightlike.Asymptotics.ponzanoReggeFormulaD]
-  status: proven
+  status: partial
+  gap: "Roberts' Theorem 1 in the form (2), with the unshifted lengths and the phase (ka+1)θ_a/2, and its Minkowskian case, the exponential decay of the 6j symbol when the squared volume is negative; the library proves the shifted Euclidean form, for integer and half-integer base spins"
   tier: established
   main: true
   source:
