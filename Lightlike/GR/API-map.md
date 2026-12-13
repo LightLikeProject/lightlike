@@ -274,7 +274,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerrMetric_tt_eq`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
 56. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravity.lean - `kerrChiNorm_eq`
 57. Lightlike/Geometry/HeatKernel/Unique.lean - `HeatKernel.HasHeatExpansionTo.coeff_unique`,
-    `HeatKernel.HasHeatExpansion.coeff_unique`; Lightlike/Geometry/HeatKernel/AsymptoticUnique.lean -
+    `HeatKernel.HasHeatExpansion.coeff_unique`,
     `HeatKernel.IsAsymptoticExpansion.coeff_unique`, `HeatKernel.HasHeatExpansion.isAsymptoticExpansion`,
     `HeatKernel.HasHeatExpansion.coeff_unique_of_asymptotic`
 58. Lightlike/Geometry/HeatKernel/Consistency.lean - `HeatKernel.hasHeatExpansionTo_sphereTrace_geom`
