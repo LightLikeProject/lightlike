@@ -2784,14 +2784,14 @@
   title: Monge-Kantorovich duality with an optimal coupling for a continuous cost on a compact metric space
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/MongeKantorovich.lean
-  decls: [Lightlike.OperatorAlgebras.Transport.omega, Lightlike.OperatorAlgebras.Transport.integral_le_omega, Lightlike.OperatorAlgebras.Transport.exists_linear_le_omega, Lightlike.OperatorAlgebras.Transport.exists_coupling_eq_omega, Lightlike.OperatorAlgebras.Transport.dualValues, Lightlike.OperatorAlgebras.Transport.exists_optimal_coupling, Lightlike.OperatorAlgebras.Transport.integral_optimal_eq_sSup]
+  decls: [Lightlike.OperatorAlgebras.Transport.omega, Lightlike.OperatorAlgebras.Transport.integral_le_omega, Lightlike.OperatorAlgebras.Transport.exists_linear_le_omega, Lightlike.OperatorAlgebras.Transport.exists_coupling_eq_omega, Lightlike.OperatorAlgebras.Transport.dualValues, Lightlike.OperatorAlgebras.Transport.exists_optimal_coupling, Lightlike.OperatorAlgebras.Transport.integral_optimal_eq_sSup, Lightlike.OperatorAlgebras.Transport.exists_dual_max]
   status: proven
   tier: established
   source:
     refs:
       - {ref: huang-wang-wu-meng-2026, location: "Section 8.1", check: "strong duality"}
   review: kernel-checked
-  note: "Compared with Huang, Wang, Wu, Meng, arXiv:2610.21070, Section 8.1, (8.1), p. 46 (read): the finite transport problem, min over couplings of the cost equals max over a_i + b_j <= d(x_i, x_j) of the dual value, with a minimum attained. Here the duality is for every continuous cost on a compact metric space, with an optimal coupling; the proof goes through the Hahn-Banach theorem and the Riesz-Markov-Kakutani theorem."
+  note: "Compared with Huang, Wang, Wu, Meng, arXiv:2610.21070, Section 8.1, (8.1), p. 46 (read): the finite transport problem, min over couplings of the cost equals max over a_i + b_j <= d(x_i, x_j) of the dual value, with a minimum attained. Here the duality is for every continuous cost on a compact metric space, with an optimal coupling; the proof goes through the Hahn-Banach theorem and the Riesz-Markov-Kakutani theorem. The finite problem as printed in (8.1): for masses μ, ν ≥ 0 of equal total and any cost c, the maximum of Σ μᵢ aᵢ + Σ νⱼ bⱼ over aᵢ + bⱼ ≤ c i j is attained (exists_dual_max), by c-transforms into a compact box; non-vacuity on two points at distance 1 (dualObj_two_points)."
   since: unreleased
 - id: LL-0211
   title: Kantorovich-Rubinstein duality on a compact metric space, the 1-Wasserstein distance as the supremum over 1-Lipschitz tests, with an optimal coupling
