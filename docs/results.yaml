@@ -2045,7 +2045,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/BasicRelations.lean
   decls: [Lightlike.Causal.chron_subset_causal, Lightlike.Causal.self_mem_causalFuture, Lightlike.Causal.causal_trans, Lightlike.Causal.chron_trans]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ and J+ by piecewise smooth causal curves (section 2.1); the library uses timelike curves with a margin and Lipschitz causal curves, and the equality of the two relations is not formalised."
   tier: established
   source:
     refs:
@@ -2058,7 +2059,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/BasicRelations.lean
   decls: [Lightlike.Causal.chronological_of_causal, Lightlike.Causal.causal_of_stronglyCausal]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.5 uses piecewise smooth timelike loops; the library's chronology uses timelike curves with a margin, and the equivalence is not formalised."
   tier: established
   source:
     refs:
@@ -2071,7 +2073,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/StrongCausality.lean
   decls: [Lightlike.Causal.isStronglyCausal_of_isStablyCausal_aux]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.52 defines stable causality by widening the cones; the Lean takes a time function, and the implication from cone widening to a time function (Thm 3.56) is not formalised, so Prop. 3.57 is not covered as stated."
   tier: established
   source:
     refs:
@@ -2084,7 +2087,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/GlobHypSimple.lean
   decls: [Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.70 assumes only causality for global hyperbolicity; the Lean assumes strong causality, and the equivalence (Remark 3.72(1)) is not in the library."
   tier: established
   source:
     refs:
@@ -2097,7 +2101,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/Extension.lean
   decls: [Lightlike.Causal.IsCauchySurface.isAchronal_of_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez use piecewise smooth inextendible curves; the library's inextendible timelike curves and I+ carry a margin, and the equality is not formalised."
   tier: established
   source:
     refs:
