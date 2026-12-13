@@ -3369,7 +3369,7 @@
   title: The U(N) colour algebra in the normalisation Tr TᵃTᵇ = δᵃᵇ — completeness (Fierz) for U(N) and SU(N), the structure constants as traces of commutators, products of two structure constants as single traces, and the Jacobi identity
   area: GR
   file: Lightlike/GR/ColourAlgebra.lean
-  decls: [Lightlike.Colour.expand_generators, Lightlike.Colour.fierz, Lightlike.Colour.fierz_su, Lightlike.Colour.commutator_eq_structureConst, Lightlike.Colour.i_mul_eq_trace_sub, Lightlike.Colour.structureConst_mul_sum, Lightlike.Colour.jacobi_colour]
+  decls: [Lightlike.Colour.expand_generators, Lightlike.Colour.fierz, Lightlike.Colour.fierz_su, Lightlike.Colour.commutator_eq_structureConst, Lightlike.Colour.i_mul_eq_trace_sub, Lightlike.Colour.structureConst_mul_sum, Lightlike.Colour.jacobi_colour, Lightlike.Colour.structureConst_mul_sum_su, Lightlike.Colour.jacobi_colour_su]
   status: proven
   tier: established
   source:
@@ -3378,7 +3378,7 @@
       - {ref: elvang-huang-2013, location: "eq. (2.67)", check: "traces of the generators"}
       - {ref: elvang-huang-2013, location: "eq. (2.68)", check: "completeness relation"}
   review: kernel-checked
-  note: "Compared with Elvang–Huang §2.5, p. 21 (the normalisation) and (2.65)–(2.71), p. 22 (read). (2.69)'s ∝ is made exact (factor −1). Scope: the trace basis (2.71) is stated (traceBasisAmplitude); its derivation from the Yang–Mills Feynman rules is not in the library."
+  note: "Compared with Elvang–Huang §2.5, p. 21 (the normalisation) and (2.65)–(2.71), p. 22 (read). (2.69)'s ∝ is made exact (factor −1). Both (2.69) and the Jacobi identity (2.66) hold for the N² − 1 traceless SU(N) generators of p. 21 (structureConst_mul_sum_su, jacobi_colour_su) as well as for N² U(N) generators. Scope: the trace basis (2.71) is stated (traceBasisAmplitude); its derivation from the Yang–Mills Feynman rules is not in the library."
   since: unreleased
 - id: LL-0254
   title: A real finite spectral triple over a sum of real matrix algebras Mₙᵢ(ℝ) is unitarily equivalent to the model of its multiplicity matrix, with π acting through the fundamental representations

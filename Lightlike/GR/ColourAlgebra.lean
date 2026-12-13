@@ -243,6 +243,66 @@ theorem fierz_su {κ : Type*} [Fintype κ] [DecidableEq κ] {T : κ → Matrix (
   rw [← hf, ← hsq]
   split_ifs <;> ring
 
+/-- `N² − 1` traceless generators completed by `N^{-1/2} · 1` to `N²` generators of `U(N)`. -/
+noncomputable def suExtend {κ : Type*} (T : κ → Matrix (Fin N) (Fin N) ℂ) :
+    Option κ → Matrix (Fin N) (Fin N) ℂ :=
+  fun o => o.elim ((((Real.sqrt N : ℝ) : ℂ)⁻¹) • 1) T
+
+lemma isGenerators_suExtend {κ : Type*} [DecidableEq κ] {T : κ → Matrix (Fin N) (Fin N) ℂ}
+    (hT : IsGenerators T) (htr : ∀ a, (T a).trace = 0) (hN : 0 < N) :
+    IsGenerators (suExtend T) := by
+  have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
+  set c : ℂ := ((Real.sqrt N : ℝ) : ℂ)⁻¹ with hc
+  have hsq : c * c = 1 / (N : ℂ) := by
+    have h0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+    have : (Real.sqrt N : ℂ) * (Real.sqrt N : ℂ) = (N : ℂ) := by
+      rw [← Complex.ofReal_mul, Real.mul_self_sqrt h0]; simp
+    rw [hc, ← mul_inv, this, one_div]
+  have hcR : (starRingEnd ℂ) c = c := by rw [hc, map_inv₀, Complex.conj_ofReal]
+  refine ⟨fun o => ?_, fun o o' => ?_⟩
+  · cases o with
+    | none =>
+      simp only [suExtend, Option.elim]
+      rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, Matrix.conjTranspose_one]
+      simp [← hc, hcR]
+    | some a => exact hT.herm a
+  · cases o <;> cases o'
+    · simp only [suExtend, Option.elim, ← hc, smul_mul_smul_comm, mul_one, Matrix.trace_smul,
+        Matrix.trace_one, Fintype.card_fin, smul_eq_mul, ↓reduceIte]
+      rw [hsq, one_div, mul_comm, ← div_eq_mul_inv, div_self hN']
+    · simp [suExtend, Option.elim, Matrix.trace_smul, htr]
+    · simp [suExtend, Option.elim, Matrix.trace_smul, htr]
+    · simp only [suExtend, Option.elim, Option.some.injEq]; exact hT.orth _ _
+
+/-- **Products of two structure constants are single traces for `SU(N)`** (Elvang-Huang (2.69), with
+the `N² − 1` traceless generators of p. 21): the same identity as `structureConst_mul_sum`. -/
+theorem structureConst_mul_sum_su {κ : Type*} [Fintype κ] [DecidableEq κ]
+    {T : κ → Matrix (Fin N) (Fin N) ℂ} (hT : IsGenerators T) (htr : ∀ a, (T a).trace = 0)
+    (hN : 0 < N) (hcard : Fintype.card κ + 1 = N * N) (a₁ a₂ a₃ a₄ : κ) :
+    ∑ b, structureConst T a₁ a₂ b * structureConst T b a₃ a₄ =
+      -(tr4 T a₁ a₂ a₃ a₄ - tr4 T a₁ a₂ a₄ a₃ - tr4 T a₁ a₃ a₄ a₂ + tr4 T a₁ a₄ a₃ a₂) := by
+  have h := structureConst_mul_sum (isGenerators_suExtend hT htr hN)
+    (by rw [Fintype.card_option, hcard]) (some a₁) (some a₂) (some a₃) (some a₄)
+  rw [Fintype.sum_option] at h
+  have h0 : structureConst (suExtend T) (some a₁) (some a₂) none = 0 := by
+    simp only [structureConst, suExtend, Option.elim, Matrix.mul_smul, Matrix.mul_one,
+      Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_mul_comm (T a₁) (T a₂), sub_self,
+      smul_zero, mul_zero]
+  rw [h0, zero_mul, zero_add] at h
+  exact h
+
+/-- **The Jacobi identity for `SU(N)`** (Elvang-Huang (2.66), with the `N² − 1` traceless
+generators): `c_s + c_t + c_u = 0`. -/
+theorem jacobi_colour_su {κ : Type*} [Fintype κ] [DecidableEq κ]
+    {T : κ → Matrix (Fin N) (Fin N) ℂ} (hT : IsGenerators T) (htr : ∀ a, (T a).trace = 0)
+    (hN : 0 < N) (hcard : Fintype.card κ + 1 = N * N) (a₁ a₂ a₃ a₄ : κ) :
+    ∑ b, structureConst T a₁ a₂ b * structureConst T b a₃ a₄ +
+      ∑ b, structureConst T a₁ a₃ b * structureConst T b a₄ a₂ +
+        ∑ b, structureConst T a₁ a₄ b * structureConst T b a₂ a₃ = 0 := by
+  rw [structureConst_mul_sum_su hT htr hN hcard, structureConst_mul_sum_su hT htr hN hcard,
+    structureConst_mul_sum_su hT htr hN hcard]
+  ring
+
 /-! ## The trace basis -/
 
 /-- The single-trace colour factor `Tr(T^{a₁} T^{a₂} ⋯ T^{aₙ})`. -/
