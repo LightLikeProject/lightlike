@@ -44,7 +44,8 @@ One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and 
 
 One-loop integrals in dimensional regularisation: the Euclidean master integral `∫ dᵈk (k² + 2k·q + M)^{-ν}` equals
 `π^{d/2} Γ(ν - d/2)/Γ(ν) · (M - |q|²)^{d/2 - ν}` in every integer dimension `0 < d < 2ν` (Schwinger's representation,
-Tonelli and the Gaussian integral) [45]; as a function of the dimension it continues to a meromorphic function on `ℂ`
+Tonelli and the Gaussian integral) [45], and with a numerator power `(k²)^b` and a coefficient `U` of `k²`,
+Weinzierl's (2.63), through the radial moments of the Gaussian in polar coordinates [54]; as a function of the dimension it continues to a meromorphic function on `ℂ`
 whose poles are exactly the points `2ν + 2j`, all simple [46]. The massive tadpole `π^{d/2} Γ(1 - d/2) m^{d-2}` has its
 poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of a hard cutoff by
 `π² m² (γ - 1 + log π)` [47]. The Feynman parametrisation is not covered yet. [TODO]
@@ -155,6 +156,8 @@ The renormalization-group flow of finitely many couplings is the autonomous ODE 
 51. Lightlike/FieldTheory/RG/OneLoop.lean - `FieldTheory.RG.oneLoopFlow`, `FieldTheory.RG.wilsonFisher`, `FieldTheory.RG.oneLoopFlow_eq_zero_iff`, `FieldTheory.RG.hasFDerivAt_oneLoopFlow`, `FieldTheory.RG.wilsonFisher_hyperbolic`
 52. Lightlike/FieldTheory/RG/Manifolds.lean - `FieldTheory.RG.flow_near_hyperbolic_fixedPoint`, `FieldTheory.RG.nuExponent_eq_inv_sSup_unstable`, `ODE.hyperbolic_local_manifolds`
 53. Lightlike/FieldTheory/Legendre/QuarticGaussian.lean - `FieldTheory.integral_exp_mul_gaussian`, `FieldTheory.integral_pow_four_mul_exp_gaussian`, `FieldTheory.quarticW_fst_eval`, `FieldTheory.quarticW_snd_eval`, `FieldTheory.coeff_quarticW_eq_zero`, `FieldTheory.quarticZ_first_order`
+54. Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean - `Lightlike.FieldTheory.DimReg.integral_gaussian_moment`,
+    `Lightlike.FieldTheory.DimReg.lintegral_oneLoop_general`, `Lightlike.FieldTheory.DimReg.integral_oneLoop_general`
 
 ## References
 
