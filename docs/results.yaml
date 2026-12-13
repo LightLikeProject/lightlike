@@ -108,7 +108,7 @@
       - {ref: hall-2015, location: "Chapter: Basic Representation Theory|10.1007/978-3-319-13467-3_4"}
       - {ref: martin-dussaud-2019, location: "§4.1", check: "representations"}
   review: kernel-checked
-  note: "Mathlib-ready rework (T-UP-1, G3-147): Lightlike/Upstream/SU2Spin/SpinRep.lean proves the same statement as SU2Spin.spinRepresentation_isIrreducible, for Mathlib's specialUnitaryGroup in Mathlib style (no Lightlike namespace, so it is not a separate registry entry); AxiomsCheck.lean and Tests.lean check it. The pull request to Mathlib has not been opened by this project."
+  note: "Mathlib-ready rework (T-UP-1, G3-147): Lightlike/Upstream/SU2Spin/SpinRep.lean proves the same statement as SU2Spin.spinRepresentation_isIrreducible, for Mathlib's specialUnitaryGroup in Mathlib style (no Lightlike namespace, so it is not a separate registry entry); AxiomsCheck.lean and Tests.lean check it. The pull request to Mathlib has not been opened by this project. Identification with the source's exponentiated sl(2) representations: the derivatives of spinRep n along rotations with velocities iH, F - E, i(E + F) (a basis of su(2)) are dSpin n of those, and Psi n carries Physlib's rho E, rho F, rho H on V(n) to dSpin n E, F, H. Lemmas it uses from other files: Lightlike.SU2.hasDerivAt_spinRep_curveZ, Lightlike.SU2.hasDerivAt_spinRep_curveY, Lightlike.SU2.hasDerivAt_spinRep_curveX, Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H (Lightlike/SU2/LieBridge.lean, which imports SpinRep.lean, so they cannot be decls of this entry)."
   since: 0.1.0
 - id: LL-0008
   title: Every continuous irreducible finite-dimensional representation of SU(2) is a spin representation
