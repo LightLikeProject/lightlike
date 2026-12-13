@@ -5777,7 +5777,7 @@
   source:
     refs:
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
-      - {ref: moretti-2016, location: "Theorem 142, p. 83", check: "Stone"}
+      - {ref: moretti-2016, location: "Theorem 142 (a)-(b) and the paragraph before it, pp. 83-84", check: "Stone"}
   review: kernel-checked
   note: "Compared with Moretti (2016), Theorem 142 (read): (a) a strongly continuous one-parameter unitary group has a unique self-adjoint generator A with U_t = e^{-itA}, (b) A psi = i lim (U_t - I) psi / t on the domain where the limit exists, (c) U_t preserves D(A); the converse (a self-adjoint A defines the group e^{itA}) is the paragraph before the theorem. The statement here is the conjunction of both directions, with the sign convention below (Hall 2013, cited at chapter level, was not compared). The statement is the conjunction of LL-0163 (generator_isSelfAdjoint) and, for every self-adjoint A, existence (generator_stoneGroup, the previous entry) and uniqueness (LL-0164, eq_of_generator_eq) of a UnitaryGroup with generator A, with the library's sign convention (generator -i d/dt U(t) at 0, U(t) = exp(itA), the negative of Moretti's). The Hilbert space is any complex Hilbert space, no separability is assumed. Non-vacuity: the phase group (exp(i lambda t)) is an instance (stoneGroup_phaseGroup), and the translation group on L2(R) has the momentum operator as its generator (momentumSmoothR_ofCS, in the same file)."
   since: unreleased
@@ -5961,9 +5961,11 @@
   decls: [Lightlike.OperatorAlgebras.shale_criterion, Lightlike.OperatorAlgebras.shale_sufficiency_of_hilbertSchmidt]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: derezinski-2006, location: "Theorem 24 1), p. 27, with Theorem 23 2)", check: "Shale"}
   review: kernel-checked
-  note: "Comparison pending for this statement: Shale's own paper (1962) was not read, and the statement for a general symplectic transformation was not compared with Derezinski at a cited location (the comparison made for LL-0205 is for a unitary r of the one-particle space, Theorem 24, p. 27). The proofs are this library's own: necessity (ShaleNecessity.lean) from the Gaussian vacuum overlaps and the uncertainty matrix, sufficiency (ShaleSufficiency.lean) from the vacuum projections of finitely many modes, without a polar decomposition. Hypotheses, stated in the Lean theorems: h is a complex inner product space and the space K of the Fock representation is complete (the Lean statements also assume CompleteSpace h); T is a Bogoliubov transformation of h as defined in Weyl.lean; Implements is existence of a unitary of K with the intertwining relation. No unproved hypothesis. The necessity direction shale_necessity_of_implements is declared in Lightlike/OperatorAlgebras/ShaleNecessity.lean and has its own entry."
+  note: "Compared with Dereziński, Theorem 24 1), p. 27, with Theorem 23 2) (read): Theorem 24 1) states that r ∈ Sp(Y) is implemented by a unitary U with U W(y) U* = W(ry) iff r ∈ Sp2(Y), which shale_criterion states for a Bogoliubov transformation T without a separability assumption; Shale's own paper (1962) was not read. The proofs are this library's own: necessity (ShaleNecessity.lean) from the Gaussian vacuum overlaps and the uncertainty matrix, sufficiency (ShaleSufficiency.lean) from the vacuum projections of finitely many modes, without a polar decomposition. Hypotheses, stated in the Lean theorems: h is a complex inner product space and the space K of the Fock representation is complete (the Lean statements also assume CompleteSpace h); T is a Bogoliubov transformation of h as defined in Weyl.lean; Implements is existence of a unitary of K with the intertwining relation. No unproved hypothesis. The necessity direction shale_necessity_of_implements is declared in Lightlike/OperatorAlgebras/ShaleNecessity.lean and has its own entry."
   since: unreleased
 - id: LL-0454
   title: "Peter–Weyl (Hilbert sum form) for the normalised Haar measure: for every compact Hausdorff group, L²(G, μ) with μ the Haar measure normalised on the whole group (Measure.haarMeasure ⊤) is the Hilbert direct sum of the isotypic components of the irreducible unitary representation classes, with no hypothesis on the measure"
@@ -6703,7 +6705,7 @@
   tier: established
   source:
     refs:
-      - {ref: jaksic-ogata-pautrat-pillet-2012, location: "Section 2.12.1, p. 63"}
+      - {ref: jaksic-ogata-pautrat-pillet-2012, location: "§2.12.1, p. 63, the formulas for ∆ρ ξ and ∆ρ^z ξ, eq. (2.34)", check: "modular operator"}
   review: kernel-checked
   note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1 (read), statement by statement: Delta_rho xi = rho xi rho^-1 and Delta_rho^z xi = rho^z xi rho^-z, with Delta_rho = e^{K_rho} (p. 62); Tomita's relation J Delta^{1/2} A xi_rho = A* xi_rho, eq. (2.34), which the source says characterises the modular conjugation J and Delta^{1/2} as the factors of the polar decomposition of A xi_rho -> A* xi_rho; and the implementation of the modular dynamics, L(varsigma^t(A)) = Delta^{it} L(A) Delta^{-it}. All three are the statements of the entry; the characterisation by polar decomposition is not proved here. The space is the Hilbert-Schmidt space of matrices with J xi = xi^dagger and xi_rho = rho^{1/2}. Hypothesis: rho positive definite, stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
@@ -6714,9 +6716,11 @@
   decls: [Lightlike.OperatorAlgebras.tomita_apply, Lightlike.OperatorAlgebras.inner_tomita]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: jaksic-ogata-pautrat-pillet-2012, location: "§2.12.1, p. 63, eq. (2.34) and the polar-decomposition sentence after it", check: "modular operator"}
   review: kernel-checked
-  note: "Comparison pending: the Lean docstrings cite Witten, (4.4) and (4.11), but Witten (2018) is registered only at section 3, so no registered location is cited, and the formulas were not compared with the source for this entry. The state is given by a Hermitian H with rho = e^{-H} (not assumed to have trace one). Hypothesis: H Hermitian, stated in the Lean theorems. No unproved hypothesis."
+  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), §2.12.1, p. 63, eq. (2.34) and the sentence after it (read): tomita_apply states that S is the map Aξρ ↦ A*ξρ with ξρ = ρ^{1/2}, and inner_tomita (Δ = S*S in inner-product form) follows from, but is not literally stated by, the sentence that J and Δ^{1/2} are the factors of the polar decomposition of that map; the Witten (2018) formulas (4.4) and (4.11) cited in the Lean docstrings were not compared. The state is given by a Hermitian H with rho = e^{-H} (not assumed to have trace one). Hypothesis: H Hermitian, stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
 - id: LL-0514
   title: "The geometric realisation of a finite simplicial complex is geometric: the vertex basis vectors are affinely independent, so the realised simplices meet in common faces"
