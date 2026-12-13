@@ -278,6 +278,10 @@ theorem penroseNeg_isZrmNeg (n : ℕ) {F : TwistorPair → ℂ} {W : Set Twistor
     simp only [penroseNeg, Function.comp_apply]
     exact congrArg (fun f : ℂ → ℂ => ∮ z in C(c, R), f z)
       (funext fun z => by rw [Equiv.prod_comp σ (fun k => l z (i k))])
+  holo j x hx :=
+    (hasFDerivAt_circleIntegral_twistorPt (w := fun z => angle (l z) (deriv l z) * ∏ k, l z (j k))
+      hW hF ((continuousOn_angle hl _).mul (continuousOn_prod_l hl j _))
+      hl.continuous.continuousOn hU hUW hx).differentiableAt.differentiableWithinAt
   eqn β' i x hx := by
     have hw : ∀ j : Fin (n + 1) → Fin 2,
         ContinuousOn (fun z => angle (l z) (deriv l z) * ∏ k, l z (j k)) (sphere c |R|) := fun j =>
@@ -512,6 +516,20 @@ theorem penrosePos_isZrmPos (n : ℕ) {F : TwistorPair → ℂ} {W : Set Twistor
   symm σ j := by
     funext x
     simp only [penrosePos, dmuIter_perm]
+  holo j x hx := by
+    have hS : sphere c |R| = sphere c R := by rw [abs_of_nonneg hR]
+    have hFa : ∀ p ∈ W, ContDiffAt ℂ ω F p := fun p hp => hF.contDiffAt (hW.mem_nhds hp)
+    have hG : ContDiffOn ℂ 1 (fun q => iteratedFDeriv ℂ (n + 1) F q (fun k => muVec (j k))) W :=
+      fun p hp => (contDiffAt_iteratedFDeriv_apply (hFa p hp) _).contDiffWithinAt
+    have hev : penrosePos n F l c R j =ᶠ[𝓝 x] fun y =>
+        ∮ z in C(c, R), angle (l z) (deriv l z) *
+          (fun q => iteratedFDeriv ℂ (n + 1) F q (fun k => muVec (j k))) (twistorPt l y z) :=
+      Filter.eventually_of_mem (hU.mem_nhds hx) fun y hy =>
+        circleIntegral.integral_congr hR fun z hz => by
+          rw [dmuIter_eq (hFa _ (hUW y hy z (hS ▸ hz)))]
+    exact ((hasFDerivAt_circleIntegral_twistorPt hW hG (continuousOn_angle hl _)
+      hl.continuous.continuousOn hU hUW hx).differentiableAt.congr_of_eventuallyEq
+        hev).differentiableWithinAt
   eqn β i x hx := by
     have hS : sphere c |R| = sphere c R := by rw [abs_of_nonneg hR]
     have hFa : ∀ p ∈ W, ContDiffAt ℂ ω F p := fun p hp => hF.contDiffAt (hW.mem_nhds hp)
