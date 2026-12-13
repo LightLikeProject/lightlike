@@ -8063,7 +8063,7 @@
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 3.61", check: "stably causal"}
   review: kernel-checked
   note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
   since: unreleased
@@ -8142,7 +8142,7 @@
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.31", check: "horismotically"}
   review: kernel-checked
   note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
   since: unreleased
@@ -8155,7 +8155,7 @@
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.31", check: "horismotically"}
   review: kernel-checked
   note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
   since: unreleased
