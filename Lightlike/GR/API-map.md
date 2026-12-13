@@ -271,7 +271,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `HeatKernel.abs_tsum_shift_sub_le`, `HeatKernel.gaussTail`
 53. Lightlike/GR/Kerr.lean - `kerrMetric`, `kerrU`, `isCoordMetric_kerr`
 54. Lightlike/GR/KerrRicci.lean - `kerr_isVacuumSolution`
-55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerrMetric_tt_eq`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
+55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerr_chi_null_inner`, `kerrMetric_tt_eq`, `kerrMetric_tt_eq_of_ne`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
 56. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravity.lean - `kerrChiNorm_eq`
 57. Lightlike/Geometry/HeatKernel/Unique.lean - `HeatKernel.HasHeatExpansionTo.coeff_unique`,
     `HeatKernel.HasHeatExpansion.coeff_unique`
@@ -310,7 +310,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 82. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean - `kerr_surfaceGravity`, `kerr_inv_rr`,
     `kerr_inv_θθ`, `kerrChiQ_rplus`, `schwarzschild_surfaceGravity_limit`
 83. Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean - `kerrNondeg`, `kerr_coordField_killing`, `kerr_chi_isKilling`
-84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`,
+84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`, `kerr_surfaceGravity_of_le_ne`,
     `kerr_surfaceGravity_extremal`, `kerrChiNorm_ext`
 85. Lightlike/GR/TwistorTimelike.lean - `twistorLine_inf_eq_bot_of_timelike`, `qC_ofReal`,
     `twistorLine_inf_ne_bot_of_null`
