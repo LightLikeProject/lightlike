@@ -5787,7 +5787,7 @@
   title: Stellar equivalence and bistellar equivalence agree for closed combinatorial manifolds, in both directions, inside an infinite vertex type
   area: PL
   file: Lightlike/PL/PachnerMain.lean
-  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn]
+  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn, Lightlike.PL.SComplex.stellarEquivIn_iff_bistellarEquivIn]
   status: proven
   tier: established
   source:
