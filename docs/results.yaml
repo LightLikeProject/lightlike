@@ -6342,7 +6342,10 @@
   decls: [Lightlike.Hypersurface.exists_isUnitNormal, Lightlike.Hypersurface.isUnitNormal_gradField]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: gourgoulhon-2007, location: "eq. (2.30)", check: "unit vector"}
+      - {ref: gourgoulhon-2007, location: "eq. (2.31)", check: "spacelike"}
   review: kernel-checked
   note: "Comparison pending for this statement: the Gauss and Codazzi relations of LL-0174, which take the unit normal as a hypothesis (IsUnitNormal), were compared with Gourgoulhon, 3+1 Formalism (gr-qc/0703035); the existence of the unit normal of a level set was not compared with a source for this entry. Hypotheses stated in the Lean theorem: g is a nondegenerate metric on a manifold M modelled on a normed space E (as in Hypersurface.lean), phi is smooth near x0, and every vector xi at x0 with g(xi, .) = d phi has g(xi, xi) not zero, so the hypersurface is non-null at x0. The conclusion IsUnitNormal g phi n eps x0 includes smoothness of n near x0, g(n, n) = eps with eps = 1 or -1, and the kernel of d phi being the g-orthogonal of n. No unproved hypothesis; this removes the assumption on the unit normal in LL-0174. The induced metric on a leaf is not an object of this development (leaves have no manifold structure); see the limits of LL-0174."
   since: unreleased
@@ -6515,7 +6518,9 @@
   decls: [Lightlike.Hypersurface.inducedMetric_separating_of_isUnitNormal, Lightlike.Hypersurface.inducedMetric_separating_of_nonnull]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: gourgoulhon-2007, location: "§2.3.2", check: "degenerate"}
   review: kernel-checked
   note: "Comparison pending: no source was read at a cited location for this entry. The leaves are not given a manifold structure: at a point p the tangent space of the level set of phi is levelTangent phi p, the kernel of d phi(p) inside the ambient tangent space, and inducedMetric g phi p is the bilinear form g_p restricted to it. Nondegeneracy: if n is a unit normal near p with g(n, n) = eps = 1 or -1 (IsUnitNormal), or if the gradient of phi at p is not null (the unit normal then exists by exists_isUnitNormal), then v in levelTangent with g_p(v, w) = 0 for all w in levelTangent is zero; the proof splits an arbitrary vector u into u - eps g(n, u) n, which is tangent, and a multiple of n. Non-vacuity: the sphere in a Euclidean space; wrong-model control: for the null hyperplane t = x of the Minkowski plane the tangent vector (1, 1) is orthogonal to all tangent vectors, so the induced metric is degenerate (Lightlike/Spacetime/HypersurfaceInducedTests.lean). Limits: the induced metric is a bilinear form at each point, not a metric on a manifold; whether the tangential connection D of Hypersurface.lean is its Levi-Civita connection is not stated. Hypotheses stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
