@@ -9535,9 +9535,9 @@
   decls: [Lightlike.TV.star33Sum_after]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "The after half of the 3-3 move, first step. For every r and every colouring c with colours ≤ r - 2: star33Sum r {3, 4, 5} 1 c, the local sum of the star with core 345 (the star after the move around 012) in the orientation o33 1, is Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(2345) · star33GAfter r (c with 2345 ↦ x, 345 ↦ w), where star33GAfter is the closed value of the glued host 01345 with the guests 02345 and 12345 in its slots, at q = e^{-iπ/r} in reversed colourings, and 0 off its admissibility gate. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The after half of the 3-3 move, first step. For every r and every colouring c with colours ≤ r - 2: star33Sum r {3, 4, 5} 1 c, the local sum of the star with core 345 (the star after the move around 012) in the orientation o33 1, is Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(2345) · star33GAfter r (c with 2345 ↦ x, 345 ↦ w), where star33GAfter is the closed value of the glued host 01345 with the guests 02345 and 12345 in its slots, at q = e^{-iπ/r} in reversed colourings, and 0 off its admissibility gate. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
   since: unreleased
 - id: LL-0743
   title: "The 3-3 star around 345 is the mirror image of the star around 012: after the move the sum of the gated glued hosts is the joined word at the mirror colouring, and the local sum around 345 is the local sum around 012 at the mirror colouring"
@@ -9546,9 +9546,9 @@
   decls: [Lightlike.TV.star33After_join, Lightlike.TV.star33Sum_345_eq_mirror]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "The after half of the 3-3 move, second step. The reversal v ↦ 5 - v of the six vertices maps the star around 345 to the star around 012 and keeps the tetrahedron weights and the vertices on the mirror colouring star33Mirror c = c ∘ rev. For every r and every colouring c with colours ≤ r - 2: Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(2345) · star33GAfter r (c with 2345 ↦ x, 345 ↦ w) = star33JoinAfter r c, the joined word before the move at the mirror colouring (star33After_join); and star33Sum r {3, 4, 5} 1 c = star33Sum r {0, 1, 2} (-1) (star33Mirror c) (star33Sum_345_eq_mirror). These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The after half of the 3-3 move, second step. The reversal v ↦ 5 - v of the six vertices maps the star around 345 to the star around 012 and keeps the tetrahedron weights and the vertices on the mirror colouring star33Mirror c = c ∘ rev. For every r and every colouring c with colours ≤ r - 2: Σ_{x, w ≤ r - 2} Δ_w · cyTetWeight(2345) · star33GAfter r (c with 2345 ↦ x, 345 ↦ w) = star33JoinAfter r c, the joined word before the move at the mirror colouring (star33After_join); and star33Sum r {3, 4, 5} 1 c = star33Sum r {0, 1, 2} (-1) (star33Mirror c) (star33Sum_345_eq_mirror). These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
   since: unreleased
 - id: LL-0744
   title: "The joined word before the 3-3 move vanishes off its gate: when no colouring of 0123 and 012 admits the glued host, its closed value is 0 for every colouring within the level with admissible boundary triads"
@@ -9557,7 +9557,7 @@
   decls: [Lightlike.TV.star33JoinWord_eq_zero]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "The gate-vanishing half of the 3-3 move. For every r and every colouring c with colours ≤ r - 2 whose 18 boundary triads are admissible (star33BeforeBdry: the six triads away from the slots and from the faces 012, 0123 in each of the 4-simplices 01245, 01235, 01234) and for which no colouring of 0123 and 012 admits the glued host (¬ star33JoinAdm r c), the ungated joined word ⟨T'' · sh_s Q(x, y) · B''⟩ has closed value 0 at q = e^{-iπ/r}. So the gate of star33JoinBefore can be dropped on such colourings. For r ≤ 2 the hypothesis is empty. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The gate-vanishing half of the 3-3 move. For every r and every colouring c with colours ≤ r - 2 whose 18 boundary triads are admissible (star33BeforeBdry: the six triads away from the slots and from the faces 012, 0123 in each of the 4-simplices 01245, 01235, 01234) and for which no colouring of 0123 and 012 admits the glued host (¬ star33JoinAdm r c), the ungated joined word ⟨T'' · sh_s Q(x, y) · B''⟩ has closed value 0 at q = e^{-iπ/r}. So the gate of star33JoinBefore can be dropped on such colourings. For r ≤ 2 the hypothesis is empty. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
   since: unreleased
