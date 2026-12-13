@@ -309,8 +309,9 @@
     refs:
       - {ref: edmonds-1957, location: "Chapter: Chapter 6. The Construction of Invariants from the Vector-Coupling Coefficients|10.1515/9781400884186-007"}
       - {ref: varshalovich-1988, location: "Chapter: 6j Symbols and the Racah Coefficients|10.1142/9789814415491_0010"}
+      - {ref: bonzom-livine-speziale-2009, location: "eq. (14), Section II.B", check: "Biedenharn-Elliott"}
   review: kernel-checked
-  note: "The comparison with Edmonds (1957) and Varshalovich et al. (1988) is pending: the books were not read at the cited locations. Physlib-ready rework (T-UP-5, G3-148): Lightlike/Upstream/SpinReps2/BiedenharnElliott.lean, BEPositive.lean and BEPentagon*.lean prove PhyslibAlpha.Sl2.biedenharnElliott for every spin, stated for Physlib's sixJSym in doubled units; the zero-spin case analysis is split into lemmas (be_a_zero, be_p_zero, be_swap*). Not a separate registry entry: the names have no Lightlike prefix. The pull request to Physlib has not been opened by this project."
+  note: "Compared with Bonzom, Livine and Speziale (2009), eq. (14) of Section II.B (read): eq. (14) is the Biedenharn–Elliott identity for the Racah–Wigner 6j symbol with no hypothesis on the spins, and under the relabelling k→a, f→b, d→c, a→d, b→e, c→f, g→p, j→q, h→r, l→x (spins doubled, 2l+1 = x+1, the sign (−1)^(S+l) = (−1)^((S₂+x)/2)) and column permutations of the 6j symbol it is beLHS = beRHS for all nine spins, so biedenharnElliott matches it, with the overall phase of the source's 6j symbol, which the source does not write out, taken to be the standard one; the books of Edmonds (1957) and Varshalovich et al. (1988) were not read at the cited locations. Physlib-ready rework (T-UP-5, G3-148): Lightlike/Upstream/SpinReps2/BiedenharnElliott.lean, BEPositive.lean and BEPentagon*.lean prove PhyslibAlpha.Sl2.biedenharnElliott for every spin, stated for Physlib's sixJSym in doubled units; the zero-spin case analysis is split into lemmas (be_a_zero, be_p_zero, be_swap*). Not a separate registry entry: the names have no Lightlike prefix. The pull request to Physlib has not been opened by this project."
   since: 0.1.0
 - id: LL-0023
   title: Pachner's theorem, stellar version, in all dimensions
@@ -4583,9 +4584,12 @@
   decls: [Lightlike.TV.sum_sin_mul_sin_orth, Lightlike.TV.sMat_mul_self]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (9.48), p. 157", check: "unitary"}
+      - {ref: ginsparg-1988, location: "eq. (9.50a), p. 158", check: "SU(2)"}
   review: kernel-checked
-  note: "Comparison pending (no source for the SU(2)_k S matrix was read). The proof telescopes 2 sin(phi/2) sum cos(x phi) (two_sin_mul_sum_cos), evaluates the full-period cosine sum (1 - (-1)^k)/2 for 0 < k < 2r, and uses that a - b and a + b have the same parity. S is real and symmetric (sMat_comm), so S^2 = 1 says it is an orthogonal involution; charge conjugation is trivial for SU(2). WEAKER than the full modular data: the Verlinde formula for the rows other than the unit row, the T matrix and the relation (ST)^3 = S^2 are not proved."
+  note: "Compared with Ginsparg (ginsparg-1988, eq. (9.48), p. 157, and eq. (9.50a), p. 158), read: sMat_mul_self is S^2 = 1 for the real symmetric matrix (9.50a), which (9.48) states is unitary, and sum_sin_mul_sin_orth is the same identity with x = c + 1 for 0 < a, b < r: match (S^2 = 1 is deduced from unitarity and symmetry; the source does not display it for SU(2)_k). The proof telescopes 2 sin(phi/2) sum cos(x phi) (two_sin_mul_sum_cos), evaluates the full-period cosine sum (1 - (-1)^k)/2 for 0 < k < 2r, and uses that a - b and a + b have the same parity. S is real and symmetric (sMat_comm), so S^2 = 1 says it is an orthogonal involution; charge conjugation is trivial for SU(2). WEAKER than the full modular data: the Verlinde formula for the rows other than the unit row, the T matrix and the relation (ST)^3 = S^2 are not proved."
   since: unreleased
 - id: LL-0345
   title: "U_q(sl₂) as a Hopf algebra over a field, with its antipode"
@@ -8232,9 +8236,14 @@
   decls: [Lightlike.TV.qSixJ_eq_tlTet]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: taylor-woodward-2005, location: "§2.2, pp. 8-9", check: "6j symbols"}
+      - {ref: coquereaux-2007, location: "§2.1.4, p. 7", check: "normalizing factor"}
+      - {ref: coquereaux-2007, location: "§2.2.1, p. 8", check: "tetrahedral function"}
+      - {ref: coquereaux-2007, location: "§2.2.2, p. 9", check: "quantum 6J symbols"}
   review: kernel-checked
-  note: "For r ≥ 2 and all colours A, B, C, D, E, F: qSixJ r A D E C B F = tlTet r A B E C D F / √|tlTheta r A D E · tlTheta r B C E · tlTheta r A B F · tlTheta r C D F| (qSixJ_eq_tlTet, CraneYetterBridge.lean), and the product form tlTet = qSixJ · Π √|θ| is tlTet_eq_qSixJ_mul (CraneYetterVertex.lean); both sides vanish off the admissible colours. The absolute value is needed: the product of the four theta nets takes both signs. This relates the Kauffman–Lins evaluations of the Crane–Yetter weights to the square-root normalised quantum 6j symbol of the q-Biedenharn–Elliott identity. Comparison pending: no source (Kauffman–Lins, Temperley–Lieb recoupling theory) was read at a cited location for this entry."
+  note: "For r ≥ 2 and all colours A, B, C, D, E, F: qSixJ r A D E C B F = tlTet r A B E C D F / √|tlTheta r A D E · tlTheta r B C E · tlTheta r A B F · tlTheta r C D F| (qSixJ_eq_tlTet, CraneYetterBridge.lean), and the product form tlTet = qSixJ · Π √|θ| is tlTet_eq_qSixJ_mul (CraneYetterVertex.lean); both sides vanish off the admissible colours. The absolute value is needed: the product of the four theta nets takes both signs. This relates the Kauffman–Lins evaluations of the Crane–Yetter weights to the square-root normalised quantum 6j symbol of the q-Biedenharn–Elliott identity. Compared with Taylor–Woodward (taylor-woodward-2005, §2.2, pp. 8-9) and Coquereaux (coquereaux-2007, §2.1.4, §2.2.1 and §2.2.2, pp. 7-9), read: Taylor–Woodward state, for q real or |q| = 1, that the 6j symbol is the value of a tetrahedral graph divided by the square root of the absolute value of the four theta graphs, and Coquereaux writes the tetrahedral net as the Kauffman–Lins TET with qSIXJ = TET/NT at q = exp(iπ/κ): match (the Taylor–Woodward statement is an unnumbered remark)."
   since: unreleased
 - id: LL-0641
   title: The closed form of the Crane–Yetter vertex is a sum over one middle channel of five quantum 6j symbols with quantum dimensions and signs
@@ -8466,8 +8475,9 @@
   tier: established
   source:
     refs:
-      - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.1)", check: "q-Racah"}
-      - {ref: koekoek-swarttouw-1996, location: "eq. (3.2.2)", check: "orthogonality"}
+      - {ref: coquereaux-2007, location: "§2.6.1, p. 16", check: "orthogonality"}
+      - {ref: coquereaux-2007, location: "§2.2.2, p. 9", check: "quantum 6J symbols"}
+      - {ref: coquereaux-2007, location: "§2.3.1, p. 11", check: "Racah"}
   review: kernel-checked
   note: "The q-analogue of the classical sixJSym_orth_all (LL-0019), diagonal and off-diagonal, with no hypothesis beyond 2 ≤ r. The diagonal q = q' is qOrthogonality_proved (LL-0075, LL-0104). For q ≠ q' (qSixJ_orth_offdiag) the normalisation qDelta of the 6j symbol is taken out of the sum and the remaining q-Racah sums are orthogonal for the weight jOmega by the Jacobi recurrence in the third colour (sixj_offdiag), whose endpoint rows are proved; the sum over all third colours is reduced to the admissible progression. A sixth colour that is not admissible with B, F and E, A gives a zero column. The sum runs over the third colours x < r - 1 at q = e^{iπ/r}, as in qOrthogonality."
   since: unreleased
@@ -9412,9 +9422,15 @@
   status: proven
   tier: established
   kind: elementary
-  source: pending
+  source:
+    refs:
+      - {ref: coquereaux-2007, location: "§2.1, pp. 5-8", check: "theta"}
+      - {ref: coquereaux-2007, location: "§2.2, pp. 8-9", check: "TET"}
+      - {ref: taylor-woodward-2005, location: "§2.2, p. 8", check: "6j symbols"}
+      - {ref: cky-1997, location: "Figure 19, p. 12", check: "theta"}
+      - {ref: cky-1997, location: "§5.1, p. 34", check: "Roberts"}
   review: kernel-checked
-  note: "The definitions of QU2's piece p1, in doubled spins at q = e^{iπ/r}: tlDelta r n = (-1)^n [n + 1]; tlTheta r a b c the theta graph of Kauffman–Lins for an admissible triad (qAdm) and 0 otherwise; tlTet r A B E C D F the tetrahedral graph, 0 unless its four triads are admissible; cyVertexLoc r J I the closed form (-1)^s A^P Σ_x Δ_x λ^{a₀ b₀}_x Π_t Tet/θ of the vertex of an ordered 4-simplex, with the braiding eigenvalue Rbr and A = q^{1/2}; cyVertexAt the vertex of a 4-simplex of a complex, complex conjugated when its orientation is not 1; cyTetWeight the tetrahedron factor Δ_i / (θ₁ θ₂); cyN r = r / (2 sin²(π/r)). The theorems are the values at the zero colouring for r ≥ 2 (Δ₀ = 1, θ(0, 0, 0) = 1, Tet[0 0 0; 0 0 0] = 1 and the vertex 1), hence kind elementary. The state sum built from these is LL-0635. The closed form of the vertex is checked against the diagram of Fig. 23 of Crane–Kauffman–Yetter (cky-1997) numerically only. Comparison with the source at a cited location pending."
+  note: "The definitions of QU2's piece p1, in doubled spins at q = e^{iπ/r}: tlDelta r n = (-1)^n [n + 1]; tlTheta r a b c the theta graph of Kauffman–Lins for an admissible triad (qAdm) and 0 otherwise; tlTet r A B E C D F the tetrahedral graph, 0 unless its four triads are admissible; cyVertexLoc r J I the closed form (-1)^s A^P Σ_x Δ_x λ^{a₀ b₀}_x Π_t Tet/θ of the vertex of an ordered 4-simplex, with the braiding eigenvalue Rbr and A = q^{1/2}; cyVertexAt the vertex of a 4-simplex of a complex, complex conjugated when its orientation is not 1; cyTetWeight the tetrahedron factor Δ_i / (θ₁ θ₂); cyN r = r / (2 sin²(π/r)). The theorems are the values at the zero colouring for r ≥ 2 (Δ₀ = 1, θ(0, 0, 0) = 1, Tet[0 0 0; 0 0 0] = 1 and the vertex 1), hence kind elementary. The state sum built from these is LL-0635. The closed form of the vertex is checked against the diagram of Fig. 23 of Crane–Kauffman–Yetter (cky-1997) numerically only. Compared with Coquereaux (coquereaux-2007, §2.1-2.2, pp. 5-9), Taylor–Woodward (taylor-woodward-2005, θ(abc) in §2.2, p. 8) and Crane–Kauffman–Yetter (cky-1997, Fig. 19, p. 12, and §5.1, p. 34), read: tlTheta is the Taylor–Woodward θ(abc), tlTet the Coquereaux TET (adapted from Kauffman–Lins) and cyN the CKY N, but cyVertexLoc is not proved equal to the network of Fig. 23 of cky-1997, and the tetrahedron weight Δ/(θθ) agrees with Fig. 19 and disagrees with the display on p. 34, which puts the θ's in the numerator."
   since: unreleased
 - id: LL-0737
   title: "The Crane–Yetter state sum of S⁴ at r = 3 is the closed form N^{χ/2} κ^σ of Crane, Kauffman and Yetter, for the boundary of the 5-simplex and for its 1-5 subdivision"
