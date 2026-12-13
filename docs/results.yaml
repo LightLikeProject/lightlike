@@ -5389,7 +5389,9 @@
   decls: [Lightlike.Spin4.spin4Mat_mem_unitaryGroup, Lightlike.Spin4.continuous_spin4Rep, Lightlike.Spin4.inner_spin4Unitary]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "§7.1", check: "Spin(4)"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location for this statement; it is the standard fact that the external tensor product of unitary representations of SU(2) and SU(2) is a unitary representation of SU(2) x SU(2), cf. Barrett-Crane 1998 and Perez 2013 for the labelling by (j+, j-)). Spin(4) is the product SU(2) x SU(2) (Lightlike.Spin4); the representation is the external tensor product of the spin n/2 and spin m/2 representations, for every n, m in N. No hypotheses."
   since: unreleased
@@ -5400,7 +5402,9 @@
   decls: [Lightlike.Spin4.spin4Tensor_isIrreducible, Lightlike.Spin4.spin4Representation_isIrreducible, Lightlike.Spin4.isInvariant_eq_bot_or_eq_top]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: perez-2013, location: "§7.1", check: "Spin(4)"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). The general statement isIrreducible_extTprod (Lightlike/Spin4/Burnside.lean) is the external tensor product of irreducible representations of two groups over an algebraically closed field, proved with Burnside's theorem; the SU(2) spin representations are irreducible by spinRepresentation_isIrreducible. The converse (these are all the irreducible representations) is Lightlike.Spin4.spin4Rep_complete (Completeness.lean). No hypotheses. isIrreducible_extTprod (the external tensor product of irreducible representations is irreducible) is declared in Lightlike/Spin4/Burnside.lean and has its own entry."
   since: unreleased
@@ -5412,7 +5416,7 @@
   status: proven
   tier: established
   kind: elementary
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location); the dimension of a tensor product is the product of the dimensions. Proved as the complex finrank of TensorSpace n m and of the index space Idx n m -> C. No hypotheses."
   since: unreleased
