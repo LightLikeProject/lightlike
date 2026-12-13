@@ -561,7 +561,8 @@
   area: Regge
   file: Lightlike/Regge/Schlaefli.lean
   decls: [Lightlike.Regge.schlaefli]
-  status: proven
+  status: partial
+  gap: "the Schläfli identity for an n-simplex in every dimension n, eq. (8) of Dittrich, Freidel and Speziale; only the tetrahedron (n = 3) is proved"
   tier: established
   main: true
   source:
