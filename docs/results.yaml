@@ -4787,10 +4787,7 @@
   decls: [Lightlike.fluid_nullEC_iff_physlib, Lightlike.fluid_weakEC_iff_physlib, Lightlike.fluid_strongEC_iff_physlib, Lightlike.fluid_dominantEC_iff_physlib]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: curiel-2014, location: "§2.1"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+  source: structural
   review: kernel-checked
   note: "GE14 (G1-010): the link to Physlib's cosmology definitions that the milestone asks for for fluids. The conditions are those of a unit timelike fluid velocity in 4 dimensions. The comparison with the source is pending in the registry."
   since: unreleased
@@ -4935,9 +4932,7 @@
   decls: [Lightlike.scalar_weakEC_iff]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: curiel-2014, location: "§2.1"}
+  source: structural
   review: kernel-checked
   note: "GE14 (G1-010). The sharp weak energy condition of a Klein–Gordon field at a point with vanishing or spacelike gradient is 0 ≤ ½|dφ|² + V (4 dimensions); the null and timelike gradients are scalar_weakEC_iff_of_null (0 ≤ V) in ScalarWeakECNull.lean and scalar_weakEC_iff_of_timelike (0 ≤ V − ½|dφ|²) in ScalarWeakECTimelike.lean, and scalar_weakEC_of_nonneg_potential (ScalarWeakEC.lean) says the weak condition holds whenever V ≥ 0. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4948,9 +4943,7 @@
   decls: [Lightlike.flrwManifold_dust_strongEC]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
+  source: structural
   review: kernel-checked
   note: "GE3 (G1-005): the FLRW check of the focusing theorems (dust p = 0 with ρ ≥ 0 on an interval satisfies StrongECField on the FLRW manifold). The comparison with the source is pending in the registry."
   since: unreleased
@@ -8745,9 +8738,7 @@
   decls: [Lightlike.scalar_violates_weak_iff, Lightlike.scalar_zero_violates_weak_iff, Lightlike.rev_cs]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: carroll-1997, location: "eq. (4.72)", check: "weak energy condition"}
+  source: structural
   review: kernel-checked
   note: "On a four-dimensional Lorentzian vector space (signature −+++) with the stress-energy T = dφ ⊗ dφ − (½ g⁻¹(dφ, dφ) + V) g of a scalar field at a point (scalarT, Lightlike/Spacetime/EnergyConditions.lean): ¬ WeakEC g T ↔ V + |tr_g(dφ ⊗ dφ)|/2 < 0 (scalar_violates_weak_iff). Necessity: T(v, v) ≥ −g(v, v)(V + ½|X|) for timelike v, X = g⁻¹(dφ, dφ), from the reverse Cauchy–Schwarz inequality (rev_cs). Sufficiency: explicit timelike v with T(v, v) < 0, along the dual of dφ (dφ timelike), with dφ(v) = 0 (dφ spacelike), and near the null direction of dφ (dφ null and nonzero: the infimum V is approached, not attained). This is the general form of the trust check scalar_negative_potential_violates_weak (LL-0180, the case dφ = 0, recovered as scalar_zero_violates_weak_iff). The weak energy condition is Carroll's (4.72), arXiv:gr-qc/9712019, p. 117 (read); the criterion itself is a derivation, not stated in the source."
   since: unreleased
