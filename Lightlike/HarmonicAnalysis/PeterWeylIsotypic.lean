@@ -43,9 +43,11 @@ def isotypic (π : IrrClass G) : Submodule ℂ (Lp ℂ 2 μ) :=
 instance (π : IrrClass G) : FiniteDimensional ℂ (isotypic μ π) :=
   FiniteDimensional.span_of_finite ℂ (Set.finite_range _)
 
+/-- Each normalised matrix coefficient lies in the isotypic component of its class. -/
 lemma coeffFamily_mem_isotypic (a : CoeffIdx G) : coeffFamily μ a ∈ isotypic μ a.1 :=
   Submodule.subset_span ⟨a.2, rfl⟩
 
+/-- `√(dim ρ) ≠ 0`. -/
 lemma sqrt_card_ne_zero (ρ : IrrRep G) : ((Real.sqrt (Fintype.card ρ.ι) : ℝ) : ℂ) ≠ 0 := by
   haveI := ρ.irr.1
   have h : (0 : ℝ) < Fintype.card ρ.ι := by exact_mod_cast Fintype.card_pos
