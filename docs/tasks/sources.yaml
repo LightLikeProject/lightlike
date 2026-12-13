@@ -1192,6 +1192,10 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  gracia-hoang-mateu-2023:
+    cite: "N. G. Gracia, A. H. Hoang and V. Mateu, Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays, arXiv:2305.10288 (2023)"
+    title: "Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays"
+    arxiv: "2305.10288"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
