@@ -2287,6 +2287,21 @@
   "citations": 228,
   "citations_via": "OpenAlex"
  },
+ "ebrahimi-fard-guo-kreimer-2004": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Spitzer's Identity and the Algebraic Birkhoff Decomposition in pQFT",
+  "locations": {
+   "eqs. (25)–(26)": {
+    "verified": true,
+    "snippet": "(25)   φ± (1) := 1 such that φ = φ−1 − ⋆ φ+ . (26) Spitzer’s identity and the algebraic Birkhoff decomposition in pQFT, July 11, 2004, 13 P Here we used Sweedler’s notation, ∆(Γ) := Γ ⊗ 1 + 1 ⊗ Γ + ′(Γ) Γ′ ⊗ Γ′′ for Γ",
+    "why": null
+   }
+  },
+  "citations": 154,
+  "citations_via": "Semantic Scholar"
+ },
  "edmonds-1957": {
   "checked": "2026-11-08",
   "exists": true,
@@ -3278,7 +3293,7 @@
   "citations_via": "Semantic Scholar"
  },
  "hohenberg-krekhov-2015": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv abs page",
   "fetched_title": "An introduction to the Ginzburg-Landau theory of phase transitions and nonequilibrium patterns",
@@ -3287,9 +3302,14 @@
     "verified": true,
     "snippet": "(5.50) E. The ǫ-expansion dl with explicit expressions for ca and cb in terms of ǫ and n. Another major achievement (Wilson and Fisher) is the Let us now see if there is a self-consistent way of carrying ǫ-expansion, whi",
     "why": null
+   },
+   "eq. (5.56)": {
+    "verified": true,
+    "snippet": "(5.56) 22 which means that the Gaussian fixed point has λ2 = 2 = order parameter to a conserved density ν −1 and λ3 = ǫ < 0; it is stable on the critical surface ∂Φ ∂Φ (a = 0). For the Wilson-Fisher fixed point Eq. (5.53",
+    "why": null
    }
   },
-  "citations": 336,
+  "citations": 337,
   "citations_via": "OpenAlex"
  },
  "hollands-wald-2015": {

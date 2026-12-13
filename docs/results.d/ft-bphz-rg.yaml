@@ -21,7 +21,7 @@
   tier: established
   source:
     refs:
-      - {ref: delamotte-2007, location: "eq. (1.74)", check: "nu"}
+      - {ref: delamotte-2007, location: "§2.5.3", check: "eigenvalue"}
       - {ref: hohenberg-krekhov-2015, location: "eq. (5.56)", check: "fixed point"}
   review: kernel-checked
   note: "FT4 p1, and t2 (nuExponent_gaussian). Compared with Delamotte arXiv:cond-mat/0702365 §1.5.1–1.5.2, eqs. (1.55)–(1.62) and (1.72)–(1.74), pp. 16–18 (read): the flow s dK/ds = β(K) with l = ln s, its fixed points β(K*) = 0, the linearization M = ∂β/∂K at K* and ν = 1/λ₁ for the relevant eigenvalue; Delamotte assumes M diagonalizable with real eigenvalues and one relevant direction, while here the critical exponents are all complex eigenvalues and ν inverts the largest positive real one (more general, agreeing with (1.74) where it applies). The Gaussian and Wilson–Fisher values: Hohenberg–Krekhov arXiv:1410.7285, eqs. (5.56), (5.58) (read). hasFDerivAt_linearization needs β differentiable at the point. nuExponent is sSup of the positive real critical exponents, inverted; with no positive real eigenvalue it is the junk value 0 (sSup ∅ = 0, 0⁻¹ = 0), so statements about ν assume one exists. nuExponent_wilsonFisher holds for 0 < ε < 2(N+8)/(N+2), nuExponent_gaussian for 0 < ε < 2, both for the one-loop flow of OneLoop.lean transported to ℝ² (oneLoopFlowFin). No stability notion is defined here. No unproved hypothesis."
@@ -49,8 +49,8 @@
   tier: established
   source:
     refs:
-      - {ref: teschl-2012, location: "Theorem 9.4", check: "stable manifold"}
-      - {ref: teschl-2012, location: "Theorem 9.5", check: "hyperbolic"}
+      - {ref: teschl-2012, location: "Theorem 9.4, p. 259", check: "stable manifold"}
+      - {ref: teschl-2012, location: "Theorem 9.5, p. 259", check: "hyperbolic"}
   review: kernel-checked
   note: "FT4 m1. Compared with Teschl, Ordinary Differential Equations and Dynamical Systems, Theorems 9.4 (eqs. (9.20)–(9.21)) and 9.5 (eq. (9.22)) (read). Partial against its title: \"the flow is governed by its linearization\" is proven as the local stable/unstable manifold theorem, not as a topological conjugacy of the flow to the linear flow (Hartman–Grobman is not stated). The manifolds are graphs of Lipschitz maps h with h(0) = 0 and Dh(0) = 0 over the unstable (stable) subspace, characterizing the points whose backward (forward) trajectory stays in a small ball; smoothness of h beyond this is not claimed. The ν formula needs a positive real eigenvalue to be meaningful (nuExponent is the junk value 0 otherwise, LL-XXXX-b). Hypotheses: β of class C¹, g₀ a fixed point, the linearization hyperbolic (no eigenvalue on the imaginary axis). Comparison with a read source pending. No unproved hypothesis."
   since: unreleased
