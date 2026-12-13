@@ -6940,9 +6940,9 @@
   decls: [Lightlike.Asymptotics.IsEuclid.exists_descent]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The descent field is z' = −1/ψ'(z) for the continued phase ψ. Euclidean means that the twelve triangle inequalities of the faces hold and the squared volume is positive (IsEuclid). Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The descent field is z' = −1/ψ'(z) for the continued phase ψ. Euclidean means that the twelve triangle inequalities of the faces hold and the squared volume is positive (IsEuclid). Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). No unproved hypothesis."
   since: unreleased
 - id: LL-0534
   title: "No landing in the middle for a Euclidean tetrahedron: the descent landing point x of the previous entry lies at or to the left of some face sum, or at or to the right of some quadrilateral sum"
@@ -6951,9 +6951,9 @@
   decls: [Lightlike.Asymptotics.IsEuclid.exists_descent_outside]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). It refines the descent existence theorem of Descent.lean by excluding a landing point that is to the right of every face sum and to the left of every quadrilateral sum."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. Hypotheses stated in the Lean theorem: IsEuclid l, Im z0 > 0 and Re phase(z0) < Re phase(saddle). It refines the descent existence theorem of Descent.lean by excluding a landing point that is to the right of every face sum and to the left of every quadrilateral sum."
   since: unreleased
 - id: LL-0535
   title: "The local Laplace estimate along a valley ray: for a phase with valley direction v = valleyDir u₀ ε τ at the saddle s, with the cubic remainder and the quadratic decrease bounds on [0, r], the integral ∫₀ʳ v e^{N(ψ(s + tv) − ψ(s))} dt equals ε u₀ √(π/(N‖b‖))/2 up to C/N, with one C for ε = ±1 and |τ| ≤ 1/2"
@@ -6962,9 +6962,9 @@
   decls: [Lightlike.Asymptotics.laplace_valley]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The leading term does not depend on the tilt tau of the valley direction. Hypotheses stated in the Lean theorem: b is not zero, u0 has norm 1 with b u0^2 = −‖b‖, r > 0, and the ray bounds hold for all admissible eps and tau (positive imaginary part, cubic remainder at most K t^3, real part at most Re psi(s) − ‖b‖ t^2/4). It uses the uniform one-dimensional Laplace estimate of Lightlike.Oscillatory (laplace_ray_uniform). No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The leading term does not depend on the tilt tau of the valley direction. Hypotheses stated in the Lean theorem: b is not zero, u0 has norm 1 with b u0^2 = −‖b‖, r > 0, and the ray bounds hold for all admissible eps and tau (positive imaginary part, cubic remainder at most K t^3, real part at most Re psi(s) − ‖b‖ t^2/4). It uses the uniform one-dimensional Laplace estimate of Lightlike.Oscillatory (laplace_ray_uniform). No unproved hypothesis."
   since: unreleased
 - id: LL-0536
   title: "The ray estimate for a primitive of the rescaled Racah kernel: along a valley ray from the saddle s of length r, with the valley bounds and the norm bounds, ‖(2π)² N^{3/2} e^{−Nψ(s)} (F(s + rv) − F(s)) − ε P(s) u₀ √(π/‖b‖)/2‖ ≤ C/√N for every primitive F of N K(N w − 3/2) on the upper half-plane"
@@ -6973,9 +6973,9 @@
   decls: [Lightlike.Asymptotics.ray_estimate]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The constant C depends only on r, the lower bound on ‖b‖, K, y and R. Hypotheses stated in the Lean theorem: the valley bounds, Im(s + tv) ≥ y and the three norm bounds on [0, r], the scaling conditions N A_i = a_i + 3/2 and N B_k = b_k + 2 with ΣA = ΣB, and N large in terms of y and R. It combines the leading form of the kernel (the kernel entry above) with the local Laplace estimate. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The constant C depends only on r, the lower bound on ‖b‖, K, y and R. Hypotheses stated in the Lean theorem: the valley bounds, Im(s + tv) ≥ y and the three norm bounds on [0, r], the scaling conditions N A_i = a_i + 3/2 and N B_k = b_k + 2 with ΣA = ΣB, and N large in terms of y and R. It combines the leading form of the kernel (the kernel entry above) with the local Laplace estimate. No unproved hypothesis."
   since: unreleased
 - id: LL-0537
   title: "The outer side of the contour for a Euclidean tetrahedron: given a uniform approximation of the rescaled phases by the phase of the tetrahedron on compacts, a ray of descent from the saddle, a descent line landing at a real point x, and a uniform bound on the rescaled kernel G, there are a real p near x and constants C, δ > 0 with |F(p) − F(Q_λ)| ≤ C λ e^{λ(D_λ − δ)} for every primitive F of G_λ continuous at p"
@@ -6984,9 +6984,9 @@
   decls: [Lightlike.Asymptotics.IsEuclid.outer_side]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The path is the segment from Q_lambda to s0 + r v, the ray to s0 + r_c v, the descent line up to a point close to x, and the vertical segment down to p = Re alpha(T'). It shows that the outer part of the contour contributes exponentially less than the saddle. Hypotheses stated in the Lean theorem (the approximation, the ray bound, the descent line, the bound on G and the regularity set reg); IsEuclid l. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The path is the segment from Q_lambda to s0 + r v, the ray to s0 + r_c v, the descent line up to a point close to x, and the vertical segment down to p = Re alpha(T'). It shows that the outer part of the contour contributes exponentially less than the saddle. Hypotheses stated in the Lean theorem (the approximation, the ray bound, the descent line, the bound on G and the regularity set reg); IsEuclid l. No unproved hypothesis."
   since: unreleased
 - id: LL-0538
   title: "Future null infinity of Minkowski space in the compactified coordinates (T, R, theta, phi), T + R = pi/2 and |T - R| < pi/2, is exactly the set of the points of retarded time u = tan(T - R) and angles; the conformal factor cos^2(T + R) cos^2(T - R) vanishes on it; and the outgoing null ray t - r = u converges to the point of retarded time u as r tends to infinity"
