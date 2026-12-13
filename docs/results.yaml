@@ -6748,7 +6748,7 @@
   tier: established
   source:
     refs:
-      - {ref: lickorish-1999, location: "Section 2", check: "star"}
+      - {ref: lickorish-1999, location: "Section 2", check: "simplicial complex"}
       - {ref: cunningham-zach-friedl-2026, location: "Proposition 2.10", check: "link"}
       - {ref: cunningham-zach-friedl-2026, location: "Proposition 2.29", check: "link"}
   review: kernel-checked
@@ -8302,8 +8302,8 @@
   kind: elementary
   source:
     refs:
-      - {ref: lalwani-2014, location: "Theorem 5.2.4", check: "Euler characteristic"}
-      - {ref: lalwani-2014, location: "Theorem 4.4.1", check: "connected sum"}
+      - {ref: lalwani-2014, location: "Theorem 5.2.4", check: "connected sum"}
+      - {ref: lalwani-2014, location: "Theorem 4.4.1", check: "Euler characteristic"}
   review: kernel-checked
   note: "euler2 (stdModel true g) = 2 − 2g and euler2 (stdModel false k) = 1 − k, for the standard models of Models.lean: the tetrahedron boundary with g tori, resp. k + 1 projective planes, attached. They were listed in LL-0461 (Classify.lean) and have their own entry because they are declared in Models.lean. Compared with Lalwani (2014) (read): χ = |V| − |E| + |F|, χ(M₁ # M₂) = χ(M₁) + χ(M₂) − 2 (Theorem 4.4.1), and χ(Σ_{g,k}) = 2 − 2g − k, χ(U_{g,k}) = 2 − g − k (Theorem 5.2.4); the values here are those formulas with no boundary (k = 0), the non-orientable model having k + 1 cross-caps."
   since: unreleased

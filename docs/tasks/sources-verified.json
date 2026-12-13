@@ -1188,6 +1188,26 @@
   "citations": 106,
   "citations_via": "Semantic Scholar"
  },
+ "bouchitte-2006": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Convex Analysis and Duality",
+  "locations": {
+   "Lemma 1.9": {
+    "verified": true,
+    "snippet": "Lemma 1.9. (i) f ∗ is convex, lsc with respect to the weak star topology of X ∗ . (ii) f ∗ (0) = − inf f and f ≥ g ⇒ f ∗ ≤ g ∗ . (iii) (inf fi )∗ = sup fi∗ , for every family {fi }. i i ∗∗ (iv) f (x) = sup {g(x) : g affi",
+    "why": null
+   },
+   "Theorem 2.1": {
+    "verified": true,
+    "snippet": "Theorem 2.1. Let f : X → R ∪ {+∞} be convex and proper. Then (i) f is lsc at x0 if and only if f ∗ is proper and f ∗∗ (x0 ) = f (x0 ). In particular, the lower semicontinuity of f on all X is equivalent to the identity f",
+    "why": null
+   }
+  },
+  "citations": 4,
+  "citations_via": "OpenAlex"
+ },
  "boulatov-1992": {
   "checked": "2026-11-08",
   "exists": true,
@@ -1867,6 +1887,31 @@
   },
   "citations": 844,
   "citations_via": "Semantic Scholar"
+ },
+ "cunningham-zach-friedl-2026": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean",
+  "locations": {
+   "Proposition 2.10": {
+    "verified": true,
+    "snippet": "Proposition 2.10 (link of face complement). If t ⊆ s, then Lk(K, s) = Lk(Lk(K, t), s \\ t). 10 Figure 2: Examples of subcomplexes of K formed by operations on the face s. From left to right: (a) the link Lk(K, s), (b) the",
+    "why": null
+   },
+   "Proposition 2.29": {
+    "verified": true,
+    "snippet": "Proposition 2.29 (simplicialJoin link). Lk(K ⋆ L, s ⊔s t) = Lk(K, s) ⋆ Lk(L, t). Proposition 2.30 (simplicialJoin starComplement left). (K \\ St(K, s)) ⋆ L = (K ⋆ L) \\ St(K ⋆ L, s ⊔s ∅). 3 Stellar Subdivisions Stellar sub",
+    "why": null
+   },
+   "Proposition 3.1": {
+    "verified": true,
+    "snippet": "Proposition 3.1 (stellarWeld faces). K = {t ∣ t ∈ σs K, x ∉ t} ∪ {s ∪ (t \\ {x}) ∣ t ∈ σs K, x ∈ t} = ((σs K) \\ St(σs K, {x})) ∪ {s ∪ (t \\ {x}) ∣ t ∈ σs K, x ∈ t}. As far as the authors are aware, there is no standard ref",
+    "why": null
+   }
+  },
+  "citations": 1,
+  "citations_via": "OpenAlex"
  },
  "curiel-2014": {
   "checked": "2026-11-18",
@@ -3447,6 +3492,26 @@
   "citations": 82,
   "citations_via": "Semantic Scholar"
  },
+ "jackson-kempf-morales-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A robust generalization of the Legendre transform for QFT",
+  "locations": {
+   "Proposition 5": {
+    "verified": true,
+    "snippet": "Proposition 5. Let T (y) be the Legendre transform of F (x). Then (i) ∂T (y)/∂y = x(y). (ii) T (y) also has a Legendre transform. (iii) The Legendre transform L : F (x) 7→ T (y) is a quasi-involution, i.e. (L2 F )(−x) =",
+    "why": null
+   },
+   "Theorem 1": {
+    "verified": true,
+    "snippet": "Theorem 1. Given a formal power series F [Ψ] as above and the corresponding series of trees T [K], we relate the two indeterminates K and Ψ by defining K to be the formal power series K[Ψ]a := − ∂F [Ψ]/∂Ψa . Then, the fo",
+    "why": null
+   }
+  },
+  "citations": 36,
+  "citations_via": "Semantic Scholar"
+ },
  "jaksic-ogata-pautrat-pillet-2012": {
   "checked": "2026-11-24",
   "exists": true,
@@ -3810,6 +3875,26 @@
   "citations": 40,
   "citations_via": "OpenAlex"
  },
+ "lalwani-2014": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Triangulation and Classification of 2-Manifolds",
+  "locations": {
+   "Theorem 4.4.1": {
+    "verified": false,
+    "snippet": null,
+    "why": "label not found"
+   },
+   "Theorem 5.2.4": {
+    "verified": false,
+    "snippet": null,
+    "why": "label not found"
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
  "landsman-1998": {
   "checked": "2026-11-19",
   "exists": true,
@@ -3946,7 +4031,7 @@
   "citations_via": "Semantic Scholar"
  },
  "lickorish-1999": {
-  "checked": "2026-11-10",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Simplicial moves on complexes and manifolds",
@@ -3954,6 +4039,16 @@
    "Definition 2.2": {
     "verified": true,
     "snippet": "Definition 2.2 A combinatorial n–ball is a simplicial complex B n piece- wise linearly homeomorphic to ∆n . A combinatorial n–sphere is a simplicial complex S n piecewise linearly homeomorphic to ∂∆n+1 . A combinatorial",
+    "why": null
+   },
+   "Section 2": {
+    "verified": false,
+    "snippet": null,
+    "why": "label not found"
+   },
+   "Section 3": {
+    "verified": true,
+    "snippet": "3 Stellar subdivision theory Theorem 5.9 is entirely combinatorial in nature. It can be seen as an extension of the long known ([1], [9]) combinatorial theory of stellar subdivision. This stellar theory will now be",
     "why": null
    },
    "Theorem 4.5": {
