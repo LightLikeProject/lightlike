@@ -1,0 +1,26 @@
+- id: LL-XXXX-a
+  title: "The Lichnerowicz formula in a torsion-free skew frame on R^n without curvature hypotheses: for a C² frame, linearly independent at x, with the skewness, bracket and torsion relations on a neighbourhood of x, D^2 f = -sum of second covariant derivatives plus (s/4) f at x, with s the scalar curvature of the frame connection"
+  area: GR
+  file: Lightlike/Dirac/LichnerowiczFrame.lean
+  decls: [Lightlike.Dirac.lichnerowicz_frame_general]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
+  review: kernel-checked
+  note: "The pair symmetry and the first Bianchi identity of the frame curvature, assumed in lichnerowicz_general (LL-0291), are derived here from the frame (curvF_bianchi_frame), so the formula holds with no curvature hypothesis. Representation as in LL-0291: V-valued C² functions on R^n with a Clifford representation, a local frame with structure functions, pointwise at x; not the global operator identity on a closed spin manifold. Riemannian only (Spin(n))."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "The three-gluon MHV amplitudes with independent reference spinors: for conserved spinor kinematics and references chosen independently for each leg (|q1], |q2] for the negative legs and <q3| for the positive leg of 1-2-3+), the colour-ordered Feynman amplitude is <12>^3/(<23><31>), and <31>^3/(<12><23>) for 1-2+3-"
+  area: GR
+  file: Lightlike/GR/MHVRefs.lean
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_three_mmp_refs, Lightlike.SpinorHelicity.bgAmplitude_three_mpm_refs]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "MHV"}
+  review: kernel-checked
+  note: "Elvang-Huang (2.73)-(2.77) compute the three-gluon amplitude with independent references q1, q2, q3. Proved from the reference independence of the Feynman amplitude (bgAmplitude_refs, LL-0396) and the common-reference values (LL-0393): momentum conservation with nonzero angle brackets makes the common-reference square brackets nonzero. Hypotheses: nonzero reference brackets for each leg and the two angle brackets of the denominator."
+  since: unreleased
