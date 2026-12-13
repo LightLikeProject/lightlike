@@ -36,7 +36,7 @@ to `g · o`, and the integral of a function of `t = cosh r` is `4π³ ∫_{t > 1
 
 The full Plancherel formula {3} {4} is proved. In the variables of Perez and Rovelli {10} its constant is
 `1/(32π⁴)`, which is four times smaller than the constant printed there; it agrees with Rühl {1} as
-quoted by Simão {11}. The formula is stated with the
+quoted by Simão {11}. With Hilbert–Schmidt norms: an integral operator on L²(ℂ) with a square-integrable kernel has Hilbert–Schmidt square sum ∫∫|K|² in every Hilbert basis, so Σ_n ∫ (n² + 4ρ²) ‖π_{n,ρ}(f)‖²_HS dρ = 16π⁴ ∫|f|² dg [123]. The formula is stated with the
 principal series `π_{n,ρ}` labelled by `n ∈ ℤ` and `ρ ∈ ℝ` (`n = 2k`), for functions that are
 restrictions of smooth compactly supported functions on 2 × 2 complex arrays. Its ingredients are a
 second chart adapted to the action on a fixed point `z` [11], derivatives of parametric integrals
@@ -477,6 +477,7 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
 120. Lightlike/Lorentz/EPRLTwisted.lean - `Lorentz.eprlAmplitude`, `Lorentz.eprlAmplitude_eq_integral`, `Lorentz.integrable_eprlAmplitude_integrand`, `Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top`
 121. Lightlike/Poincare/PauliLubanskiBridge.lean - `Poincare.plMat_eq_pauliLubanski`, `Poincare.pauliLubanski_eq_plMat`, `Poincare.sq_plMat_eq_pauliLubanski_sq`, `Poincare.pauliLubanski_sq_stdLift`, `Poincare.adjugate_mul_plGen_mul`, `Poincare.dSpin_pauliM`
 122. Lightlike/Poincare/MassiveL2.lean - `Poincare.massive_oneParticle_L2`
+123. Lightlike/Lorentz/PlancherelHilbertSchmidt.lean - `Lorentz.hasSum_norm_sq_kernel`, `Lorentz.plancherel_hilbertSchmidt`, `Lorentz.aestronglyMeasurable_psKernel`
 
 ## References
 

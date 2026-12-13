@@ -740,6 +740,7 @@ import Lightlike.Lorentz.Plancherel
 import Lightlike.Lorentz.PlancherelFourier
 import Lightlike.Lorentz.PlancherelKernel
 import Lightlike.Lorentz.PlancherelOperator
+import Lightlike.Lorentz.PlancherelHilbertSchmidt
 import Lightlike.Lorentz.PlancherelTests
 import Lightlike.Lorentz.PlancherelTrace
 import Lightlike.Lorentz.PoincareIrreps.Momentum
