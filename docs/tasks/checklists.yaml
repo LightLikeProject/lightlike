@@ -2613,7 +2613,7 @@ milestones:
       - id: m1
         kind: main
         text: "For a modular-invariant partition function at zero angular potential with c_L = c_R = c, positive spectral density and a gap above the vacuum, the integrated count is F_ρ(Δ) = ∫₀^Δ ρ = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})) (Mukhametzhanov–Zhiboedov eq. (1.8))"
-        decls: []
+        decls: [Lightlike.Tauberian.cardy_mz]
         hint: "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"
       - id: m2
         kind: main
