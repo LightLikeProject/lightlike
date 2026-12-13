@@ -19,8 +19,8 @@ entry is welcome ([how to report a mismatch](#review)).
 
 Read the count with care ([details](docs/RESULTS.md#how-to-read-the-count)): 32 entries are a
 supporting lemma, an elementary fact or a wrapper of a Mathlib or Physlib result, so 710 are results
-in the sense of a paper's theorem; 12 entries are conditional or a stated target; 120 entries have a
-statement that was not yet compared with the text of a source (27 cite one, 93 cite none); 95
+in the sense of a paper's theorem; 12 entries are conditional or a stated target; 110 entries have a
+statement that was not yet compared with the text of a source (27 cite one, 83 cite none); 95
 entries state a limit (the statement is narrower than the source).
 <!-- /results:summary -->
 
