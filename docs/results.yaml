@@ -3957,7 +3957,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/SphereTrace.lean
   decls: [Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace]
-  status: proven
+  status: partial
+  gap: "the general coefficients (4.26)-(4.28) of the cited source, the heat-trace coefficients a₀, a₁, a₂ for a Laplace-type operator D = −(Δ + E) with a smearing function f on any compact Riemannian manifold; this entry is the unit 2-sphere with E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -3970,7 +3971,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/Torus.lean
   decls: [Lightlike.HeatKernel.hasHeatExpansion_torusTrace]
-  status: proven
+  status: partial
+  gap: "the general coefficients (4.26)-(4.28) of the cited source, the heat-trace coefficients a₀, a₁, a₂ for a Laplace-type operator D = −(Δ + E) with a smearing function f on any compact Riemannian manifold; this entry is the flat n-torus (R = 0, E = 0, f = 1)"
   tier: established
   source:
     refs:
@@ -3983,7 +3985,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/SphereCurvatureTie.lean
   decls: [Lightlike.HeatKernel.sphere2_a1_curv, Lightlike.HeatKernel.sphere3_a1_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphere3Trace_curv]
-  status: proven
+  status: partial
+  gap: "the general a₁ (4.27) for any compact manifold, E and f; this entry is the round S² and S³ with E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -4010,7 +4013,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/InducedGravity.lean
   decls: [Lightlike.HeatKernel.heatCoeffsE_conformal_four_one, Lightlike.HeatKernel.heatCoeffsE_conformal_one_ne_zero, Lightlike.HeatKernel.conformalCoupling_eq_sixth_iff, Lightlike.HeatKernel.inducedInvG_spec]
-  status: proven
+  status: partial
+  gap: "the general a₁ (4.27) for any compact manifold with E = −ξR as a theorem about the heat trace; this entry takes a₁ from its formula"
   tier: established
   source:
     refs:
@@ -8096,7 +8100,8 @@
   area: GR
   file: Lightlike/Geometry/Riemannian/HeatTrace.lean
   decls: [Lightlike.Riemannian.heatTrace_hasHeatExpansion]
-  status: proven
+  status: partial
+  gap: "a₀ and a₁ of (4.26)-(4.27) for a general endomorphism E and smearing function f; this entry has E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -8123,7 +8128,8 @@
   area: GR
   file: Lightlike/Geometry/Riemannian/HeatTraceGeneral.lean
   decls: [Lightlike.Riemannian.heatTrace_hasHeatExpansion_general]
-  status: proven
+  status: partial
+  gap: "a₀ and a₁ of (4.26)-(4.27) for a general endomorphism E and smearing function f; this entry has E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -8420,7 +8426,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/SphereIntegral.lean
   decls: [Lightlike.HeatKernel.sphere2_a1_integral, Lightlike.HeatKernel.sphere2Measure, Lightlike.HeatKernel.sphere2Measure_univ, Lightlike.HeatKernel.sphere2Measure_univ_eq_toSphere, Lightlike.HeatKernel.integral_scalarCurvature_sphere2]
-  status: proven
+  status: partial
+  gap: "the general a₁ (4.27) for any compact manifold, E and f; this entry is the round unit S² with E = 0, f = 1"
   tier: established
   source:
     refs:
