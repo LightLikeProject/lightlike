@@ -40,9 +40,10 @@ from pathlib import Path
 import yaml
 
 SECTIONS = ["## Abstract (Alpha)", "## Content (Alpha)", "## Lean References", "## References"]
-STATUSES = {"proven", "conditional", "stated", "retired"}
+STATUSES = {"proven", "partial", "conditional", "stated", "retired"}
 STATUS_TEXT = {
     "proven": "proven",
+    "partial": "partial",
     "conditional": "conditional",
     "stated": "stated, not proven",
     "retired": "retired",
@@ -310,6 +311,11 @@ def lint_registry(root: Path, reg: list[dict]) -> list[str]:
         st = e.get("status")
         if st not in STATUSES:
             errs.append(f"{i}: status must be one of {sorted(STATUSES)}")
+        if st == "partial" and not (isinstance(e.get("gap"), str) and e["gap"].strip()):
+            errs.append(f"{i}: a partial entry names its gap (`gap`: what the source claims that the Lean "
+                        "statement does not)")
+        if "gap" in e and st != "partial":
+            errs.append(f"{i}: `gap` is for partial entries only")
         errs += review_errors(str(i), e.get("review"), e.get("review_ref"), root)
         if "tier" in e and e["tier"] not in TIERS:
             errs.append(f"{i}: tier must be one of {list(TIERS)}")
@@ -322,8 +328,8 @@ def lint_registry(root: Path, reg: list[dict]) -> list[str]:
             src = e.get("source")
             if e["main"] is not True:
                 errs.append(f"{i}: main is `true` or absent")
-            elif st != "proven":
-                errs.append(f"{i}: a main result is proven")
+            elif st not in ("proven", "partial"):
+                errs.append(f"{i}: a main result is proven, or partial with its gap")
             elif not (isinstance(src, dict) and src.get("refs")):
                 errs.append(f"{i}: a main result cites its source")
         if "contributor" in e and not (isinstance(e["contributor"], str) and HANDLE_RE.match(e["contributor"])):
@@ -395,6 +401,7 @@ def counts(reg: list[dict]) -> dict:
     c["entries"] = len(live)
     c["results"] = len(live) - sum(c[k] for k in KINDS)
     c["open"] = sum(e["status"] in ("conditional", "stated") for e in live)
+    c["partial"] = sum(e["status"] == "partial" for e in live)
     pend = [e for e in live if COMPARISON_PENDING in str(e.get("note", "")).lower()]
     c["pending"] = len(pend)
     # An entry whose source is a string (`pending`, `structural`) cites no source: nothing is named to compare with.
@@ -425,6 +432,10 @@ def read_count(reg: list[dict]) -> list[str]:
            *[f"- {c[k]} {'is' if c[k] == 1 else 'are'} of kind `{k}`: {t}." for k, t in KINDS.items()],
            f"- {c['open']} of the entries are conditional (proven under hypotheses) or stated targets (proof open): "
            "the table below lists them with their hypotheses.",
+           *([f"- {c['partial']} of the entries are partial: the Lean statement is proven but narrower than its "
+              "title or source (fewer cases, an extra hypothesis, a special case, a weaker conclusion, or one "
+              "level where the source has all). A partial entry is not counted as proven and ticks no "
+              "milestone item; the table below names each gap."] if c["partial"] else []),
            f"- {c['pending']} entries still have the note \"Comparison pending\": the statement was not compared with the "
            f"text of a source. {c['pending_cited']} of them cite a source whose text at the cited location was not "
            f"read against the statement; {c['pending_own']} cite no source (their `source` is `pending` or "
@@ -439,6 +450,12 @@ def read_count(reg: list[dict]) -> list[str]:
         if e["status"] in ("conditional", "stated"):
             hyp = ", ".join(f"`{h}`" for h in e.get("hypotheses", [])) or "the proof is open"
             out.append(f"| {e['id']} | {e['title']} | {STATUS_TEXT[e['status']]} | {e['tier']} | {hyp} |")
+    if c["partial"]:
+        out += ["", "### Partial results", "", "| ID | Result | Tier | Gap |", "|---|---|---|---|"]
+        for e in live:
+            if e["status"] == "partial":
+                gap = " ".join(str(e.get("gap") or "").split()).replace("|", "\\|")
+                out.append(f"| {e['id']} | {e['title']} | {e['tier']} | {gap} |")
     out += ["", f"### Entries of another kind", "",
             "| ID | Kind | Result |", "|---|---|---|"]
     for e in live:
@@ -462,6 +479,8 @@ def render(reg: list[dict], root: Path) -> str:
            f"result{'s' * (n['conditional'] != 1)} (proven under hypotheses that are named Lean "
            f"propositions)" + (f" and {len(targets)} [stated target{'s' * (len(targets) != 1)}](#stated-targets) "
            "(the statement is defined in Lean, the proof is open)" if targets else "") +
+           (f"; {n['partial']} [partial result{'s' * (n['partial'] != 1)}](#partial-results) (proven, but "
+            "narrower than the title or source; the gap is named)" if n["partial"] else "") +
            ". An ID is never reused; a withdrawn "
            "result is kept as `retired`. Every declaration of the library, and so every proven result, "
            "depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.", "",
@@ -486,6 +505,8 @@ def render(reg: list[dict], root: Path) -> str:
             st = STATUS_TEXT[e["status"]]
             if e.get("hypotheses"):
                 st += " on " + ", ".join(f"`{h}`" for h in e["hypotheses"])
+            if e["status"] == "partial":
+                st += " (narrower than its source)"
             if e.get("review") == "human-reviewed":
                 st += f", {review_cell(e['review'], e.get('review_ref'))}"
             out.append(f"| {e['id']} | {title_cell(e)} | {st} | {e['tier']} | {lean_cell(e)} |")
@@ -525,6 +546,8 @@ def summary(reg: list[dict]) -> str:
             f"hypotheses that are named Lean propositions)"
             + (f" and {count(c['stated'], 'stated target', 'stated targets')} (the statement is "
                f"defined in Lean, the proof is open)" if c['stated'] else "") +
+            (f"; {count(k['partial'], 'further entry is', 'further entries are')} partial (proven, but "
+             f"narrower than the title or source)" if k['partial'] else "") +
             f". {count(nosrc_n, 'entry does', 'entries do')} not yet cite a source for the statement; "
             f"the other {len(live) - nosrc_n} cite one"
             f", of which {k['pending_cited']} were not yet read against the text at the cited location. "
@@ -655,6 +678,10 @@ def selftest() -> int:
         ("a contributor's GitHub user name is accepted", "REG:  since:", "  contributor: octo-cat42\n  since:", False),
         ("planted: contributor that is not a GitHub user name", "REG:  since:", "  contributor: \"@octo cat\"\n  since:", True),
         ("planted: contributor with a double hyphen", "REG:  since:", "  contributor: octo--cat\n  since:", True),
+        ("partial entry with its gap accepted", "REG:status: proven", "status: partial\n  gap: one level only", False),
+        ("planted: partial entry without a gap", "REG:status: proven", "status: partial", True),
+        ("planted: gap on a proven entry", "REG:  since:", "  gap: none\n  since:", True),
+        ("partial main result with its gap accepted", "REG:status: proven", "status: partial\n  gap: one level only\n  main: true\n  source:\n    refs:\n      - {ref: toy-2000, location: \"Theorem 1\"}", False),
         ("planted: main not true", "REG:  since:", "  main: false\n  source:\n    refs:\n      - {ref: toy-2000, location: \"Theorem 1\"}\n  since:", True),
     ]
     fails = 0

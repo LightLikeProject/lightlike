@@ -24,6 +24,10 @@
 #     review_evidence: review items only: null, or the evidence written by whoever did the work:
 #                      what was compared with what, and the result (at least 30 characters).
 #                      The item is ticked once it is written. There is no separate review step.
+#     gap:             optional: the declarations are narrower than the item and its source (fewer
+#                      cases, a hypothesis the source does not make, a special case, a weaker
+#                      conclusion, one level where the source has all); says what is missing. An
+#                      item with a gap is never ticked; it is removed once the gap is closed.
 #
 # A catalogue item is ticked when each of its declarations is ticked, is named by an entry of
 # docs/results.yaml with `status: proven`, and is cited in the API map of its folder.
