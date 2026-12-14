@@ -8973,12 +8973,12 @@
   title: "The Heisenberg algebra on its Fock module: the modes aₙ of momentum p on the basis of multisets of positive integers satisfy [aₘ, aₙ] = m δ_{m+n,0}, with the normal-ordered bilinears :aᵢ aⱼ: and Lₙ = ½ Σₖ :a_{n−k} aₖ: as finite sums on every state"
   area: CFT
   file: Lightlike/CFT/FreeBoson.lean
-  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA]
+  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA, Lightlike.CFT.bosonNordSrc, Lightlike.CFT.bosonNord_eq_src]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry."
+  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry. The normal ordering here (a_j a_i when i > 0) and Gaberdiel's (135) (a_j a_i when i ≥ 0) agree as operators, because a_0 = p is central (bosonNord_eq_src, through bosonNordSrc, the ordering of (135))."
   since: unreleased
 - id: LL-0689
   title: "The free boson has central charge c = 1: on the whole Fock module, [Lₘ, Lₙ] = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} for all m, n ∈ ℤ, so the Fock module is a Virasoro module with C acting as 1; with L₀ shifted by ε ≠ 0 the central term becomes (m³ − m)/12 − 2mε and no central charge fits"
