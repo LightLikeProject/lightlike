@@ -8416,7 +8416,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/ShaleNecessity.lean
   decls: [Lightlike.OperatorAlgebras.shale_necessity_of_implements]
-  status: proven
+  status: partial
+  gap: "the source (Dereziński, Theorem 24 (1)) states Shale's theorem only as the equivalence a) ⇔ b); this entry is the necessity half a) ⇒ b), and the equivalence is LL-0453"
   tier: established
   source: pending
   review: kernel-checked
