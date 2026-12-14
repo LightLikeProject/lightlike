@@ -9107,10 +9107,10 @@
   note: "Over a field of characteristic zero; the relation is an operator identity on the whole module, and the module is a Virasoro module with C acting as 1/2. Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0703
-  title: "The ghost central charges cancel against free fields in the total system: on the tensor product of the bc ghost module (λ = 2, c = −26) with 26 free boson modules the total Virasoro operators have central charge 0, and on the tensor product of the bc ghosts, the βγ ghosts (λ = 3/2, c = 11), 10 free bosons (c = 1) and 10 Majorana fermions (c = 1/2) they have central charge 0; central charges add under tensor products"
+  title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
   area: CFT
   file: Lightlike/CFT/FreeFieldCentralCharges.lean
-  decls: [Lightlike.CFT.bosonicStringSystem_isVirasoroRel, Lightlike.CFT.superStringSystem_isVirasoroRel, Lightlike.CFT.IsVirasoroRel.tensor, Lightlike.CFT.VirMod.tensorList_isVirasoroRel, Lightlike.CFT.free_field_ghost_cancellation]
+  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique, Lightlike.CFT.bosonicStringSystem_isVirasoroRel, Lightlike.CFT.superStringSystem_isVirasoroRel, Lightlike.CFT.IsVirasoroRel.tensor, Lightlike.CFT.VirMod.tensorList_isVirasoroRel]
   status: proven
   tier: established
   source: pending
