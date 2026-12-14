@@ -2688,25 +2688,25 @@ milestones:
       - id: p1
         kind: piece
         text: "Wigner matrices are defined: real symmetric or Hermitian, with independent centred entries above the diagonal of variance 1 and bounded moments, scaled by 1/√N"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wigner.WignerEntries, Lightlike.RandomGeometry.Wigner.wignerMatrix, Lightlike.RandomGeometry.Wigner.HermitianWignerEntries, Lightlike.RandomGeometry.Wigner.hermitianWignerMatrix]
       - id: p2
         kind: piece
         text: "The k-th moment is a sum over closed walks of length k, and the leading walks are counted by rooted plane trees (Dyck paths)"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wigner.expMomentWordExpansion, Lightlike.RandomGeometry.Wigner.cardTreeWords, Lightlike.RandomGeometry.TreeWords.card_treeWords]
         hint: "Mathlib Nat.catalan and catalan_eq_centralBinom_div; our catalan_isEquivalent"
       - id: m1
         kind: main
         text: "The expected moments (1/N) E tr (X_N/√N)^k converge to the Catalan number C_{k/2} for even k and to 0 for odd k"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wigner.wignerMomentsConverge]
         hint: "EXISTS in Tau Ceti: tendsto_integral_integral_pow_spectralMeasure_wignerMatrix' (TauCeti/Probability/RandomMatrix/SpectralMoment/Expected.lean:312, triangular arrays, uniformly bounded moments) and integral_pow_two_mul_semicircleMeasure; import closure about 120k lines, so cite it rather than port it. FredRaj3/SemicircleLaw is another Lean project on it"
       - id: t1
         kind: trust
         text: "The moments 1, 2, 5, 14 at k = 2, 4, 6, 8"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wigner.semicircleMoment_two_four_six_eight, Lightlike.RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two]
       - id: t2
         kind: trust
         text: "Wishart matrices have the Narayana moments of Marchenko–Pastur, which differ from the Catalan numbers"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wishart.wishartMomentsConverge, Lightlike.RandomGeometry.Wishart.mpMoment_ne_semicircleMoment]
         hint: "Tau Ceti integral_pow_succ_marchenkoPastur_eq_sum_range"
       - id: r1
         kind: review
