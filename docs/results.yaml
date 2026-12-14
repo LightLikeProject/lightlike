@@ -3862,7 +3862,7 @@
     refs:
       - {ref: brocker-tom-dieck-1985, location: "Chapter: Representative Functions|10.1007/978-3-662-12918-0_3"}
   review: kernel-checked
-  note: "Trust check of the milestone (non-compact R). Every nonzero matrix coefficient x ↦ ρ(x)_ij of a finite-dimensional unitary representation of R is not in L²(R) (real_matrixCoeff_not_memLp_two; the zero coefficient is trivially in L²), and no continuous unitary character of R is (real_unitaryChar_not_memLp_two); the general statement for infinite Haar measure is not_forall_memLp_two_of_measure_univ_eq_top in CharacterOrthogonality.lean. The comparison with Bröcker and tom Dieck (1985), Chapter III, is pending: the book was not read at the cited location."
+  note: "Trust check of the milestone (non-compact R). The statement is for finite-dimensional representations (the regular representation of R on L²(R) has square-integrable coefficients). Every nonzero matrix coefficient x ↦ ρ(x)_ij of a finite-dimensional unitary representation of R is not in L²(R) (real_matrixCoeff_not_memLp_two; the zero coefficient is trivially in L²), and no continuous unitary character of R is (real_unitaryChar_not_memLp_two); the general statement for infinite Haar measure is not_forall_memLp_two_of_measure_univ_eq_top in CharacterOrthogonality.lean. The comparison with Bröcker and tom Dieck (1985), Chapter III, is pending: the book was not read at the cited location."
   since: unreleased
 - id: LL-0289
   title: The Turaev–Viro state sum at r = 3 is an invariant of closed combinatorial 3-manifolds up to PL homeomorphism
