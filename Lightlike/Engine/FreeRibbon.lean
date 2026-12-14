@@ -263,6 +263,196 @@ noncomputable def comp {X Y Z : List L} (f : HomQ k a ν S X Y) (g : HomQ k a ν
       ((Submodule.quotientRel_def _).1 hx) ((Submodule.quotientRel_def _).1 hy)
     exact (Submodule.quotientRel_def _).2 this) f g
 
+/-- `comp` on classes of combinations. -/
+lemma comp_mk {X Y Z : List L} (x : TW L S X Y →₀ k) (y : TW L S Y Z →₀ k) :
+    comp (a := a) (ν := ν) (Submodule.Quotient.mk x) (Submodule.Quotient.mk y) =
+      Submodule.Quotient.mk (compF X Y Z x y) := rfl
+
+/-- Composition of basis words is concatenation. -/
+lemma compF_single {X Y Z : List L} (w : TW L S X Y) (w' : TW L S Y Z) (c c' : k) :
+    compF X Y Z (Finsupp.single w c) (Finsupp.single w' c') =
+      Finsupp.single ⟨w.1 ++ w'.1, typed_append w.2 w'.2⟩ (c * c') := by
+  simp [compF, Finsupp.linearCombination_single, Finsupp.smul_single]
+
+/-- Composition after the empty word. -/
+lemma compF_nil_left {X Y : List L} (x : TW L S X Y →₀ k) :
+    compF X X Y (Finsupp.single ⟨[], typed_nil X⟩ 1) x = x := by
+  induction x using Finsupp.induction_linear with
+  | zero => simp
+  | add x₁ x₂ h₁ h₂ => rw [map_add, h₁, h₂]
+  | single w c => rw [compF_single, one_mul]; rfl
+
+/-- Composition before the empty word. -/
+lemma compF_nil_right {X Y : List L} (x : TW L S X Y →₀ k) :
+    compF X Y Y x (Finsupp.single ⟨[], typed_nil Y⟩ 1) = x := by
+  induction x using Finsupp.induction_linear with
+  | zero => simp
+  | add x₁ x₂ h₁ h₂ => rw [map_add, LinearMap.add_apply, h₁, h₂]
+  | single w c =>
+    rw [compF_single, mul_one]
+    exact single_congr (List.append_nil _) _ _ _
+
+/-- Composition of combinations is associative. -/
+lemma compF_assoc {W X Y Z : List L} (x : TW L S W X →₀ k) (y : TW L S X Y →₀ k) (z : TW L S Y Z →₀ k) :
+    compF W Y Z (compF W X Y x y) z = compF W X Z x (compF X Y Z y z) := by
+  induction x using Finsupp.induction_linear with
+  | zero => simp
+  | add x₁ x₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂]
+  | single w c =>
+    induction y using Finsupp.induction_linear with
+    | zero => simp
+    | add y₁ y₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂]
+    | single w' c' =>
+      induction z using Finsupp.induction_linear with
+      | zero => simp
+      | add z₁ z₂ h₁ h₂ => simp only [map_add, h₁, h₂]
+      | single w'' c'' =>
+        rw [compF_single, compF_single, compF_single, compF_single, mul_assoc]
+        exact single_congr (List.append_assoc _ _ _) _ _ _
+
+/-- The right side of the interchange rule. -/
+abbrev Rule.rhsW' (g₁ g₂ : Gen L S) (d : ℕ) : Word L S := sl (g₁.src.length + d) g₂ ++ sl 0 g₁
+
+/-- Equal words, possibly with different typing proofs, have equal classes. -/
+lemma word_congr {X Y : List L} {w w' : Word L S} (e : w = w') (h : Word.Typed w X Y) (h' : Word.Typed w' X Y) :
+    (word w h : HomQ k a ν S X Y) = word w' h' := by
+  subst e; rfl
+
+/-- **A rule instance gives equal classes** (for a rule with a single-term right side of scalar `1`). -/
+lemma word_rule {X Y : List L} (u v : Word L S) (n : ℕ) (r : Rule L S) (hc : r.Cond a ν) (w : Word L S)
+    (hr : r.rhs a ν = [(1, w)]) (h : Word.Typed (u ++ Word.shiftR n r.lhs ++ v) X Y)
+    (h' : Word.Typed (u ++ Word.shiftR n w ++ v) X Y) :
+    (word _ h : HomQ k a ν S X Y) = word _ h' := by
+  have H : ∀ p ∈ r.rhs a ν, Word.Typed (u ++ Word.shiftR n p.2 ++ v) X Y := by
+    intro p hp; rw [hr, List.mem_singleton] at hp; subst hp; exact h'
+  refine (Submodule.Quotient.eq _).2 (Submodule.subset_span (Or.inl ⟨u, v, n, r, hc, h, H, ?_⟩))
+  have : ∀ (l : List (k × Word L S)) (hl : l = [(1, w)])
+      (H : ∀ p ∈ l, Word.Typed (u ++ Word.shiftR n p.2 ++ v) X Y),
+      (l.attach.map fun p => Finsupp.single (⟨_, H p.1 p.2⟩ : TW L S X Y) p.1.1).sum =
+        Finsupp.single ⟨_, h'⟩ 1 := by
+    intro l hl H; subst hl; simp
+  rw [this _ hr H]
+
+/-- **Classes are compatible with contexts**: equal classes stay equal after a prefix and before a suffix. -/
+lemma word_ctx {P X Y Q : List L} {w w' : Word L S} (h : Word.Typed w X Y) (h' : Word.Typed w' X Y)
+    (e : (word w h : HomQ k a ν S X Y) = word w' h') {pre post : Word L S} (hp : Word.Typed pre P X)
+    (hq : Word.Typed post Y Q) :
+    (word (pre ++ w ++ post) (typed_append (typed_append hp h) hq) : HomQ k a ν S P Q) =
+      word (pre ++ w' ++ post) (typed_append (typed_append hp h') hq) := by
+  have hf : ∀ t, Word.Typed t X Y → Word.Typed (pre ++ Word.shiftR 0 t ++ post) P Q := fun t ht => by
+    rw [shiftR_zero]; exact typed_append (typed_append hp ht) hq
+  have hm := ctx_mem (a := a) (ν := ν) pre post 0 hf ((Submodule.Quotient.eq _).1 e)
+  rw [map_sub] at hm
+  simp only [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW] at hm
+  refine (Submodule.Quotient.eq _).2 ?_
+  rwa [single_congr (show pre ++ Word.shiftR 0 w ++ post = pre ++ w ++ post by rw [shiftR_zero]) _
+    (typed_append (typed_append hp h) hq), single_congr (show pre ++ Word.shiftR 0 w' ++ post = pre ++ w' ++ post by
+    rw [shiftR_zero]) _ (typed_append (typed_append hp h') hq)] at hm
+
+/-- A typed word with further strands to its right. -/
+lemma typed_append_right_of {X Y : List L} {w : Word L S} (h : Word.Typed w X Y) (Z : List L) :
+    Word.Typed w (X ++ Z) (Y ++ Z) := cod_append_right h Z
+
+/-- Typing of `g` (on the right) followed by `f` (on the left). -/
+lemma typed_gf {X X' Y Z : List L} {f g : Word L S} (hf : Word.Typed f Y Z) (hg : Word.Typed g X X') :
+    Word.Typed (Word.shiftR Y.length g ++ f) (Y ++ X) (Z ++ X') := by
+  unfold Word.Typed at *
+  rw [cod_append, cod_shiftR hg, Option.bind_some, cod_append_right hf]
+
+/-- Typing of `f` (on the left) followed by `g` (on the right). -/
+lemma typed_fg {X X' Y Z : List L} {f g : Word L S} (hf : Word.Typed f Y Z) (hg : Word.Typed g X X') :
+    Word.Typed (f ++ Word.shiftR Z.length g) (Y ++ X) (Z ++ X') := typed_tensor hf hg
+
+/-- Typing of a word placed to the right of the strands `Y`. -/
+lemma typed_shiftR {X X' : List L} {w : Word L S} (h : Word.Typed w X X') (Y : List L) :
+    Word.Typed (Word.shiftR Y.length w) (Y ++ X) (Y ++ X') := cod_shiftR h Y
+
+/-- The first slice of a typed word, and the rest. -/
+lemma typed_cons {X Y : List L} {s : Slice L S} {w : Word L S} (h : Word.Typed (s :: w) X Y) :
+    Word.Typed [s] X (s.apply X) ∧ Word.Typed w (s.apply X) Y := by
+  unfold Word.Typed Word.cod at h
+  split_ifs at h with hfit
+  exact ⟨by unfold Word.Typed Word.cod; rw [ite_eq_left hfit]; rfl, h⟩
+
+/-- **Interchange of one slice**: a word on the right strands passes a slice on the left strands. -/
+lemma interchange_slice {X' Y : List L} (s : Slice L S) (hs : Word.Typed [s] Y (s.apply Y)) :
+    ∀ (g : Word L S) {X : List L} (hg : Word.Typed g X X'),
+      (word _ (typed_gf hs hg) : HomQ k a ν S (Y ++ X) (s.apply Y ++ X')) = word _ (typed_fg hs hg) := by
+  intro g
+  induction g with
+  | nil => intro X hg
+           exact word_congr (by simp [Word.shiftR]) _ _
+  | cons t g ih =>
+    intro X hg
+    obtain ⟨ht, hg'⟩ := typed_cons hg
+    have hfit : s.k + s.g.src.length ≤ Y.length := by
+      unfold Word.Typed Word.cod at hs; split_ifs at hs with h; exact h.1
+    have hlen : (s.apply Y).length = Y.length - s.g.src.length + s.g.tgt.length := by
+      simp only [Slice.apply, List.length_append, List.length_take, List.length_drop]; omega
+    -- step 1: move `s` past the tail `g` (inside the prefix `t`)
+    have e1 := word_ctx (a := a) (ν := ν) (typed_gf hs hg') (typed_fg hs hg') (ih hg')
+      (pre := Word.shiftR Y.length [t]) (post := []) (typed_shiftR ht Y) (typed_nil _)
+    -- step 2: the swap instance for the slices `t` (right) and `s` (left)
+    set d := Y.length - s.k - s.g.src.length + t.k with hd
+    have eR : ([] : Word L S) ++ Word.shiftR s.k (Rule.rhsW' s.g t.g d) ++ Word.shiftR (s.apply Y).length g =
+        Word.shiftR Y.length [t] ++ ([s] ++ Word.shiftR (s.apply Y).length g) ++ [] := by
+      simp only [Rule.rhsW', sl, Word.shiftR, List.map_cons, List.map_nil, List.nil_append, List.cons_append,
+        List.append_nil, List.singleton_append]
+      cases s
+      simp only [Slice.apply, List.length_append, List.length_take, List.length_drop] at hfit hlen hd ⊢
+      simp only [List.cons.injEq, Slice.mk.injEq, and_true, true_and]
+      omega
+    have eL : ([] : Word L S) ++ Word.shiftR s.k (Rule.lhs (.swap s.g t.g d)) ++
+        Word.shiftR (s.apply Y).length g = [s] ++ Word.shiftR (s.apply Y).length (t :: g) := by
+      simp only [Rule.lhs, sl, Word.shiftR, List.map_cons, List.map_nil, List.nil_append, List.cons_append,
+        List.singleton_append]
+      cases s
+      simp only [Slice.apply, List.length_append, List.length_take, List.length_drop] at hfit hlen hd ⊢
+      simp only [List.cons.injEq, Slice.mk.injEq, and_true, true_and]
+      omega
+    have hR : Word.Typed (([] : Word L S) ++ Word.shiftR s.k (Rule.rhsW' s.g t.g d) ++
+        Word.shiftR (s.apply Y).length g) (Y ++ X) (s.apply Y ++ X') := by
+      rw [eR]; exact typed_append (typed_append (typed_shiftR ht Y) (typed_fg hs hg')) (typed_nil _)
+    have hL : Word.Typed (([] : Word L S) ++ Word.shiftR s.k (Rule.lhs (.swap s.g t.g d)) ++
+        Word.shiftR (s.apply Y).length g) (Y ++ X) (s.apply Y ++ X') := by
+      rw [eL]; exact typed_fg hs hg
+    have e2 := word_rule (a := a) (ν := ν) [] (Word.shiftR (s.apply Y).length g) s.k (.swap s.g t.g d) trivial
+      (Rule.rhsW' s.g t.g d) rfl hL hR
+    calc (word _ (typed_gf hs hg) : HomQ k a ν S (Y ++ X) (s.apply Y ++ X'))
+        = word _ (typed_append (typed_append (typed_shiftR ht Y) (typed_gf hs hg')) (typed_nil _)) :=
+          word_congr (by simp [Word.shiftR]) _ _
+      _ = word _ (typed_append (typed_append (typed_shiftR ht Y) (typed_fg hs hg')) (typed_nil _)) := e1
+      _ = word _ hR := word_congr eR.symm _ _
+      _ = word _ hL := e2.symm
+      _ = word _ (typed_fg hs hg) := word_congr eL _ _
+
+/-- **Interchange**: a word on the right strands passes a word on the left strands. -/
+lemma interchange {X X' : List L} {g : Word L S} (hg : Word.Typed g X X') :
+    ∀ (f : Word L S) {Y Z : List L} (hf : Word.Typed f Y Z),
+      (word _ (typed_gf hf hg) : HomQ k a ν S (Y ++ X) (Z ++ X')) = word _ (typed_fg hf hg) := by
+  intro f
+  induction f with
+  | nil =>
+    intro Y Z hf
+    have hYZ : Y = Z := by unfold Word.Typed Word.cod at hf; exact Option.some.inj hf
+    subst hYZ
+    exact word_congr (by simp) _ _
+  | cons s f ih =>
+    intro Y Z hf
+    obtain ⟨hs, hf'⟩ := typed_cons hf
+    have e1 := word_ctx (a := a) (ν := ν) (typed_gf hs hg) (typed_fg hs hg) (interchange_slice s hs g hg)
+      (pre := []) (post := f) (typed_nil _) (typed_append_right_of hf' X')
+    have e2 := word_ctx (a := a) (ν := ν) (typed_gf hf' hg) (typed_fg hf' hg) (ih hf')
+      (pre := [s]) (post := []) (typed_append_right_of hs X) (typed_nil _)
+    calc (word _ (typed_gf hf hg) : HomQ k a ν S (Y ++ X) (Z ++ X'))
+        = word _ (typed_append (typed_append (typed_nil _) (typed_gf hs hg)) (typed_append_right_of hf' X')) :=
+          word_congr (by simp) _ _
+      _ = word _ (typed_append (typed_append (typed_nil _) (typed_fg hs hg)) (typed_append_right_of hf' X')) := e1
+      _ = word _ (typed_append (typed_append (typed_append_right_of hs X) (typed_gf hf' hg)) (typed_nil _)) :=
+          word_congr (by simp) _ _
+      _ = word _ (typed_append (typed_append (typed_append_right_of hs X) (typed_fg hf' hg)) (typed_nil _)) := e2
+      _ = word _ (typed_fg hf hg) := word_congr (by simp) _ _
+
 /-- Tensor product of combinations of words. -/
 noncomputable def tensorF (X Y X' Y' : List L) :
     (TW L S X Y →₀ k) →ₗ[k] (TW L S X' Y' →₀ k) →ₗ[k] (TW L S (X ++ X') (Y ++ Y') →₀ k) :=
@@ -339,9 +529,19 @@ noncomputable instance : Category (FreeRibbon k a L ν S) where
   Hom X Y := HomQ k a ν S X.as Y.as
   id X := word [] (typed_nil X.as)
   comp f g := FreeRibbon.comp f g
-  id_comp := sorry
-  comp_id := sorry
-  assoc := sorry
+  id_comp f := by
+    induction f using Submodule.Quotient.induction_on with
+    | H x => exact congrArg Submodule.Quotient.mk (compF_nil_left x)
+  comp_id f := by
+    induction f using Submodule.Quotient.induction_on with
+    | H x => exact congrArg Submodule.Quotient.mk (compF_nil_right x)
+  assoc f g h := by
+    induction f using Submodule.Quotient.induction_on with
+    | H x =>
+      induction g using Submodule.Quotient.induction_on with
+      | H y =>
+        induction h using Submodule.Quotient.induction_on with
+        | H z => exact congrArg Submodule.Quotient.mk (compF_assoc x y z)
 
 /-- The morphisms form an abelian group (the quotient of the combinations of words). -/
 noncomputable instance (X Y : FreeRibbon k a L ν S) : AddCommGroup (X ⟶ Y) :=
