@@ -1580,6 +1580,7 @@ milestones:
         kind: main
         text: "A wrong angle formula is shown to fail: it gives a non-zero deficit on the flat 4D ring"
         decls: [Lightlike.Regge4.Tests.flatRing_exterior, Lightlike.Regge4.Tests.flatRing_noSqrt]
+        gap: "no wrong face-angle formula is tested in 4D"
       - id: p1
         kind: piece
         text: "The dihedral angle of a 4-simplex from its edge lengths is defined and equals the Euclidean dihedral angle"
