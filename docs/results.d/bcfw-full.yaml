@@ -1,0 +1,15 @@
+- id: LL-XXXX-r
+  title: The Parke–Taylor formula ⟨ij⟩⁴/(⟨12⟩⋯⟨n1⟩) for any positions i ≠ j of the two negative-helicity gluons from the full BCFW recursion (the sum over all channels and both internal helicities), with the three-point amplitudes and the vanishing of the amplitudes with at most one negative helicity taken as hypotheses
+  area: GR
+  file: Lightlike/GR/BCFWFullRecursion.lean
+  decls: [Lightlike.SpinorHelicity.IsFullBCFWFamily, Lightlike.SpinorHelicity.chanTerm_dead, Lightlike.SpinorHelicity.chanTerm_kept, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_full, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_full']
+  status: conditional
+  hypotheses: [Lightlike.SpinorHelicity.IsFullBCFWFamily, Lightlike.SpinorHelicity.BCFWGood]
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "background field"}
+      - {ref: elvang-huang-2013, location: "eq. (2.82)", check: "Cyclic"}
+  review: kernel-checked
+  note: "The recursion is the full sum (3.7) for the adjacent [1, 2⟩ shift, every term at its pole and for every choice of the spinors of the on-shell internal momentum; every diagram but one is shown to vanish (chanTerm_dead) and the survivor is the Parke–Taylor recursion (chanTerm_kept). BCFWGood is the nondegeneracy of the channel invariants and poles at every level of the recursion."
+  since: unreleased

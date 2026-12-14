@@ -566,6 +566,7 @@ import Lightlike.GR.BCFWFalloff
 import Lightlike.GR.BCFWFalloffSpinor
 import Lightlike.GR.ParkeTaylorBCFW
 import Lightlike.GR.ParkeTaylorAll
+import Lightlike.GR.BCFWFullRecursion
 import Lightlike.GR.ParkeTaylorRecFamily
 import Lightlike.GR.BCFWBadShift
 import Lightlike.GR.Polarization
