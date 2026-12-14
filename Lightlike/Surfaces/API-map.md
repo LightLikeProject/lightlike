@@ -56,10 +56,10 @@ bistellar equivalence of two closed surfaces is a chain of 2D moves of their tri
 type with new vertices [22]; placing the triangles by an injective map keeps the Euler characteristic
 and orientability [23]. Composing this with Pachner's theorem in PL form, which says that closed
 combinatorial manifolds are PL homeomorphic exactly when they are related by bistellar moves {6}
-[24], and with the classification above, two closed surfaces on an infinite vertex type are PL
+[24], and with the classification above, two closed surfaces on any vertex type are PL
 homeomorphic exactly when they have the same orientability and Euler characteristic, and each is PL
-homeomorphic to exactly one standard model {7} [24]. The infinite vertex type provides the new
-vertices that the moves need. The two certificate tori, which no move was given between, are PL
+homeomorphic to exactly one standard model {7} [24]. A surface is first moved into `V ⊕ ℕ`, which
+provides the new vertices that the moves need. The two certificate tori, which no move was given between, are PL
 homeomorphic, and the projective plane, the sphere and the Klein bottle are rejected as PL
 homeomorphic to a torus [25].
 
