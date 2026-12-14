@@ -4617,7 +4617,7 @@
   file: Lightlike/TuraevViro/FusionRing.lean
   decls: [Lightlike.TV.fusionN, Lightlike.TV.fusionN_comm₁₂, Lightlike.TV.fusionN_comm₂₃, Lightlike.TV.fusionN_zero_left, Lightlike.TV.fusion_dim, Lightlike.TV.fusion_assoc_small]
   status: partial
-  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (fusion_assoc), pending its comparison with the source"
+  gap: "the general form is LL-0769 (fusion_assoc)"
   tier: established
   source:
     refs:
@@ -4632,7 +4632,7 @@
   file: Lightlike/TuraevViro/SMatrix.lean
   decls: [Lightlike.TV.sMat, Lightlike.TV.sMat_comm, Lightlike.TV.sMat_zero_left, Lightlike.TV.sMat_zero_zero_pos, Lightlike.TV.verlinde_zero]
   status: partial
-  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (verlinde), pending its comparison with the source"
+  gap: "the general form is LL-0769 (verlinde)"
   tier: established
   source:
     refs:
@@ -8354,7 +8354,7 @@
   file: Lightlike/TuraevViro/CraneYetterDims.lean
   decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq]
   status: partial
-  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (sum_hopf_mul_hopf), pending its comparison with the source"
+  gap: "the general form is LL-0769 (sum_hopf_mul_hopf)"
   tier: established
   source:
     refs:
