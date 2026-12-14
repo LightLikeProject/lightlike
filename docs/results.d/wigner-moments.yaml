@@ -1,0 +1,11 @@
+- id: LL-XXXX-e
+  title: "Wigner matrices in the sense of Anderson, Guionnet and Zeitouni (independent i.i.d. centred real entries Z_{ij}, i < j, of variance 1 and diagonal entries Y_i, all moments finite, X_N = (entries)/√N symmetric): the first two expected moments (1/N) E tr X_N^k are 0 and 1 + (E Y₁² − 1)/N, so they tend to the semicircle moments 0 and C_1 = 1"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/RandomMatrix/WignerMoments.lean
+  decls: [Lightlike.RandomGeometry.Wigner.WignerEntries, Lightlike.RandomGeometry.Wigner.wignerMatrix, Lightlike.RandomGeometry.Wigner.expMoment, Lightlike.RandomGeometry.Wigner.semicircleMoment, Lightlike.RandomGeometry.Wigner.WignerEntries.expMoment_one, Lightlike.RandomGeometry.Wigner.WignerEntries.expMoment_two, Lightlike.RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two, Lightlike.RandomGeometry.Wigner.semicircleMoment_two_four_six_eight, Lightlike.RandomGeometry.Wigner.HermitianWignerEntries, Lightlike.RandomGeometry.Wigner.hermitianWignerMatrix, Lightlike.RandomGeometry.Wigner.hermitianWignerMatrix_isHermitian]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Anderson–Guionnet–Zeitouni, An Introduction to Random Matrices, §2.1, (2.1.1)–(2.1.2) define the matrices; the Lean statement keeps their hypotheses (real symmetric, i.i.d. families, all absolute moments finite). The general moment convergence (their Lemma 2.1.6) is stated as WignerMomentsConverge and not proven here. semicircleMoment 2, 4, 6, 8 = 1, 2, 5, 14 are the Catalan values. The Hermitian case is defined as well (HermitianWignerEntries: complex entries with E Z = 0, E |Z|² = 1, real diagonal; the matrix is Hermitian), without moment results."
+  since: unreleased

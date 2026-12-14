@@ -2688,7 +2688,7 @@ milestones:
       - id: p1
         kind: piece
         text: "Wigner matrices are defined: real symmetric or Hermitian, with independent centred entries above the diagonal of variance 1 and bounded moments, scaled by 1/√N"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wigner.WignerEntries, Lightlike.RandomGeometry.Wigner.wignerMatrix, Lightlike.RandomGeometry.Wigner.HermitianWignerEntries, Lightlike.RandomGeometry.Wigner.hermitianWignerMatrix]
       - id: p2
         kind: piece
         text: "The k-th moment is a sum over closed walks of length k, and the leading walks are counted by rooted plane trees (Dyck paths)"
@@ -2702,7 +2702,7 @@ milestones:
       - id: t1
         kind: trust
         text: "The moments 1, 2, 5, 14 at k = 2, 4, 6, 8"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wigner.semicircleMoment_two_four_six_eight, Lightlike.RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two]
       - id: t2
         kind: trust
         text: "Wishart matrices have the Narayana moments of Marchenko–Pastur, which differ from the Catalan numbers"

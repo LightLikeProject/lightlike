@@ -30,6 +30,10 @@ connectivity overcounts at n = 3 (a torus beside a sphere). There are 3ⁿ Cat_n
 Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex and Tutte's map–quadrangulation bijection
 together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}; the three bijective steps are stated, not yet proven.
 
+A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
+Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
+odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [6]. The general k is stated, not yet proven.
+
 ## Lean References
 
 1. Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean - `RandomGeometry.forestSum_eq`,
@@ -44,9 +48,14 @@ together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}; the three bijective steps 
    `RandomGeometry.PlanarMap.card_rootedPlanarMap_mul`, `RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two`,
    `RandomGeometry.PlanarMap.card_rootedEulerTwo_gt`, `RandomGeometry.PlanarMap.card_labelledTree`,
    `RandomGeometry.PlanarMap.tutteCount_of`
+6. Lightlike/RandomGeometry/RandomMatrix/WignerMoments.lean - `RandomGeometry.Wigner.wignerMatrix`,
+   `RandomGeometry.Wigner.WignerEntries.expMoment_two`, `RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two`,
+   `RandomGeometry.Wigner.WignerMomentsConverge`
 
 ## References
 
 1. S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and condensation*,
    arXiv:1112.0510.
 2. J.-F. Le Gall and G. Miermont, *Scaling limits of random trees and planar maps*, arXiv:1101.4856, §5.4.
+3. G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge University Press
+   (2010), §2.1.
