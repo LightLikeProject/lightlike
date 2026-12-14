@@ -2026,7 +2026,7 @@
   file: Lightlike/Canonical/MomentumADM.lean
   decls: [Lightlike.Canonical.momentumConstraint_eq_adm_of_smooth]
   status: partial
-  gap: "Thiemann (2007) obtains the identity on any spatial manifold σ without boundary, by an integration by parts whose boundary term vanishes since ∂σ = ∅; the Lean proves it on one chart ℝ^d with a compactly supported shift, and an asymptotically flat shift, with its boundary term, is not treated."
+  gap: "Thiemann (2007) states it on any D-manifold σ without boundary; the Lean proves it on one chart ℝ^d with a compactly supported shift."
   tier: established
   source:
     refs:
