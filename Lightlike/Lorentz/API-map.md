@@ -87,7 +87,7 @@ closed subspace that the action preserves and that is nonzero for `n ≥ 2` [29]
 operator is `-(1 + ν²)/4` on the principal series and `(n/2)(n/2 - 1)` on holomorphic functions,
 attained by the nonzero vector `lowestVec n` of `A²_n` [31]. On `L²(ℝ)` the three one-parameter subgroups of the unitary principal series have
 Stone generators that contain the smooth compactly supported functions in their domains and act there by `-i` times
-the derived actions; the Casimir combination of these generators is `(1 + ν²)/4` on each such function [126]. For the principal-series model with parameter
+the derived actions; the Casimir combination of these generators is `(1 + ν²)/4` on each such function [132]. For the principal-series model with parameter
 `ν = iτ`, no positive definite sesquilinear form on smooth functions has the generators skew when `|τ| > 1`,
 and none when `τ = 1`, by the sign of the Casimir on the `K`-fixed vector [42] [43]; on all smooth functions
 this holds for every `τ`, since `d/dx` skew already forces `B(1, 1) = 0` [42]. On the `K`-finite vectors, the
@@ -499,7 +499,7 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
 131. Lightlike/Lorentz/SL2RPlancherel/NoInvariantFormKType.lean - `Lorentz.SL2RPlancherel.opE_wK`,
     `Lorentz.SL2RPlancherel.opF_wK`, `Lorentz.SL2RPlancherel.opH_wK`, `Lorentz.SL2RPlancherel.no_invariant_form_kFinite`,
     `Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one`, `Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one`
-126. Lightlike/Lorentz/SL2RGeneratorL2.lean - `Lorentz.SL2R.tendsto_generatorQuotient`,
+132. Lightlike/Lorentz/SL2RGeneratorL2.lean - `Lorentz.SL2R.tendsto_generatorQuotient`,
     `Lorentz.SL2R.toL2_mem_domain`, `Lorentz.SL2R.generator_toL2`, `Lorentz.SL2R.casimir_principal_L2`
 
 ## References
