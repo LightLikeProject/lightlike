@@ -585,7 +585,7 @@ lemma lookup_range_some {β : Type*} (key : ℕ → ℕ × ℕ) (hk : ∀ u u', 
     rw [List.range_succ, List.map_append, List.lookup_append]
     rcases Nat.lt_succ_iff_lt_or_eq.1 h with h | rfl
     · rw [lookup_range_some key hk f M h]; rfl
-    · rw [lookup_range_none key f u fun u' hu' e => by have := hk _ _ e; omega]; simp [List.lookup]
+    · rw [lookup_range_none key f u fun u' hu' e => by have := hk _ _ e; omega]; simp
 
 /-- **A box**: each input port joins the class of its strand, each output port starts a class of its own, and the
 classes of bends met at the inputs leave the count of strands of bends. -/
@@ -682,7 +682,7 @@ theorem OInv.box {w : List BGen} {N : ℕ} {P : Fin N → Prop} {st : GState} {o
     have ea : boxPr L n m Y A T (A T) = A T := boxPr_low T (by omega) (hA T hT)
     have e2 : (∃ t < T, E.getD (s + t) (.inr 0) = E.getD (s + T) (.inr 0)) ↔
         ∃ t, ∃ ht : t < T, EqvGen O ⟨A t, by have := hA t (by omega); omega⟩ ⟨A T, by have := hA T hT; omega⟩ :=
-      ⟨fun ⟨t, ht, e⟩ => ⟨t, ht, (I.rep _ _ (wA t (by omega)) (wA T hT)).2 (by rw [kA, kA, e])⟩,
+      ⟨fun ⟨t, ht, e⟩ => ⟨t, ht, (I.rep _ _ (wA t (by omega)) (wA T hT)).2 (by rw [kA t (by omega), kA T hT, e])⟩,
         fun ⟨t, ht, e⟩ => ⟨t, ht, by rw [← kA t (by omega), ← kA T hT]; exact (I.rep _ _ (wA t (by omega)) (wA T hT)).1 e⟩⟩
     rw [e2, ← kA T hT, ← hkeyO _ (wA T hT) (hAP T hT)]
     constructor
@@ -751,6 +751,329 @@ theorem OInv.box {w : List BGen} {N : ℕ} {P : Fin N → Prop} {st : GState} {o
       refine ⟨fun h => ?_, fun h => ⟨⟨_, hport, EqvGen.rel _ _ (boxR3_in O hT _ _ rfl rfl)⟩, ?_⟩⟩
       · exact (hNew T).2 ((hmA T hT).1 h.2)
       · exact (hmA T hT).2 ((hNew T).1 h)
-  sorry
+  -- the new keys: an old or input vertex keeps the box-renamed key of its old class, an output its port
+  obtain ⟨k', hk'⟩ : ∃ k' : Fin N → OKey, ∀ x, k' x = if x.1 < Y then G (k (π x)) else .inl (b, n + (x.1 - Y) / 2) :=
+    ⟨_, fun _ => rfl⟩
+  have hk'lt : ∀ x : Fin N, x.1 < Y → k' x = G (k (π x)) := fun x hx => by rw [hk' x]; simp only [hx, ↓reduceIte]
+  have k'old : ∀ x : Fin N, x.1 < L → k' x = G (k x) := fun x hx => by
+    have e : π x = x := Fin.ext (show boxPr L n m Y A n x.1 = x.1 from boxPr_low n (by omega) hx)
+    rw [hk'lt x (by omega), e]
+  have hπi : ∀ t (ht : t < n), ∀ j < 2, ∀ x : Fin N, x.1 = L + 2 * t + j →
+      π x = ⟨A t, by have := hA t ht; omega⟩ := fun t ht j hj x hx => Fin.ext (by
+    show boxPr L n m Y A n x.1 = A t
+    rw [hx, boxPr_in n ht j hj]; simp only [ht, ↓reduceIte])
+  have hπo : ∀ u < m, ∀ j < 2, ∀ x : Fin N, x.1 = Y + 2 * u + j → (π x).1 = Y + 2 * u := fun u hu j hj x hx => by
+    show boxPr L n m Y A n x.1 = _; rw [hx]; exact boxPr_out n (by omega) hu j hj
+  have k'in : ∀ t < n, ∀ x : Fin N, (x.1 = L + 2 * t ∨ x.1 = L + 2 * t + 1) →
+      k' x = G (E.getD (s + t) (.inr 0)) := fun t ht x hx => by
+    rw [hk'lt x (by omega)]
+    rcases hx with hx | hx
+    · rw [hπi t ht 0 (by omega) x (by omega), kA t ht]
+    · rw [hπi t ht 1 (by omega) x hx, kA t ht]
+  have k'out : ∀ u < m, ∀ x : Fin N, (x.1 = Y + 2 * u ∨ x.1 = Y + 2 * u + 1) → k' x = .inl (b, n + u) :=
+    fun u hu x hx => by
+      rw [hk' x]; simp only [show ¬ x.1 < Y by omega, ↓reduceIte, Sum.inl.injEq, Prod.mk.injEq, true_and]; omega
+  -- the box renaming
+  have hGc : ∀ z, G z = z ∨ ∃ t' < n, z = E.getD (s + t') (.inr 0) ∧ G z = .inl (b, t') := boxKey_cases E b s n
+  have hGinp : ∀ t < n, ∃ t'' < n, G (E.getD (s + t) (.inr 0)) = .inl (b, t'') := fun t ht => boxKey_input E b s n t ht
+  have hGinj : ∀ z z', (∀ p, z ≠ .inl (b, p)) → (∀ p, z' ≠ .inl (b, p)) → G z = G z' → z = z' :=
+    fun _ _ h h' => boxKey_inj E b s n h h'
+  have hGl : ∀ z : OKey, z.isLeft → (G z).isLeft := fun _ => boxKey_isLeft E b s n
+  have hkne : ∀ x, Watched σ w x → ∀ p, k x ≠ .inl (b, p) := fun x hx p h => hb (I.inl_box x hx _ h)
+  have hGne : ∀ x, Watched σ w x → ∀ p, n ≤ p → G (k x) ≠ .inl (b, p) := fun x hx p hp h => by
+    rcases hGc (k x) with h1 | ⟨t', ht', -, h1⟩
+    · exact hkne x hx p (h1 ▸ h)
+    · rw [h1] at h; simp only [Sum.inl.injEq, Prod.mk.injEq, true_and] at h; omega
+  have hmapGetD : ∀ i < E.length, (E.map G).getD i (.inr 0) = G (E.getD i (.inr 0)) := fun i h => by
+    simp [List.getD_eq_getElem?_getD, h]
+  -- the watched vertices of the new word
+  have hWf : ∀ x : Fin N, Watched σ (.box b s :: w) x → (x.1 < L ∧ Watched σ w x) ∨
+      (∃ t < n, x.1 = L + 2 * t ∨ x.1 = L + 2 * t + 1) ∨ (∃ u < m, x.1 = Y + 2 * u ∨ x.1 = Y + 2 * u + 1) := by
+    intro x hx
+    have hx' : x.1 < Y + 2 * m := hlen ▸ hx.1
+    by_cases hxL : x.1 < L
+    · exact Or.inl ⟨hxL, (watched_cons_lt _ hxL).1 hx⟩
+    right
+    have h2 := hx.2
+    rw [htag x (by omega) hx'] at h2
+    by_cases hmk : markedLoc σ b (x.1 - L)
+    · simp only [hmk, ↓reduceIte, reduceCtorEq, false_or, Option.some.injEq] at h2
+      obtain ⟨⟨d1, d2⟩, hd, h2⟩ := h2
+      simp only [portTag] at h2
+      split_ifs at h2 with hlt <;> simp only [Prod.mk.injEq] at h2 <;> obtain ⟨rfl, h2⟩ := h2
+      · exact Or.inl ⟨d2, by omega, Or.inl (by omega)⟩
+      · simp only [IsPort] at hd
+        exact Or.inr ⟨d2 - n, by omega, Or.inr (by omega)⟩
+    · unfold markedLoc at hmk
+      by_cases hxi : x.1 < L + 2 * n
+      · exact Or.inl ⟨(x.1 - L) / 2, by omega, by omega⟩
+      · exact Or.inr ⟨(x.1 - Y) / 2, by omega, by omega⟩
+  have hWb : ∀ x : Fin N, ((∃ t < n, x.1 = L + 2 * t ∨ x.1 = L + 2 * t + 1) ∨
+      (∃ u < m, x.1 = Y + 2 * u ∨ x.1 = Y + 2 * u + 1)) → Watched σ (.box b s :: w) x := by
+    intro x hx
+    have h1 : L ≤ x.1 := by rcases hx with ⟨t, ht, h | h⟩ | ⟨u, hu, h | h⟩ <;> omega
+    have h2 : x.1 < Y + 2 * m := by rcases hx with ⟨t, ht, h | h⟩ | ⟨u, hu, h | h⟩ <;> omega
+    refine ⟨by rw [hlen]; exact h2, ?_⟩
+    rw [htag x h1 h2]
+    rcases hx with ⟨t, ht, h | h⟩ | ⟨u, hu, h | h⟩
+    · simp only [show markedLoc σ b (x.1 - L) from by unfold markedLoc; omega, ↓reduceIte]
+      refine Or.inr ⟨(b, t), show t < σ.nIn b + σ.nOut b by omega, ?_⟩
+      unfold portTag; split_ifs with h' <;> simp only [Option.some.injEq, Prod.mk.injEq, true_and] at h' ⊢ <;> omega
+    · simp only [show ¬ markedLoc σ b (x.1 - L) from by unfold markedLoc; omega, ↓reduceIte, true_or]
+    · simp only [show ¬ markedLoc σ b (x.1 - L) from by unfold markedLoc; omega, ↓reduceIte, true_or]
+    · simp only [show markedLoc σ b (x.1 - L) from by unfold markedLoc; omega, ↓reduceIte]
+      refine Or.inr ⟨(b, n + u), show n + u < σ.nIn b + σ.nOut b by omega, ?_⟩
+      unfold portTag; split_ifs with h' <;> simp only [Option.some.injEq, Prod.mk.injEq, true_and] at h' ⊢ <;> omega
+  -- the type of a watched vertex: old or input (its old class), or output (isolated)
+  have hty : ∀ x : Fin N, Watched σ (.box b s :: w) x →
+      (Watched σ w (π x) ∧ (π x).1 < L ∧ k' x = G (k (π x))) ∨
+      (∃ u < m, (π x).1 = Y + 2 * u ∧ k' x = .inl (b, n + u)) := by
+    intro x hx
+    rcases hWf x hx with ⟨hxL, hw⟩ | ⟨t, ht, hxt⟩ | ⟨u, hu, hxu⟩
+    · have e : π x = x := Fin.ext (show boxPr L n m Y A n x.1 = x.1 from boxPr_low n (by omega) hxL)
+      exact Or.inl ⟨by rw [e]; exact hw, by rw [e]; exact hxL, hk'lt x (by omega)⟩
+    · have e : π x = ⟨A t, by have := hA t ht; omega⟩ := by
+        rcases hxt with h | h
+        · exact hπi t ht 0 (by omega) x (by omega)
+        · exact hπi t ht 1 (by omega) x h
+      exact Or.inl ⟨by rw [e]; exact wA t ht, by rw [e]; exact hA t ht, hk'lt x (by omega)⟩
+    · refine Or.inr ⟨u, hu, ?_, k'out u hu x hxu⟩
+      rcases hxu with h | h
+      · exact hπo u hu 0 (by omega) x (by omega)
+      · exact hπo u hu 1 (by omega) x h
+  -- the ports of the new word
+  have hptin : ∀ t < n, tagAt σ (.box b s :: w) (L + 2 * t) = some (portTag σ (b, t)) := fun t ht => by
+    have h := tagAt_box_port (σ := σ) w b s t (by omega)
+    have e : (portTag σ (b, t)).2 = 2 * t := by
+      unfold portTag; split_ifs with h' <;> simp only at h' ⊢
+    rw [e] at h; exact h
+  have hptout : ∀ u < m, tagAt σ (.box b s :: w) (Y + 2 * u + 1) = some (portTag σ (b, n + u)) := fun u hu => by
+    have h := tagAt_box_port (σ := σ) w b s (n + u) (by omega)
+    have e : (portTag σ (b, n + u)).2 = 2 * n + W + 2 * u + 1 := by
+      unfold portTag; split_ifs with h' <;> simp only at h' ⊢ <;> omega
+    rw [e] at h
+    convert h using 2; omega
+  have hpc : ∀ (x : Fin N) d, x.1 < Y + 2 * m → IsPort σ d → tagAt σ (.box b s :: w) x.1 = some (portTag σ d) →
+      (x.1 < L ∧ tagAt σ w x.1 = some (portTag σ d) ∧ d.1 ≠ b) ∨
+      (∃ t < n, d = (b, t) ∧ x.1 = L + 2 * t) ∨ (∃ u < m, d = (b, n + u) ∧ x.1 = Y + 2 * u + 1) := by
+    intro x ⟨d1, d2⟩ hx hd ht
+    by_cases hxL : x.1 < L
+    · rw [tagAt_cons_lt σ _ w hxL] at ht
+      refine Or.inl ⟨hxL, ht, fun h => hb ?_⟩
+      have h1 := (tagAt_some σ w ht).1
+      have e : (portTag σ (d1, d2)).1 = d1 := by unfold portTag; split_ifs <;> rfl
+      rw [e] at h1
+      exact (show d1 = b from h) ▸ h1
+    right
+    rw [htag x (by omega) hx] at ht
+    by_cases hmk : markedLoc σ b (x.1 - L)
+    · simp only [hmk, ↓reduceIte, Option.some.injEq, portTag] at ht
+      split_ifs at ht with hlt <;> simp only [Prod.mk.injEq] at ht <;> obtain ⟨rfl, ht⟩ := ht
+      · exact Or.inl ⟨d2, by omega, rfl, by omega⟩
+      · simp only [IsPort] at hd
+        exact Or.inr ⟨d2 - n, by omega, by simp only [Prod.mk.injEq, true_and]; omega, by omega⟩
+    · simp [hmk] at ht
+  -- the new ends
+  have hwfit : s + n ≤ (E.map G).length := by rw [List.length_map, hEl]; exact hfit
+  have hends : (o.box n m b s).ends =
+      (E.map G).take s ++ (List.range m).map (fun u => (.inl (b, n + u) : OKey)) ++ (E.map G).drop (s + n) := rfl
+  have hmarks : (o.box n m b s).marks = (List.range m).map (fun u => ((b, n + u), (.inl (b, n + u) : OKey))) ++
+      (List.range n).map (fun t => ((b, t), G (E.getD (s + t) (.inr 0)))) ++ o.marks.map (fun d => (d.1, G d.2)) :=
+    rfl
+  have hloops : (o.box n m b s).loops = o.loops := rfl
+  have hwin : ∀ p : OKey → Bool, (∀ d, p (.inl d) = false) →
+      ((E.map G).take s ++ (List.range m).map (fun u => (.inl (b, n + u) : OKey)) ++ (E.map G).drop (s + n)).countP p =
+        (E.map G).countP p := by
+    intro p hp
+    have h := countP_window p (E.map G) ((List.range m).map (fun u => (.inl (b, n + u) : OKey))) s n
+    have h1 : (((E.map G).drop s).take n).countP p = 0 := by
+      rw [List.countP_eq_zero]
+      intro a ha
+      obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 ha
+      simp only [List.length_take, List.length_drop, List.length_map] at hi
+      simp only [List.getElem_take, List.getElem_drop, List.getElem_map]
+      obtain ⟨t'', -, h2⟩ := hGinp i (by omega)
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega), Option.getD_some] at h2
+      rw [h2, hp]; simp
+    have h2 : ((List.range m).map (fun u => (.inl (b, n + u) : OKey))).countP p = 0 := by
+      rw [List.countP_eq_zero]; simp [hp]
+    omega
+  refine ⟨st', k', hrun, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- len
+    rw [hends, hlen']
+    simp only [List.length_append, List.length_take, List.length_map, List.length_range, List.length_drop]
+    omega
+  · -- src_lt
+    intro t ht
+    rw [hlen' ] at ht
+    rw [hlen, hsrc t]
+    split_ifs with h1 h2
+    · have := I.src_lt t (by omega); omega
+    · omega
+    · have := I.src_lt (t - m + n) (by omega); omega
+  · -- src_un
+    intro t ht
+    rw [hlen'] at ht
+    rw [hsrc t]
+    split_ifs with h1 h2
+    · rw [tagAt_cons_lt σ _ w (I.src_lt t (by omega))]; exact I.src_un t (by omega)
+    · have e := tagAt_box (σ := σ) w b s (2 * n + W + 2 * (t - s)) (by rw [hK]; omega)
+      simp only [show ¬ markedLoc σ b (2 * n + W + 2 * (t - s)) from by unfold markedLoc; omega, ↓reduceIte] at e
+      convert e using 2; omega
+    · rw [tagAt_cons_lt σ _ w (I.src_lt _ (by omega))]; exact I.src_un _ (by omega)
+  · -- edge_lt
+    intro e he
+    rw [hlen]
+    rcases hcl e he with he' | ⟨t, ht, h | h⟩ | ⟨u, hu, h⟩ | ⟨h1, h2, h3, h4⟩
+    · have := I.edge_lt e he'; omega
+    · subst h; constructor <;> dsimp only <;> omega
+    · subst h; have := I.src_lt (s + t) (by omega); constructor <;> dsimp only <;> omega
+    · subst h; constructor <;> dsimp only <;> omega
+    · have l1 := markedLoc_lt σ h3; have l2 := markedLoc_lt σ h4; rw [hK] at l1 l2; omega
+  · -- edge_w
+    intro e he h1 h2 hu
+    rcases hcl e he with he' | ⟨t, ht, h | h⟩ | ⟨u, hu', h⟩ | ⟨l1, l2, m1, m2⟩
+    · have hl := I.edge_lt e he'
+      obtain ⟨w1, w2⟩ := I.edge_w e he' h1 h2 hu
+      exact ⟨(watched_cons_lt _ hl.1).2 w1, (watched_cons_lt _ hl.2).2 w2⟩
+    · subst h; exact ⟨hWb _ (Or.inl ⟨t, ht, Or.inl rfl⟩), hWb _ (Or.inl ⟨t, ht, Or.inr rfl⟩)⟩
+    · subst h
+      have hl := I.src_lt (s + t) (by omega)
+      exact ⟨hWb _ (Or.inl ⟨t, ht, Or.inr rfl⟩), (watched_cons_lt _ hl).2 ⟨hl, Or.inl (I.src_un _ (by omega))⟩⟩
+    · subst h; exact ⟨hWb _ (Or.inr ⟨u, hu', Or.inl rfl⟩), hWb _ (Or.inr ⟨u, hu', Or.inr rfl⟩)⟩
+    · exfalso
+      have b1 := markedLoc_lt σ m1; have b2 := markedLoc_lt σ m2; rw [hK] at b1 b2
+      rcases hu with hu | hu
+      · exact hu ((hPn _ l1 (show e.1 < Y + 2 * m by omega)).2 m1)
+      · exact hu ((hPn _ l2 (show e.2 < Y + 2 * m by omega)).2 m2)
+  · -- rep
+    intro u v hu hv
+    rw [hconn u v]
+    rcases hty u hu with ⟨wu, lu, ku⟩ | ⟨u', hu', pu, ku⟩
+    · rcases hty v hv with ⟨wv, lv, kv⟩ | ⟨v', hv', pv, kv⟩
+      · rw [I.rep _ _ wu wv, ku, kv]
+        exact ⟨fun h => by rw [h], fun h => hGinj _ _ (hkne _ wu) (hkne _ wv) h⟩
+      · rw [ku, kv]
+        exact ⟨fun h => (hcon (π v) (by rw [pv]; omega) (π u) h.symm lu).elim,
+          fun h => absurd h (hGne _ wu (n + v') (by omega))⟩
+    · rcases hty v hv with ⟨wv, lv, kv⟩ | ⟨v', hv', pv, kv⟩
+      · rw [ku, kv]
+        exact ⟨fun h => (hcon (π u) (by rw [pu]; omega) (π v) h lv).elim,
+          fun h => absurd h.symm (hGne _ wv (n + u') (by omega))⟩
+      · rw [ku, kv]
+        constructor
+        · intro h
+          have := congrArg Fin.val (hisoO (π u) (by rw [pu]; omega) (π v) h)
+          rw [pu, pv] at this
+          simp only [Sum.inl.injEq, Prod.mk.injEq, true_and]; omega
+        · intro h
+          simp only [Sum.inl.injEq, Prod.mk.injEq, true_and] at h
+          have : π u = π v := Fin.ext (by rw [pu, pv, show u' = v' by omega])
+          rw [this]; exact EqvGen.refl _
+  · -- ends
+    intro t ht hN'
+    rw [hlen'] at ht
+    rw [hends, getD_window _ _ hwfit]
+    simp only [List.length_map, List.length_range]
+    by_cases h1 : t < s
+    · have hs : st'.src t = st.src t := by rw [hsrc t]; simp only [h1, ↓reduceIte]
+      have hl := I.src_lt t (by omega)
+      rw [show (⟨st'.src t, hN'⟩ : Fin N) = ⟨st.src t, by omega⟩ from Fin.ext hs, k'old _ hl, I.ends t (by omega)]
+      simp only [h1, ↓reduceIte]
+      rw [hmapGetD t (by omega)]
+    by_cases h2 : t < s + m
+    · have hs : st'.src t = Y + 2 * (t - s) := by
+        rw [hsrc t]; simp only [h1, h2, ↓reduceIte]
+      rw [show (⟨st'.src t, hN'⟩ : Fin N) = ⟨Y + 2 * (t - s), by omega⟩ from Fin.ext hs,
+        k'out (t - s) (by omega) _ (Or.inl rfl)]
+      simp only [h1, h2, ↓reduceIte]
+      simp [List.getD_eq_getElem?_getD, show t - s < m by omega]
+    · have hs : st'.src t = st.src (t - m + n) := by rw [hsrc t]; simp only [h1, h2, ↓reduceIte]
+      have hl := I.src_lt (t - m + n) (by omega)
+      rw [show (⟨st'.src t, hN'⟩ : Fin N) = ⟨st.src (t - m + n), by omega⟩ from Fin.ext hs, k'old _ hl,
+        I.ends (t - m + n) (by omega)]
+      simp only [h1, h2, ↓reduceIte]
+      rw [hmapGetD _ (by omega)]
+  · -- marks
+    intro x d hx hd ht
+    rw [hlen] at hx
+    rcases hpc x d hx hd ht with ⟨hxL, ht', hdb⟩ | ⟨t, htn, rfl, hxe⟩ | ⟨u, hu, rfl, hxe⟩
+    · have h1 : ((List.range m).map fun u => ((b, n + u), (.inl (b, n + u) : OKey))).lookup d = none :=
+        lookup_range_none _ _ m fun u _ h => hdb (by rw [← h])
+      have h2 : ((List.range n).map fun t => ((b, t), G (E.getD (s + t) (.inr 0)))).lookup d = none :=
+        lookup_range_none _ _ n fun u _ h => hdb (by rw [← h])
+      rw [hmarks, List.lookup_append, List.lookup_append, h1, h2, lookup_map_snd, I.marks x d hxL hd ht', k'old x hxL]
+      all_goals rfl
+    · have h1 : ((List.range m).map fun u => ((b, n + u), (.inl (b, n + u) : OKey))).lookup (b, t) = none :=
+        lookup_range_none _ _ m fun u _ h => by simp only [Prod.mk.injEq, true_and] at h; omega
+      have h2 : ((List.range n).map fun t => ((b, t), G (E.getD (s + t) (.inr 0)))).lookup (b, t) =
+          some (G (E.getD (s + t) (.inr 0))) :=
+        lookup_range_some (fun t => (b, t)) (fun u u' h => by simpa using h) _ n htn
+      rw [hmarks, List.lookup_append, List.lookup_append, h1, h2, k'in t htn x (Or.inl hxe)]
+      all_goals rfl
+    · have h1 : ((List.range m).map fun u => ((b, n + u), (.inl (b, n + u) : OKey))).lookup (b, n + u) =
+          some (.inl (b, n + u)) :=
+        lookup_range_some (fun u => (b, n + u)) (fun u u' h => by simp only [Prod.mk.injEq, true_and] at h; omega)
+          _ m hu
+      rw [hmarks, List.lookup_append, List.lookup_append, h1, k'out u hu x (Or.inr hxe)]
+      all_goals rfl
+  · -- inl_mark
+    intro x hx d hk
+    rcases hty x hx with ⟨wx, lx, kx⟩ | ⟨u, hu, px, kx⟩
+    · rw [kx] at hk
+      rcases hGc (k (π x)) with h1 | ⟨t, ht, hz, h1⟩
+      · rw [h1] at hk
+        obtain ⟨y, hy, hpd, hty', hky⟩ := I.inl_mark _ wx d hk
+        refine ⟨y, by rw [hlen]; omega, hpd, by rw [tagAt_cons_lt σ _ w hy]; exact hty', ?_⟩
+        rw [k'old y hy, hky, ← hk]; exact h1
+      · rw [h1] at hk; cases hk
+        refine ⟨⟨L + 2 * t, by omega⟩, by rw [hlen]; show L + 2 * t < Y + 2 * m; omega,
+          show t < σ.nIn b + σ.nOut b by omega, hptin t ht, ?_⟩
+        rw [k'in t ht _ (Or.inl rfl), ← hz, h1]
+    · rw [kx] at hk; cases hk
+      exact ⟨⟨Y + 2 * u + 1, by omega⟩, by rw [hlen]; show Y + 2 * u + 1 < Y + 2 * m; omega,
+        show n + u < σ.nIn b + σ.nOut b by omega, hptout u hu, k'out u hu _ (Or.inr rfl)⟩
+  · -- port_inl
+    intro x d hx hd ht
+    rw [hlen] at hx
+    rcases hpc x d hx hd ht with ⟨hxL, ht', -⟩ | ⟨t, htn, rfl, hxe⟩ | ⟨u, hu, rfl, hxe⟩
+    · rw [k'old x hxL]; exact hGl _ (I.port_inl x d hxL hd ht')
+    · rw [k'in t htn x (Or.inl hxe)]; obtain ⟨t'', -, h⟩ := hGinp t htn; rw [h]; rfl
+    · rw [k'out u hu x (Or.inr hxe)]; rfl
+  · -- inr_lt
+    intro x hx c hk
+    rcases hty x hx with ⟨wx, -, kx⟩ | ⟨u, -, -, kx⟩
+    · rw [kx] at hk
+      rcases hGc (k (π x)) with h1 | ⟨t, -, -, h1⟩
+      · rw [h1] at hk; have := I.inr_lt _ wx c hk; simp only [List.length_cons]; omega
+      · rw [h1] at hk; cases hk
+    · rw [kx] at hk; cases hk
+  · -- inl_box
+    intro x hx d hk
+    simp only [boxesW, List.mem_cons]
+    rcases hty x hx with ⟨wx, -, kx⟩ | ⟨u, -, -, kx⟩
+    · rw [kx] at hk
+      rcases hGc (k (π x)) with h1 | ⟨t, -, -, h1⟩
+      · rw [h1] at hk; exact Or.inr (I.inl_box _ wx d hk)
+      · rw [h1] at hk; cases hk; exact Or.inl rfl
+    · rw [kx] at hk; cases hk; exact Or.inl rfl
+  · -- two
+    intro c
+    rw [hends]
+    have h := hwin (· == .inr c) (fun d => by simp)
+    have h1 : (E.map G).count (.inr c) = 0 ∨ (E.map G).count (.inr c) = E.count (.inr c) := count_inr_boxKey E b s n c
+    have h2 : E.count (.inr c) = 0 ∨ E.count (.inr c) = 2 := I.two c
+    simp only [List.count] at h1 h2 ⊢
+    omega
+  · -- count
+    rw [hends, hloops, hlen, hwin (fun x => x.isRight) (fun d => rfl)]
+    have h1 : 2 * unmarked O P = 2 * o.loops + E.countP (fun x => x.isRight) + 2 * upc N P L := I.count
+    have h2 : (E.map G).countP (fun x => x.isRight) + 2 * (List.range n).countP (fun T => decide (NewInr E s T)) =
+        E.countP (fun x => x.isRight) := countP_boxKey E I.two b s n (by omega)
+    have h3 := upc_box P b L (by rw [hK]; omega) (fun i h hi => by
+      have := hPn ⟨L + i, h⟩ (show L ≤ L + i by omega) (show L + i < Y + 2 * m by rw [hK] at hi; omega)
+      simpa only [Nat.add_sub_cancel_left] using this) _ le_rfl
+    rw [show L + (boxW σ b).length = Y + 2 * m by rw [hK]; omega] at h3
+    omega
 
 end Lightlike.TemperleyLieb
