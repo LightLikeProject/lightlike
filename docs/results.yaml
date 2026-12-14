@@ -51,7 +51,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Coordinates.lean
   decls: [Lightlike.LorentzianMetric.isLorentzianCoordMetric_coordMetric]
-  status: proven
+  status: partial
+  gap: "the title says every atlas chart; the Lean is for the preferred chart extChartAt x₀ at each point; the signature in an arbitrary chart of the maximal atlas (Sylvester's law of inertia through the transition derivative) is not proven"
   tier: established
   source:
     refs:
@@ -625,7 +626,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/EPRL.lean
   decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner, Lightlike.Lorentz.epVertex_finite, Lightlike.Lorentz.integrable_twistIntegrand, Lightlike.Lorentz.twistVertex_eq_integral]
-  status: proven
+  status: partial
+  gap: "Engle–Pereira (2009), Section 4, state finiteness of the vertex amplitude (30) for all labels {ρ_f, N_f, k_ft, i_t}, before the simplicity constraints; the Lean proves it only for the lowest SU(2) subspace of each link (k_ft = N_f/2)"
   tier: frontier
   main: true
   source:
@@ -2031,7 +2033,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/SchwarzschildManifold.lean
   decls: [Lightlike.schwarzschild_coordMetric, Lightlike.schwarzschild_satisfiesEinstein, Lightlike.schwarzschild_ricci_eq_zero, Lightlike.schwarzschild_exists_vacuum_connection]
-  status: proven
+  status: partial
+  gap: "the manifold is the chart domain {r > 2M, 0 < θ < π} of Schwarzschild coordinates, not the exterior region ℝ × (2M, ∞) × S² of Carroll (7.29): the axis is missing and φ is not periodic"
   tier: established
   source:
     refs:
@@ -2044,7 +2047,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/LimitCurve.lean
   decls: [Lightlike.Causal.exists_limit_curve]
-  status: proven
+  status: partial
+  gap: "Hawking–Ellis state the limit-curve lemma on the manifold; the Lean gives a causal limit curve in one chart near a point, for curves with converging endpoints"
   tier: established
   source:
     refs:
@@ -3915,15 +3919,16 @@
 - id: LL-0288
   title: "The real line has no square-integrable matrix coefficients: its unitary characters are not in L²(R)"
   area: SU2
-  file: Lightlike/HarmonicAnalysis/PeterWeylReal.lean
-  decls: [Lightlike.HarmonicAnalysis.real_not_forall_memLp_two, Lightlike.HarmonicAnalysis.real_character_not_memLp_two]
-  status: proven
+  file: Lightlike/HarmonicAnalysis/PeterWeylRealCoeff.lean
+  decls: [Lightlike.HarmonicAnalysis.real_matrixCoeff_not_memLp_two, Lightlike.HarmonicAnalysis.real_unitaryChar_not_memLp_two, Lightlike.HarmonicAnalysis.real_not_forall_memLp_two, Lightlike.HarmonicAnalysis.real_character_not_memLp_two]
+  status: partial
+  gap: "source unread: Bröcker and tom Dieck (1985), Chapter III, has no open copy, and the statement was not read there"
   tier: established
   source:
     refs:
       - {ref: brocker-tom-dieck-1985, location: "Chapter: Representative Functions|10.1007/978-3-662-12918-0_3"}
   review: kernel-checked
-  note: "Trust check of the milestone (non-compact R); the general statement for infinite Haar measure is not_forall_memLp_two_of_measure_univ_eq_top in CharacterOrthogonality.lean. The comparison with Bröcker and tom Dieck (1985), Chapter III, is pending: the book was not read at the cited location."
+  note: "Trust check of the milestone (non-compact R). The statement is for finite-dimensional representations (the regular representation of R on L²(R) has square-integrable coefficients). Every nonzero matrix coefficient x ↦ ρ(x)_ij of a finite-dimensional unitary representation of R is not in L²(R) (real_matrixCoeff_not_memLp_two; the zero coefficient is trivially in L²), and no continuous unitary character of R is (real_unitaryChar_not_memLp_two); the general statement for infinite Haar measure is not_forall_memLp_two_of_measure_univ_eq_top in CharacterOrthogonality.lean. The comparison with Bröcker and tom Dieck (1985), Chapter III, is pending: the book was not read at the cited location."
   since: unreleased
 - id: LL-0289
   title: The Turaev–Viro state sum at r = 3 is an invariant of closed combinatorial 3-manifolds up to PL homeomorphism
