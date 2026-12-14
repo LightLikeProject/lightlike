@@ -2346,7 +2346,7 @@ milestones:
       - id: m2
         kind: main
         text: "Exponent γ = 1/2 for branched polymers: for a critical Galton–Watson tree with finite positive offspring variance (the generic branched-polymer ensemble), the rooted partition function satisfies Z_n ∼ C μⁿ n^{γ−2} with γ = 1/2, i.e. Z_n ∼ C μⁿ n^{−3/2}"
-        decls: []
+        decls: [Lightlike.RandomGeometry.partitionFunction_isEquivalent_critical, Lightlike.RandomGeometry.partitionFunction_isEquivalent]
         hint: "Janson, arXiv:1112.0510, Theorem 17.11 (read): Z_n ∼ d·c·Φ(τ)ⁿ τ^{1−n} n^{−3/2}. Convention: γ is the string susceptibility exponent of the rooted ensemble (card docs/cards/galton-watson-branched-polymers.md flags it to be confirmed against the physics source). Tau Ceti Probability/GaltonWatson/ (IsGaltonWatson; cite)"
       - id: t1
         kind: trust
@@ -2356,7 +2356,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A subcritical Galton–Watson tree (mean offspring < 1) is shown to be finite almost surely"
-        decls: []
+        decls: [Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.ae_extinct]
         hint: "Tau Ceti extinctionProb_eq_one_iff (cite)"
       - id: r1
         kind: review
