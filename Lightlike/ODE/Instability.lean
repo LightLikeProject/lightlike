@@ -545,4 +545,28 @@ theorem not_isLyapunovStable_of_re_pos {f : (Fin n → ℝ) → Fin n → ℝ} {
 
 end Real
 
+section OpenDomain
+
+open Metric
+
+variable {n : ℕ}
+
+/-- **Linearized instability on an open set (Berglund, Corollary 2.2.11).** For `f` of class `C¹` on an open set
+`U ∋ x₀` with `f x₀ = 0`, if some complex eigenvalue of `Df(x₀)` has positive real part, then `x₀` is not Lyapunov
+stable. The values of `f` outside `U` play no role. -/
+theorem not_isLyapunovStable_of_re_pos_of_contDiffOn {f : (Fin n → ℝ) → Fin n → ℝ} {x₀ : Fin n → ℝ}
+    {U : Set (Fin n → ℝ)} (hU : IsOpen U) (hx₀ : x₀ ∈ U) (hf : ContDiffOn ℝ 1 f U) (h0 : f x₀ = 0)
+    (hre : ∃ μ, IsComplexEigenvalue (LinearMap.toMatrix' (fderiv ℝ f x₀ : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))) μ ∧
+      0 < μ.re) :
+    ¬ IsLyapunovStable f x₀ := by
+  obtain ⟨g, hg, r, hr, hfg⟩ := exists_contDiff_eventuallyEq hU hx₀ hf
+  have hev : g =ᶠ[𝓝 x₀] f := Filter.eventuallyEq_of_mem (ball_mem_nhds x₀ hr) fun x hx => (hfg hx).symm
+  have hD : fderiv ℝ g x₀ = fderiv ℝ f x₀ := hev.fderiv_eq
+  have hg0 : g x₀ = 0 := by rw [← hfg (mem_ball_self hr), h0]
+  intro hst
+  exact not_isLyapunovStable_of_re_pos hg hg0 (by rw [hD]; exact hre)
+    (hst.of_eqOn_ball hr (fun x hx => (hfg hx).symm))
+
+end OpenDomain
+
 end Lightlike.ODE

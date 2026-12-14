@@ -15,6 +15,8 @@ to the right of the last cup and commutes with it after a shift of two (`capOp_m
 So every strand word applied to the vacuum is `loopVal q ^ L` times a cup state, computed by `sRun`, and its closed
 value is `loopVal q ^ L` when no cup is left and `0` otherwise (`closedVal_sWordEval`). The statement is generic in
 the word: no case of a particular word is used.
+
+Beyond QU2: the evaluation of any closed Temperley–Lieb diagram (Kauffman bracket states, Jones polynomial and Turaev–Viro/Crane–Yetter network evaluations) reduces to this loop count.
 -/
 
 namespace Lightlike.TemperleyLieb

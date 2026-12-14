@@ -82,6 +82,7 @@
       - {ref: carroll-1997, location: "eq. (7.29)", check: "Schwarzschild metric"}
       - {ref: hawking-ellis-1973, location: "Chapter: Exact solutions|10.1017/CBO9780511524646.006"}
   review: kernel-checked
+  note: "Compared with Carroll (1997), eq. (7.29) (read): the Schwarzschild metric, a vacuum solution for every M > 0, here on the exterior chart r > 2M, 0 < θ < π. Hawking and Ellis (1973), chapter on exact solutions, is not compared (no open copy)."
   since: 0.1.0
 - id: LL-0006
   title: Unitary evolution solves the Schrödinger equation
@@ -529,8 +530,7 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
-      - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
+      - {ref: perez-2013, location: "eq. (172)", check: "maximum weight"}
   review: kernel-checked
   since: 0.1.0
 - id: LL-0040
@@ -563,14 +563,15 @@
   area: Regge
   file: Lightlike/Regge/Schlaefli.lean
   decls: [Lightlike.Regge.schlaefli]
-  status: proven
+  status: partial
+  gap: "the Schläfli identity for an n-simplex in every dimension n, eq. (8) of Dittrich, Freidel and Speziale; only the tetrahedron (n = 3) is proved"
   tier: established
   main: true
   source:
     refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (17)", check: "3d Schläfli identity"}
+      - {ref: dittrich-freidel-speziale-2007, location: "eq. (8)", check: "Schläfli identity"}
   review: kernel-checked
-  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. This is the 3d Schläfli identity of Dittrich, Freidel and Speziale, Section 3 (after eq. (17)); their eq. (8) is the n-simplex identity, whose general case, which the 4-simplex needs, is not formalized here."
+  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. The cited identity, eq. (8) of Dittrich, Freidel and Speziale, holds for an n-simplex; the general case, which the 4-simplex needs, is not formalized here."
   since: 0.1.0
 - id: LL-0043
   title: The Regge equations are the vanishing of the interior deficit angles, in 3D
@@ -615,7 +616,7 @@
   title: "An untwisted EPRL-type Lorentzian vertex integral (the form of Engle–Pereira (30) without the ε twist) is finite for every Immirzi parameter, all spins and every coefficient array"
   area: Lorentz
   file: Lightlike/Lorentz/EPRL.lean
-  decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner]
+  decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner, Lightlike.Lorentz.epVertex_finite, Lightlike.Lorentz.integrable_twistIntegrand, Lightlike.Lorentz.twistVertex_eq_integral]
   status: proven
   tier: frontier
   main: true
@@ -624,7 +625,7 @@
       - {ref: eprl-2008, location: "Abstract", check: "Lorentzian"}
       - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
   review: kernel-checked
-  note: "Labels k = j and ρ = γ(j + 1), in Ding and Rovelli's form; Engle–Pereira's ρ = γj in this normalisation (ρ = 2γj in theirs). One of the five integrations is dropped (V₄ = 1), as in Engle–Pereira. The coefficients are arbitrary arrays, contracted without the ε twist on the bra legs, so invariant intertwiners are covered as special arrays, but equality with Engle–Pereira's amplitude on invariant intertwiners is not proven. For coherent product arrays (SU(2) boundary data at the lowest level, again without the ε twist) eprlVertex is a constant times the coherent vertex lorVertex (eprlVertex_eq_lorVertex, Lightlike/Asymptotics/Lorentzian/CoherentVertex.lean); this narrows the gap to Engle–Pereira's amplitude but does not close it. The proof uses only the decay of the vectors, so finiteness holds for every choice of labels. Non-vacuity is shown at spin 0 for γ in some neighbourhood of 0. The amplitude is defined up to the normalisation of the Haar measure."
+  note: "Two vertices are stated. eprlVertex: labels k = j and ρ = γ(j + 1), in Ding and Rovelli's form, the coefficients contracted without the ε twist on the bra legs. twistVertex: the ε twist e_m ↦ s J m • e_{J−m} on the bra legs, any label ρ on each link and any sign convention s; epVertex is twistVertex at Engle–Pereira's labels k = j, ρ = γj (ρ = 2γj in their normalisation), and epVertex_finite says its integrand is integrable and epVertex is its integral, for every γ, every sign convention of ε, all spins and every coefficient array (in particular every SU(2)-invariant intertwiner). One of the five integrations is dropped (V₄ = 1), as in Engle–Pereira. For coherent product arrays (SU(2) boundary data at the lowest level, without the ε twist) eprlVertex is a constant times the coherent vertex lorVertex (eprlVertex_eq_lorVertex, Lightlike/Asymptotics/Lorentzian/CoherentVertex.lean). The proof uses only the decay of the vectors. Non-vacuity: eprlVertex at spin 0 for γ in some neighbourhood of 0, and epVertex at spin 0 for every γ (epVertex_spinZero_ne_zero, EPRLTests.lean). The amplitude is defined up to the normalisation of the Haar measure."
   since: 0.1.0
 - id: LL-0047
   title: The large-spin asymptotic formula of the Euclidean EPRL vertex amplitude in coherent boundary states
@@ -968,7 +969,7 @@
   title: Detailed balance and weighted orthogonality of the q-6j rows for different sixth colours
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/SixJOrth.lean
-  decls: [Lightlike.TV.Refl.sixj_offdiag]
+  decls: [Lightlike.TV.Refl.sixj_balance, Lightlike.TV.Refl.sixj_offdiag]
   status: proven
   tier: established
   source:
@@ -982,8 +983,8 @@
 - id: LL-0073
   title: The weighted norms of all rows and columns of the q-6j matrix are one common constant
   area: TuraevViro
-  file: Lightlike/TuraevViro/Reflect/GramConst.lean
-  decls: [Lightlike.TV.Refl.gram_const]
+  file: Lightlike/TuraevViro/Reflect/SixJNorm.lean
+  decls: [Lightlike.TV.Refl.gram_const, Lightlike.TV.Refl.sixj_norm_const]
   status: proven
   tier: established
   source:
@@ -2390,11 +2391,13 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.dust_energyConditions, Lightlike.cosmo_energyConditions, Lightlike.scalar_negative_potential_violates_weak, Lightlike.fluid_weakEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.em_nullEC]
-  status: proven
+  status: partial
+  gap: "Kontou-Sanders eq. (35) and Curiel state the violations in any dimension; the Lean is four-dimensional and pointwise."
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (4.72)", check: "weak energy condition"}
+      - {ref: kontou-sanders-2020, location: "eq. (35)", check: "WEC can be violated"}
   review: kernel-checked
   note: "On a four-dimensional Lorentzian vector space (g, signature -+++) with a symmetric form T: the null condition T(k,k) >= 0 for null k, the weak condition T(v,v) >= 0 for timelike v (Carroll (4.72)), the strong condition (T - (1/2) tr_g(T) g)(v,v) >= 0 for timelike v, and the dominant condition (T(v,v) >= 0 and the g-dual of T(v,.) causal for timelike v, and T(v,w) >= 0 for co-oriented timelike v,w). For dust T = rho u u with g(u,u) = -1 and rho >= 0 all four hold; for T = -rho_Lambda g with rho_Lambda > 0 the null and weak conditions hold and the strong one fails; for the scalar-field tensor dphi dphi - (|dphi|^2/2 + V) g at dphi = 0 with V < 0 the weak condition fails. Proof ingredients: the reverse Cauchy-Schwarz inequality for a timelike vector and the sign rule for timelike vectors in a Lorentz frame. For a perfect fluid (rho + p) u u + p g with g(u,u) = -1 the null condition holds iff rho + p >= 0, the weak one iff rho >= 0 and rho + p >= 0, the strong one iff rho + p >= 0 and rho + 3p >= 0, the dominant one iff |p| <= rho (fluid_nullEC_iff, fluid_weakEC_iff, fluid_strongEC_iff, fluid_dominantEC_iff). For an electromagnetic field strength F (antisymmetric) the stress-energy F_ac F_b^c - F^2 g_ab / 4 satisfies the null condition (em_nullEC; the other three are not proved). Limits: pointwise on a vector space, not a field on a manifold. Compared with sources read: the weak condition with Carroll's lecture notes (gr-qc/9712019) eq. (4.72), p. 117; the null, strong and dominant conditions and the effective forms for a perfect fluid with E. Curiel, A Primer on Energy Conditions (arXiv 1405.0403), section 2.1, pp. 5-6 (not a registered source); the sign convention for the cosmological constant is the standard one (de Sitter = positive, G + Lambda g = 8 pi G T), opposite to Curiel's wording on p. 29-30, so the physical content (positive vacuum energy violates the strong condition) is the same; the stress-energy forms are those of Carroll's lecture notes (1.110), (1.112), (8.25) (pp. 30, 222); the statement that a Klein-Gordon field with negative potential violates the weak condition has no read source (open comparison; Carroll p. 117 and Curiel p. 31 say only that scalar fields can violate the conditions). See docs/notes/ge14-energy-conditions.md."
   since: unreleased
@@ -3901,7 +3904,7 @@
       - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
   review: kernel-checked
   hypotheses: [Lightlike.Dirac.CurvPairSymm, Lightlike.Dirac.CurvBianchi]
-  note: "Conditional (inventory, 25 Nov 2026) on the pair symmetry and the first Bianchi identity of the frame curvature (hypotheses hP, hB: CurvPairSymm, CurvBianchi). Both are derived elsewhere on main: lichnerowicz_general' (Lightlike/Dirac/CurvatureSymmetry.lean) derives the pair symmetry from the Bianchi identity, and lichnerowicz_frame_general (Lightlike/Dirac/LichnerowiczFrame.lean) proves the same formula with neither hypothesis. It is not this entry's statement, because its conditions are stronger: a C² frame (not only differentiable), a frame linearly independent at x, and the skewness, bracket and torsion relations on a neighbourhood of x (not only at x). That theorem is left for a later entry of its own. Compared with Friedrich and Kirchberg, arXiv:math/0104121, the Schrödinger-Lichnerowicz formula (11), nabla*nabla = D^2 - R/4 (read; the formula is displayed in the proof of the Weitzenböck estimate, not at the start). Differences: REPRESENTATION, the statement is local, for V-valued C^2 functions on R^n with a Clifford representation (no spinor bundle, no spin structure), a torsion-free skew frame connection with structure functions and the Riemann pair and first Bianchi symmetries as hypotheses (the symmetries are not derived from torsion freeness), and it is pointwise at a point x, so it is not the global operator identity on a closed spin manifold. The Bochner Laplacian is the frame Hessian trace -sum hessF f x i i. Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry."
+  note: "Conditional (inventory, 25 Nov 2026) on the pair symmetry and the first Bianchi identity of the frame curvature (hypotheses hP, hB: CurvPairSymm, CurvBianchi). Both are derived elsewhere on main: lichnerowicz_general' (Lightlike/Dirac/CurvatureSymmetry.lean) derives the pair symmetry from the Bianchi identity, and lichnerowicz_frame_general (Lightlike/Dirac/LichnerowiczFrame.lean) proves the same formula with neither hypothesis. It is the form without the two curvature hypotheses, catalogued as its own entry (Lightlike/Dirac/LichnerowiczFrame.lean): there the pair symmetry and the first Bianchi identity are derived (curvF_bianchi_frame) from a C² frame, linearly independent at x, with the skewness, bracket and torsion relations on a neighbourhood of x, conditions that a smooth frame of the source's spin manifold satisfies; at a single point (lichnerowicz_general) they cannot be derived, which is why that form assumes them. Compared with Friedrich and Kirchberg, arXiv:math/0104121, the Schrödinger-Lichnerowicz formula (11), nabla*nabla = D^2 - R/4 (read; the formula is displayed in the proof of the Weitzenböck estimate, not at the start). Differences: REPRESENTATION, the statement is local, for V-valued C^2 functions on R^n with a Clifford representation (no spinor bundle, no spin structure), a torsion-free skew frame connection with structure functions, and in lichnerowicz_general the Riemann pair and first Bianchi symmetries as hypotheses (derived in lichnerowicz_frame_general), and it is pointwise at a point x, so it is not the global operator identity on a closed spin manifold. The Bochner Laplacian is the frame Hessian trace -sum hessF f x i i. Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry."
   since: unreleased
 - id: LL-0292
   title: "Friedrich's eigenvalue bound on the round sphere in the stereographic chart: a nonzero compactly supported C^2 eigenspinor of the Dirac operator has lambda^2 at least n^2/4 (n at least 2)"
@@ -4227,7 +4230,7 @@
     refs:
       - {ref: rivasseau-wang-2010, location: "Theorem IV.1"}
   review: kernel-checked
-  note: "The two trust checks of the GF7 milestone, in the available form: the Borel sum against the series (quartic_borelSum_vs_series), and super-factorial growth preventing summability in the Nevanlinna–Sokal sense (not_sokalHyp_of_superfactorial). The latter is a generic stand-in: the growth (q!)² of the unmodified Boulatov model is not derived because that model is not in the library. It shows that the hypothesis fails, not that the function is not Borel summable by another definition."
+  note: "The two trust checks of the GF7 milestone, in the available form: the Borel sum against the series (quartic_borelSum_vs_series: the function B is the Borel transform of the quartic series, whose Taylor coefficients at 0 are quarticCoeff n / n!, continued to a strip, and its Laplace transform is the quartic integral quarticZ λ, so the bound is about the Borel sum of the model and not about an arbitrary function), and super-factorial growth preventing summability in the Nevanlinna–Sokal sense (not_sokalHyp_of_superfactorial). The latter is a generic stand-in: the growth (q!)² of the unmodified Boulatov model is not derived because that model is not in the library. It shows that the hypothesis fails, not that the function is not Borel summable by another definition."
   since: unreleased
 - id: LL-0317
   title: "The partition function of the zero-dimensional quartic model is analytic for Re λ > 0 and its Taylor remainders obey |R_N Z(λ)| ≤ 16 √(2π) 32^N N! |λ|^{N+1} uniformly in every disk Re λ⁻¹ > 1/R"
@@ -4264,9 +4267,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "eq. (3.1.8)", check: "385"}
   review: kernel-checked
-  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by formalIntegral_quartic_two_ne_wrong_sunset in the same file: with the melon graph weighted 1/24 instead of 1/48 the sum of the three graphs is not the ħ² coefficient, for every λ ≠ 0. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by formalIntegral_quartic_two_ne_wrong_sunset in the same file: with the melon graph weighted 1/24 instead of 1/48 the sum of the three graphs is not the ħ² coefficient, for every λ ≠ 0. Compared with Borinsky (2018), eq. (3.1.8) (read): the ħ² coefficient of the formal integral contains 35/384 λ₄² a⁴, which at a = 1 with only the quartic vertex is the value here."
   since: unreleased
 - id: LL-0320
   title: "The vacuum graphs of the quartic model with two vertices are exactly the figure-eights, the dumbbell and the melon graph, with automorphism groups of orders 128, 16 and 48, and the sum of the inverse orders is 35/384"
@@ -4277,9 +4280,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "eq. (3.1.8)", check: "385"}
   review: kernel-checked
-  note: "FT1. The graphs are the orbits of the pairings of the half-edges under S_4 ≀ S_2 (order 24² · 2), the symmetry factor is the inverse order of the stabilizer. The three orbits are pairwise distinct (vacuum_graphs_two) and their stabilizers have orders 128, 16, 48. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. The graphs are the orbits of the pairings of the half-edges under S_4 ≀ S_2 (order 24² · 2), the symmetry factor is the inverse order of the stabilizer. The three orbits are pairwise distinct (vacuum_graphs_two) and their stabilizers have orders 128, 16, 48. Compared with Borinsky (2018), eq. (3.1.8) (read): its λ₄² terms are the three two-vertex quartic vacuum diagrams with symmetry factors 1/128, 1/16 and 1/48, summing to 35/384."
   since: unreleased
 - id: LL-0321
   title: "The exponential formula for Feynman graphs: the sum of all graphs with their symmetry factors is the exponential of the sum of the connected graphs, coefficientwise on isomorphism classes"
@@ -4290,9 +4293,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "Theorem 2.4.1", check: "exponential formula"}
   review: kernel-checked
-  note: "FT1. Graphs of any vertex degrees with legs; X = e^{X_c} in the algebra of graph classes with the disjoint-union product. The proof cuts a graph at a component and glues it back. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. Graphs of any vertex degrees with legs; X = e^{X_c} in the algebra of graph classes with the disjoint-union product. The proof cuts a graph at a component and glues it back. Compared with Borinsky (2018), Theorem 2.4.1 (read): the exponential formula X = e^{X_c} in the algebra of graphs, X the sum of all graphs Γ/|Aut Γ| and X_c that of the connected ones."
   since: unreleased
 - id: LL-0322
   title: "The Feynman expansion of a Gaussian integral: for a homogeneous polynomial V of degree d and a positive semidefinite covariance S, E_S[V^m] is the sum over the labellings of the m vertices and the full Wick contractions of their md legs of ∏ c(i_v) ∏ S"
@@ -4330,9 +4333,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "Theorem 2.4.1", check: "exponential formula"}
   review: kernel-checked
-  note: "FT1. Coefficientwise in the algebra graded by half-edges and vertices. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. Coefficientwise in the algebra graded by half-edges and vertices. Compared with Borinsky (2018), Theorem 2.4.1 (read), applied through an algebra homomorphism φ as in §2.4 there: φ(X_c) = log φ(X); a weight multiplicative under disjoint union is such a homomorphism."
   since: unreleased
 - id: LL-0325
   title: "The weighted sum of the leg-free graphs with vertex weights μ is the formal partition function with a source, and it is the exponential of the connected one: Z = exp(W/ħ)"
@@ -4343,9 +4346,10 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "Proposition 3.1.1", check: "diagrammatic"}
+      - {ref: borinsky-2018, location: "Section 7.1", check: "partition function"}
   review: kernel-checked
-  note: "FT1. With the vertex weights μ_1 = j and μ_d = λ_d. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. With the vertex weights μ_1 = j and μ_d = λ_d. Compared with Borinsky (2018) (read): Proposition 3.1.1 writes the formal integral as the sum of leg-free graphs with their weights and symmetry factors, and Section 7.1 the partition function with a source Z(ħ, j) and W = ħ log Z; there the source is handled by a shift of the integration variable, here directly by one-valent source vertices."
   since: unreleased
 - id: LL-0326
   title: "The quartic expansion with remainder: for g ≥ 0 and every M, the integral of e^{-x²/2 - g x⁴/24} differs from √(2π) Σ_{m<M} (-g/24)^m (4m-1)!!/m! by at most √(2π) (g/24)^M (4M-1)!!/M!"
@@ -4773,11 +4777,13 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditionsField.lean
   decls: [Lightlike.LorentzianMetric.scalarField_const_violates_weak, Lightlike.LorentzianMetric.emField_nullEC]
-  status: proven
+  status: partial
+  gap: "the sources state the energy-condition violation in dimension n, with the Proca mass term and all four conditions; the Lean has dimension four, the null condition only and a constant Klein-Gordon field."
   tier: established
   source:
     refs:
-      - {ref: curiel-2014, location: "§2.1"}
+      - {ref: kontou-sanders-2020, location: "eq. (35)", check: "WEC can be violated"}
+      - {ref: kontou-sanders-2020, location: "eq. (36)", check: "Maxwell"}
       - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
   review: kernel-checked
   note: "GE14 (G1-010): the Klein–Gordon check of the milestone (negative potential violates the weak condition, on a nonempty manifold) and the null condition of the electromagnetic field. 4 dimensions. The null condition of the Klein–Gordon field is in Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonNEC.lean (not catalogued here). The comparison with the source is pending in the registry."
@@ -4855,8 +4861,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005). In dimension 4 with Λ = 0, G = κ T, κ > 0 and the strong energy condition for the field T: for a unit (g(V,V) = -1) geodesic rotation-free field V along an integral curve on [0, L) with Θ(γ 0) < 0, L ≤ 3/|Θ(γ 0)|. By strongECField_iff_ricci the strong condition is Ric(ξ,ξ) ≥ 0, and then raychaudhuri_focusing_manifold applies. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4869,8 +4874,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005). The same hypotheses as the focusing theorem with Θ(γ 0) ≤ C < 0: L ≤ 3/|C|, built on hawking_bound_manifold. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4906,11 +4910,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonNEC.lean
   decls: [Lightlike.scalar_nullEC, Lightlike.scalarField_nullECField, Lightlike.scalarField_const_nullEC_not_weakEC]
-  status: proven
+  status: partial
+  gap: "the sources state it in dimension n; all three declarations are four-dimensional."
   tier: established
   source:
     refs:
-      - {ref: curiel-2014, location: "§2.1"}
+      - {ref: kontou-sanders-2020, location: "eq. (35)", check: "WEC can be violated"}
   review: kernel-checked
   note: "GE14 (G1-010). For T = dφ⊗dφ − (½|dφ|² + V) g in 4-dimensional Lorentzian signature, T(k,k) = (dφ k)² ≥ 0 for null k, so the null energy condition holds for every φ and potential (pointwise and as a field); with dφ = 0 and a negative potential value the null condition holds and the weak condition fails (the trust check of the milestone, beyond scalarField_const_violates_weak). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4918,12 +4923,10 @@
   title: "With a Klein–Gordon source the Ricci curvature of a null vector is κ(dφ k)², nonnegative and zero exactly when dφ k = 0"
   area: Spacetime
   file: Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonRicci.lean
-  decls: [Lightlike.scalarField_ricciAt_null_nonneg, Lightlike.scalarField_ricciAt_null_eq_zero_iff]
+  decls: [Lightlike.scalarField_ricciAt_null_nonneg, Lightlike.scalarField_ricciAt_null_eq_zero_iff, Lightlike.scalarField_ricciAt_null]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: curiel-2014, location: "§2.1"}
+  source: structural
   review: kernel-checked
   note: "GE14 (G1-010). Under the Einstein equations with Λ = 0 and κ ≥ 0, Ric(k,k) = κ (dφ k)² ≥ 0 for null k for the Klein–Gordon source, with equality for κ > 0 exactly when dφ k = 0. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -5219,7 +5222,7 @@
     refs:
       - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "A3"}
   review: kernel-checked
-  note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
+  note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. With independent references for every leg (|q₁], |q₂] and ⟨q₃| for 1⁻2⁻3⁺, as in (2.73)-(2.77)) the same values hold (bgAmplitude_three_mmp_refs, bgAmplitude_three_mpm_refs in Lightlike/GR/MHVRefs.lean, catalogued as their own entry), from the reference independence bgAmplitude_refs and momentum conservation, which makes the common-reference brackets nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
   since: unreleased
 - id: LL-0394
   title: "The BCFW large-z falloff for the colour-ordered Feynman amplitudes in the MHV configuration: under the [0,1> shift |0^] = |0] + z|1], |1^> = |1> - z|0> of a negative gluon 0 and its positive neighbour 1, with the second negative gluon at any position j ≥ 2 and the polarizations of Elvang-Huang (2.49)-(2.50) with constant reference spinors, the Berends-Giele amplitude of any number of gluons tends to 0 as z tends to infinity (generic kinematics)"
@@ -5528,33 +5531,42 @@
   area: Lorentz
   file: Lightlike/Lorentz/PrincipalSeries.lean
   decls: [Lightlike.Lorentz.principalSeries_one, Lightlike.Lorentz.principalSeries_norm, Lightlike.Lorentz.principalSeries_inner]
-  status: proven
+  status: partial
+  gap: "the cited statement is that the principal series is a unitary representation (homomorphism, continuous action and preserved scalar product, Martin-Dussaud §2.8 and §7.3); these declarations give the unit and the preservation of norm and inner product only, the homomorphism and the continuity being separate entries"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for these three statements (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3, for the unitarity of the principal series in LL-0015, whose theorems are the bundled forms principalSeries_mem_unitary and principalSeries_mul). Here n is an integer and rho a real number; the representation is the one defined in PrincipalSeries.lean on L2 of the plane C. Proved for all n, rho, g and functions, with no hypotheses."
+  note: "Martin-Dussaud §7.2 states that the principal series (ρ, m) on L²(C) is unitary, in the sense of §2.8 (homomorphism, continuous action, scalar product preserved); these three statements are the unit and the preservation of norm and inner product, the homomorphism is LL-0015 and continuity LL-0420 (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3, for the unitarity of the principal series in LL-0015, whose theorems are the bundled forms principalSeries_mem_unitary and principalSeries_mul). Here n is an integer and rho a real number; the representation is the one defined in PrincipalSeries.lean on L2 of the plane C. Proved for all n, rho, g and functions, with no hypotheses."
   since: unreleased
 - id: LL-0420
   title: "The principal series of SL(2,ℂ) is strongly continuous: g ↦ π_{n,ρ}(g) f is continuous in g for every f ∈ L²(ℂ), and the action map (g, f) ↦ π_{n,ρ}(g) f is jointly continuous"
   area: Lorentz
   file: Lightlike/Lorentz/Continuity.lean
   decls: [Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
-  status: proven
+  status: partial
+  gap: "the cited statement is that the principal series is a unitary representation (Martin-Dussaud §2.8 and §7.3); these declarations give the continuity of the action only, not the homomorphism and unitarity parts"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location. The proof is the standard density argument: continuity on compactly supported continuous functions plus the uniform bound from unitarity (principalSeries_norm). Proved for all n, rho, with no hypotheses."
+  note: "Martin-Dussaud §2.8 includes the continuity of the action map in the definition of a representation and §7.3.1 states that the principal series is a unitary representation; this entry is the continuity part. The proof is the standard density argument: continuity on compactly supported continuous functions plus the uniform bound from unitarity (principalSeries_norm). Proved for all n, rho, with no hypotheses."
   since: unreleased
 - id: LL-0421
   title: "The principal series (n, ρ) restricted to SU(2): the spin-(|n|/2 + ℓ) vectors are carried equivariantly into L²(ℂ), and a linear map from a spin-m/2 space that intertwines SU(2) with the principal series is zero unless m = 2ℓ + |n| for some ℓ"
   area: Lorentz
   file: Lightlike/Lorentz/SU2Decomposition.lean
   decls: [Lightlike.Lorentz.principalSeries_suV, Lightlike.Lorentz.intertwiner_eq_zero]
-  status: proven
+  status: partial
+  gap: "the cited decomposition (Martin-Dussaud §7.3.5, eq. (38)) states that the spin |k| + l subspaces, each once, span the representation; these declarations give the SU(2) embeddings and the vanishing of intertwiners for other spins, not the spanning or multiplicity one"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3.4, for the decomposition itself in LL-0017). The statement intertwiner_eq_zero has the hypotheses that m is not of the form 2 l + |n| for any natural number l and that S is an SU(2) intertwiner of the spin-m/2 representation with the principal series (IsPSIntertwiner), both stated in the Lean theorem; it is a theorem about all such S, not conditional on an unproved proposition. With principalSeries_isHilbertSum and intertwiner_eq_smul (LL-0017) it gives that each spin occurs once."
+  note: "Martin-Dussaud §7.3.5, eq. (38), states the full SU(2) decomposition; this entry gives the embeddings and the vanishing of intertwiners for other spins, while spanning and multiplicity one are principalSeries_isHilbertSum and intertwiner_eq_smul (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3.4, for the decomposition itself in LL-0017). The statement intertwiner_eq_zero has the hypotheses that m is not of the form 2 l + |n| for any natural number l and that S is an SU(2) intertwiner of the spin-m/2 representation with the principal series (IsPSIntertwiner), both stated in the Lean theorem; it is a theorem about all such S, not conditional on an unproved proposition. With principalSeries_isHilbertSum and intertwiner_eq_smul (LL-0017) it gives that each spin occurs once."
   since: unreleased
 - id: LL-0422
   title: "The Haar measure of SL(2,ℂ) has infinite total volume: haar univ = ⊤"
@@ -5572,11 +5584,14 @@
   area: Lorentz
   file: Lightlike/Lorentz/HaarChart.lean
   decls: [Lightlike.Lorentz.isHaarMeasure_haarC]
-  status: proven
+  status: partial
+  gap: "the cited Haar measure (Martin-Dussaud §2.7, eq. (59)) is in the chart a12 ≠ 0 with density |a12|^-2; the Lean statement is the chart d ≠ 0 with density |d|^-2, and their equivalence by left multiplication by [[0,1],[-1,0]] is not stated in the source or the Lean"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§2.7", check: "invariant"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for the chart density |d|^-2 (the library cites Knapp 1986, Chapter II, in LL-0014 for unimodularity). Proved by the explicit chart computation in HaarChart.lean; the Lean declaration is an instance (haarC.IsHaarMeasure). No hypotheses."
+  note: "Martin-Dussaud §2.7, eq. (59), gives the Haar measure in the chart a12 ≠ 0 with density |a12|^-2; the chart d ≠ 0 with density |d|^-2 used here is its image under left multiplication by [[0,1],[-1,0]], which the source does not state (the library cites Knapp 1986, Chapter II, in LL-0014 for unimodularity). Proved by the explicit chart computation in HaarChart.lean; the Lean declaration is an instance (haarC.IsHaarMeasure). No hypotheses."
   since: unreleased
 - id: LL-0424
   title: In a geometric triangulation of a region of 3-space every interior edge has deficit angle zero, and the Regge action is a pure boundary term
@@ -5783,7 +5798,7 @@
   title: Stellar equivalence and bistellar equivalence agree for closed combinatorial manifolds, in both directions, inside an infinite vertex type
   area: PL
   file: Lightlike/PL/PachnerMain.lean
-  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn]
+  decls: [Lightlike.PL.SComplex.StellarEquivIn.bistellarEquivIn, Lightlike.PL.SComplex.stellarEquivIn_iff_bistellarEquivIn]
   status: proven
   tier: established
   source:
@@ -5890,9 +5905,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.fluid_nullEC_iff, Lightlike.fluid_strongEC_iff]
-  status: proven
+  status: partial
+  gap: "the sources treat dimension n and distinct principal pressures; the Lean has an isotropic perfect fluid in dimension four, pointwise on a vector space."
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: kontou-sanders-2020, location: "§2.1", check: "perfect fluid"}
   review: kernel-checked
   note: "Comparison pending for this entry: the null and strong conditions and the effective forms for a perfect fluid were compared, in the entry LL-0180 (which catalogues the weak and dominant forms of the same family), with Curiel, A Primer on Energy Conditions (arXiv 1405.0403), section 2.1, pp. 5-6, which is not a registered source, so no registered location is cited here. Hypotheses, stated in the Lean theorems: g is a Lorentzian form of dimension 4 (IsLorentzianForm 4 g) and u is a unit timelike vector (g u u = -1); the energy conditions are the pointwise ones on a vector space, not a field on a manifold (the field versions are LorentzianMetric.fluidField_nullEC_iff and fluidField_strongEC_iff, not catalogued here). The strong condition is the one for the trace-reversed tensor T - (1/2) tr_g(T) g, as defined by StrongEC. No unproved hypothesis."
   since: unreleased
@@ -6041,9 +6059,11 @@
   status: proven
   tier: established
   kind: wrapper
-  source: pending
+  source:
+    refs:
+      - {ref: nielsen-petz-2005, location: "eq. (2)", check: "subadditivity"}
   review: kernel-checked
-  note: "Comparison pending: the original is E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, not read; it has no arXiv text, so the source registry cannot verify a location in it and the entry has no registered source. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
+  note: "Compared with Nielsen and Petz (2005), eqs. (1) and (2), p. 1 (read): (1) is S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC) for a density matrix of a three-component system and (2) is S(A|BC) ≤ S(A|B) with S(A|B) = S(ρ_AB) − S(ρ_B), the form here. The original, E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, is not read. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
   since: unreleased
 - id: LL-0460
   title: "The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) is negative, so the classical inequality S(AB) >= S(A) fails"
@@ -6052,9 +6072,12 @@
   decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg, Lightlike.OperatorAlgebras.bell_conditional_entropy]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: wilde-2017, location: "Section 11.4.2", check: "ebit"}
+      - {ref: witten-mini-2018, location: "eq. (3.33)", check: "pure"}
   review: kernel-checked
-  note: "Comparison pending (a textbook value, no location cited). The Bell state is Physlib's Ket.MES (Fin 2), the maximally entangled state (|00> + |11>)/sqrt 2: a pure state has zero entropy and its reduced state is maximally mixed, with entropy log 2. bell_conditional_entropy_neg is qConditionalEnt < 0, which is S(AB) - S(B) = -log 2; with S(B) = S(A) by symmetry this is S(AB) < S(A). These are the trust checks of strong subadditivity (the previous entry)."
+  note: "Compared with Wilde (2017), Section 11.4.2, p. 330, and Witten (2018), eqs. (3.28)-(3.33), p. 15, and p. 18 (read): for the ebit |Φ⁺⟩ the reduced state is maximally mixed and the joint entropy vanishes, so the conditional entropy is −1 in Wilde's base-2 logarithms, −log 2 in the natural logarithm used here; S(A) = S(B) for a pure bipartite state is Witten's (3.33). The Bell state is Physlib's Ket.MES (Fin 2), the maximally entangled state (|00> + |11>)/sqrt 2: a pure state has zero entropy and its reduced state is maximally mixed, with entropy log 2. bell_conditional_entropy_neg is qConditionalEnt < 0, which is S(AB) - S(B) = -log 2; with S(B) = S(A) by symmetry this is S(AB) < S(A). These are the trust checks of strong subadditivity (the previous entry)."
   since: unreleased
 - id: LL-0461
   title: "The standard models of closed surfaces are fixed by orientability and Euler characteristic: the sphere with g handles has χ = 2 − 2g, the connected sum of k + 1 projective planes has χ = 1 − k, and two standard models of the same orientability and the same Euler characteristic are equal"
@@ -6085,13 +6108,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.evolve_add, Lightlike.QM.inner_evolve]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "Theorem 5.1", check: "unitary"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "On a finite-dimensional complex inner product space, for a self-adjoint operator Hm, U(t) = exp(-i t Hm) (built as Mathlib's selfAdjoint.expUnitary of -t Hm, so U(t) is unitary by construction) satisfies U(s + t) = U(s) U(t) (evolve_add; with evolve_zero a one-parameter group) and ⟨U(t) φ, U(t) ψ⟩ = ⟨φ, ψ⟩ (inner_evolve: transition amplitudes are preserved; the norm case is norm_evolve in LL-0006). The Schrödinger equation is schrodinger (LL-0006). The source location is the chapter on quantum mechanics of Hall's book, chapter level only: no statement was compared at a section or equation number."
+  note: "Compared with Teschl (2009), Theorem 5.1 (i), p. 123 (read): for every self-adjoint A, exp(−itA) is a strongly continuous one-parameter unitary group, on any Hilbert space; this entry is the finite-dimensional case (partial). Hall (2013) is not compared. On a finite-dimensional complex inner product space, for a self-adjoint operator Hm, U(t) = exp(-i t Hm) (built as Mathlib's selfAdjoint.expUnitary of -t Hm, so U(t) is unitary by construction) satisfies U(s + t) = U(s) U(t) (evolve_add; with evolve_zero a one-parameter group) and ⟨U(t) φ, U(t) ψ⟩ = ⟨φ, ψ⟩ (inner_evolve: transition amplitudes are preserved; the norm case is norm_evolve in LL-0006). The Schrödinger equation is schrodinger (LL-0006). The source location is the chapter on quantum mechanics of Hall's book, chapter level only: no statement was compared at a section or equation number."
   since: unreleased
 
 - id: LL-0464
@@ -6099,13 +6124,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.sum_bornProb]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "eq. (4.1)", check: "probability"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "For a self-adjoint operator A on a finite-dimensional complex Hilbert space with eigenvalues μ and orthogonal projections P_μ onto the eigenspaces, the Born probability of the outcome μ in the state ψ is bornProb A ψ μ = ‖P_μ ψ‖², it is nonnegative, and for a unit vector ψ the probabilities sum to 1 (sum_bornProb; Parseval for the eigenspace decomposition, sum_bornProb_eq_norm_sq, from Mathlib's spectral theorem). They form a probability distribution bornPMF on the eigenvalues. The probability is defined with the eigenspace projection, so it does not depend on a choice of eigenvectors in a degenerate eigenspace. This is the Born rule as a definition plus a normalisation theorem: the statement that measurement outcomes occur with these probabilities is a postulate and is not proved. Source location chapter-level only (Hall 2013, chapter on a first approach to quantum mechanics)."
+  note: "Compared with Teschl (2009), Section 3.1 (the spectral measure μ_ψ(Ω) = ‖P(Ω)ψ‖² with μ_ψ(ℝ) = ‖ψ‖²) and eq. (4.1), p. 111 (read): the probability for a measurement to lie in Ω is ⟨ψ, χ_Ω(A)ψ⟩, and these sum to ‖ψ‖² = 1 for a unit state, on any Hilbert space; this entry is the finite-dimensional case with Ω the eigenvalues (partial). Hall (2013) is not compared. For a self-adjoint operator A on a finite-dimensional complex Hilbert space with eigenvalues μ and orthogonal projections P_μ onto the eigenspaces, the Born probability of the outcome μ in the state ψ is bornProb A ψ μ = ‖P_μ ψ‖², it is nonnegative, and for a unit vector ψ the probabilities sum to 1 (sum_bornProb; Parseval for the eigenspace decomposition, sum_bornProb_eq_norm_sq, from Mathlib's spectral theorem). They form a probability distribution bornPMF on the eigenvalues. The probability is defined with the eigenspace projection, so it does not depend on a choice of eigenvectors in a degenerate eigenspace. This is the Born rule as a definition plus a normalisation theorem: the statement that measurement outcomes occur with these probabilities is a postulate and is not proved. Source location chapter-level only (Hall 2013, chapter on a first approach to quantum mechanics)."
   since: unreleased
 
 - id: LL-0465
@@ -6113,13 +6140,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.expectation_eq_sum]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "eq. (4.2)", check: "spectral"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "For a self-adjoint operator A on a finite-dimensional complex Hilbert space and any vector ψ, ⟨ψ, A ψ⟩ = Σ_μ μ ‖P_μ ψ‖² over the eigenvalues μ of A, with P_μ the orthogonal projection onto the eigenspace (expectation_eq_sum), by the spectral theorem isometry H ≅ ⊕ E_μ. For a unit vector the weights are the Born probabilities of LL-0464. Source location chapter-level only (Hall 2013)."
+  note: "Compared with Teschl (2009), eqs. (3.50) and (4.2), pp. 97 and 112 (read): ⟨ψ, Aψ⟩ = ∫ λ dμ_ψ(λ), on any Hilbert space; this entry is the finite-dimensional case, where μ_ψ is the Born-weighted sum over the eigenvalues (partial). Hall (2013) is not compared. For a self-adjoint operator A on a finite-dimensional complex Hilbert space and any vector ψ, ⟨ψ, A ψ⟩ = Σ_μ μ ‖P_μ ψ‖² over the eigenvalues μ of A, with P_μ the orthogonal projection onto the eigenspace (expectation_eq_sum), by the spectral theorem isometry H ≅ ⊕ E_μ. For a unit vector the weights are the Born probabilities of LL-0464. Source location chapter-level only (Hall 2013)."
   since: unreleased
 
 - id: LL-0466
@@ -6127,13 +6156,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.bornProb_evolve_of_commute]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "Theorem 8.1", check: "conserved"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "If the self-adjoint operator A commutes with the self-adjoint Hamiltonian Hm, then for every real t, vector ψ and eigenvalue μ of A, bornProb A (U(t) ψ) μ = bornProb A ψ μ, where U(t) = exp(-i t Hm) (bornProb_evolve_of_commute). Proof: U(t) commutes with A, so it maps each eigenspace into itself, commutes with each eigenspace projection P_μ and preserves the norm. Source location chapter-level only (Hall 2013)."
+  note: "Compared with Teschl (2009), Theorem 8.1 (Noether) (read): if A commutes with H, then e^{−itH} commutes with A and the expectation ⟨ψ(t), Aψ(t)⟩ is conserved, on any Hilbert space; this entry proves the stronger conservation of every Born probability, in finite dimensions only (partial for the dimension). Hall (2013) is not compared. If the self-adjoint operator A commutes with the self-adjoint Hamiltonian Hm, then for every real t, vector ψ and eigenvalue μ of A, bornProb A (U(t) ψ) μ = bornProb A ψ μ, where U(t) = exp(-i t Hm) (bornProb_evolve_of_commute). Proof: U(t) commutes with A, so it maps each eigenspace into itself, commutes with each eigenspace projection P_μ and preserves the norm. Source location chapter-level only (Hall 2013)."
   since: unreleased
 - id: LL-0467
   title: The map from the ten squared edge lengths of a 4-simplex to the ten squared areas of its triangles is strictly differentiable at every point, with derivative the Jacobian matrix of the squared areas
@@ -6183,8 +6214,8 @@
   tier: established
   source:
     refs:
-      - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (20)", check: "2j"}
+      - {ref: livine-speziale-2007, location: "eq. (44)", check: "scalar product"}
   review: kernel-checked
   note: "The coherent state of spin j = n/2 and group element g is cohState n g = spinMat n g applied to the highest weight vector. For 2×2 matrices (and so for SU(2) elements) g, h its overlap is ⟨j, g | j, h⟩ = ((gᴴ h)₀₀)^n (inner_cohState); for SU(2) elements the modulus squared is ((1 + ν(g)·ν(h))/2)^n with ν the Bloch normal vector, the point of the sphere to which g sends the highest weight (normSq_inner_cohState); for Spin(4) = SU(2) × SU(2) with the spins n and m the overlap is the product ((g₁ᴴ h₁)₀₀)^n ((g₂ᴴ h₂)₀₀)^m (inner_cohState4). Source locations: the chapter of Perelomov on the rotation group (the SU(2) coherent states) and the abstract of Livine–Speziale (coherent states for the vertex), chapter and abstract level only: no formula was compared at an equation number."
   since: unreleased
@@ -6198,7 +6229,7 @@
   tier: established
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "group averaging"}
   review: kernel-checked
   note: "For a node with N links of doubled spins J_a, ρ(g) = ⊗_a D^{J_a/2}(g) is a unitary representation of SU(2) on the functions on Π_a Fin(J_a + 1) and avgP J is the Haar integral of ρ over SU(2). The matrix avgP J fixes the invariant vectors, has invariant range, is Hermitian and idempotent (avgP_mul_avgP), hence the orthogonal projection onto the invariant subspace. The coherent intertwiner cohInt J g = avgP J (⊗_a cohState (J a) (g a)) is invariant (cohInt_isInvariantN). The definition of the coherent intertwiners as a group average of tensor products of coherent states is that of Livine–Speziale (abstract and the definition in the text); the comparison is at the level of the abstract only."
   since: unreleased
@@ -6386,9 +6417,13 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_mul, Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_of_isHilbertSchmidt, Lightlike.OperatorAlgebras.TraceClass.isTraceClass_add]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Corollary 6.14, p. 143", check: "trace class"}
+      - {ref: teschl-2009, location: "Lemma 6.13, p. 142", check: "trace class"}
+      - {ref: banica-2022, location: "Theorem 4.24", check: "trace class"}
   review: kernel-checked
-  note: "A T B is trace class for trace-class T and bounded A, B; R S is trace class for Hilbert-Schmidt R, S; T + T' is trace class for trace-class T, T'. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "A T B is trace class for trace-class T and bounded A, B; R S is trace class for Hilbert-Schmidt R, S; T + T' is trace class for trace-class T, T'. Compared with Teschl (2009), Corollary 6.14, p. 143, Lemma 6.12, p. 141, and Lemma 6.13, pp. 142-143, and Banica (2022), Definition 4.21, Theorem 4.24 and Theorem 4.26 (read): the trace class is a *-ideal of the bounded operators with ‖KA‖₁, ‖AK‖₁ ≤ ‖A‖‖K‖₁, a vector space, and contains the product of two Hilbert-Schmidt operators. Teschl defines trace class through compactness and singular values on a separable space; Banica's Definitions 4.21 and 4.25 are this library's definitions. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0486
   title: "The Hilbert-Schmidt operators are closed under sums and scalar multiples and form a two-sided ideal of the bounded operators"
@@ -6397,9 +6432,12 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_add, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_smul, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_mul_left, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_mul_right]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Corollary 6.11, p. 141", check: "Hilbert-Schmidt"}
+      - {ref: banica-2022, location: "Theorem 4.26", check: "Hilbert-Schmidt"}
   review: kernel-checked
-  note: "R + S, c S, U S and S U are Hilbert-Schmidt for Hilbert-Schmidt R, S, complex c and bounded U (the left and right ideal properties). The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "R + S, c S, U S and S U are Hilbert-Schmidt for Hilbert-Schmidt R, S, complex c and bounded U (the left and right ideal properties). Compared with Teschl (2009), Corollary 6.11 and Lemma 6.12, p. 141, and Banica (2022), Definition 4.25 and Theorem 4.26 (read): the Hilbert-Schmidt operators are a *-ideal of the bounded operators with ‖KA‖₂, ‖AK‖₂ ≤ ‖A‖‖K‖₂, and a vector space. Banica's Definition 4.25 (Tr(T*T) < ∞, no compactness assumed) is this library's definition. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0487
   title: "The trace-class operators are closed under scalar multiplication"
@@ -6408,9 +6446,12 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_smul]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Lemma 6.12, p. 141", check: "Banach"}
+      - {ref: banica-2022, location: "Theorem 4.24", check: "trace class"}
   review: kernel-checked
-  note: "c T is trace class for trace-class T and complex c. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "c T is trace class for trace-class T and complex c. Compared with Teschl (2009), Lemma 6.12, p. 141, and Banica (2022), Theorem 4.24 (read): the trace class is a vector space with the norm ‖·‖₁ = Tr|·|. The Lean statement is more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0488
   title: "The two-sided ideal estimate for the trace norm - the trace norm of A T B is at most the norm of A times the trace norm of T times the norm of B"
@@ -6441,9 +6482,11 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.trace_add, Lightlike.OperatorAlgebras.TraceClass.trace_smul, Lightlike.OperatorAlgebras.TraceClass.trace_mul_cycle]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Lemma 6.16, p. 144", check: "trace"}
   review: kernel-checked
-  note: "The trace-class proofs for the sum, the scaled operator and the products A T, T A are the ones of the ideal entries. Cyclicity is stated across a bounded factor and a trace-class factor, which includes tr(AB) = tr(BA) for rank-one A, B. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "The trace-class proofs for the sum, the scaled operator and the products A T, T A are the ones of the ideal entries. Cyclicity is stated across a bounded factor and a trace-class factor, which includes tr(AB) = tr(BA) for rank-one A, B. Compared with Teschl (2009), Lemma 6.15, p. 143, and Lemma 6.16 (i), (iv), p. 144 (read): the trace is linear and tr(AK) = tr(KA) for K trace class and A bounded, with tr(K) = Σ⟨φₙ, Kφₙ⟩ in any orthonormal basis. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0491
   title: "The dual of the compact operators is the trace class - every continuous functional on the compact operators is the trace pairing with a unique trace-class operator of trace norm equal to the norm of the functional"
@@ -6463,9 +6506,11 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.TraceClass.tracePairingLinearIsometryEquiv, Lightlike.OperatorAlgebras.TraceClass.TraceClass.traceClass_dual_eq_bounded]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: landsman-2026, location: "eq. (13.62)", check: "isometric"}
   review: kernel-checked
-  note: "(S1)* is isometrically B(H) (Reed-Simon I, Theorem VI.26, not read at the theorem), on every complex Hilbert space. The isometry is norm_tracePairing (TracePairingNorm.lean) and the surjectivity is tracePairing_surjective_concrete (TracePairingSurjectivity.lean, through the Riesz theorem and the density of the rank-one operators), combined here into a single statement. The source registry verifies no location for this statement, so the entry has no registered source and the comparison is pending."
+  note: "(S1)* is isometrically B(H) (Reed-Simon I, Theorem VI.26, not read at the theorem), on every complex Hilbert space. The isometry is norm_tracePairing (TracePairingNorm.lean) and the surjectivity is tracePairing_surjective_concrete (TracePairingSurjectivity.lean, through the Riesz theorem and the density of the rank-one operators), combined here into a single statement. Compared with Landsman (2026), eqs. (13.58)-(13.62), pp. 131-132 (read): B₁(H) = {T : Tr|T| < ∞} with ‖T‖₁ = Tr|T|, every bounded functional on B₁(H) is S ↦ Tr(ST) for some bounded T, and B(H) ≅ B₁(H)* isometrically (13.62). Landsman states this without proof as standard functional analysis; Reed-Simon Theorem VI.26, the primary source, is not read."
   since: unreleased
 - id: LL-0493
   title: Karamata's Tauberian theorem for the Laplace transform of a positive measure with a regularly varying power law, ρ[0, t] ~ t^α ℓ(t) / Γ(α + 1)
@@ -6482,12 +6527,15 @@
   title: "The coefficients of an asymptotic expansion of the heat trace as t tends to 0+ are unique: two expansions of the same function to order m agree in the first m coefficients, and two full expansions are equal"
   area: GR
   file: Lightlike/Geometry/HeatKernel/Unique.lean
-  decls: [Lightlike.HeatKernel.HasHeatExpansionTo.coeff_unique, Lightlike.HeatKernel.HasHeatExpansion.coeff_unique]
+  decls: [Lightlike.HeatKernel.HasHeatExpansionTo.coeff_unique, Lightlike.HeatKernel.HasHeatExpansion.coeff_unique, Lightlike.HeatKernel.IsAsymptoticExpansion.coeff_unique, Lightlike.HeatKernel.HasHeatExpansion.coeff_unique_of_asymptotic]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: gracia-hoang-mateu-2023, location: "Definition A.11", check: "asymptotic sequence"}
+      - {ref: gracia-hoang-mateu-2023, location: "Corollary A.11.1", check: "coefficients are unique"}
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location): this is the standard uniqueness of the coefficients of an asymptotic series in the scale t^(k - n/2). HasHeatExpansionTo n m K a says K t = sum over k < m of a k t^(k - n/2) up to O(t^(m - n/2)) as t tends to 0+, with the dimension n only fixing the powers; it is stated for functions of one real variable, with no operator or manifold."
+  note: "Compared with Gracia, Hoang and Mateu (2023), Appendix A, Definitions A.9 and A.11 and Corollary A.11.1, pp. 28-29 (read): for an asymptotic sequence φ n as x → x0 and complex-valued functions on a domain of the complex plane, the coefficients of an asymptotic expansion are determined by a recurrence, so they are unique. The Lean is more general: any filter, values in any normed field (ℝ or ℂ), no requirement φ (n + 1) = o(φ n), only that no φ n vanishes eventually (which the source uses implicitly, dividing by φ n). The heat-trace statements are its case φ k t = t^(k - n/2), t → 0+; the finite-order version (agreement of the first m coefficients) is not stated in the source and is this library's. HasHeatExpansionTo n m K a says K t = sum over k < m of a k t^(k - n/2) up to O(t^(m - n/2)) as t tends to 0+, with the dimension n only fixing the powers; it is stated for functions of one real variable, with no operator or manifold. The general form is IsAsymptoticExpansion.coeff_unique: for any filter and any functions φ n with values in a normed field (real or complex), none vanishing eventually, two expansions f - Σ_{n ≤ N} c n φ n = o(φ N) (every N) have the same coefficients; a heat-trace expansion is such an expansion for φ k t = t^(k - n/2) (HasHeatExpansion.isAsymptoticExpansion), which gives the heat case again (HasHeatExpansion.coeff_unique_of_asymptotic)."
   since: unreleased
 - id: LL-0495
   title: "The heat trace of the unit 2-sphere, sum (2l+1) exp(-t l(l+1)), has an expansion to order t^2 whose coefficients are the Seeley-DeWitt coefficients a0, a1, a2 for V = 4 pi, R = 2, |Ric|^2 = 2, |Riem|^2 = 4"
@@ -6572,10 +6620,13 @@
   area: Spacetime
   file: Lightlike/Spacetime/Curvature.lean
   decls: [Lightlike.minkowski_flat]
-  status: proven
+  status: partial
+  gap: "Carroll (p. 77) states flatness for every metric with constant components in some coordinate system; the Lean proves it for the Minkowski metric eta only."
   tier: established
   kind: elementary
-  source: pending
+  source:
+    refs:
+      - {ref: carroll-1997, location: "§3", check: "components of the metric are constant"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). Flatness is the vanishing of the coordinate Riemann tensor of the constant metric eta on every point of R^n (IsFlatOn on Set.univ), for every dimension n."
   since: unreleased
@@ -6586,7 +6637,7 @@
   decls: [Lightlike.minkowskiForm_isLorentzian]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). The statement is IsLorentzianForm n (minkowskiForm n): the basis Pi.basisFun satisfies B (e i) (e j) = eta n i j (IsLorentzianForm n B), the definition of a Lorentzian form of dimension n."
   since: unreleased
@@ -6597,7 +6648,10 @@
   decls: [Lightlike.riemannLower_antisymm_last, Lightlike.IsCoordMetric.bianchi_first_lower]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (3.64)", check: "antisymmetric"}
+      - {ref: carroll-1997, location: "eq. (3.80)", check: "cyclic"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location; the unlowered identity and the pair symmetry are LL-0001, whose Carroll equations (3.79) and (3.80) these lowered forms accompany). The antisymmetry is a formula identity valid for every metric function and every point; the Bianchi identity needs IsCoordMetric (a smooth symmetric metric, invertible on the open set U) and a point of its domain U."
   since: unreleased
@@ -6608,7 +6662,7 @@
   decls: [Lightlike.isVacuumSolution_pullback]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). Follows from the tensor transformation of the Einstein tensor (LL-0002 and einsteinTensor_pullback) and of the metric; IsChartChange is a smooth map from the open set V into U with invertible Jacobian determinant on V, and the equation is Einstein tensor plus Lambda times the metric equals zero in the coordinate formulation."
   since: unreleased
@@ -6691,14 +6745,14 @@
   title: "The modular state of a faithful state is KMS and its flow is the modular dynamics: for a positive definite density matrix ρ of a matrix algebra, ρ is KMS at β = 1 for the flow of H = −log ρ, and that flow at real time t is A ↦ e^{it log ρ} A e^{−it log ρ}"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean
-  decls: [Lightlike.OperatorAlgebras.isKMS_modular_one, Lightlike.OperatorAlgebras.modular_flow_eq_modGroup]
+  decls: [Lightlike.OperatorAlgebras.isKMS_modular_one, Lightlike.OperatorAlgebras.modular_flow_eq_modGroup, Lightlike.OperatorAlgebras.modular_source_convention]
   status: proven
   tier: established
   source:
     refs:
       - {ref: jaksic-ogata-pautrat-pillet-2012, location: "§2.12.1, p. 62, the dynamics generated by −β⁻¹ log ρ, existence part", check: "KMS"}
   review: kernel-checked
-  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1, p. 62 (read; the same location as LL-0272): for a faithful state rho the dynamics generated by -log(rho)/beta is the unique dynamics for which rho is beta-KMS (the source takes beta = -1 'for historical reasons'), and the modular dynamics is the second theorem, varsigma_rho^t(A) = e^{it log rho} A e^{-it log rho}. Conventions differ: the library's flow is sigma_t(a) = e^{-itH} a e^{itH} with the KMS condition at beta = 1 for H = -log rho (the Gibbs state e^{-H} is rho itself), and for this H it equals the source's modular dynamics (second theorem); the source's own time convention of Section 2.9 was not re-read here. The uniqueness statement of the source is not part of this entry. The second theorem shows the two flows agree (flow (-log rho) t = modGroup t). Hypothesis: rho is positive definite (PosDef), stated in the Lean theorems; the trace-one normalisation is not needed. No unproved hypothesis."
+  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1, p. 62 (read; the same location as LL-0272): for a faithful state rho the dynamics generated by -log(rho)/beta is the unique dynamics for which rho is beta-KMS (the source takes beta = -1 'for historical reasons'), and the modular dynamics is the second theorem, varsigma_rho^t(A) = e^{it log rho} A e^{-it log rho}. Conventions differ: the library's flow is sigma_t(a) = e^{-itH} a e^{itH} with the KMS condition at beta = 1 for H = -log rho (the Gibbs state e^{-H} is rho itself), and for this H it equals the source's modular dynamics (second theorem); the source's time convention is (2.23) of Section 2.9, τ^t = e^{itH} · e^{-itH}. The uniqueness statement of the source is not part of this entry. The second theorem shows the two flows agree (flow (-log rho) t = modGroup t). Hypothesis: rho is positive definite (PosDef), stated in the Lean theorems; the trace-one normalisation is not needed. No unproved hypothesis. In the source's own convention, τ^t_H(A) = e^{itH} A e^{-itH} (srcDyn; the library flow H t is τ^{-t}_H, flow_eq_srcDyn_neg), modular_source_convention states the printed form with β = -1: ρ is (-1)-KMS for the dynamics generated by -β⁻¹ log ρ = log ρ, and τ^t_{log ρ}(A) = e^{it log ρ} A e^{-it log ρ}, the modular group."
   since: unreleased
 - id: LL-0512
   title: "The finite modular theory of a faithful state: the modular operator Δ_ρ ξ = ρ ξ ρ⁻¹ is the square of Δ^{1/2}, Tomita's relation J Δ^{1/2}(A ρ^{1/2}) = A* ρ^{1/2} holds, and Δ^{it} implements the modular dynamics, Δ^{it}(A Δ^{−it} ξ) = ς^t(A) ξ"
@@ -7949,7 +8003,7 @@
     refs:
       - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Surya (2019), §4.1, eq. (18) (read): ⟨R⟩/⟨n⟩² = Γ(d+1)Γ(d/2)/(4Γ(3d/2)) for an Alexandrov interval of d-dimensional Minkowski space; relProb d here is that value at d + 1, d counting space dimensions."
   since: unreleased
 - id: LL-0616
   title: "The Myrheim–Meyer relation probability in four dimensions is 1/20"
@@ -7962,7 +8016,7 @@
     refs:
       - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Surya (2019), §4.1, eq. (18) (read): in four dimensions Γ(5)Γ(2)/(4Γ(6)) = 1/20."
   since: unreleased
 - id: LL-0617
   title: "A rectangle instead of the diamond gives a different relation probability"
@@ -8452,9 +8506,12 @@
   decls: [Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (7.34)", check: "transformation"}
+      - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Comparison pending: these transformations are not compared with a printed source here (Ginsparg hep-th/9108028 §7.6 and Di Francesco–Mathieu–Sénéchal are the card's sources; DMS has no open copy). Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
+  note: "Compared with Ginsparg (1988), eqs. (7.34) and (7.35), p. 104 (read): (7.34) is θ₂ ↔ θ₄ and θ₃ ↦ (−iτ)^{1/2}θ₃ under τ ↦ −1/τ, (7.35) is θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂ under τ ↦ τ + 1, in the same convention q = e^{πiτ}; the S-moves need Im τ > 0 as in the source, the T-moves hold for every τ here. Di Francesco–Mathieu–Sénéchal has no open copy and is not read. Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
   since: unreleased
 - id: LL-0655
   title: "The Dedekind η under τ ↦ τ + 1 and τ ↦ −1/τ: η(τ + 1) = e^{iπ/12}η(τ) and η(−1/τ) = √(−iτ)η(τ)"
@@ -8463,9 +8520,12 @@
   decls: [Lightlike.HarmonicAnalysis.eta_add_one, Lightlike.HarmonicAnalysis.eta_S]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (7.33)", check: "eta"}
+      - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Comparison pending: Ginsparg (hep-th/9108028) eq. (7.33) was read for the statement card of CF4, not re-read for this entry. For Mathlib's ModularForm.eta; eta_S is derived from the transformation of E₂ (Mathlib's E2_slash_action): both sides have the logarithmic derivative (πi/12)E₂(τ) + 1/(2τ), so their ratio is constant on the upper half-plane and equals 1 at τ = i."
+  note: "Compared with Ginsparg (1988), eqs. (7.33) and (7.35), p. 104 (read): η(−1/τ) = (−iτ)^{1/2}η(τ) is (7.33) and η ↦ e^{iπ/12}η under τ ↦ τ + 1 is the η entry of (7.35), with η = q^{1/24}∏(1 − qⁿ), q = e^{2πiτ}, on Im τ > 0 as in the source. For Mathlib's ModularForm.eta; eta_S is derived from the transformation of E₂ (Mathlib's E2_slash_action): both sides have the logarithmic derivative (πi/12)E₂(τ) + 1/(2τ), so their ratio is constant on the upper half-plane and equals 1 at τ = i."
   since: unreleased
 - id: LL-0656
   title: "The partition function of the compact boson of radius r, |η(τ)|^{-2} Σ_{m,n} q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/(2r) ± n r, is invariant under τ ↦ τ + 1, under τ ↦ −1/τ and under r ↔ 1/(2r); without the winding sum it is not invariant under τ ↦ −1/τ"
@@ -8485,9 +8545,11 @@
   decls: [Lightlike.HarmonicAnalysis.jacobi_theta_identity, Lightlike.HarmonicAnalysis.theta3_sq, Lightlike.HarmonicAnalysis.theta4_sq, Lightlike.HarmonicAnalysis.theta2_sq]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Comparison pending: the statement card of CF4 cites Di Francesco–Mathieu–Sénéchal (no open copy) and Ginsparg §8.1 was not re-read for this identity."
+  note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Compared with Ginsparg (1988), eq. (7.37), p. 105 (read): θ₃⁴ − θ₄⁴ − θ₂⁴ = 0 in the theta conventions of LL-0654, the same identity on Im τ > 0; the three duplication identities are this library's route. Di Francesco–Mathieu–Sénéchal has no open copy and is not read."
   since: unreleased
 - id: LL-0658
   title: "The gauge-fixed Ponzano–Regge amplitude is unchanged along every chain of 2-3 and 1-4 moves, from any gauge set and cutoff, once the cutoffs of the new edges are chosen: the gauge set grows and the cutoffs of the old edges are kept"
@@ -8614,9 +8676,12 @@
   area: Lorentz
   file: Lightlike/Lorentz/EPRLTwisted.lean
   decls: [Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.eprlAmplitude_eq_integral, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
-  status: proven
+  status: partial
+  gap: "Engle and Pereira (Section 4) prove the finiteness of the vertex for all labels {ρ, N, k, i} before the simplicity constraints and every finite Immirzi parameter; these declarations give it only for the labels k = j, ρ = γ(j+1)"
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
   review: kernel-checked
   note: "The twist ε: e_m ↦ (-1)^m e_{J−m} on the legs b > a is moved onto the coefficients (eprlTwist), so the twisted amplitude is the untwisted vertex of another coefficient array, and the finiteness of LL-0046, which holds for every array, applies. The convention follows the module docstring of Lightlike/Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41)) and arXiv:0705.2388 were read and do not define ε, so the convention is not matched against a source. Finiteness does not depend on the convention."
   since: unreleased
@@ -8743,9 +8808,11 @@
   decls: [Lightlike.CFT.witt, Lightlike.CFT.lie_wittL]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "Section 2.1.4, p. 9", check: "Witt"}
   review: kernel-checked
-  note: "Defined on ℤ →₀ R by its structure constants (antisymmetry and the Jacobi identity checked on the basis), not as the derivations of the Laurent polynomials. Comparison pending: no source location was read for this entry."
+  note: "Defined on ℤ →₀ R by its structure constants (antisymmetry and the Jacobi identity checked on the basis), not as the derivations of the Laurent polynomials. Compared with Rosellen (2006), Section 2.1.4, p. 9 (read): the Witt algebra is Der K[z^{±1}] with lₙ = −z^{n+1}∂_z and [lₙ, lₘ] = (n − m)lₙ₊ₘ, the same bracket in the same order. The Lean statement is more general: the structure-constant algebra over any commutative ring, where the source works over a field of characteristic 0; the identification with derivations is not claimed."
   since: unreleased
 - id: LL-0679
   title: "The Virasoro algebra as the central extension of the Witt algebra by the 2-cocycle (m³ − m)/12 · δ_{m+n,0}: ⁅Lₘ, Lₙ⁆ = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} C with C central; the cocycle is not a coboundary, while m · δ_{m+n,0} is one"
@@ -8754,20 +8821,23 @@
   decls: [Lightlike.CFT.virasoroCocycle, Lightlike.CFT.virasoro, Lightlike.CFT.lie_virL, Lightlike.CFT.lie_virC, Lightlike.CFT.virasoroCocycle_not_coboundary, Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.quintic_not_cocycle]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "Section 2.1.5, p. 10", check: "cocycle"}
+      - {ref: ginsparg-1988, location: "eq. (3.8a)", check: "Virasoro"}
   review: kernel-checked
-  note: "Over a field; the factor 1/12 is Lean's junk value 0 in characteristic 2 or 3, and the two coboundary statements assume characteristic zero. The extension is Mathlib's LieAlgebra.ofTwoCocycle with the trivial module K. Universality (H² of the Witt algebra is one-dimensional) is not part of this entry. Comparison pending: the normalisation (m³ − m)/12 is Ginsparg's (hep-th/9108028), but the equation was not read at its cited location for this entry."
+  note: "Over a field; the factor 1/12 is Lean's junk value 0 in characteristic 2 or 3, and the two coboundary statements assume characteristic zero. The extension is Mathlib's LieAlgebra.ofTwoCocycle with the trivial module K. Universality (H² of the Witt algebra is one-dimensional) is not part of this entry. Compared with Ginsparg (1988), eq. (3.8a), p. 31, and Rosellen (2006), Section 2.1.5, Lemma (ii), p. 10, and the display on p. 11 (read): the bracket [Lₙ, Lₘ] = (n − m)Lₙ₊ₘ + (c/12)(n³ − n)δ is the same, constants included; Lemma (ii) says a cochain cₙδ_{n+m} is a cocycle iff cₙ = n³a + nb and a coboundary iff a = 0, which gives the two coboundary statements here. The Lean algebra is defined over any field; the source works in characteristic 0, where the coboundary statements are stated here too."
   since: unreleased
 - id: LL-0680
   title: "The Kac determinant at levels 1 and 2: for a highest-weight vector v of central charge c and weight h in a Virasoro module with a contravariant form B, B(L₋₁v, L₋₁v) = 2h B(v,v), and the level-2 Gram matrix in the basis L₋₂v, L₋₁²v is (4h + c/2, 6h; 6h, 4h(1 + 2h)) B(v,v), with determinant 2(16h³ − 10h² + 2h²c + hc) B(v,v)²"
   area: CFT
   file: Lightlike/CFT/KacDeterminant.lean
-  decls: [Lightlike.CFT.IsHighestWeight, Lightlike.CFT.IsContravariant, Lightlike.CFT.gram_level_one, Lightlike.CFT.gram_level_two, Lightlike.CFT.det_gram_level_two, Lightlike.CFT.det_gram_level_two_factor, Lightlike.CFT.triv_highestWeight_contravariant]
+  decls: [Lightlike.CFT.IsHighestWeight, Lightlike.CFT.IsContravariant, Lightlike.CFT.gram_level_one, Lightlike.CFT.gram_level_two, Lightlike.CFT.det_gram_level_two, Lightlike.CFT.det_gram_level_two_factor, Lightlike.CFT.det_gram_level_two_factor_real, Lightlike.CFT.triv_highestWeight_contravariant]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Compared with Ginsparg (hep-th/9108028), §4.2, eqs. (4.4a) and (4.4b), read at the cited location (p. 26 of the arXiv PDF): the Gram matrix (4h + c/2, 6h; 6h, 4h(1 + 2h)) and its determinant agree, and det_gram_level_two_factor gives (4.4b)'s factorisation with h₁,₂, h₂,₁ = (5 − c)/16 ∓ √((1 − c)(25 − c))/16 for real c ≤ 1; the Virasoro relations used are Ginsparg's (3.8a) (p. 17). The location is not yet machine-verified (sources.py), hence source: pending. Differences from the source: the statement holds for every highest-weight vector with a contravariant form, not only in the Verma module with ⟨h|h⟩ = 1, and B(v,v) is kept as a factor; characteristic zero. Non-vacuity: at c = h = 0 in the trivial module (triv_highestWeight_contravariant), and for every c, h in the Verma module M(c, h) with its Shapovalov form, constructed in Lightlike/CFT/Verma.lean (LL-0684), where verma_det_gram_level_two applies det_gram_level_two. Independently cross-checked by a SymPy normal-ordering computation in the Verma module, with a wrong-input control (no central term gives 4h²(8h − 5))."
+  note: "Compared with Ginsparg (hep-th/9108028), §4.2, eqs. (4.4a) and (4.4b), read at the cited location (p. 26 of the arXiv PDF): the Gram matrix (4h + c/2, 6h; 6h, 4h(1 + 2h)) and its determinant agree, and det_gram_level_two_factor gives (4.4b)'s factorisation 32h(h − h₁,₂)(h − h₂,₁) with h₁,₂, h₂,₁ = (5 − c ∓ s)/16 for every c and every square root s of (1 − c)(25 − c), over any field of characteristic zero (det_gram_level_two_factor_real is the real case c ≤ 1 with s = √((1 − c)(25 − c))); the Virasoro relations used are Ginsparg's (3.8a) (p. 17). The location is not yet machine-verified (sources.py), hence source: pending. Differences from the source: the statement holds for every highest-weight vector with a contravariant form, not only in the Verma module with ⟨h|h⟩ = 1, and B(v,v) is kept as a factor; characteristic zero. Non-vacuity: at c = h = 0 in the trivial module (triv_highestWeight_contravariant), and for every c, h in the Verma module M(c, h) with its Shapovalov form, constructed in Lightlike/CFT/Verma.lean (LL-0684), where verma_det_gram_level_two applies det_gram_level_two. Independently cross-checked by a SymPy normal-ordering computation in the Verma module, with a wrong-input control (no central term gives 4h²(8h − 5))."
   since: unreleased
 - id: LL-0681
   title: "Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r"
@@ -9143,27 +9213,27 @@
   title: Linearized stability, if every eigenvalue of Df(x₀) has negative real part then x₀ is exponentially, hence asymptotically, stable
   area: ODE
   file: Lightlike/ODE/Linearization.lean
-  decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.norm_sub_exp_le]
+  decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.norm_sub_exp_le, Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn]
   status: proven
   tier: established
   source:
     refs:
       - {ref: teschl-2012, location: "Theorem 6.10"}
   review: kernel-checked
-  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
+  note: "The same holds for f of class C¹ only on an open set U containing x₀, as in Teschl's Theorem 6.10 (isExponentiallyStable_of_re_neg_of_contDiffOn): stability depends only on the field near x₀, and a bump cutoff makes f of class C¹ everywhere without changing it near x₀. For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
 - id: LL-0712
   title: Linearized instability, if some eigenvalue of Df(x₀) has positive real part then x₀ is not Lyapunov stable, whatever the other eigenvalues
   area: ODE
   file: Lightlike/ODE/Instability.lean
-  decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.exists_spectral_split, Lightlike.ODE.exists_spectral_gap]
+  decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.exists_spectral_split, Lightlike.ODE.exists_spectral_gap, Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn]
   status: proven
   tier: established
   source:
     refs:
       - {ref: berglund-2001, location: "Corollary 2.2.11"}
   review: kernel-checked
-  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
+  note: "The same holds for f of class C¹ only on an open set U containing x₀, as in Berglund's Corollary 2.2.11 (not_isLyapunovStable_of_re_pos_of_contDiffOn), by the same locality argument. For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
 - id: LL-0713
   title: "One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class"
@@ -9172,9 +9242,11 @@
   decls: [Lightlike.FieldTheory.GraphAlg.IsOnePI, Lightlike.FieldTheory.GraphAlg.cutEdge, Lightlike.FieldTheory.GraphAlg.cutEdge_smul, Lightlike.FieldTheory.GraphAlg.isOnePI_smul, Lightlike.FieldTheory.GraphAlg.melon_isOnePI, Lightlike.FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "§2, p. 9", check: "one particle irreducible"}
   review: kernel-checked
-  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
+  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs). Compared with Connes and Kreimer (2000), §2, p. 9 (read): 'A Feynman graph Γ is called one particle irreducible (1PI) if it is connected and cannot be disconnected by removing a single line'; removing an external line never disconnects a graph, so cutting only internal edges, as here, is the same condition. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry."
   since: unreleased
 - id: LL-0714
   title: "The Connes–Kreimer Hopf algebra of rooted forests over ℚ: the coproduct Δ(t) = Σ_C P^C(t) ⊗ R^C(t) over the admissible cuts (the empty and the total cut included) is a coassociative algebra map, with the counit vanishing on trees a bialgebra, and with the antipode S(t) = −t − Σ_C S(P^C(t)) R^C(t) over the proper admissible cuts a Hopf algebra"
@@ -9183,9 +9255,13 @@
   decls: [Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts, Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
+      - {ref: connes-kreimer-1998, location: "eqs. (52)–(55)", check: "antipode"}
+      - {ref: connes-kreimer-1998, location: "Lemma 1, Section 3", check: "coassociative"}
   review: kernel-checked
-  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes–Kreimer arXiv:hep-th/9808042v1 §2, eqs. (44)–(51), read from the arXiv PDF: (50) is the defining recursion and (51) the cut formula; that source is not yet in the registered source list, so the source field is pending. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
+  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes and Kreimer (1998) (read): over Q, the counit vanishes on trees and Δ is defined by (48)–(50), (51) is the cut formula, coassociativity is Lemma 1 of Section 3, and the antipode is (52)–(53), S(t) = −t − Σ_C S[P^C(t)] R^C(t) over the proper admissible cuts, with (54)–(55) one of the antipode identities. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
   since: unreleased
 - id: LL-0715
   title: "The Connes–Kreimer coproduct of rooted forests is coassociative, and with the counit that vanishes on every tree the algebra of rooted forests over ℚ is a bialgebra; the coproduct of a tree is the sum over its admissible cuts"
@@ -9194,9 +9270,12 @@
   decls: [Lightlike.FieldTheory.RootedTrees.comul_coassoc, Lightlike.FieldTheory.RootedTrees.instBialgebraForests]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
+      - {ref: connes-kreimer-1998, location: "Lemma 1, Section 3", check: "coassociative"}
   review: kernel-checked
-  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Source as in the Hopf algebra entry (Connes–Kreimer arXiv:hep-th/9808042 §2, pending registration). No unproved hypothesis."
+  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Compared with Connes and Kreimer (1998) (read): the bialgebra of §2 with the counit vanishing on trees ((48)–(50)), the cut formula (51), and coassociativity, Lemma 1 of Section 3. No unproved hypothesis."
   since: unreleased
 - id: LL-0716
   title: "The coproduct of a rooted tree is the sum over its admissible cuts: Δ(t) = Σ_C P^C(t) ⊗ R^C(t), the empty cut giving 1 ⊗ t and the total cut t ⊗ 1"
@@ -9205,7 +9284,9 @@
   decls: [Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
   review: kernel-checked
   note: "FT2 p1. The admissible cuts of node(t₁, …, tₙ) are defined recursively (cutsT, choices): the total cut, or for every child a cut of it, cutting the edge above a child being that child's total cut; this is Connes–Kreimer's 'at most one elementary cut on any path to the root' (arXiv:hep-th/9808042 §2, (47), (51)). empty_mem_cutsT and total_mem_cutsT give the two trivial terms. No unproved hypothesis."
   since: unreleased
@@ -9297,7 +9378,7 @@
   title: "Poisson point processes with an arbitrary intensity measure"
   area: Probability
   file: Lightlike/Probability/PoissonProcess/Basic.lean
-  decls: [Lightlike.Probability.IsPoissonProcess]
+  decls: [Lightlike.Probability.IsPoissonProcess, Lightlike.Probability.IsPoissonProcess.eq_top_ae, Lightlike.Probability.IsCountingSum, Lightlike.Probability.IsPoissonProcess.isCountingSum]
   status: proven
   tier: established
   kind: supporting
@@ -9305,7 +9386,7 @@
     refs:
       - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
   review: kernel-checked
-  note: "IsPoissonProcess P N λ: N : Ω → Measure α is measurable, N ω B ∈ ℕ ∪ {∞} for measurable B, N(B) has the law Po(λ(B)) whenever λ(B) < ∞, and for every k and pairwise disjoint measurable B₁, …, B_k the counts N(B₁), …, N(B_k) are independent (Last–Penrose, Definition 3.1). The clause of the source that N(B) = ∞ almost surely when λ(B) = ∞ is not part of the definition. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  note: "IsPoissonProcess P N λ: N : Ω → Measure α is measurable, every N ω is a point configuration (IsCountingSum: a countable sum of finite measures with values in ℕ, the space N of Last–Penrose, Definition 2.1), N ω B ∈ ℕ ∪ {∞} for measurable B, N(B) has the law Po(λ(B)) whenever λ(B) < ∞, and for every k and pairwise disjoint measurable B₁, …, B_k the counts N(B₁), …, N(B_k) are independent (Last–Penrose, Definition 3.1). As in the source, N(B) = ∞ almost surely when λ(B) = ∞ (Definition 3.1 (i) with Po(∞) the point mass at ∞; IsPoissonProcess.eq_top_ae). The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
   since: unreleased
 - id: LL-0724
   title: "The counts of a Poisson number of independent points on finitely many disjoint sets are independent"
@@ -9325,14 +9406,14 @@
   title: "Poisson processes exist for every σ-finite intensity, and more generally for every s-finite intensity"
   area: Probability
   file: Lightlike/Probability/PoissonProcess/Existence.lean
-  decls: [Lightlike.Probability.exists_isPoissonProcess, Lightlike.Probability.exists_isPoissonProcess_of_sFinite, Lightlike.Probability.map_superN_apply, Lightlike.Probability.iIndepFun_superN]
+  decls: [Lightlike.Probability.exists_isPoissonProcess, Lightlike.Probability.exists_isPoissonProcess_of_sFinite, Lightlike.Probability.map_superN_apply, Lightlike.Probability.iIndepFun_superN, Lightlike.Probability.superN_eq_top_ae]
   status: proven
   tier: established
   source:
     refs:
       - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
   review: kernel-checked
-  note: "For every s-finite measure λ on a measurable space α there are a probability space and a Poisson process with intensity λ on it (exists_isPoissonProcess_of_sFinite, Last–Penrose, Theorem 3.6), hence for every σ-finite λ (exists_isPoissonProcess, the RN1 main statement). The process is the superposition of independent finite-intensity processes of the pieces λⱼ of λ = ∑ⱼ λⱼ (Mathlib sfiniteSeq): N(B) is the sum of independent Po(λⱼ(B)) counts, with law Po(λ(B)) when λ(B) < ∞ (map_superN_apply), and the counts on disjoint sets are independent (iIndepFun_superN). The empty space is included. As in IsPoissonProcess, N(B) = ∞ a.s. for λ(B) = ∞ is not shown. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  note: "For every s-finite measure λ on a measurable space α there are a probability space and a Poisson process with intensity λ on it (exists_isPoissonProcess_of_sFinite, Last–Penrose, Theorem 3.6), hence for every σ-finite λ (exists_isPoissonProcess, the RN1 main statement). The process is the superposition of independent finite-intensity processes of the pieces λⱼ of λ = ∑ⱼ λⱼ (Mathlib sfiniteSeq): N(B) is the sum of independent Po(λⱼ(B)) counts, with law Po(λ(B)) when λ(B) < ∞ (map_superN_apply), and the counts on disjoint sets are independent (iIndepFun_superN). The empty space is included. Each realisation is a countable sum of finite counting measures (isCountingSum_superN), so the process is a point process in the sense of Last–Penrose, Definition 2.1. If λ(B) = ∞ then N(B) = ∞ almost surely (superN_eq_top_ae): the partial counts are Poisson with means tending to infinity, so N(B) ≤ n has probability 0 for every n. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
   since: unreleased
 - id: LL-0726
   title: "The law of a random measure is determined by its disjoint counts, so a Poisson process of finite intensity has a unique law"
@@ -9410,22 +9491,23 @@
   kind: supporting
   source:
     refs:
-      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Theorem 14.5", check: "Lagrange inversion"}
   review: kernel-checked
-  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. The comparison with Janson is pending: the author of this entry has not read the source."
+  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. Compared with Janson (2011), Theorem 14.5 (read): Z_n = (1/n) Z(n − 1, n), with Z(m, n) the coefficient of x^m in Φ(x)^n; Janson proves it by cyclic shifts and remarks that Lagrange inversion gives it too. Janson takes nonnegative weights; the statement here holds for any real weights."
   since: unreleased
 - id: LL-0732
   title: "A subcritical Galton–Watson tree dies out, and is finite, almost surely"
   area: RandomGeometry
   file: Lightlike/RandomGeometry/GaltonWatson/Extinction.lean
   decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen]
-  status: proven
+  status: partial
+  gap: "Janson (2011), Section 2, states that the Galton–Watson tree is finite almost surely when E ξ ⩽ 1; the critical case E ξ = 1 is not proved here, only the subcritical case E ξ < 1."
   tier: established
   source:
     refs:
-      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Section 2", check: "simply generated"}
   review: kernel-checked
-  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. The comparison with Janson is pending: the author of this entry has not read the source."
+  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. Compared with Janson (2011), Section 2 (read): 'T is finite a.s. if E ξ ⩽ 1 (i.e., in the subcritical and critical cases)', a standard fact quoted there from Athreya and Ney. Limits: the subcritical case only; the critical case E ξ = 1 is not proved."
   since: unreleased
 - id: LL-0733
   title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
@@ -9434,9 +9516,9 @@
   decls: [Lightlike.FieldTheory.GraphAlg.legSourceEquiv, Lightlike.FieldTheory.GraphAlg.attach, Lightlike.FieldTheory.GraphAlg.detach, Lightlike.FieldTheory.GraphAlg.detach_attach, Lightlike.FieldTheory.GraphAlg.attach_detach, Lightlike.FieldTheory.GraphAlg.attach_relabel]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. Comparison with the source at a cited location pending."
+  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. The bijection is between two encodings of labelled graphs in this library, so no external source applies; Connes and Kreimer (2000), §2, describe external lines as lines attached to only one vertex, which is the source-vertex encoding."
   since: unreleased
 - id: LL-0734
   title: "The Crane–Yetter invariant of CP² at r = 3 is the closed form of Crane, Kauffman and Yetter: for the 9-vertex triangulation of Kühnel and Banchoff with the orientation of signature +1 the state sum is N^{3/2} κ = 2 − 2i, and 2 + 2i = N^{3/2} κ⁻¹ for the opposite orientation"
@@ -9565,4 +9647,100 @@
   source: structural
   review: kernel-checked
   note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The gate-vanishing half of the 3-3 move. For every r and every colouring c with colours ≤ r - 2 whose 18 boundary triads are admissible (star33BeforeBdry: the six triads away from the slots and from the faces 012, 0123 in each of the 4-simplices 01245, 01235, 01234) and for which no colouring of 0123 and 012 admits the glued host (¬ star33JoinAdm r c), the ungated joined word ⟨T'' · sh_s Q(x, y) · B''⟩ has closed value 0 at q = e^{-iπ/r}. So the gate of star33JoinBefore can be dropped on such colourings. For r ≤ 2 the hypothesis is empty. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0745
+  title: "The Lichnerowicz formula in a torsion-free skew frame on R^n without curvature hypotheses: for a C² frame, linearly independent at x, with the skewness, bracket and torsion relations on a neighbourhood of x, D^2 f = -sum of second covariant derivatives plus (s/4) f at x, with s the scalar curvature of the frame connection"
+  area: GR
+  file: Lightlike/Dirac/LichnerowiczFrame.lean
+  decls: [Lightlike.Dirac.lichnerowicz_frame_general]
+  status: partial
+  gap: "operator form on a spin manifold (spinor bundle, Dirac operator on sections); the library has the local-frame identity on ℝⁿ"
+  tier: established
+  source:
+    refs:
+      - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
+  review: kernel-checked
+  note: "The pair symmetry and the first Bianchi identity of the frame curvature, assumed in lichnerowicz_general (LL-0291), are derived here from the frame (curvF_bianchi_frame), so the formula holds with no curvature hypothesis. Representation as in LL-0291: V-valued C² functions on R^n with a Clifford representation, a local frame with structure functions, pointwise at x; not the global operator identity on a closed spin manifold. Riemannian only (Spin(n))."
+  since: unreleased
+- id: LL-0746
+  title: "The three-gluon MHV amplitudes with independent reference spinors: for conserved spinor kinematics and references chosen independently for each leg (|q1], |q2] for the negative legs and <q3| for the positive leg of 1-2-3+), the colour-ordered Feynman amplitude is <12>^3/(<23><31>), and <31>^3/(<12><23>) for 1-2+3-"
+  area: GR
+  file: Lightlike/GR/MHVRefs.lean
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_three_mmp_refs, Lightlike.SpinorHelicity.bgAmplitude_three_mpm_refs]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "MHV"}
+  review: kernel-checked
+  note: "Elvang-Huang (2.73)-(2.77) compute the three-gluon amplitude with independent references q1, q2, q3. Proved from the reference independence of the Feynman amplitude (bgAmplitude_refs, LL-0396) and the common-reference values (LL-0393): momentum conservation with nonzero angle brackets makes the common-reference square brackets nonzero. Hypotheses: nonzero reference brackets for each leg and the two angle brackets of the denominator."
+  since: unreleased
+- id: LL-0747
+  title: "The Virasoro algebra is the universal central extension of the Witt algebra: in characteristic zero both are perfect, every 2-cocycle of the Witt algebra with values in a trivial module V is vir ⊗ a plus a coboundary with a ∈ V unique, and every central extension of the Witt algebra receives exactly one Lie algebra homomorphism from the Virasoro algebra over the Witt algebra"
+  area: CFT
+  file: Lightlike/CFT/WittUniversal.lean
+  decls: [Lightlike.CFT.virasoro_universal, Lightlike.CFT.virasoro_isCentralExtension, Lightlike.CFT.witt_perfect, Lightlike.CFT.virasoro_perfect, Lightlike.CFT.witt_twoCocycle_eq_vec, Lightlike.CFT.witt_twoCocycle_unique_vec]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "§2.1.5, Lemma and Proposition"}
+  review: kernel-checked
+  note: "Rosellen (math/0607270), §2.1.5, read (PDF pp. 9-11): the Lemma for any trivial Witt-module h, the Remark (at most one morphism over g between central extensions of a perfect g) and the Proposition (the universal central extension of Witt is given by the 2-cocycle n³ δ_{n+m}). The Lean extension uses the cocycle (n³ − n)/12 δ_{n+m,0}, cohomologous to n³ δ/12 by the coboundary n δ (shiftCochain_eq_d₁₂); the field K is any field of characteristic zero. A central extension is stated unbundled (Mathlib has no central extensions): a surjective Lie homomorphism p : E → witt K whose kernel is central."
+  since: unreleased
+- id: LL-0748
+  title: "The BPHZ counterterm as the antipode twisted by the renormalization scheme: for a Rota–Baxter projection T and a character φ of the Connes–Kreimer Hopf algebra of rooted forests, the counterterm character S_R^φ equals −T(R̄) on all of ker ε, R̄ the Bogoliubov preparation, and the renormalized character is the convolution S_R^φ ⋆ φ"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/BPHZ.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_X_mk, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul, Lightlike.FieldTheory.RootedTrees.renormalized_X_mk]
+  status: partial
+  gap: "Ebrahimi-Fard–Guo–Kreimer (25)–(26) give φ₋ = −R(φ̄) and φ₊ = (1 − R)(φ̄) on ker ε for any Rota–Baxter map R of weight 1 into a commutative algebra; the Lean takes T idempotent (a Rota–Baxter projection), and its proof of counterterm_eq_neg_T on all of ker ε uses the idempotence (T_of_mem_range)."
+  tier: established
+  source:
+    refs:
+      - {ref: ebrahimi-fard-guo-kreimer-2004, location: "eqs. (25)–(26)", check: "twisted antipode"}
+  review: kernel-checked
+  note: "FT2 m1. Compared with Ebrahimi-Fard–Guo–Kreimer arXiv:hep-th/0407082, §4, eqs. (25)–(26), pp. 12–13 (read), for the Hopf algebra of Feynman graphs or rooted trees (Example 3.3, p. 5): the twisted antipode S_R^φ := φ₋ = −R(φ̄) gives the counterterm, φ₊ = (1 − R)(φ̄) the renormalized character, φ = φ₋^{⋆−1} ⋆ φ₊. Here T is a Rota–Baxter projection (idempotent), narrower than their weight-1 Rota–Baxter map (the gap). The graph version is Connes–Kreimer arXiv:hep-th/9912092, (25)–(29), (44), (48). counterterm is the character with the recursion's values on trees (counterterm_X_mk: S_R^φ(t) = −T(φ(t) + Σ' S_R^φ(t') φ(t'')) over the reduced coproduct); counterterm_eq_neg_T gives S_R^φ = −T(R̄) on every forest of ker ε, which uses the Rota–Baxter property; renormalized_eq_convMul is renormalized = counterterm ⋆ φ, and renormalized_X_mk is R = R̄ − T(R̄) on trees. Differences from the graph version: (1) the Hopf algebra of rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042), not the Hopf algebra of Feynman graphs, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) φ an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U of (24); (3) T an arbitrary Rota–Baxter projection, the analytic statements on γ₋ (holomorphy on C₋, (50)) not claimed; (4) the plain coproduct with T acting in the target. At T = id the counterterm is φ ∘ S (counterterm_id). No unproved hypothesis."
+  since: unreleased
+- id: LL-0749
+  title: "The renormalization-group flow of finitely many couplings as the autonomous ODE dg/dl = β(g): the fixed points are the constant trajectories, the linearization at a fixed point is the derivative of β, the critical exponents are its complex eigenvalues (the roots of its characteristic polynomial), and ν is the inverse of the largest positive real eigenvalue; for the one-loop φ⁴ flow ν is 1/λ₊ at the Wilson–Fisher point and 1/2 at the Gaussian point"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RG/Flow.lean
+  decls: [Lightlike.FieldTheory.RG.IsRGTrajectory, Lightlike.FieldTheory.RG.IsFixedPoint, Lightlike.FieldTheory.RG.isFixedPoint_iff_const, Lightlike.FieldTheory.RG.linearization, Lightlike.FieldTheory.RG.hasFDerivAt_linearization, Lightlike.FieldTheory.RG.criticalExponents, Lightlike.FieldTheory.RG.mem_criticalExponents_iff, Lightlike.FieldTheory.RG.nuExponent, Lightlike.FieldTheory.RG.nuExponent_wilsonFisher, Lightlike.FieldTheory.RG.nuExponent_gaussian]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: delamotte-2007, location: "§2.5.3", check: "eigenvalue"}
+      - {ref: hohenberg-krekhov-2015, location: "eq. (5.56)", check: "fixed point"}
+  review: kernel-checked
+  note: "FT4 p1, and t2 (nuExponent_gaussian). Compared with Delamotte arXiv:cond-mat/0702365 §1.5.1–1.5.2, eqs. (1.55)–(1.62) and (1.72)–(1.74), pp. 16–18 (read): the flow s dK/ds = β(K) with l = ln s, its fixed points β(K*) = 0, the linearization M = ∂β/∂K at K* and ν = 1/λ₁ for the relevant eigenvalue; Delamotte assumes M diagonalizable with real eigenvalues and one relevant direction, while here the critical exponents are all complex eigenvalues and ν inverts the largest positive real one (more general, agreeing with (1.74) where it applies). The Gaussian and Wilson–Fisher values: Hohenberg–Krekhov arXiv:1410.7285, eqs. (5.56), (5.58) (read). hasFDerivAt_linearization needs β differentiable at the point. nuExponent is sSup of the positive real critical exponents, inverted; with no positive real eigenvalue it is the junk value 0 (sSup ∅ = 0, 0⁻¹ = 0), so statements about ν assume one exists. nuExponent_wilsonFisher holds for 0 < ε < 2(N+8)/(N+2), nuExponent_gaussian for 0 < ε < 2, both for the one-loop flow of OneLoop.lean transported to ℝ² (oneLoopFlowFin). No stability notion is defined here. No unproved hypothesis."
+  since: unreleased
+- id: LL-0750
+  title: "The one-loop φ⁴ flow of the O(N) model in 4 − ε dimensions, da/dl = 2a + (N+2)b(1 − a), db/dl = εb − (N+8)b², has exactly the Gaussian and the Wilson–Fisher zeros, and for 0 < ε < 2(N+8)/(N+2) the Wilson–Fisher point is hyperbolic: its linearization has a basis of eigenvectors with eigenvalues λ₊ > 0 and −ε, and no others"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RG/OneLoop.lean
+  decls: [Lightlike.FieldTheory.RG.oneLoopFlow, Lightlike.FieldTheory.RG.wilsonFisher, Lightlike.FieldTheory.RG.oneLoopFlow_eq_zero_iff, Lightlike.FieldTheory.RG.hasFDerivAt_oneLoopFlow, Lightlike.FieldTheory.RG.wilsonFisher_hyperbolic]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hohenberg-krekhov-2015, location: "eq. (5.50)", check: "flow"}
+  review: kernel-checked
+  note: "FT4 m2. The flow is the one-loop truncation of the form of Hohenberg–Krekhov arXiv:1410.7285, §V.E, (5.50), with the O(b²) and O(b³) remainders dropped and the coefficients c_a = N + 2, c_b = N + 8 (read). The coefficients come from Kardar's one-loop recursion (MIT 8.334, lecture 11, eq. (IV.54), read) for the coefficients t, u, K of the quadratic, quartic and gradient terms, da/dl and db/dl here being that recursion in a = t/(KΛ²) and b = 4K_d Λ^{d−4} u/K², with the denominators t + KΛ² expanded to first order in a; no source prints the system in these variables. oneLoopFlow_eq_zero_iff assumes ε ≠ 0 and (N+2)ε ≠ 2(N+8) (otherwise the two zeros coincide or the Wilson–Fisher point is undefined); wilsonFisher_hyperbolic assumes 0 < ε < 2(N+8)/(N+2), with λ₊ = lamWF N ε = 2 − (N+2)ε/(N+8). Hyperbolic means here: real eigenvalues of both signs with an eigenbasis, stated in ℝ × ℝ coordinates. No unproved hypothesis."
+  since: unreleased
+- id: LL-0751
+  title: "The local stable and unstable manifolds of a hyperbolic fixed point of a C¹ renormalization-group flow: there is an exponential dichotomy of the linearization whose unstable subspace contains exactly the real eigenvectors with positive eigenvalues and whose stable subspace those with negative ones, the trajectories staying near the fixed point in the past (future) start exactly on a Lipschitz graph over the unstable (stable) subspace tangent to it, and ν is the inverse of the largest eigenvalue of an eigenvector in the unstable subspace"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RG/Manifolds.lean
+  decls: [Lightlike.FieldTheory.RG.flow_near_hyperbolic_fixedPoint, Lightlike.FieldTheory.RG.nuExponent_eq_inv_sSup_unstable, Lightlike.ODE.hyperbolic_local_manifolds]
+  status: partial
+  gap: "Teschl Theorems 9.4 and 9.5 give C^k stable and unstable manifolds (k ≥ 1 the smoothness of the flow) with the exponential decay estimate (9.21) on them; the Lean gives Lipschitz graphs tangent at the fixed point that characterize the trajectories staying near it, without the C^k regularity or the decay estimate; the topological conjugacy of Hartman–Grobman is not stated."
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 9.4, p. 259", check: "stable manifold"}
+      - {ref: teschl-2012, location: "Theorem 9.5, p. 259", check: "hyperbolic"}
+  review: kernel-checked
+  note: "FT4 m1. Compared with Teschl, Ordinary Differential Equations and Dynamical Systems, Theorems 9.4 (eqs. (9.20)–(9.21)) and 9.5 (eq. (9.22)) (read). Partial against its title: \"the flow is governed by its linearization\" is proven as the local stable/unstable manifold theorem, not as a topological conjugacy of the flow to the linear flow (Hartman–Grobman is not stated). The manifolds are graphs of Lipschitz maps h with h(0) = 0 and Dh(0) = 0 over the unstable (stable) subspace, characterizing the points whose backward (forward) trajectory stays in a small ball; smoothness of h beyond this is not claimed. The ν formula needs a positive real eigenvalue to be meaningful (nuExponent is the junk value 0 otherwise, LL-0749). Hypotheses: β of class C¹, g₀ a fixed point, the linearization hyperbolic (no eigenvalue on the imaginary axis). Comparison with a read source pending. No unproved hypothesis."
   since: unreleased

@@ -22,7 +22,7 @@ Poisson processes with the same finite intensity have the same law [4] {1}.
 The restriction of a Poisson process to a set is a Poisson process with the restricted intensity, and, given
 N(B) = n for 0 < λ(B) < ∞, the restriction to B has the law of n independent points with distribution
 λ(· ∩ B)/λ(B) [5] {1}. The count of a set of finite intensity has mean and variance λ(B) [6]. A Poisson process with
-Lebesgue intensity on ℝ exists and satisfies these statements [7].
+Lebesgue intensity on ℝ exists and satisfies these statements, and it has infinitely many points almost surely [7].
 
 A binomial process (a fixed number of independent points) has dependent counts on disjoint sets of positive
 measure, so it is not a Poisson process for any intensity [8].
@@ -32,11 +32,12 @@ The finite-intensity process itself, and the dependence of the counts of a fixed
 
 ## Lean References
 
-1. Lightlike/Probability/PoissonProcess/Basic.lean - `Probability.IsPoissonProcess`
+1. Lightlike/Probability/PoissonProcess/Basic.lean - `Probability.IsPoissonProcess`, `Probability.IsPoissonProcess.eq_top_ae`,
+   `Probability.IsCountingSum`, `Probability.IsPoissonProcess.isCountingSum`
 2. Lightlike/Probability/PoissonProcess/FiniteIndependence.lean - `Probability.integral_poissonProcess_exp_sum`,
    `Probability.iIndepFun_poissonProcess_ptCount`
 3. Lightlike/Probability/PoissonProcess/Existence.lean - `Probability.map_superN_apply`,
-   `Probability.iIndepFun_superN`, `Probability.exists_isPoissonProcess_of_sFinite`,
+   `Probability.iIndepFun_superN`, `Probability.superN_eq_top_ae`, `Probability.exists_isPoissonProcess_of_sFinite`,
    `Probability.exists_isPoissonProcess`
 4. Lightlike/Probability/PoissonProcess/Uniqueness.lean - `Probability.ext_of_map_disjoint`,
    `Probability.IsPoissonProcess.map_counts`, `Probability.IsPoissonProcess.map_eq`
@@ -45,7 +46,7 @@ The finite-intensity process itself, and the dependence of the counts of a fixed
 6. Lightlike/Probability/PoissonProcess/Moments.lean - `Probability.IsPoissonProcess.integral_count`,
    `Probability.IsPoissonProcess.variance_count`
 7. Lightlike/Probability/PoissonProcess/Tests.lean - `Probability.lebesgue_count_unit`,
-   `Probability.lebesgue_cond_unit`
+   `Probability.lebesgue_count_univ`, `Probability.lebesgue_cond_unit`
 8. Lightlike/Probability/PoissonProcess/Binomial.lean - `Probability.not_indepFun_binomialMeasure`,
    `Probability.not_isPoissonProcess_binomialMeasure`
 

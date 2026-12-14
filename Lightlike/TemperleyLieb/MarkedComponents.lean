@@ -17,6 +17,8 @@ For a relation `r` (the edges of a graph) on a finite type and a predicate `P` (
 In a strand word with its boxes enclosed by marks, the edges between marked vertices are the boxes' contents and
 the connectivity through unmarked vertices is the wiring by bends, so the loop count depends on the drawing only
 through the wiring.
+
+Beyond QU2: a general contraction principle for counting components of graphs with a distinguished vertex set.
 -/
 
 namespace Lightlike.TemperleyLieb

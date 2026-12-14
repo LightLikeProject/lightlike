@@ -29,21 +29,30 @@ real part at most σ₋ < σ₊ give a splitting that commutes with e^{tB}, on w
 at most like e^{at} for any b < σ₊ and a > σ₋ [3]. Hence linearized instability: if some eigenvalue of Df(x₀) has
 positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues are, imaginary ones included [3] {2}.
 
+Both theorems hold for f of class C¹ only on an open set containing x₀, as Teschl and Berglund state them: stability
+of an equilibrium depends only on the field near it, since solutions that start close enough stay in a small ball,
+and a field of class C¹ on an open set agrees near x₀ with its product with a bump function, which is C¹ everywhere
+and has the same derivative at x₀ [4].
+
 Trust checks: ẋ = −x is asymptotically stable and ẋ = x is not; the centre ẋ = (−y, x) satisfies the hypothesis of
 neither theorem; the Jordan block with rows (−1, 100) and (0, −1), whose symmetric part is not negative definite, is
-asymptotically stable [4].
+asymptotically stable [5]. The field equal to −x on the open unit ball and to 0 outside it, not continuous, is
+exponentially stable at 0 by the open-set form [5].
 
 ## Lean References
 
 1. Lightlike/ODE/LinearizedStability.lean - `ODE.IsLyapunovStable`, `ODE.IsAsymptoticallyStable`,
    `ODE.IsExponentiallyStable`, `ODE.IsExponentiallyStable.isAsymptoticallyStable`,
    `ODE.exists_genEigen_decomposition`, `ODE.exists_norm_exp_smul_le`, `ODE.norm_exp_le_of_re_neg`
-2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`
+2. Lightlike/ODE/Linearization.lean - `ODE.norm_sub_exp_le`, `ODE.isExponentiallyStable_of_re_neg`,
+   `ODE.isExponentiallyStable_of_re_neg_of_contDiffOn`
 3. Lightlike/ODE/Instability.lean - `ODE.exists_spectral_split`, `ODE.exists_spectral_gap`,
-   `ODE.not_isLyapunovStable_of_re_pos`
-4. Lightlike/ODE/TestsStability.lean - `ODE.neg_isAsymptoticallyStable`, `ODE.id_not_isLyapunovStable`,
+   `ODE.not_isLyapunovStable_of_re_pos`, `ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn`
+4. Lightlike/ODE/OpenDomain.lean - `ODE.IsExponentiallyStable.of_eqOn_ball`, `ODE.IsLyapunovStable.of_eqOn_ball`,
+   `ODE.exists_contDiff_eventuallyEq`
+5. Lightlike/ODE/TestsStability.lean - `ODE.neg_isAsymptoticallyStable`, `ODE.id_not_isLyapunovStable`,
    `ODE.centre_not_re_neg`, `ODE.centre_not_re_pos`, `ODE.jordan_symm_not_negDef`,
-   `ODE.jordan_isAsymptoticallyStable`
+   `ODE.jordan_isAsymptoticallyStable`, `ODE.cutoffNeg_isExponentiallyStable`
 
 ## References
 

@@ -740,6 +740,7 @@ import Lightlike.Lorentz.Plancherel
 import Lightlike.Lorentz.PlancherelFourier
 import Lightlike.Lorentz.PlancherelKernel
 import Lightlike.Lorentz.PlancherelOperator
+import Lightlike.Lorentz.PlancherelHilbertSchmidt
 import Lightlike.Lorentz.PlancherelTests
 import Lightlike.Lorentz.PlancherelTrace
 import Lightlike.Lorentz.PoincareIrreps.Momentum
@@ -1080,6 +1081,7 @@ import Lightlike.ODE.Gronwall
 import Lightlike.ODE.GlobalLipschitz
 import Lightlike.ODE.HigherVariational
 import Lightlike.ODE.Instability
+import Lightlike.ODE.OpenDomain
 import Lightlike.ODE.InvolutiveFrame
 import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
@@ -1627,6 +1629,7 @@ import Lightlike.Poincare.MasslessGenerators
 import Lightlike.Poincare.MulOperatorL2
 import Lightlike.Poincare.OneOrbit
 import Lightlike.Poincare.OneParticle
+import Lightlike.Poincare.MassiveL2
 import Lightlike.Poincare.OneParticleContinuity
 import Lightlike.Poincare.OneParticleRestricted
 import Lightlike.Poincare.OneParticleSpectrum
@@ -1634,6 +1637,7 @@ import Lightlike.Poincare.OrbitMeasureClass
 import Lightlike.Poincare.OrbitMeasureClassConverse
 import Lightlike.Poincare.Orbits
 import Lightlike.Poincare.PauliLubanskiAlgebra
+import Lightlike.Poincare.PauliLubanskiBridge
 import Lightlike.Poincare.PauliLubanskiCasimir
 import Lightlike.Poincare.PauliLubanskiGenerators
 import Lightlike.Poincare.PauliLubanskiL2
@@ -2923,6 +2927,12 @@ import Lightlike.TemperleyLieb.MarkedComponents
 import Lightlike.TemperleyLieb.StrandLocal
 import Lightlike.TemperleyLieb.StrandMarks
 import Lightlike.TemperleyLieb.StrandBoxes
+import Lightlike.TemperleyLieb.BandBoxes
+import Lightlike.TemperleyLieb.BoxLinear
+import Lightlike.TemperleyLieb.StrandValid
+import Lightlike.TemperleyLieb.ClassKeys
+import Lightlike.TemperleyLieb.OuterRun
+import Lightlike.TemperleyLieb.OuterBox
 import Lightlike.TemperleyLieb.DartMap
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.BandMap
@@ -3091,6 +3101,7 @@ import Lightlike.FieldTheory.Gaussian.Wick
 import Lightlike.FieldTheory.Gaussian.WickSemidef
 import Lightlike.FieldTheory.Legendre.FenchelMoreau
 import Lightlike.FieldTheory.Legendre.FormalLegendre
+import Lightlike.FieldTheory.Legendre.QuarticGaussian
 import Lightlike.FieldTheory.ZeroDim.Components
 import Lightlike.FieldTheory.ZeroDim.Connected
 import Lightlike.FieldTheory.ZeroDim.ConnectedGraphs
@@ -3558,6 +3569,7 @@ import Lightlike.CFT.Virasoro
 import Lightlike.CFT.KacDeterminant
 import Lightlike.CFT.Verma
 import Lightlike.CFT.WittCohomology
+import Lightlike.CFT.WittUniversal
 import Lightlike.CFT.FreeBoson
 import Lightlike.CFT.VOA
 import Lightlike.CFT.VOAFields

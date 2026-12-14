@@ -639,19 +639,20 @@ milestones:
       - id: m1
         kind: main
         text: "For f the restriction of a smooth compactly supported function on 2x2 arrays, the sum over n in Z of the integral over rho of (n^2 + 4 rho^2) times the squared Hilbert-Schmidt norm of pi_{n,rho}(f) equals 16 pi^4 times the integral of |f|^2 over SL(2,C), with every integrand integrable"
-        decls: [Lightlike.Lorentz.plancherel]
+        decls: [Lightlike.Lorentz.plancherel, Lightlike.Lorentz.plancherel_hilbertSchmidt, Lightlike.Lorentz.hasSum_norm_sq_kernel]
       - id: p1
         kind: piece
         text: "The trace form: the sum over n and integral over rho of (n^2 + 4 rho^2) tr pi_{n,rho}(F) equals 16 pi^4 F(1)"
-        decls: [Lightlike.Lorentz.plancherel_trace]
+        decls: [Lightlike.Lorentz.plancherel_trace, Lightlike.Lorentz.inner_piOp_selfConv, Lightlike.Lorentz.plancherel_trace_operator]
+        gap: "only for F = f* ∗ f with f smooth and compactly supported, while the done-when's F is any smooth compactly supported function: for general F, plancherel_trace has only the diagonal ∫K(z, z) of the kernel, not an operator trace (every such F is a finite sum of convolutions by Dixmier–Malliavin, not formalized)"
       - id: p2
         kind: piece
         text: "pi_{n,rho}(f) = integral of f(g) pi_{n,rho}(g) dg is the kernel operator used in the formula (psKernel), and the formula holds for it"
-        decls: [Lightlike.Lorentz.piOp, Lightlike.Lorentz.psKernel, Lightlike.Lorentz.plancherel_piOp]
+        decls: [Lightlike.Lorentz.piOp, Lightlike.Lorentz.psKernel, Lightlike.Lorentz.plancherel_piOp, Lightlike.Lorentz.plancherel_hilbertSchmidt]
       - id: p3
         kind: piece
         text: "The formula in the variables of Perez-Rovelli (sigma = 2 rho) and of Ruhl, with the constants 1/(32 pi^4) and 1/2"
-        decls: [Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl]
+        decls: [Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl, Lightlike.Lorentz.plancherel_hilbertSchmidt_perezRovelli, Lightlike.Lorentz.plancherel_hilbertSchmidt_ruhl]
       - id: p4
         kind: piece
         text: "The radial (spherical) form of the Plancherel formula"
@@ -2070,7 +2071,7 @@ milestones:
       - id: m1
         kind: main
         text: "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary"
-        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex]
+        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.virasoro_universal, Lightlike.CFT.virasoro_perfect, Lightlike.CFT.witt_perfect]
         hint: "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"
       - id: p2
         kind: piece
@@ -2177,7 +2178,7 @@ milestones:
       - id: t1
         kind: trust
         text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
-        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two]
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.card_stabilizer_figEights, Lightlike.FieldTheory.card_stabilizer_dumbbell, Lightlike.FieldTheory.card_stabilizer_melon]
       - id: t2
         kind: trust
         text: "A wrong symmetry factor is shown to fail"
@@ -2459,12 +2460,12 @@ milestones:
       - id: m1
         kind: main
         text: "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate"
-        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg]
+        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn]
         hint: "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"
       - id: m2
         kind: main
         text: "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable"
-        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos]
+        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn]
         hint: "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"
       - id: t1
         kind: trust
@@ -2899,7 +2900,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Gaussian fixed point gives ν = 1/2"
-        decls: [Lightlike.FieldTheory.RG.nu_gaussian]
+        decls: [Lightlike.FieldTheory.RG.nu_gaussian, Lightlike.FieldTheory.RG.nuExponent_gaussian]
       - id: r1
         kind: review
         text: "The flow, the fixed points and ν match the cited source"
@@ -2929,7 +2930,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The order-g one-particle-irreducible vertex of the quartic model is computed"
-        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
+        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices, Lightlike.FieldTheory.quarticW_fst_eval, Lightlike.FieldTheory.quarticW_snd_eval, Lightlike.FieldTheory.quarticZ_first_order]
       - id: t3
         kind: trust
         text: "A non-convex function is shown to differ from its biconjugate"

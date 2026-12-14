@@ -16,9 +16,9 @@ alone:
 This is the computation of Ginsparg, *Applied conformal field theory*, §4.2, eq. (4.4b), for a highest-weight state with
 `⟨h|h⟩ = 1`; it holds in every module with a contravariant form. The Verma module of highest weight `(c, h)` with its
 Shapovalov form is one: it is constructed in `Lightlike.CFT.Verma`, which applies these results to it for every `c, h`
-(`verma_det_gram_level_two`). Trust check: for real `c ≤ 1` the level-2 determinant factors as
-`32 h (h - h₊)(h - h₋)` with `h± = (5 - c ± √((1 - c)(25 - c)))/16`, the weights `h₁,₂` and `h₂,₁` of the Kac table
-(`det_gram_level_two_factor`).
+(`verma_det_gram_level_two`). Trust check: for every `c` the level-2 determinant factors as
+`32 h (h - h₊)(h - h₋)` with `h± = (5 - c ± s)/16` for a square root `s` of `(1 - c)(25 - c)`, the weights `h₁,₂` and
+`h₂,₁` of the Kac table (`det_gram_level_two_factor`; for real `c ≤ 1`, `det_gram_level_two_factor_real`).
 -/
 
 namespace Lightlike.CFT
@@ -120,14 +120,19 @@ theorem det_gram_level_two (hB : IsContravariant B) {v : V} {c h : K} (hv : IsHi
   rw [Matrix.det_fin_two_of, g1, g2, g3, g4]
   ring
 
-/-- **Trust check: the zeros of the level-2 determinant are the Kac weights.** For real `c ≤ 1`,
-`2(16h³ - 10h² + 2h²c + hc) = 32 h (h - h₊)(h - h₋)` with `h± = (5 - c ± √((1 - c)(25 - c)))/16`. -/
-theorem det_gram_level_two_factor {c : ℝ} (hc : c ≤ 1) (h : ℝ) :
+/-- **Trust check: the zeros of the level-2 determinant are the Kac weights.** For every `c` and every square root
+`s` of `(1 - c)(25 - c)`, `2(16h³ - 10h² + 2h²c + hc) = 32 h (h - h₊)(h - h₋)` with `h± = (5 - c ± s)/16`, over
+any field of characteristic zero (for real `c ≤ 1`, `s = √((1 - c)(25 - c))`, as in `det_gram_level_two_factor_real`). -/
+theorem det_gram_level_two_factor {c h s : K} (hs : s ^ 2 = (1 - c) * (25 - c)) :
     2 * (16 * h ^ 3 - 10 * h ^ 2 + 2 * h ^ 2 * c + h * c) =
-      32 * h * (h - (5 - c + √((1 - c) * (25 - c))) / 16) * (h - (5 - c - √((1 - c) * (25 - c))) / 16) := by
-  have hs : √((1 - c) * (25 - c)) ^ 2 = (1 - c) * (25 - c) :=
-    Real.sq_sqrt (mul_nonneg (by linarith) (by linarith))
+      32 * h * (h - (5 - c + s) / 16) * (h - (5 - c - s) / 16) := by
   linear_combination (h / 8) * hs
+
+/-- The real case of `det_gram_level_two_factor`: for real `c ≤ 1` the square root is `√((1 - c)(25 - c))`. -/
+theorem det_gram_level_two_factor_real {c : ℝ} (hc : c ≤ 1) (h : ℝ) :
+    2 * (16 * h ^ 3 - 10 * h ^ 2 + 2 * h ^ 2 * c + h * c) =
+      32 * h * (h - (5 - c + √((1 - c) * (25 - c))) / 16) * (h - (5 - c - √((1 - c) * (25 - c))) / 16) :=
+  det_gram_level_two_factor (Real.sq_sqrt (mul_nonneg (by linarith) (by linarith)))
 
 /-! ### Non-vacuity -/
 

@@ -9,6 +9,8 @@ the number of components (`Nat.card (Quot r)`) drops by one when `a` and `b` wer
 (`natCard_quot_addEdge`) and is unchanged otherwise (`natCard_quot_addEdge_of_eqvGen`).
 
 These are the counting steps behind the loop count of a strand word (`StrandGraph.lean`).
+
+Beyond QU2: a general counting tool for components of graphs given by relations.
 -/
 
 namespace Lightlike.TemperleyLieb
