@@ -31,7 +31,7 @@ Further results of this area in the results catalogue:
 Peter–Weyl (density form): for a compact Hausdorff group, the matrix coefficients of finite-dimensional
 unitary representations are dense in C(G) in the sup norm and, for a Haar measure, in L²(G) [6].
 Peter–Weyl (Hilbert sum form): L²(G) of a compact group with a Haar measure is the Hilbert direct sum of
-the isotypic components of the irreducible unitary representation classes [7]. Schur orthogonality of
+the isotypic components of the irreducible unitary representation classes [7]; this holds for every Haar measure, a positive multiple of the normalised one [19]. Schur orthogonality of
 the matrix coefficients of irreducible unitary representations of a compact group: zero for inequivalent
 representations, δδ/dim for equal ones [8]. The characters e^{inθ} of U(1) form a Hilbert basis of
 L²(U(1)), and the irreducible unitary representations of the circle are the characters [9]. Schur
@@ -77,6 +77,8 @@ without windings is not [17]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ h
     `HarmonicAnalysis.bosonMomentumZ_not_S`, `HarmonicAnalysis.bosonLattice_eq`
 18. Lightlike/HarmonicAnalysis/JacobiIdentity.lean - `HarmonicAnalysis.jacobi_theta_identity`,
     `HarmonicAnalysis.theta3_sq`, `HarmonicAnalysis.theta4_sq`, `HarmonicAnalysis.theta2_sq`
+19. Lightlike/HarmonicAnalysis/PeterWeylAnyHaar.lean - `HarmonicAnalysis.peterWeyl_isHilbertSum_anyHaar`,
+    `HarmonicAnalysis.isOrtho_isotypic_haar`, `HarmonicAnalysis.dense_span_coeffFamily`
 
 ## References
 

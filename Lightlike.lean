@@ -714,6 +714,7 @@ import Lightlike.HarmonicAnalysis.WeylIntegrationSU2
 import Lightlike.HarmonicAnalysis.SchurOrthogonality
 import Lightlike.HarmonicAnalysis.PeterWeylAcceptance.Acceptance
 import Lightlike.HarmonicAnalysis.PeterWeylAxioms.AxiomCheck
+import Lightlike.HarmonicAnalysis.PeterWeylAnyHaar
 import Lightlike.HarmonicAnalysis.ThetaFunctions
 import Lightlike.HarmonicAnalysis.EtaModular
 import Lightlike.HarmonicAnalysis.CompactBoson
