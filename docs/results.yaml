@@ -9923,3 +9923,16 @@
   review: kernel-checked
   note: "The every-dimension form of LL-0553. Sleight (2017), Section 1.2: the AdS_{d+1} boundary is the projectivised light cone of ℝ^{2,d}, on which SO(d, 2) acts conformally; the section (cos τ, sin τ, ω) fixes the representative with conformal-boundary metric -dτ² + dΩ² of S¹ × S^{d-1}. Proof as for d = 3, with the sum over the d sphere components in place of three terms: the image is never zero (Λ is injective and the point is not 0), so ρ > 0; ω' is a unit vector because Λ preserves η'; the group law follows by uniqueness of the positive scaling; conformality from the derivative of the image curve Λ (X + t T), with Lagrange's identity in the (X₀, X₁) plane. For d = 3 the form, the section and the factor are those of LL-0553 (eta2_three, nullVec_three, factor_three). The angle τ' is read through (cos τ', sin τ'), as in LL-0553."
   since: unreleased
+- id: LL-0760
+  title: "The modular operator of the Hamiltonian H = −log ρ of a faithful state is Δ_ρ: e^{−H} ξ e^{H} = ρ ξ ρ⁻¹, the square of Δ_ρ^{1/2}"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean
+  decls: [Lightlike.OperatorAlgebras.modOp_neg_logPosDef, Lightlike.OperatorAlgebras.modOp_neg_logPosDef_eq_modOpSqrt]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: jaksic-ogata-pautrat-pillet-2012, location: "Section 2.12.1, p. 63"}
+  review: kernel-checked
+  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1, p. 63 (read; the location of LL-0512): the modular operator is Delta_rho xi = rho xi rho^-1. The library's modOp H is stated for a state e^{-H} (ModularFinite.lean); for H = -log rho, with log rho from the spectral decomposition (logPosDef), it is Delta_rho, and it equals the square of Delta_rho^{1/2} (modOpSqrt, LL-0512). This joins the e^{-H} form and the rho form of the modular operator. Hypothesis: rho positive definite, stated in the Lean theorems; trace one is not needed. No unproved hypothesis."
+  since: unreleased
