@@ -1243,7 +1243,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The moves of Complex3 (2-3, 3-2, 1-4, 4-1) are bistellar moves, and the complex of a closed combinatorial 3-manifold on Complex3 is a closed combinatorial manifold"
-        decls: [Lightlike.PL.isBistellar_move23, Lightlike.PL.isBistellar_move32, Lightlike.PL.isBistellar_move14, Lightlike.PL.isBistellar_move41, Lightlike.PL.isClosedCombManifold_ofComplex3]
+        decls: [Lightlike.PL.isBistellar_move23, Lightlike.PL.isBistellar_move32, Lightlike.PL.isBistellar_move14, Lightlike.PL.isBistellar_move41, Lightlike.PL.ofComplex3_move23, Lightlike.PL.ofComplex3_move32, Lightlike.PL.ofComplex3_move14, Lightlike.PL.ofComplex3_move41, Lightlike.PL.isClosedCombManifold_ofComplex3]
       - id: p3
         kind: piece
         text: "The 4-dimensional bridge: the 4D moves on Complex4 are bistellar, Pachner applies, and combinatorial 4-manifolds are preserved and reflected by the moves"
