@@ -968,7 +968,7 @@
   title: Detailed balance and weighted orthogonality of the q-6j rows for different sixth colours
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/SixJOrth.lean
-  decls: [Lightlike.TV.Refl.sixj_offdiag]
+  decls: [Lightlike.TV.Refl.sixj_balance, Lightlike.TV.Refl.sixj_offdiag]
   status: proven
   tier: established
   source:
@@ -982,8 +982,8 @@
 - id: LL-0073
   title: The weighted norms of all rows and columns of the q-6j matrix are one common constant
   area: TuraevViro
-  file: Lightlike/TuraevViro/Reflect/GramConst.lean
-  decls: [Lightlike.TV.Refl.gram_const]
+  file: Lightlike/TuraevViro/Reflect/SixJNorm.lean
+  decls: [Lightlike.TV.Refl.gram_const, Lightlike.TV.Refl.sixj_norm_const]
   status: proven
   tier: established
   source:
