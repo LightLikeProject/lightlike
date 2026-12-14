@@ -37,7 +37,7 @@ projection-valued measure [117] on the Borel sets of `ℝ` whose spectral integr
 
 The graph of `-i d/dx` on the `C_c^∞(0, 1)` functions is the image of the smooth test functions under the same pair map, and lies inside the `C²` graph [11]. It contains a nonzero vector, a bump function supported in `(0, 1)` [12]. Mollification by a normed bump function maps a `C²` test function to a `C_c^∞` one, with the derivative of the mollified function the mollified derivative, and converges uniformly with its derivative, so the two graphs have the same closure [13].
 
-`-i d/dx` on the `C²` test functions of `(0, 1)` is densely defined, since a vector orthogonal to all test functions is zero [16]. A function with zero weak derivative on `(0, 1)` is almost everywhere constant, by a primitive of `ψ - (∫ ψ) φ₀` [16]. The deficiency vectors of this operator at `z` with `conj z = i b` are the multiples of `exp (b x)`, so both deficiency spaces are one-dimensional, the deficiency indices `(1, 1)` [17]. The exponentials lie in the right spaces and are nonzero [18].
+`-i d/dx` on the `C²` test functions of `(0, 1)` is densely defined, since a vector orthogonal to all test functions is zero [16]. A function with zero weak derivative on `(0, 1)` is almost everywhere constant, by a primitive of `ψ - (∫ ψ) φ₀` [16]. The deficiency vectors of this operator at `z` with `conj z = i b` are the multiples of `exp (b x)`, so both deficiency spaces are one-dimensional, the deficiency indices `(1, 1)` [17]. The exponentials lie in the right spaces and are nonzero [18]. On the smooth functions with compact support inside `(0, 1)` the operator is densely defined with the same adjoint, since its graph has the same closure and the adjoint of a graph depends only on its closure, so its deficiency indices are also `(1, 1)` [140].
 
 A dense subspace of the domain of the generator of a unitary group that is invariant under the group is a core: the closure of the generator restricted to it is the generator [19]. The classes of `C_c^∞` functions form such a subspace for the translation group on `L²(ℝ)`, so every vector of the domain of the momentum operator is a limit of `C_c^∞` functions with the derivatives converging [20], and the subspace is not zero [21].
 
@@ -551,8 +551,11 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 138. Lightlike/OperatorAlgebras/TraceClass/DualOfTraceClass.lean -
      `OperatorAlgebras.TraceClass.TraceClass.tracePairingLinearIsometryEquiv`,
      `OperatorAlgebras.TraceClass.TraceClass.traceClass_dual_eq_bounded`
-139. Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean - `OperatorAlgebras.isKMS_modular_one`,
+139. Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean - `OperatorAlgebras.isKMS_modular_one`, `OperatorAlgebras.modular_source_convention`,
      `OperatorAlgebras.modular_flow_eq_modGroup`
+140. Lightlike/OperatorAlgebras/MomentumSmoothDeficiency.lean - `OperatorAlgebras.submodule_adjoint_topologicalClosure`,
+     `OperatorAlgebras.momentumSmooth`, `OperatorAlgebras.dense_momentumSmooth_domain`, `OperatorAlgebras.adjoint_momentumSmooth`,
+     `OperatorAlgebras.deficiency_indices_momentumSmooth`
 
 ## References
 

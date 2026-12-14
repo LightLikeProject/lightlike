@@ -27,6 +27,14 @@ theorem lebesgue_count_unit :
   · rw [hN.integral_count measurableSet_Icc hfin]; simp
   · rw [hN.variance_count measurableSet_Icc hfin]; simp
 
+/-- **Non-vacuity of the infinite-intensity clause**: a Poisson process with Lebesgue intensity on `ℝ` has infinitely
+many points almost surely, since `λ(ℝ) = ∞`. -/
+theorem lebesgue_count_univ :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P) (N : Ω → Measure ℝ),
+      IsPoissonProcess P N volume ∧ ∀ᵐ ω ∂P, N ω Set.univ = ∞ := by
+  obtain ⟨Ω, mΩ, P, hP, N, hN⟩ := exists_isPoissonProcess (volume : Measure ℝ)
+  exact ⟨Ω, mΩ, P, hP, N, hN, hN.eq_top_ae MeasurableSet.univ Real.volume_univ⟩
+
 /-- **Non-vacuity of the conditioning theorem**: for that process, given `N([0, 1]) = n`, the points in `[0, 1]` are
 `n` independent uniform points of `[0, 1]`. -/
 theorem lebesgue_cond_unit {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

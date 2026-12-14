@@ -621,8 +621,9 @@ milestones:
       - id: t1
         kind: trust
         text: "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho"
-        decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq]
+        decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
         hint: "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C)."
+        gap: "the Casimir operators on the smooth vectors of the principal series on L²(ℂ), with domains, and their two values; the Lean gives the values for the differential operators on homogeneous functions and on chart functions"
       - id: t2
         kind: trust
         text: "A non-unitary parameter (Im rho != 0) gives a representation that does not preserve the L2 norm"
@@ -638,19 +639,20 @@ milestones:
       - id: m1
         kind: main
         text: "For f the restriction of a smooth compactly supported function on 2x2 arrays, the sum over n in Z of the integral over rho of (n^2 + 4 rho^2) times the squared Hilbert-Schmidt norm of pi_{n,rho}(f) equals 16 pi^4 times the integral of |f|^2 over SL(2,C), with every integrand integrable"
-        decls: [Lightlike.Lorentz.plancherel]
+        decls: [Lightlike.Lorentz.plancherel, Lightlike.Lorentz.plancherel_hilbertSchmidt, Lightlike.Lorentz.hasSum_norm_sq_kernel]
       - id: p1
         kind: piece
         text: "The trace form: the sum over n and integral over rho of (n^2 + 4 rho^2) tr pi_{n,rho}(F) equals 16 pi^4 F(1)"
-        decls: [Lightlike.Lorentz.plancherel_trace]
+        decls: [Lightlike.Lorentz.plancherel_trace, Lightlike.Lorentz.inner_piOp_selfConv, Lightlike.Lorentz.plancherel_trace_operator]
+        gap: "only for F = f* ∗ f with f smooth and compactly supported, while the done-when's F is any smooth compactly supported function: for general F, plancherel_trace has only the diagonal ∫K(z, z) of the kernel, not an operator trace (every such F is a finite sum of convolutions by Dixmier–Malliavin, not formalized)"
       - id: p2
         kind: piece
         text: "pi_{n,rho}(f) = integral of f(g) pi_{n,rho}(g) dg is the kernel operator used in the formula (psKernel), and the formula holds for it"
-        decls: [Lightlike.Lorentz.piOp, Lightlike.Lorentz.psKernel, Lightlike.Lorentz.plancherel_piOp]
+        decls: [Lightlike.Lorentz.piOp, Lightlike.Lorentz.psKernel, Lightlike.Lorentz.plancherel_piOp, Lightlike.Lorentz.plancherel_hilbertSchmidt]
       - id: p3
         kind: piece
         text: "The formula in the variables of Perez-Rovelli (sigma = 2 rho) and of Ruhl, with the constants 1/(32 pi^4) and 1/2"
-        decls: [Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl]
+        decls: [Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl, Lightlike.Lorentz.plancherel_hilbertSchmidt_perezRovelli, Lightlike.Lorentz.plancherel_hilbertSchmidt_ruhl]
       - id: p4
         kind: piece
         text: "The radial (spherical) form of the Plancherel formula"
@@ -706,7 +708,7 @@ milestones:
         kind: trust
         text: "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation"
         decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary]
-        hint: "Close but not this: Lightlike.Lorentz.SL2RPlancherel.no_invariant_form and no_invariant_form_smooth show no invariant form (infinitesimal, form only assumed skew for E, F, H) for |tau| > 1 (sigma > 1/2). Missing: the boundary and sigma < 0 cases, and a statement about unitarity of the group representation."
+        hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation. Missing: the statement on the smooth vectors, the boundary and sigma < 0 cases, and a statement about unitarity of the group representation."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -791,7 +793,7 @@ milestones:
       - id: m3
         kind: main
         text: "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement"
-        decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified]
+        decls: [Lightlike.Lorentz.Poincare.WignerClassification, Lightlike.Lorentz.Poincare.trivialRep_classified, Lightlike.Lorentz.Poincare.WignerInequivalence, Lightlike.Lorentz.Poincare.WignerClassificationUnique]
         hint: "Stated only, not proven, by design (registry LL-0313 status stated). trivialRep_classified is a non-vacuity check."
       - id: p1
         kind: piece
@@ -1318,7 +1320,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices"
-        decls: [Lightlike.TV.turaevViro3_move32, Lightlike.TV.turaevViro3_move41, Lightlike.TV.turaevViro3_moveEquiv3]
+        decls: [Lightlike.TV.turaevViro3_move32, Lightlike.TV.turaevViro3_move41, Lightlike.TV.turaevViro3_moveEquiv3, Lightlike.TV.turaevViro3_mapComplex3]
       - id: p2
         kind: piece
         text: "The inputs from PL2 and PL4: Pachner's theorem on Complex3 and Newman's theorem"
@@ -2069,7 +2071,7 @@ milestones:
       - id: m1
         kind: main
         text: "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary"
-        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex]
+        decls: [Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.virasoro_universal, Lightlike.CFT.virasoro_perfect, Lightlike.CFT.witt_perfect]
         hint: "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"
       - id: p2
         kind: piece
@@ -2089,7 +2091,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension"
-        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂]
+        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section]
         hint: "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"
       - id: r1
         kind: review
@@ -2176,7 +2178,7 @@ milestones:
       - id: t1
         kind: trust
         text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
-        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two]
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.card_stabilizer_figEights, Lightlike.FieldTheory.card_stabilizer_dumbbell, Lightlike.FieldTheory.card_stabilizer_melon]
       - id: t2
         kind: trust
         text: "A wrong symmetry factor is shown to fail"
@@ -2220,7 +2222,8 @@ milestones:
       - id: r1
         kind: review
         text: "The master formula and its poles match Weinzierl, arXiv:hep-ph/0604068, §2.2 and §2.4.5"
-        review_evidence: null
+        review_evidence: "Independent review (a session that wrote none of the FT3 code) of integral_oneLoop (m1) and dimRegMaster, meromorphic_dimRegMaster, integral_oneLoop_eq_dimRegMaster, meromorphicOrderAt_dimRegMaster and analyticAt_dimRegMaster (m2) against Weinzierl, arXiv:hep-ph/0604068, read at §2.2 (2.13)-(2.17), §2.4.3 (2.40) (Wick rotation), §2.4.5 (2.45)-(2.50) and §2.4.6 eq. (2.63), p. 15. §2.2 and §2.4.5, the locations this item names, give the axioms of dimensional regularisation and the Gamma function; the master formula itself is (2.63). m1: (2.63) is stated in Minkowski space with the measure dᴰk/(iπ^{D/2}); after the Wick rotation (2.40) and the shift k → k − q (completing the square, as in the source's examples), its case a = 0, U = 1 reads ∫ dᴰK/π^{D/2} (K² + F)^{−ν} = Γ(ν − D/2)/Γ(ν) F^{D/2−ν} with F = M − |q|², which is integral_oneLoop with the same constants and exponent. The Lean is Euclidean from the start, with no scale μ, and proves integrability for every integer 0 < d < 2ν, where the source states the formula formally. Difference: (2.63) has a numerator power (−k²)^a and a general U, and the Lean is its case a = 0, U = 1. m2: §2.4.5 states that Γ has poles at x = 0, −1, −2, …; with π^{d/2} and F^{d/2−ν} entire and nonzero in d for F > 0, the poles of the right-hand side in d are d = 2ν + 2j, j ∈ ℕ, all simple, which is m2. The source does not print the poles of the formula in d; they are this composition. Result: m2 MATCH; m1 NARROWER, the case a = 0, U = 1 of (2.63)."
+        gap: "the master formula is the case a = 0, U = 1 of Weinzierl eq. (2.63): no numerator power (−k²)^a and no general U > 0"
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -2458,12 +2461,12 @@ milestones:
       - id: m1
         kind: main
         text: "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate"
-        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg]
+        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn]
         hint: "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"
       - id: m2
         kind: main
         text: "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable"
-        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos]
+        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn]
         hint: "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"
       - id: t1
         kind: trust
@@ -2613,7 +2616,7 @@ milestones:
       - id: m1
         kind: main
         text: "For a modular-invariant partition function at zero angular potential with c_L = c_R = c, positive spectral density and a gap above the vacuum, the integrated count is F_ρ(Δ) = ∫₀^Δ ρ = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})) (Mukhametzhanov–Zhiboedov eq. (1.8))"
-        decls: []
+        decls: [Lightlike.Tauberian.cardy_mz]
         hint: "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"
       - id: m2
         kind: main
@@ -2647,7 +2650,7 @@ milestones:
       - id: m1
         kind: main
         text: "A hyperbolic equilibrium of a planar linear system is classified by the trace and determinant of its matrix as a node, a saddle or a spiral, with its stability"
-        decls: [Lightlike.PlanarDynamics.isHyperbolic_iff, Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus, Lightlike.PlanarDynamics.isAsymptoticallyStable_iff]
+        decls: [Lightlike.PlanarDynamics.isHyperbolic_iff, Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus, Lightlike.PlanarDynamics.isAsymptoticallyStable_iff, Lightlike.PlanarDynamics.isSaddle_iff, Lightlike.PlanarDynamics.isNode_iff, Lightlike.PlanarDynamics.isFocus_iff]
       - id: p1
         kind: piece
         text: "The ω-limit set of a bounded forward orbit of a C¹ planar flow is non-empty, compact, connected and invariant"
@@ -2656,7 +2659,7 @@ milestones:
       - id: p2
         kind: piece
         text: "Transversal sections exist at regular points, and an orbit crosses a transversal monotonically (the step that uses the Jordan curve theorem)"
-        decls: [Lightlike.PlanarDynamics.exists_transversal]
+        decls: [Lightlike.PlanarDynamics.exists_transversal, Lightlike.PlanarDynamics.crossings_monotone]
         hint: "Our Jordan curve theorem LL-0125 (Lightlike.PL.jordan_curve_theorem, Lightlike/PL/JordanCurve.lean); Isabelle/HOL has Poincaré–Bendixson (Immler–Tan, CPP 2020) as a model"
       - id: m2
         kind: main
@@ -2670,7 +2673,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A linear centre has no limit cycle, and a saddle is excluded from the stable cases"
-        decls: [Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle]
+        decls: [Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle, Lightlike.PlanarDynamics.IsSaddle.not_isAsymptoticallyStable]
       - id: r1
         kind: review
         text: "The classification and Poincaré–Bendixson match Perko, Differential Equations and Dynamical Systems, chapters 2 and 3, in their hypotheses"
@@ -2898,7 +2901,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Gaussian fixed point gives ν = 1/2"
-        decls: [Lightlike.FieldTheory.RG.nu_gaussian]
+        decls: [Lightlike.FieldTheory.RG.nu_gaussian, Lightlike.FieldTheory.RG.nuExponent_gaussian]
       - id: r1
         kind: review
         text: "The flow, the fixed points and ν match the cited source"
@@ -2928,7 +2931,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The order-g one-particle-irreducible vertex of the quartic model is computed"
-        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
+        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices, Lightlike.FieldTheory.quarticW_fst_eval, Lightlike.FieldTheory.quarticW_snd_eval, Lightlike.FieldTheory.quarticZ_first_order]
       - id: t3
         kind: trust
         text: "A non-convex function is shown to differ from its biconjugate"

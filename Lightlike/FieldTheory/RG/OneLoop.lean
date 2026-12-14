@@ -149,6 +149,7 @@ theorem oneLoopFlow_eq_zero_iff {N : ℕ} {ε : ℝ} (hε : ε ≠ 0) (hne : ((N
 noncomputable def jac (N : ℕ) (ε : ℝ) (x : ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   triMap (2 - ((N : ℝ) + 2) * x.2) (((N : ℝ) + 2) * (1 - x.1)) (ε - 2 * ((N : ℝ) + 8) * x.2)
 
+/-- The one-loop flow has derivative `jac N ε x` at every point `x`. -/
 theorem hasFDerivAt_oneLoopFlow (N : ℕ) (ε : ℝ) (x : ℝ × ℝ) :
     HasFDerivAt (oneLoopFlow N ε) (jac N ε x) x := by
   have hf := hasFDerivAt_fst (𝕜 := ℝ) (p := x) (E := ℝ) (F := ℝ)

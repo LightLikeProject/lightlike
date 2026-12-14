@@ -114,7 +114,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 4. Lightlike/PL/Manifold.lean - `PL.SComplex.IsPLSphere`, `PL.SComplex.IsPLBall`,
    `PL.SComplex.IsCombManifold`, `PL.SComplex.isPLSphere_boundary`, `PL.SComplex.isPLBall_simplex`
 5. Lightlike/PL/PachnerMain.lean - `PL.SComplex.pachner`,
-   `PL.SComplex.StellarEquivIn.bistellarEquivIn`
+   `PL.SComplex.StellarEquivIn.bistellarEquivIn`, `PL.SComplex.stellarEquivIn_iff_bistellarEquivIn`
 6. Lightlike/PL/Complex3.lean - `PL.ofComplex3`, `PL.isBistellar_move23`, `PL.isBistellar_move32`,
    `PL.isBistellar_move14`, `PL.isBistellar_move41`, `PL.isClosedCombManifold_ofComplex3`
 7. Lightlike/PL/Complex4.lean - `PL.ofComplex4`, `PL.IsCombManifold4`, `PL.isBistellar_move4`,

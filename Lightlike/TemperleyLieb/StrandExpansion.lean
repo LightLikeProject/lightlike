@@ -15,6 +15,8 @@ combination `jwExp` given by its recursion, the generator `e_i` being the strand
 the vertices `Vop`, `Wop` (`Vop_eq_eval`, `Wop_eq_eval`) and the bundle crossings, a crossing being `c + c⁻¹ e_i`
 (`bundleX_eq_eval`), are combinations of strand words. With `closedVal_sWordEval`, the closed value of any word of
 these generators is a combination of powers of the loop value.
+
+Beyond QU2: every network word of the library (spin networks, 6j and 15j symbols, link diagrams) is a combination of strand words through these expansions.
 -/
 
 namespace Lightlike.TemperleyLieb

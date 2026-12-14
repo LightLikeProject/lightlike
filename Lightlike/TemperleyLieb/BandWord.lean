@@ -9,6 +9,8 @@ projector on a band, a vertex splitting a band into two labelled bands, a dual v
 and a crossing of two bands (`BGenB`). Positions count bands, so the word, its band labels and its map do not
 depend on the colours. The colours `ν : L → ℕ` enter only in the evaluation (`BWord.eval`): a band labelled `ℓ` is
 `ν ℓ` parallel strands, and each generator is the library's operator translated by the strands to its left.
+
+Beyond QU2: a colour-independent syntax for any spin or Temperley–Lieb network word.
 -/
 
 namespace Lightlike.TemperleyLieb

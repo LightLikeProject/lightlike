@@ -20,7 +20,7 @@ the spin representations [5], also in the unitary form [13]. This is the SU(2) c
 Peter–Weyl theorem for compact groups is also formalized in `Lightlike/HarmonicAnalysis/`: the matrix
 coefficients are dense in `C(G)` and in `L²(G)`, and `L²(G)` is the Hilbert sum of the isotypic
 components (`peterWeyl_dense_continuous`, `peterWeyl_dense_L2`, `peterWeyl_isHilbertSum`). For the
-normalised Haar measure of the group the Hilbert sum statement needs no hypothesis on a measure [14].
+normalised Haar measure of the group the Hilbert sum statement needs no hypothesis on a measure [14]. Each isotypic component is a copy of End(V_π): `A ↦ [g ↦ tr(A π(g))]` is a linear isomorphism from End(V_π) onto it, and `T ↦ √(dim π) · tr(T π(·))` is an isometry from the Hilbert–Schmidt matrices onto it, so L²(G) is the Hilbert sum of the End(V_π) [7].
 
 The spin representations are unitary and continuous [1]. The Clebsch–Gordan matrices of Physlib
 intertwine the representations of the group (Lightlike/Spin4/CGBridge.lean), and with them the two
@@ -53,7 +53,7 @@ without windings is not [17]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ h
 5. Lightlike/SU2/Completeness.lean - `SU2.spinRep_complete`
 6. Lightlike/HarmonicAnalysis/PeterWeyl.lean - `HarmonicAnalysis.peterWeyl_dense_continuous`,
    `HarmonicAnalysis.peterWeyl_dense_L2`
-7. Lightlike/HarmonicAnalysis/PeterWeylIsotypic.lean - `HarmonicAnalysis.peterWeyl_isHilbertSum`
+7. Lightlike/HarmonicAnalysis/PeterWeylIsotypic.lean - `HarmonicAnalysis.peterWeyl_isHilbertSum`, `HarmonicAnalysis.matrixIsotypicEquiv`, `HarmonicAnalysis.endIsotypicEquiv`, `HarmonicAnalysis.norm_matrixIsotypicEquiv`, `HarmonicAnalysis.endEmbed`, `HarmonicAnalysis.peterWeyl_isHilbertSum_end`, `HarmonicAnalysis.peterWeyl_isHilbertSum_endEquiv`
 8. Lightlike/HarmonicAnalysis/SchurOrthogonality.lean -
    `HarmonicAnalysis.UnitaryMatrixRep.schur_orthogonality_ne`,
    `HarmonicAnalysis.UnitaryMatrixRep.schur_orthogonality_eq`

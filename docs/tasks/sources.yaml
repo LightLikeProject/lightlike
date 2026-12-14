@@ -186,6 +186,10 @@ references:
     cite: "E.-A. Kontou and K. Sanders, Energy conditions in general relativity and quantum field theory, Class. Quantum Grav. 37 (2020) 193001"
     title: "Energy conditions in general relativity and quantum field theory"
     arxiv: "2003.01815"
+  minguzzi-sanchez-2008:
+    cite: "E. Minguzzi and M. Sánchez, The causal hierarchy of spacetimes, in Recent developments in pseudo-Riemannian geometry, ESI Lect. Math. Phys., EMS (2008) 299-358"
+    title: "The causal hierarchy of spacetimes"
+    arxiv: gr-qc/0609119
   cky-1997:
     cite: "L. Crane, L. H. Kauffman and D. N. Yetter, State-sum invariants of 4-manifolds, J. Knot Theory Ramifications 6 (1997) 177-234"
     title: "State-Sum Invariants of 4-Manifolds I"
@@ -226,6 +230,30 @@ references:
     cite: "C. Thomassen, The Jordan-Schönflies theorem and the classification of surfaces, Amer. Math. Monthly 99 (1992) 116-130"
     title: "The Jordan-Schönflies Theorem and the Classification of Surfaces"
     doi: 10.1080/00029890.1992.11995820
+  kupitz-martini-perles-2010:
+    cite: "Y. S. Kupitz, H. Martini and M. A. Perles, On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane, arXiv:1012.3541 (2010)"
+    title: "On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane"
+    arxiv: "1012.3541"
+  radchenko-2010:
+    cite: "D. Radchenko, On two-dimensional shape-preserving approximation, arXiv:1010.5448 (2010)"
+    title: "On two-dimensional shape-preserving approximation"
+    arxiv: "1010.5448"
+  bouchitte-2006:
+    cite: "G. Bouchitté, Convex analysis and duality, Encyclopedia of Mathematical Physics (2006) 642-652, arXiv:2004.09330"
+    title: "Convex analysis and duality"
+    arxiv: "2004.09330"
+  jackson-kempf-morales-2017:
+    cite: "D. M. Jackson, A. Kempf and A. H. Morales, A robust generalization of the Legendre transform for QFT, arXiv:1612.00462"
+    title: "A robust generalization of the Legendre transform for QFT"
+    arxiv: "1612.00462"
+  lalwani-2014:
+    cite: "K. Lalwani, Triangulation and classification of 2-manifolds, M.Phil. dissertation, University of Delhi (2014), arXiv:1407.8478"
+    title: "Triangulation and classification of 2-manifolds"
+    arxiv: "1407.8478"
+  cunningham-zach-friedl-2026:
+    cite: "G. Cunningham, D. Zach and S. Friedl, Formalizing abstract simplicial complexes and stellar subdivisions in Lean, arXiv:2607.10216 (2026)"
+    title: "Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean"
+    arxiv: "2607.10216"
   klazar-2026:
     cite: "M. Klazar, Thomassen's proof and Filippov's proof of the Weak Jordan Theorem, arXiv:2604.04296 (2026)"
     title: "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem"
@@ -1073,6 +1101,10 @@ references:
     cite: "Etera R. Livine and Simone Speziale, A new spinfoam vertex for quantum gravity, arXiv:0705.0674 (2007)"
     title: "A new spinfoam vertex for quantum gravity"
     arxiv: "0705.0674"
+  ding-rovelli-2010:
+    cite: "You Ding and Carlo Rovelli, Physical boundary Hilbert space and volume operator in the Lorentzian new spin-foam theory, Class. Quantum Grav. 27 (2010) 205003, arXiv:1006.1294"
+    title: "Physical boundary Hilbert space and volume operator in the Lorentzian new spin-foam theory"
+    arxiv: "1006.1294"
   conrady-freidel-2009:
     cite: "Florian Conrady and Laurent Freidel, Quantum geometry from phase space reduction, arXiv:0902.0351 (2009)"
     title: "Quantum geometry from phase space reduction"
@@ -1192,6 +1224,74 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  coquereaux-2007:
+    cite: "R. Coquereaux, Racah-Wigner quantum 6j symbols, Ocneanu cells for A_N diagrams and quantum groupoids, arXiv:hep-th/0511293"
+    title: "Racah - Wigner quantum 6j Symbols, Ocneanu Cells for A_N diagrams and quantum groupoids"
+    arxiv: hep-th/0511293
+  bonzom-livine-speziale-2009:
+    cite: "V. Bonzom, E. R. Livine, S. Speziale, Recurrence relations for spin foam vertices (2009)"
+    title: "Recurrence relations for spin foam vertices"
+    arxiv: "0911.2204"
+  taylor-woodward-2005:
+    cite: "Y. U. Taylor and C. T. Woodward, 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra (2005)"
+    title: "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra"
+    arxiv: math/0305113
+  crane-yetter-1993:
+    cite: "L. Crane and D. Yetter, A categorical construction of 4D topological quantum field theories (1993)"
+    title: "A categorical construction of 4D TQFTs"
+    arxiv: hep-th/9301062
+  dixon-1996:
+    cite: "L. J. Dixon, Calculating scattering amplitudes efficiently, lectures at TASI 95: QCD and Beyond, arXiv:hep-ph/9601359 (1996)"
+    title: "Calculating Scattering Amplitudes Efficiently"
+    arxiv: hep-ph/9601359
+  barnich-troessaert-2016:
+    cite: "G. Barnich and C. Troessaert, Finite BMS transformations (2016)"
+    title: "Finite BMS transformations"
+    arxiv: "1601.04090"
+  oblak-2015:
+    cite: "B. Oblak, From the Lorentz Group to the Celestial Sphere (2015)"
+    title: "From the Lorentz Group to the Celestial Sphere"
+    arxiv: "1508.00920"
+  townsend-1997:
+    cite: "P. K. Townsend, Black Holes, lecture notes, DAMTP, University of Cambridge, arXiv:gr-qc/9707012 (1997)"
+    title: "Black Holes"
+    arxiv: gr-qc/9707012
+  wang-li-2024:
+    cite: "Liqiang Wang and Ran Li, Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes, arXiv:2406.13949 (2024)"
+    title: "Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes"
+    arxiv: "2406.13949"
+  minguzzi-2016:
+    cite: "E. Minguzzi, The conformal transformation of the night sky (2016)"
+    title: "The conformal transformation of the night sky"
+    arxiv: "1606.07665"
+  sleight-2017:
+    cite: "C. Sleight, Lectures on higher spin holography, notes for the XII Modave School in Mathematical Physics (2017)"
+    title: "Lectures on Higher Spin Holography"
+    arxiv: "1701.08360"
+  gracia-hoang-mateu-2023:
+    cite: "N. G. Gracia, A. H. Hoang and V. Mateu, Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays, arXiv:2305.10288 (2023)"
+    title: "Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays"
+    arxiv: "2305.10288"
+  banica-2022:
+    cite: "T. Banica, Principles of operator algebras (2022), arXiv:2208.03600"
+    title: "Principles of operator algebras"
+    arxiv: "2208.03600"
+  landsman-2026:
+    cite: "K. Landsman, The Okinawa lectures on entropy (2026), arXiv:2608.14523"
+    title: "The Okinawa Lectures on Entropy"
+    arxiv: "2608.14523"
+  wilde-2017:
+    cite: "M. M. Wilde, From classical to quantum Shannon theory, Cambridge University Press (2017), arXiv:1106.1445"
+    title: "From Classical to Quantum Shannon Theory"
+    arxiv: "1106.1445"
+  witten-mini-2018:
+    cite: "E. Witten, A mini-introduction to information theory (2018), arXiv:1805.11965"
+    title: "A Mini-Introduction To Information Theory"
+    arxiv: "1805.11965"
+  ebrahimi-fard-guo-kreimer-2004:
+    cite: "K. Ebrahimi-Fard, L. Guo and D. Kreimer, Spitzer's identity and the algebraic Birkhoff decomposition in pQFT, J. Phys. A 37 (2004) 11037, arXiv:hep-th/0407082"
+    title: "Spitzer's identity and the algebraic Birkhoff decomposition in pQFT"
+    arxiv: "hep-th/0407082"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
@@ -1227,6 +1327,7 @@ milestones:
     class: sourced
     refs:
       - {ref: carroll-1997, location: "Chapter 5", check: "Killing"}
+      - {ref: carroll-1997, location: "Section 8", check: "maximally symmetric"}
   GE13:
     class: sourced
     refs:
@@ -1431,6 +1532,7 @@ milestones:
     refs:
       - {ref: eprl-2008, location: "Abstract", check: "Lorentzian"}
       - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
+      - {ref: ding-rovelli-2010, location: "eq. (24)", check: "γ(j + 1)"}
   SF8:
     class: sourced
     refs:

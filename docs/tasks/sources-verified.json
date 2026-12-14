@@ -29,6 +29,21 @@
   "citations": 162,
   "citations_via": "Semantic Scholar"
  },
+ "abmp-2010": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Asymptotics of LQG fusion coefficients",
+  "locations": {
+   "eq. (7)": {
+    "verified": true,
+    "snippet": "(7) where qiiL iR is given by the following 9j-symbol + j2 j1 − (1+γ)j2 |1−γ|j1 −  |1−γ| |1−γ|  2 2  2 j1  iL 2 j2  qiiL iR (j1 , j2 ) = |1−γ|j2 2 (1+γ)j1 2 = 1+γ 2 j1 iR 1+γ 2 j2 . (8)   j1 i j2   i + + iL iR",
+    "why": null
+   }
+  },
+  "citations": 17,
+  "citations_via": "Semantic Scholar"
+ },
  "adamo-2018": {
   "checked": "2026-11-19",
   "exists": true,
@@ -93,6 +108,21 @@
    "eq. (3.40)": {
     "verified": true,
     "snippet": "(3.40) X Z h=0 φ(x) = hλ dλi ∧ f |X , (3.41) X ∂ ∂ Z h>0 φ̃α̇1 ···α̇2h (x) = hλ dλi ∧ α̇ · · · α̇ f . (3.42) X ∂µ 1 ∂µ 2h X You can readily check that the h ≥ 0 integral formulae obey the z.r.m. equations by using holomo",
+    "why": null
+   },
+   "eq. (3.26), text below it, p. 27": {
+    "verified": true,
+    "snippet": "(3.26) X∼ =CP1 where hλ dλi is the natural holomorphic measure on CP1 of projective weight +2 and the (· · · ) stands for some other ingredients which are yet to be determined. The form of these extra ingredients is tigh",
+    "why": null
+   },
+   "eq. (3.39), p. 30": {
+    "verified": true,
+    "snippet": "(3.39) for h any integer or half-integer. Given a cohomology class on twistor space, the corre- sponding z.r.m. field on space-time can be constructed by means of an integral formula. The negative helicity case we have a",
+    "why": null
+   },
+   "eq. (3.41), p. 30": {
+    "verified": true,
+    "snippet": "(3.41) X ∂ ∂ Z h>0 φ̃α̇1 ···α̇2h (x) = hλ dλi ∧ α̇ · · · α̇ f . (3.42) X ∂µ 1 ∂µ 2h X You can readily check that the h ≥ 0 integral formulae obey the z.r.m. equations by using holomorphicity and the incidence relations.",
     "why": null
    }
   },
@@ -364,6 +394,11 @@
     "verified": true,
     "snippet": "(2.7) Z 1 2 x − iy ct − z Z3 where xµ = (ct, x, y, z) are coordinates of a point in Minkowski space. If two points in Minkowski space are incident with the same twistor, then they are connected by a null line. Let Σ(Z, Z",
     "why": null
+   },
+   "Section 2.3, pp. 8-9": {
+    "verified": true,
+    "snippet": "2.3 Cohomology The twistor interpretation of Penrose’s contour integral formula (1.1) is as follows. Cover the twistor space T = C4 −C2 by two open sets: U0 defined by Z 2 6= 0 and U1 defined by Z 3 6= 0. Consider a",
+    "why": null
    }
   },
   "citations": 108,
@@ -444,6 +479,26 @@
   "citations": 212,
   "citations_via": "Semantic Scholar"
  },
+ "banica-2022": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Principles of operator algebras",
+  "locations": {
+   "Theorem 4.24": {
+    "verified": true,
+    "snippet": "Theorem 4.24. The space of trace class operators, which appears as an intermediate space between the finite rank operators and the compact operators, F (H) ⊂ B1 (H) ⊂ K(H) is a two-sided ∗-ideal of K(H). The following is",
+    "why": null
+   },
+   "Theorem 4.26": {
+    "verified": true,
+    "snippet": "Theorem 4.26. The space B2 (H) of Hilbert-Schmidt operators, which appears as an intermediate space between the trace class operators and the compact operators, F (H) ⊂ B1 (H) ⊂ B2 (H) ⊂ K(H) is a two-sided ∗-ideal of K(",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
  "bao-2015": {
   "checked": "2026-11-08",
   "exists": true,
@@ -487,6 +542,26 @@
    }
   },
   "citations": 1436,
+  "citations_via": "Semantic Scholar"
+ },
+ "barnich-troessaert-2016": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Finite BMS transformations",
+  "locations": {
+   "eqs. (6.72), (6.75), (6.77), (6.81)-(6.83), §6.4, pp. 32-33": {
+    "verified": true,
+    "snippet": "(6.72) E c pu2 , ζ 2, ζ q “ E s pu2 , ζ 2 , ζ q ` Epu1 , ζ 1, ζ q. F INITE BMS TRANSFORMATIONS 33 Alternatively, one can define 1 1 Upu, ζ, ζq “ pP P q´ 2 u r, αpu, ζ, ζq “ pP P q´ 2 β, (6.73) and parametrize the extende",
+    "why": null
+   },
+   "eqs. (6.78), (6.81)-(6.82), §6.4, p. 33": {
+    "verified": true,
+    "snippet": "(6.78) P F pζ 1 , ζ q Bζ In this case, a pure supertranslation is characterized by ζ 1 “ ζ, eE “ 1, u1 pu, ζ, ζq “ u ` α, e´ER ðu1 “ ðα, (6.79) while a pure superrotation is characterized by P F pζ, ζq Bζ 1 ζ 1 “ ζ 1 pζq",
+    "why": null
+   }
+  },
+  "citations": 94,
   "citations_via": "Semantic Scholar"
  },
  "barrett-2007": {
@@ -1158,8 +1233,23 @@
   "citations": 367,
   "citations_via": "Semantic Scholar"
  },
+ "bonzom-livine-speziale-2009": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Recurrence relations for spin foam vertices",
+  "locations": {
+   "eq. (14), Section II.B": {
+    "verified": true,
+    "snippet": "(14) k a b f d c d a g c b j f k h l \u001a \u001b j h g where S is the sum of the nine fixed spins. Geometrically, the 6j-symbol can be seen as a tetrahedron whose k a b edges are labelled by the representations, with lengths lj",
+    "why": null
+   }
+  },
+  "citations": 60,
+  "citations_via": "OpenAlex"
+ },
  "borinsky-2018": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Graphs in perturbation theory: Algebraic structure and asymptotics",
@@ -1168,10 +1258,30 @@
     "verified": true,
     "snippet": "this thesis provides an extension of the work of dirk kreimer and alain connes on the hopf algebra structure of feynman graphs and renormalization to general graphs additionally an algebraic structure",
     "why": null
+   },
+   "Proposition 3.1.1": {
+    "verified": true,
+    "snippet": "Proposition 3.1.1. If S(x) = − 2a + ∞ λd d d=3 d! x with a > 0, then Q √ √ X |EΓ |−|VΓ | a|EΓ | v∈VΓ λd(v) F[S(x)](~) = aφS (X) = a ~ . | Aut Γ| Γ∈G |HΓlegs |=0 This identity can also be used as deﬁnition of F. It is wel",
+    "why": null
+   },
+   "Section 7.1": {
+    "verified": true,
+    "snippet": "7.1 Partition function in ϕ3 -theory. . . . . . . . . . . . . . . . . . . . . . . . . 127 7.2 Free energy in ϕ3 -theory. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129 7.3 Eﬀective action in ϕ3 -theory.",
+    "why": null
+   },
+   "Theorem 2.4.1": {
+    "verified": true,
+    "snippet": "Theorem 2.4.1. The following algebraic identity holds in G: c X = eX Xc = log(X). (2.4.7) Proof. For the sum over all graphs with n connected components, we have X X n Y Γ 1 γi = , | Aut Γ| n! | Aut γi | Γ∈G γ1 ,...,γn ∈",
+    "why": null
+   },
+   "eq. (3.1.8)": {
+    "verified": true,
+    "snippet": "(3.1.8) 96 64 8 16 8 12 8 1 1 1 1 1 1 \u0011 + + + + + + + ··· 128 48 16\u0012\u0012 12\u0013 16 \u001348 √ \u0010 1 1 1 = a 1+ + λ23 a3 + λ4 a2 ~ 8 12 8 \u0012 \u0013 \u0011 385 4 6 35 2 5 35 2 4 7 4 1 3 + λ3 a + λ3 λ4 a + λ4 a + λ3 λ5 a + λ6 a ~2 + · · · . 1152 6",
+    "why": null
    }
   },
-  "citations": 1,
-  "citations_via": "Semantic Scholar"
+  "citations": 11,
+  "citations_via": "OpenAlex"
  },
  "bouchard-2007": {
   "checked": "2026-11-08",
@@ -1187,6 +1297,26 @@
   },
   "citations": 106,
   "citations_via": "Semantic Scholar"
+ },
+ "bouchitte-2006": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Convex Analysis and Duality",
+  "locations": {
+   "Lemma 1.9": {
+    "verified": true,
+    "snippet": "Lemma 1.9. (i) f ∗ is convex, lsc with respect to the weak star topology of X ∗ . (ii) f ∗ (0) = − inf f and f ≥ g ⇒ f ∗ ≤ g ∗ . (iii) (inf fi )∗ = sup fi∗ , for every family {fi }. i i ∗∗ (iv) f (x) = sup {g(x) : g affi",
+    "why": null
+   },
+   "Theorem 2.1": {
+    "verified": true,
+    "snippet": "Theorem 2.1. Let f : X → R ∪ {+∞} be convex and proper. Then (i) f is lsc at x0 if and only if f ∗ is proper and f ∗∗ (x0 ) = f (x0 ). In particular, the lower semicontinuity of f on all X is equivalent to the identity f",
+    "why": null
+   }
+  },
+  "citations": 4,
+  "citations_via": "OpenAlex"
  },
  "boulatov-1992": {
   "checked": "2026-11-08",
@@ -1414,9 +1544,9 @@
   "citations_via": "Semantic Scholar"
  },
  "carroll-1997": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Lecture Notes on General Relativity",
   "locations": {
    "Chapter 3": {
@@ -1623,9 +1753,29 @@
     "verified": true,
     "snippet": "(8.59) Λ 3 8 COSMOLOGY 228 These solutions are a little misleading. In fact the three solutions for Λ > 0 — (8.57), (8.58), and (8.59) — all represent the same spacetime, just in different coordinates. This spacetime, kn",
     "why": null
+   },
+   "eq. (7.155)": {
+    "verified": true,
+    "snippet": "(7.155) 2GM(GM + G2 M 2 − a2 ) The quantity κ is known as the surface gravity of the black hole. It was equations like (7.154) that first started people thinking about the relationship between black holes and thermodynam",
+    "why": null
+   },
+   "eq. (3.105)": {
+    "verified": true,
+    "snippet": "(3.105) a2 Therefore the Ricci scalar, which for a two-dimensional manifold completely characterizes the curvature, is a constant over this two-sphere. This is a reflection of the fact that the manifold is “maximally sym",
+    "why": null
+   },
+   "eq. (3.64)": {
+    "verified": true,
+    "snippet": "(3.64) (Of course, if (3.63) is taken as a definition of the Riemann tensor, there is a convention that needs to be chosen for the ordering of the indices. There is no agreement at all on what this convention should be,",
+    "why": null
+   },
+   "§3": {
+    "verified": true,
+    "snippet": "3 CURVATURE 77 and thinking of the Riemann tensor as a map from three vector fields to a fourth one, we have R(X,",
+    "why": null
    }
   },
-  "citations": 433,
+  "citations": 439,
   "citations_via": "Semantic Scholar"
  },
  "carrozza-oriti-rivasseau-2014": {
@@ -1733,6 +1883,31 @@
     "verified": true,
     "snippet": "5 TL translation of CY (W ) and Roberts’ Chainmail Method 5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invarian",
     "why": null
+   },
+   "Figure 19, p. 12": {
+    "verified": true,
+    "snippet": "Figure 19, in which θ(a, b, c) is the TL evaluation of a theta-net and we indicate the theory by a label on the vertex. Note that the KR vertex now has a distinguished direction (since the label on the downward leg is di",
+    "why": null
+   },
+   "§5.1, p. 34": {
+    "verified": true,
+    "snippet": "5.1 Translation The purpose of this section is to give a sketch of Justin Roberts’ beautiful method of understanding the Crane-Yetter 4-manifold invariant in the case of Uq (sl2 ). In order to accomplish this connect",
+    "why": null
+   },
+   "Definition 3.3, p. 22": {
+    "verified": true,
+    "snippet": "Definition 3.3 A d-blob is a d-cell equipped with an ordered triangulation of its boundary. Although the initial verification of the invariance of the Crane-Yetter state-sum [CY] was carried out using Pachner’s moves, th",
+    "why": null
+   },
+   "Lemma 3.5, p. 23": {
+    "verified": true,
+    "snippet": "Lemma 3.5 “The Blob Lemma” If M is a 4-manifold equipped with an ordered triangulation T, and D is a 4-blob formed by the union of 4-simplices in T, then the state-sum X Y Y Y N n0 −n1 dim(λ(σ)) dim(λ(τ ))−1 kλ, ξk λ∈ΛCS",
+    "why": null
+   },
+   "Theorem 3.2, p. 20": {
+    "verified": true,
+    "snippet": "Theorem 3.2 The state-sum X CYC (M ) = ≪λ≫ λ∈ΛCSB (T) is independent of the choice of ordered triangulation T, of representative simple objects S and of bases B. Thus for any semisimple tortile category C, CYC (−) is an",
+    "why": null
    }
   },
   "citations": 172,
@@ -1784,22 +1959,32 @@
   "citations_via": "OpenAlex"
  },
  "connes-kreimer-1998": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Hopf Algebras, Renormalization and Noncommutative Geometry",
   "locations": {
+   "Lemma 1, Section 3": {
+    "verified": true,
+    "snippet": "Lemma 1. The coproduct ∆ is coassociative. Proof. It is enough to check the equality (1 ⊗ ∆) ∆ δT = (∆ ⊗ 1) ∆ δT ∀ T ∈ Σn , (72) 31 one can do it directly by introducing the notion of a double cut of T , but we shall use",
+    "why": null
+   },
    "eqs. (47)–(51)": {
     "verified": true,
     "snippet": "(47) i=1 Note that precisely one of these trees tji will contain the root of t. Let us denote this distinguished tree by RC (t). The monomial which is delivered by the n − 1 other factors is denoted by P C (t). The defin",
     "why": null
+   },
+   "eqs. (52)–(55)": {
+    "verified": true,
+    "snippet": "(52) X C C S(t) = −t − S[P (t)]R (t), (53) adm. cuts C of t 19 and one immediately checks that X m[(S ⊗ id)∆(t)] = t + S(t) + S[P C (t)]RC (t) (54) adm. cuts C of t = 0 = ǫ(t) . (55) To show that m[(id ⊗ S)∆(t)] = 0 one",
+    "why": null
    }
   },
-  "citations": 917,
+  "citations": 918,
   "citations_via": "Semantic Scholar"
  },
  "connes-kreimer-2000": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem",
@@ -1808,9 +1993,14 @@
     "verified": true,
     "snippet": "this paper gives a complete selfcontained proof of our result announced in hep th 9909126 showing that renormalization in quantum field theory is a special instance of a general mathematical procedure",
     "why": null
+   },
+   "§2, p. 9": {
+    "verified": true,
+    "snippet": "2 Our results extend in a straightforward manner to any theory renormalizable by local counterterms. 3 In the case of a massless theory, there will be only two kinds, as the two-line vertex corresponding",
+    "why": null
    }
   },
-  "citations": 949,
+  "citations": 957,
   "citations_via": "Semantic Scholar"
  },
  "conrady-freidel-2009": {
@@ -1853,6 +2043,71 @@
   "citations": 5156,
   "citations_via": "Semantic Scholar"
  },
+ "coquereaux-2007": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Racah - Wigner quantum 6j Symbols, Ocneanu Cells for AN diagrams, and quantum groupoids",
+  "locations": {
+   "§2.6.1, pp. 15-16": {
+    "verified": true,
+    "snippet": "2.6.1 Orthogonality For quantum 6J symbols. We start from an admissible tetrahedron, represented for instance by the 6J symbol [ad cb xn ]. For every choice of a quadrilateral (three possibilities),",
+    "why": null
+   },
+   "§2.1, pp. 5-8": {
+    "verified": true,
+    "snippet": "2.1 Triangular theta functions and tetrahedral normalizing factors 2.1.1 Quantum numbers and factorials The quantum numbers and quantum factorial are defined by q n − q −n",
+    "why": null
+   },
+   "§2.1.4, p. 7": {
+    "verified": true,
+    "snippet": "2.1.4 The tetrahedral normalizing factor Given a tetrahedra (four triangles), there is a quantity called the “tetrahedral normalizing factor” N T [{a, b, n}, {d, c, x}]; it is equal to the square root of the product",
+    "why": null
+   },
+   "§2.2, pp. 8-9": {
+    "verified": true,
+    "snippet": "2.2 Tetrahedral function and quantum 6J symbols 2.2.1 The tetrahedral function T ET There is a function which, in theory of spin networks is given by the value of a tetrahedral net. We ca",
+    "why": null
+   },
+   "§2.2.1, p. 8": {
+    "verified": true,
+    "snippet": "2.2.1 The tetrahedral function T ET There is a function which, in theory of spin networks is given by the value of a tetrahedral net. We call it T ET and take the following formula (adapted from [23",
+    "why": null
+   },
+   "§2.2.2, p. 9": {
+    "verified": true,
+    "snippet": "2.2.2 The quantum 6J symbols They are defined as the quotient of the function T ET by the tetrahedral normalizing factor N T . \u0014 \u0015",
+    "why": null
+   },
+   "§2.3.1, p. 11": {
+    "verified": true,
+    "snippet": "2.3.1 Quantum standard Racah function associated with a quadrilateral : definition Given an admissible tetrahedron described by some 6J symbol, for instance [ad cb xn ] we choose a (skew) quadrila",
+    "why": null
+   },
+   "§2.6.1, p. 16": {
+    "verified": true,
+    "snippet": "2.6.1 Orthogonality For quantum 6J symbols. We start from an admissible tetrahedron, represented for instance by the 6J symbol [ad cb xn ]. For every choice of a quadrilateral (three possibilities),",
+    "why": null
+   }
+  },
+  "citations": 8,
+  "citations_via": "Semantic Scholar"
+ },
+ "crane-yetter-1993": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A categorical construction of 4D TQFTs",
+  "locations": {
+   "§3, p. 5": {
+    "verified": true,
+    "snippet": "3. Proof of Topological Invariance In the special case of quantum SU(2), there are (projectively) unique inter- twiners, and the various symbols admit explicit expressions in closed form [12].",
+    "why": null
+   }
+  },
+  "citations": 61,
+  "citations_via": "Semantic Scholar"
+ },
  "crispino-higuchi-matsas-2008": {
   "checked": "2026-11-08",
   "exists": true,
@@ -1867,6 +2122,31 @@
   },
   "citations": 844,
   "citations_via": "Semantic Scholar"
+ },
+ "cunningham-zach-friedl-2026": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean",
+  "locations": {
+   "Proposition 2.10": {
+    "verified": true,
+    "snippet": "Proposition 2.10 (link of face complement). If t ⊆ s, then Lk(K, s) = Lk(Lk(K, t), s \\ t). 10 Figure 2: Examples of subcomplexes of K formed by operations on the face s. From left to right: (a) the link Lk(K, s), (b) the",
+    "why": null
+   },
+   "Proposition 2.29": {
+    "verified": true,
+    "snippet": "Proposition 2.29 (simplicialJoin link). Lk(K ⋆ L, s ⊔s t) = Lk(K, s) ⋆ Lk(L, t). Proposition 2.30 (simplicialJoin starComplement left). (K \\ St(K, s)) ⋆ L = (K ⋆ L) \\ St(K ⋆ L, s ⊔s ∅). 3 Stellar Subdivisions Stellar sub",
+    "why": null
+   },
+   "Proposition 3.1": {
+    "verified": true,
+    "snippet": "Proposition 3.1 (stellarWeld faces). K = {t ∣ t ∈ σs K, x ∉ t} ∪ {s ∪ (t \\ {x}) ∣ t ∈ σs K, x ∈ t} = ((σs K) \\ St(σs K, {x})) ∪ {s ∪ (t \\ {x}) ∣ t ∈ σs K, x ∈ t}. As far as the authors are aware, there is no standard ref",
+    "why": null
+   }
+  },
+  "citations": 1,
+  "citations_via": "OpenAlex"
  },
  "curiel-2014": {
   "checked": "2026-11-18",
@@ -2003,6 +2283,16 @@
     "verified": true,
     "snippet": "Theorem 4 (The Stone–von Neumann theorem). Suppose that (Y, ω) is a finite dimensional symplectic space and (18) a regular representation of the CCR. Suppose that we fix an identification of Y with X # ⊕ X . Then, there",
     "why": null
+   },
+   "Theorem 21, p. 25": {
+    "verified": true,
+    "snippet": "Theorem 21. The map Y ∋ y 7→ W (y) := eiφ(y) ∈ U (Γs (Z)) (40) is a regular irreducible representation of the CCR. (40) is called the Fock representation of the CCR. One often identifies the spaces Y and Z through 1 Z ∋",
+    "why": null
+   },
+   "Theorem 24 1), p. 27, with Theorem 23 2)": {
+    "verified": true,
+    "snippet": "Theorem 24 (Shale Theorem). 1) Let r ∈ Sp(Y). Then the following conditions are equivalent: a) There exists U ∈ U (Γs (Z)) such that U W (y)U ∗ = W (ry), y ∈ Y. (45) b) r ∈ Sp2 (Y). 2) If the above conditions are satisfi",
+    "why": null
    }
   },
   "citations": 73,
@@ -2036,6 +2326,21 @@
    }
   },
   "citations": 1102,
+  "citations_via": "Semantic Scholar"
+ },
+ "ding-rovelli-2010": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Physical boundary Hilbert space and volume operator in the Lorentzian new spin-foam theory",
+  "locations": {
+   "eq. (24)": {
+    "verified": true,
+    "snippet": "(24) for the representations and f(jl ) : InvSU (2) (⊗4a=1 Hja ) −→ InvSL(2,C) (⊗4a=1 H(ja ,γ(ja +1)) ), Z \u0010Y 4 \u0011 ′ ′ im1 m2 m3 m4 7−→ dg D(ja ,γ(ja +1)) (g)(ja ,ma ) (ja ,ma ) im1 m2 m3 m4 , (25) a=1 SL(2,C) ′ ′ for int",
+    "why": null
+   }
+  },
+  "citations": 55,
   "citations_via": "Semantic Scholar"
  },
  "disertori-gurau-magnen-rivasseau-2007": {
@@ -2087,6 +2392,26 @@
   },
   "citations": 80,
   "citations_via": "OpenAlex"
+ },
+ "dixon-1996": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Calculating Scattering Amplitudes Efficiently",
+  "locations": {
+   "eq. (29), p. 14": {
+    "verified": true,
+    "snippet": "(29) hq̃ ki hq ki Exercise: Show that the completeness relation for these polarization vectors is that of an light-like axial gauge, X kµ qν + kν qµ ελµ (k, q) (ελν (k, q))∗ = −ηµν + . (30) k·q λ=± A separate reference m",
+    "why": null
+   },
+   "eq. (38), Section 3.1, p. 17": {
+    "verified": true,
+    "snippet": "(38) Exercise: Use an analogous argument to show that the following q̄qgg . . . g helicity amplitudes also vanish: − + + + + Atree n (1q̄ , 2q , 3 , 4 , . . . , n ) = 0. (39) 14 We’ll see later that an “effective” supers",
+    "why": null
+   }
+  },
+  "citations": 634,
+  "citations_via": "Semantic Scholar"
  },
  "dkrv-2016": {
   "checked": "2026-11-08",
@@ -2287,6 +2612,21 @@
   "citations": 228,
   "citations_via": "OpenAlex"
  },
+ "ebrahimi-fard-guo-kreimer-2004": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Spitzer's Identity and the Algebraic Birkhoff Decomposition in pQFT",
+  "locations": {
+   "eqs. (25)–(26)": {
+    "verified": true,
+    "snippet": "(25)   φ± (1) := 1 such that φ = φ−1 − ⋆ φ+ . (26) Spitzer’s identity and the algebraic Birkhoff decomposition in pQFT, July 11, 2004, 13 P Here we used Sweedler’s notation, ∆(Γ) := Γ ⊗ 1 + 1 ⊗ Γ + ′(Γ) Γ′ ⊗ Γ′′ for Γ",
+    "why": null
+   }
+  },
+  "citations": 154,
+  "citations_via": "Semantic Scholar"
+ },
  "edmonds-1957": {
   "checked": "2026-11-08",
   "exists": true,
@@ -2411,6 +2751,21 @@
     "verified": true,
     "snippet": "(3.8) No other spinors are shifted. We call this a [i, ji-shift. Note that [îk] and hĵki are linear in z for k 6= i, j while hîĵi = hiji, [îĵ] = [ij], hîki = hiki, and [ĵk] = [jk] remain unshifted. I Exercise 3.1",
     "why": null
+   },
+   "eq. (2.108), p. 32": {
+    "verified": true,
+    "snippet": "(2.108) At loop-level, these amplitudes are actually non-vanishing in pure Yang-Mills theory (and can have a quite interesting structure). Can you see how the argument above is changed at 1-loop level? Let’s move on and",
+    "why": null
+   },
+   "eq. (2.50), text below it, p. 17": {
+    "verified": true,
+    "snippet": "(2.50) [qp] hqpi The arbitrariness in the choice of reference spinor reflects gauge invariance, namely that one is free to shift the polarization vector with any constant times the momentum vector: \u000fµ± (p) → \u000fµ± (p) + C",
+    "why": null
+   },
+   "eq. (2.76), p. 23": {
+    "verified": true,
+    "snippet": "(2.76) [q1 1][q2 2]hq3 3i [q1 1][q2 2] So we got rid of q3 . To eliminate q1 and q2 , use momentum conservation [q1 3]h23i = −[q1 1]h21i and [q2 3]h13i = −[q1 1]h12i. The result is remarkably simple: h12i3 A3 [1− 2− 3+ ]",
+    "why": null
    }
   },
   "citations": 743,
@@ -2470,6 +2825,21 @@
   },
   "citations": 625,
   "citations_via": "Semantic Scholar"
+ },
+ "etingof-2011": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Introduction to representation theory",
+  "locations": {
+   "Theorem 2.26": {
+    "verified": true,
+    "snippet": "Theorem 2.26. (i) Let V be an irreducible finite dimensional representation of A and W an irreducible finite dimensional representation of B. Then V ⊗ W is an irreducible representation of A ⊗ B. (ii) Any irreducible fin",
+    "why": null
+   }
+  },
+  "citations": 60,
+  "citations_via": "OpenAlex"
  },
  "even-zohar-lakrec-tessler-2025": {
   "checked": "2026-11-08",
@@ -2721,14 +3091,19 @@
   "citations_via": "OpenAlex"
  },
  "ginsparg-1988": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Applied Conformal Field Theory",
   "locations": {
+   "Section 7.6": {
+    "verified": true,
+    "snippet": "7.6. Recreational mathematics and ϑ-function identities 1",
+    "why": null
+   },
    "eq. (3.8a)": {
     "verified": true,
-    "snippet": "(3.8a) this freedom is exhausted by the we employ a procedure for making contact between local operator products and requirement that the subalgebra L−1 , L0 , L1 satisfy commutators of operator modes that will repeatedl",
+    "snippet": "(3.8a), and the relations (3.13a) and (3.12): From (3.11) we have also that h0|L†m = 0, m ≥ −1. L0,±1 |0i = 0 is the c \u0002 \u0003 = h0| L2 , L−2 |0i = h0|L2 L†2 |0i ≥ 0 , statement that the vacuum is SL(2, R) invariant, and we",
     "why": null
    },
    "eq. (4.4a)": {
@@ -2746,6 +3121,11 @@
     "snippet": "(7.33) • • • • • • • Similarly, from (7.29) we find that under τ → −1/τ , • • • • • • • • • • • • • • • • • • • • ϑ2 → (−iτ )1/2 ϑ4 ϑ4 → (−iτ )1/2 ϑ2 ϑ3 → (−iτ )1/2 ϑ3 . (7.34) Fig. 11. First three triagonal, square, and",
     "why": null
    },
+   "eq. (7.34)": {
+    "verified": true,
+    "snippet": "(7.34) Fig. 11. First three triagonal, square, and pentagonal numbers. We see that (7.12b) follows from (7.33) and (7.34). For completeness, we tabu- late here as well the transformation properties under τ → τ + 1, (One",
+    "why": null
+   },
    "eq. (8.7)": {
     "verified": true,
     "snippet": "(8.7) Since under the modular transformation τ → −1/τ , we have τ2 → τ2 /|τ |2 , we ηη n,m=−∞ verify modular invariance of (8.5) from the modular transformation property (7.33) of η. Techniques identical to those used to",
@@ -2755,9 +3135,19 @@
     "verified": true,
     "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
     "why": null
+   },
+   "eq. (9.48), p. 157": {
+    "verified": true,
+    "snippet": "(9.48) and similarly for M kH , implies that tr χ†G/H χG/H is modular invariant. More with (M kG )a b a unitary matrix (see e.g. [97][83]). But from (9.47) we also have generally given any two modular invariants for G an",
+    "why": null
+   },
+   "eq. (9.50a), p. 158": {
+    "verified": true,
+    "snippet": "(9.50a) k+2 k+2 It follows from (9.41) and (9.52) that modular invariants for SU (2) at levels with j, j ′ = 0, . . . , k2 (and we use the notation S ≡ M (γ : τ → −1/τ )). In 1, k, and k +1 can be used to construct modul",
+    "why": null
    }
   },
-  "citations": 872,
+  "citations": 873,
   "citations_via": "Semantic Scholar"
  },
  "givental-1996": {
@@ -2800,7 +3190,7 @@
   "citations_via": "OpenAlex"
  },
  "gourgoulhon-2007": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "3+1 Formalism and Bases of Numerical Relativity",
@@ -2815,6 +3205,16 @@
     "snippet": "(2.101) This is the Codazzi relation, also called Codazzi-Mainardi relation in the mathematical litterature [52]. Remark : Thanks to the symmetries of the Riemann tensor (cf. Sec. 2.2.3), changing the index contracted wi",
     "why": null
    },
+   "eq. (2.30)": {
+    "verified": true,
+    "snippet": "(2.30) with the sign + for a timelike hypersurface and the sign − for a spacelike one. The vector n is by construction a unit vector: n · n = −1 if Σ is spacelike, (2.31) n·n=1 if Σ is timelike. (2.32) n is one of the tw",
+    "why": null
+   },
+   "eq. (2.31)": {
+    "verified": true,
+    "snippet": "(2.31) n·n=1 if Σ is timelike. (2.32) n is one of the two unit vectors normal to Σ, the other one being n′ = −n. In the case where ~ · ∇t Σ is a null hypersurface, such a construction is not possible since ∇t ~ = 0. Ther",
+    "why": null
+   },
    "eq. (2.92)": {
     "verified": true,
     "snippet": "(2.92) This is the Gauss relation. If we contract the Gauss relation on the indices γ and α and use γ µα γ αρ = γ µρ = δµρ + nµnρ , we obtain an expression that lets appear the Ricci tensors 4R and R associated with g an",
@@ -2824,10 +3224,35 @@
     "verified": true,
     "snippet": "(B.8) A vector field which obeys Eq. (B.8) is called a conformal Killing vector. It is the generator of some conformal isometry of (Σ, γ̃). A conformal isometry is a diffeomorphism Φ : Σ → Σ for which there exists some s",
     "why": null
+   },
+   "§2.3.2": {
+    "verified": true,
+    "snippet": "2.3.2 Normal vector Given a scalar field t on M such that the hypersurface Σ is defined as a level surface of t [cf. Eq. (2.21)], the gradient 1-form dt is normal to Σ, in the sense that for every vector v tangent",
+    "why": null
    }
   },
-  "citations": 404,
+  "citations": 408,
   "citations_via": "Semantic Scholar"
+ },
+ "gracia-hoang-mateu-2023": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Mathematical Aspects of the Asymptotic Expansion in Contour Improved Perturbation Theory for Hadronic Tau Decays",
+  "locations": {
+   "Corollary A.11.1": {
+    "verified": true,
+    "snippet": "Corollary A.11.1. The coefficients of the previously defined asymptotic expansion of f (x) as x → x0 with respect to the asymptotic sequence P{ϕn (x)} can be determined through the n−1 following recurrence formula: cn =",
+    "why": null
+   },
+   "Definition A.11": {
+    "verified": true,
+    "snippet": "Definition A.11, it is mandatory that the Hn,ℓ functions form an asymptotic sequence {Hn,ℓ (a)} = {H1,ℓ (a), H2,ℓ (a), . . .} as a → 0 for any complex domain R containing the origin as a limit point. This means that they",
+    "why": null
+   }
+  },
+  "citations": 13,
+  "citations_via": "OpenAlex"
  },
  "grosse-wulkenhaar-2005": {
   "checked": "2026-11-08",
@@ -3278,7 +3703,7 @@
   "citations_via": "Semantic Scholar"
  },
  "hohenberg-krekhov-2015": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv abs page",
   "fetched_title": "An introduction to the Ginzburg-Landau theory of phase transitions and nonequilibrium patterns",
@@ -3287,9 +3712,14 @@
     "verified": true,
     "snippet": "(5.50) E. The ǫ-expansion dl with explicit expressions for ca and cb in terms of ǫ and n. Another major achievement (Wilson and Fisher) is the Let us now see if there is a self-consistent way of carrying ǫ-expansion, whi",
     "why": null
+   },
+   "eq. (5.56)": {
+    "verified": true,
+    "snippet": "(5.56) 22 which means that the Gaussian fixed point has λ2 = 2 = order parameter to a conserved density ν −1 and λ3 = ǫ < 0; it is stable on the critical surface ∂Φ ∂Φ (a = 0). For the Wilson-Fisher fixed point Eq. (5.53",
+    "why": null
    }
   },
-  "citations": 336,
+  "citations": 337,
   "citations_via": "OpenAlex"
  },
  "hollands-wald-2015": {
@@ -3447,6 +3877,26 @@
   "citations": 82,
   "citations_via": "Semantic Scholar"
  },
+ "jackson-kempf-morales-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A robust generalization of the Legendre transform for QFT",
+  "locations": {
+   "Proposition 5": {
+    "verified": true,
+    "snippet": "Proposition 5. Let T (y) be the Legendre transform of F (x). Then (i) ∂T (y)/∂y = x(y). (ii) T (y) also has a Legendre transform. (iii) The Legendre transform L : F (x) 7→ T (y) is a quasi-involution, i.e. (L2 F )(−x) =",
+    "why": null
+   },
+   "Theorem 1": {
+    "verified": true,
+    "snippet": "Theorem 1. Given a formal power series F [Ψ] as above and the corresponding series of trees T [K], we relate the two indeterminates K and Ψ by defining K to be the formal power series K[Ψ]a := − ∂F [Ψ]/∂Ψa . Then, the fo",
+    "why": null
+   }
+  },
+  "citations": 36,
+  "citations_via": "Semantic Scholar"
+ },
  "jaksic-ogata-pautrat-pillet-2012": {
   "checked": "2026-11-24",
   "exists": true,
@@ -3462,20 +3912,45 @@
     "verified": true,
     "snippet": "2.12.1 Modular group and modular operator In Section 2.9 we have shown that, given a dynamics τ t generated by the Hamiltonian H, e−βH /tr(e−βH ) is the unique β-KMS state. Modular theory starts with the reverse poi",
     "why": null
+   },
+   "§2.12.1, p. 62, the dynamics generated by −β⁻¹ log ρ, existence part": {
+    "verified": true,
+    "snippet": "2.12.1 Modular group and modular operator In Section 2.9 we have shown that, given a dynamics τ t generated by the Hamiltonian H, e−βH /tr(e−βH ) is the unique β-KMS state. Modular theory starts with the reverse poi",
+    "why": null
+   },
+   "§2.12.1, p. 63, eq. (2.34) and the polar-decomposition sentence after it": {
+    "verified": true,
+    "snippet": "2.12.1 Modular group and modular operator . . . . . . . . . . . . . . . . . . . . . . . . 62 2.12.2 Connes cocycle and relative modular operator . . . . . . . . . . . . . . . . . . . . 63",
+    "why": null
+   },
+   "§2.12.1, p. 63, the formulas for ∆ρ ξ and ∆ρ^z ξ, eq. (2.34)": {
+    "verified": true,
+    "snippet": "2.12.1 Modular group and modular operator . . . . . . . . . . . . . . . . . . . . . . . . 62 2.12.2 Connes cocycle and relative modular operator . . . . . . . . . . . . . . . . . . . . 63",
+    "why": null
    }
   },
   "citations": 121,
   "citations_via": "Semantic Scholar"
  },
  "janson-2011": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation",
   "locations": {
    "Abstract": {
     "verified": true,
     "snippet": "we give a unified treatment of the limit as the size tends to infinity of simply generated random trees including both the well known result in the standard case of critical galton watson trees and si",
+    "why": null
+   },
+   "Section 2": {
+    "verified": true,
+    "snippet": "2. Simply generated trees 4 2.1. Ordered rooted trees",
+    "why": null
+   },
+   "Theorem 14.5": {
+    "verified": true,
+    "snippet": "Theorem 14.5. 1 Zn = Z(n − 1, n). n Proof. By Corollary 14.4, the mapping (T, j) 7→ Λ(T )(j) , where (j) denotes a cyclic shift as in Lemma 14.3, is a bijection of Tn ×{1, . . . , n} → Bn−1,n . Con- sequently, by (10.4),",
     "why": null
    },
    "Theorem 14.5, p. 63": {
@@ -3646,7 +4121,7 @@
   "citations_via": "OpenAlex"
  },
  "klazar-2026": {
-  "checked": "2026-11-16",
+  "checked": "2026-12-10",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem",
@@ -3655,10 +4130,15 @@
     "verified": true,
     "snippet": "2 Thomassen’s proof of the WJT 10 3 Filippov’s proof of the WJT",
     "why": null
+   },
+   "Theorem 1.1": {
+    "verified": true,
+    "snippet": "Theorem 1.1 (Jordan, 1887) For any circuit f : I → R2 , the complement R2 \\ f [I] = A ∪ B is a disjoint union of two nonempty open connected sets A and B such that A is bounded, B is unbounded, and ∂A = ∂B = f [I]. We ex",
+    "why": null
    }
   },
   "citations": 0,
-  "citations_via": "OpenAlex"
+  "citations_via": "Semantic Scholar"
  },
  "knapp-1986": {
   "checked": "2026-11-08",
@@ -3716,19 +4196,39 @@
   "citations_via": "OpenAlex"
  },
  "kontou-sanders-2020": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Energy conditions in general relativity and quantum field theory",
   "locations": {
+   "eq. (106)": {
+    "verified": true,
+    "snippet": "(106) dτ 3 so θ−1 ≥ (θ−1 |Σ + τ/3) where θ|Σ is the initial expansion on Σ. For negative initial expansion, θ diverges after finite time no larger than 3/|θ|Σ |. Now we need the well-known property of timelike geodesics",
+    "why": null
+   },
+   "eq. (35)": {
+    "verified": true,
+    "snippet": "(35) 2 When V ≥ 0 the DEC holds, but the SEC can be violated when V . 0. When V ≤ 0, on the other hand, the SEC holds, but the WEC can be violated when V . 0. Let us next examine the Proca and Maxwell fields. The stress",
+    "why": null
+   },
+   "eq. (36)": {
+    "verified": true,
+    "snippet": "(36) 4 µ=0 ν=0 2 µ=0 where we used the antisymmetry of Fab . The energy density of the Proca and Maxwell fields also takes a sum of squares form, just like the minimally coupled scalar field. Thus the WEC holds and hence",
+    "why": null
+   },
+   "§2.1": {
+    "verified": true,
+    "snippet": "2.1 Overview of pointwise energy conditions The first energy conditions that appeared in the literature are of a pointwise nature: they restrict some contraction of the stress tensor at every spacetime point. The fou",
+    "why": null
+   },
    "§2.3": {
     "verified": true,
     "snippet": "2.3 Examples and counter-examples of pointwise energy conditions Here we discuss matter models that obey or violate the main pointwise energy conditions introduced in Section 2.1. A summary of examples and counter-exa",
     "why": null
    }
   },
-  "citations": 247,
-  "citations_via": "Semantic Scholar"
+  "citations": 340,
+  "citations_via": "OpenAlex"
  },
  "krajewski-1998": {
   "checked": "2026-11-19",
@@ -3810,6 +4310,41 @@
   "citations": 40,
   "citations_via": "OpenAlex"
  },
+ "kupitz-martini-perles-2010": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane",
+  "locations": {
+   "Theorem 1.2": {
+    "verified": true,
+    "snippet": "Theorem 1.2. (The piecewise affine Jordan theorem) Let p0 , p1 , . . . , pn−1, pn = p0 , n ≥ 3, be (n distinct) points in R2 . Assume that the polygon P =def Sn [pi−1 , pi ] is simple, i.e., the segments [pi−1 , pi ] do",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "OpenAlex"
+ },
+ "lalwani-2014": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Triangulation and Classification of 2-Manifolds",
+  "locations": {
+   "Theorem 4.4.1": {
+    "verified": true,
+    "snippet": "Theorem 4.4.1. Let M1 and M2 be two compact surfaces. The Euler characteristic of M1 #M2 is given by (4.4.2) χ(M1 #M2 ) = χ(M1 ) + χ(M2 ) − 2. Proof. Let M1 and M2 be two compact surfaces. Then M1 #M2 is formed by re- mo",
+    "why": null
+   },
+   "Theorem 5.2.4": {
+    "verified": true,
+    "snippet": "Theorem 5.2.4. χ(Σg,k ) = 2 − 2g − k and χ(Ug,k ) = 2 − g − k. Proof. We know that χ(Σ0 ) = 2. Also χ(Σg,k ) is the surface homeomorphic to connected sum of g copies of torus and k boundary components. And corresponding",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
  "landsman-1998": {
   "checked": "2026-11-19",
   "exists": true,
@@ -3824,6 +4359,21 @@
   },
   "citations": 63,
   "citations_via": "Semantic Scholar"
+ },
+ "landsman-2026": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The Okinawa Lectures on Entropy",
+  "locations": {
+   "eq. (13.62)": {
+    "verified": true,
+    "snippet": "(13.62) • The σ -weak topology on B(H) is the weak∗ -topology on B(H) as the Banach dual of B1 (H); thus for some net (Tλ ) in B(H) we have Tλ → T in this topology iff Tr (STλ ) → Tr (ST ) for all S ∈ B1 (H). This turns",
+    "why": null
+   }
+  },
+  "citations": 2,
+  "citations_via": "OpenAlex"
  },
  "last-penrose-2017": {
   "checked": "2026-11-08",
@@ -3946,7 +4496,7 @@
   "citations_via": "Semantic Scholar"
  },
  "lickorish-1999": {
-  "checked": "2026-11-10",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Simplicial moves on complexes and manifolds",
@@ -3954,6 +4504,26 @@
    "Definition 2.2": {
     "verified": true,
     "snippet": "Definition 2.2 A combinatorial n–ball is a simplicial complex B n piece- wise linearly homeomorphic to ∆n . A combinatorial n–sphere is a simplicial complex S n piecewise linearly homeomorphic to ∂∆n+1 . A combinatorial",
+    "why": null
+   },
+   "Definition 2.3": {
+    "verified": true,
+    "snippet": "Definition 2.3 Suppose that A is an r–simplex in an abstract simplicial complex K and that lk (A, K) = ∂B for some (n − r)–simplex B ∈ / K . The bistellar move κ(A, B) consists of changing K by removing A⋆∂B and insertin",
+    "why": null
+   },
+   "Definition 3.1": {
+    "verified": true,
+    "snippet": "Definition 3.1 A stellar n–ball is a simplicial complex B n stellar equivalent to ∆n . A stellar n–sphere is a simplicial complex S n stellar equivalent to ∂∆n+1 . A stellar n–manifold is a simplicial complex M such that",
+    "why": null
+   },
+   "Definition 5.1": {
+    "verified": true,
+    "snippet": "Definition 5.1 Let A be a non-empty simplex in a combinatorial n–manifold M such that lk (A, M ) = ∂B ⋆ L for some simplex B with ∅ 6= B ∈/ M and some complex L. Then M is related to M ′ by the stellar exchange κ(A, B),",
+    "why": null
+   },
+   "Lemma 3.2": {
+    "verified": true,
+    "snippet": "Lemma 3.2 Suppose M is a stellar n–manifold. (1) If A is an s–simplex of M then lk (A, M ) is a stellar (n − s − 1)–ball or (n − s − 1)–sphere. (2) If M ∼ M ′ then M ′ is a stellar n–manifold. Proof Assume inductively th",
     "why": null
    },
    "Theorem 4.5": {
@@ -3964,6 +4534,16 @@
    "Theorem 5.9": {
     "verified": true,
     "snippet": "Theorem 5.9 ([9], [12]) Closed combinatorial n–manifolds are piecewise lin- early homeomorphic if and only if they are bistellar equivalent. There is also a version of this result for manifolds with boundary that will be",
+    "why": null
+   },
+   "Section 2": {
+    "verified": true,
+    "snippet": "2 Notation and other preliminaries Some standard notational conventions that will be used will now be outlined, but it is hoped that basic ideas of simplicial complexes will be familiar. Simpli- cial complexes ar",
+    "why": null
+   },
+   "Section 3": {
+    "verified": true,
+    "snippet": "3 Stellar subdivision theory Theorem 5.9 is entirely combinatorial in nature. It can be seen as an extension of the long known ([1], [9]) combinatorial theory of stellar subdivision. This stellar theory will now be",
     "why": null
    }
   },
@@ -3986,9 +4566,9 @@
   "citations_via": "Semantic Scholar"
  },
  "livine-speziale-2007": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "A new spinfoam vertex for quantum gravity",
   "locations": {
    "Abstract": {
@@ -4006,9 +4586,19 @@
     "snippet": "(15) Consequently, the relative weight of these states will depend on the configuration of the n̂i . As we show below, the norm is exponentially smaller when the closure condition (11) is not satisfied. To give a simple",
     "why": null
    },
+   "eq. (20)": {
+    "verified": true,
+    "snippet": "(20) 2 2 where we parametrized SU(2) group elements as h(γ, û) = cos γ 1 + i sin γ û · ~σ , γ ∈ [0, π], û ∈ S 2 . (21) It is convenient to introduce the vector p~ = sin γ û. In these variables, the Haar measure split",
+    "why": null
+   },
    "eq. (3)": {
     "verified": true,
     "snippet": "(3) i=1 This formula can be used in the edge integrations instead of (1). The combinatorics is the same as before. In particular, notice that (3) assigns to a triangle t a normal n̂t (τ ) for each tetrahedron sharing t.",
+    "why": null
+   },
+   "eq. (44)": {
+    "verified": true,
+    "snippet": "(44) m=−j where s (2j)! ζ j−m θ am (n̂) = , ζ = tan e−iφ . (j − m)!(j + m)! (1 + |ζ|2)j 2 These states are normalized but not orthogonal, the scalar product between two of them being \u0012 \u0013j \u0012 \u0013 1 + n̂1 · n̂2 ijA(z,n̂1 ,n̂2",
     "why": null
    },
    "eq. (8)": {
@@ -4022,8 +4612,8 @@
     "why": null
    }
   },
-  "citations": 430,
-  "citations_via": "OpenAlex"
+  "citations": 393,
+  "citations_via": "Semantic Scholar"
  },
  "loll-2019": {
   "checked": "2026-11-08",
@@ -4235,6 +4825,91 @@
   "citations": 2096,
   "citations_via": "OpenAlex"
  },
+ "minguzzi-2016": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The conformal transformation of the night sky",
+  "locations": {
+   "Section 2, p. 4": {
+    "verified": true,
+    "snippet": "2. A differential geometric argument Let (M, g) be a spacetime, namely a time oriented Lorentzian manifold, and let us place our considerations on just a tangent space V := Tx M, where x ∈ M is the event of observation",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
+ "minguzzi-sanchez-2008": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The causal hierarchy of spacetimes",
+  "locations": {
+   "Definition 3.74": {
+    "verified": true,
+    "snippet": "Definition 3.74. A Cauchy hypersurface of a spacetime (M, g) is, alternatively: (i) A subset S ⊂ M which is intersected exactly once by any inextendible time- like curve. (ii) An achronal subset S, with D(S) = M . (iii)",
+    "why": null
+   },
+   "Proposition 2.10": {
+    "verified": true,
+    "snippet": "Proposition 2.10. Let (M, g) be a spacetime, expp the exponential map at p ∈ M , and U a convex neighborhood. Regarding U as a spacetime, given p 6= q, p, q ∈ U : 1. q ∈ I + (p, U ) (resp. q ∈ J + (p, U ) ; q ∈ E + (p, U",
+    "why": null
+   },
+   "Proposition 2.16": {
+    "verified": true,
+    "snippet": "Proposition 2.16. The set I + is open in M × M . In what follows we claim that p ≪ r and r ≤ q (or the other way round) implies p ≪ q (see Proposition 2.31 for a more accurate result). In general, J + (p) ⊂ I¯+ (p) but t",
+    "why": null
+   },
+   "Proposition 2.3": {
+    "verified": true,
+    "snippet": "Proposition 2.3. A Lorentzian manifold is time-orientable if and only if it admits a globally defined timelike vector field X (which can be chosen complete3 ). Recall that this vector field X can be defined to be future-",
+    "why": null
+   },
+   "Proposition 2.31": {
+    "verified": true,
+    "snippet": "Proposition 2.31. Two events p, q are horismotically related if and only if they can be joined by a maximizing lightlike geodesic. Thus: (i) If p ≪ r and r ≤ q then p ≪ q (analogously, if p ≤ r and r ≪ q then p ≪ q). (ii",
+    "why": null
+   },
+   "Proposition 3.57": {
+    "verified": true,
+    "snippet": "Proposition 3.57. Stable causality implies strong causality. Proof. Let t be a time function and let us see that condition (ii) in Lemma 3.21 holds at any p ∈ M . Let U ∋ p a neighborhood and assume, without loss of gene",
+    "why": null
+   },
+   "Proposition 3.61": {
+    "verified": true,
+    "snippet": "Proposition 3.61. Any causally continuous spacetime is stably causal. Remark 3.62. (1) The converse does not hold, as the example in Fig. 8 shows. (2) Until stable causality, all the levels in the hierarchy of causality,",
+    "why": null
+   },
+   "Proposition 3.71": {
+    "verified": true,
+    "snippet": "Proposition 3.71. Condition (b) implies both, J + (p) and J − (p) are closed for all p ∈ M . Proof. Assume that J + (p) is not closed and choose r ∈ J¯+ (p)\\J + (p) and q ∈ I + (r). Take a sequence {rn } → r with rn ∈ I",
+    "why": null
+   },
+   "Proposition 3.87": {
+    "verified": true,
+    "snippet": "Proposition 3.87. Any standard static spacetime (M, g) is causally continuous, and the following properties are equivalent: (i) (M, g) is globally hyperbolic. 52 E. Minguzzi and M. Sánchez (ii) The conformal metric gS∗",
+    "why": null
+   },
+   "Section 3": {
+    "verified": true,
+    "snippet": "3. The causal hierarchy As explained in the Introduction, the aim of this section is to construct the causal ladder, a hierarchy of spacetimes according to strictly increasing requirements on its conformal structure.",
+    "why": null
+   },
+   "§2.3": {
+    "verified": true,
+    "snippet": "2.3. Causal relations. Local properties. Given a spacetime (M, g) the event p is chronologically (resp. strictly causally; causally; horismotically) related to the event q, denoted p ≪ q (resp. p < q; p ≤ q; p → q) if",
+    "why": null
+   },
+   "§3.6.3": {
+    "verified": true,
+    "snippet": "3.6.3. Limits of causal curves. In the remaining of this subsection we will consider continuous causal curves5 , according to Definition 3.15. Definition 3.31. Let {γk }k be a sequence of causal curves in a spacetime (M",
+    "why": null
+   }
+  },
+  "citations": 295,
+  "citations_via": "Semantic Scholar"
+ },
  "moise-1977": {
   "checked": "2026-11-15",
   "exists": true,
@@ -4300,6 +4975,21 @@
     "verified": true,
     "snippet": "Theorem 142 (Stone theorem). Let R ∋ t 7→ Ut ∈ B(H) be a strongly contin- uous one-parameter unitary group in the complex Hilbert space H. The following facts hold. (a) There exists a unique selfadjoint operator, called",
     "why": null
+   },
+   "Theorem 142 (a), uniqueness, p. 83": {
+    "verified": true,
+    "snippet": "Theorem 142 (Stone theorem). Let R ∋ t 7→ Ut ∈ B(H) be a strongly contin- uous one-parameter unitary group in the complex Hilbert space H. The following facts hold. (a) There exists a unique selfadjoint operator, called",
+    "why": null
+   },
+   "Theorem 142 (a)-(b), pp. 83-84": {
+    "verified": true,
+    "snippet": "Theorem 142 (Stone theorem). Let R ∋ t 7→ Ut ∈ B(H) be a strongly contin- uous one-parameter unitary group in the complex Hilbert space H. The following facts hold. (a) There exists a unique selfadjoint operator, called",
+    "why": null
+   },
+   "Theorem 142 (a)-(b) and the paragraph before it, pp. 83-84": {
+    "verified": true,
+    "snippet": "Theorem 142 (Stone theorem). Let R ∋ t 7→ Ut ∈ B(H) be a strongly contin- uous one-parameter unitary group in the complex Hilbert space H. The following facts hold. (a) There exists a unique selfadjoint operator, called",
+    "why": null
    }
   },
   "citations": 9,
@@ -4335,7 +5025,7 @@
   "citations_via": "OpenAlex"
  },
  "nielsen-petz-2005": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "A simple proof of the strong subadditivity inequality",
@@ -4344,9 +5034,14 @@
     "verified": true,
     "snippet": "arguably the deepest fact known about the von neumann entropy the strong subadditivity inequality is a potent hammer in the quantum information theorist s toolkit this short tutorial describes a simpl",
     "why": null
+   },
+   "eq. (2)": {
+    "verified": true,
+    "snippet": "(2) That is, strong subadditivity expresses the intuition that our uncertainty about A when B and C are known is not more than when only B is known. This intuition is perhaps best 1 2 A simple proof of the strong subaddi",
+    "why": null
    }
   },
-  "citations": 96,
+  "citations": 95,
   "citations_via": "Semantic Scholar"
  },
  "noui-perez-2005": {
@@ -4378,6 +5073,21 @@
   },
   "citations": 1180,
   "citations_via": "OpenAlex"
+ },
+ "oblak-2015": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "From the Lorentz Group to the Celestial Sphere",
+  "locations": {
+   "eq. (4.8), §4.2.3, p. 46": {
+    "verified": true,
+    "snippet": "(4.8) for certain specific examples of Lorentz transformations. Namely, recall that the homomorphism (2.30) allowed us to represent rotations and boosts by the SL(2, C) matrices (2.31) and (2.32), respectively. We can th",
+    "why": null
+   }
+  },
+  "citations": 33,
+  "citations_via": "Semantic Scholar"
  },
  "ooguri-1992": {
   "checked": "2026-11-08",
@@ -4529,11 +5239,31 @@
   "citations_via": "OpenAlex"
  },
  "perez-2013": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "The Spin Foam Approach to Quantum Gravity",
   "locations": {
+   "eq. (127)": {
+    "verified": true,
+    "snippet": "(127) in expectation values, namely hj, nef |Dfi |j, nef i = = hj, nef |(1 − γ)Jf+i + (1 + γ)Jf−i |j, nef i = 0. (174) Thus the coherent states participating in the above representation of the EPRL amplitudes solve the l",
+    "why": null
+   },
+   "eq. (129)": {
+    "verified": true,
+    "snippet": "(129) j(j + 1) There are two cases: 1. Case γ < 1: Following [136], in this case one restricts the Spin(4) representations to j j ± = (1 ± γ) , (130) 2 which amounts to choosing the maximum weight component j = j + + j −",
+    "why": null
+   },
+   "eq. (130)": {
+    "verified": true,
+    "snippet": "(130) 2 which amounts to choosing the maximum weight component j = j + + j − in the expansion (183). Simple algebra shows that condition (189) is met. There are indeed other solutions [134] of the Gupta–Bleuler criterion",
+    "why": null
+   },
+   "eq. (172)": {
+    "verified": true,
+    "snippet": "(172) where we used in the last line the fact that for γ < 1 the representations j of the subgroup SU (2) ∈ Spin(4) are maximum weight, i.e., j = j + + j − . Doing this at each edge we get X Y E Zeprl (∆) = dj − dj + f f",
+    "why": null
+   },
    "§2.3.8": {
     "verified": true,
     "snippet": "2.3.8 The Engle–Pereira–Rovelli–Livine (EPRL) A modiﬁcation of the Barrett–Crane model was recently introduced in [162, 163] and extended for arbitrary Immirzi parameter in [158]. The basic idea was to relax the impo",
@@ -4543,10 +5273,15 @@
     "verified": true,
     "snippet": "6.1.3 SU (2) BF theory: The Oouguri model In four dimensions the structure is essentially the same. Now edges are shared by four repre- sentations. In the case of G = SU (2) the vector space Inv[j1 ⊗ j2 ⊗ j3 ⊗ j4 ] h",
     "why": null
+   },
+   "§7.1": {
+    "verified": true,
+    "snippet": "7.1 Representation theory of Spin(4) and the canonical basis In order to introduce the deﬁnition of the EPRL model we need to brieﬂy review the representation theory of Spin(4). The group Spin(4) = SU (2) × SU (2) wi",
+    "why": null
    }
   },
-  "citations": 755,
-  "citations_via": "OpenAlex"
+  "citations": 665,
+  "citations_via": "Semantic Scholar"
  },
  "perko-2001": {
   "checked": "2026-12-02",
@@ -4677,6 +5412,21 @@
   },
   "citations": 55,
   "citations_via": "Semantic Scholar"
+ },
+ "radchenko-2010": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "On two-dimensional shape-preserving approximation",
+  "locations": {
+   "Proposition 1, Appendix (Section 4)": {
+    "verified": true,
+    "snippet": "Proposition 1. (PL Schoenflies theorem) Let ∆ be a nondegenerate triangle and f : ∂∆ → R2 be a piecewise linear (PL) homeomorphism. Then there exists a PL homeomorphism h : ∆ → R2 such that h|∂∆ = f . The proof is found",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "OpenAlex"
  },
  "rangamani-takayanagi-2016": {
   "checked": "2026-11-08",
@@ -4886,11 +5636,21 @@
   "citations_via": "OpenAlex"
  },
  "rosellen-2006": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "A Course in Vertex Algebra",
   "locations": {
+   "Section 2.1.4, p. 9": {
+    "verified": true,
+    "snippet": "2.1.4 Witt Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 2.1.5 Virasoro Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+    "why": null
+   },
+   "Section 2.1.5, p. 10": {
+    "verified": true,
+    "snippet": "2.1.5 Virasoro Algebra We show that the universal central extension of the Witt algebra is a graded local Lie algebra. It is well-known that a Lie algebra g has a universal central extension iff g is perfect: g =",
+    "why": null
+   },
    "§2.1.5, Lemma and Proposition": {
     "verified": true,
     "snippet": "2.1.5 Virasoro Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 2.1.6 Super Witt, Contact, and Special Lie Algebras . . . . . . .",
@@ -4989,6 +5749,21 @@
   },
   "citations": 231,
   "citations_via": "Semantic Scholar"
+ },
+ "sleight-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Lectures on Higher Spin Holography",
+  "locations": {
+   "Section 1.2": {
+    "verified": true,
+    "snippet": "1.2 The Conformal Boundary Towards the AdSd+1 boundary, the hyperboloid (1.2) asymptotes to a light cone in the flat ambient space (see fig. 1). While this limit does not yield a well-defined boundary metric (see (1.",
+    "why": null
+   }
+  },
+  "citations": 25,
+  "citations_via": "OpenAlex"
  },
  "sorkin-2019": {
   "checked": "2026-11-15",
@@ -5149,12 +5924,44 @@
   "citations": 352,
   "citations_via": "Semantic Scholar"
  },
+ "taylor-woodward-2005": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+  "locations": {
+   "§2.2, p. 8": {
+    "verified": true,
+    "snippet": "2.2. The 6j symbols. 6j symbols for sl2 were introduced as a tool in atomic spectroscopy by Racah [33], and then studied mathematically by Wigner; see [42]. 6j symbols for Uq (sl2 ) were introduced by Kirillov and Reshe",
+    "why": null
+   },
+   "§2.2, pp. 8-9": {
+    "verified": true,
+    "snippet": "2.2. The 6j symbols. 6j symbols for sl2 were introduced as a tool in atomic spectroscopy by Racah [33], and then studied mathematically by Wigner; see [42]. 6j symbols for Uq (sl2 ) were introduced by Kirillov and Reshe",
+    "why": null
+   }
+  },
+  "citations": 53,
+  "citations_via": "Semantic Scholar"
+ },
  "teschl-2009": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "Open Library",
   "fetched_title": "Mathematical Methods in Quantum Mechanics With Applications to Schrödinger Operators",
   "locations": {
+   "Corollary 6.11, p. 141": {
+    "verified": true,
+    "snippet": "Corollary 6.11. The set of Hilbert–Schmidt operators forms a ∗-ideal in L(H) and kKAk2 ≤ kAkkKk2 , respectively, kAKk2 ≤ kAkkKk2 . (6.18) Proof. Let K be Hilbert–Schmidt a",
+    "why": null,
+    "page": 141
+   },
+   "Corollary 6.14, p. 143": {
+    "verified": true,
+    "snippet": "Corollary 6.14. The set of trace class operators forms a ∗-ideal in L(H) and kKAk1 ≤ kAkkKk1 , respectively, kAKk1 ≤ kAkkKk1 . (6.25) Proof. Write K = K1 K2 with K1 , K2 Hilbert–Schmidt and use Co",
+    "why": null,
+    "page": 143
+   },
    "Lemma 6.10, p. 140": {
     "verified": true,
     "snippet": "Lemma 6.10. A compact operator K is Hilbert–Schmidt if and only if X kKψn k2 < ∞ (6.16) n for some orthonorma",
@@ -5173,6 +5980,24 @@
     "why": null,
     "page": 142
    },
+   "Lemma 6.16, p. 144": {
+    "verified": true,
+    "snippet": "Lemma 6.16. Suppose K, K1 , K2 are trace class and A is bounded. (i) The trace is linear. (ii) tr(K ∗ ) = tr(K)∗ . (iii) If K1 ≤ K2 , then tr(K1 ) ≤ tr(K2 ). (iv) tr(AK) = tr(KA). Proof. (i)",
+    "why": null,
+    "page": 144
+   },
+   "Theorem 3.7": {
+    "verified": true,
+    "snippet": "Theorem 3.7 (Spectral theorem). To every self-adjoint operator A there corresponds a unique projection-valued measure PA such that Z A= λdPA (λ).",
+    "why": null,
+    "page": 96
+   },
+   "Theorem 5.1": {
+    "verified": true,
+    "snippet": "Theorem 5.1. Let A be self-adjoint and let U (t) = exp(−itA). (i) U (t) is a strongly continuous one-parameter unitary group. 123",
+    "why": null,
+    "page": 123
+   },
    "Theorem 6.6, p. 136": {
     "verified": true,
     "snippet": "Theorem 6.6 (Spectral theorem for compact operators). Suppose the op- erator K is self-adjoint and compact. Then the spectrum of K consists of an at most countable number of eigenvalues which can only cluster at 0. Moreo",
@@ -5184,6 +6009,24 @@
     "snippet": "Theorem 6.7 (Canonical form of compact operators). Let K be compact. There exist orthonormal sets {φ̂j }, {φj } and positive numbers sj = sj (K) such that X X K= sj hφ",
     "why": null,
     "page": 137
+   },
+   "Theorem 8.1": {
+    "verified": true,
+    "snippet": "Theorem 8.1 (Noether). Suppose A is a self-adjoint operator which com- mutes with a self-adjoint operator H. Then D(A) is invariant under e−itH , that is, e−itH D(A) = D(A), and A is a conserved quantity, that is,",
+    "why": null,
+    "page": 174
+   },
+   "eq. (4.1)": {
+    "verified": true,
+    "snippet": "(4.1) 111",
+    "why": null,
+    "page": 111
+   },
+   "eq. (4.2)": {
+    "verified": true,
+    "snippet": "(4.2) Ω where hull(Ω) is the convex hull of Ω. The space Ran χ{λ0 } (A) is called the eigenspace corresponding to λ0 since we have Z Z hϕ",
+    "why": null,
+    "page": 112
    }
   },
   "citations": null,
@@ -5324,6 +6167,21 @@
    }
   },
   "citations": 31,
+  "citations_via": "Semantic Scholar"
+ },
+ "townsend-1997": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Black Holes",
+  "locations": {
+   "eqs. (4.31)-(4.32), pp. 84-85": {
+    "verified": true,
+    "snippet": "(4.31) 84 where a J ΩH = 2 + a2 = h √ i (4.32) r+ 2M M2 + M4 − J2 In coordinates for which k = ∂/∂t and m = ∂/∂φ we have that ξ µ ∂µ (φ − ΩH t) = 0 (4.33) i.e. φ = ΩH t + constant, on orbits of ξ, whereas φ is constant o",
+    "why": null
+   }
+  },
+  "citations": 112,
   "citations_via": "Semantic Scholar"
  },
  "tubaro-zanella-2025": {
@@ -5490,6 +6348,21 @@
   "citations": 242,
   "citations_via": "Semantic Scholar"
  },
+ "wang-li-2024": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes",
+  "locations": {
+   "eqs. (2.2)-(2.3), Section II.A, p. 7": {
+    "verified": true,
+    "snippet": "(2.2) Here M is the mass of the Kerr black hole and a is its rotation parameter. When M > a, there are two solutions r+ and r− to the equation ∆ = 0. The metric (2.1) describes the non-extremal Kerr black holes and r+ an",
+    "why": null
+   }
+  },
+  "citations": 19,
+  "citations_via": "OpenAlex"
+ },
  "weinberg-1989": {
   "checked": "2026-11-17",
   "exists": true,
@@ -5515,14 +6388,24 @@
   "citations_via": "OpenAlex"
  },
  "weinzierl-2006": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "The Art of Computing Loop Integrals",
   "locations": {
    "eq. (2.27)": {
     "verified": true,
     "snippet": "(2.27) i=1 The proof of this formula can be found in many text books and is not repeated here. The price we have to pay for converting the product into a sum are (n − 1) additional integrations. Let us look at the exampl",
+    "why": null
+   },
+   "eq. (2.40)": {
+    "verified": true,
+    "snippet": "(2.40) iπ D/2 π D/2 whenever there are no poles inside the contour of fig. 2 and the arcs at infinity give a vanishing contribution. The integral on the r.h.s. is now over D-dimensional Euclidean space. Eq. (2.40) justif",
+    "why": null
+   },
+   "eq. (2.54)": {
+    "verified": true,
+    "snippet": "(2.54) ε 14 Stefan Weinzierl Euler’s Beta function is defined for Re(x) > 0 and Re(y) > 0 by Z1 B(x, y) = tx−1 (1 − t)y−1 dt, (2.55) 0 or equivalently by Z∞ tx−1 B(x, y) = dt. (2.56) (1 + t)x+y 0 The Beta function can be",
     "why": null
    },
    "eq. (2.63)": {
@@ -5559,6 +6442,21 @@
   "citations": 1741,
   "citations_via": "Semantic Scholar"
  },
+ "wilde-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "From Classical to Quantum Shannon Theory",
+  "locations": {
+   "Section 11.4.2": {
+    "verified": true,
+    "snippet": "11.4.2 Negative Conditional Quantum Entropy One of the properties of the conditional quantum entropy in Definition 11.4.1 that seems counterintuitive at first sight is that it can be negative. This negativity ho",
+    "why": null
+   }
+  },
+  "citations": 515,
+  "citations_via": "OpenAlex"
+ },
  "witten-2018": {
   "checked": "2026-11-08",
   "exists": true,
@@ -5572,6 +6470,21 @@
    }
   },
   "citations": 138,
+  "citations_via": "Semantic Scholar"
+ },
+ "witten-mini-2018": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A Mini-Introduction To Information Theory",
+  "locations": {
+   "eq. (3.33)": {
+    "verified": true,
+    "snippet": "(3.33) Thus a system A and a purifying system B always have the same entropy. Note that in this situation, since the combined system AB is in a pure state, its entropy SAB vanishes. 15 3.3 Concavity The von Neumann entro",
+    "why": null
+   }
+  },
+  "citations": 167,
   "citations_via": "Semantic Scholar"
  },
  "wolf-2010": {

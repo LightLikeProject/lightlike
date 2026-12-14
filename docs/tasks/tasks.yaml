@@ -84,6 +84,7 @@ tasks:
     decl: "Lightlike.Causal.chronFuture_subset_causalFuture"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.chron_subset_causal"
+    partial: "LL-0154"
     routes: ["Unfold both definitions; `IsFutureTimelike v` gives `IsFutureCausal v` (the vector is nonzero because `g(v, X) < 0`)."]
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
   - id: "T-GE2-P2"
@@ -104,6 +105,7 @@ tasks:
     decl: "Lightlike.Causal.mem_causalFuture_self"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.self_mem_causalFuture"
+    partial: "LL-0154"
     routes: ["The constant curve on `Icc 0 0`: locally Lipschitz on a point, and the velocity condition holds almost everywhere on a null set."]
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
   - id: "T-GE2-P3"
@@ -124,6 +126,7 @@ tasks:
     decl: "Lightlike.Causal.causalFuture_trans"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.causal_trans"
+    partial: "LL-0154"
     routes: ["Glue the curves at the junction; the glued curve is locally Lipschitz in charts, and the velocity condition holds almost everywhere since a point is null."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P4"
@@ -144,6 +147,7 @@ tasks:
     decl: "Lightlike.Causal.chronFuture_trans"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.chron_trans"
+    partial: "LL-0154"
     routes: ["As `causalFuture_trans`."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P5"
@@ -163,6 +167,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P5.lean"
     decl: "Lightlike.Causal.chronFuture_causalFuture_trans"
     promoted_to: "Lightlike.Causal.chronFuture_causalFuture_trans_of_boundaryless"
+    partial: "LL-0625"
     routes: ["Local result in a convex normal neighbourhood, then chain along the causal curve by compactness of its parameter interval."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P6"
@@ -182,6 +187,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P6.lean"
     decl: "Lightlike.Causal.causalFuture_chronFuture_trans"
     promoted_to: "Lightlike.Causal.causalFuture_chronFuture_trans_of_boundaryless"
+    partial: "LL-0626"
     routes: ["As `chronFuture_causalFuture_trans`, deforming the causal curve at its end."]
     labels: ["proof-task", "area: geometry", "size: M", "research-level"]
   - id: "T-GE2-P7"
@@ -201,6 +207,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P7.lean"
     decl: "Lightlike.Causal.isOpen_chronFuture"
     duplicate_of: "LL-0618"
+    partial: "LL-0618"
     routes: ["Perturb the end of a timelike curve inside a chart; the open future cone at the end point supplies the room."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P8"
@@ -221,6 +228,7 @@ tasks:
     decl: "Lightlike.Causal.isChronological_of_isCausal"
     duplicate_of: "LL-0155"
     promoted_to: "Lightlike.Causal.chronological_of_causal"
+    partial: "LL-0155"
     routes: ["A timelike curve from `x` to `x` has a point `y ≠ x` (the velocity is nonzero almost everywhere); `y ∈ J⁺(x)` and `x ∈ J⁺(y)`."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P9"
@@ -240,6 +248,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P9.lean"
     decl: "Lightlike.Causal.isCausal_of_isStronglyCausal"
     duplicate_of: "LL-0155"
+    partial: "LL-0155"
     routes: ["If `y ∈ J⁺(x)` and `x ∈ J⁺(y)` with `x ≠ y`, a causally convex neighbourhood of `x` missing `y` contains the whole loop, contradiction."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P10"
@@ -260,6 +269,7 @@ tasks:
     decl: "Lightlike.Causal.isStronglyCausal_of_isStablyCausal"
     duplicate_of: "LL-0156"
     promoted_to: "Lightlike.Causal.isStronglyCausal_of_isStablyCausal_aux"
+    partial: "LL-0156"
     routes: ["Preimages of small intervals of the time function intersected with a chart box are causally convex."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P11"
@@ -279,6 +289,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P11.lean"
     decl: "Lightlike.Causal.isStablyCausal_of_isCausallySimple"
     duplicate_of: "LL-0619"
+    partial: "LL-0619"
     routes: ["Construct a time function by Hawking's averaging of volumes of futures, using closedness of `J±`."]
     lock: "7f3818d52455ebb3"
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
@@ -299,6 +310,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P12.lean"
     decl: "Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic"
     duplicate_of: "LL-0157"
+    partial: "LL-0157"
     routes: ["The limit curve theorem for causal curves with endpoints converging, using compactness of the diamonds."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P13"
@@ -318,6 +330,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P13.lean"
     decl: "Lightlike.Causal.IsCauchySurface.isAchronal"
     duplicate_of: "LL-0158"
+    partial: "LL-0158"
     routes: ["Extend a timelike curve by Zorn's lemma to an inextendible one; it meets `S` at both points, contradicting uniqueness."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P14"
@@ -338,6 +351,7 @@ tasks:
     decl: "Lightlike.Causal.minkowski_causalFuture"
     duplicate_of: "LL-0159"
     promoted_to: "Lightlike.Causal.minkowski_causalFuture_eq"
+    partial: "LL-0159"
     routes: ["`⊇` by a straight line (`isFutureCausalCurve_line`-type lemma); `⊆` by integrating the velocity of a Lipschitz curve (absolutely continuous) and the reverse triangle inequality of the cone."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P15"
@@ -358,6 +372,7 @@ tasks:
     decl: "Lightlike.Causal.minkowski_isGloballyHyperbolic"
     duplicate_of: "LL-0160"
     promoted_to: "Lightlike.Causal.minkowski_globallyHyperbolic"
+    partial: "LL-0160"
     routes: ["From `minkowski_causalFuture`: the diamonds are closed and bounded subsets of `ℝ^{d+1}`."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P16"
@@ -397,6 +412,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P17.lean"
     decl: "Lightlike.Causal.exists_smooth_timeOrientation"
     duplicate_of: "LL-0162"
+    partial: "LL-0162"
     routes: ["Smooth partition of unity subordinate to charts where a constant timelike field is future-directed; convex combinations of future-directed timelike vectors stay in the cone."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P18"
@@ -454,6 +470,7 @@ tasks:
     decl: "Lightlike.Causal.exists_inextendible_limit_curve"
     duplicate_of: "LL-0608"
     promoted_to: "Lightlike.Causal.exists_inextendible_limit_curve_of_step"
+    partial: "LL-0608"
     routes: ["The full limit-curve theorem (Hawking-Ellis, Lemma 6.2.1) for future-inextendible curves, across charts, with the limit curve of one subsequence. The endpoint form in one chart is `Lightlike.Causal.exists_limit_curve` (LL-0151, Lightlike/Spacetime/CausalLadder/LimitCurve.lean). Approach: reparametrise each curve by a complete Riemannian length (or cover by charts and diagonalise), apply the one-chart theorem on each chart, glue by the compact-chart cover, and extend by a maximality argument to an inextendible curve."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE3"
@@ -836,7 +853,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "carroll-1997, Chapter 5"
+    source: "carroll-1997, Chapter 5; carroll-1997, Section 8"
     priority: 11
     priority_basis: "canonical"
     size: "M"
@@ -1626,11 +1643,11 @@ tasks:
     labels: ["milestone", "area: cft", "size: M", "intermediate"]
     checklist:
       - {"id": "p1", "kind": "piece", "text": "The Witt algebra (basis L_n, n ∈ ℤ, [L_m, L_n] = (m − n) L_{m+n}) and the Virasoro algebra as its central extension by the 2-cocycle (c/12)(m³ − m) δ_{m+n,0} are defined", "decls": ["Lightlike.CFT.witt", "Lightlike.CFT.lie_wittL", "Lightlike.CFT.virasoroCocycle", "Lightlike.CFT.virasoro", "Lightlike.CFT.lie_virL"], "hint": "Mathlib Mathlib/Algebra/Lie/Extension.lean: LieAlgebra.Extension, LieAlgebra.ofTwoCocycle. Elsewhere (cite, not importable): Kytölä, Virasoro algebra and Sugawara constructions formally in Lean, arXiv:2510.21741"}
-      - {"id": "m1", "kind": "main", "text": "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary", "decls": ["Lightlike.CFT.witt_twoCocycle_complex", "Lightlike.CFT.virasoroCocycle_not_coboundary_complex"], "hint": "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"}
+      - {"id": "m1", "kind": "main", "text": "The Virasoro algebra is the universal central extension of the Witt algebra: every 2-cocycle of the Witt algebra with values in ℂ is cohomologous to a multiple of the Virasoro cocycle, and the Virasoro cocycle is not a coboundary", "decls": ["Lightlike.CFT.witt_twoCocycle_complex", "Lightlike.CFT.virasoroCocycle_not_coboundary_complex", "Lightlike.CFT.virasoro_universal", "Lightlike.CFT.virasoro_perfect", "Lightlike.CFT.witt_perfect"], "hint": "Read in an open copy: Rosellen, A Course in Vertex Algebra, arXiv:math/0607270, §2.1.5, Lemma (every cocycle is cohomologous to ℓ_n ∧ ℓ_m ↦ (n³a + nb) δ_{n+m}, a coboundary iff a = 0). Tau Ceti Algebra/Lie/Loop/Cocycle.lean has the mode recurrence for loop algebras (cite)"}
       - {"id": "p2", "kind": "piece", "text": "The Verma module M(c, h) of the Virasoro algebra and its Shapovalov (Gram) form on each level are defined", "decls": ["Lightlike.CFT.verma", "Lightlike.CFT.vermaShap", "Lightlike.CFT.vermaShap_isContravariant"], "hint": "Tau Ceti Algebra/Lie/KacMoody/Verma.lean and HighestWeight/Verma.lean are Verma modules of Kac–Moody algebras, not of Virasoro (cite)"}
       - {"id": "m2", "kind": "main", "text": "The Kac determinant at levels 1 and 2: the Gram matrix of M(c, h) at level 1 has determinant 2h, and at level 2 has determinant 2h(16h² + 2(c − 5)h + c)", "decls": ["Lightlike.CFT.verma_gram_level_one", "Lightlike.CFT.verma_det_gram_level_two"], "hint": "Ginsparg, arXiv:hep-th/9108028, §4.2, eq. (4.4b), with the level-2 Gram matrix [[4h + c/2, 6h], [6h, 4h(1 + 2h)]] (read)"}
       - {"id": "t1", "kind": "trust", "text": "At c = 1/2 the level-2 Gram determinant vanishes exactly at h = 0, h = 1/16 and h = 1/2", "decls": ["Lightlike.CFT.verma_det_gram_level_two_ising"], "hint": "16h² − 9h + 1/2 = 16(h − 1/16)(h − 1/2): the Ising values (known special case)"}
-      - {"id": "t2", "kind": "trust", "text": "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension", "decls": ["Lightlike.CFT.shiftCochain_eq_d₁₂"], "hint": "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"}
+      - {"id": "t2", "kind": "trust", "text": "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension", "decls": ["Lightlike.CFT.shiftCochain_eq_d₁₂", "Lightlike.CFT.shiftCocycle_split", "Lightlike.CFT.shiftCocycle_section"], "hint": "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"}
       - {"id": "r1", "kind": "review", "text": "The level-2 determinant matches Ginsparg, arXiv:hep-th/9108028, §4.2, eq. (4.4b), and universality matches Schottenloher, A Mathematical Introduction to Conformal Field Theory, chapter 5", "review_evidence": null}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-CF2"
@@ -1727,7 +1744,7 @@ tasks:
     release: "not-scheduled"
     labels: ["milestone", "area: cft", "size: L", "advanced"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "For a modular-invariant partition function at zero angular potential with c_L = c_R = c, positive spectral density and a gap above the vacuum, the integrated count is F_ρ(Δ) = ∫₀^Δ ρ = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})) (Mukhametzhanov–Zhiboedov eq. (1.8))", "decls": [], "hint": "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"}
+      - {"id": "m1", "kind": "main", "text": "For a modular-invariant partition function at zero angular potential with c_L = c_R = c, positive spectral density and a gap above the vacuum, the integrated count is F_ρ(Δ) = ∫₀^Δ ρ = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})) (Mukhametzhanov–Zhiboedov eq. (1.8))", "decls": ["Lightlike.Tauberian.cardy_mz"], "hint": "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"}
       - {"id": "m2", "kind": "main", "text": "Under the same hypotheses, the microcanonical entropy in a window, S_δ(Δ) = log ∫_{Δ−δ}^{Δ+δ} ρ, is 2π√(cΔ/3) + O(log Δ) for each fixed δ above δ_gap (Mukhametzhanov–Zhiboedov (1.4)–(1.5))", "decls": [], "hint": "Restated by the maintainers (2 Dec 2026): the chiral form 2π√(ch/6), which Mukhametzhanov–Zhiboedov do not state, is in docs/notes/cardy-pointwise-chiral.md as a conjecture"}
       - {"id": "p1", "kind": "piece", "text": "The vacuum-dominance estimate Z(β) = e^{π²c/(3β)}(1 + O(e^{−4π²Δ₁/β})) follows from modular invariance with a gap Δ₁ > 0", "decls": []}
       - {"id": "t1", "kind": "trust", "text": "The chiral free boson (c = 1) agrees with Hardy–Ramanujan p(n) ∼ e^{π√(2n/3)}/(4n√3)", "decls": [], "hint": "The exact Hardy–Ramanujan asymptotic is absent everywhere searched"}
@@ -1755,8 +1772,8 @@ tasks:
     checklist:
       - {"id": "p1", "kind": "piece", "text": "Lyapunov stability, asymptotic stability and exponential stability of an equilibrium of ẋ = f(x), for f of class C¹ on a finite-dimensional real space, are defined", "decls": ["Lightlike.ODE.IsLyapunovStable", "Lightlike.ODE.IsAsymptoticallyStable", "Lightlike.ODE.IsExponentiallyStable"], "hint": "Mathlib Mathlib/Analysis/ODE/PicardLindelof.lean (IsPicardLindelof), Mathlib/Analysis/ODE/Basic.lean (IsIntegralCurve); no stability predicate in Mathlib"}
       - {"id": "p2", "kind": "piece", "text": "For every real square matrix A whose eigenvalues all have negative real part, ‖e^{tA}‖ ≤ C e^{−αt} for some C, α > 0 and all t ≥ 0, with no symmetry assumption on A", "decls": ["Lightlike.ODE.norm_exp_le_of_re_neg"], "hint": "Tau Ceti Analysis/ODE/ExponentialDichotomy/Hyperbolic.lean, exists_norm_exp_smul_le_of_aeval_eq_zero, line 219 (cite)"}
-      - {"id": "m1", "kind": "main", "text": "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate", "decls": ["Lightlike.ODE.isExponentiallyStable_of_re_neg"], "hint": "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"}
-      - {"id": "m2", "kind": "main", "text": "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable", "decls": ["Lightlike.ODE.not_isLyapunovStable_of_re_pos"], "hint": "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"}
+      - {"id": "m1", "kind": "main", "text": "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate", "decls": ["Lightlike.ODE.isExponentiallyStable_of_re_neg", "Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn"], "hint": "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"}
+      - {"id": "m2", "kind": "main", "text": "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable", "decls": ["Lightlike.ODE.not_isLyapunovStable_of_re_pos", "Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn"], "hint": "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"}
       - {"id": "t1", "kind": "trust", "text": "ẋ = −x is asymptotically stable and ẋ = x is unstable", "decls": ["Lightlike.ODE.neg_isAsymptoticallyStable", "Lightlike.ODE.id_not_isLyapunovStable"], "hint": "The milestone's trust check"}
       - {"id": "t2", "kind": "trust", "text": "The centre ẋ = (−y, x) has purely imaginary eigenvalues, so neither m1 nor m2 applies to it", "decls": ["Lightlike.ODE.centre_not_re_neg", "Lightlike.ODE.centre_not_re_pos"], "hint": "The milestone's trust check (outside both hypotheses)"}
       - {"id": "t3", "kind": "trust", "text": "The non-normal Jordan-block example ẋ = Ax, A = [[−1, 100], [0, −1]], is asymptotically stable although its symmetric part is not negative definite", "decls": ["Lightlike.ODE.jordan_symm_not_negDef", "Lightlike.ODE.jordan_isAsymptoticallyStable"], "hint": "The milestone's trust check for the non-symmetric case"}
@@ -1780,12 +1797,12 @@ tasks:
     release: "not-scheduled"
     labels: ["milestone", "area: dynamics", "size: L", "advanced"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "A hyperbolic equilibrium of a planar linear system is classified by the trace and determinant of its matrix as a node, a saddle or a spiral, with its stability", "decls": ["Lightlike.PlanarDynamics.isHyperbolic_iff", "Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus", "Lightlike.PlanarDynamics.isAsymptoticallyStable_iff"]}
+      - {"id": "m1", "kind": "main", "text": "A hyperbolic equilibrium of a planar linear system is classified by the trace and determinant of its matrix as a node, a saddle or a spiral, with its stability", "decls": ["Lightlike.PlanarDynamics.isHyperbolic_iff", "Lightlike.PlanarDynamics.IsHyperbolic.saddle_or_node_or_focus", "Lightlike.PlanarDynamics.isAsymptoticallyStable_iff", "Lightlike.PlanarDynamics.isSaddle_iff", "Lightlike.PlanarDynamics.isNode_iff", "Lightlike.PlanarDynamics.isFocus_iff"]}
       - {"id": "p1", "kind": "piece", "text": "The ω-limit set of a bounded forward orbit of a C¹ planar flow is non-empty, compact, connected and invariant", "decls": ["Lightlike.PlanarDynamics.omegaLimit_props"], "hint": "Mathlib omegaLimit (Mathlib/Dynamics/OmegaLimit.lean); Tau Ceti Dynamics/Flow/OmegaLimit.lean (76) and Flow.ClosedOrbit (Dynamics/Flow/ClosedOrbit.lean, 1158)"}
-      - {"id": "p2", "kind": "piece", "text": "Transversal sections exist at regular points, and an orbit crosses a transversal monotonically (the step that uses the Jordan curve theorem)", "decls": ["Lightlike.PlanarDynamics.exists_transversal"], "hint": "Our Jordan curve theorem LL-0125 (Lightlike.PL.jordan_curve_theorem, Lightlike/PL/JordanCurve.lean); Isabelle/HOL has Poincaré–Bendixson (Immler–Tan, CPP 2020) as a model"}
+      - {"id": "p2", "kind": "piece", "text": "Transversal sections exist at regular points, and an orbit crosses a transversal monotonically (the step that uses the Jordan curve theorem)", "decls": ["Lightlike.PlanarDynamics.exists_transversal", "Lightlike.PlanarDynamics.crossings_monotone"], "hint": "Our Jordan curve theorem LL-0125 (Lightlike.PL.jordan_curve_theorem, Lightlike/PL/JordanCurve.lean); Isabelle/HOL has Poincaré–Bendixson (Immler–Tan, CPP 2020) as a model"}
       - {"id": "m2", "kind": "main", "text": "Poincaré–Bendixson: a bounded forward orbit of a C¹ planar system whose ω-limit set contains no equilibrium approaches a periodic orbit", "decls": ["Lightlike.PlanarDynamics.poincare_bendixson"], "hint": "Absent in Mathlib, Physlib and Tau Ceti; lean-lang.org/eval lists it as a problem statement only"}
       - {"id": "t1", "kind": "trust", "text": "The van der Pol oscillator has a limit cycle", "decls": []}
-      - {"id": "t2", "kind": "trust", "text": "A linear centre has no limit cycle, and a saddle is excluded from the stable cases", "decls": ["Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle"]}
+      - {"id": "t2", "kind": "trust", "text": "A linear centre has no limit cycle, and a saddle is excluded from the stable cases", "decls": ["Lightlike.PlanarDynamics.IsCentre.not_isLimitCycle", "Lightlike.PlanarDynamics.IsSaddle.not_isAsymptoticallyStable"]}
       - {"id": "r1", "kind": "review", "text": "The classification and Poincaré–Bendixson match Perko, Differential Equations and Dynamical Systems, chapters 2 and 3, in their hypotheses", "review_evidence": null, "hint": "Book not read for the checklist (no open copy); the cited location is chapter 2 'Nonlinear Systems: Local Theory', while Poincaré–Bendixson is in Perko's chapter on global theory (ASSUMPTION, from memory): the location needs checking"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-DS3"
@@ -1957,7 +1974,7 @@ tasks:
       - {"id": "p2", "kind": "piece", "text": "Each pi_{n,rho}(g) preserves the L2 inner product, and the representation is strongly continuous", "decls": ["Lightlike.Lorentz.principalSeries_norm", "Lightlike.Lorentz.principalSeries_inner", "Lightlike.Lorentz.continuous_principalSeries", "Lightlike.Lorentz.continuous_principalSeries_action"]}
       - {"id": "p3", "kind": "piece", "text": "The restriction to SU(2) is equivariant for the spin-j spaces, and an intertwiner onto a spin class occurs exactly once", "decls": ["Lightlike.Lorentz.principalSeries_suV", "Lightlike.Lorentz.intertwiner_eq_zero", "Lightlike.Lorentz.intertwiner_eq_smul"]}
       - {"id": "p4", "kind": "piece", "text": "The Haar measure of SL(2,C) exists, is unimodular (right invariant) with infinite total volume, and has the explicit chart form used for the principal series", "decls": ["Lightlike.Lorentz.SL2C.haar_isMulRightInvariant", "Lightlike.Lorentz.SL2C.haar_univ", "Lightlike.Lorentz.haarC", "Lightlike.Lorentz.isHaarMeasure_haarC"]}
-      - {"id": "t1", "kind": "trust", "text": "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho", "decls": ["Lightlike.Lorentz.casimir1_eq", "Lightlike.Lorentz.casimir2_eq"], "hint": "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C)."}
+      - {"id": "t1", "kind": "trust", "text": "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho", "decls": ["Lightlike.Lorentz.casimir1_eq", "Lightlike.Lorentz.casimir2_eq", "Lightlike.Lorentz.chart_actH", "Lightlike.Lorentz.chartLie_chart", "Lightlike.Lorentz.chartLie_chartLie", "Lightlike.Lorentz.isCurveThrough_boostCurve", "Lightlike.Lorentz.isCurveThrough_rotCurve", "Lightlike.Lorentz.boostCurve_add", "Lightlike.Lorentz.rotCurve_add", "Lightlike.Lorentz.chartCasimir1_eq", "Lightlike.Lorentz.chartCasimir2_eq", "Lightlike.Lorentz.principalSeries_chart"], "hint": "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C).", "gap": "the Casimir operators on the smooth vectors of the principal series on L²(ℂ), with domains, and their two values; the Lean gives the values for the differential operators on homogeneous functions and on chart functions"}
       - {"id": "t2", "kind": "trust", "text": "A non-unitary parameter (Im rho != 0) gives a representation that does not preserve the L2 norm", "decls": ["Lightlike.Lorentz.Tests.not_unitary_of_im_ne_zero"]}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-HA2"
@@ -1980,10 +1997,10 @@ tasks:
     ranking: 15
     labels: ["milestone", "area: harmonic-analysis", "size: L", "advanced"]
     checklist:
-      - {"id": "m1", "kind": "main", "text": "For f the restriction of a smooth compactly supported function on 2x2 arrays, the sum over n in Z of the integral over rho of (n^2 + 4 rho^2) times the squared Hilbert-Schmidt norm of pi_{n,rho}(f) equals 16 pi^4 times the integral of |f|^2 over SL(2,C), with every integrand integrable", "decls": ["Lightlike.Lorentz.plancherel"]}
-      - {"id": "p1", "kind": "piece", "text": "The trace form: the sum over n and integral over rho of (n^2 + 4 rho^2) tr pi_{n,rho}(F) equals 16 pi^4 F(1)", "decls": ["Lightlike.Lorentz.plancherel_trace"]}
-      - {"id": "p2", "kind": "piece", "text": "pi_{n,rho}(f) = integral of f(g) pi_{n,rho}(g) dg is the kernel operator used in the formula (psKernel), and the formula holds for it", "decls": ["Lightlike.Lorentz.piOp", "Lightlike.Lorentz.psKernel", "Lightlike.Lorentz.plancherel_piOp"]}
-      - {"id": "p3", "kind": "piece", "text": "The formula in the variables of Perez-Rovelli (sigma = 2 rho) and of Ruhl, with the constants 1/(32 pi^4) and 1/2", "decls": ["Lightlike.Lorentz.plancherel_trace_perezRovelli", "Lightlike.Lorentz.plancherel_trace_ruhl"]}
+      - {"id": "m1", "kind": "main", "text": "For f the restriction of a smooth compactly supported function on 2x2 arrays, the sum over n in Z of the integral over rho of (n^2 + 4 rho^2) times the squared Hilbert-Schmidt norm of pi_{n,rho}(f) equals 16 pi^4 times the integral of |f|^2 over SL(2,C), with every integrand integrable", "decls": ["Lightlike.Lorentz.plancherel", "Lightlike.Lorentz.plancherel_hilbertSchmidt", "Lightlike.Lorentz.hasSum_norm_sq_kernel"]}
+      - {"id": "p1", "kind": "piece", "text": "The trace form: the sum over n and integral over rho of (n^2 + 4 rho^2) tr pi_{n,rho}(F) equals 16 pi^4 F(1)", "decls": ["Lightlike.Lorentz.plancherel_trace", "Lightlike.Lorentz.inner_piOp_selfConv", "Lightlike.Lorentz.plancherel_trace_operator"], "gap": "only for F = f* ∗ f with f smooth and compactly supported, while the done-when's F is any smooth compactly supported function: for general F, plancherel_trace has only the diagonal ∫K(z, z) of the kernel, not an operator trace (every such F is a finite sum of convolutions by Dixmier–Malliavin, not formalized)"}
+      - {"id": "p2", "kind": "piece", "text": "pi_{n,rho}(f) = integral of f(g) pi_{n,rho}(g) dg is the kernel operator used in the formula (psKernel), and the formula holds for it", "decls": ["Lightlike.Lorentz.piOp", "Lightlike.Lorentz.psKernel", "Lightlike.Lorentz.plancherel_piOp", "Lightlike.Lorentz.plancherel_hilbertSchmidt"]}
+      - {"id": "p3", "kind": "piece", "text": "The formula in the variables of Perez-Rovelli (sigma = 2 rho) and of Ruhl, with the constants 1/(32 pi^4) and 1/2", "decls": ["Lightlike.Lorentz.plancherel_trace_perezRovelli", "Lightlike.Lorentz.plancherel_trace_ruhl", "Lightlike.Lorentz.plancherel_hilbertSchmidt_perezRovelli", "Lightlike.Lorentz.plancherel_hilbertSchmidt_ruhl"]}
       - {"id": "p4", "kind": "piece", "text": "The radial (spherical) form of the Plancherel formula", "decls": ["Lightlike.Lorentz.spherical_plancherel"]}
       - {"id": "r1", "kind": "review", "text": "The Plancherel normalisation is compared with Perez-Rovelli (A11)/(A16); the factor 4 is either explained (a convention, stated in the docstring) or corrected", "review_evidence": "Compared plancherel_trace_perezRovelli (Lightlike/Lorentz/Plancherel.lean, constant 1/(32 pi^4), n in Z, sigma in R) with Perez-Rovelli gr-qc/0011037v1 App. A, arXiv PDF pp. 13-14: (A6), (A7), (A8), (A10), (A11), (A12), (A16), and with Simao arXiv:2405.01360 App. B.3 and (B.3.1) (Ruhl's formula as quoted, 1/2 and (2 pi)^-4 haarC, i.e. 1/(32 pi^4)). The objects agree: (A8) is haarC with (i/2)(d beta ^ d beta-bar) = d Re beta d Im beta, (A6) with mu = i sigma is pi_{n,sigma/2}. Independent numerical derivation for K-biinvariant f = exp(-a |g|^2) (n = 0 sector; no use of the Lean polar form or plancherel_check.py): the Bruhat-chart integral of (A8) gives the polar constant 4 pi^3 (ratio 1.00001); the spherical function from (A6) is sin(sigma r/2)/((sigma/2) sinh r) to 8 digits; with F(1) = exp(-2a) the constant 1/(32 pi^4) on sigma in R gives 1.000000 F(1), the printed 1/(8 pi^4) gives 4.000000 F(1) (sigma in R) and 2.000000 F(1) (sigma >= 0 only). Result: the factor 4 is a misprint in (A11) and (A16), not a convention (the range of sigma explains at most 2, the (i/2)^3 reading gives 8); the library statement stays, and the difference is named in the Plancherel.lean docstring and the note of LL-0134. Limits: the weight n^2 + sigma^2 for n != 0 was not re-derived (proved in Lean, checked by plancherel_check.py); Ruhl's book not read; PR's paper does not derive (A11), so the origin of 1/(8 pi^4) is not located. Details: docs/notes/ha2-factor-four.md, section Independent review."}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
@@ -2014,7 +2031,7 @@ tasks:
       - {"id": "p3", "kind": "piece", "text": "The spherical Plancherel transform is an isometry onto its image on K-biinvariant functions", "decls": ["Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv", "Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph"]}
       - {"id": "t1", "kind": "trust", "text": "The Casimir values of the principal and discrete series", "decls": ["Lightlike.Lorentz.SL2R.casimir_principal", "Lightlike.Lorentz.SL2R.casimir_discrete", "Lightlike.Lorentz.SL2RPlancherel.casimir_complementary"]}
       - {"id": "t2", "kind": "trust", "text": "The Plancherel density of the principal series is proportional to rho tanh(pi rho)", "decls": ["Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph", "Lightlike.Lorentz.SL2RPlancherel.density_pos"], "hint": "Spherical part only: pi^2 * integral |F|^2 = 1/4 * integral rho tanh(pi rho) |f^(rho)|^2; no discrete-series weight, density not tied to an abstract decomposition of L2(SL(2,R))."}
-      - {"id": "t3", "kind": "trust", "text": "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation", "decls": ["Lightlike.Lorentz.SL2RPlancherel.no_invariant_form", "Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth", "Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary"], "hint": "Close but not this: Lightlike.Lorentz.SL2RPlancherel.no_invariant_form and no_invariant_form_smooth show no invariant form (infinitesimal, form only assumed skew for E, F, H) for |tau| > 1 (sigma > 1/2). Missing: the boundary and sigma < 0 cases, and a statement about unitarity of the group representation."}
+      - {"id": "t3", "kind": "trust", "text": "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation", "decls": ["Lightlike.Lorentz.SL2RPlancherel.no_invariant_form", "Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth", "Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary"], "hint": "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation. Missing: the statement on the smooth vectors, the boundary and sigma < 0 cases, and a statement about unitarity of the group representation."}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-HA4"
     kind: "milestone"
@@ -2092,7 +2109,7 @@ tasks:
     checklist:
       - {"id": "m1", "kind": "main", "text": "The massive one-particle representation of spin n/2 is constructed by induction from SU(2) (double cover of SO(3)), preserves the L2 norm, has P^2 = m^2 and W^2 = -m^2 s(s+1) in signature (+,-,-,-)", "decls": ["Lightlike.Lorentz.Poincare.wigner_massive", "Lightlike.Poincare.pauliLubanski_sq_generators", "Lightlike.Poincare.pauliLubanski_sq_apply"]}
       - {"id": "m2", "kind": "main", "text": "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0", "decls": ["Lightlike.Lorentz.Poincare.wigner_massless", "Lightlike.Poincare.hasDerivAt_pauliLubanski_massless", "Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice", "Lightlike.Poincare.pauliLubanski_sq_massless"]}
-      - {"id": "m3", "kind": "main", "text": "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement", "decls": ["Lightlike.Lorentz.Poincare.WignerClassification", "Lightlike.Lorentz.Poincare.trivialRep_classified"], "hint": "Stated only, not proven, by design (registry LL-0313 status stated). trivialRep_classified is a non-vacuity check."}
+      - {"id": "m3", "kind": "main", "text": "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement", "decls": ["Lightlike.Lorentz.Poincare.WignerClassification", "Lightlike.Lorentz.Poincare.trivialRep_classified", "Lightlike.Lorentz.Poincare.WignerInequivalence", "Lightlike.Lorentz.Poincare.WignerClassificationUnique"], "hint": "Stated only, not proven, by design (registry LL-0313 status stated). trivialRep_classified is a non-vacuity check."}
       - {"id": "p1", "kind": "piece", "text": "The induced representations of the Poincare group (massive and massless) are defined", "decls": ["Lightlike.Lorentz.Poincare.inducedRep", "Lightlike.Lorentz.Poincare.poincareRep", "Lightlike.Lorentz.Poincare.lightInducedRep", "Lightlike.Lorentz.Poincare.lightPoincareRep"]}
       - {"id": "p2", "kind": "piece", "text": "The Pauli-Lubanski vector is defined and its square is -m^2 s(s+1) on the massive representation", "decls": ["Lightlike.Lorentz.Poincare.pauliLubanski", "Lightlike.Lorentz.Poincare.pauliLubanski_square", "Lightlike.Lorentz.Poincare.spinJ_casimir"]}
       - {"id": "t1", "kind": "trust", "text": "Massless finite-helicity states satisfy W = h P", "decls": ["Lightlike.Lorentz.Poincare.lightPL_eq", "Lightlike.Lorentz.Poincare.lightPL_square"], "hint": "Helicity convention h/2: W = (h/2) P."}
@@ -2719,7 +2736,7 @@ tasks:
     labels: ["milestone", "area: qft-rg", "size: M", "intermediate"]
     checklist:
       - {"id": "m1", "kind": "main", "text": "The expansion of ∫ e^{−x²/2 − g x⁴/4!} dx, as a formal power series in g, equals the sum over Feynman graphs with symmetry factors", "decls": ["Lightlike.FieldTheory.quartic_expansion_eq_graphs", "Lightlike.FieldTheory.gaussianSeries_eq_graphSeries"]}
-      - {"id": "t1", "kind": "trust", "text": "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs", "decls": ["Lightlike.FieldTheory.formalIntegral_quartic_two", "Lightlike.FieldTheory.vacuum_graphs_two", "Lightlike.FieldTheory.sum_inv_aut_two"]}
+      - {"id": "t1", "kind": "trust", "text": "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs", "decls": ["Lightlike.FieldTheory.formalIntegral_quartic_two", "Lightlike.FieldTheory.vacuum_graphs_two", "Lightlike.FieldTheory.sum_inv_aut_two", "Lightlike.FieldTheory.card_stabilizer_figEights", "Lightlike.FieldTheory.card_stabilizer_dumbbell", "Lightlike.FieldTheory.card_stabilizer_melon"]}
       - {"id": "t2", "kind": "trust", "text": "A wrong symmetry factor is shown to fail", "decls": ["Lightlike.FieldTheory.formalIntegral_quartic_two_ne_wrong_sunset"]}
       - {"id": "r1", "kind": "review", "text": "The expansion and the symmetry factors match Borinsky, arXiv:1807.02046, Proposition 2.3.1 and Corollary 2.3.1", "review_evidence": "Independent review by the plan agent (a separate session from the author), 2 Dec 2026. Read Borinsky, arXiv:1807.02046v1, in the arXiv PDF: Proposition 2.2.2, Proposition 2.3.1 with P_{m,k} := S_m × S_k, Corollary 2.3.1 (eq. (2.3.3)), Definition 3.1.1 (eq. (3.1.2)) and the vacuum form (3.1.3)-(3.1.4). Compared with quartic_expansion_eq_graphs and gaussianSeries_eq_graphSeries (FieldTheory/Gaussian/FeynmanSeries.lean) and formalIntegral (FieldTheory/ZeroDim/FormalIntegral.lean). Result: match. (3.1.4) at a = 1, λ₄ = -g and λ_d = 0 otherwise gives, at g^m, (-1)^m Σ_Γ 1/|Aut Γ| over the vacuum graphs with m quartic vertices on the left and (4m-1)!! (-1)^m/(m! 24^m), the normalised Gaussian moment, on the right; the Lean coefficient (-1)^m/m! ∫ e^{-x²/2}(x⁴/24)^m dx is √(2π) times this, the √(2π) being the unnormalised ∫ e^{-x²/2} dx (Borinsky normalises by √(2πħ)); the sign (-1)^m is λ₄^m. Proposition 2.3.1 is orbit-stabilizer for P_{m,k} acting on all half-edge and vertex labels; graphSeries sums over the orbits of S_d ≀ S_m on the pairings of the legs of m fixed vertices of degree d ≥ 1, whose stabilizers are the half-edge automorphisms, i.e. Aut Γ (the vertex map is induced), so the factor 1/|Aut Γ| is the same. formalIntegral has the coefficients of (3.1.2) at ħ^k, summed over m ≤ 2k, which is the whole sum for V ∈ x³ℝ[[x]], the source hypothesis. Scope: Corollary 2.3.1 allows vertices of mixed degree and external legs; gaussianSeries_eq_graphSeries has one vertex degree and vacuum graphs (with any covariance S), which covers the quartic statement of m1. The differences are those of docs/cards/feynman-graph-expansion.md section 3."}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
@@ -2772,7 +2789,7 @@ tasks:
       - {"id": "m2", "kind": "main", "text": "The right-hand side, as a function of the dimension d, extends to a meromorphic function on ℂ whose poles are exactly the points d = 2ν + 2j, j ∈ ℕ, all simple", "decls": ["Lightlike.FieldTheory.DimReg.dimRegMaster", "Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster", "Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster", "Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster", "Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster"], "hint": "Mathlib Meromorphic.Gamma (Mathlib/Analysis/Meromorphic/Complex.lean), differentiableAt_Gamma; Tau Ceti Analysis/SpecialFunctions/Gamma/Residue.lean (cite). Weinzierl §2.4.5 (read): Γ and B continue the results in D"}
       - {"id": "t1", "kind": "trust", "text": "The massive tadpole (ν = 1, q = 0, M = m²) is π^{d/2} Γ(1 − d/2) m^{d−2}, with simple poles at d = 2, 4, 6, …", "decls": ["Lightlike.FieldTheory.DimReg.integral_tadpole_eq", "Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole", "Lightlike.FieldTheory.DimReg.analyticAt_tadpole"], "hint": "The special case of m1 and m2"}
       - {"id": "t2", "kind": "trust", "text": "A hard-cutoff scheme (|k| ≤ Λ) gives a different finite part of the tadpole at d = 4 than the dimensionally regularised value", "decls": ["Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne"], "hint": "Compare the Λ-expansion of the cutoff integral with the Laurent expansion of t1 at d = 4 − 2ε"}
-      - {"id": "r1", "kind": "review", "text": "The master formula and its poles match Weinzierl, arXiv:hep-ph/0604068, §2.2 and §2.4.5", "review_evidence": null}
+      - {"id": "r1", "kind": "review", "text": "The master formula and its poles match Weinzierl, arXiv:hep-ph/0604068, §2.2 and §2.4.5", "review_evidence": "Independent review (a session that wrote none of the FT3 code) of integral_oneLoop (m1) and dimRegMaster, meromorphic_dimRegMaster, integral_oneLoop_eq_dimRegMaster, meromorphicOrderAt_dimRegMaster and analyticAt_dimRegMaster (m2) against Weinzierl, arXiv:hep-ph/0604068, read at §2.2 (2.13)-(2.17), §2.4.3 (2.40) (Wick rotation), §2.4.5 (2.45)-(2.50) and §2.4.6 eq. (2.63), p. 15. §2.2 and §2.4.5, the locations this item names, give the axioms of dimensional regularisation and the Gamma function; the master formula itself is (2.63). m1: (2.63) is stated in Minkowski space with the measure dᴰk/(iπ^{D/2}); after the Wick rotation (2.40) and the shift k → k − q (completing the square, as in the source's examples), its case a = 0, U = 1 reads ∫ dᴰK/π^{D/2} (K² + F)^{−ν} = Γ(ν − D/2)/Γ(ν) F^{D/2−ν} with F = M − |q|², which is integral_oneLoop with the same constants and exponent. The Lean is Euclidean from the start, with no scale μ, and proves integrability for every integer 0 < d < 2ν, where the source states the formula formally. Difference: (2.63) has a numerator power (−k²)^a and a general U, and the Lean is its case a = 0, U = 1. m2: §2.4.5 states that Γ has poles at x = 0, −1, −2, …; with π^{d/2} and F^{d/2−ν} entire and nonzero in d for F > 0, the poles of the right-hand side in d are d = 2ν + 2j, j ∈ ℕ, all simple, which is m2. The source does not print the poles of the formula in d; they are this composition. Result: m2 MATCH; m1 NARROWER, the case a = 0, U = 1 of (2.63).", "gap": "the master formula is the case a = 0, U = 1 of Weinzierl eq. (2.63): no numerator power (−k²)^a and no general U > 0"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT4"
     kind: "milestone"
@@ -2796,7 +2813,7 @@ tasks:
       - {"id": "m1", "kind": "main", "text": "Near a hyperbolic fixed point the flow is governed by its linearization: the relevant directions are the eigenvectors with positive eigenvalues, and ν is the inverse of the largest positive one", "decls": ["Lightlike.FieldTheory.RG.flow_near_hyperbolic_fixedPoint", "Lightlike.FieldTheory.RG.nuExponent_eq_inv_sSup_unstable", "Lightlike.ODE.hyperbolic_local_manifolds", "Lightlike.ODE.eigenvector_mem_iff"]}
       - {"id": "m2", "kind": "main", "text": "The one-loop φ⁴ flow in 4 − ε dimensions has the Gaussian and the Wilson–Fisher fixed points, and the Wilson–Fisher point is hyperbolic for small ε > 0", "decls": ["Lightlike.FieldTheory.RG.oneLoopFlow_eq_zero_iff", "Lightlike.FieldTheory.RG.hasFDerivAt_oneLoopFlow", "Lightlike.FieldTheory.RG.wilsonFisher_hyperbolic"]}
       - {"id": "t1", "kind": "trust", "text": "At the Wilson–Fisher point, ν = 1/2 + ε/12 + O(ε²) at one loop for N = 1", "decls": ["Lightlike.FieldTheory.RG.nu_wilsonFisher_one", "Lightlike.FieldTheory.RG.nu_wilsonFisher_one_isBigO", "Lightlike.FieldTheory.RG.lamWF_isGreatest"]}
-      - {"id": "t2", "kind": "trust", "text": "The Gaussian fixed point gives ν = 1/2", "decls": ["Lightlike.FieldTheory.RG.nu_gaussian"]}
+      - {"id": "t2", "kind": "trust", "text": "The Gaussian fixed point gives ν = 1/2", "decls": ["Lightlike.FieldTheory.RG.nu_gaussian", "Lightlike.FieldTheory.RG.nuExponent_gaussian"]}
       - {"id": "r1", "kind": "review", "text": "The flow, the fixed points and ν match the cited source", "review_evidence": null, "hint": "Source difference, for the maintainers: the cited location, Delamotte cond-mat/0702365 §2.5.3 (read), treats exponents in the local potential approximation of the non-perturbative RG and does not state the one-loop flow or ν = 1/2 + ε/12; another location or source is needed"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-FT5"
@@ -2846,7 +2863,7 @@ tasks:
       - {"id": "m1", "kind": "main", "text": "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate", "decls": ["Lightlike.FieldTheory.fenchelMoreau_euclidean", "Lightlike.FieldTheory.fenchelBiconj_eq_iff"], "hint": "EXISTS in Tau Ceti: TauCeti.fenchelConjugate_flip_fenchelConjugate_eq (TauCeti/Analysis/Convex/FenchelMoreau.lean:212, locally convex spaces, Apache 2.0); Conjugate.lean 371, FenchelMoreau.lean 388, Legendre.lean 117, about 2190 lines with their dependencies; Mathlib's 1000.yaml lists the theorem as not formalized"}
       - {"id": "m2", "kind": "main", "text": "In zero dimensions the Legendre transform of W = log Z generates the one-particle-irreducible graphs of FT1's expansion", "decls": [], "hint": "FT1's graph expansion is on main: Lightlike.FieldTheory.integral_homogPoly_pow_graphs (LL-0323)"}
       - {"id": "t1", "kind": "trust", "text": "The Gaussian W(J) = J²/2 gives Γ(φ) = φ²/2", "decls": ["Lightlike.FieldTheory.fenchelConj_half_sq", "Lightlike.FieldTheory.fenchelBiconj_half_sq"], "hint": "Tau Ceti legendreTransformToReal_norm_sq_div_two (Legendre.lean)"}
-      - {"id": "t2", "kind": "trust", "text": "The order-g one-particle-irreducible vertex of the quartic model is computed", "decls": ["Lightlike.FieldTheory.legendre_quartic", "Lightlike.FieldTheory.legendre_quartic_vertices"]}
+      - {"id": "t2", "kind": "trust", "text": "The order-g one-particle-irreducible vertex of the quartic model is computed", "decls": ["Lightlike.FieldTheory.legendre_quartic", "Lightlike.FieldTheory.legendre_quartic_vertices", "Lightlike.FieldTheory.quarticW_fst_eval", "Lightlike.FieldTheory.quarticW_snd_eval", "Lightlike.FieldTheory.quarticZ_first_order"]}
       - {"id": "t3", "kind": "trust", "text": "A non-convex function is shown to differ from its biconjugate", "decls": ["Lightlike.FieldTheory.fenchelBiconj_ne_of_not_convex"]}
       - {"id": "r1", "kind": "review", "text": "The statements match the cited sources", "review_evidence": null, "hint": "Source difference, for the maintainers: the cited location, Delamotte cond-mat/0702365 eq. (2.29) (read), is the delta-function limit of the regulator; the Legendre transform is eq. (2.24), where Γ is called the generating functional of the 1PI functions; Fenchel–Moreau is not in Delamotte (a convex-analysis source is needed, e.g. Rockafellar)"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
@@ -3014,7 +3031,7 @@ tasks:
     checklist:
       - {"id": "m1", "kind": "main", "text": "The r = 3 Turaev–Viro state sum is an invariant of closed combinatorial 3-manifolds up to PL homeomorphism", "decls": ["Lightlike.TV.turaevViro3_plHomeomorphic"]}
       - {"id": "m2", "kind": "main", "text": "For the Ponzano–Regge amplitude, the invariance up to PL homeomorphism that follows is stated exactly, given the cutoff and gauge-tree conditions: if triangulations of one manifold have a common forward descendant under Pachner moves, then every gauge-fixed amplitude of each is a gauge-fixed amplitude of the descendant at some tree and cutoff", "decls": ["Lightlike.PR.CommonForward.ampValues_subset", "Lightlike.PR.ampValues_mono_forward", "Lightlike.PR.ampValues_move32_subset", "Lightlike.PR.ampValues_move41_subset"], "hint": "The statement is CommonForward.ampValues_subset: it has the common forward descendant as an antecedent, so it is proven without any open hypothesis. That any two triangulations of one manifold have such a descendant (PachnerForwardHyp, used by the conditional triangulation_independence_of_pachner, LL-0522) is the milestone PL7c."}
-      - {"id": "p1", "kind": "piece", "text": "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices", "decls": ["Lightlike.TV.turaevViro3_move32", "Lightlike.TV.turaevViro3_move41", "Lightlike.TV.turaevViro3_moveEquiv3"]}
+      - {"id": "p1", "kind": "piece", "text": "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices", "decls": ["Lightlike.TV.turaevViro3_move32", "Lightlike.TV.turaevViro3_move41", "Lightlike.TV.turaevViro3_moveEquiv3", "Lightlike.TV.turaevViro3_mapComplex3"]}
       - {"id": "p2", "kind": "piece", "text": "The inputs from PL2 and PL4: Pachner's theorem on Complex3 and Newman's theorem", "decls": ["Lightlike.PL.pachner3", "Lightlike.PL.SComplex.StellarEquiv.of_plHomeomorphic"]}
       - {"id": "r1", "kind": "review", "text": "The statement of the Ponzano–Regge invariance (docs/notes/pl7a-ponzano-regge.md and the PLInvariance docstring) says exactly which invariance up to PL homeomorphism follows, and matches the declarations of m2; the prose is not a Lean theorem, so a reviewer checks it", "review_evidence": "Compared docs/notes/pl7a-ponzano-regge.md (read in full, 50 lines) and the module docstrings of Lightlike/TuraevViro/PLInvariance.lean and Lightlike/PonzanoRegge/TriangulationIndependence/Main.lean with the Lean statements on main (dd1c19ca3): triangulation_independence_of_pachner (hypothesis PachnerForwardHyp Same; Same K K' gives K'' with ampValues K ⊆ ampValues K'' and ampValues K' ⊆ ampValues K''), ampValues_mono_forward (ForwardMoves K K' gives ampValues K ⊆ ampValues K'), ampValues_move32_subset and ampValues_move41_subset (the smaller complex has the smaller value set), and CommonForward.ampValues_subset, whose statement is the text of m2 and which the first theorem applies. Result: the note says that no equality and no unconditional invariance follows, only the inclusion along forward moves under PachnerForwardHyp; the PLInvariance docstring says the same ('Nothing here concerns the Ponzano–Regge amplitude: its regularised values are only included in one another along forward moves'); both match the declarations. Two differences found and recorded: (1) the decls of m2 name triangulation_independence_of_pachner, the hypothesis form, while the item text is the statement of CommonForward.ampValues_subset, which is unconditional and not listed; (2) the note's backlog called PachnerForwardHyp an open question; after the maintainers' decision of 27 Nov it points to the milestone PL7c, which carries the unconditional version. Not checked here: the comparison of turaevViro3_plHomeomorphic with Turaev, Chapter VII, which the PLInvariance docstring states as pending."}
       - {"id": "p4", "kind": "piece", "text": "A stellar subdivision of a closed combinatorial 3-manifold at a tetrahedron or a triangle is a sequence of forward Pachner moves (2-3 and 1-4 only); at an edge the complex and its subdivision have a common forward descendant, and no edge subdivision is itself a forward descendant", "decls": ["Lightlike.PR.ofComplex3_move14_eq_starAt", "Lightlike.PR.ForwardMoves.exists_starAt_triangle", "Lightlike.PR.commonForward_starAt_edge", "Lightlike.PR.not_forwardMoves_starAt_edge", "Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold", "Lightlike.PR.commonForward_starAt_edge_of_isCombManifold"], "hint": "Edge subdivisions are not forward: forward moves only add edges (Lightlike.PR.ForwardMoves.edges_subset) and the subdivision at an edge deletes it (Lightlike.PR.not_forwardMoves_starAt_edge, proved). Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions; reused move14, move23, edges_move23, edges_move14, CommonForward and SComplex.starAt from the library."}
@@ -5255,7 +5272,7 @@ tasks:
     area: "spin-foams"
     tier: "frontier"
     source_class: "sourced"
-    source: "eprl-2008; engle-pereira-2009, Section 4"
+    source: "eprl-2008; engle-pereira-2009, Section 4; ding-rovelli-2010, eq. (24)"
     priority: 9
     priority_basis: "highly cited"
     size: "L"
