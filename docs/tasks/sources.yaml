@@ -2391,6 +2391,7 @@ milestones:
     class: sourced
     refs:
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
+      - {ref: dittrich-freidel-speziale-2007, location: "eq. (33)", check: "zero deficit angles"}
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (7)", check: "dihedral angles"}
       - {ref: brw-1999, location: "eq. (6)", check: "Jacobian"}
   SF3:
