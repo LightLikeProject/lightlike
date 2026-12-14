@@ -3593,3 +3593,4 @@ import Lightlike.Diagram.BandRelabel
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TuraevViro.Star33JBCert
+import Lightlike.TuraevViro.Star33JBEnds
