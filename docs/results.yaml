@@ -6581,7 +6581,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CompactDualIso.lean
   decls: [Lightlike.OperatorAlgebras.compact_dual_eq_traceClass_proof]
-  status: proven
+  status: partial
+  gap: "source unread: Reed–Simon, Methods of Modern Mathematical Physics I (1972), Theorem VI.26"
   tier: established
   source: pending
   review: kernel-checked
