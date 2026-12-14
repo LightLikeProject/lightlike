@@ -394,13 +394,13 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 92. Lightlike/OperatorAlgebras/PureStates.lean - `OperatorAlgebras.PureStates.states`, `OperatorAlgebras.PureStates.IsPure`,
     `OperatorAlgebras.PureStates.mul_of_isPure`, `OperatorAlgebras.PureStates.exists_eq_eval_of_mul`,
     `OperatorAlgebras.PureStates.isPure_evalAt`, `OperatorAlgebras.PureStates.isPure_iff_exists_eval`,
-    `OperatorAlgebras.PureStates.isPure_iff_mul`
+    `OperatorAlgebras.PureStates.isPure_iff_mul`, `OperatorAlgebras.PureStates.exists_homeomorph_pureState`
 93. Lightlike/OperatorAlgebras/TestsPureStates.lean - `OperatorAlgebras.PureStates.isPure_evalAt_true`,
     `OperatorAlgebras.PureStates.not_isPure_half` (a mixed state of `C(Bool)`)
 94. Lightlike/OperatorAlgebras/PureStatesC0.lean - `OperatorAlgebras.PureStates.states₀`, `OperatorAlgebras.PureStates.IsPure₀`,
     `OperatorAlgebras.PureStates.ext`, `OperatorAlgebras.PureStates.ext_mem_states`, `OperatorAlgebras.PureStates.isPure_ext`,
     `OperatorAlgebras.PureStates.evalAt₀`, `OperatorAlgebras.PureStates.isPure₀_evalAt₀`,
-    `OperatorAlgebras.PureStates.isPure₀_iff_exists_eval`
+    `OperatorAlgebras.PureStates.isPure₀_iff_exists_eval`, `OperatorAlgebras.PureStates.exists_homeomorph_pureState₀`
 95. Lightlike/OperatorAlgebras/Wasserstein.lean - `OperatorAlgebras.Transport.couplings`,
     `OperatorAlgebras.Transport.prod_mem_couplings`, `OperatorAlgebras.Transport.wasserstein1`,
     `OperatorAlgebras.Transport.integral_sub_le_of_mem_couplings`, `OperatorAlgebras.Transport.integral_sub_le_wasserstein1`,

@@ -22,8 +22,9 @@ For a compact Hausdorff space `X`:
   `C(X, ℂ)`, Mathlib's `ContinuousMap.ideal_isMaximal_iff`);
 * `isPure_eval`: every evaluation is pure;
 * `isPure_iff_exists_eval`, `isPure_iff_mul`: the pure states are exactly the evaluations at points, and exactly the
-  multiplicative states. With Mathlib's `WeakDual.CharacterSpace.homeoEval` (`X ≃ₜ` the characters of `C(X, ℂ)`) this
-  is Theorem 2.12.9 for compact `X`.
+  multiplicative states;
+* `exists_homeomorph_pureState`: the pure state space `PureState X` with the weak-* topology is homeomorphic to `X`
+  by `x ↦ ω_x`, Theorem 2.12.9 for compact `X`.
 -/
 
 open scoped ComplexOrder
@@ -298,5 +299,68 @@ theorem isPure_iff_mul (ω : C(X, ℂ) →ₗ[ℂ] ℂ) :
     obtain ⟨x, hx⟩ := exists_eq_eval_of_mul hs hmul
     rw [show ω = evalAt x from LinearMap.ext hx]
     exact isPure_evalAt x
+
+/-! ### The pure state space with the weak-* topology is homeomorphic to `X` -/
+
+section Topology
+
+variable (X)
+
+/-- **The pure state space** of `C(X)`: the pure states, as a type. -/
+def PureState : Type _ := {ω : C(X, ℂ) →ₗ[ℂ] ℂ // IsPure X ω}
+
+/-- **The weak-* topology** on the pure states: the coarsest topology for which `ω ↦ ω f` is continuous for every
+`f ∈ C(X)` (Landsman, p. 46, the relative w*-topology). -/
+noncomputable instance : TopologicalSpace (PureState X) :=
+  TopologicalSpace.induced (fun ω : PureState X => fun f : C(X, ℂ) => ω.1 f) inferInstance
+
+variable {X}
+
+/-- The evaluation at a point, as a pure state. -/
+noncomputable def toPureState (x : X) : PureState X := ⟨evalAt x, isPure_evalAt x⟩
+
+/-- The evaluations depend continuously on the point, for the weak-* topology. -/
+theorem continuous_toPureState : Continuous (toPureState : X → PureState X) :=
+  continuous_induced_rng.2 (continuous_pi fun f => by simpa [toPureState] using f.continuous)
+
+/-- **Distinct points give distinct evaluations** (Urysohn's lemma separates two points of a compact Hausdorff
+space by a continuous function). -/
+theorem toPureState_injective : Function.Injective (toPureState : X → PureState X) := by
+  intro x y hxy
+  by_contra hne
+  obtain ⟨f, hfx, hfy, -⟩ := exists_continuous_zero_one_of_isClosed (isClosed_singleton (x := x))
+    (isClosed_singleton (x := y)) (Set.disjoint_singleton.2 hne)
+  have h1 : f x = 0 := hfx (Set.mem_singleton x)
+  have h2 : f y = 1 := hfy (Set.mem_singleton y)
+  have h := congrArg (fun ω : PureState X => ω.1 (⟨fun z => (f z : ℂ), Complex.continuous_ofReal.comp f.continuous⟩ :
+    C(X, ℂ))) hxy
+  simp [toPureState, h1, h2] at h
+
+/-- Every pure state is an evaluation at a point (`isPure_iff_exists_eval`). -/
+theorem toPureState_surjective : Function.Surjective (toPureState : X → PureState X) := by
+  rintro ⟨ω, hω⟩
+  obtain ⟨x, rfl⟩ := (isPure_iff_exists_eval ω).1 hω
+  exact ⟨x, rfl⟩
+
+/-- The weak-* topology on the pure states is Hausdorff (a pure state is determined by its values). -/
+instance : T2Space (PureState X) :=
+  T2Space.of_injective_continuous (f := fun ω : PureState X => fun f : C(X, ℂ) => ω.1 f)
+    (fun _ _ h => Subtype.ext (LinearMap.ext fun f => congrFun h f)) continuous_induced_dom
+
+/-- The homeomorphism `x ↦ ω_x` of `X` onto its pure state space: a continuous bijection from a compact space onto a
+Hausdorff space. -/
+noncomputable def pureStateHomeomorph : X ≃ₜ PureState X :=
+  Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective toPureState
+    ⟨toPureState_injective, toPureState_surjective⟩) continuous_toPureState
+
+/-- The homeomorphism sends a point to its evaluation. -/
+@[simp] theorem pureStateHomeomorph_apply (x : X) : pureStateHomeomorph x = toPureState x := rfl
+
+/-- **The pure state space of `C(X)` with the weak-* topology is homeomorphic to `X`** (Landsman, Theorem 2.12.9,
+p. 46, for compact `X`), by `x ↦ ω_x`. -/
+theorem exists_homeomorph_pureState : ∃ e : X ≃ₜ PureState X, ∀ x, (e x).1 = evalAt x :=
+  ⟨pureStateHomeomorph, fun _ => rfl⟩
+
+end Topology
 
 end Lightlike.OperatorAlgebras.PureStates
