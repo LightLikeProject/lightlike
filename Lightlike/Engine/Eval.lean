@@ -504,6 +504,52 @@ theorem Rule.sound_swap (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLo
   rw [sh_sh, sh_sh] at hl
   rw [hl]
 
+/-- As main's `bundleX_inv_one_mul_strandT`, for any crossing scalar `c` of the model generators. -/
+lemma bundleX_inv_one_mul_strandT_gen (a : kˣ) (c : k) (hc : c ≠ 0) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (t : ℕ) : ∀ m, bundleX c⁻¹ (eA a) t 1 m * strandT c (eA a) t m = 1
+  | 0 => by simp [bundleX, strandT]
+  | m + 1 => by
+    have hinv : cross c⁻¹ (eA a) (t + m) * cross c (eA a) (t + m) = 1 := by
+      have := crossInv_mul_cross (a := c) hc hTL (t + m)
+      simpa [crossInv, cross, inv_inv] using this
+    simp only [bundleX, strandT, one_mul]
+    rw [show t + m + 0 = t + m by ring, mul_assoc, ← mul_assoc (bundleX _ _ _ _ _),
+      bundleX_inv_one_mul_strandT_gen a c hc hTL t m, one_mul, hinv]
+
+/-- **The inverse bundle crossing undoes the bundle crossing**, for any crossing scalar `c` of the model generators
+(main's `bundleX_inv_mul` is `c = a`; the scalar `a⁻¹` gives the other order). -/
+theorem bundleX_inv_mul_gen (a : kˣ) (c : k) (hc : c ≠ 0) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (s m : ℕ) : ∀ b, bundleX c⁻¹ (eA a) s b m * bundleX c (eA a) s m b = 1
+  | 0 => by simp [bundleX, bundleX_zero_block_gen]
+  | b + 1 => by
+    have hTL' : IsTL (-(c⁻¹ ^ 2 + c⁻¹⁻¹ ^ 2)) (eA (k := k) a) := by simpa [inv_inv, add_comm] using hTL
+    rw [bundleX_split_last hTL' s b m, bundleX]
+    calc bundleX c⁻¹ (eA a) s b m * bundleX c⁻¹ (eA a) (s + b) 1 m *
+          (strandT c (eA a) (s + b) m * bundleX c (eA a) s m b)
+        = bundleX c⁻¹ (eA a) s b m * (bundleX c⁻¹ (eA a) (s + b) 1 m *
+            strandT c (eA a) (s + b) m) * bundleX c (eA a) s m b := by simp only [mul_assoc]
+      _ = 1 := by rw [bundleX_inv_one_mul_strandT_gen a c hc hTL, mul_one, bundleX_inv_mul_gen a c hc hTL s m b]
+
+omit [DecidableEq L] in
+/-- Soundness of `R2`: a crossing followed by the inverse crossing is the identity. -/
+theorem Rule.sound_R2 (D : S.C → Module.End k (ModelSpace k)) (ℓ m : L) (s : Sense) (X : List L) :
+    Word.eval a ν D X (Rule.lhs (.R2 ℓ m s : Rule L S)) =
+      (((Rule.R2 ℓ m s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, List.cons_append, List.nil_append, List.take_zero,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul, one_mul]
+  rw [show colSum ν ([] : List L) = 0 from rfl, sh_zero_left', sh_zero_left']
+  cases s with
+  | pos =>
+    simp only [Sense.neg', Gen.op]
+    rw [Units.val_inv_eq_inv_val, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl]
+    rw [bundleX_inv_mul_gen a (a : k) a.ne_zero (isTL_eA a), one_mul]
+  | neg =>
+    simp only [Sense.neg', Gen.op]
+    rw [Units.val_inv_eq_inv_val, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl]
+    have := bundleX_inv_mul_gen a ((a : k)⁻¹) (inv_ne_zero a.ne_zero) (isTL_eA_inv a) 0 (ν ℓ) (ν m)
+    rw [inv_inv] at this
+    rw [this, one_mul]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -517,6 +563,7 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | zag ℓ => exact Rule.sound_zag D hD ℓ hc X Y h
   | loop ℓ => exact Rule.sound_loop D ℓ hc X
   | swap g₁ g₂ d => exact Rule.sound_swap D hD g₁ g₂ d X Y h
+  | R2 ℓ m s => exact Rule.sound_R2 D ℓ m s X
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
