@@ -208,6 +208,148 @@ theorem isKMS_boltz (H : Matrix (Fin n) (Fin n) ℂ) : IsKMS H (boltz H (-1)) 1 
         (boltz H (-1) * boltz H 1) * (B * (boltz H (-1) * A)) by simp only [Matrix.mul_assoc], hρ, Matrix.one_mul]
   rw [hE, ← hk, L, R]
 
+/-! ### The tensor-product form (Witten, Section 4.1)
+
+`H₁ ⊗ H₂ = ℂⁿ ⊗ ℂⁿ` in coordinates: a vector is `v : Fin n × Fin n → ℂ`, with `v (i, j)` the coefficient of `|i⟩|j⟩'`;
+the operator `a ⊗ 1` is the Kronecker matrix `a ⊗ₖ 1`. For `Ψ = Σₖ cₖ |k⟩|k⟩'` with every `cₖ ≠ 0`, the Tomita operator
+`S_Ψ ((a ⊗ 1) Ψ) = (a† ⊗ 1) Ψ` (Witten (4.4)) and the modular operator `Δ = S†S` with `Δ |j⟩|i⟩' = (|c_j|²/|c_i|²) |j⟩|i⟩'`
+(4.11), that is `Δ = ρ₁ ⊗ ρ₂⁻¹` (4.26). For `ρ = e^{-H}` with diagonal `H`, the coefficient array of `y` identifies the
+Hilbert–Schmidt picture above with this one, with `cₖ = e^{-hₖ/2}`, the diagonal of `ρ^{1/2}` (`matVec_tomita_diagonal`). -/
+
+section Tensor
+
+open scoped Kronecker
+
+/-- `Ψ = Σₖ cₖ |k⟩|k⟩'` in coordinates. -/
+def schmidtVec (c : Fin n → ℂ) : Fin n × Fin n → ℂ := fun p => if p.1 = p.2 then c p.1 else 0
+
+/-- **The Tomita operator of `Ψ`** on `H₁ ⊗ H₂`: `(S v)(i, j) = conj (v (j, i)) c_j / conj c_i`. -/
+def tomitaTensor (c : Fin n → ℂ) (v : Fin n × Fin n → ℂ) : Fin n × Fin n → ℂ :=
+  fun p => star (v (p.2, p.1)) * c p.2 / star (c p.1)
+
+/-- **The modular operator of `Ψ`**: `(Δ v)(j, i) = (|c_j|²/|c_i|²) v (j, i)`. -/
+def modTensor (c : Fin n → ℂ) (v : Fin n × Fin n → ℂ) : Fin n × Fin n → ℂ :=
+  fun p => ((Complex.normSq (c p.1) / Complex.normSq (c p.2) : ℝ) : ℂ) * v p
+
+/-- The coefficient array of a matrix, `|i⟩|j⟩' ↦ y i j`. -/
+def matVec (y : Matrix (Fin n) (Fin n) ℂ) : Fin n × Fin n → ℂ := fun p => y p.1 p.2
+
+/-- `((a ⊗ 1) Ψ)(i, j) = a i j c_j`. -/
+lemma kron_one_mulVec_schmidtVec (a : Matrix (Fin n) (Fin n) ℂ) (c : Fin n → ℂ) (i j : Fin n) :
+    ((a ⊗ₖ (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ schmidtVec c) (i, j) = a i j * c j := by
+  rw [mulVec, dotProduct, Finset.sum_eq_single (j, j)]
+  · simp [schmidtVec]
+  · rintro ⟨k, l⟩ - hkl
+    simp only [kroneckerMap_apply, one_apply, schmidtVec]
+    by_cases hl : j = l
+    · subst hl
+      have hk : k ≠ j := fun h => hkl (by rw [h])
+      simp [hk]
+    · simp [hl]
+  · simp
+
+/-- **`Ψ` is separating for `A = M_n ⊗ 1`**: `(a ⊗ 1) Ψ` determines `a`. -/
+theorem kron_one_mulVec_schmidtVec_injective {c : Fin n → ℂ} (hc : ∀ k, c k ≠ 0)
+    {a b : Matrix (Fin n) (Fin n) ℂ}
+    (h : (a ⊗ₖ (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ schmidtVec c = (b ⊗ₖ (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ schmidtVec c) :
+    a = b := by
+  ext i j
+  have hij := congrFun h (i, j)
+  rw [kron_one_mulVec_schmidtVec, kron_one_mulVec_schmidtVec] at hij
+  exact mul_right_cancel₀ (hc j) hij
+
+/-- **`Ψ` is cyclic for `A = M_n ⊗ 1`**: every vector of `H₁ ⊗ H₂` is `(a ⊗ 1) Ψ`. -/
+theorem exists_kron_one_mulVec_schmidtVec {c : Fin n → ℂ} (hc : ∀ k, c k ≠ 0) (v : Fin n × Fin n → ℂ) :
+    ∃ a : Matrix (Fin n) (Fin n) ℂ, (a ⊗ₖ (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ schmidtVec c = v := by
+  refine ⟨Matrix.of fun i j => v (i, j) / c j, ?_⟩
+  funext ⟨i, j⟩
+  rw [kron_one_mulVec_schmidtVec, of_apply, div_mul_cancel₀ _ (hc j)]
+
+/-- **Witten (4.4)**: `S_Ψ ((a ⊗ 1) Ψ) = (a† ⊗ 1) Ψ`. -/
+theorem tomitaTensor_apply {c : Fin n → ℂ} (hc : ∀ k, c k ≠ 0) (a : Matrix (Fin n) (Fin n) ℂ) :
+    tomitaTensor c ((a ⊗ₖ (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ schmidtVec c) =
+      (aᴴ ⊗ₖ (1 : Matrix (Fin n) (Fin n) ℂ)) *ᵥ schmidtVec c := by
+  funext ⟨i, j⟩
+  have hi : star (c i) ≠ 0 := star_ne_zero.mpr (hc i)
+  simp only [tomitaTensor]
+  rw [kron_one_mulVec_schmidtVec, kron_one_mulVec_schmidtVec, conjTranspose_apply, div_eq_iff hi, star_mul']
+  ring
+
+/-- **`Δ = S†S`** for the inner product `⟨v, w⟩ = Σ conj (v p) w p` of `H₁ ⊗ H₂`: `⟨S v, S w⟩ = ⟨w, Δ v⟩`. -/
+theorem inner_tomitaTensor {c : Fin n → ℂ} (hc : ∀ k, c k ≠ 0) (v w : Fin n × Fin n → ℂ) :
+    ∑ p, star (tomitaTensor c v p) * tomitaTensor c w p = ∑ p, star (w p) * modTensor c v p := by
+  refine Fintype.sum_equiv (Equiv.prodComm (Fin n) (Fin n)) _ _ fun ⟨i, j⟩ => ?_
+  have hi : (starRingEnd ℂ) (c i) ≠ 0 := (map_ne_zero _).mpr (hc i)
+  have hi' : c i ≠ 0 := hc i
+  simp only [Equiv.prodComm_apply, Prod.swap_prod_mk, tomitaTensor, modTensor]
+  push_cast
+  rw [Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_conj_mul_self]
+  simp only [Complex.star_def, map_div₀, map_mul, Complex.conj_conj]
+  field_simp
+
+/-- **Witten (4.11)**: `Δ |j⟩|i⟩' = (|c_j|²/|c_i|²) |j⟩|i⟩'`. -/
+theorem modTensor_single (c : Fin n → ℂ) (j i : Fin n) :
+    modTensor c (Pi.single (j, i) 1) =
+      ((Complex.normSq (c j) / Complex.normSq (c i) : ℝ) : ℂ) • Pi.single (j, i) 1 := by
+  funext p
+  by_cases hp : p = (j, i)
+  · subst hp; simp [modTensor]
+  · simp [modTensor, hp]
+
+/-- **Witten (4.26)**: `Δ = ρ₁ ⊗ ρ₂⁻¹` with `ρ₁ = ρ₂ = diag (|cₖ|²)` the reduced density matrices of `Ψ`. -/
+theorem modTensor_eq_kron (c : Fin n → ℂ) (v : Fin n × Fin n → ℂ) :
+    modTensor c v = (diagonal (fun k => (Complex.normSq (c k) : ℂ)) ⊗ₖ
+      diagonal (fun k => ((Complex.normSq (c k) : ℂ))⁻¹)) *ᵥ v := by
+  funext ⟨i, j⟩
+  rw [mulVec, dotProduct, Finset.sum_eq_single (i, j)]
+  · simp only [modTensor, kroneckerMap_apply, diagonal_apply_eq]
+    push_cast
+    ring
+  · rintro ⟨k, l⟩ - hkl
+    simp only [kroneckerMap_apply, diagonal_apply]
+    by_cases hk : i = k
+    · subst hk
+      have hl : j ≠ l := fun h => hkl (by rw [h])
+      simp [hl]
+    · simp [hk]
+  · simp
+
+/-- The Boltzmann factor of a diagonal Hamiltonian is diagonal. -/
+lemma boltz_diagonal (h : Fin n → ℂ) (w : ℂ) :
+    boltz (diagonal h) w = diagonal fun k => Complex.exp (w * h k) := by
+  unfold boltz
+  rw [← Matrix.diagonal_smul, Matrix.exp_diagonal]
+  congr 1
+  funext i
+  simp [← Complex.exp_eq_exp_ℂ]
+
+/-- The scalar identity behind `matVec_tomita_diagonal`. -/
+lemma tomita_diagonal_entry (hi hj : ℝ) (w : ℂ) :
+    Complex.exp (((1 / 2 : ℝ) : ℂ) * (hi : ℂ)) * w * Complex.exp (((-1 / 2 : ℝ) : ℂ) * (hj : ℂ)) =
+      w * Complex.exp (-(hj : ℂ) / 2) / star (Complex.exp (-(hi : ℂ) / 2)) := by
+  have hs : star (Complex.exp (-(hi : ℂ) / 2)) = Complex.exp (-(hi : ℂ) / 2) := by
+    rw [Complex.star_def, ← Complex.exp_conj, map_div₀, map_neg, Complex.conj_ofReal, map_ofNat]
+  rw [hs, eq_div_iff (Complex.exp_ne_zero _)]
+  have e1 : ((-1 / 2 : ℝ) : ℂ) * (hj : ℂ) = -(hj : ℂ) / 2 := by push_cast; ring
+  have e2 : ((1 / 2 : ℝ) : ℂ) * (hi : ℂ) + -(hi : ℂ) / 2 = 0 := by push_cast; ring
+  rw [e1]
+  calc Complex.exp (((1 / 2 : ℝ) : ℂ) * (hi : ℂ)) * w * Complex.exp (-(hj : ℂ) / 2) * Complex.exp (-(hi : ℂ) / 2)
+      = Complex.exp (((1 / 2 : ℝ) : ℂ) * (hi : ℂ) + -(hi : ℂ) / 2) * w * Complex.exp (-(hj : ℂ) / 2) := by
+        rw [Complex.exp_add]; ring
+    _ = w * Complex.exp (-(hj : ℂ) / 2) := by rw [e2, Complex.exp_zero, one_mul]
+
+/-- **The identification with the Hilbert–Schmidt picture** in the Schmidt basis: for `ρ = e^{-H}` with `H = diag (hₖ)`
+real, the coefficient array of `S y = ρ^{-1/2} y† ρ^{1/2}` is `S_Ψ` of the coefficient array of `y`, for
+`Ψ = Σₖ e^{-hₖ/2} |k⟩|k⟩'`, the coefficient array of `ρ^{1/2}`. -/
+theorem matVec_tomita_diagonal (h : Fin n → ℝ) (y : Matrix (Fin n) (Fin n) ℂ) :
+    matVec (tomita (diagonal fun k => (h k : ℂ)) y) =
+      tomitaTensor (fun k => Complex.exp (-(h k : ℂ) / 2)) (matVec y) := by
+  funext ⟨i, j⟩
+  simp only [matVec, tomita, boltz_diagonal, diagonal_mul, mul_diagonal, conjTranspose_apply, tomitaTensor]
+  exact tomita_diagonal_entry (h i) (h j) _
+
+end Tensor
+
 /-- The Hamiltonian of a qubit with energy splitting `E`. -/
 def qubitHam (E : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := Matrix.diagonal ![0, E]
 

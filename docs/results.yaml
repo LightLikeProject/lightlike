@@ -6814,14 +6814,14 @@
   title: "The Tomita operator S(y) = ρ^{−1/2} y† ρ^{1/2} of a faithful state of a matrix algebra satisfies S(a ρ^{1/2}) = a† ρ^{1/2}, and Δ = S†S for the Hilbert-Schmidt inner product: Tr((S y)† S z) = Tr(z† Δ y)"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/ModularFinite.lean
-  decls: [Lightlike.OperatorAlgebras.tomita_apply, Lightlike.OperatorAlgebras.inner_tomita]
+  decls: [Lightlike.OperatorAlgebras.tomita_apply, Lightlike.OperatorAlgebras.inner_tomita, Lightlike.OperatorAlgebras.tomitaTensor_apply, Lightlike.OperatorAlgebras.inner_tomitaTensor, Lightlike.OperatorAlgebras.modTensor_single, Lightlike.OperatorAlgebras.modTensor_eq_kron, Lightlike.OperatorAlgebras.kron_one_mulVec_schmidtVec_injective, Lightlike.OperatorAlgebras.exists_kron_one_mulVec_schmidtVec, Lightlike.OperatorAlgebras.matVec_tomita_diagonal]
   status: proven
   tier: established
   source:
     refs:
       - {ref: jaksic-ogata-pautrat-pillet-2012, location: "§2.12.1, p. 63, eq. (2.34) and the polar-decomposition sentence after it", check: "modular operator"}
   review: kernel-checked
-  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), §2.12.1, p. 63, eq. (2.34) and the sentence after it (read): tomita_apply states that S is the map Aξρ ↦ A*ξρ with ξρ = ρ^{1/2}, and inner_tomita (Δ = S*S in inner-product form) follows from, but is not literally stated by, the sentence that J and Δ^{1/2} are the factors of the polar decomposition of that map; the Witten (2018) formulas (4.4) and (4.11) cited in the Lean docstrings were not compared. The state is given by a Hermitian H with rho = e^{-H} (not assumed to have trace one). Hypothesis: H Hermitian, stated in the Lean theorems. No unproved hypothesis."
+  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), §2.12.1, p. 63, eq. (2.34) and the sentence after it (read): tomita_apply states that S is the map Aξρ ↦ A*ξρ with ξρ = ρ^{1/2}, and inner_tomita (Δ = S*S in inner-product form) follows from, but is not literally stated by, the sentence that J and Δ^{1/2} are the factors of the polar decomposition of that map; the Witten (2018) formulas (4.4) and (4.11) cited in the Lean docstrings were not compared. The state is given by a Hermitian H with rho = e^{-H} (not assumed to have trace one). Hypothesis: H Hermitian, stated in the Lean theorems. No unproved hypothesis. The tensor-product form of Witten, Section 4.1: on H₁ ⊗ H₂ = ℂⁿ ⊗ ℂⁿ in coordinates, with A = M_n ⊗ 1 acting by Kronecker matrices and Ψ = Σₖ cₖ |k⟩|k⟩' (every cₖ ≠ 0), Ψ is cyclic and separating (exists_kron_one_mulVec_schmidtVec, kron_one_mulVec_schmidtVec_injective), S_Ψ((a ⊗ 1)Ψ) = (a† ⊗ 1)Ψ ((4.4), tomitaTensor_apply), ⟨S v, S w⟩ = ⟨w, Δ v⟩ (inner_tomitaTensor), Δ|j⟩|i⟩' = (|c_j|²/|c_i|²)|j⟩|i⟩' ((4.11), modTensor_single) and Δ = ρ₁ ⊗ ρ₂⁻¹ ((4.26), modTensor_eq_kron). In the Schmidt basis (H diagonal), the coefficient array of y identifies the Hilbert-Schmidt S above with S_Ψ for Ψ the coefficient array of ρ^{1/2} (matVec_tomita_diagonal)."
   since: unreleased
 - id: LL-0514
   title: "The geometric realisation of a finite simplicial complex is geometric: the vertex basis vectors are affinely independent, so the realised simplices meet in common faces"
