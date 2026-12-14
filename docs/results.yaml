@@ -3946,7 +3946,8 @@
   area: GR
   file: Lightlike/Dirac/StereoFriedrich.lean
   decls: [Lightlike.Dirac.eigen_sq_ge_friedrich_stereo]
-  status: proven
+  status: partial
+  gap: "Friedrich (as cited by Friedrich and Kirchberg (2001), Section 0) bounds every Dirac eigenvalue of a compact spin manifold with positive scalar curvature, n²/4 on the unit sphere; the Lean covers only C², compactly supported eigenspinors in the stereographic chart of the round sphere (so vanishing near the north pole), not all eigenspinors of a compact spin manifold."
   tier: established
   source:
     refs:
@@ -3959,7 +3960,8 @@
   area: GR
   file: Lightlike/Dirac/EigenGeneralK.lean
   decls: [Lightlike.Dirac.diracF_stereo_eigen_general]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, gives the full Dirac spectrum ±(n/2 + k) of Sⁿ with multiplicities 2^[n/2]·C(n+k−1, k); the Lean shows only that the displayed chart spinors on S² satisfy D f = ε(k+1) f (the zero spinor allowed), with no multiplicity, no completeness and no global regularity."
   tier: established
   source:
     refs:
@@ -3972,7 +3974,8 @@
   area: GR
   file: Lightlike/Dirac/ConnesDistance2.lean
   decls: [Lightlike.Dirac.connesDist_eq_norm]
-  status: proven
+  status: partial
+  gap: "Martinetti (2016), eqs. (2.7)-(2.10), defines the spectral distance as a supremum over the ball ‖[D, a]‖ ≤ 1 in the operator norm on L² spinors; the Lean distance is a supremum over C¹ functions with ‖cliff(grad f)‖ ≤ 1 pointwise, and the equality of the two (stated in the source, citing Rieffel) is not proved."
   tier: established
   source:
     refs:
@@ -3985,7 +3988,8 @@
   area: GR
   file: Lightlike/Dirac/ConnesDistance5.lean
   decls: [Lightlike.Dirac.circConnesDist_eq_iInf]
-  status: proven
+  status: partial
+  gap: "Martinetti (2016), eqs. (2.7) and (2.10), defines the spectral distance on the circle with the commutator norm ‖[D, f]‖ on a Hilbert space; the Lean distance is a supremum over periodic C¹ functions with |f′| ≤ 1, and neither the Hilbert space nor D is formalised for the circle."
   tier: established
   source:
     refs:
@@ -5111,7 +5115,8 @@
   area: GR
   file: Lightlike/Dirac/EigenAngular.lean
   decls: [Lightlike.Dirac.sphere_dirac_lower_bound, Lightlike.Dirac.modeMap_injective, Lightlike.Dirac.modeMap_eigen, Lightlike.Dirac.sphere_eigen_mode, Lightlike.Dirac.angG_flat_eigen, Lightlike.Dirac.dirac_angular]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, gives the eigenvalues of S² exactly as ±(k+1) with multiplicity exactly 2(k+1) and no other eigenvalues; the Lean gives only an injective linear map from k+1 copies of the spinor module into the ε(k+1)-eigenspinors in the chart, a lower bound on the multiplicity."
   tier: established
   source:
     refs:
@@ -5137,7 +5142,8 @@
   area: GR
   file: Lightlike/Dirac/EigenAngular.lean
   decls: [Lightlike.Dirac.angular_class_complete, Lightlike.Dirac.angG_flat_converse, Lightlike.Dirac.mode_complete, Lightlike.Dirac.odeOp_unique]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, describes all eigenspinors of S²; the Lean completeness holds only within the angular polynomial class, with G(−1) ≠ 0 and the decay condition n + 1 ≤ s assumed, so neither the exclusion of other eigenvalues nor the multiplicity 2(k+1) follows."
   tier: established
   source:
     refs:
@@ -5150,7 +5156,8 @@
   area: GR
   file: Lightlike/Dirac/EigenPole.lean
   decls: [Lightlike.Dirac.angular_class_complete_bounded, Lightlike.Dirac.decay_of_bounded, Lightlike.Dirac.degree_le_of_bounded, Lightlike.Dirac.level_of_degree]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, describes all eigenspinors of S²; the Lean removes the decay hypothesis by boundedness at the pole but only within the angular polynomial class, so completeness among all spinors of S² and the exact multiplicity remain open."
   tier: established
   source:
     refs:
@@ -7025,7 +7032,8 @@
   area: GR
   file: Lightlike/Dirac/ModeSphere.lean
   decls: [Lightlike.Dirac.chart_eigenspinor_quantized, Lightlike.Dirac.fourier_modes_isModeSol]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, gives the spectrum of all eigenspinors of S² with multiplicity 2(k+1); the Lean assumes the decay |g_i(x)| ≤ C/|x| for |x| ≥ 1 and λ ≠ 0, and concludes only λ = ±k for the integer k, without the multiplicities."
   tier: established
   source:
     refs:
