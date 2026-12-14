@@ -1725,7 +1725,7 @@ tasks:
       - {"id": "m2", "kind": "main", "text": "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ holds on the upper half-plane", "decls": ["Lightlike.HarmonicAnalysis.jacobi_theta_identity"], "hint": "Tau Ceti siegelFunction_pow_four_add_add (SiegelFunction/GammaTwo.lean, 281) is an equivalent eta-quotient form (Weber's identity)"}
       - {"id": "t1", "kind": "trust", "text": "The partition function is invariant under R ↔ 1/R in the stated units", "decls": ["Lightlike.HarmonicAnalysis.compactBosonZ_dual"]}
       - {"id": "t2", "kind": "trust", "text": "The partition function without the winding sum is shown not to be invariant under τ ↦ −1/τ", "decls": ["Lightlike.HarmonicAnalysis.bosonMomentumZ", "Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S"]}
-      - {"id": "r1", "kind": "review", "text": "The partition function and its units match Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance'", "review_evidence": null, "hint": "Book not read for the checklist (no open copy); comparison pending"}
+      - {"id": "r1", "kind": "review", "text": "The partition function and its units match Ginsparg, Applied conformal field theory (hep-th/9108028), §8.1, eq. (8.7)", "review_evidence": null, "hint": "The comparison source was Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance', which has no open copy. Ginsparg (8.7) states the compact-boson partition function Z = |η|⁻² Σ q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/2r ± nr and q = e^{2πiτ}"}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-CF5"
     kind: "milestone"

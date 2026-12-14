@@ -12,7 +12,7 @@ So far it covers spin-foam and state-sum quantum gravity with the topology, repr
 The [catalog](docs/RESULTS.md) has 775 entries: 625 proven results, 11 conditional results (proven
 under hypotheses that are named Lean propositions) and 1 stated target (the statement is defined in
 Lean, the proof is open); 138 further entries are partial (proven, but narrower than the title or
-source). 165 entries do not yet cite a source for the statement; the other 610 cite one, of which 40
+source). 163 entries do not yet cite a source for the statement; the other 612 cite one, of which 40
 were not yet read against the text at the cited location. Lean's kernel has checked every proof.
 Statements are reviewed against their sources by agents, since the kernel cannot check that a
 statement matches its source. No entry has had expert human review yet, and a review of any entry is
