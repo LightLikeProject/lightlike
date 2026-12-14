@@ -479,6 +479,26 @@
   "citations": 212,
   "citations_via": "Semantic Scholar"
  },
+ "banica-2022": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Principles of operator algebras",
+  "locations": {
+   "Theorem 4.24": {
+    "verified": true,
+    "snippet": "Theorem 4.24. The space of trace class operators, which appears as an intermediate space between the finite rank operators and the compact operators, F (H) ⊂ B1 (H) ⊂ K(H) is a two-sided ∗-ideal of K(H). The following is",
+    "why": null
+   },
+   "Theorem 4.26": {
+    "verified": true,
+    "snippet": "Theorem 4.26. The space B2 (H) of Hilbert-Schmidt operators, which appears as an intermediate space between the trace class operators and the compact operators, F (H) ⊂ B1 (H) ⊂ B2 (H) ⊂ K(H) is a two-sided ∗-ideal of K(",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
  "bao-2015": {
   "checked": "2026-11-08",
   "exists": true,
@@ -4170,6 +4190,21 @@
   "citations": 63,
   "citations_via": "Semantic Scholar"
  },
+ "landsman-2026": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The Okinawa Lectures on Entropy",
+  "locations": {
+   "eq. (13.62)": {
+    "verified": true,
+    "snippet": "(13.62) • The σ -weak topology on B(H) is the weak∗ -topology on B(H) as the Banach dual of B1 (H); thus for some net (Tλ ) in B(H) we have Tλ → T in this topology iff Tr (STλ ) → Tr (ST ) for all S ∈ B1 (H). This turns",
+    "why": null
+   }
+  },
+  "citations": 2,
+  "citations_via": "OpenAlex"
+ },
  "last-penrose-2017": {
   "checked": "2026-11-08",
   "exists": true,
@@ -5690,11 +5725,23 @@
   "citations_via": "Semantic Scholar"
  },
  "teschl-2009": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "Open Library",
   "fetched_title": "Mathematical Methods in Quantum Mechanics With Applications to Schrödinger Operators",
   "locations": {
+   "Corollary 6.11, p. 141": {
+    "verified": true,
+    "snippet": "Corollary 6.11. The set of Hilbert–Schmidt operators forms a ∗-ideal in L(H) and kKAk2 ≤ kAkkKk2 , respectively, kAKk2 ≤ kAkkKk2 . (6.18) Proof. Let K be Hilbert–Schmidt a",
+    "why": null,
+    "page": 141
+   },
+   "Corollary 6.14, p. 143": {
+    "verified": true,
+    "snippet": "Corollary 6.14. The set of trace class operators forms a ∗-ideal in L(H) and kKAk1 ≤ kAkkKk1 , respectively, kAKk1 ≤ kAkkKk1 . (6.25) Proof. Write K = K1 K2 with K1 , K2 Hilbert–Schmidt and use Co",
+    "why": null,
+    "page": 143
+   },
    "Lemma 6.10, p. 140": {
     "verified": true,
     "snippet": "Lemma 6.10. A compact operator K is Hilbert–Schmidt if and only if X kKψn k2 < ∞ (6.16) n for some orthonorma",
@@ -5712,6 +5759,12 @@
     "snippet": "Lemma 6.13. An operator is trace class if and only if it can be written as the product of two Hilbert–Schmidt operators, K = K1 K2 , and in this case",
     "why": null,
     "page": 142
+   },
+   "Lemma 6.16, p. 144": {
+    "verified": true,
+    "snippet": "Lemma 6.16. Suppose K, K1 , K2 are trace class and A is bounded. (i) The trace is linear. (ii) tr(K ∗ ) = tr(K)∗ . (iii) If K1 ≤ K2 , then tr(K1 ) ≤ tr(K2 ). (iv) tr(AK) = tr(KA). Proof. (i)",
+    "why": null,
+    "page": 144
    },
    "Theorem 6.6, p. 136": {
     "verified": true,

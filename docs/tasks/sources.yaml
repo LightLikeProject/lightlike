@@ -1244,6 +1244,14 @@ references:
     cite: "N. G. Gracia, A. H. Hoang and V. Mateu, Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays, arXiv:2305.10288 (2023)"
     title: "Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays"
     arxiv: "2305.10288"
+  banica-2022:
+    cite: "T. Banica, Principles of operator algebras (2022), arXiv:2208.03600"
+    title: "Principles of operator algebras"
+    arxiv: "2208.03600"
+  landsman-2026:
+    cite: "K. Landsman, The Okinawa lectures on entropy (2026), arXiv:2608.14523"
+    title: "The Okinawa Lectures on Entropy"
+    arxiv: "2608.14523"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]

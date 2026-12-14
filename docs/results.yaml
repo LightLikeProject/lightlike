@@ -6396,9 +6396,13 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_mul, Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_of_isHilbertSchmidt, Lightlike.OperatorAlgebras.TraceClass.isTraceClass_add]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Corollary 6.14, p. 143", check: "trace class"}
+      - {ref: teschl-2009, location: "Lemma 6.13, p. 142", check: "trace class"}
+      - {ref: banica-2022, location: "Theorem 4.24", check: "trace class"}
   review: kernel-checked
-  note: "A T B is trace class for trace-class T and bounded A, B; R S is trace class for Hilbert-Schmidt R, S; T + T' is trace class for trace-class T, T'. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "A T B is trace class for trace-class T and bounded A, B; R S is trace class for Hilbert-Schmidt R, S; T + T' is trace class for trace-class T, T'. Compared with Teschl (2009), Corollary 6.14, p. 143, Lemma 6.12, p. 141, and Lemma 6.13, pp. 142-143, and Banica (2022), Definition 4.21, Theorem 4.24 and Theorem 4.26 (read): the trace class is a *-ideal of the bounded operators with ‖KA‖₁, ‖AK‖₁ ≤ ‖A‖‖K‖₁, a vector space, and contains the product of two Hilbert-Schmidt operators. Teschl defines trace class through compactness and singular values on a separable space; Banica's Definitions 4.21 and 4.25 are this library's definitions. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0486
   title: "The Hilbert-Schmidt operators are closed under sums and scalar multiples and form a two-sided ideal of the bounded operators"
@@ -6407,9 +6411,12 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_add, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_smul, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_mul_left, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_mul_right]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Corollary 6.11, p. 141", check: "Hilbert-Schmidt"}
+      - {ref: banica-2022, location: "Theorem 4.26", check: "Hilbert-Schmidt"}
   review: kernel-checked
-  note: "R + S, c S, U S and S U are Hilbert-Schmidt for Hilbert-Schmidt R, S, complex c and bounded U (the left and right ideal properties). The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "R + S, c S, U S and S U are Hilbert-Schmidt for Hilbert-Schmidt R, S, complex c and bounded U (the left and right ideal properties). Compared with Teschl (2009), Corollary 6.11 and Lemma 6.12, p. 141, and Banica (2022), Definition 4.25 and Theorem 4.26 (read): the Hilbert-Schmidt operators are a *-ideal of the bounded operators with ‖KA‖₂, ‖AK‖₂ ≤ ‖A‖‖K‖₂, and a vector space. Banica's Definition 4.25 (Tr(T*T) < ∞, no compactness assumed) is this library's definition. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0487
   title: "The trace-class operators are closed under scalar multiplication"
@@ -6418,9 +6425,12 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_smul]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Lemma 6.12, p. 141", check: "Banach"}
+      - {ref: banica-2022, location: "Theorem 4.24", check: "trace class"}
   review: kernel-checked
-  note: "c T is trace class for trace-class T and complex c. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "c T is trace class for trace-class T and complex c. Compared with Teschl (2009), Lemma 6.12, p. 141, and Banica (2022), Theorem 4.24 (read): the trace class is a vector space with the norm ‖·‖₁ = Tr|·|. The Lean statement is more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0488
   title: "The two-sided ideal estimate for the trace norm - the trace norm of A T B is at most the norm of A times the trace norm of T times the norm of B"
@@ -6451,9 +6461,11 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.trace_add, Lightlike.OperatorAlgebras.TraceClass.trace_smul, Lightlike.OperatorAlgebras.TraceClass.trace_mul_cycle]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Lemma 6.16, p. 144", check: "trace"}
   review: kernel-checked
-  note: "The trace-class proofs for the sum, the scaled operator and the products A T, T A are the ones of the ideal entries. Cyclicity is stated across a bounded factor and a trace-class factor, which includes tr(AB) = tr(BA) for rank-one A, B. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "The trace-class proofs for the sum, the scaled operator and the products A T, T A are the ones of the ideal entries. Cyclicity is stated across a bounded factor and a trace-class factor, which includes tr(AB) = tr(BA) for rank-one A, B. Compared with Teschl (2009), Lemma 6.15, p. 143, and Lemma 6.16 (i), (iv), p. 144 (read): the trace is linear and tr(AK) = tr(KA) for K trace class and A bounded, with tr(K) = Σ⟨φₙ, Kφₙ⟩ in any orthonormal basis. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0491
   title: "The dual of the compact operators is the trace class - every continuous functional on the compact operators is the trace pairing with a unique trace-class operator of trace norm equal to the norm of the functional"
@@ -6473,9 +6485,11 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.TraceClass.tracePairingLinearIsometryEquiv, Lightlike.OperatorAlgebras.TraceClass.TraceClass.traceClass_dual_eq_bounded]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: landsman-2026, location: "eq. (13.62)", check: "isometric"}
   review: kernel-checked
-  note: "(S1)* is isometrically B(H) (Reed-Simon I, Theorem VI.26, not read at the theorem), on every complex Hilbert space. The isometry is norm_tracePairing (TracePairingNorm.lean) and the surjectivity is tracePairing_surjective_concrete (TracePairingSurjectivity.lean, through the Riesz theorem and the density of the rank-one operators), combined here into a single statement. The source registry verifies no location for this statement, so the entry has no registered source and the comparison is pending."
+  note: "(S1)* is isometrically B(H) (Reed-Simon I, Theorem VI.26, not read at the theorem), on every complex Hilbert space. The isometry is norm_tracePairing (TracePairingNorm.lean) and the surjectivity is tracePairing_surjective_concrete (TracePairingSurjectivity.lean, through the Riesz theorem and the density of the rank-one operators), combined here into a single statement. Compared with Landsman (2026), eqs. (13.58)-(13.62), pp. 131-132 (read): B₁(H) = {T : Tr|T| < ∞} with ‖T‖₁ = Tr|T|, every bounded functional on B₁(H) is S ↦ Tr(ST) for some bounded T, and B(H) ≅ B₁(H)* isometrically (13.62). Landsman states this without proof as standard functional analysis; Reed-Simon Theorem VI.26, the primary source, is not read."
   since: unreleased
 - id: LL-0493
   title: Karamata's Tauberian theorem for the Laplace transform of a positive measure with a regularly varying power law, ρ[0, t] ~ t^α ℓ(t) / Γ(α + 1)
