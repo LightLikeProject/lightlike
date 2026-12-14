@@ -190,6 +190,7 @@ import Lightlike.Asymptotics.Tauberian.Assembly
 import Lightlike.Asymptotics.Tauberian.CardyCounting
 import Lightlike.Asymptotics.Tauberian.CardyExample
 import Lightlike.Asymptotics.Tauberian.CardyRelative
+import Lightlike.Asymptotics.Tauberian.VacuumDominance
 import Lightlike.Asymptotics.Tauberian.CompareAsymp
 import Lightlike.Asymptotics.Tauberian.Difference
 import Lightlike.Asymptotics.Tauberian.Rho0Local

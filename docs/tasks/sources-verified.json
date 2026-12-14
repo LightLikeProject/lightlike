@@ -5093,7 +5093,7 @@
   "citations_via": "OpenAlex"
  },
  "mukhametzhanov-zhiboedov-2019": {
-  "checked": "2026-11-18",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Modular Invariance, Tauberian Theorems, and Microcanonical Entropy",
@@ -5107,10 +5107,15 @@
     "verified": true,
     "snippet": "(1.8) with a bounded error term. The discontinuities of the LHS of (1.8) are hidden in the non-universal7 error term in the RHS. In particular, it does not make sense to write further smooth power suppressed terms in the",
     "why": null
+   },
+   "eq. (2.5)": {
+    "verified": true,
+    "snippet": "(2.5) where ∆1 is the first operator above the vacuum. To write the asymptotic of spectral density it will convenient to introduce a “naive” spectral density ρ0 (∆) which correctly reproduces the contribution of the vacu",
+    "why": null
    }
   },
-  "citations": 125,
-  "citations_via": "OpenAlex"
+  "citations": 79,
+  "citations_via": "Semantic Scholar"
  },
  "nielsen-olesen-1973": {
   "checked": "2026-11-17",

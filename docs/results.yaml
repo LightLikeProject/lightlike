@@ -9947,3 +9947,16 @@
   review: kernel-checked
   note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1, p. 63 (read; the location of LL-0512): the modular operator is Delta_rho xi = rho xi rho^-1. The library's modOp H is stated for a state e^{-H} (ModularFinite.lean); for H = -log rho, with log rho from the spectral decomposition (logPosDef), it is Delta_rho, and it equals the square of Delta_rho^{1/2} (modOpSqrt, LL-0512). This joins the e^{-H} form and the rho form of the modular operator. Hypothesis: rho positive definite, stated in the Lean theorems; trace one is not needed. No unproved hypothesis."
   since: unreleased
+- id: LL-0761
+  title: "Vacuum dominance from modular invariance with a gap: Z(β) e^{-4π² v/β} = 1 + O(e^{-4π² Δ₁/β}) for complex β with Re(4π²/β) ≥ 1, in particular for real 0 < β < 4π², so the high-temperature hypothesis of the Cardy asymptotics holds; the vacuum alone is not modular invariant and violates the Cardy asymptotics"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/Tauberian/VacuumDominance.lean
+  decls: [Lightlike.Tauberian.vacuum_dominance_complex, Lightlike.Tauberian.vacuum_dominance, Lightlike.Tauberian.spectralHyp_of_gap, Lightlike.Tauberian.dirac_not_modular, Lightlike.Tauberian.dirac_not_cardy]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: mukhametzhanov-zhiboedov-2019, location: "eq. (2.5)"}
+  review: kernel-checked
+  note: "MZ (2.5): in the high-temperature limit the right side of (2.2) is dominated by the unit operator, Z(β) = e^{π² c/(3β)}(1 + O(e^{-4π² Δ₁/β})), with Δ₁ the first operator above the vacuum. Lean: σ is a measure on the shifted variable x = Δ - v (v = c/12 gives e^{4π² v/β} = e^{π² c/(3β)}), with Z(β) = ∫ e^{-βx} dσ finite for β > 0 and Z(β) = Z(4π²/β) for β > 0; the vacuum is an atom of mass 1 at -v, σ has no mass below -v and none in (-v, -v + Δ₁). For complex β, with Z(β) = ∫ e^{-βx} dσ invariant under β ↦ 4π²/β for Re β > 0 as in MZ (2.2): |Z(β) e^{-4π² v/β} - 1| ≤ C |e^{-4π² Δ₁/β}| = C e^{-Δ₁ Re(4π²/β)} whenever Re(4π²/β) ≥ 1 (vacuum_dominance_complex), so the O-term holds as β → 0 in every sector |arg β| ≤ θ < π/2 (there Re(4π²/β) ≥ 4π² cos θ/|β|); read for every complex β → 0 the statement fails when Re(4π²/β) stays bounded. For real β the same bound holds for 0 < β < 4π² (vacuum_dominance), with C = Z(1) e^{Δ₁ - v}; the estimate needs no sign of v or Δ₁. spectralHyp_of_gap turns it into the high-temperature hypothesis SpectralHyp σ v (4π² Δ₁) C (4π²) of cardy_relative (CardyRelative.lean). Control: for σ = δ_{-v}, Z(1) ≠ Z(4π²) (dirac_not_modular), and the relative Cardy bound of cardy_relative fails for every K, Δ₁ (dirac_not_cardy), since the counting function stays 1 while the Cardy weight grows. Proof: by modular invariance Z(β) = Z(β') with β' = 4π²/β ≥ 1; every state above the vacuum has x + v ≥ Δ₁, so e^{-β'(x+v)} ≤ e^{-(β'-1)Δ₁} e^{-(x+v)}. Lemmas it uses from other files: exp_mul_Z_eq (Vacuum.lean), laplaceC_eq_atom_add, norm_Ioi_le, remainderR (Remainder.lean)."
+  since: unreleased
