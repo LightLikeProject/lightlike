@@ -24,3 +24,7 @@ Differences from the source, kind convention: (a) the interval is `[0, 1]`, `L =
 `ψ(x) ↦ √L ψ(L x)`, not stated); (b) `θ` ranges over `ℝ` instead of `[0, 2π]` (the same set of operators; `θ` and `θ + 2π` give the same
 `P_θ`). Neither changes the statement for the interval `[0, 1]`; (a) is a special case, so for a general `L` the statements are not made here.
 Not stated (and not claimed): the spectrum, eq. (15).
+
+The deficiency statement `momentumMin_deficiency` (`T-OP1-P5`) is stated for `-i d/dx` on `C²` functions supported inside
+`(0, 1)`, not on `C_c^∞(0, 1)`. It was first marked weaker than the milestone until the two closures were shown equal; that equality is
+`momentumGraph_closure_eq` (`T-OP1-P6`, proved), so the mark no longer applies and the task docstring no longer carries it.

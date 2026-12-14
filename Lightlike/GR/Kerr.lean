@@ -6,7 +6,7 @@ import Lightlike.Spacetime.RiemannSymmetry
 
 `ds² = -(1 - 2Mr/Σ) dt² - (4Mar sin²θ/Σ) dt dφ + (Σ/Δ) dr² + Σ dθ² + (r² + a² + 2Ma²r sin²θ/Σ) sin²θ dφ²`
 with `Σ = r² + a² cos²θ`, `Δ = r² - 2Mr + a²`, in coordinates `(t, r, θ, φ)` (`kerrMetric`). On
-`r > 0`, `Δ ≠ 0`, `0 < θ < π` it is a coordinate metric (`isCoordMetric_kerr`) with determinant
+`Σ ≠ 0` (`r > 0`, and `r ≤ 0` off the ring `r = 0, θ = π/2`), `Δ ≠ 0`, `0 < θ < π` it is a coordinate metric (`isCoordMetric_kerr`) with determinant
 `-Σ² sin²θ` (`det_kerrMetric`), and for `a = 0` it is the Schwarzschild metric
 (`kerrMetric_zero`).
 
@@ -39,11 +39,12 @@ def kerrMetric (y : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
      -(2 * M * a * y 1 * sin (y 2) ^ 2 / kerrS a y), 0, 0,
        (y 1 ^ 2 + a ^ 2 + 2 * M * a ^ 2 * y 1 * sin (y 2) ^ 2 / kerrS a y) * sin (y 2) ^ 2]
 
-/-- The domain `r > 0`, `Δ ≠ 0`, `0 < θ < π`. -/
-def kerrU : Set (Fin 4 → ℝ) := {y | 0 < y 1 ∧ kerrD M a y ≠ 0 ∧ 0 < y 2 ∧ y 2 < π}
+/-- The Boyer–Lindquist domain off the ring singularity: `ρ² = r² + a² cos²θ ≠ 0`, `Δ ≠ 0`, `0 < θ < π`; it
+contains `r > 0` and, off the ring `r = 0, θ = π/2`, also `r ≤ 0`. -/
+def kerrU : Set (Fin 4 → ℝ) := {y | kerrS a y ≠ 0 ∧ kerrD M a y ≠ 0 ∧ 0 < y 2 ∧ y 2 < π}
 
 lemma isOpen_kerrU : IsOpen (kerrU M a) := by
-  refine (isOpen_lt continuous_const (continuous_apply 1)).inter
+  refine (isOpen_ne_fun (by unfold kerrS; fun_prop) continuous_const).inter
     ((isOpen_ne_fun (by unfold kerrD; fun_prop) continuous_const).inter
       ((isOpen_lt continuous_const (continuous_apply 2)).inter
         (isOpen_lt (continuous_apply 2) continuous_const)))
@@ -52,9 +53,8 @@ lemma kerrS_pos {y : Fin 4 → ℝ} (hy : 0 < y 1) : 0 < kerrS a y := by
   unfold kerrS; positivity
 
 /-- **The determinant of the Kerr metric is `-Σ² sin²θ`.** -/
-lemma det_kerrMetric {y : Fin 4 → ℝ} (hy : 0 < y 1) (hD : kerrD M a y ≠ 0) :
+lemma det_kerrMetric {y : Fin 4 → ℝ} (hS : kerrS a y ≠ 0) (hD : kerrD M a y ≠ 0) :
     (kerrMetric M a y).det = -(kerrS a y ^ 2 * sin (y 2) ^ 2) := by
-  have hS : kerrS a y ≠ 0 := (kerrS_pos a hy).ne'
   have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 := rfl
   have hD2 : kerrD M a y = y 1 ^ 2 - 2 * M * y 1 + a ^ 2 := rfl
   have hc := sin_sq_add_cos_sq (y 2)
@@ -63,20 +63,21 @@ lemma det_kerrMetric {y : Fin 4 → ℝ} (hy : 0 < y 1) (hD : kerrD M a y ≠ 0)
   rw [hS2, hD2, show cos (y 2) ^ 2 = 1 - sin (y 2) ^ 2 by linarith]
   ring
 
-/-- **The Kerr metric is a coordinate metric on `r > 0`, `Δ ≠ 0`, `0 < θ < π`.** -/
+/-- **The Kerr metric is a coordinate metric on `ρ² ≠ 0`, `Δ ≠ 0`, `0 < θ < π`**: for `r > 0` and, off the ring
+singularity, for `r ≤ 0`. -/
 theorem isCoordMetric_kerr : IsCoordMetric (kerrMetric M a) (kerrU M a) where
   isOpen := isOpen_kerrU M a
   symm := fun y _ => by
     ext i j; fin_cases i <;> fin_cases j <;> simp [kerrMetric]
   isUnit_det := fun y hy => by
     rw [det_kerrMetric M a hy.1 hy.2.1]
-    have hS := kerrS_pos a hy.1
-    have hs := sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2
-    exact (neg_ne_zero.2 (by positivity)).isUnit
+    have hS := hy.1
+    have hs := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
+    exact (neg_ne_zero.2 (mul_ne_zero (pow_ne_zero 2 hS) (pow_ne_zero 2 hs))).isUnit
   smooth := fun i j => by
     intro y hy
     refine ContDiffAt.contDiffWithinAt ?_
-    have hS : kerrS a y ≠ 0 := (kerrS_pos a hy.1).ne'
+    have hS : kerrS a y ≠ 0 := hy.1
     have hSc : ContDiff ℝ ∞ fun y : Fin 4 → ℝ => kerrS a y := by unfold kerrS; fun_prop
     have hDc : ContDiff ℝ ∞ fun y : Fin 4 → ℝ => kerrD M a y := by unfold kerrD; fun_prop
     have hsc : ContDiff ℝ ∞ fun y : Fin 4 → ℝ => sin (y 2) := by fun_prop
@@ -125,7 +126,7 @@ def kerrInv (y : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
 /-- **The closed form is the inverse** of the Kerr metric on `kerrU`. -/
 theorem kerrMetric_mul_kerrInv {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
     kerrMetric M a y * kerrInv M a y = 1 := by
-  have hS : kerrS a y ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : kerrS a y ≠ 0 := hy.1
   have hD : kerrD M a y ≠ 0 := hy.2.1
   have hs : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 := rfl

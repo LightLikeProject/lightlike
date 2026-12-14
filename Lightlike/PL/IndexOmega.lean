@@ -18,56 +18,6 @@ open Complex unitInterval Real Set
 
 namespace Lightlike.PL
 
-lemma arg_mem_of_im_neg {u : ℂ} (h : u.im < 0) : -π < Complex.arg u ∧ Complex.arg u < 0 := by
-  have h1 : Complex.arg u < 0 := Complex.arg_neg_iff.2 h
-  have h2 : -π < Complex.arg u := Complex.neg_pi_lt_arg u
-  exact ⟨h2, h1⟩
-
-lemma im_div_neg {w₁ w₂ : ℂ} (h : (w₂ * (starRingEnd ℂ) w₁).im < 0) : (w₂ / w₁).im < 0 := by
-  have hw₁ : w₁ ≠ 0 := by
-    rintro rfl; simp at h
-  have hn : 0 < Complex.normSq w₁ := Complex.normSq_pos.2 hw₁
-  have : (w₂ / w₁).im = (w₂ * (starRingEnd ℂ) w₁).im / Complex.normSq w₁ := by
-    rw [Complex.div_im]
-    simp only [Complex.mul_im, Complex.conj_re, Complex.conj_im]
-    ring
-  rw [this]; exact div_neg_of_neg_of_pos h hn
-
-/-- **The three angles of a clockwise triangle around a point add up to `-2π`.** -/
-theorem triangle_log_sum_neg {w₁ w₂ w₃ : ℂ} (h₁ : (w₂ * (starRingEnd ℂ) w₁).im < 0)
-    (h₂ : (w₃ * (starRingEnd ℂ) w₂).im < 0) (h₃ : (w₁ * (starRingEnd ℂ) w₃).im < 0) :
-    Complex.log (w₂ / w₁) + Complex.log (w₃ / w₂) + Complex.log (w₁ / w₃) = -(2 * π * Complex.I) := by
-  have hw₁ : w₁ ≠ 0 := by rintro rfl; simp at h₁
-  have hw₂ : w₂ ≠ 0 := by rintro rfl; simp at h₂
-  have hw₃ : w₃ ≠ 0 := by rintro rfl; simp at h₃
-  obtain ⟨a1, a1'⟩ := arg_mem_of_im_neg (im_div_neg h₁)
-  obtain ⟨a2, a2'⟩ := arg_mem_of_im_neg (im_div_neg h₂)
-  obtain ⟨a3, a3'⟩ := arg_mem_of_im_neg (im_div_neg h₃)
-  have hprod : (w₂ / w₁) * (w₃ / w₂) * (w₁ / w₃) = 1 := by field_simp
-  have hexp : exp (Complex.log (w₂ / w₁) + Complex.log (w₃ / w₂) + Complex.log (w₁ / w₃)) = 1 := by
-    rw [Complex.exp_add, Complex.exp_add, Complex.exp_log (div_ne_zero hw₂ hw₁),
-      Complex.exp_log (div_ne_zero hw₃ hw₂), Complex.exp_log (div_ne_zero hw₁ hw₃)]
-    exact hprod
-  obtain ⟨m, hm⟩ := Complex.exp_eq_one_iff.1 hexp
-  have hme : (m : ℂ) * (2 * π * Complex.I) = ((2 * π * m : ℝ) : ℂ) * Complex.I := by push_cast; ring
-  rw [hme] at hm
-  have him := congrArg Complex.im hm
-  simp only [Complex.add_im, Complex.log_im, Complex.mul_I_im, Complex.ofReal_re] at him
-  have hπ := Real.pi_pos
-  have hm1 : (m : ℝ) < 0 := by
-    by_contra hcon; push Not at hcon
-    nlinarith
-  have hm2 : (-2 : ℝ) < m := by
-    by_contra hcon; push Not at hcon
-    nlinarith
-  have hm' : m = -1 := by
-    have : m < 0 := by exact_mod_cast hm1
-    have : -2 < m := by exact_mod_cast hm2
-    omega
-  rw [hm, hm']
-  push_cast
-  ring
-
 /-- The cross products of the three vectors from an interior point of a triangle to its corners are the signed area
 times the barycentric coordinates. -/
 lemma cross_algebra (p s : ℂ) (a b : ℝ) :

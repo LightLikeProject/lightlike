@@ -108,7 +108,7 @@ theorem hd_kc_TT (M a k r0 t0 : ℝ) (hS : ((r0 ^ 2) + ((a ^ 2) * (Real.cos t0 ^
 theorem pd_kcg03 (M a k : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (j : Fin 4) :
     pd j (fun z => kcg03 M a k (z 1) (z 2)) y =
       if j = 1 then kcg03R M a k (y 1) (y 2) else if j = 2 then kcg03T M a k (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kcg03 M a k) ?_ (hd_kc_R M a k (y 1) (y 2) hS hD) (hd_kc_T M a k (y 1) (y 2) hS hD) j
   unfold kcg03
@@ -117,7 +117,7 @@ theorem pd_kcg03 (M a k : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (j : F
 theorem pd_kcg03R (M a k : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (j : Fin 4) :
     pd j (fun z => kcg03R M a k (z 1) (z 2)) y =
       if j = 1 then kcg03RR M a k (y 1) (y 2) else if j = 2 then kcg03RT M a k (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kcg03R M a k) ?_ (hd_kc_RR M a k (y 1) (y 2) hS hD) (hd_kc_RT M a k (y 1) (y 2) hS hD) j
   unfold kcg03R
@@ -126,7 +126,7 @@ theorem pd_kcg03R (M a k : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (j : 
 theorem pd_kcg03T (M a k : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (j : Fin 4) :
     pd j (fun z => kcg03T M a k (z 1) (z 2)) y =
       if j = 1 then kcg03TR M a k (y 1) (y 2) else if j = 2 then kcg03TT M a k (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kcg03T M a k) ?_ (hd_kc_TR M a k (y 1) (y 2) hS hD) (hd_kc_TT M a k (y 1) (y 2) hS hD) j
   unfold kcg03T
@@ -338,7 +338,7 @@ theorem kgg22_eq (M a : ℝ) (y : Fin 4 → ℝ) : kgg22 M a (y 1) (y 2) = kerrS
 
 theorem ctrlMetric_mul_ctrlInv (M a k : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ ctrlU M a k) :
     ctrlMetric M a k y * ctrlInv M a k y = 1 := by
-  have hS : kerrS a y ≠ 0 := (kerrS_pos a hy.1.1).ne'
+  have hS : kerrS a y ≠ 0 := hy.1.1
   have hD : kerrD M a y ≠ 0 := hy.1.2.1
   have hd : ctrlDet M a k y ≠ 0 := ctrlDet_ne M a k hy
   have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 := rfl
@@ -361,7 +361,7 @@ theorem ctrlMetric_smooth (M a k : ℝ) (i j : Fin 4) :
   by_cases h : (i = 0 ∧ j = 3) ∨ (i = 3 ∧ j = 0)
   · intro y hy
     refine ContDiffAt.contDiffWithinAt ?_
-    have hS : kerrS a y ≠ 0 := (kerrS_pos a hy.1).ne'
+    have hS : kerrS a y ≠ 0 := hy.1
     have hS' : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hS
     have e : (fun y => ctrlMetric M a k y i j) = fun y => kcg03 M a k (y 1) (y 2) := by
       funext z
@@ -394,7 +394,7 @@ theorem isCoordMetric_ctrl (M a k : ℝ) : IsCoordMetric (ctrlMetric M a k) (ctr
 def ctrlPoint : Fin 4 → ℝ := ![0, 3, π / 2, 0]
 
 theorem ctrlPoint_mem : ctrlPoint ∈ ctrlU 1 (1 / 2) (1 / 2) := by
-  refine ⟨⟨by simp [ctrlPoint], ?_, by simp [ctrlPoint, Real.pi_pos], by simp [ctrlPoint, Real.pi_pos]⟩, ?_⟩
+  refine ⟨⟨(kerrS_pos _ (by simp [ctrlPoint])).ne', ?_, by simp [ctrlPoint, Real.pi_pos], by simp [ctrlPoint, Real.pi_pos]⟩, ?_⟩
   · simp [kerrD, ctrlPoint]; norm_num
   · rw [det_ctrlMetric]
     simp [ctrlDet, kgg00, kgg03, kgg11, kgg22, kgg33, kcg03, kerrS, kerrD, ctrlPoint]

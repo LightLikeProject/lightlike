@@ -281,6 +281,69 @@ theorem amplitudeGF_move24_gauge_example :
   rw [e0] at h
   simpa using h
 
+open Lightlike.FourD in
+/-- The complement of a set `T` of triangles in the 2-skeleton of `K`: the vertices, the edges and
+the triangles of `K` that are not in `T`. -/
+def gaugeComplCx {V : Type*} [DecidableEq V] (K : Complex4 V) (T : Finset (Finset V)) :
+    Finset (Finset V) :=
+  K.faces 0 ∪ K.faces 1 ∪ (K.tris \ T)
+
+open Lightlike.FourD in
+/-- **The gauge rule is not "the complement collapses".** If `T` obeys the gauge rule (`IsGauge`:
+the vertices, the edges and `T` collapse) and its complement `gaugeComplCx K T` in the 2-skeleton
+also collapses, then `K` has exactly `2 #T` triangles: both Euler characteristics are `1`, so
+`#T = #edges − #vertices + 1 = #tris − #T`. -/
+theorem IsGauge.card_tris_of_collapsible_compl {V : Type*} [LinearOrder V] {K : Complex4 V}
+    {T : Finset (Finset V)} (h : IsGauge K T) (hc : Collapsible (gaugeComplCx K T)) :
+    #K.tris = 2 * #T := by
+  have hT := h.card_eq
+  have he := hc.euler_eq
+  have c0 : ∀ f ∈ K.faces 0, #f = 1 := fun f hf => Complex4.card_of_mem_faces hf
+  have c1 : ∀ f ∈ K.faces 1, #f = 2 := fun f hf => Complex4.card_of_mem_faces hf
+  have c2 : ∀ f ∈ K.tris \ T, #f = 3 := fun f hf =>
+    Complex4.card_of_mem_faces (mem_sdiff.mp hf).1
+  have d01 : Disjoint (K.faces 0) (K.faces 1) :=
+    disjoint_left.mpr fun f h0 h1 => by have := c0 f h0; have := c1 f h1; omega
+  have d2 : Disjoint (K.faces 0 ∪ K.faces 1) (K.tris \ T) :=
+    disjoint_left.mpr fun f h01 h2 => by
+      have := c2 f h2
+      rcases mem_union.mp h01 with h0 | h1
+      · have := c0 f h0; omega
+      · have := c1 f h1; omega
+  have s0 : ∑ f ∈ K.faces 0, (-1 : ℤ) ^ (#f + 1) = #(K.faces 0) := by
+    rw [sum_congr rfl (g := fun _ => (1 : ℤ)) fun f hf => by rw [c0 f hf]; norm_num]; simp
+  have s1 : ∑ f ∈ K.faces 1, (-1 : ℤ) ^ (#f + 1) = -#(K.faces 1) := by
+    rw [sum_congr rfl (g := fun _ => (-1 : ℤ)) fun f hf => by rw [c1 f hf]; norm_num]; simp
+  have s2 : ∑ f ∈ K.tris \ T, (-1 : ℤ) ^ (#f + 1) = #(K.tris \ T) := by
+    rw [sum_congr rfl (g := fun _ => (1 : ℤ)) fun f hf => by rw [c2 f hf]; norm_num]; simp
+  unfold eulerChar gaugeComplCx at he
+  rw [sum_union d2, sum_union d01, s0, s1, s2, Complex4.card_faces_zero] at he
+  have hs : #(K.tris \ T) + #T = #K.tris := card_sdiff_add_card_eq_card h.1
+  have : (#(K.tris \ T) : ℤ) + #T = #K.tris := by exact_mod_cast hs
+  have hT' : (#T : ℤ) = #(K.faces 1) - #K.verts + 1 := hT
+  omega
+
+open Lightlike.FourD.Tests in
+/-- **On `K1` no gauge set has a collapsible complement.** `K1` has `30` triangles and a gauge set
+has `20 − 7 + 1 = 14`, so by `IsGauge.card_tris_of_collapsible_compl` the complement of `T14` (or
+of any gauge set) does not collapse. Wrong input: `∂Δ⁵`, where `#tris = 20 = 2 · 10`, does not
+separate the two rules by this count. -/
+theorem not_collapsible_gaugeComplCx_K1 {T : Finset (Finset (Fin 8))} (h : IsGauge K1 T) :
+    ¬ Collapsible (gaugeComplCx K1 T) := fun hc => by
+  have h1 := h.card_tris_of_collapsible_compl hc
+  have h2 := h.card_eq
+  have hk : #K1.tris = 30 := by decide +kernel
+  have he : #K1.edges = 20 := by decide +kernel
+  have hv : #K1.verts = 7 := by decide +kernel
+  omega
+
+open Lightlike.FourD.Tests in
+/-- Non-vacuity of `not_collapsible_gaugeComplCx_K1`: `T14` is a gauge set of `K1`, and its
+complement does not collapse. -/
+theorem not_collapsible_gaugeComplCx_T14 :
+    IsGauge K1 T14 ∧ ¬ Collapsible (gaugeComplCx K1 T14) :=
+  ⟨isGauge_T14, not_collapsible_gaugeComplCx_K1 isGauge_T14⟩
+
 open Lightlike.FourD.Tests in
 /-- The cutoffs of the non-vacuity check of the 1-5 move: `3` on the triangles `{6,1,2}`, `{6,1,3}`
 and `{6,2,3}`, `10` on the tetrahedra, `1` on the other faces. -/

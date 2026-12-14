@@ -38,6 +38,52 @@ theorem stone_theorem {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ 
   intro U hU
   exact UnitaryGroup.eq_of_generator_eq (by rw [hU, generator_stoneGroup hA])
 
+/-- `U t (U s ψ) = U s (U t ψ)`: the group is abelian. -/
+lemma _root_.Lightlike.OperatorAlgebras.UnitaryGroup.comm_apply {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (U : UnitaryGroup H) (s t : ℝ) (ψ : H) : U t (U s ψ) = U s (U t ψ) := by
+  have h1 := congrArg (fun V : H ≃ₗᵢ[ℂ] H => V ψ) (U.map_add' t s)
+  have h2 := congrArg (fun V : H ≃ₗᵢ[ℂ] H => V ψ) (U.map_add' s t)
+  simp only [LinearIsometryEquiv.trans_apply] at h1 h2
+  change U t (U s ψ) = U s (U t ψ)
+  rw [← h1, ← h2, add_comm]
+
+/-- **Stone's theorem (c)** (Moretti, Theorem 142 (c)): `U s` maps the domain of the generator into itself and
+commutes with the generator, `A (U s ψ) = U s (A ψ)`. -/
+theorem _root_.Lightlike.OperatorAlgebras.UnitaryGroup.generator_invariant {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (U : UnitaryGroup H) (s : ℝ) {ψ : H} (hψ : ψ ∈ U.generator.domain) :
+    ∃ h : U s ψ ∈ U.generator.domain, U.generator ⟨U s ψ, h⟩ = U s (U.generator ⟨ψ, hψ⟩) := by
+  have hd : DifferentiableAt ℝ (fun t => U t ψ) 0 := hψ
+  set L : H →L[ℝ] H := ((U s : H ≃ₗᵢ[ℂ] H).toContinuousLinearEquiv : H →L[ℂ] H).restrictScalars ℝ with hL
+  have hfun : (fun t => U t (U s ψ)) = fun t => L (U t ψ) := by
+    funext t; rw [U.comm_apply]; rfl
+  have hD : HasDerivAt (fun t => U t (U s ψ)) (L (deriv (fun t => U t ψ) 0)) 0 := by
+    rw [hfun]; exact L.hasFDerivAt.comp_hasDerivAt 0 hd.hasDerivAt
+  refine ⟨hD.differentiableAt, ?_⟩
+  change (-Complex.I) • deriv (fun t => U t (U s ψ)) 0 = U s ((-Complex.I) • deriv (fun t => U t ψ) 0)
+  rw [hD.deriv, map_smul]
+  rfl
+
+/-- **Moretti's generator** `A_M ψ = i d/dt U_t ψ |_{t = 0}` (Theorem 142 (b), with `U_t = e^{-itA_M}`) is the negative of
+the library generator (`U_t = e^{itA}`): `(-A) ψ = i d/dt U_t ψ |_{t = 0}`. -/
+lemma _root_.Lightlike.OperatorAlgebras.UnitaryGroup.neg_generator_apply {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (U : UnitaryGroup H) (ψ : U.generator.domain) :
+    (-U.generator) ψ = Complex.I • deriv (fun t => U t ψ.1) 0 := by
+  rw [LinearPMap.neg_apply]
+  change -((-Complex.I) • deriv (fun t => U t ψ.1) 0) = _
+  rw [neg_smul, neg_neg]
+
+/-- **Stone's theorem (a)** (Moretti, Theorem 142 (a)), through the functional calculus: every strongly continuous
+one-parameter unitary group is the exponential of its generator, `U t = e^{itA}` with `e^{itA} = ∫ e^{itλ} dP_A(λ)` the
+spectral integral of the self-adjoint generator `A` (`Spectral.Stone.expUnitary`). In Moretti's sign this is
+`U_t = e^{-itA_M}` with `A_M = -A` (`neg_generator_apply`). -/
+theorem _root_.Lightlike.OperatorAlgebras.UnitaryGroup.eq_expUnitary_generator {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (U : UnitaryGroup H) (t : ℝ) :
+    U t = Spectral.Stone.expUnitary U.generator_isSelfAdjoint t := by
+  have h : U = Spectral.Stone.spectralGroup U.generator_isSelfAdjoint :=
+    UnitaryGroup.eq_of_generator_eq (Spectral.Stone.spectralGroup_generator _).symm
+  conv_lhs => rw [h]
+  rfl
+
 /-- **The momentum operator `-i d/dx` on `C_c^∞(ℝ)`** as an operator on `L²(ℝ)`: the generator of
 the translation group restricted to the classes of smooth compactly supported functions. -/
 noncomputable def momentumSmoothR : L2R →ₗ.[ℂ] L2R :=

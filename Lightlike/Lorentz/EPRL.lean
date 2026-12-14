@@ -45,8 +45,8 @@ here, not Ding and Rovelli's `γ(j + 1)`. The finiteness theorem holds for every
   EPRL contraction of SU(2)-invariant intertwiners twists the bra legs by the structure map `ε`
   (`e_m ↦ ±e_{J−m}`), which identifies the dual of spin `j` with spin `j`. `eprlVertex` does not
   apply the twist, so on invariant intertwiners it is **not** shown to equal the amplitude of
-  Engle and Pereira. Finiteness is unaffected: the twisted coefficients are again a family of
-  coefficients, and the theorems hold for every family.
+  Engle and Pereira. `twistVertex` applies it, with any label on each link and any sign
+  convention `ε e_m = s J m • e_{J−m}`; at Engle and Pereira's labels it is `epVertex`.
 * The measure is `haar4 = haarC⁴`; another normalisation of the Haar measure rescales the
   amplitude by a positive constant.
 
@@ -59,6 +59,9 @@ here, not Ding and Rovelli's `γ(j + 1)`. The finiteness theorem holds for every
 * `eprlVertex_eq_integral`: the vertex amplitude, defined as the contraction of the coefficients
   `ι` with the integrals of the ten-coefficient products, is the absolutely convergent integral of
   the contracted integrand.
+* `integrable_twistIntegrand`, `twistVertex_eq_integral`, `epVertex_finite`: the same for the
+  vertex with the `ε` twist on the bra legs, for every label on each link and every sign convention
+  of `ε`; at the labels `k = j`, `ρ = γj` this is the vertex of Engle and Pereira (2009, eq. (30)).
 
 The proof combines the matrix-coefficient bound `|D(g)| ≤ C I(g)` (`KernelBound.lean`) with the
 star Hölder bound `∫ ∏_{a<b} I(V_a⁻¹ V_b) < ∞` (`StarBound.lean`).
@@ -203,8 +206,8 @@ def intwCoeff (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) (m : Fin 5 → Fin 5 → 
 /-- **The Lorentzian vertex amplitude of the coefficients `ι`**, of the form of Engle–Pereira
 2009, eq. (30): `ι` contracted, without conjugation and without the `ε` twist, with the integrals
 `∫ ∏_{a<b} D_{j m_{ab}, j m_{ba}}(V_a⁻¹ V_b) dV₀ ⋯ dV₃`. For SU(2)-invariant intertwiners the EPRL
-amplitude needs the `ε` twist on the bra legs `b > a` (module docstring); it is not defined here,
-and `eprlVertex` is not claimed to equal it. -/
+amplitude needs the `ε` twist on the bra legs `b > a` (module docstring); that amplitude is
+`epVertex` (via `twistVertex`), and `eprlVertex` is not claimed to equal it. -/
 noncomputable def eprlVertex (γ : ℝ) (J : Sym2 (Fin 5) → ℕ) (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) : ℂ :=
   ∑ m ∈ magBox J, intwCoeff ι m * ∫ x, eprlLinks γ J m x ∂haar4
 
@@ -241,5 +244,98 @@ theorem eprlVertex_eq_integral (γ : ℝ) (J : Sym2 (Fin 5) → ℕ) (ι : Fin 5
   unfold eprlIntegrand eprlVertex
   rw [integral_finsetSum _ fun m _ => (integrable_eprlLinks γ J m).const_mul _]
   simp only [integral_const_mul]
+
+/-! ## The twisted vertex: the `ε` twist on the bra legs, for any labels
+
+Engle and Pereira (2009, eq. (30)) contract SU(2)-invariant intertwiners, which needs the structure
+map `ε : e_m ↦ ± e_{J−m}` on the bra legs `b > a` of each tetrahedron `a`. Their labels are
+`ρ = γj`, not Ding and Rovelli's `γ(j + 1)` (module docstring). The vertex below applies the twist
+and takes **any** label `ρ_{ab}` on each link and **any** sign `s J m` in `ε e_m = s J m • e_{J−m}`,
+so it contains Engle and Pereira's vertex `epVertex` whatever the sign convention of `ε`. -/
+
+/-- The vector `Y e_m` of the lowest SU(2) subspace of `π_{J,ρ}`, for any label `ρ`; `0` for
+`m > J`. -/
+noncomputable def labVec (ρ : ℝ) (J m : ℕ) : L2C :=
+  if h : m < dsp (J : ℤ) 0 + 1 then
+    suV (J : ℤ) ρ 0 (EuclideanSpace.single (⟨m, h⟩ : Fin (dsp (J : ℤ) 0 + 1)) 1)
+  else 0
+
+/-- `labVec` at the Ding–Rovelli label is `eprlVec`. -/
+theorem labVec_eprlRho (γ : ℝ) (J m : ℕ) : labVec (eprlRho γ J) J m = eprlVec γ J m := rfl
+
+lemma exists_decaysWith_labVec (ρ : ℝ) (J m : ℕ) : ∃ C, DecaysWith C (labVec ρ J m) := by
+  unfold labVec
+  split_ifs
+  · exact exists_decaysWith_suV _ _ _ _
+  · exact ⟨0, decaysWith_zero⟩
+
+lemma exists_decaysWith_smul {u : L2C} (c : ℂ) (h : ∃ C, DecaysWith C u) :
+    ∃ C, DecaysWith C (c • u) := by
+  obtain ⟨C, hC⟩ := h
+  refine ⟨‖c‖ * C, ?_⟩
+  filter_upwards [hC, Lp.coeFn_smul c u] with z hz hs
+  rw [hs, Pi.smul_apply, smul_eq_mul, norm_mul, mul_assoc]
+  exact mul_le_mul_of_nonneg_left hz (norm_nonneg c)
+
+/-- The product of the ten twisted coefficients
+`⟨Y ε e_{m_{ab}}, π_{J,ρ_{ab}}(V_a⁻¹ V_b) Y e_{m_{ba}}⟩`, with `ε e_m = s J m • e_{J−m}`, for the
+configuration `m`. -/
+noncomputable def twistLinks (ρ : Sym2 (Fin 5) → ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (m : Fin 5 → Fin 5 → ℕ) (x : Fin 4 → SL2C) : ℂ :=
+  linkProd fun a b =>
+    ⟪s (J s(a, b)) (m a b) • labVec (ρ s(a, b)) (J s(a, b)) (J s(a, b) - m a b),
+      principalSeries (J s(a, b) : ℤ) (ρ s(a, b)) ((gauge x a)⁻¹ * gauge x b)
+        (labVec (ρ s(a, b)) (J s(a, b)) (m b a))⟫_ℂ
+
+/-- The twisted contracted integrand
+`∑_m ι(m) ∏_{a<b} ⟨Y ε e_{m_{ab}}, π(V_a⁻¹ V_b) Y e_{m_{ba}}⟩`. -/
+noncomputable def twistIntegrand (ρ : Sym2 (Fin 5) → ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) (x : Fin 4 → SL2C) : ℂ :=
+  ∑ m ∈ magBox J, intwCoeff ι m * twistLinks ρ s J m x
+
+/-- **The twisted Lorentzian vertex amplitude**: the coefficients `ι` contracted, with the `ε` twist
+`ε e_m = s J m • e_{J−m}` on the bra legs, with the integrals of the ten twisted coefficients. -/
+noncomputable def twistVertex (ρ : Sym2 (Fin 5) → ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) : ℂ :=
+  ∑ m ∈ magBox J, intwCoeff ι m * ∫ x, twistLinks ρ s J m x ∂haar4
+
+/-- **Engle and Pereira's vertex amplitude** (2009, eq. (30)): the twisted vertex at their labels
+`k = j`, `ρ = γj` (doubled spin `J = 2j`), for the sign convention `s` of `ε`. -/
+noncomputable def epVertex (γ : ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) : ℂ :=
+  twistVertex (fun e => γ * ((J e : ℝ) / 2)) s J ι
+
+theorem integrable_twistLinks (ρ : Sym2 (Fin 5) → ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (m : Fin 5 → Fin 5 → ℕ) : Integrable (twistLinks ρ s J m) haar4 :=
+  integrable_linkProd_inner (fun a b => (J s(a, b) : ℤ)) (fun a b => ρ s(a, b))
+    (fun a b => s (J s(a, b)) (m a b) • labVec (ρ s(a, b)) (J s(a, b)) (J s(a, b) - m a b))
+    (fun a b => labVec (ρ s(a, b)) (J s(a, b)) (m b a))
+    (fun _ _ => exists_decaysWith_smul _ (exists_decaysWith_labVec _ _ _))
+    (fun _ _ => exists_decaysWith_labVec _ _ _)
+
+/-- **Finiteness of the twisted Lorentzian vertex**: for every label on each link, every sign
+convention of `ε`, all spins and all intertwiners, the twisted contracted integrand is
+integrable. -/
+theorem integrable_twistIntegrand (ρ : Sym2 (Fin 5) → ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) : Integrable (twistIntegrand ρ s J ι) haar4 := by
+  unfold twistIntegrand
+  exact integrable_finsetSum _ fun m _ => (integrable_twistLinks ρ s J m).const_mul _
+
+/-- **The twisted vertex is the absolutely convergent integral of its integrand.** -/
+theorem twistVertex_eq_integral (ρ : Sym2 (Fin 5) → ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) :
+    twistVertex ρ s J ι = ∫ x, twistIntegrand ρ s J ι x ∂haar4 := by
+  unfold twistIntegrand twistVertex
+  rw [integral_finsetSum _ fun m _ => (integrable_twistLinks ρ s J m).const_mul _]
+  simp only [integral_const_mul]
+
+/-- **Finiteness of Engle and Pereira's Lorentzian vertex** (2009, Section 4): for every Immirzi
+parameter `γ`, every sign convention of `ε`, all spins and all intertwiners, the integrand of
+`epVertex` is integrable, so `epVertex` is the absolutely convergent integral. -/
+theorem epVertex_finite (γ : ℝ) (s : ℕ → ℕ → ℂ) (J : Sym2 (Fin 5) → ℕ)
+    (ι : Fin 5 → (Fin 4 → ℕ) → ℂ) :
+    Integrable (twistIntegrand (fun e => γ * ((J e : ℝ) / 2)) s J ι) haar4 ∧
+      epVertex γ s J ι = ∫ x, twistIntegrand (fun e => γ * ((J e : ℝ) / 2)) s J ι x ∂haar4 :=
+  ⟨integrable_twistIntegrand _ s J ι, twistVertex_eq_integral _ s J ι⟩
 
 end Lightlike.Lorentz
