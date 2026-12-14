@@ -44,3 +44,14 @@
   review: kernel-checked
   note: "The locked statement of a proof task (T-GC4-P9), proven there and promoted into the library: the hypotheses of the regular value theorem for the circle's constraint surface. On the surface, |q| = 1 and ⟨p, q⟩ = 0, the differential sends (s q, (t/2) q) to (t, s), so it is onto."
   since: unreleased
+- id: LL-XXXX-k
+  title: "The particle on a circle: the constraint surface |q|² = 1, ⟨p, q⟩ = 0 in ℝ² × ℝ² is a 2-dimensional embedded submanifold on which the symplectic form is nondegenerate"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/Circle.lean
+  decls: [Lightlike.Gauge.Reduction.circle_reducedSpace_isSymplectic, Lightlike.Gauge.Reduction.ker_circleDiff]
+  status: proven
+  tier: established
+  source: structural
+  review: kernel-checked
+  note: "The locked statement of a proof task (T-GC4-P5, the GC4/t1 trust check), proven there and promoted into the library. The regular value theorem (regularLevelSet_isSubmanifold_vector) applied to the constraint map gives the submanifold, of dimension 4 − 2 = 2; the tangent space is the kernel of the differential, which is the common kernel T of the constraint gradients (ker_circleDiff), and a tangent vector Ω-orthogonal to T lies in T ∩ T^Ω = T ∩ K, which is zero because the bracket matrix is invertible on the surface."
+  since: unreleased
