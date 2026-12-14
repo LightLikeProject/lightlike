@@ -3180,6 +3180,38 @@
   "citations": 805,
   "citations_via": "Semantic Scholar"
  },
+ "gotay-nester-1980": {
+  "checked": "2026-12-14",
+  "exists": true,
+  "via": "Crossref",
+  "fetched_title": "Generalized constraint algorithm and special presymplectic manifolds ",
+  "locations": {
+   "Section III, pp. 82-83": {
+    "verified": true,
+    "snippet": "III. Canonical Systems an_d the! r ,Classification It is useful to have a classification scheme for generalized submanifolds of presymplectic manifolds which is both mathematical",
+    "why": null,
+    "page": 82
+   },
+   "Section V, pp. 86-88": {
+    "verified": true,
+    "snippet": "V. The Presym~leatic Constraint Algorithm In this section we present an improved version of our presymplectic constraint algorithm [7-9] which correctly handles the infinite dimensional",
+    "why": null,
+    "page": 86
+   }
+  },
+  "citations": 29,
+  "citations_via": "OpenAlex",
+  "fulltext": {
+   "url": "https://pims.math.ca/~gotay/Lowell.pdf",
+   "edition": "the authors' typescript copy of LNM 775 (1980) 78-104; printed page numbers",
+   "sha256": "4d5f39ddc6611d134e49b99962ed46017b639ef8abdd51df8ece706640476739",
+   "md5": "69fa2d86d93a2f4689e61480e88a3e7f",
+   "bytes": 2729063,
+   "page_offset": -77,
+   "pages_from": "printed page numbers (22 of 23 numbered pages)",
+   "why": null
+  }
+ },
  "goto-1971": {
   "checked": "2026-11-17",
   "exists": true,
