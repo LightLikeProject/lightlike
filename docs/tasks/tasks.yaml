@@ -836,7 +836,7 @@ tasks:
     area: "geometry"
     tier: "established"
     source_class: "sourced"
-    source: "carroll-1997, Chapter 5"
+    source: "carroll-1997, Chapter 5; carroll-1997, Section 8"
     priority: 11
     priority_basis: "canonical"
     size: "M"
@@ -1957,7 +1957,7 @@ tasks:
       - {"id": "p2", "kind": "piece", "text": "Each pi_{n,rho}(g) preserves the L2 inner product, and the representation is strongly continuous", "decls": ["Lightlike.Lorentz.principalSeries_norm", "Lightlike.Lorentz.principalSeries_inner", "Lightlike.Lorentz.continuous_principalSeries", "Lightlike.Lorentz.continuous_principalSeries_action"]}
       - {"id": "p3", "kind": "piece", "text": "The restriction to SU(2) is equivariant for the spin-j spaces, and an intertwiner onto a spin class occurs exactly once", "decls": ["Lightlike.Lorentz.principalSeries_suV", "Lightlike.Lorentz.intertwiner_eq_zero", "Lightlike.Lorentz.intertwiner_eq_smul"]}
       - {"id": "p4", "kind": "piece", "text": "The Haar measure of SL(2,C) exists, is unimodular (right invariant) with infinite total volume, and has the explicit chart form used for the principal series", "decls": ["Lightlike.Lorentz.SL2C.haar_isMulRightInvariant", "Lightlike.Lorentz.SL2C.haar_univ", "Lightlike.Lorentz.haarC", "Lightlike.Lorentz.isHaarMeasure_haarC"]}
-      - {"id": "t1", "kind": "trust", "text": "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho", "decls": ["Lightlike.Lorentz.casimir1_eq", "Lightlike.Lorentz.casimir2_eq"], "hint": "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C)."}
+      - {"id": "t1", "kind": "trust", "text": "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho", "decls": ["Lightlike.Lorentz.casimir1_eq", "Lightlike.Lorentz.casimir2_eq", "Lightlike.Lorentz.chart_actH", "Lightlike.Lorentz.chartLie_chart", "Lightlike.Lorentz.chartLie_chartLie", "Lightlike.Lorentz.isCurveThrough_boostCurve", "Lightlike.Lorentz.isCurveThrough_rotCurve", "Lightlike.Lorentz.boostCurve_add", "Lightlike.Lorentz.rotCurve_add", "Lightlike.Lorentz.chartCasimir1_eq", "Lightlike.Lorentz.chartCasimir2_eq", "Lightlike.Lorentz.principalSeries_chart"], "hint": "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C).", "gap": "the Casimir operators on the smooth vectors of the principal series on L²(ℂ), with domains, and their two values; the Lean gives the values for the differential operators on homogeneous functions and on chart functions"}
       - {"id": "t2", "kind": "trust", "text": "A non-unitary parameter (Im rho != 0) gives a representation that does not preserve the L2 norm", "decls": ["Lightlike.Lorentz.Tests.not_unitary_of_im_ne_zero"]}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
   - id: "T-HA2"

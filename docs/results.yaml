@@ -224,8 +224,9 @@
   title: The Casimirs of the principal series (k, ρ) are k² − ρ² − 1 and kρ
   area: Lorentz
   file: Lightlike/Lorentz/Homogeneous.lean
-  decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq]
-  status: proven
+  decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
+  status: partial
+  gap: "Martin-Dussaud §7.3.6 states the Casimir values for the operators of the principal series on its representation space; the Lean values are for the differential operators on homogeneous C² functions and on functions of the chart z ∈ ℂ, not for the Casimir operators on L²(ℂ) with their domains."
   tier: established
   source:
     refs:
@@ -740,7 +741,7 @@
   title: The Dehn–Sommerville relations 2N₃ = 5N₄ and 2N₁ − 3N₂ + 6N₃ − 10N₄ = 0 for closed combinatorial 4-manifolds
   area: DynamicalTriangulations
   file: Lightlike/DynamicalTriangulations/DehnSommerville.lean
-  decls: [Lightlike.PL.SComplex.IsClosedCombManifold.two_mul_card_eq, Lightlike.PL.SComplex.IsClosedCombManifold.dehnSommerville]
+  decls: [Lightlike.PL.SComplex.IsClosedCombManifold.two_mul_card_eq, Lightlike.PL.SComplex.IsClosedCombManifold.dehnSommerville, Lightlike.PL.SComplex.IsClosedCombManifold.euler_relation, Lightlike.PL.SComplex.IsClosedCombManifold.euler_relation_eq]
   status: proven
   tier: established
   main: true
@@ -748,7 +749,7 @@
     refs:
       - {ref: ambjorn-jurkiewicz-loll-2001, location: "Section 3.2, eq. (26)", check: "Dehn-Sommerville"}
   review: kernel-checked
-  note: "N_k is the number of faces with k + 1 vertices of a complex in Lightlike.PL. In every dimension n, a face with n vertices of a closed combinatorial n-manifold lies in exactly two top faces and 2N_{n-1} = (n + 1)N_n; in dimension 4 the second relation follows from the Euler characteristic 0 of the vertex links, which are PL 3-spheres. As checks, the boundary of the 5-simplex is a closed combinatorial 4-manifold with N = (6, 15, 20, 15, 6), computed by the kernel, and two 4-simplices glued along a tetrahedron are not a manifold and violate 2N₃ = 5N₄. These are the combinatorial input of four-dimensional dynamical triangulations; the Einstein–Regge action, causal triangulations and ergodicity of the moves are not formalized here. The first relation of the cited eq. (26), the Euler relation N₀ − N₁ + N₂ − N₃ + N₄ = χ, is not included."
+  note: "N_k is the number of faces with k + 1 vertices of a complex in Lightlike.PL. In every dimension n, a face with n vertices of a closed combinatorial n-manifold lies in exactly two top faces and 2N_{n-1} = (n + 1)N_n; in dimension 4 the second relation follows from the Euler characteristic 0 of the vertex links, which are PL 3-spheres. As checks, the boundary of the 5-simplex is a closed combinatorial 4-manifold with N = (6, 15, 20, 15, 6), computed by the kernel, and two 4-simplices glued along a tetrahedron are not a manifold and violate 2N₃ = 5N₄. These are the combinatorial input of four-dimensional dynamical triangulations; the Einstein–Regge action, causal triangulations and ergodicity of the moves are not formalized here. The first relation of the cited eq. (26), the Euler relation N₀ − N₁ + N₂ − N₃ + N₄ = χ, is euler_relation, with χ the Euler characteristic SComplex.euler; it is a topological invariant: stellar equivalent closed combinatorial 4-manifolds, equivalently PL homeomorphic ones (Newman's theorem, LL-0064), have the same alternating count (euler_relation_eq, through StellarEquiv.euler_eq). For the boundary of the 5-simplex, 6 − 15 + 20 − 15 + 6 = 2, the Euler characteristic of S⁴."
   since: 0.2.0
 - id: LL-0056
   title: Expansion of the squared geodesic distance about the midpoint to sixth order, uniformly on compact sets, with the order sharp
@@ -791,7 +792,7 @@
   title: "The Einstein–Regge action of dynamical triangulations in terms of N₀, N₄ and χ, and its change under the 1-5, 2-4, 3-3 and 4-2 Pachner moves"
   area: DynamicalTriangulations
   file: Lightlike/DynamicalTriangulations/Action.lean
-  decls: [Lightlike.DynamicalTriangulations.dtAction_eq, Lightlike.DynamicalTriangulations.dtAction_move, Lightlike.DynamicalTriangulations.dtAction_move_one_five]
+  decls: [Lightlike.DynamicalTriangulations.dtAction_eq, Lightlike.DynamicalTriangulations.dtAction_move, Lightlike.DynamicalTriangulations.dtAction_move_one_five, Lightlike.PL.IsCombManifold4.euler4_eq_euler, Lightlike.PL.IsCombManifold4.euler4_eq_of_stellarEquiv]
   status: proven
   tier: established
   source:
@@ -799,7 +800,7 @@
       - {ref: ambjorn-jurkiewicz-loll-2001, location: "eq. (42)", check: "standard form of the action"}
       - {ref: ambjorn-jurkiewicz-loll-2001, location: "Section 3.2, eq. (26)", check: "Dehn-Sommerville"}
   review: kernel-checked
-  note: "For a closed combinatorial 4-manifold the action −κ₂N₂ + κ₄N₄ equals −2κ₂N₀ + (κ₄ − 2κ₂)N₄ + 2κ₂χ, through N₂ = 2N₀ + 2N₄ − 2χ from the Dehn–Sommerville relations (LL-0055). A move with 2 ≤ #σ and 2 ≤ #τ keeps N₀ and χ and changes the action by (#σ − #τ)(κ₄ − 2κ₂), so the 3-3 move leaves it unchanged; the 1-5 move adds one vertex and changes it by −2κ₂ + 4(κ₄ − 2κ₂) (dtAction_move_one_five). Kernel checks: the boundary of the 5-simplex has action −20κ₂ + 6κ₄ (dtAction_sphere), and the formula without the χ term gives −24κ₂ + 6κ₄ there, the wrong value. Not covered: the Lorentzian action of causal dynamical triangulations, which weighs (4,1) and (3,2) simplices differently. As a non-vacuity check, the 1-5 move of the boundary of the 5-simplex with a new vertex changes the action by −2κ₂ + 4(κ₄ − 2κ₂) (sphere7_dtAction_move), and a 2-4 move on the result by 2(κ₄ − 2κ₂), the formula with #σ = 4 and #τ = 2 (sphere7_dtAction_move24)."
+  note: "For a closed combinatorial 4-manifold the action −κ₂N₂ + κ₄N₄ equals −2κ₂N₀ + (κ₄ − 2κ₂)N₄ + 2κ₂χ, through N₂ = 2N₀ + 2N₄ − 2χ from the Dehn–Sommerville relations (LL-0055). A move with 2 ≤ #σ and 2 ≤ #τ keeps N₀ and χ and changes the action by (#σ − #τ)(κ₄ − 2κ₂), so the 3-3 move leaves it unchanged; the 1-5 move adds one vertex and changes it by −2κ₂ + 4(κ₄ − 2κ₂) (dtAction_move_one_five). Kernel checks: the boundary of the 5-simplex has action −20κ₂ + 6κ₄ (dtAction_sphere), and the formula without the χ term gives −24κ₂ + 6κ₄ there, the wrong value. The χ here, euler4, is the Euler characteristic of the generated complex (euler4_eq_euler) and the same for stellar equivalent, equivalently PL homeomorphic, closed combinatorial 4-manifolds (euler4_eq_of_stellarEquiv), so at fixed topology the action depends on N₀ and N₄ only. Not covered: the Lorentzian action of causal dynamical triangulations, which weighs (4,1) and (3,2) simplices differently. As a non-vacuity check, the 1-5 move of the boundary of the 5-simplex with a new vertex changes the action by −2κ₂ + 4(κ₄ − 2κ₂) (sphere7_dtAction_move), and a 2-4 move on the result by 2(κ₄ − 2κ₂), the formula with #σ = 4 and #τ = 2 (sphere7_dtAction_move24)."
   since: 0.2.0
 - id: LL-0060
   title: At a flat SU(2) connection on a 2-complex the twisted coboundary d1 is the differential of the holonomy map, so H² = 0 iff every face-holonomy variation is realised
@@ -2624,9 +2625,10 @@
 - id: LL-0198
   title: The Stone-von Neumann theorem - a regular representation of the Weyl relations of a finite-dimensional symplectic space is a Hilbert sum of copies of the Fock (Schrodinger) representation, and it is irreducible iff the multiplicity space is one-dimensional
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/StoneVN.lean
-  decls: [Lightlike.OperatorAlgebras.stone_von_neumann, Lightlike.OperatorAlgebras.isIrreducible_iff_finrank_vnRange]
-  status: proven
+  file: Lightlike/OperatorAlgebras/StoneVNSymplectic.lean
+  decls: [Lightlike.OperatorAlgebras.stone_von_neumann, Lightlike.OperatorAlgebras.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic, Lightlike.OperatorAlgebras.SympCCRRep.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.exists_linearEquiv_symp, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic_of_equiv]
+  status: partial
+  gap: "Theorem 4 gives the decomposition with the Schrödinger representation e^{i(ηx + qD)} on L²(X) as the reference representation; the Lean statement uses the Fock representation, and the unitary equivalence of the Fock and Schrödinger representations (Derezinski, Theorem 3, p. 11) is not formalized."
   tier: established
   main: true
   source:
@@ -2634,13 +2636,13 @@
       - {ref: derezinski-2006, location: "Theorem 4, p. 12", check: "Stone"}
       - {ref: faulhuber-2022, location: "Theorems 7.32 and 7.35, pp. 90-94", check: "Stone-von Neumann"}
   review: kernel-checked
-  note: "Compared with Derezinski, Theorem 4, p. 12 (statement) and Faulhuber, Section 7.3.1, pp. 90-94 (von Neumann's proof), read. The symplectic space is a finite-dimensional complex inner product space h with sigma = Im<.,.> (the repository's CCRRep, regular by definition); the reference representation is the repository's Fock representation fockRepOf h (cyclic vacuum with <Omega, W f Omega> = exp(-|f|^2/4)), not the Schrodinger representation on L^2(X), to which it is unitarily equivalent by the Bargmann transform (not formalized); L^2(X) tensor K is the Hilbert sum over an orthonormal basis of the range of the Gaussian projection P0 = (2 pi)^{-d} int exp(-|z|^2/4) W z dz of the closed invariant subspaces generated by the basis vectors, each a Fock representation. 'Irreducible iff K = C' is proved for nonzero spaces (as printed it fails for H = {0}, irreducible by the p. 10 definition)."
+  note: "Compared with Derezinski, Theorem 4, p. 12 (statement) and Faulhuber, Section 7.3.1, pp. 90-94 (von Neumann's proof), read. The symplectic space is an arbitrary finite-dimensional real symplectic space (V, omega) (stone_von_neumann_symplectic, SympCCRRep.isIrreducible_iff_finrank_vnRange in StoneVNSymplectic.lean; for a fixed identification T, as in Theorem 4, stone_von_neumann_symplectic_of_equiv): the linear Darboux theorem exists_linearEquiv_symp gives a real isomorphism T : V = C^d with omega = Im<T.,T.>, the representation is transported along T to the repository's CCRRep of h = C^d (sigma = Im<.,.>, regular by definition), and stone_von_neumann, isIrreducible_iff_finrank_vnRange are the case (h, Im<.,.>); the reference representation is the repository's Fock representation fockRepOf h (cyclic vacuum with <Omega, W f Omega> = exp(-|f|^2/4)), not the Schrodinger representation on L^2(X), to which it is unitarily equivalent by the Bargmann transform (not formalized); L^2(X) tensor K is the Hilbert sum over an orthonormal basis of the range of the Gaussian projection P0 = (2 pi)^{-d} int exp(-|z|^2/4) W z dz of the closed invariant subspaces generated by the basis vectors, each a Fock representation. 'Irreducible iff K = C' is proved for nonzero spaces (as printed it fails for H = {0}, irreducible by the p. 10 definition)."
   since: unreleased
 - id: LL-0199
   title: An irreducible regular representation of the Weyl relations of a finite-dimensional symplectic space on a nonzero Hilbert space is unitarily equivalent to the Fock representation
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/StoneVN.lean
-  decls: [Lightlike.OperatorAlgebras.stone_von_neumann_irreducible]
+  file: Lightlike/OperatorAlgebras/StoneVNSymplectic.lean
+  decls: [Lightlike.OperatorAlgebras.stone_von_neumann_irreducible, Lightlike.OperatorAlgebras.stone_von_neumann_irreducible_symplectic, Lightlike.OperatorAlgebras.stone_von_neumann_irreducible_symplectic_of_equiv, Lightlike.OperatorAlgebras.SympCCRRep.unitarilyEquivalent_of_isIrreducible]
   status: proven
   tier: established
   source:
@@ -2648,7 +2650,7 @@
       - {ref: derezinski-2006, location: "Corollary 1, p. 12", check: "Corollary 1"}
       - {ref: faulhuber-2022, location: "Theorem 7.32, p. 90", check: "Stone-von Neumann"}
   review: kernel-checked
-  note: "Compared with Derezinski, Corollary 1, p. 12, and Faulhuber, Theorem 7.32, pp. 90-94 (read): with the same representation of the symplectic space and of the reference representation as LL-0198, for nonzero spaces."
+  note: "Compared with Derezinski, Corollary 1, p. 12, and Faulhuber, Theorem 7.32, pp. 90-94 (read): for an arbitrary finite-dimensional real symplectic space (V, omega) (stone_von_neumann_irreducible_symplectic, through the linear Darboux theorem exists_linearEquiv_symp, as in LL-0198), with the Fock representation as the reference representation, for nonzero spaces; for a fixed identification T, stone_von_neumann_irreducible_symplectic_of_equiv; any two irreducible regular representations on nonzero spaces are unitarily equivalent, SympCCRRep.unitarilyEquivalent_of_isIrreducible."
   since: unreleased
 - id: LL-0200
   title: A representation of the Weyl relations with a cyclic quasi-free vector is regular
@@ -3374,7 +3376,7 @@
   title: The U(N) colour algebra in the normalisation Tr TᵃTᵇ = δᵃᵇ — completeness (Fierz) for U(N) and SU(N), the structure constants as traces of commutators, products of two structure constants as single traces, and the Jacobi identity
   area: GR
   file: Lightlike/GR/ColourAlgebra.lean
-  decls: [Lightlike.Colour.expand_generators, Lightlike.Colour.fierz, Lightlike.Colour.fierz_su, Lightlike.Colour.commutator_eq_structureConst, Lightlike.Colour.i_mul_eq_trace_sub, Lightlike.Colour.structureConst_mul_sum, Lightlike.Colour.jacobi_colour]
+  decls: [Lightlike.Colour.expand_generators, Lightlike.Colour.fierz, Lightlike.Colour.fierz_su, Lightlike.Colour.commutator_eq_structureConst, Lightlike.Colour.i_mul_eq_trace_sub, Lightlike.Colour.structureConst_mul_sum, Lightlike.Colour.jacobi_colour, Lightlike.Colour.structureConst_mul_sum_su, Lightlike.Colour.jacobi_colour_su]
   status: proven
   tier: established
   source:
@@ -3383,7 +3385,7 @@
       - {ref: elvang-huang-2013, location: "eq. (2.67)", check: "traces of the generators"}
       - {ref: elvang-huang-2013, location: "eq. (2.68)", check: "completeness relation"}
   review: kernel-checked
-  note: "Compared with Elvang–Huang §2.5, p. 21 (the normalisation) and (2.65)–(2.71), p. 22 (read). (2.69)'s ∝ is made exact (factor −1). Scope: the trace basis (2.71) is stated (traceBasisAmplitude); its derivation from the Yang–Mills Feynman rules is not in the library."
+  note: "Compared with Elvang–Huang §2.5, p. 21 (the normalisation) and (2.65)–(2.71), p. 22 (read). (2.69)'s ∝ is made exact (factor −1). Both (2.69) and the Jacobi identity (2.66) hold for the N² − 1 traceless SU(N) generators of p. 21 (structureConst_mul_sum_su, jacobi_colour_su) as well as for N² U(N) generators. Scope: the trace basis (2.71) is stated (traceBasisAmplitude); its derivation from the Yang–Mills Feynman rules is not in the library."
   since: unreleased
 - id: LL-0254
   title: A real finite spectral triple over a sum of real matrix algebras Mₙᵢ(ℝ) is unitarily equivalent to the model of its multiplicity matrix, with π acting through the fundamental representations

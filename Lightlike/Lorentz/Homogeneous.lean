@@ -33,6 +33,13 @@ i.e. `C₁ = L² - K²` and `C₂ = L · K` for the Hermitian generators `L_a = 
 These are the standard values (Rühl 1970; Barrett et al., *Class. Quantum Grav.* 27 (2010)
 165009, eq. (2.6)). The statement holds for every complex `ρ`.
 
+**Theorem (`chartCasimir1_eq`, `chartCasimir2_eq`).** On the chart `f = F(·, 1)` of such an `F`
+(`C²` off `0`), the Casimirs built from the derivatives `t ↦ π_{n,ρ}(exp(t X)) f (z)` of the group
+action `act` along the one-parameter subgroups `exp(t K_a)`, `exp(t J_a)` (`boostCurve`,
+`rotCurve`) act by the same scalars: `C₁ f = (k² - ρ² - 1) f`, `C₂ f = k ρ f`. The generator along
+a curve is `chartLie`; on a chart it is the generator `lie` of the homogeneous model
+(`chartLie_chart`). The operator on `L²(ℂ)` is a.e. `act` (`principalSeries_chart`).
+
 Proof. Differentiating the homogeneity along `t ↦ (1 + t) ζ` and `t ↦ e^{it} ζ` gives the Euler
 identities `DF_ζ(ζ) = (2iρ - 2) F(ζ)` and `DF_ζ(iζ) = i n F(ζ)` (`fderiv_euler_radial`,
 `fderiv_euler_phase`). Differentiating them once more gives the second derivatives
@@ -439,5 +446,242 @@ theorem casimir2_eq {n : ℤ} {ρ : ℂ} {F : C2 → ℂ} (hF : IsHomog n ρ F) 
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast
   linear_combination (-(n : ℂ) * ρ / 2 * F ζ) * Complex.I_sq
+
+/-! ## The Casimirs on the chart, from the derivative of the group action
+
+The operator `π_{n,ρ}(g)` on the chart is `act n ρ g` (`PrincipalSeries.lean`; the operator on
+`L²(ℂ)` is its a.e. representative, `coeFn_principalSeries`). Its generator along a curve `γ`
+through `1` is `chartLie n ρ γ f (z) = d/dt|₀ (π_{n,ρ}(γ(t)) f)(z)`. On the chart `f = F(·, 1)` of
+a homogeneous `F` it is the generator `lie` of the homogeneous model (`chartLie_chart`), so the
+Casimirs built from the one-parameter subgroups act on `f` by the scalars of `casimir1_eq` and
+`casimir2_eq`. -/
+
+/-- **A curve through `1` with velocity `X`**: `γ(0) = 1` and `γ'(0) = X` entrywise. -/
+def IsCurveThrough (γ : ℝ → SL2C) (X : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
+  γ 0 = 1 ∧ ∀ i j, HasDerivAt (fun t => (γ t : Matrix (Fin 2) (Fin 2) ℂ) i j) (X i j) 0
+
+/-- **The generator of the principal series on the chart**:
+`dπ_{n,ρ}(γ) f (z) = d/dt|₀ (π_{n,ρ}(γ(t)) f)(z)`, the derivative of the group action `act`
+along the curve `γ`. -/
+noncomputable def chartLie (n : ℤ) (ρ : ℂ) (γ : ℝ → SL2C) (f : ℂ → ℂ) : ℂ → ℂ :=
+  fun z => deriv (fun t : ℝ => act n ρ (γ t) f z) 0
+
+/-- Near `t = 0` the denominator `den (γ t) z` of a curve through `1` is nonzero. -/
+lemma eventually_den_ne_zero {γ : ℝ → SL2C} {X : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : IsCurveThrough γ X) (z : ℂ) : ∀ᶠ t : ℝ in 𝓝 0, den (γ t) z ≠ 0 := by
+  have hc : ContinuousAt (fun t : ℝ => den (γ t) z) 0 :=
+    ((h.2 0 1).continuousAt.mul_const z).add (h.2 1 1).continuousAt
+  have h0 : den (γ 0) z ≠ 0 := by rw [h.1]; simp
+  exact hc.eventually_ne h0
+
+/-- **The derivative of `π_{n,ρ}(γ(t)) (F(·, 1))(z)` is the homogeneous generator**: for `F`
+homogeneous and differentiable at `(z, 1)`,
+`d/dt|₀ (π_{n,ρ}(γ(t)) f)(z) = dπ(X) F (z, 1)` with `f = F(·, 1)`. -/
+theorem hasDerivAt_act_chart {γ : ℝ → SL2C} {X : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : IsCurveThrough γ X) {n : ℤ} {ρ : ℂ} {G : C2 → ℂ} (hG : IsHomog n ρ G) {z : ℂ}
+    (hd : DifferentiableAt ℝ G ![z, 1]) :
+    HasDerivAt (fun t : ℝ => act n ρ (γ t) (chart G) z) (lie X G ![z, 1]) 0 := by
+  refine (hasDerivAt_actH γ X h.1 h.2 hd).congr_of_eventuallyEq ?_
+  filter_upwards [eventually_den_ne_zero h z] with t ht
+  exact (chart_actH hG (γ t) ht).symm
+
+/-- `chartLie` on a chart is the homogeneous generator: `chartLie n ρ γ (F(·, 1)) (z) =
+dπ(X) F (z, 1)`. -/
+theorem chartLie_chart {γ : ℝ → SL2C} {X : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : IsCurveThrough γ X) {n : ℤ} {ρ : ℂ} {G : C2 → ℂ} (hG : IsHomog n ρ G) {z : ℂ}
+    (hd : DifferentiableAt ℝ G ![z, 1]) :
+    chartLie n ρ γ (chart G) z = lie X G ![z, 1] :=
+  (hasDerivAt_act_chart h hG hd).deriv
+
+/-- **The generator preserves homogeneity**: `dπ(X) G` is homogeneous of the same degree as
+`G`, when `G` is differentiable off `0`. -/
+theorem isHomog_lie {γ : ℝ → SL2C} {X : Matrix (Fin 2) (Fin 2) ℂ} (h : IsCurveThrough γ X)
+    {n : ℤ} {ρ : ℂ} {G : C2 → ℂ} (hG : IsHomog n ρ G)
+    (hd : ∀ ζ, ζ ≠ 0 → DifferentiableAt ℝ G ζ) : IsHomog n ρ (lie X G) := by
+  intro w ζ hw hζ
+  have h1 := hasDerivAt_actH γ X h.1 h.2 (hd _ (smul_ne_zero hw hζ))
+  have h2 := (hasDerivAt_actH γ X h.1 h.2 (hd _ hζ)).const_mul (mult n ρ w)
+  have e : (fun t => actH (γ t) G (w • ζ)) = fun t => mult n ρ w * actH (γ t) G ζ := by
+    funext t; exact isHomog_actH hG (γ t) w ζ hw hζ
+  rw [e] at h1
+  exact h1.unique h2
+
+/-- `dπ(X) F` is differentiable where `F` is `C²`. -/
+lemma differentiableAt_lie {F : C2 → ℂ} {ζ : C2} (hF : ContDiffAt ℝ 2 F ζ)
+    (X : Matrix (Fin 2) (Fin 2) ℂ) : DifferentiableAt ℝ (lie X F) ζ := by
+  have h2 : DifferentiableAt ℝ (fderiv ℝ F) ζ :=
+    (hF.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  exact h2.clm_apply (mulVecCLM X).differentiableAt
+
+/-- **Second order on the chart**: for `F` homogeneous and `C²` off `0`,
+`dπ(γ) dπ(δ) (F(·, 1)) (z) = dπ(X) dπ(Y) F (z, 1)` for curves `γ`, `δ` through `1` with
+velocities `X`, `Y`. -/
+theorem chartLie_chartLie {γ δ : ℝ → SL2C} {X Y : Matrix (Fin 2) (Fin 2) ℂ}
+    (hγ : IsCurveThrough γ X) (hδ : IsCurveThrough δ Y) {n : ℤ} {ρ : ℂ} {F : C2 → ℂ}
+    (hF : IsHomog n ρ F) (hC : ∀ ζ, ζ ≠ 0 → ContDiffAt ℝ 2 F ζ) (z : ℂ) :
+    chartLie n ρ γ (chartLie n ρ δ (chart F)) z = lie X (lie Y F) ![z, 1] := by
+  have hne : ∀ z' : ℂ, (![z', 1] : C2) ≠ 0 := fun z' h => by
+    have := congrFun h 1; simp at this
+  have hd : ∀ ζ, ζ ≠ 0 → DifferentiableAt ℝ F ζ := fun ζ hζ =>
+    (hC ζ hζ).differentiableAt (by norm_num)
+  have hin : chartLie n ρ δ (chart F) = chart (lie Y F) := by
+    funext z'
+    exact chartLie_chart hδ hF (hd _ (hne z'))
+  rw [hin]
+  exact chartLie_chart hγ (isHomog_lie hδ hF hd) (differentiableAt_lie (hC _ (hne z)) Y)
+
+/-- **The chart action represents the principal series on `L²(ℂ)`**: if `f₀ ∈ L²(ℂ)` is almost
+everywhere the chart `F(·, 1)`, then `π_{n,ρ}(g) f₀` is almost everywhere `act n ρ g (F(·, 1))`,
+the function whose derivative along a curve is `chartLie`. -/
+theorem principalSeries_chart (n : ℤ) (ρ : ℝ) (g : SL2C) (F : C2 → ℂ) (f₀ : L2C)
+    (h : f₀ =ᵐ[MeasureTheory.volume] chart F) :
+    principalSeries n ρ g f₀ =ᵐ[MeasureTheory.volume] act n ρ g (chart F) := by
+  filter_upwards [coeFn_principalSeries n ρ g f₀, (quasiMeasurePreserving_mob g).ae h] with z h1 h2
+  rw [h1]
+  simp only [act]
+  rw [h2]
+
+/-! ## The one-parameter subgroups of the generators -/
+
+/-- `σ_a² = 1`. -/
+lemma pauli_mul_self (a : Fin 3) : pauli a * pauli a = 1 := by
+  fin_cases a <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [pauli, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **The element `α + β σ_a` of `SL(2,ℂ)`**, for `α² - β² = 1` (its determinant is `α² - β²`). -/
+noncomputable def pauliCurve (a : Fin 3) (α β : ℂ) (h : α ^ 2 - β ^ 2 = 1) : SL2C :=
+  ⟨α • 1 + β • pauli a, by
+    fin_cases a <;> simp [pauli, det_fin_two] <;>
+      first | linear_combination h | linear_combination h + β ^ 2 * Complex.I_sq⟩
+
+/-- The matrix of `pauliCurve a α β` is `α · 1 + β σ_a`. -/
+lemma coe_pauliCurve (a : Fin 3) (α β : ℂ) (h : α ^ 2 - β ^ 2 = 1) :
+    (pauliCurve a α β h : Matrix (Fin 2) (Fin 2) ℂ) = α • 1 + β • pauli a := rfl
+
+/-- The product `(α₁ + β₁ σ)(α₂ + β₂ σ) = (α₁α₂ + β₁β₂) + (α₁β₂ + β₁α₂) σ`. -/
+lemma pauli_comb_mul (a : Fin 3) (α₁ β₁ α₂ β₂ : ℂ) :
+    (α₁ • 1 + β₁ • pauli a) * (α₂ • 1 + β₂ • pauli a) =
+      (α₁ * α₂ + β₁ * β₂) • 1 + (α₁ * β₂ + β₁ * α₂) • pauli a := by
+  have hs := pauli_mul_self a
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hs]
+  module
+
+/-- A curve `α(t) + β(t) σ_a` through `1` with `α'(0) = 0`, `β'(0) = c` has velocity `c σ_a`. -/
+lemma isCurveThrough_pauliCurve (a : Fin 3) {α β : ℝ → ℂ} (h : ∀ t, α t ^ 2 - β t ^ 2 = 1)
+    {c : ℂ} (hα : HasDerivAt α 0 0) (hβ : HasDerivAt β c 0) (hα0 : α 0 = 1) (hβ0 : β 0 = 0) :
+    IsCurveThrough (fun t => pauliCurve a (α t) (β t) (h t)) (c • pauli a) := by
+  refine ⟨?_, fun i j => ?_⟩
+  · apply Subtype.ext; simp [coe_pauliCurve, hα0, hβ0]
+  · have := (hα.mul_const ((1 : Matrix (Fin 2) (Fin 2) ℂ) i j)).fun_add
+      (hβ.mul_const (pauli a i j))
+    simpa [coe_pauliCurve] using this
+
+/-- `cosh² x - sinh² x = 1` in `ℂ`. -/
+lemma cosh_sq_sub_sinh_sq_cast (x : ℝ) :
+    ((Real.cosh x : ℝ) : ℂ) ^ 2 - ((Real.sinh x : ℝ) : ℂ) ^ 2 = 1 := by
+  have := Real.cosh_sq x
+  exact_mod_cast (by linarith : Real.cosh x ^ 2 - Real.sinh x ^ 2 = 1)
+
+/-- `cos² x - (i sin x)² = 1` in `ℂ`. -/
+lemma cos_sq_add_sin_sq_cast (x : ℝ) :
+    ((Real.cos x : ℝ) : ℂ) ^ 2 - (I * ((Real.sin x : ℝ) : ℂ)) ^ 2 = 1 := by
+  have h' : ((Real.cos x : ℝ) : ℂ) ^ 2 + ((Real.sin x : ℝ) : ℂ) ^ 2 = 1 := by
+    exact_mod_cast Real.cos_sq_add_sin_sq x
+  linear_combination h' + (-((Real.sin x : ℝ) : ℂ) ^ 2) * Complex.I_sq
+
+/-- **The boost one-parameter subgroup** `exp(t K_a) = cosh(t/2) + sinh(t/2) σ_a`. -/
+noncomputable def boostCurve (a : Fin 3) (t : ℝ) : SL2C :=
+  pauliCurve a (Real.cosh (t / 2)) (Real.sinh (t / 2)) (cosh_sq_sub_sinh_sq_cast _)
+
+/-- **The rotation one-parameter subgroup** `exp(t J_a) = cos(t/2) + i sin(t/2) σ_a`. -/
+noncomputable def rotCurve (a : Fin 3) (t : ℝ) : SL2C :=
+  pauliCurve a (Real.cos (t / 2)) (I * Real.sin (t / 2)) (cos_sq_add_sin_sq_cast _)
+
+/-- `t ↦ boostCurve a t` is a one-parameter subgroup. -/
+lemma boostCurve_add (a : Fin 3) (s t : ℝ) :
+    boostCurve a (s + t) = boostCurve a s * boostCurve a t := by
+  apply Subtype.ext
+  rw [Matrix.SpecialLinearGroup.coe_mul]
+  simp only [boostCurve, coe_pauliCurve]
+  rw [pauli_comb_mul, show (s + t) / 2 = s / 2 + t / 2 by ring, Real.cosh_add, Real.sinh_add]
+  push_cast
+  module
+
+/-- `t ↦ rotCurve a t` is a one-parameter subgroup. -/
+lemma rotCurve_add (a : Fin 3) (s t : ℝ) :
+    rotCurve a (s + t) = rotCurve a s * rotCurve a t := by
+  apply Subtype.ext
+  rw [Matrix.SpecialLinearGroup.coe_mul]
+  simp only [rotCurve, coe_pauliCurve]
+  rw [pauli_comb_mul, show (s + t) / 2 = s / 2 + t / 2 by ring, Real.cos_add, Real.sin_add]
+  push_cast
+  match_scalars
+  · linear_combination (-(Complex.sin ((s : ℂ) / 2) * Complex.sin ((t : ℂ) / 2))) * Complex.I_sq
+  · ring
+
+/-- The boost subgroup has velocity `K_a` at `1`. -/
+lemma isCurveThrough_boostCurve (a : Fin 3) : IsCurveThrough (boostCurve a) (boostGen a) := by
+  have hc : HasDerivAt (fun t : ℝ => ((Real.cosh (t / 2) : ℝ) : ℂ)) 0 0 := by
+    have := ((Real.hasDerivAt_cosh (0 / 2)).comp (0 : ℝ)
+      ((hasDerivAt_id (0 : ℝ)).div_const 2)).ofReal_comp
+    simpa using this
+  have hs : HasDerivAt (fun t : ℝ => ((Real.sinh (t / 2) : ℝ) : ℂ)) (1 / 2 : ℂ) 0 := by
+    have := ((Real.hasDerivAt_sinh (0 / 2)).comp (0 : ℝ)
+      ((hasDerivAt_id (0 : ℝ)).div_const 2)).ofReal_comp
+    simpa using this
+  exact isCurveThrough_pauliCurve a (fun t => cosh_sq_sub_sinh_sq_cast (t / 2)) hc hs
+    (by simp) (by simp)
+
+/-- The rotation subgroup has velocity `J_a` at `1`. -/
+lemma isCurveThrough_rotCurve (a : Fin 3) : IsCurveThrough (rotCurve a) (rotGen a) := by
+  have hc : HasDerivAt (fun t : ℝ => ((Real.cos (t / 2) : ℝ) : ℂ)) 0 0 := by
+    have := ((Real.hasDerivAt_cos (0 / 2)).comp (0 : ℝ)
+      ((hasDerivAt_id (0 : ℝ)).div_const 2)).ofReal_comp
+    simpa using this
+  have hs : HasDerivAt (fun t : ℝ => I * ((Real.sin (t / 2) : ℝ) : ℂ)) (I / 2 : ℂ) 0 := by
+    have := (((Real.hasDerivAt_sin (0 / 2)).comp (0 : ℝ)
+      ((hasDerivAt_id (0 : ℝ)).div_const 2)).ofReal_comp).const_mul I
+    simpa [div_eq_mul_inv] using this
+  exact isCurveThrough_pauliCurve a (fun t => cos_sq_add_sin_sq_cast (t / 2)) hc hs
+    (by simp) (by simp)
+
+/-! ## The two Casimirs of the principal series on the chart -/
+
+/-- **The first Casimir on the chart**, `C₁ = Σ_a dπ(K_a)² - dπ(J_a)²`, built from the
+derivatives of `π_{n,ρ}` along the one-parameter subgroups `exp(t K_a)`, `exp(t J_a)`. -/
+noncomputable def chartCasimir1 (n : ℤ) (ρ : ℂ) (f : ℂ → ℂ) : ℂ → ℂ :=
+  fun z => ∑ a, (chartLie n ρ (boostCurve a) (chartLie n ρ (boostCurve a) f) z -
+    chartLie n ρ (rotCurve a) (chartLie n ρ (rotCurve a) f) z)
+
+/-- **The second Casimir on the chart**, `C₂ = - Σ_a dπ(J_a) dπ(K_a)`. -/
+noncomputable def chartCasimir2 (n : ℤ) (ρ : ℂ) (f : ℂ → ℂ) : ℂ → ℂ :=
+  fun z => -∑ a, chartLie n ρ (rotCurve a) (chartLie n ρ (boostCurve a) f) z
+
+/-- **The first Casimir of `π_{n,ρ}` acts on the chart by `k² - ρ² - 1`** (`k = n/2`): for `F`
+homogeneous of degree `(-1+iρ+k, -1+iρ-k)` and `C²` off `0`, with chart `f = F(·, 1)`,
+`C₁ f = (k² - ρ² - 1) f`, where `C₁` is built from the derivatives of `t ↦ π_{n,ρ}(exp(t X)) f`. -/
+theorem chartCasimir1_eq {n : ℤ} {ρ : ℂ} {F : C2 → ℂ} (hF : IsHomog n ρ F)
+    (hC : ∀ ζ, ζ ≠ 0 → ContDiffAt ℝ 2 F ζ) (z : ℂ) :
+    chartCasimir1 n ρ (chart F) z = ((n / 2 : ℂ) ^ 2 - ρ ^ 2 - 1) * chart F z := by
+  have hne : (![z, 1] : C2) ≠ 0 := fun h => by
+    have := congrFun h 1; simp at this
+  have := casimir1_eq hF hne (hC _ hne)
+  simp only [chartCasimir1, chartLie_chartLie (isCurveThrough_boostCurve _)
+    (isCurveThrough_boostCurve _) hF hC, chartLie_chartLie (isCurveThrough_rotCurve _)
+    (isCurveThrough_rotCurve _) hF hC]
+  exact this
+
+/-- **The second Casimir of `π_{n,ρ}` acts on the chart by `k ρ`** (`k = n/2`): for `F`
+homogeneous of degree `(-1+iρ+k, -1+iρ-k)` and `C²` off `0`, with chart `f = F(·, 1)`,
+`C₂ f = k ρ f`, where `C₂` is built from the derivatives of `t ↦ π_{n,ρ}(exp(t X)) f`. -/
+theorem chartCasimir2_eq {n : ℤ} {ρ : ℂ} {F : C2 → ℂ} (hF : IsHomog n ρ F)
+    (hC : ∀ ζ, ζ ≠ 0 → ContDiffAt ℝ 2 F ζ) (z : ℂ) :
+    chartCasimir2 n ρ (chart F) z = ((n / 2 : ℂ) * ρ) * chart F z := by
+  have hne : (![z, 1] : C2) ≠ 0 := fun h => by
+    have := congrFun h 1; simp at this
+  have := casimir2_eq hF hne (hC _ hne)
+  simp only [chartCasimir2, chartLie_chartLie (isCurveThrough_rotCurve _)
+    (isCurveThrough_boostCurve _) hF hC]
+  exact this
 
 end Lightlike.Lorentz
