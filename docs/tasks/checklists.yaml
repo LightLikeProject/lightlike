@@ -2929,7 +2929,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The order-g one-particle-irreducible vertex of the quartic model is computed"
-        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
+        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices, Lightlike.FieldTheory.quarticW_fst_eval, Lightlike.FieldTheory.quarticW_snd_eval, Lightlike.FieldTheory.quarticZ_first_order]
       - id: t3
         kind: trust
         text: "A non-convex function is shown to differ from its biconjugate"
