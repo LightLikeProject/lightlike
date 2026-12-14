@@ -82,7 +82,9 @@ theorem eval_ofWord {X Y : FreeRibbon k a L ν S} (w : Word L S) (h : Word.Typed
     evalM D hD hlev (FreeRibbon.ofWord w h : X ⟶ Y) = Word.eval a ν D X.as w := by
   sorry
 
-/-- **The identity** evaluates to the projectors of its strands. -/
+/-- **The identity** evaluates to the projectors of its strands, not to `1`: this is the projected convention of
+`Word.eval` (the zigzag rules make the identity word equal to a cup followed by a cap, whose value carries the
+projector). -/
 theorem eval_id (X : FreeRibbon k a L ν S) : evalM D hD hlev (𝟙 X) = projOn a ν X.as := by
   sorry
 

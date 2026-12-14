@@ -47,4 +47,29 @@ theorem trust_hopf_flip :
       (Word.toGen (fun _ => 1) .pos [false] hopfWord).isSome := by
   exact ⟨rfl, rfl⟩
 
+/-- A word with every crossing sense switched (the mirror link of its closure). -/
+def Word.flipSenses {L : Type} {S : Sig L} (w : Word L S) : Word L S :=
+  w.map fun s => match s.g with
+    | .X ℓ m σ => ⟨s.k, .X ℓ m σ.neg'⟩
+    | .tw ℓ σ => ⟨s.k, .tw ℓ σ.neg'⟩
+    | _ => s
+
+/-- The trefoil: the closure of the braid `σ³` on two strands (two nested cups, three crossings of the left
+strands, two caps). -/
+def trefoilWord : Word Unit (Sig.empty Unit) :=
+  sl 0 (.cup ()) ++ sl 1 (.cup ()) ++ sl 0 (.X () () .pos) ++ sl 0 (.X () () .pos) ++ sl 0 (.X () () .pos) ++
+    sl 1 (.cap ()) ++ sl 0 (.cap ())
+
+/-- **Wrong-model check, chirality**: at `a = 2` and colour 1, the trefoil and its mirror link (every crossing
+switched) have different closed values (the Kauffman bracket with `a ↔ a⁻¹`), while the card's mirror
+(`Word.mirrorFrom`, the reflection with the crossings switched, an isotopy) gives the same closed value. So the
+mirror relation of `FreeRibbon` does not identify a chiral word with its mirror link. -/
+theorem trust_trefoil_chiral :
+    closedVal (Word.eval aTwo (fun _ => 1) Empty.elim [] trefoilWord) ≠
+      closedVal (Word.eval aTwo (fun _ => 1) Empty.elim [] (Word.flipSenses trefoilWord)) ∧
+    ∃ w', Word.mirrorFrom [] trefoilWord = some w' ∧
+      closedVal (Word.eval aTwo (fun _ => 1) Empty.elim [] trefoilWord) =
+        closedVal (Word.eval aTwo (fun _ => 1) Empty.elim [] w') := by
+  sorry
+
 end Lightlike.Engine

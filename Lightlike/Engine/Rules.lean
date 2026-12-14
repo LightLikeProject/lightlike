@@ -171,16 +171,19 @@ def Rule.Cond (a : kˣ) (ν : L → ℕ) : Rule L S → Prop
       Adm (ν x) (ν y) (ν e) ∧ Level a (ν ℓ + ν x + ν y + 2)
   | .natJw ℓ m _ | .natCup ℓ m _ | .natCap ℓ m _ => Level a (ν ℓ + 2 * ν m + 2)
 
-/-- The mirror image of a generator in a vertical line: the legs exchanged and the crossing senses and twists
-switched; `none` for a coupon (a signature carries no mirror). -/
+/-- The mirror image of a generator in a vertical line with the crossings switched (the card's `mirror`): the legs
+exchanged, each crossing's over-strand changing leg position, so that its sense is kept, and the twists kept; this
+is the rotation by `π` about the vertical axis of the drawing plane, an isotopy, as main's `wordRefl` keeps the
+sense of `bundleX`. Switching the senses as well would give the mirror link (`trust_trefoil_chiral`). `none` for a
+coupon (a signature carries no mirror). -/
 def Gen.mirror : Gen L S → Option (Gen L S)
   | .cup ℓ => some (.cup ℓ)
   | .cap ℓ => some (.cap ℓ)
   | .jw ℓ => some (.jw ℓ)
   | .V x y e => some (.V y x e)
   | .W x y e => some (.W y x e)
-  | .X ℓ m s => some (.X m ℓ s.neg')
-  | .tw ℓ s => some (.tw ℓ s.neg')
+  | .X ℓ m s => some (.X m ℓ s)
+  | .tw ℓ s => some (.tw ℓ s)
   | .coupon _ => none
 
 /-- **The mirror image of a word** acting on the strands `X`: each slice reflected (`k ↦ |X| - k - |src g|`), with

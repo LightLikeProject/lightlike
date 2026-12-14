@@ -42,4 +42,31 @@ theorem closedVal_eval_eq_of_mapIso (a : kˣ) (ν : L → ℕ) (D : S.C → Modu
     closedVal (Word.eval a ν D [] w) = closedVal (Word.eval a ν D [] w') := by
   sorry
 
+section trust
+
+/-- A theta network: the vertex `2 → (0, 1)` and the dual vertex `(0, 1) → 2`, closed by the cup and the cap of `2`
+on the left. -/
+def thetaA : Word (Fin 3) (Sig.empty (Fin 3)) :=
+  sl 0 (.cup 2) ++ sl 0 (.V 0 1 2) ++ sl 0 (.W 0 1 2) ++ sl 0 (.cap 2)
+
+/-- The same theta network drawn with the vertices on the right leg of the cup. -/
+def thetaB : Word (Fin 3) (Sig.empty (Fin 3)) :=
+  sl 0 (.cup 2) ++ sl 1 (.V 0 1 2) ++ sl 1 (.W 0 1 2) ++ sl 0 (.cap 2)
+
+/-- A dumbbell: two vertices joined by the band `2`, each with a loop (`0` and `1`); six darts, as the theta. -/
+def dumbbell : Word (Fin 3) (Sig.empty (Fin 3)) :=
+  sl 0 (.cup 2) ++ sl 0 (.V 0 0 2) ++ sl 0 (.cap 0) ++ sl 0 (.V 1 1 2) ++ sl 0 (.cap 1)
+
+/-- **Trust check, acceptance**: the two drawings of the theta network have isomorphic labelled maps (the
+isomorphism checked in the kernel). -/
+theorem thetaA_mapIso_thetaB : Word.MapIso (fun i : Fin 3 => i.val) thetaA thetaB [0, 1, 2, 3, 4, 5] :=
+  ⟨_, _, rfl, rfl, by decide +kernel, by decide +kernel⟩
+
+/-- **Trust check, rejection**: the theta network and the dumbbell, with the same number of darts, have no
+isomorphism of labelled maps. -/
+theorem not_mapIso_theta_dumbbell (pi : List ℕ) : ¬ Word.MapIso (fun i : Fin 3 => i.val) thetaA dumbbell pi := by
+  sorry
+
+end trust
+
 end Lightlike.Engine
