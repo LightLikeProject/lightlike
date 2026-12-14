@@ -18,7 +18,8 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 
 Together they give `WignerMomentsConverge`; the assembly is a later piece. Proven so far: (1),
 `expMomentWordExpansion`, (2), `wordWeightVanishes` (independence of the single-use entry from the
-others), and (3), `wordWeightBounded` (largest factor and identical distribution); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
+others), (3), `wordWeightBounded` (largest factor and identical distribution), and (6), `treeWordWeight`
+(the product over a tree word is the product of the squares of distinct independent entries); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
 (`WignerEntries.integrable_word`, Hölder). Numerical check (Python, outside the repository): the
 count of `CardTreeWords` for `m = 1, 2, 3` and `N ≤ 5`, and the bound and equality case of
 `VertexBound` for `k ≤ 7`, by enumeration.
@@ -357,5 +358,72 @@ theorem wordWeightBounded : WordWeightBounded := by
         gcongr with t
         exact (W.integrable_abs_entry_pow _ _ k).2
     _ = 1 + k * ((∫ ω, |W.Z 0 1 ω| ^ k ∂μ) + ∫ ω, |W.Y 0 ω| ^ k ∂μ) := by simp; ring
+
+/-! ## (6) A tree word has expectation `1` -/
+
+lemma entryIdx_comm (a b : ℕ) : entryIdx a b = entryIdx b a := by
+  unfold entryIdx
+  split_ifs <;> first | rfl | omega | (congr 1; omega)
+
+lemma entryIdx_of_sym2_eq {a b c d : ℕ} (h : s(a, b) = s(c, d)) : entryIdx a b = entryIdx c d := by
+  rw [Sym2.eq_iff] at h
+  rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · rfl
+  · exact entryIdx_comm _ _
+
+lemma entryIdx_of_ne {a b : ℕ} (h : a ≠ b) : ∃ p, entryIdx a b = Sum.inl p := by
+  unfold entryIdx
+  split_ifs with h1 h2
+  · exact ⟨_, rfl⟩
+  · exact ⟨_, rfl⟩
+  · omega
+
+/-- **(6) A tree word has expectation `1`.** -/
+theorem treeWordWeight : TreeWordWeight := by
+  rintro Ω _ μ _ W m w ⟨hloop, hcount, -⟩
+  set idx : Fin (2 * m) → EntryIndex := fun t => entryIdx (w t) (w (finRotate (2 * m) t))
+    with hidx
+  set J : Finset EntryIndex := Finset.univ.image idx with hJ
+  have hfib : ∀ j ∈ J, (Finset.univ.filter fun t => idx t = j).card = 2 := by
+    intro j hj
+    obtain ⟨t1, -, rfl⟩ := Finset.mem_image.1 hj
+    have he : (Finset.univ.filter fun t => idx t = idx t1) =
+        Finset.univ.filter fun t =>
+          s(w t, w (finRotate (2 * m) t)) = s(w t1, w (finRotate (2 * m) t1)) := by
+      ext t
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact ⟨sym2_eq_of_entryIdx_eq, entryIdx_of_sym2_eq⟩
+    rw [he]
+    have hc := hcount s(w t1, w (finRotate (2 * m) t1))
+    unfold edgeCount at hc
+    rcases hc with h0 | h2
+    · exfalso
+      have h0' := Finset.card_eq_zero.1 h0
+      have : t1 ∈ (Finset.univ.filter fun t =>
+          s(w t, w (finRotate (2 * m) t)) = s(w t1, w (finRotate (2 * m) t1))) := by simp
+      rw [h0'] at this
+      exact Finset.notMem_empty _ this
+    · exact h2
+  have hinl : ∀ j ∈ J, ∃ p, j = Sum.inl p := by
+    intro j hj
+    obtain ⟨t1, -, rfl⟩ := Finset.mem_image.1 hj
+    obtain ⟨p, hp⟩ := entryIdx_of_ne (hloop t1)
+    exact ⟨p, hp⟩
+  have hprod : ∀ ω, ∏ t, W.entry (w t) (w (finRotate (2 * m) t)) ω =
+      ∏ j ∈ J, W.entryVar j ω ^ 2 := fun ω => by
+    simp_rw [W.entry_eq_entryVar]
+    refine (Finset.prod_comp (s := Finset.univ) (fun j => W.entryVar j ω) idx).trans ?_
+    refine Finset.prod_congr rfl fun j hj => ?_
+    rw [hfib j hj]
+  unfold WignerEntries.wordWeight
+  simp_rw [hprod, ← Finset.prod_coe_sort J]
+  have hind : ProbabilityTheory.iIndepFun (fun j : J => W.entryVar (j : EntryIndex)) μ :=
+    W.indep.precomp Subtype.val_injective
+  rw [hind.integral_fun_prod_comp (f := fun _ x => x ^ 2) (fun j => W.aemeasurable_entryVar _)
+    (fun _ => (continuous_pow 2).aestronglyMeasurable)]
+  refine Finset.prod_eq_one fun j _ => ?_
+  obtain ⟨⟨⟨a, b⟩, hab⟩, hp⟩ := hinl j j.2
+  rw [hp]
+  exact W.integral_Z_sq hab
 
 end Lightlike.RandomGeometry.Wigner
