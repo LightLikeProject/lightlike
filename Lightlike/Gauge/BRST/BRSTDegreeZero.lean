@@ -131,10 +131,10 @@ theorem ghostWedge_brstMul_left (i : Fin n) (x y : 𝒦) :
     simp only [ghostWedge, hT, ↓reduceIte, erase_insert hT', Pi.smul_apply, brstMul_apply, smul_sum]
     symm
     rw [sum_powerset_insert hT', sum_eq_zero (s := T'.powerset) fun T₁ h₁ => sum_eq_zero fun S₁ _ => by
-      rw [if_neg fun h => hT' (mem_powerset.1 h₁ h)]; simp, zero_add]
+      rw [ite_eq_right fun h => hT' (mem_powerset.1 h₁ h)]; simp, zero_add]
     refine sum_congr rfl fun T₁ h₁ => sum_congr rfl fun S₁ _ => ?_
     have hT₁ : i ∉ T₁ := fun h => hT' (mem_powerset.1 h₁ h)
-    rw [if_pos (mem_insert_self _ _), erase_insert hT₁, sdiff_insert_insert hT',
+    rw [ite_eq_left (mem_insert_self _ _), erase_insert hT₁, sdiff_insert_insert hT',
       shuffleSign_insert_left _ hT₁, Pi.smul_apply, smul_mul_assoc, smul_smul, smul_smul]
     congr 1
     have hu : T' = T₁ ∪ (T' \ T₁) := (union_sdiff_of_subset (mem_powerset.1 h₁)).symm
@@ -143,7 +143,7 @@ theorem ghostWedge_brstMul_left (i : Fin n) (x y : 𝒦) :
   · simp only [ghostWedge, hT, ↓reduceIte, Pi.zero_apply, brstMul_apply]
     symm
     refine sum_eq_zero fun T₁ h₁ => sum_eq_zero fun S₁ _ => ?_
-    rw [if_neg fun h => hT (mem_powerset.1 h₁ h)]; simp
+    rw [ite_eq_right fun h => hT (mem_powerset.1 h₁ h)]; simp
 
 theorem ghostSign_mul_self' (X : Finset (Fin n)) (i : Fin n) : ghostSign X i * ghostSign X i = 1 :=
   neg_one_pow_mul_self' _
@@ -166,11 +166,11 @@ theorem ghostWedge_brstMul_right (i : Fin n) (x y : 𝒦) :
     symm
     rw [sum_powerset_insert hT', add_eq_left.2 (sum_eq_zero fun T₁ h₁ => sum_eq_zero fun S₁ _ => by
       have hT₁ : i ∉ T₁ := fun h => hT' (mem_powerset.1 h₁ h)
-      rw [sdiff_insert_insert hT', if_neg (fun h => hT' (mem_sdiff.1 h).1)]; simp)]
+      rw [sdiff_insert_insert hT', ite_eq_right (fun h => hT' (mem_sdiff.1 h).1)]; simp)]
     refine sum_congr rfl fun T₁ h₁ => sum_congr rfl fun S₁ _ => ?_
     have hT₁ : i ∉ T₁ := fun h => hT' (mem_powerset.1 h₁ h)
     have hB : i ∉ T' \ T₁ := fun h => hT' (mem_sdiff.1 h).1
-    rw [insert_sdiff_of_notMem' hT₁, if_pos (mem_insert_self _ _), erase_insert hB, parK, Pi.smul_apply,
+    rw [insert_sdiff_of_notMem' hT₁, ite_eq_left (mem_insert_self _ _), erase_insert hB, parK, Pi.smul_apply,
       smul_mul_assoc, mul_smul_comm, smul_smul, smul_smul, smul_smul, card_insert_of_notMem hB,
       shuffleSign_insert_right _ hB, neg_one_pow_gt hT₁, ghostSign_split (mem_powerset.1 h₁) i]
     congr 1
@@ -182,7 +182,7 @@ theorem ghostWedge_brstMul_right (i : Fin n) (x y : 𝒦) :
   · simp only [ghostWedge, hT, ↓reduceIte, Pi.zero_apply, brstMul_apply]
     symm
     refine sum_eq_zero fun T₁ h₁ => sum_eq_zero fun S₁ _ => ?_
-    rw [if_neg fun h => hT (mem_sdiff.1 h).1]; simp
+    rw [ite_eq_right fun h => hT (mem_sdiff.1 h).1]; simp
 
 theorem brstMul_add_left (x x' y : 𝒦) : brstMul (x + x') y = brstMul x y + brstMul x' y := by
   funext T S; simp only [brstMul_apply, Pi.add_apply, add_mul, smul_add, sum_add_distrib]
@@ -198,16 +198,16 @@ theorem ghostIota_brstMul (i : Fin n) (x y : 𝒦) :
   · obtain ⟨T', hT', rfl⟩ : ∃ T', i ∉ T' ∧ T = insert i T' := ⟨T.erase i, notMem_erase i T, (insert_erase hT).symm⟩
     simp only [ghostIota, hT, ↓reduceIte, Pi.zero_apply, Pi.add_apply, brstMul_apply]
     rw [sum_powerset_insert hT', sum_powerset_insert hT']
-    simp only [mem_insert_self, ↓reduceIte, Pi.zero_apply, zero_mul, mul_zero, smul_zero, sum_const_zero, add_zero]
+    simp only [mem_insert_self, ↓reduceIte, Pi.zero_apply, zero_mul, smul_zero, sum_const_zero, add_zero]
     simp only [← sum_add_distrib]
     symm
     refine sum_eq_zero fun t ht => sum_eq_zero fun S₁ _ => ?_
     have ht' : i ∉ t := fun h => hT' (mem_powerset.1 ht h)
     have hB : i ∉ T' \ t := fun h => hT' (mem_sdiff.1 h).1
-    rw [if_neg ht', if_pos (mem_sdiff.2 ⟨mem_insert_self _ _, ht'⟩), sdiff_insert_insert hT', if_neg hB,
+    rw [ite_eq_right ht', ite_eq_left (mem_sdiff.2 ⟨mem_insert_self _ _, ht'⟩), sdiff_insert_insert hT', ite_eq_right hB,
       insert_sdiff_of_notMem' ht']
-    simp only [Pi.zero_apply, mul_zero, smul_zero, add_zero, parK, Pi.smul_apply, smul_mul_assoc, mul_smul_comm,
-      smul_smul, ← add_smul]
+    simp only [Pi.zero_apply, mul_zero, smul_zero, parK, Pi.smul_apply, smul_mul_assoc, mul_smul_comm,
+      smul_smul]
     rw [zero_add, ← add_smul]
     convert zero_smul ℤ (x (insert i t) S₁ * y (insert i (T' \ t)) (S \ S₁)) using 2
     rw [card_insert_of_notMem hB, card_insert_of_notMem ht', shuffleSign_insert_right _ hB, neg_one_pow_gt ht',
@@ -220,7 +220,7 @@ theorem ghostIota_brstMul (i : Fin n) (x y : 𝒦) :
     congr 1
     · refine sum_congr rfl fun t ht => sum_congr rfl fun S₁ _ => ?_
       have ht' : i ∉ t := fun h => hT (mem_powerset.1 ht h)
-      rw [if_neg ht', sdiff_insert_insert hT, Pi.smul_apply, smul_mul_assoc, smul_smul, smul_smul,
+      rw [ite_eq_right ht', sdiff_insert_insert hT, Pi.smul_apply, smul_mul_assoc, smul_smul, smul_smul,
         shuffleSign_insert_left _ ht', ghostSign_split (mem_powerset.1 ht) i]
       congr 1
       linear_combination ((-1) ^ (S₁.card * (T \ t).card) * shuffleSign t (T \ t) * shuffleSign S₁ (S \ S₁) *
@@ -228,11 +228,11 @@ theorem ghostIota_brstMul (i : Fin n) (x y : 𝒦) :
     · refine sum_congr rfl fun t ht => sum_congr rfl fun S₁ _ => ?_
       have ht' : i ∉ t := fun h => hT (mem_powerset.1 ht h)
       have hB : i ∉ T \ t := fun h => hT (mem_sdiff.1 h).1
-      rw [if_neg hB, insert_sdiff_of_notMem' ht', parK, Pi.smul_apply, smul_mul_assoc, mul_smul_comm, smul_smul,
+      rw [ite_eq_right hB, insert_sdiff_of_notMem' ht', parK, Pi.smul_apply, smul_mul_assoc, mul_smul_comm, smul_smul,
         smul_smul, smul_smul, card_insert_of_notMem hB, shuffleSign_insert_right _ hB, neg_one_pow_gt ht',
         ghostSign_split (mem_powerset.1 ht) i]
       congr 1
-      simp only [mul_add, mul_one, pow_add, pow_one]
+      simp only [mul_add, mul_one, pow_add]
       linear_combination ((-1) ^ (S₁.card * (T \ t).card) * shuffleSign t (T \ t) * shuffleSign S₁ (S \ S₁) *
         (-1) ^ t.card * (-1) ^ S₁.card * ghostSign (T \ t) i) * ghostSign_mul_self' t i
 
@@ -256,19 +256,19 @@ theorem antiWedgeK_brstMul_left (k : Fin n) (x y : 𝒦) :
     refine sum_congr rfl fun t ht => ?_
     symm
     rw [sum_powerset_insert hS', add_eq_right.2 (sum_eq_zero fun S₁ h₁ => by
-      rw [if_neg fun h => hS' (mem_powerset.1 h₁ h)]; simp)]
+      rw [ite_eq_right fun h => hS' (mem_powerset.1 h₁ h)]; simp)]
     refine sum_congr rfl fun S₁ h₁ => ?_
     have h₁' : k ∉ S₁ := fun h => hS' (mem_powerset.1 h₁ h)
-    rw [if_pos (mem_insert_self _ _), erase_insert h₁', sdiff_insert_insert hS', card_insert_of_notMem h₁',
+    rw [ite_eq_left (mem_insert_self _ _), erase_insert h₁', sdiff_insert_insert hS', card_insert_of_notMem h₁',
       shuffleSign_insert_left _ h₁', ghostSign_split (mem_powerset.1 h₁) k, neg_one_pow_card_split (mem_powerset.1 ht)]
-    simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
+    simp only [smul_mul_assoc, smul_smul]
     congr 1
     simp only [add_mul, one_mul, pow_add]
     ring
   · simp only [antiWedgeK, ghostWedge, hS, ↓reduceIte, smul_zero, brstMul_apply]
     symm
     refine sum_eq_zero fun t _ => sum_eq_zero fun S₁ h₁ => ?_
-    rw [if_neg fun h => hS (mem_powerset.1 h₁ h)]; simp
+    rw [ite_eq_right fun h => hS (mem_powerset.1 h₁ h)]; simp
 
 /-- `e_k (x y) = (-1)^{|x|} x (e_k y)`. -/
 theorem antiWedgeK_brstMul_right (k : Fin n) (x y : 𝒦) :
@@ -280,11 +280,11 @@ theorem antiWedgeK_brstMul_right (k : Fin n) (x y : 𝒦) :
     refine sum_congr rfl fun t ht => ?_
     symm
     rw [sum_powerset_insert hS', add_eq_left.2 (sum_eq_zero fun S₁ h₁ => by
-      rw [sdiff_insert_insert hS', if_neg (fun h => hS' (mem_sdiff.1 h).1)]; simp)]
+      rw [sdiff_insert_insert hS', ite_eq_right (fun h => hS' (mem_sdiff.1 h).1)]; simp)]
     refine sum_congr rfl fun S₁ h₁ => ?_
     have h₁' : k ∉ S₁ := fun h => hS' (mem_powerset.1 h₁ h)
     have hB : k ∉ S' \ S₁ := fun h => hS' (mem_sdiff.1 h).1
-    rw [insert_sdiff_of_notMem' h₁', if_pos (mem_insert_self _ _), erase_insert hB, parK,
+    rw [insert_sdiff_of_notMem' h₁', ite_eq_left (mem_insert_self _ _), erase_insert hB, parK,
       shuffleSign_insert_right _ hB, neg_one_pow_gt h₁', ghostSign_split (mem_powerset.1 h₁) k,
       neg_one_pow_card_split (mem_powerset.1 ht)]
     simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
@@ -296,7 +296,7 @@ theorem antiWedgeK_brstMul_right (k : Fin n) (x y : 𝒦) :
   · simp only [antiWedgeK, ghostWedge, hS, ↓reduceIte, smul_zero, brstMul_apply]
     symm
     refine sum_eq_zero fun t _ => sum_eq_zero fun S₁ h₁ => ?_
-    rw [if_neg fun h => hS (mem_sdiff.1 h).1]; simp
+    rw [ite_eq_right fun h => hS (mem_sdiff.1 h).1]; simp
 
 /-- `(-1)^{|x y|} = (-1)^{|x|} (-1)^{|y|}`. -/
 theorem parK_brstMul (x y : 𝒦) : parK (brstMul x y) = brstMul (parK x) (parK y) := by
@@ -315,18 +315,18 @@ theorem antiIotaK_brstMul (l : Fin n) (x y : 𝒦) :
   by_cases hS : l ∈ S
   · obtain ⟨S', hS', rfl⟩ : ∃ S', l ∉ S' ∧ S = insert l S' := ⟨S.erase l, notMem_erase l S, (insert_erase hS).symm⟩
     simp only [antiIotaK, ghostIota, hS, ↓reduceIte, smul_zero, Pi.add_apply, brstMul_apply,
-      sum_powerset_insert hS', mem_insert_self, mul_zero, zero_mul, add_zero, sum_const_zero]
+      sum_powerset_insert hS', mem_insert_self, zero_mul, add_zero, sum_const_zero]
     simp only [← sum_add_distrib]
     symm
     refine sum_eq_zero fun t ht => sum_eq_zero fun S₁ h₁ => ?_
     have h₁' : l ∉ S₁ := fun h => hS' (mem_powerset.1 h₁ h)
     have hB : l ∉ S' \ S₁ := fun h => hS' (mem_sdiff.1 h).1
-    rw [if_neg h₁', if_pos (mem_sdiff.2 ⟨mem_insert_self _ _, h₁'⟩), sdiff_insert_insert hS', if_neg hB,
+    rw [ite_eq_right h₁', ite_eq_left (mem_sdiff.2 ⟨mem_insert_self _ _, h₁'⟩), sdiff_insert_insert hS', ite_eq_right hB,
       insert_sdiff_of_notMem' h₁']
     simp only [mul_zero, smul_zero, zero_add, parK, smul_mul_assoc, mul_smul_comm, smul_smul, ← add_smul]
     convert zero_smul ℤ (x t (insert l S₁) * y (T \ t) (insert l (S' \ S₁))) using 2
     rw [card_insert_of_notMem h₁', shuffleSign_insert_right _ hB, neg_one_pow_gt h₁', shuffleSign_insert_left _ h₁']
-    simp only [mul_add, add_mul, mul_one, one_mul, pow_add, pow_one]
+    simp only [add_mul, one_mul, pow_add, pow_one]
     linear_combination ((-1) ^ (S₁.card * (T \ t).card) * (-1) ^ S₁.card * (-1) ^ t.card * shuffleSign t (T \ t) *
       shuffleSign S₁ (S' \ S₁)) * (ghostSign_mul_self' S₁ l - ((-1) ^ (T \ t).card * (-1) ^ (T \ t).card) *
         ghostSign_mul_self' (S' \ S₁) l - neg_one_pow_mul_self' (T \ t).card)
@@ -338,15 +338,15 @@ theorem antiIotaK_brstMul (l : Fin n) (x y : 𝒦) :
     have h₁' : l ∉ S₁ := fun h => hS (mem_powerset.1 h₁ h)
     have hB : l ∉ S \ S₁ := fun h => hS (mem_sdiff.1 h).1
     refine (add_comm _ _).trans (congrArg₂ (· + ·) ?_ ?_)
-    · rw [if_neg h₁', sdiff_insert_insert hS, card_insert_of_notMem h₁', shuffleSign_insert_left _ h₁',
+    · rw [ite_eq_right h₁', sdiff_insert_insert hS, card_insert_of_notMem h₁', shuffleSign_insert_left _ h₁',
         ghostSign_split (mem_powerset.1 h₁) l, neg_one_pow_card_split (mem_powerset.1 ht)]
-      simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
+      simp only [smul_mul_assoc, smul_smul]
       congr 1
       simp only [add_mul, one_mul, pow_add]
       linear_combination ((-1) ^ t.card * ghostSign S₁ l * ((-1) ^ (S₁.card * (T \ t).card) * shuffleSign t (T \ t) *
         shuffleSign S₁ (S \ S₁))) * (((-1) ^ (T \ t).card * (-1) ^ (T \ t).card) *
           ghostSign_mul_self' (S \ S₁) l + neg_one_pow_mul_self' (T \ t).card)
-    · rw [if_neg hB, insert_sdiff_of_notMem' h₁', parK, shuffleSign_insert_right _ hB, neg_one_pow_gt h₁',
+    · rw [ite_eq_right hB, insert_sdiff_of_notMem' h₁', parK, shuffleSign_insert_right _ hB, neg_one_pow_gt h₁',
         ghostSign_split (mem_powerset.1 h₁) l, neg_one_pow_card_split (mem_powerset.1 ht)]
       simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
       congr 1
@@ -435,7 +435,7 @@ theorem brK_brstMul (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f
 theorem rhoK_eq (i : Fin n) (ω : 𝒦) :
     rhoK b br μ i ω = ∑ j, ∑ k, structConst b i j k • antiWedgeK k (antiIotaK j ω) + brK br (μ (b i)) ω := by
   funext T S
-  simp only [rhoK, brstAction, antiWedge, antiIota, antiWedgeK, antiIotaK, brK, Pi.add_apply, Finset.sum_apply,
+  simp only [rhoK, brstAction, antiWedge, antiIota, antiWedgeK, brK, Pi.add_apply, Finset.sum_apply,
     Pi.smul_apply]
   congr 1
   refine sum_congr rfl fun j _ => sum_congr rfl fun k _ => ?_
@@ -449,7 +449,7 @@ theorem rhoK_eq (i : Fin n) (ω : 𝒦) :
 theorem rhoK_brstMul (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h) (i : Fin n) (x y : 𝒦) :
     rhoK b br μ i (brstMul x y) = brstMul (rhoK b br μ i x) y + brstMul x (rhoK b br μ i y) := by
   simp only [rhoK_eq, brstMul_add_left, brstMul_add_right, brstMul_sum_left, brstMul_sum_right,
-    brstMul_smul_left, brstMul_smul_right, brK_brstMul br hleib, antiIotaK_brstMul, smul_add, sum_add_distrib]
+    brstMul_smul_left, brstMul_smul_right, brK_brstMul br hleib, antiIotaK_brstMul]
   have h1 : ∀ j k, antiWedgeK k (brstMul (antiIotaK j x) y + brstMul (parK x) (antiIotaK j y)) =
       brstMul (antiWedgeK k (antiIotaK j x)) y + brstMul x (antiWedgeK k (antiIotaK j y)) := fun j k => by
     have hadd : ∀ u v : 𝒦, antiWedgeK k (u + v) = antiWedgeK k u + antiWedgeK k v := fun u v => by
@@ -623,7 +623,7 @@ theorem brstD_empty_of (ω : Finset (Fin n) → Finset (Fin n) → A) (h : ∀ T
   rw [sub_eq_zero, Finset.sum_eq_zero, Finset.sum_eq_zero]
   · intro i _
     refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun k _ => ?_
-    simp only [Pi.smul_apply, ghostWedge, ghostIota]
+    simp only [ghostWedge, ghostIota]
     split_ifs <;> simp [h]
   · intro i _
     simp only [ghostWedge]
@@ -653,18 +653,16 @@ theorem brstD_single_empty (ω : Finset (Fin n) → Finset (Fin n) → A) (i : F
   simp only [h2, smul_zero, Finset.sum_const_zero, sub_zero, Pi.zero_apply]
   rw [Finset.sum_eq_single i (fun j _ hj => by simp [ghostWedge, hj]) (by simp)]
   simp only [ghostWedge, mem_singleton, ↓reduceIte, erase_singleton, ghostSign_empty, one_smul, brstAction,
-    antiWedge, notMem_empty, Pi.zero_apply, smul_zero, Finset.sum_const_zero, zero_add]
-  simp only [Pi.neg_apply, neg_one_zsmul]
+    antiWedge, notMem_empty, smul_zero, Finset.sum_const_zero, zero_add]
+  simp only [Pi.neg_apply]
   abel
 
 end Levels
 
 section Smooth
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) (⊤ : ℕ∞) M] [T2Space M]
-  [SecondCountableTopology M] {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra ℝ L] (b : Module.Basis (Fin n) ℝ L)
-  (μ : L →ₗ[ℝ] SmoothFn E M)
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
+  {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra ℝ L] (b : Module.Basis (Fin n) ℝ L) (μ : L →ₗ[ℝ] SmoothFn E M)
 
 theorem smoothFn_eval (f : SmoothFn E M) (x : M) : ContMDiffMap.evalRingHom x f = f x := rfl
 
@@ -686,7 +684,7 @@ theorem koszulSm_zsmul (z : ℤ) (χ : Finset (Fin n) → SmoothFn E M) :
 
 /-- The Koszul complex of `Φ` over `C^∞(M)` is acyclic in positive degrees and its `H_0` is the functions on
 `Φ⁻¹(0)` (`koszul_resolution`), in the form used here. -/
-theorem koszul_solve
+theorem koszul_solve [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) (⊤ : ℕ∞) M] [T2Space M] [SecondCountableTopology M]
     (hreg : ∀ x : M, (∀ i, μ (b i) x = 0) →
       Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, Fin n → ℝ) (fun y i => μ (b i) y) x))
     (p : ℕ) (χ : Finset (Fin n) → SmoothFn E M) (hdeg : ∀ S : Finset (Fin n), S.card ≠ p → χ S = 0)
@@ -728,7 +726,8 @@ theorem zsmul_neg_one_pow_cancel {G : Type*} [AddCommGroup G] (k : ℕ) (x : G) 
 
 /-- **Exactness of `D`**: a cocycle of degree `q` whose components at `S = ∅` vanish on `Φ⁻¹(0)` is `D ν` with `ν` of
 degree `q - 1` and no components at `S = ∅`. Built level by level in `#T` from the Koszul resolution. -/
-theorem brst_exact (br : SmoothFn E M →ₗ[ℝ] SmoothFn E M →ₗ[ℝ] SmoothFn E M)
+theorem brst_exact [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) (⊤ : ℕ∞) M] [T2Space M] [SecondCountableTopology M]
+    (br : SmoothFn E M →ₗ[ℝ] SmoothFn E M →ₗ[ℝ] SmoothFn E M)
     (hleib : ∀ f g h, br f (g * h) = br f g * h + g * br f h)
     (hjac : ∀ f g h, br f (br g h) = br (br f g) h + br g (br f h))
     (hμ : ∀ x y : L, br (μ x) (μ y) = μ ⁅x, y⁆)
@@ -799,7 +798,7 @@ theorem brst_exact (br : SmoothFn E M →ₗ[ℝ] SmoothFn E M →ₗ[ℝ] Smoot
   obtain ⟨ν, h1, h2, h3⟩ := key (n + 1)
   refine ⟨ν, h1, h2, funext fun T => h3 T ?_⟩
   have := card_le_univ T
-  simp only [Finset.card_univ, Fintype.card_fin] at this
+  simp only [Fintype.card_fin] at this
   omega
 
 end Smooth
@@ -849,7 +848,7 @@ theorem brst_degree_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
   · -- every invariant `f` is hit
     set ω₀ : Finset (Fin n) → Finset (Fin n) → SmoothFn E M := fun T S => if T = ∅ ∧ S = ∅ then f else 0 with hω₀
     have hdeg₀ : brstDegree 0 ω₀ := fun T S h => by
-      simp only [hω₀]; rw [if_neg]; rintro ⟨rfl, rfl⟩; simp at h
+      simp only [hω₀]; rw [ite_eq_right]; rintro ⟨rfl, rfl⟩; simp at h
     have hψdeg := brstDegree_brstD b br μ hdeg₀
     rw [zero_add] at hψdeg
     obtain ⟨ν, hνdeg, hν0, hνD⟩ := hex 1 (brstD b br μ ω₀) hψdeg (brstD_brstD b br hleib hjac μ hμ ω₀)
@@ -888,7 +887,7 @@ theorem brst_degree_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
     · simp [brstMul_apply, shuffleSign]
   · -- the unit
     have hdeg₁ : brstDegree 0 (brstOne (n := n) (A := SmoothFn E M)) := fun T S h => by
-      simp only [brstOne]; rw [if_neg]; rintro ⟨rfl, rfl⟩; simp at h
+      simp only [brstOne]; rw [ite_eq_right]; rintro ⟨rfl, rfl⟩; simp at h
     refine ⟨hdeg₁, ?_, by simp [brstOne]⟩
     have hψdeg := brstDegree_brstD b br μ hdeg₁
     rw [zero_add] at hψdeg
