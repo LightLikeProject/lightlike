@@ -4470,7 +4470,7 @@
   title: "The Sorkin-Johnston state of a finite causal set is pure: |iD| is the positive square root of -D^2, the Pauli-Jordan matrix is a(C - C^T) for the causal matrix C, and the quasi-free state of (D, |iD|) is pure for every a"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/QuasiFreeState/SorkinJohnston.lean
-  decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_causalSet, Lightlike.OperatorAlgebras.QuasiFreeState.exists_pjData, Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan]
+  decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_causalSet, Lightlike.OperatorAlgebras.QuasiFreeState.exists_pjData, Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan, Lightlike.OperatorAlgebras.QuasiFreeState.PJData.unique, Lightlike.OperatorAlgebras.QuasiFreeState.PJData.eq_sqrt]
   status: partial
   gap: "only the massless two-dimensional retarded matrix K_R = a C (b = 0 in Johnston (16)) is built; the massive and four-dimensional ones are not"
   tier: frontier
@@ -5114,7 +5114,7 @@
   title: "The Sorkin-Johnston state of a finite causal set is pure for the retarded matrix K_R = a M (1 - a b M)^-1 (the link matrix in four dimensions, the causal matrix in two, any mass), and 1 - a b M is invertible because M is supported on the causal order"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/QuasiFreeState/SJRetarded.lean
-  decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_retarded, Lightlike.OperatorAlgebras.QuasiFreeState.isUnit_one_sub_smul, Lightlike.OperatorAlgebras.QuasiFreeState.retardedMatrix_mul, Lightlike.OperatorAlgebras.QuasiFreeState.linkMatrix]
+  decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_retarded, Lightlike.OperatorAlgebras.QuasiFreeState.isUnit_one_sub_smul, Lightlike.OperatorAlgebras.QuasiFreeState.retardedMatrix_mul, Lightlike.OperatorAlgebras.QuasiFreeState.linkMatrix, Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan, Lightlike.OperatorAlgebras.QuasiFreeState.PJData.unique, Lightlike.OperatorAlgebras.QuasiFreeState.PJData.eq_sqrt]
   status: proven
   tier: frontier
   source:
