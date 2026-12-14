@@ -6436,19 +6436,24 @@
   "citations_via": "OpenAlex"
  },
  "visser-2007": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "The Kerr spacetime: A brief introduction",
   "locations": {
+   "Section 3, p. 5": {
+    "verified": true,
+    "snippet": "3 Kerr’s original coordinates The very first version of the Kerr spacetime geometry to be explicitly written down in the literature was the line element [1] \u0014 \u0015",
+    "why": null
+   },
    "Section 9": {
     "verified": true,
     "snippet": "9 Horizons To briefly survey the key properties of the horizons and ergospheres occurring in the Kerr spacetime, let us concentrate on using the Boyer–Lindquist co- ordinates. First, consider the components of the",
     "why": null
    }
   },
-  "citations": 242,
-  "citations_via": "Semantic Scholar"
+  "citations": 347,
+  "citations_via": "OpenAlex"
  },
  "wang-li-2024": {
   "checked": "2026-12-10",
