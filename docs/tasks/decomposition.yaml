@@ -788,13 +788,13 @@ tasks:
   - id: T-GC4-P2
     milestone: GC4
     kind: proof
-    title: "A level set of a regular value of a smooth map is a closed embedded submanifold whose tangent space is the kernel of the differential"
+    title: "A level set of a regular value of a smooth map between manifolds is a closed embedded submanifold whose tangent space is the kernel of the differential"
     file: Tasks/GC4/T_GC4_P2.lean
     decl: Lightlike.Gauge.Reduction.levelSet_isSubmanifold
     size: L
     difficulty: advanced
     routes:
-      - "In a chart, the implicit function theorem (Mathlib's `HasStrictFDerivAt.implicitFunction` / `ImplicitFunctionData`) straightens f near each point of the level set; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."
+      - "Near a point of the level set, compose f with the chart of N at c: on the open preimage of the chart's source the level set is the level set of a map into the model space EN. The submersion normal form (`Lightlike.Geometry.Submanifold.exists_submersionChart`, from the C^∞ inverse function theorem) straightens that map near each point; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."
   - id: T-GC4-P3
     milestone: GC4
     kind: proof
@@ -855,6 +855,16 @@ tasks:
     difficulty: intermediate
     routes:
       - "For fixed g, x ↦ ⟨μ(g•x), X⟩ − ⟨μ(x), Ad_{g⁻¹}X⟩ has zero differential (the moment property, Ω-invariance of the action, and g_*(Ad_{g⁻¹}X)# = X#), so it is constant on the connected M; call the constant σ(g). For the isotropy, take x₀ ∈ μ⁻¹(ν): g•x₀ ∈ μ⁻¹(ν) gives one direction, and the relation at g⁻¹ the other."
+  - id: T-GC4-P9
+    milestone: GC4
+    kind: proof
+    title: "The particle on a circle: the constraint map (φ₀, φ₁) : ℝ² × ℝ² → ℝ² is smooth, its zero set is the constraint surface, and 0 is a regular value"
+    file: Tasks/GC4/T_GC4_P9.lean
+    decl: Lightlike.Gauge.Reduction.circle_constraintMap_regular
+    size: S
+    difficulty: intermediate
+    routes:
+      - "Smoothness: each coordinate is a polynomial in (p, q) (inner products of continuous linear projections). Zero set: unfold constraintSet and funext over Fin 2. Regularity: the derivative at x is v ↦ (⟨grad φ₀, v⟩, ⟨grad φ₁, v⟩); on the surface the gradients are independent (circle_bracketMatrix, the bracket 2|q|² ≠ 0), so its range has dimension 2 = dim ℝ²."
 
 upstream:
   - id: T-UP-1
@@ -1060,13 +1070,14 @@ upstream:
 # last; `lock` rewrites it.
 locked:
   T-GC4-P1: "7f163ae10dd8fc52"
-  T-GC4-P2: "aff8a0901582f032"
+  T-GC4-P2: "0cc4e4cf0005c38a"
   T-GC4-P3: "29a988dc75dc51cb"
   T-GC4-P4: "152c4c9ade73e449"
   T-GC4-P5: "bc7b285f2c2daeb7"
   T-GC4-P6: "f6a3f82ea8904d6d"
   T-GC4-P7: "9dc0e497ca6520cc"
   T-GC4-P8: "b28d0b06be70412a"
+  T-GC4-P9: "1b901db30f54e1be"
   T-GE2-P11: "7f3818d52455ebb3"
   T-GE6-P1: "d1781fa563d729b6"
   T-GE6-P2: "79bfc220bf89f144"
