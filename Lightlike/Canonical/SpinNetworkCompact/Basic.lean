@@ -17,7 +17,7 @@ coefficient tensor on the indices of the edges at the vertex (`IsVertexInt`), an
 and of intertwiners at the vertices is `Σ_{ij} (∏_v ι_v) φ_{ij}` (`spinNetwork`).
 
 Supporting definitions for `gaugeInv_eq_closure_spinNetwork` and `spinNetwork_orthonormal_basis`
-(SpinNetworkCompact/Basis.lean).
+(Lightlike/Canonical/SpinNetworkCompact/Basis.lean).
 -/
 
 open MeasureTheory

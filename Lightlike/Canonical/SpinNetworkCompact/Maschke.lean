@@ -7,8 +7,8 @@ Every matrix coefficient of a continuous finite-dimensional unitary representati
 of coefficients of the chosen representatives of the irreducible classes (`entry_mem_irrSpan`,
 `coe_mem_irrSpan_of_mem_matrixCoeffSpan`): complete reducibility (orthogonal complements of invariant subspaces),
 by induction on the dimension, with the irreducible case from the equivalence of an irreducible representation
-with the representative of its class. This is the `SU(2)` argument of SpinNetworkBasis/Maschke.lean with the
-classification of `SU(2)` replaced by `Quotient.out`.
+with the representative of its class. This is the `SU(2)` argument of
+Lightlike/Canonical/SpinNetworkBasis/Maschke.lean with the classification of `SU(2)` replaced by `Quotient.out`.
 -/
 
 open Lightlike Lightlike.HarmonicAnalysis Lightlike.HarmonicAnalysis.UnitaryMatrixRep Matrix
