@@ -443,8 +443,9 @@ def IsIrreducibleCAR {m : ℕ} (φ : Fin m → (E →L[ℂ] E)) : Prop :=
 
 /-- **On the zero space every family is irreducible**: with `E = {0}` the only closed subspace is `{0} = E`, so
 Dereziński's definition (p. 15) holds vacuously. The zero representation is not equivalent to a nonzero one, so the
-nonzero-space hypotheses of `isIrreducibleCAR_iff` and `car_irreducible_unitarily_equivalent` cannot be dropped:
-Corollary 2, p. 17, read literally, fails for `H = {0}`. -/
+nonzero-space hypotheses of `isIrreducibleCAR_iff` and `car_irreducible_unitarily_equivalent` (two spaces `E`, `F`)
+cannot be dropped. Corollary 2, p. 17, compares two representations on one space and holds trivially for `H = {0}`;
+the degenerate case of the source is Theorem 10 (1), "irreducible iff `K = ℂ`", which fails literally at `H = {0}`. -/
 theorem isIrreducibleCAR_of_subsingleton [Subsingleton E] {m : ℕ} (φ : Fin m → (E →L[ℂ] E)) : IsIrreducibleCAR φ :=
   fun W _ _ => Or.inl (Submodule.eq_bot_of_subsingleton)
 
