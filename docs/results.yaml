@@ -9971,3 +9971,16 @@
   review: kernel-checked
   note: "MZ (2.5): in the high-temperature limit the right side of (2.2) is dominated by the unit operator, Z(β) = e^{π² c/(3β)}(1 + O(e^{-4π² Δ₁/β})), with Δ₁ the first operator above the vacuum. Lean: σ is a measure on the shifted variable x = Δ - v (v = c/12 gives e^{4π² v/β} = e^{π² c/(3β)}), with Z(β) = ∫ e^{-βx} dσ finite for β > 0 and Z(β) = Z(4π²/β) for β > 0; the vacuum is an atom of mass 1 at -v, σ has no mass below -v and none in (-v, -v + Δ₁). For complex β, with Z(β) = ∫ e^{-βx} dσ invariant under β ↦ 4π²/β for Re β > 0 as in MZ (2.2): |Z(β) e^{-4π² v/β} - 1| ≤ C |e^{-4π² Δ₁/β}| = C e^{-Δ₁ Re(4π²/β)} whenever Re(4π²/β) ≥ 1 (vacuum_dominance_complex), so the O-term holds as β → 0 in every sector |arg β| ≤ θ < π/2 (there Re(4π²/β) ≥ 4π² cos θ/|β|); read for every complex β → 0 the statement fails when Re(4π²/β) stays bounded. For real β the same bound holds for 0 < β < 4π² (vacuum_dominance), with C = Z(1) e^{Δ₁ - v}; the estimate needs no sign of v or Δ₁. spectralHyp_of_gap turns it into the high-temperature hypothesis SpectralHyp σ v (4π² Δ₁) C (4π²) of cardy_relative (CardyRelative.lean). Control: for σ = δ_{-v}, Z(1) ≠ Z(4π²) (dirac_not_modular), and the relative Cardy bound of cardy_relative fails for every K, Δ₁ (dirac_not_cardy), since the counting function stays 1 while the Cardy weight grows. Proof: by modular invariance Z(β) = Z(β') with β' = 4π²/β ≥ 1; every state above the vacuum has x + v ≥ Δ₁, so e^{-β'(x+v)} ≤ e^{-(β'-1)Δ₁} e^{-(x+v)}. Lemmas it uses from other files: exp_mul_Z_eq (Vacuum.lean), laplaceC_eq_atom_add, norm_Ioi_le, remainderR (Remainder.lean)."
   since: unreleased
+- id: LL-0762
+  title: "Pointing a rooted planar quadrangulation: a planar quadrangulation with n faces has n + 2 vertices, and there are n + 2 times as many rooted pointed planar quadrangulations with n faces as rooted ones"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Pointing.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.cardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.card_pointed_eq_mul, Lightlike.RandomGeometry.PlanarMap.PreMap.numCycles_σ_of_quadrangulation, Lightlike.RandomGeometry.PlanarMap.four_mul_numCycles]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Proves the hypothesis CardPointedQuadrangulation of tutteCount_of. All faces have degree 4, so the 4n darts form n face cycles (four_mul_numCycles), and Euler's formula gives n + 2 vertex cycles. A relabelling that fixes a rooted connected map is the identity, so the relabelling group acts freely on rooted maps and on rooted maps with a chosen vertex; counting orbits gives the factor n + 2 (card_pointed_eq_mul, for any relabelling-invariant class of connected maps with a fixed number of vertices). The Cori–Vauquelin–Schaeffer bijection and Tutte's map–quadrangulation bijection remain hypotheses."
+  since: unreleased

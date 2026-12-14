@@ -28,7 +28,9 @@ connected and of Euler characteristic 2, with a root dart, up to relabelling. A 
 automorphism, so #M_n · (2n)! = 2n times the number of labelled planar maps; #M_1 = 2 and #M_2 = 9; dropping
 connectivity overcounts at n = 3 (a torus beside a sphere). There are 3ⁿ Cat_n labelled trees with n edges, and the
 Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex and Tutte's map–quadrangulation bijection
-together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}; the three bijective steps are stated, not yet proven.
+together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}. The pointing step is proven: a planar quadrangulation with
+n faces has n + 2 vertices by Euler's formula, and relabellings act freely on rooted pointed maps, so there are n + 2
+times as many rooted pointed quadrangulations as rooted ones [6]. The two bijections are stated, not yet proven.
 
 ## Lean References
 
@@ -44,6 +46,8 @@ together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}; the three bijective steps 
    `RandomGeometry.PlanarMap.card_rootedPlanarMap_mul`, `RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two`,
    `RandomGeometry.PlanarMap.card_rootedEulerTwo_gt`, `RandomGeometry.PlanarMap.card_labelledTree`,
    `RandomGeometry.PlanarMap.tutteCount_of`
+6. Lightlike/RandomGeometry/PlanarMaps/Pointing.lean - `RandomGeometry.PlanarMap.cardPointedQuadrangulation`,
+   `RandomGeometry.PlanarMap.card_pointed_eq_mul`, `RandomGeometry.PlanarMap.PreMap.numCycles_σ_of_quadrangulation`
 
 ## References
 
