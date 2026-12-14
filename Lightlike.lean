@@ -1347,6 +1347,7 @@ import Lightlike.RandomGeometry.RandomMatrix.WignerWords
 import Lightlike.RandomGeometry.RandomMatrix.NarayanaDyck
 import Lightlike.RandomGeometry.RandomMatrix.AltTreeWords
 import Lightlike.RandomGeometry.RandomMatrix.WishartMoments
+import Lightlike.RandomGeometry.RandomMatrix.WishartWords
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
