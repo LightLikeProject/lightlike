@@ -1004,7 +1004,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/SixJNormOneAll.lean
   decls: [Lightlike.TV.Refl.sixj_norm_one_proved]
-  status: proven
+  status: partial
+  gap: "only the diagonal n = n′ (norm one of the rows and columns of the q-6j matrix) of the orthogonality relations of Coquereaux (2007) §2.6.1; the off-diagonal relations (sum 0) are not among this entry's declarations; the full relations are LL-0659 (qSixJ_orth_offdiag, qSixJ_orth_all)"
   tier: established
   source:
     refs:
@@ -6757,11 +6758,12 @@
   area: GR
   file: Lightlike/GR/MHVFour.lean
   decls: [Lightlike.SpinorHelicity.trueAmp_four, Lightlike.SpinorHelicity.Gen4_closed]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eqs. (2.79)-(2.80), p. 24, with the cyclic property, p. 25, give A₄ = ⟨0j⟩⁴/(⟨01⟩⟨12⟩⟨23⟩⟨30⟩) for the gauge-invariant amplitude wherever it is defined, in any gauge; the Lean proves it with one common square reference spinor for the positive gluons and one common angle reference spinor for the negative ones, and assumes all six angle and all six square brackets nonzero, [02] and [13] included."
   tier: established
   source:
     refs:
-      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "background field"}
+      - {ref: elvang-huang-2013, location: "eq. (2.80)", check: "Parke"}
       - {ref: elvang-huang-2013, location: "eq. (2.82)", check: "Cyclic"}
   review: kernel-checked
   note: "Compared with Elvang-Huang (2.80), (3.11) and the cyclic property p. 25 (read), as in the entry of the Parke-Taylor induction. For four gluons the genericity of that induction is the nonvanishing of the brackets: the class of kinematics with momentum conservation, all angle and square brackets nonzero and generic references is closed under the reductions of the induction (Gen4_closed, trueKin_four), so the Berends-Giele amplitude is the Parke-Taylor amplitude on this open set (trueAmp_four), with an explicit numeric point in TestsMHVInduction.lean (non-vacuity). Nothing is claimed for kinematics outside the class."
