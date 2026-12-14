@@ -17,7 +17,7 @@ open Equiv Finset
 namespace Lightlike.RandomGeometry.PlanarMap
 
 /-- The cycle of `x` under a permutation with `φ⁴ x = x` is `{x, φ x, φ² x, φ³ x}`. -/
-lemma sameCycle_iff_of_four {N : ℕ} (φ : Perm (Fin N)) (h4 : ∀ x, (φ ^ 4) x = x) (x y : Fin N) :
+lemma sameCycle_iff_of_four {D : Type*} (φ : Perm D) (h4 : ∀ x, (φ ^ 4) x = x) (x y : D) :
     φ.SameCycle x y ↔ ∃ k < 4, (φ ^ k) x = y := by
   constructor
   · rintro ⟨i, rfl⟩
@@ -25,13 +25,13 @@ lemma sameCycle_iff_of_four {N : ℕ} (φ : Perm (Fin N)) (h4 : ∀ x, (φ ^ 4) 
     have hφ : φ ^ 4 = 1 := Equiv.ext fun z => by simpa using h4 z
     have hi : i = 4 * (i / 4) + (((i % 4).toNat : ℕ) : ℤ) := by omega
     conv_rhs => rw [hi, zpow_add, zpow_mul, zpow_natCast]
-    rw [show ((φ : Perm (Fin N)) ^ (4 : ℤ)) = 1 by exact_mod_cast hφ, one_zpow, one_mul]
+    rw [show ((φ : Perm D) ^ (4 : ℤ)) = 1 by exact_mod_cast hφ, one_zpow, one_mul]
   · rintro ⟨k, -, rfl⟩
     exact Perm.sameCycle_pow_right.2 (Perm.SameCycle.refl _ _)
 
-/-- **A permutation whose cycles all have length `4`** has `N / 4` cycles: `4 · #cycles = N`. -/
-lemma four_mul_numCycles {N : ℕ} (φ : Perm (Fin N)) (h4 : ∀ x, (φ ^ 4) x = x)
-    (h1 : ∀ x, φ x ≠ x) (h2 : ∀ x, (φ ^ 2) x ≠ x) : 4 * numCycles φ = N := by
+/-- **A permutation whose cycles all have length `4`** has `#D / 4` cycles: `4 · #cycles = #D`. -/
+lemma four_mul_numCycles {D : Type*} [Fintype D] [DecidableEq D] (φ : Perm D) (h4 : ∀ x, (φ ^ 4) x = x)
+    (h1 : ∀ x, φ x ≠ x) (h2 : ∀ x, (φ ^ 2) x ≠ x) : 4 * numCycles φ = Fintype.card D := by
   classical
   have h3 : ∀ x, (φ ^ 3) x ≠ x := by
     intro x hx
@@ -40,7 +40,7 @@ lemma four_mul_numCycles {N : ℕ} (φ : Perm (Fin N)) (h4 : ∀ x, (φ ^ 4) x =
     rw [← Perm.mul_apply, ← pow_succ', h4] at this
     exact this.symm
   -- the class of `x` has exactly four elements
-  let cls : Fin N → Finset (Fin N) := fun x => univ.filter (φ.SameCycle x)
+  let cls : D → Finset D := fun x => univ.filter (φ.SameCycle x)
   have hcls : ∀ x, cls x = (univ : Finset (Fin 4)).image fun k : Fin 4 => (φ ^ (k : ℕ)) x := by
     intro x
     ext y
@@ -72,13 +72,13 @@ lemma four_mul_numCycles {N : ℕ} (φ : Perm (Fin N)) (h4 : ∀ x, (φ ^ 4) x =
   -- count the darts by their classes
   have : Fintype (Quotient (Perm.SameCycle.setoid φ)) := Fintype.ofFinite _
   have hsum := Finset.card_eq_sum_card_image (Quotient.mk (Perm.SameCycle.setoid φ))
-    (univ : Finset (Fin N))
-  have himg : (univ : Finset (Fin N)).image (Quotient.mk (Perm.SameCycle.setoid φ)) = univ := by
+    (univ : Finset D)
+  have himg : (univ : Finset D).image (Quotient.mk (Perm.SameCycle.setoid φ)) = univ := by
     ext q
     simp only [Finset.mem_image, Finset.mem_univ, true_and, iff_true]
     exact Quotient.exists_rep q
-  have hfib : ∀ q ∈ (univ : Finset (Fin N)).image (Quotient.mk (Perm.SameCycle.setoid φ)),
-      #{a ∈ (univ : Finset (Fin N)) | Quotient.mk (Perm.SameCycle.setoid φ) a = q} = 4 := by
+  have hfib : ∀ q ∈ (univ : Finset D).image (Quotient.mk (Perm.SameCycle.setoid φ)),
+      #{a ∈ (univ : Finset D) | Quotient.mk (Perm.SameCycle.setoid φ) a = q} = 4 := by
     intro q _
     obtain ⟨x, rfl⟩ := Quotient.exists_rep q
     rw [← hcard4 x]
@@ -88,7 +88,7 @@ lemma four_mul_numCycles {N : ℕ} (φ : Perm (Fin N)) (h4 : ∀ x, (φ ^ 4) x =
     rw [Quotient.eq]
     exact ⟨fun h => Perm.SameCycle.symm h, fun h => Perm.SameCycle.symm h⟩
   rw [Finset.sum_congr rfl hfib, Finset.sum_const, himg, Finset.card_univ, smul_eq_mul,
-    Finset.card_univ, Fintype.card_fin] at hsum
+    Finset.card_univ] at hsum
   rw [numCycles, Nat.card_eq_fintype_card]
   omega
 
@@ -97,8 +97,9 @@ namespace PreMap
 /-- **A planar quadrangulation with `n` faces has `n + 2` vertices** (Euler's formula). -/
 theorem numCycles_σ_of_quadrangulation {n : ℕ} (m : PreMap (2 * n)) (hP : m.IsPlanar)
     (hQ : m.IsQuadrangulation) : numCycles m.σ = n + 2 := by
-  have hφ : 4 * numCycles m.φ = 2 * (2 * n) :=
-    four_mul_numCycles m.φ (fun x => (hQ x).1) (fun x => (hQ x).2.1) (fun x => (hQ x).2.2)
+  have hφ : 4 * numCycles m.φ = 2 * (2 * n) := by
+    rw [four_mul_numCycles m.φ (fun x => (hQ x).1) (fun x => (hQ x).2.1) (fun x => (hQ x).2.2),
+      Fintype.card_fin]
   have he := hP.2
   unfold euler at he
   push_cast at he

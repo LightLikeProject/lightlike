@@ -33,7 +33,8 @@ n faces has n + 2 vertices by Euler's formula, and relabellings act freely on ro
 times as many rooted pointed quadrangulations as rooted ones [6]. The two bijections are stated, not yet proven.
 A connected map has Euler characteristic at most 2: for a permutation σ and an involution τ, the cycles of σ, τ and
 στ number at most the number of darts plus twice the number of components, proven by splitting off one
-transposition of τ at a time [7].
+transposition of τ at a time [7]. By this bound a planar quadrangulation is bipartite: its double cover
+(the edges change sheet) has Euler characteristic 4, so it is disconnected, and the sheets colour the vertices [8].
 
 ## Lean References
 
@@ -54,6 +55,8 @@ transposition of τ at a time [7].
 7. Lightlike/RandomGeometry/PlanarMaps/EulerBound.lean - `RandomGeometry.PlanarMap.PreMap.euler_le_two`,
    `RandomGeometry.PlanarMap.numCycles_add_le`, `RandomGeometry.PlanarMap.numCycles_mul_swap_add_one`,
    `RandomGeometry.PlanarMap.not_sameCycle_mul_swap`
+8. Lightlike/RandomGeometry/PlanarMaps/Bipartite.lean - `RandomGeometry.PlanarMap.PreMap.exists_bipartition`,
+   `RandomGeometry.PlanarMap.numCycles_liftσ`, `RandomGeometry.PlanarMap.not_conn_sheets`
 
 ## References
 
