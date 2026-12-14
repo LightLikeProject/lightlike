@@ -73,6 +73,11 @@ product) and any Poisson algebra, `D'²(e_1)` without it has the coefficient `1`
 For `U(1)` acting on `ℝ²` by rotations with `μ = (x² + y²)/2 - c`, `c > 0`, on the smooth functions with the standard
 Poisson bracket, `ω ↦ ω_{∅∅}|_{μ⁻¹(0)}` maps the degree-`0` cocycles of `D` onto the constants on the circle with kernel the
 coboundaries, so `H⁰_BRST ≅ ℝ`, the invariant functions on `μ⁻¹(0)` [23] {6}.
+For a Poisson bracket on the smooth functions of a finite-dimensional manifold `M`, an equivariant `μ : 𝔤 → C^∞(M)`
+and `0` a regular value of `Φ = (μ b_i)_i`, `ω ↦ ω_{∅∅}|_{Φ⁻¹(0)}` maps the degree-`0` cocycles of `D` onto the functions
+`f` with `{μ b_i, f} = 0` on `Φ⁻¹(0)`, with kernel the coboundaries, and is multiplicative for the product of `K`; `D` is
+an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, to the invariant functions on `Φ⁻¹(0)`
+[24] {6}.
 
 ## Lean References
 
@@ -119,6 +124,7 @@ coboundaries, so `H⁰_BRST ≅ ℝ`, the invariant functions on `μ⁻¹(0)` [2
 22. Lightlike/Gauge/BRST/BRSTGhostTerm.lean - `Gauge.BRST.brst_ghost_term_needed`,
     `Gauge.BRST.brst_ghost_term_needed_model`
 23. Lightlike/Gauge/BRST/BRSTU1.lean - `Gauge.BRST.brst_u1_degree_zero`
+24. Lightlike/Gauge/BRST/BRSTDegreeZero.lean - `Gauge.BRST.brst_degree_zero`, `Gauge.BRST.brstD_brstMul`
 
 ## References
 
@@ -128,4 +134,4 @@ coboundaries, so `H⁰_BRST ≅ ℝ`, the invariant functions on `μ⁻¹(0)` [2
 4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
 5. G. V. Dunne, *Aspects of Chern–Simons theory*, arXiv:hep-th/9902115, Section 2.6, eqs. (55)–(59).
 6. J. M. Figueroa-O'Farrill, T. Kimura, *Homological approach to symplectic reduction*, preprint (Leuven/Austin, 1991),
-   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7); §3, (3.5)–(3.9), pp. 14–15.
+   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7); §3, (3.5)–(3.9), pp. 14–15; Theorem 3.18, p. 17; §4.
