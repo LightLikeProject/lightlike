@@ -39,7 +39,9 @@ instance (E : Type) [Fintype E] : IsProbabilityMeasure (haarPi μ E) := by
 
 variable {V E : Type} [Fintype E] (src tgt : E → V)
 
-/-- The gauge action on holonomies: `(act g h)_e = g_{src e} h_e g_{tgt e}⁻¹`. -/
+/-- The gauge action on holonomies: `(act g h)_e = g_{src e} h_e g_{tgt e}⁻¹`. Baez (gr-qc/9411007) uses the
+inverse convention `g_{tgt e} h_e g_{src e}⁻¹`; the two are exchanged by `h ↦ h⁻¹` together with `ρ ↔ ρ*`, and this
+one is that of the `SU(2)` spin-network files. -/
 def act (g : V → G) (h : E → G) : E → G := fun e => g (src e) * h e * (g (tgt e))⁻¹
 
 omit [SecondCountableTopology G] in
