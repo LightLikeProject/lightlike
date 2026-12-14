@@ -3658,7 +3658,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/SphericalSurjective.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.surjective_sphericalL2]
-  status: proven
+  status: partial
+  gap: "Kitaev (80) gives the full Plancherel measure of PSL(2,R), with the discrete series D_n^±, and (79) that of the universal cover; here only the K-biinvariant part, as a unitary L²(1,∞) → L²(0,∞) in the library's normalisation"
   tier: established
   source:
     refs:
@@ -3671,7 +3672,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/SphericalClean.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph]
-  status: proven
+  status: partial
+  gap: "Kitaev (80) is the full Plancherel measure of PSL(2,R), with the discrete series; here the identity for K-biinvariant smooth compactly supported F only, with the constants π² and 1/4 of the library's Abel-Fourier normalisation"
   tier: established
   source:
     refs:
@@ -5294,7 +5296,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteDegree.lean
   decls: [Lightlike.Lorentz.formal_degree_lowest, Lightlike.Lorentz.coeff_lowest, Lightlike.Lorentz.norm_sq_lowestClass, Lightlike.Lorentz.norm_sq_coeff_lowest]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source: pending
   review: kernel-checked
@@ -5316,7 +5319,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchur.lean
   decls: [Lightlike.Lorentz.schur_lowest, Lightlike.Lorentz.norm_sq_pairing_holo, Lightlike.Lorentz.inner_lowest_holo]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source: pending
   review: kernel-checked
