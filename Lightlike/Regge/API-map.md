@@ -194,7 +194,8 @@ stationary under boundary-fixed variations exactly when the area-derivative-weig
 every interior edge [103]. The 3D Regge action of the Kuhn triangulation of a grid converges to
 half the Einstein-Hilbert action of a Riemannian metric (the Kuhn-grid case of the convergence theorem
 of Cheeger, Mueller and Schrader) [91]. The Regge action of a flat closed 3-complex is a quadratic form
-in the first variations of the lengths up to third order [92]. The Regge action of the periodic Kuhn
+in the first variations of the lengths up to third order [92], and the same expansion holds along an
+arbitrary smooth family of squared lengths through the flat one [104]. The Regge action of the periodic Kuhn
 complex of the 3-torus with geodesic lengths of a periodic Riemannian metric tends to half the
 Einstein-Hilbert action [93]. The sum Q_n of the linearized Regge action of the periodic Kuhn complex
 converges to the Saint-Venant form [94]. The linearized deficit angle at a vertex of a flat positively
@@ -402,6 +403,8 @@ O(‖y − x‖⁵), uniformly for x in a compact set, and the same about the mi
      `Regge4.Tests.sphere5_deficit`, `Regge4.Tests.sphere5_reggeAction`,
      `Regge4.Tests.flatRing_exterior`, `Regge4.Tests.flatRing_noSqrt`
 103. Lightlike/Regge/Lorentzian/ReggeEquations.lean - `ReggeLor.lorReggeAction_stationary_iff`
+104. Lightlike/Regge/Linear3/SecondOrderFamily.lean - `Regge.Linear3.regge_second_order_family`,
+    `Regge.Linear3.regge_second_order_of_family`
 
 ## References
 
