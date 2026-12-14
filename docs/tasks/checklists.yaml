@@ -2239,7 +2239,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The Chevalley–Eilenberg complex of the Lie algebra of G with values in a module, and the classical BRST complex as the total complex of the Koszul and Chevalley–Eilenberg complexes, with a differential D satisfying D² = 0"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.ceD_ceD, Lightlike.Gauge.BRST.brstD_brstD]
         hint: "Tau Ceti Algebra/Lie/Cohomology/ChevalleyEilenberg.lean (cite)"
       - id: m1
         kind: main

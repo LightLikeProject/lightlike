@@ -60,6 +60,14 @@ of the smooth functions on `Φ⁻¹(0)`: exact in positive degrees, the smooth f
 `(Φ₁, …, Φ_k)`, and every function on `Φ⁻¹(0)` that is locally the restriction of a smooth function is globally one
 [19] {6}. For a Hamiltonian action, `Φ` is the moment map in a basis.
 
+For a Lie algebra with a basis `e_1, …, e_n` over a commutative ring and any module `N`, the Chevalley–Eilenberg
+differential on `Λ𝔤* ⊗ N`, the derivation with `d m = Σ_i c^i ⊗ e_i · m` and `d c^i = -½ f_{jk}^i c^j c^k`, squares to
+zero [20] {6}; the proof is Cartan's formula `ι_i d + d ι_i = L_i` in the ghost Clifford algebra. For a Poisson
+algebra `A` (for example the smooth functions on a symplectic manifold) and a linear `μ : 𝔤 → A` with
+`{μ x, μ y} = μ [x, y]` (an equivariant moment map), the BRST complex `Λ𝔤* ⊗ Λ𝔤 ⊗ A` with `D = (-1)^c δ_K + δ_1`
+squares to zero, where `δ_K e_i = μ(e_i)` is the Koszul differential and `δ_1` is the Chevalley–Eilenberg differential of
+the module `Λ𝔤 ⊗ A` (adjoint action on `Λ𝔤`, `{μ x, ·}` on `A`) [21] {6}.
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -100,6 +108,8 @@ of the smooth functions on `Φ⁻¹(0)`: exact in positive degrees, the smooth f
     `Gauge.Reduction.affineEquivariance_levelStabilizer`,
     `Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero`, `Gauge.Reduction.mfderiv_smul_infAction`
 19. Lightlike/Gauge/BRST/KoszulResolution.lean - `Gauge.BRST.koszul_resolution`
+20. Lightlike/Gauge/BRST/CEComplex.lean - `Gauge.BRST.ceD_ceD`
+21. Lightlike/Gauge/BRST/BRSTSquare.lean - `Gauge.BRST.brstD_brstD`
 
 ## References
 
@@ -109,4 +119,4 @@ of the smooth functions on `Φ⁻¹(0)`: exact in positive degrees, the smooth f
 4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
 5. G. V. Dunne, *Aspects of Chern–Simons theory*, arXiv:hep-th/9902115, Section 2.6, eqs. (55)–(59).
 6. J. M. Figueroa-O'Farrill, T. Kimura, *Homological approach to symplectic reduction*, preprint (Leuven/Austin, 1991),
-   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7).
+   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7); §3, (3.5)–(3.9), pp. 14–15.
