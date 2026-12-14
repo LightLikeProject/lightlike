@@ -70,7 +70,8 @@ lemma BandTriangle.swap23 {x y c : ℕ} (h : BandTriangle x y c) : BandTriangle 
 lemma BandTriangle.perms {x y c : ℕ} (h : BandTriangle x y c) :
     BandTriangle x y c ∧ BandTriangle y x c ∧ BandTriangle x c y ∧ BandTriangle c x y ∧ BandTriangle y c x ∧
       BandTriangle c y x :=
-  ⟨h, h.swap12, h.swap23, h.swap23.swap12, h.swap12.swap23, h.swap12.swap23.swap12⟩
+  ⟨h, BandTriangle.swap12 h, BandTriangle.swap23 h, BandTriangle.swap12 (BandTriangle.swap23 h),
+    BandTriangle.swap23 (BandTriangle.swap12 h), BandTriangle.swap12 (BandTriangle.swap23 (BandTriangle.swap12 h))⟩
 
 /-- **The certificate hypothesis from the boundary triads**: at `q = e^{-iπ/r}`, every colouring within the level with
 the boundary triads of the star satisfies `CertHyp` for the labels read as faces. -/
@@ -79,24 +80,24 @@ theorem certHyp_jb {r : ℕ} (hr : 2 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : �
   refine ⟨?_, fun ℓ _ => (aHalf_sq _) ▸ jwOk_root (Or.inr rfl) hr (by have := hc (jbDecode ℓ); omega)⟩
   rw [star33BeforeBdry_iff] at hB
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18⟩ := hB
-  obtain ⟨a1, a2, a3, a4, a5, a6⟩ := (BandTriangle.of_qAdm h1).1.perms
-  obtain ⟨b1, b2, b3, b4, b5, b6⟩ := (BandTriangle.of_qAdm h2).1.perms
-  obtain ⟨c1, c2, c3, c4, c5, c6⟩ := (BandTriangle.of_qAdm h3).1.perms
-  obtain ⟨d1, d2, d3, d4, d5, d6⟩ := (BandTriangle.of_qAdm h4).1.perms
-  obtain ⟨e1, e2, e3, e4, e5, e6⟩ := (BandTriangle.of_qAdm h5).1.perms
-  obtain ⟨f1, f2, f3, f4, f5, f6⟩ := (BandTriangle.of_qAdm h6).1.perms
-  obtain ⟨g1, g2, g3, g4, g5, g6⟩ := (BandTriangle.of_qAdm h7).1.perms
-  obtain ⟨i1, i2, i3, i4, i5, i6⟩ := (BandTriangle.of_qAdm h8).1.perms
-  obtain ⟨j1, j2, j3, j4, j5, j6⟩ := (BandTriangle.of_qAdm h9).1.perms
-  obtain ⟨k1, k2, k3, k4, k5, k6⟩ := (BandTriangle.of_qAdm h10).1.perms
-  obtain ⟨l1, l2, l3, l4, l5, l6⟩ := (BandTriangle.of_qAdm h11).1.perms
-  obtain ⟨m1, m2, m3, m4, m5, m6⟩ := (BandTriangle.of_qAdm h12).1.perms
-  obtain ⟨n1, n2, n3, n4, n5, n6⟩ := (BandTriangle.of_qAdm h13).1.perms
-  obtain ⟨o1, o2, o3, o4, o5, o6⟩ := (BandTriangle.of_qAdm h14).1.perms
-  obtain ⟨p1, p2, p3, p4, p5, p6⟩ := (BandTriangle.of_qAdm h15).1.perms
-  obtain ⟨q1, q2, q3, q4, q5, q6⟩ := (BandTriangle.of_qAdm h16).1.perms
-  obtain ⟨s1, s2, s3, s4, s5, s6⟩ := (BandTriangle.of_qAdm h17).1.perms
-  obtain ⟨t1, t2, t3, t4, t5, t6⟩ := (BandTriangle.of_qAdm h18).1.perms
+  obtain ⟨a1, a2, a3, a4, a5, a6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h1).1
+  obtain ⟨b1, b2, b3, b4, b5, b6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h2).1
+  obtain ⟨c1, c2, c3, c4, c5, c6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h3).1
+  obtain ⟨d1, d2, d3, d4, d5, d6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h4).1
+  obtain ⟨e1, e2, e3, e4, e5, e6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h5).1
+  obtain ⟨f1, f2, f3, f4, f5, f6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h6).1
+  obtain ⟨g1, g2, g3, g4, g5, g6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h7).1
+  obtain ⟨i1, i2, i3, i4, i5, i6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h8).1
+  obtain ⟨j1, j2, j3, j4, j5, j6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h9).1
+  obtain ⟨k1, k2, k3, k4, k5, k6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h10).1
+  obtain ⟨l1, l2, l3, l4, l5, l6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h11).1
+  obtain ⟨m1, m2, m3, m4, m5, m6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h12).1
+  obtain ⟨n1, n2, n3, n4, n5, n6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h13).1
+  obtain ⟨o1, o2, o3, o4, o5, o6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h14).1
+  obtain ⟨p1, p2, p3, p4, p5, p6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h15).1
+  obtain ⟨q1, q2, q3, q4, q5, q6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h16).1
+  obtain ⟨s1, s2, s3, s4, s5, s6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h17).1
+  obtain ⟨t1, t2, t3, t4, t5, t6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h18).1
   intro t ht
   simp only [jbCertT, List.mem_cons, List.mem_nil_iff, or_false] at ht
   rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
