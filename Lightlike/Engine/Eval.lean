@@ -7,6 +7,7 @@ import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.CrossingInverse
+import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.Twist
 import Lightlike.TemperleyLieb.Slide
 import Lightlike.TemperleyLieb.FusionIdentity
@@ -594,6 +595,108 @@ theorem Rule.sound_natJw (D : S.C → Module.End k (ModelSpace k)) (hD : CouponL
   simp only [Word.eval]
   rw [mul_assoc, projOn_idem a ν hlev, evalFrom_absorb D hD hlev _ h2]
 
+/-- A projector on the moving block passes the bundle crossing, for any crossing scalar of the model generators. -/
+lemma bundleX_jwAt_moving (a : kˣ) (c : k) (hc : c ≠ 0) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a)) (l m : ℕ) :
+    bundleX c (eA a) 0 l m * jwAt (a ^ 2) l m = jwAt (a ^ 2) 0 m * bundleX c (eA a) 0 l m := by
+  simpa [jwAt, eA] using bundleX_jw_right hc hTL (loopVal (a ^ 2)) 0 l m
+
+/-- **A strand crossing over both legs of a band cup slides it** (the over-crossing): the crossings of the two
+legs over the moving strands turn the cup on the right of a band into the cup on its left. -/
+theorem bundleX_cup_pass_pos (a : kˣ) (l m : ℕ) :
+    bundleX (a : k) (eA a) m l m * bundleX (a : k) (eA a) 0 l m * (jwAt (a ^ 2) l m * nestCup (a ^ 2) l m) =
+      jwAt (a ^ 2) 0 m * nestCup (a ^ 2) 0 m := by
+  have hA := bundleX_add_right a 0 l m m
+  have hN := bundleX_nestCup a 0 l 0 (j := 0) le_rfl m
+  simp only [zero_add, add_zero] at hA hN
+  rw [← two_mul] at hA
+  rw [mul_assoc, ← mul_assoc (bundleX _ _ 0 l m), bundleX_jwAt_moving a (a : k) a.ne_zero (isTL_eA a),
+    ← mul_assoc, ← sh_bundleX_gen a (a : k) m l m, ← mul_assoc (sh m _), ← jwAt_comm_sh (a ^ 2) (u := 0) (n := m) (s := m) (by omega),
+    sh_bundleX_gen, mul_assoc, mul_assoc, ← mul_assoc (bundleX _ _ m l m), ← hA, hN]
+  simp [bundleX]
+
+/-- **A strand crossing under both legs of a band cup slides it**, from the over-crossing by the inverse
+crossings. -/
+theorem bundleX_cup_pass_neg (a : kˣ) (l m : ℕ) :
+    bundleX ((a : k)⁻¹) (eA a) m l m * bundleX ((a : k)⁻¹) (eA a) 0 l m * (jwAt (a ^ 2) l m * nestCup (a ^ 2) l m) =
+      jwAt (a ^ 2) 0 m * nestCup (a ^ 2) 0 m := by
+  have hS := bundleX_split a m m l
+  have hN := bundleX_nestCup_crossed a 0 0 l (j := 0) le_rfl m
+  simp only [zero_add, add_zero] at hN
+  rw [two_mul, hS] at hN
+  have i0 := bundleX_inv_mul_gen a (a : k) a.ne_zero (isTL_eA a) 0 m l
+  have i1 := bundleX_inv_mul_gen a (a : k) a.ne_zero (isTL_eA a) m m l
+  rw [mul_assoc, ← mul_assoc (bundleX _ _ 0 l m),
+    bundleX_jwAt_moving a ((a : k)⁻¹) (inv_ne_zero a.ne_zero) (isTL_eA_inv a),
+    ← mul_assoc, ← sh_bundleX_gen a ((a : k)⁻¹) m l m, ← mul_assoc (sh m _), ← jwAt_comm_sh (a ^ 2) (u := 0) (n := m) (s := m) (by omega),
+    sh_bundleX_gen, mul_assoc, mul_assoc]
+  congr 1
+  have hb : nestCup (a ^ 2) l m = bundleX (a : k) (eA a) 0 m l * bundleX (a : k) (eA a) m m l *
+      (nestCup (a ^ 2) 0 m : Module.End k (ModelSpace k)) := by
+    rw [hN, bundleX_zero_block_gen, mul_one]
+  rw [hb, ← mul_assoc (bundleX _ _ 0 l m), ← mul_assoc (bundleX _ _ 0 l m), i0, one_mul, ← mul_assoc, i1, one_mul]
+
+/-- Soundness of `natCup`: a cup passes a strand crossing both its legs. -/
+theorem Rule.sound_natCup (D : S.C → Module.End k (ModelSpace k)) (ℓ m : L) (s : Sense) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.natCup ℓ m s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natCup ℓ m s : Rule L S)) =
+      (((Rule.natCup ℓ m s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, -⟩ := h
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt,
+    List.take, List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil,
+    List.sum_cons, add_zero, sh_zero_left', one_mul, one_smul]
+  congr 1
+  cases s <;> simp only [Gen.op, sh_mul, sh_jwAt, sh_nestCup, zero_add, Units.val_inv_eq_inv_val,
+    show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl, show (fun i => eA (k := k) a i) = eA a from rfl,
+    sh_bundleX_gen]
+  · exact bundleX_cup_pass_pos a _ _
+  · exact bundleX_cup_pass_neg a _ _
+
+/-- **A band cap passes a strand crossing over both its legs** (the over-crossing). -/
+theorem nestCap_bundleX_pass_pos (a : kˣ) (l m : ℕ) :
+    nestCap (a ^ 2) l m * bundleX (a : k) (eA a) 0 m l * bundleX (a : k) (eA a) m m l = nestCap (a ^ 2) 0 m := by
+  have hN := bundleX_nestCap_crossed a 0 0 l (j := 0) le_rfl m
+  simp only [zero_add, add_zero, two_mul, bundleX_split] at hN
+  rw [mul_assoc, ← hN, bundleX_zero_block_gen, one_mul]
+
+/-- **A band cap passes a strand crossing under both its legs**, from the rainbow identity by the inverse
+crossings. -/
+theorem nestCap_bundleX_pass_neg (a : kˣ) (l m : ℕ) :
+    nestCap (a ^ 2) l m * bundleX ((a : k)⁻¹) (eA a) 0 m l * bundleX ((a : k)⁻¹) (eA a) m m l =
+      nestCap (a ^ 2) 0 m := by
+  have hR := nestCap_bundleX_rainbow a 0 l m
+  rw [two_mul, bundleX_add_right] at hR
+  simp only [zero_add] at hR
+  have i0 := bundleX_inv_mul_gen a ((a : k)⁻¹) (inv_ne_zero a.ne_zero) (isTL_eA_inv a) 0 m l
+  have i1 := bundleX_inv_mul_gen a ((a : k)⁻¹) (inv_ne_zero a.ne_zero) (isTL_eA_inv a) m m l
+  rw [inv_inv] at i0 i1
+  rw [← hR]
+  simp only [mul_assoc]
+  rw [← mul_assoc (bundleX _ _ 0 l m), i0, one_mul, i1, mul_one]
+
+/-- Soundness of `natCap`: a cap passes a strand crossing both its legs. -/
+theorem Rule.sound_natCap (D : S.C → Module.End k (ModelSpace k)) (ℓ m : L) (s : Sense) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.natCap ℓ m s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natCap ℓ m s : Rule L S)) =
+      (((Rule.natCap ℓ m s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, _ | ⟨x2, R⟩⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨⟨rfl, rfl⟩, rfl, -⟩ := h
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt,
+    List.take, List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil,
+    List.sum_cons, add_zero, sh_zero_left', one_mul, one_smul]
+  congr 1
+  cases s <;> simp only [Gen.op, sh_nestCap, zero_add, Units.val_inv_eq_inv_val,
+    show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl, show (fun i => eA (k := k) a i) = eA a from rfl,
+    sh_bundleX_gen]
+  · exact nestCap_bundleX_pass_pos a _ _
+  · exact nestCap_bundleX_pass_neg a _ _
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -609,6 +712,8 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | swap g₁ g₂ d => exact Rule.sound_swap D hD g₁ g₂ d X Y h
   | R2 ℓ m s => exact Rule.sound_R2 D ℓ m s X
   | natJw ℓ m s => exact Rule.sound_natJw D hD hlev ℓ m s X Y h
+  | natCup ℓ m s => exact Rule.sound_natCup D ℓ m s X Y h
+  | natCap ℓ m s => exact Rule.sound_natCap D ℓ m s X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
