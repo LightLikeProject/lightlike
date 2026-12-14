@@ -697,6 +697,120 @@ theorem Rule.sound_natCap (D : S.C → Module.End k (ModelSpace k)) (ℓ m : L) 
   · exact nestCap_bundleX_pass_pos a _ _
   · exact nestCap_bundleX_pass_neg a _ _
 
+omit [DecidableEq L] in
+/-- The translation keeps the scalars. -/
+lemma sh_algebraMap' (s : ℕ) (r : k) : sh s (algebraMap k (Module.End k (ModelSpace k)) r) = algebraMap k _ r := by
+  rw [Algebra.algebraMap_eq_smul_one, sh_smul, sh_one]
+
+/-- **Naturality of a bundle crossing in its moving block**: an operator on the moving strands passes the crossing,
+from position `l` to position `0`. -/
+theorem bundleX_comm_moving (a : kˣ) (c : k) (hc : c ≠ 0) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (l N : ℕ) {Z : Module.End k (ModelSpace k)} (hZ : Z ∈ CSub (a ^ 2) (N - 1)) :
+    bundleX c (eA a) 0 l N * sh l Z = Z * bundleX c (eA a) 0 l N := by
+  unfold CSub tlSub at hZ
+  induction hZ using Algebra.adjoin_induction with
+  | mem x hx =>
+    obtain ⟨j, hj, rfl⟩ := hx
+    have := bundleX_e_right hc hTL 0 l N j (by omega)
+    simp only [zero_add] at this
+    rw [sh_modelE, show j + l = l + j by omega]
+    exact this
+  | algebraMap r => rw [sh_algebraMap']; exact (Algebra.commutes r _).symm
+  | add x y _ _ hx hy => rw [sh_add, mul_add, add_mul, hx, hy]
+  | mul x y _ _ hx hy => rw [sh_mul, ← mul_assoc, hx, mul_assoc, hy, mul_assoc]
+
+/-- **Naturality of a bundle crossing in its crossed block**: an operator on the crossed strands passes the
+crossing, from position `0` to position `n`. -/
+theorem bundleX_comm_crossed (a : kˣ) (c : k) (hc : c ≠ 0) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (M n : ℕ) {Z : Module.End k (ModelSpace k)} (hZ : Z ∈ CSub (a ^ 2) (M - 1)) :
+    bundleX c (eA a) 0 M n * Z = sh n Z * bundleX c (eA a) 0 M n := by
+  unfold CSub tlSub at hZ
+  induction hZ using Algebra.adjoin_induction with
+  | mem x hx =>
+    obtain ⟨j, hj, rfl⟩ := hx
+    have := bundleX_e_left hc hTL 0 M (j := j) (Nat.zero_le _) (by omega) n
+    rw [sh_modelE]
+    exact this
+  | algebraMap r => rw [sh_algebraMap']; exact (Algebra.commutes r _).symm
+  | add x y _ _ hx hy => rw [sh_add, mul_add, add_mul, hx, hy]
+  | mul x y _ _ hx hy => rw [sh_mul, ← mul_assoc, hx, mul_assoc, hy, mul_assoc]
+
+/-- The moving block splits, for any crossing scalar (main's `bundleX_add_right` is the scalar `a`). -/
+theorem bundleX_add_right_gen (c : k) (e : ℕ → Module.End k (ModelSpace k)) (s m n₁ : ℕ) :
+    ∀ n₂, bundleX c e s m (n₁ + n₂) = bundleX c e (s + n₁) m n₂ * bundleX c e s m n₁
+  | 0 => by simp [bundleX]
+  | n₂ + 1 => by
+    rw [← add_assoc, bundleX, bundleX_add_right_gen c e s m n₁ n₂, bundleX, mul_assoc,
+      show s + (n₁ + n₂) = s + n₁ + n₂ by ring]
+
+/-- The crossed block splits, for any crossing scalar (main's `bundleX_split` is the scalar `a` at `s = 0`). -/
+theorem bundleX_split_gen (a : kˣ) (c : k) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a)) (s x n : ℕ) :
+    ∀ y, bundleX c (eA a) s (x + y) n = bundleX c (eA a) s x n * bundleX c (eA a) (s + x) y n
+  | 0 => by simp [bundleX_zero_block_gen]
+  | y + 1 => by
+    rw [← add_assoc, bundleX_split_last hTL s (x + y) n, bundleX_split_gen a c hTL s x n y, mul_assoc,
+      bundleX_split_last hTL (s + x) y n, show s + x + y = s + (x + y) by ring]
+
+/-- **Reidemeister III when the first band crosses both others in one sense**: the crossing of the other two is an
+operator on its moving block. -/
+theorem bundleX_ybe_moving (a : kˣ) (c₁ c₃ : k) (hc₁ : c₁ ≠ 0) (hTL₁ : IsTL (-(c₁ ^ 2 + c₁⁻¹ ^ 2)) (eA (k := k) a))
+    (l m n : ℕ) :
+    bundleX c₃ (eA a) 0 m n * bundleX c₁ (eA a) m l n * bundleX c₁ (eA a) 0 l m =
+      bundleX c₁ (eA a) n l m * bundleX c₁ (eA a) 0 l n * bundleX c₃ (eA a) l m n := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp [bundleX, bundleX_zero_block_gen]
+  have h1 := bundleX_add_right_gen c₁ (eA a) 0 l m n
+  have h2 := bundleX_add_right_gen c₁ (eA a) 0 l n m
+  simp only [zero_add] at h1 h2
+  have hZ := bundleX_mem_CSub a c₃ 0 m (N := m + n - 1) n (by omega) hm
+  rw [mul_assoc, ← h1, ← h2, Nat.add_comm n m, ← sh_bundleX_gen a c₃ l m n,
+    bundleX_comm_moving a c₁ hc₁ hTL₁ l (m + n) (by simpa using hZ)]
+
+/-- **Reidemeister III when the last band is crossed by both others in one sense**: the crossing of the other two is
+an operator on its crossed block. -/
+theorem bundleX_ybe_crossed (a : kˣ) (c₁ c₂ : k) (hc₂ : c₂ ≠ 0) (hTL₂ : IsTL (-(c₂ ^ 2 + c₂⁻¹ ^ 2)) (eA (k := k) a))
+    (l m n : ℕ) :
+    bundleX c₂ (eA a) 0 m n * bundleX c₂ (eA a) m l n * bundleX c₁ (eA a) 0 l m =
+      bundleX c₁ (eA a) n l m * bundleX c₂ (eA a) 0 l n * bundleX c₂ (eA a) l m n := by
+  rcases Nat.eq_zero_or_pos l with rfl | hl
+  · simp [bundleX_zero_block_gen]
+  have h1 := bundleX_split_gen a c₂ hTL₂ 0 m n l
+  have h2 := bundleX_split_gen a c₂ hTL₂ 0 l n m
+  simp only [zero_add] at h1 h2
+  have hZ := bundleX_mem_CSub a c₁ 0 l (N := l + m - 1) m (by omega) hl
+  rw [← h1, mul_assoc, ← h2, Nat.add_comm m l, ← sh_bundleX_gen a c₁ n l m,
+    bundleX_comm_crossed a c₂ hc₂ hTL₂ (l + m) n (by simpa using hZ)]
+
+/-- Soundness of `R3`: for senses that order the three bands by height, one band crosses both others in one
+sense, so the move is a naturality of its bundle crossing. -/
+theorem Rule.sound_R3 (D : S.C → Module.End k (ModelSpace k)) (ℓ m n : L) (s₁ s₂ s₃ : Sense) (hc : R3Ok s₁ s₂ s₃)
+    (X Y : List L) (h : Word.Typed (Rule.lhs (.R3 ℓ m n s₁ s₂ s₃ : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.R3 ℓ m n s₁ s₂ s₃ : Rule L S)) =
+      (((Rule.R3 ℓ m n s₁ s₂ s₃ : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, _ | ⟨x2, R⟩⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨⟨rfl, rfl⟩, rfl, -⟩ := h
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt,
+    List.take, List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil,
+    List.sum_cons, add_zero, sh_zero_left', one_mul, one_smul]
+  congr 1
+  have hp := isTL_eA (k := k) a
+  have hn := isTL_eA_inv (k := k) a
+  have ap : (a : k) ≠ 0 := a.ne_zero
+  have an : (a : k)⁻¹ ≠ 0 := inv_ne_zero a.ne_zero
+  cases s₁ <;> cases s₂ <;> cases s₃ <;> simp only [R3Ok] at hc <;>
+    simp only [Gen.op, Units.val_inv_eq_inv_val,
+      show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl, show (fun i => eA (k := k) a i) = eA a from rfl,
+      sh_bundleX_gen] <;>
+    first
+    | exact bundleX_ybe_moving a _ _ ap hp _ _ _
+    | exact bundleX_ybe_moving a _ _ an hn _ _ _
+    | exact bundleX_ybe_crossed a _ _ ap hp _ _ _
+    | exact bundleX_ybe_crossed a _ _ an hn _ _ _
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -714,6 +828,7 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | natJw ℓ m s => exact Rule.sound_natJw D hD hlev ℓ m s X Y h
   | natCup ℓ m s => exact Rule.sound_natCup D ℓ m s X Y h
   | natCap ℓ m s => exact Rule.sound_natCap D ℓ m s X Y h
+  | R3 ℓ m n s₁ s₂ s₃ => exact Rule.sound_R3 D ℓ m n s₁ s₂ s₃ hc X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
