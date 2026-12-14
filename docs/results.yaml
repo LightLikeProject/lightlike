@@ -2215,8 +2215,9 @@
   title: The closure of the momentum operator on the unit interval does not depend on the class of test functions
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/MomentumMollify.lean
-  decls: [Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq]
-  status: proven
+  decls: [Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq, Lightlike.OperatorAlgebras.closure_eq_of_smooth_le_of_le]
+  status: partial
+  gap: "source unread: Hall, Quantum Theory for Mathematicians (2013), Chapter 9, has no open copy; the statement is not yet checked against it"
   tier: established
   source:
     refs:
