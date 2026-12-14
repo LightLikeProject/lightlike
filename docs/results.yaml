@@ -861,7 +861,7 @@
   title: Newman's theorem, PL homeomorphic simplicial complexes are stellar equivalent
   area: PL
   file: Lightlike/PL/Newman.lean
-  decls: [Lightlike.PL.SComplex.StellarEquiv.of_plHomeomorphic]
+  decls: [Lightlike.PL.SComplex.StellarEquiv.of_plHomeomorphic, Lightlike.PL.SComplex.plHomeomorphic_iff_stellarEquiv]
   status: proven
   tier: established
   main: true
@@ -869,7 +869,7 @@
     refs:
       - {ref: lickorish-1999, location: "Theorem 4.5"}
   review: kernel-checked
-  note: "Two simplicial complexes whose geometric realisations are PL homeomorphic (a map piecewise linear on one realisation and bijective onto the other) are related by finitely many stellar moves (StellarEquiv.of_plHomeomorphic). The proof shows that every geometric subdivision is stellar equivalent to the complex it subdivides (subdivStellar, Lightlike/PL/SubdivCells.lean), by induction on the dimension: a subdivision is cut out by finitely many affine functionals, the slicings of the two complexes are isomorphic (stellarEquiv_of_cutting), and each complex is stellar equivalent to its slicing. Both complexes must have or both lack the empty face: the complex with no faces is a geometric subdivision of {∅}, both with empty underlying set, but the two are not stellar equivalent (not_stellarEquiv_void_null). Limits: one direction of Theorem 4.5, which is an iff; the converse, stellar equivalent complexes are PL homeomorphic, is LL-0516 (PLHomeomorphic.of_stellarEquiv), and the two entries together give the theorem."
+  note: "Two simplicial complexes whose geometric realisations are PL homeomorphic (a map piecewise linear on one realisation and bijective onto the other) are related by finitely many stellar moves (StellarEquiv.of_plHomeomorphic). The proof shows that every geometric subdivision is stellar equivalent to the complex it subdivides (subdivStellar, Lightlike/PL/SubdivCells.lean), by induction on the dimension: a subdivision is cut out by finitely many affine functionals, the slicings of the two complexes are isomorphic (stellarEquiv_of_cutting), and each complex is stellar equivalent to its slicing. Both complexes must have or both lack the empty face: the complex with no faces is a geometric subdivision of {∅}, both with empty underlying set, but the two are not stellar equivalent (not_stellarEquiv_void_null). With the converse (PLHomeomorphic.of_stellarEquiv, LL-0516), plHomeomorphic_iff_stellarEquiv is Theorem 4.5 as an equivalence. Compared with Lickorish (1999), Theorem 4.5 (read): 'Two n-dimensional simplicial complexes are piecewise linearly homeomorphic if and only if they are stellar equivalent'. The hypothesis that both complexes have or both lack the empty face is forced by the conventions: in Lickorish the empty simplex is a face of every simplex (Section 2), so two n-dimensional complexes both contain it, and the hypothesis only excludes the pair above, the complex with no faces and {∅}. The theorem here is stated for all complexes, not only n-dimensional ones. Convention: PLHomeomorphic here is a piecewise linear bijection of the realisations, while Lickorish defines PL homeomorphic complexes as complexes with isomorphic subdivisions (Section 2); for finite complexes the two agree (classical, not proved here)."
   since: 0.2.0
 - id: LL-0065
   title: Pachner's theorem, PL form, closed combinatorial manifolds are PL homeomorphic iff related by bistellar moves
@@ -6815,9 +6815,11 @@
   decls: [Lightlike.PL.SComplex.PLHomeomorphic.starAt]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: lickorish-1999, location: "Theorem 4.5", check: "stellar"}
   review: kernel-checked
-  note: "Comparison pending: the Lean docstring cites Lickorish 1999, section 3, but that location is not among the verified source locations and was not read for this entry. The PL homeomorphism is the linear map x ↦ x − x_a (e_a − b_A) from the realisation of the subdivision onto that of the complex (b_A the barycentre of A), proved bijective and PL on each simplex. Hypotheses: A is a nonempty face of K and a is a new vertex, as in the Lean statement; no unproved hypothesis."
+  note: "Compared with Lickorish (1999) (read): starring at a point in the interior of A (Section 3) is a subdivision, and the proof of Theorem 4.5 opens with 'Clearly, stellar equivalent complexes are piecewise linearly homeomorphic'. Limits: this is the case of one stellar subdivision of that statement, whose general form is LL-0516. The PL homeomorphism is the linear map x ↦ x − x_a (e_a − b_A) from the realisation of the subdivision onto that of the complex (b_A the barycentre of A), proved bijective and PL on each simplex. Hypotheses: A is a nonempty face of K and a is a new vertex, as in the Lean statement; no unproved hypothesis."
   since: unreleased
 - id: LL-0516
   title: "Stellar equivalent simplicial complexes are PL homeomorphic (the easy direction of Newman's theorem)"
