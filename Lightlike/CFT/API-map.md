@@ -62,6 +62,7 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`,
    `Lightlike.CFT.deltaCochain_mem_twoCocycle_iff`, `Lightlike.CFT.deltaCochain_coboundary_iff`
 5. Lightlike/CFT/FreeBoson.lean - `Lightlike.CFT.bosonA`, `Lightlike.CFT.bosonA_comm`, `Lightlike.CFT.bosonNord`,
+   `Lightlike.CFT.bosonNordSrc`, `Lightlike.CFT.bosonNord_eq_src`,
    `Lightlike.CFT.bosonL`, `Lightlike.CFT.bosonL_comm_bosonA`, `Lightlike.CFT.bosonL_zero_vac`,
    `Lightlike.CFT.bosonL_comm`, `Lightlike.CFT.IsVirasoroRel`, `Lightlike.CFT.virasoroRep`, `Lightlike.CFT.bosonRep`,
    `Lightlike.CFT.bosonLShift_comm`, `Lightlike.CFT.bosonLShift_not_virasoro`

@@ -2820,14 +2820,14 @@
   title: Monge-Kantorovich duality with an optimal coupling for a continuous cost on a compact metric space
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/MongeKantorovich.lean
-  decls: [Lightlike.OperatorAlgebras.Transport.omega, Lightlike.OperatorAlgebras.Transport.integral_le_omega, Lightlike.OperatorAlgebras.Transport.exists_linear_le_omega, Lightlike.OperatorAlgebras.Transport.exists_coupling_eq_omega, Lightlike.OperatorAlgebras.Transport.dualValues, Lightlike.OperatorAlgebras.Transport.exists_optimal_coupling, Lightlike.OperatorAlgebras.Transport.integral_optimal_eq_sSup]
+  decls: [Lightlike.OperatorAlgebras.Transport.omega, Lightlike.OperatorAlgebras.Transport.integral_le_omega, Lightlike.OperatorAlgebras.Transport.exists_linear_le_omega, Lightlike.OperatorAlgebras.Transport.exists_coupling_eq_omega, Lightlike.OperatorAlgebras.Transport.dualValues, Lightlike.OperatorAlgebras.Transport.exists_optimal_coupling, Lightlike.OperatorAlgebras.Transport.integral_optimal_eq_sSup, Lightlike.OperatorAlgebras.Transport.exists_dual_max]
   status: proven
   tier: established
   source:
     refs:
       - {ref: huang-wang-wu-meng-2026, location: "Section 8.1", check: "strong duality"}
   review: kernel-checked
-  note: "Compared with Huang, Wang, Wu, Meng, arXiv:2610.21070, Section 8.1, (8.1), p. 46 (read): the finite transport problem, min over couplings of the cost equals max over a_i + b_j <= d(x_i, x_j) of the dual value, with a minimum attained. Here the duality is for every continuous cost on a compact metric space, with an optimal coupling; the proof goes through the Hahn-Banach theorem and the Riesz-Markov-Kakutani theorem."
+  note: "Compared with Huang, Wang, Wu, Meng, arXiv:2610.21070, Section 8.1, (8.1), p. 46 (read): the finite transport problem, min over couplings of the cost equals max over a_i + b_j <= d(x_i, x_j) of the dual value, with a minimum attained. Here the duality is for every continuous cost on a compact metric space, with an optimal coupling; the proof goes through the Hahn-Banach theorem and the Riesz-Markov-Kakutani theorem. The finite problem as printed in (8.1): for masses μ, ν ≥ 0 of equal total and any cost c, the maximum of Σ μᵢ aᵢ + Σ νⱼ bⱼ over aᵢ + bⱼ ≤ c i j is attained (exists_dual_max), by c-transforms into a compact box; non-vacuity on two points at distance 1 (dualObj_two_points)."
   since: unreleased
 - id: LL-0211
   title: Kantorovich-Rubinstein duality on a compact metric space, the 1-Wasserstein distance as the supremum over 1-Lipschitz tests, with an optimal coupling
@@ -5819,13 +5819,13 @@
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
       - {ref: moretti-2016, location: "Theorem 142, p. 83", check: "Stone"}
   review: kernel-checked
-  note: "Compared with Moretti (2016), Theorem 142 and the paragraph before it (read): for a self-adjoint A the paper says that U_t = e^{itA} is a strongly continuous one-parameter unitary group, 'as one easily proves using the functional calculus'; Theorem 142(a) gives the unique self-adjoint generator with U_t = e^{-itA}. The library's construction of the group as the strong limit of the groups of the Yosida approximants does not use the functional calculus and is not in the paper (Hall 2013, cited at chapter level, was not compared). For a self-adjoint A (IsSelfAdjoint A: dense domain and A equal to its adjoint) the group stoneGroup is built as the strong limit of exp(i t A_n) for the Yosida approximants A_n, and its generator is A (generator_stoneGroup); the other directions are LL-0163 (the generator of a group is self-adjoint) and LL-0164 (uniqueness). Difference to be approved by a maintainer (convention, as in LL-0163): the library's generator is -i d/dt U(t) at 0, with U(t) = exp(itA), the negative of Moretti's (U(t) = exp(-itA))."
+  note: "Compared with Moretti (2016), Theorem 142 and the paragraph before it (read): for a self-adjoint A the paper says that U_t = e^{itA} is a strongly continuous one-parameter unitary group, 'as one easily proves using the functional calculus'; Theorem 142(a) gives the unique self-adjoint generator with U_t = e^{-itA}. The library's construction of the group as the strong limit of the groups of the Yosida approximants does not use the functional calculus and is not in the paper (Hall 2013, cited at chapter level, was not compared). For a self-adjoint A (IsSelfAdjoint A: dense domain and A equal to its adjoint) the group stoneGroup is built as the strong limit of exp(i t A_n) for the Yosida approximants A_n, and its generator is A (generator_stoneGroup); the other directions are LL-0163 (the generator of a group is self-adjoint) and LL-0164 (uniqueness). Difference to be approved by a maintainer (convention, as in LL-0163): the library's generator is -i d/dt U(t) at 0, with U(t) = exp(itA), the negative of Moretti's (U(t) = exp(-itA)). This is the existence half of Stone's theorem; the theorem with both directions, uniqueness and Theorem 142 (a)-(c) is LL-0439."
   since: unreleased
 - id: LL-0439
   title: Stone's theorem on a complex Hilbert space, both directions - the generator of a strongly continuous one-parameter unitary group is self-adjoint, and every self-adjoint operator is the generator of exactly one such group
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/StoneMomentum/MomentumCapstone.lean
-  decls: [Lightlike.OperatorAlgebras.StoneMomentum.stone_theorem]
+  decls: [Lightlike.OperatorAlgebras.StoneMomentum.stone_theorem, Lightlike.OperatorAlgebras.UnitaryGroup.eq_expUnitary_generator, Lightlike.OperatorAlgebras.UnitaryGroup.generator_invariant, Lightlike.OperatorAlgebras.UnitaryGroup.neg_generator_apply]
   status: proven
   tier: established
   source:
@@ -5833,7 +5833,7 @@
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
       - {ref: moretti-2016, location: "Theorem 142 (a)-(b) and the paragraph before it, pp. 83-84", check: "Stone"}
   review: kernel-checked
-  note: "Compared with Moretti (2016), Theorem 142 (read): (a) a strongly continuous one-parameter unitary group has a unique self-adjoint generator A with U_t = e^{-itA}, (b) A psi = i lim (U_t - I) psi / t on the domain where the limit exists, (c) U_t preserves D(A); the converse (a self-adjoint A defines the group e^{itA}) is the paragraph before the theorem. The statement here is the conjunction of both directions, with the sign convention below (Hall 2013, cited at chapter level, was not compared). The statement is the conjunction of LL-0163 (generator_isSelfAdjoint) and, for every self-adjoint A, existence (generator_stoneGroup, the previous entry) and uniqueness (LL-0164, eq_of_generator_eq) of a UnitaryGroup with generator A, with the library's sign convention (generator -i d/dt U(t) at 0, U(t) = exp(itA), the negative of Moretti's). The Hilbert space is any complex Hilbert space, no separability is assumed. Non-vacuity: the phase group (exp(i lambda t)) is an instance (stoneGroup_phaseGroup), and the translation group on L2(R) has the momentum operator as its generator (momentumSmoothR_ofCS, in the same file)."
+  note: "Compared with Moretti (2016), Theorem 142 (read): (a) a strongly continuous one-parameter unitary group has a unique self-adjoint generator A with U_t = e^{-itA}, (b) A psi = i lim (U_t - I) psi / t on the domain where the limit exists, (c) U_t preserves D(A); the converse (a self-adjoint A defines the group e^{itA}) is the paragraph before the theorem. The statement here is the conjunction of both directions, with the sign convention below (Hall 2013, cited at chapter level, was not compared). The statement is the conjunction of LL-0163 (generator_isSelfAdjoint) and, for every self-adjoint A, existence (generator_stoneGroup, the previous entry) and uniqueness (LL-0164, eq_of_generator_eq) of a UnitaryGroup with generator A, with the library's sign convention (generator -i d/dt U(t) at 0, U(t) = exp(itA), the negative of Moretti's). The Hilbert space is any complex Hilbert space, no separability is assumed. Non-vacuity: the phase group (exp(i lambda t)) is an instance (stoneGroup_phaseGroup), and the translation group on L2(R) has the momentum operator as its generator (momentumSmoothR_ofCS, in the same file). Theorem 142 (a) through the functional calculus: U t = e^{itA}, the spectral integral ∫ e^{itλ} dP_A(λ) of the self-adjoint generator (eq_expUnitary_generator); in Moretti's sign U_t = e^{-itA_M} with A_M = -A, and A_M ψ = i d/dt U_t ψ at 0 is (b) (neg_generator_apply). (c): U s preserves the domain of A and A U s = U s A (generator_invariant)."
   since: unreleased
 - id: LL-0440
   title: Stellar equivalence and bistellar equivalence agree for closed combinatorial manifolds, in both directions, inside an infinite vertex type
@@ -6499,12 +6499,12 @@
   title: "The two-sided ideal estimate for the trace norm - the trace norm of A T B is at most the norm of A times the trace norm of T times the norm of B"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean
-  decls: [Lightlike.OperatorAlgebras.TraceClass.traceNorm_mul_mul_le]
+  decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_mul_and_traceNorm_le, Lightlike.OperatorAlgebras.TraceClass.traceNorm_mul_mul_le]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "For trace-class T and bounded A, B with A T B trace class (the hypothesis hABT is the ideal property of the first entry), traceNorm (A T B) <= ||A|| traceNorm T ||B||. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "For trace-class T and bounded A, B, the product A T B is trace class and traceNorm (A T B) <= ||A|| traceNorm T ||B|| (isTraceClass_mul_mul_and_traceNorm_le, no hypothesis on A T B); traceNorm_mul_mul_le is the same bound with the trace-class proof of A T B as an argument. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0489
   title: "The trace of a trace-class operator is the diagonal sum in every Hilbert basis"
@@ -9004,12 +9004,12 @@
   title: "The Heisenberg algebra on its Fock module: the modes aₙ of momentum p on the basis of multisets of positive integers satisfy [aₘ, aₙ] = m δ_{m+n,0}, with the normal-ordered bilinears :aᵢ aⱼ: and Lₙ = ½ Σₖ :a_{n−k} aₖ: as finite sums on every state"
   area: CFT
   file: Lightlike/CFT/FreeBoson.lean
-  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA]
+  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA, Lightlike.CFT.bosonNordSrc, Lightlike.CFT.bosonNord_eq_src]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry."
+  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry. The normal ordering here (a_j a_i when i > 0) and Gaberdiel's (135) (a_j a_i when i ≥ 0) agree as operators, because a_0 = p is central (bosonNord_eq_src, through bosonNordSrc, the ordering of (135))."
   since: unreleased
 - id: LL-0689
   title: "The free boson has central charge c = 1: on the whole Fock module, [Lₘ, Lₙ] = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} for all m, n ∈ ℤ, so the Fock module is a Virasoro module with C acting as 1; with L₀ shifted by ε ≠ 0 the central term becomes (m³ − m)/12 − 2mε and no central charge fits"
@@ -9862,6 +9862,32 @@
   review: kernel-checked
   note: "spinNetwork n ι is the contraction of the edge matrix coefficients D^{n_e/2}(h_e) with vertex tensors ι_v (spins doubled, n_e = 2j_e); spinNetwork_mem_gaugeInv: it is gauge invariant when every ι_v is invariant (IsVertexInt); gaugeInv_eq_closure_spinNetwork: the topological closure of the span of these functions is gaugeInv. Compared with J. Baez, Spin networks in gauge theory (gr-qc/9411007), Lemma 3, p. 5: L²(A/G) is spanned by the spin network states Ψ_{ρ,ι} = ⊗_v ι_v, with ρ a labelling of the edges by irreducible representations and ι_v ∈ Inv(v, ρ); for a graph, L²(A/G) is the gauge-invariant subspace of L²(G^E). Also A. Ashtekar and J. Lewandowski, Background independent quantum gravity: a status report (gr-qc/0404018), Section IV.B.3, eqs. (4.22), (4.23) and the SU(2) case (4.24)-(4.27): the gauge-invariant subspace of H_α is the part with the trivial representation at every vertex. Differences: Baez states the lemma for any compact connected gauge group, the Lean statement is the case G = SU(2) (the case Ashtekar and Lewandowski work out); only the spanning clause is formalized, not the orthonormal basis obtained from orthonormal bases of the Inv(v, ρ); intertwiners are invariant coefficient tensors on the magnetic indices rather than invariant vectors of abstract tensor products. No unproved hypothesis."
   since: unreleased
+- id: LL-0760
+  title: "The modular operator of the Hamiltonian H = −log ρ of a faithful state is Δ_ρ: e^{−H} ξ e^{H} = ρ ξ ρ⁻¹, the square of Δ_ρ^{1/2}"
+  area: OperatorAlgebras
+  file: Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean
+  decls: [Lightlike.OperatorAlgebras.modOp_neg_logPosDef, Lightlike.OperatorAlgebras.modOp_neg_logPosDef_eq_modOpSqrt]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: jaksic-ogata-pautrat-pillet-2012, location: "Section 2.12.1, p. 63"}
+  review: kernel-checked
+  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1, p. 63 (read; the location of LL-0512): the modular operator is Delta_rho xi = rho xi rho^-1. The library's modOp H is stated for a state e^{-H} (ModularFinite.lean); for H = -log rho, with log rho from the spectral decomposition (logPosDef), it is Delta_rho, and it equals the square of Delta_rho^{1/2} (modOpSqrt, LL-0512). This joins the e^{-H} form and the rho form of the modular operator. Hypothesis: rho positive definite, stated in the Lean theorems; trace one is not needed. No unproved hypothesis."
+  since: unreleased
+- id: LL-0761
+  title: "Vacuum dominance from modular invariance with a gap: Z(β) e^{-4π² v/β} = 1 + O(e^{-4π² Δ₁/β}) for complex β with Re(4π²/β) ≥ 1, in particular for real 0 < β < 4π², so the high-temperature hypothesis of the Cardy asymptotics holds; the vacuum alone is not modular invariant and violates the Cardy asymptotics"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/Tauberian/VacuumDominance.lean
+  decls: [Lightlike.Tauberian.vacuum_dominance_complex, Lightlike.Tauberian.vacuum_dominance, Lightlike.Tauberian.spectralHyp_of_gap, Lightlike.Tauberian.dirac_not_modular, Lightlike.Tauberian.dirac_not_cardy]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: mukhametzhanov-zhiboedov-2019, location: "eq. (2.5)"}
+  review: kernel-checked
+  note: "MZ (2.5): in the high-temperature limit the right side of (2.2) is dominated by the unit operator, Z(β) = e^{π² c/(3β)}(1 + O(e^{-4π² Δ₁/β})), with Δ₁ the first operator above the vacuum. Lean: σ is a measure on the shifted variable x = Δ - v (v = c/12 gives e^{4π² v/β} = e^{π² c/(3β)}), with Z(β) = ∫ e^{-βx} dσ finite for β > 0 and Z(β) = Z(4π²/β) for β > 0; the vacuum is an atom of mass 1 at -v, σ has no mass below -v and none in (-v, -v + Δ₁). For complex β, with Z(β) = ∫ e^{-βx} dσ invariant under β ↦ 4π²/β for Re β > 0 as in MZ (2.2): |Z(β) e^{-4π² v/β} - 1| ≤ C |e^{-4π² Δ₁/β}| = C e^{-Δ₁ Re(4π²/β)} whenever Re(4π²/β) ≥ 1 (vacuum_dominance_complex), so the O-term holds as β → 0 in every sector |arg β| ≤ θ < π/2 (there Re(4π²/β) ≥ 4π² cos θ/|β|); read for every complex β → 0 the statement fails when Re(4π²/β) stays bounded. For real β the same bound holds for 0 < β < 4π² (vacuum_dominance), with C = Z(1) e^{Δ₁ - v}; the estimate needs no sign of v or Δ₁. spectralHyp_of_gap turns it into the high-temperature hypothesis SpectralHyp σ v (4π² Δ₁) C (4π²) of cardy_relative (CardyRelative.lean). Control: for σ = δ_{-v}, Z(1) ≠ Z(4π²) (dirac_not_modular), and the relative Cardy bound of cardy_relative fails for every K, Δ₁ (dirac_not_cardy), since the counting function stays 1 while the Cardy weight grows. Proof: by modular invariance Z(β) = Z(β') with β' = 4π²/β ≥ 1; every state above the vacuum has x + v ≥ Δ₁, so e^{-β'(x+v)} ≤ e^{-(β'-1)Δ₁} e^{-(x+v)}. Lemmas it uses from other files: exp_mul_Z_eq (Vacuum.lean), laplaceC_eq_atom_add, norm_Ioi_le, remainderR (Remainder.lean)."
+  since: unreleased
 - id: LL-0754
   title: "The n^(−3/2) law for simply generated trees (γ = 1/2): for weights w with w₀ > 0, some w_k > 0 with k ≥ 2, τ > 0 with τΦ′(τ) = Φ(τ), σ² finite and span d, Z_n ∼ d/√(2πσ²) · Φ(τ)ⁿ τ^(1−n) n^(−3/2) for n ≡ 1 (mod d); for a critical offspring law of finite positive variance, P(|T| = n) ∼ d/√(2πσ²) · n^(−3/2)"
   area: RandomGeometry
@@ -9939,30 +9965,4 @@
       - {ref: sleight-2017, location: "Section 1.2", check: "light cone"}
   review: kernel-checked
   note: "The every-dimension form of LL-0553. Sleight (2017), Section 1.2: the AdS_{d+1} boundary is the projectivised light cone of ℝ^{2,d}, on which SO(d, 2) acts conformally; the section (cos τ, sin τ, ω) fixes the representative with conformal-boundary metric -dτ² + dΩ² of S¹ × S^{d-1}. Proof as for d = 3, with the sum over the d sphere components in place of three terms: the image is never zero (Λ is injective and the point is not 0), so ρ > 0; ω' is a unit vector because Λ preserves η'; the group law follows by uniqueness of the positive scaling; conformality from the derivative of the image curve Λ (X + t T), with Lagrange's identity in the (X₀, X₁) plane. For d = 3 the form, the section and the factor are those of LL-0553 (eta2_three, nullVec_three, factor_three). The angle τ' is read through (cos τ', sin τ'), as in LL-0553."
-  since: unreleased
-- id: LL-0760
-  title: "The modular operator of the Hamiltonian H = −log ρ of a faithful state is Δ_ρ: e^{−H} ξ e^{H} = ρ ξ ρ⁻¹, the square of Δ_ρ^{1/2}"
-  area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean
-  decls: [Lightlike.OperatorAlgebras.modOp_neg_logPosDef, Lightlike.OperatorAlgebras.modOp_neg_logPosDef_eq_modOpSqrt]
-  status: proven
-  tier: established
-  source:
-    refs:
-      - {ref: jaksic-ogata-pautrat-pillet-2012, location: "Section 2.12.1, p. 63"}
-  review: kernel-checked
-  note: "Compared with Jaksic, Ogata, Pautrat, Pillet (2012), Section 2.12.1, p. 63 (read; the location of LL-0512): the modular operator is Delta_rho xi = rho xi rho^-1. The library's modOp H is stated for a state e^{-H} (ModularFinite.lean); for H = -log rho, with log rho from the spectral decomposition (logPosDef), it is Delta_rho, and it equals the square of Delta_rho^{1/2} (modOpSqrt, LL-0512). This joins the e^{-H} form and the rho form of the modular operator. Hypothesis: rho positive definite, stated in the Lean theorems; trace one is not needed. No unproved hypothesis."
-  since: unreleased
-- id: LL-0761
-  title: "Vacuum dominance from modular invariance with a gap: Z(β) e^{-4π² v/β} = 1 + O(e^{-4π² Δ₁/β}) for complex β with Re(4π²/β) ≥ 1, in particular for real 0 < β < 4π², so the high-temperature hypothesis of the Cardy asymptotics holds; the vacuum alone is not modular invariant and violates the Cardy asymptotics"
-  area: Asymptotics
-  file: Lightlike/Asymptotics/Tauberian/VacuumDominance.lean
-  decls: [Lightlike.Tauberian.vacuum_dominance_complex, Lightlike.Tauberian.vacuum_dominance, Lightlike.Tauberian.spectralHyp_of_gap, Lightlike.Tauberian.dirac_not_modular, Lightlike.Tauberian.dirac_not_cardy]
-  status: proven
-  tier: established
-  source:
-    refs:
-      - {ref: mukhametzhanov-zhiboedov-2019, location: "eq. (2.5)"}
-  review: kernel-checked
-  note: "MZ (2.5): in the high-temperature limit the right side of (2.2) is dominated by the unit operator, Z(β) = e^{π² c/(3β)}(1 + O(e^{-4π² Δ₁/β})), with Δ₁ the first operator above the vacuum. Lean: σ is a measure on the shifted variable x = Δ - v (v = c/12 gives e^{4π² v/β} = e^{π² c/(3β)}), with Z(β) = ∫ e^{-βx} dσ finite for β > 0 and Z(β) = Z(4π²/β) for β > 0; the vacuum is an atom of mass 1 at -v, σ has no mass below -v and none in (-v, -v + Δ₁). For complex β, with Z(β) = ∫ e^{-βx} dσ invariant under β ↦ 4π²/β for Re β > 0 as in MZ (2.2): |Z(β) e^{-4π² v/β} - 1| ≤ C |e^{-4π² Δ₁/β}| = C e^{-Δ₁ Re(4π²/β)} whenever Re(4π²/β) ≥ 1 (vacuum_dominance_complex), so the O-term holds as β → 0 in every sector |arg β| ≤ θ < π/2 (there Re(4π²/β) ≥ 4π² cos θ/|β|); read for every complex β → 0 the statement fails when Re(4π²/β) stays bounded. For real β the same bound holds for 0 < β < 4π² (vacuum_dominance), with C = Z(1) e^{Δ₁ - v}; the estimate needs no sign of v or Δ₁. spectralHyp_of_gap turns it into the high-temperature hypothesis SpectralHyp σ v (4π² Δ₁) C (4π²) of cardy_relative (CardyRelative.lean). Control: for σ = δ_{-v}, Z(1) ≠ Z(4π²) (dirac_not_modular), and the relative Cardy bound of cardy_relative fails for every K, Δ₁ (dirac_not_cardy), since the counting function stays 1 while the Cardy weight grows. Proof: by modular invariance Z(β) = Z(β') with β' = 4π²/β ≥ 1; every state above the vacuum has x + v ≥ Δ₁, so e^{-β'(x+v)} ≤ e^{-(β'-1)Δ₁} e^{-(x+v)}. Lemmas it uses from other files: exp_mul_Z_eq (Vacuum.lean), laplaceC_eq_atom_add, norm_Ioi_le, remainderR (Remainder.lean)."
   since: unreleased
