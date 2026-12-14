@@ -18,8 +18,10 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 
 Together they give `WignerMomentsConverge`; the assembly is a later piece. Proven so far: (1),
 `expMomentWordExpansion`, (2), `wordWeightVanishes` (independence of the single-use entry from the
-others), (3), `wordWeightBounded` (largest factor and identical distribution), and (6), `treeWordWeight`
-(the product over a tree word is the product of the squares of distinct independent entries); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
+others), (3), `wordWeightBounded` (largest factor and identical distribution), (6), `treeWordWeight`
+(the product over a tree word is the product of the squares of distinct independent entries), and
+(4), (5), `vertexBound`, `vertexBoundEq` (a new letter arrives along a new edge,
+`card_letters_le_edges`); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
 (`WignerEntries.integrable_word`, Hölder). Numerical check (Python, outside the repository): the
 count of `CardTreeWords` for `m = 1, 2, 3` and `N ≤ 5`, and the bound and equality case of
 `VertexBound` for `k ≤ 7`, by enumeration.
@@ -425,5 +427,136 @@ theorem treeWordWeight : TreeWordWeight := by
   obtain ⟨⟨⟨a, b⟩, hab⟩, hp⟩ := hinl j j.2
   rw [hp]
   exact W.integral_Z_sq hab
+
+/-! ## (4), (5) The vertex bound and its equality case -/
+
+/-- Along a path `v 0, v 1, …, v n`, the number of letters is at most the number of distinct non-loop
+edges plus one: a new letter arrives along a new edge. -/
+lemma card_letters_le_edges (v : ℕ → ℕ) (n : ℕ) :
+    #((Finset.range (n + 1)).image v) ≤
+      #(((Finset.range n).image fun i => s(v i, v (i + 1))).filter fun e => ¬ e.IsDiag) + 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.range_add_one (n := n + 1), Finset.image_insert]
+    by_cases hv : v (n + 1) ∈ (Finset.range (n + 1)).image v
+    · rw [Finset.insert_eq_of_mem hv]
+      refine ih.trans (Nat.add_le_add_right (Finset.card_le_card fun e he => ?_) 1)
+      simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_range] at he ⊢
+      obtain ⟨⟨i, hi, rfl⟩, hd⟩ := he
+      exact ⟨⟨i, by omega, rfl⟩, hd⟩
+    · rw [Finset.card_insert_of_notMem hv]
+      have hvn : v n ∈ (Finset.range (n + 1)).image v :=
+        Finset.mem_image.2 ⟨n, Finset.mem_range.2 (by omega), rfl⟩
+      have hne : v n ≠ v (n + 1) := fun h => hv (h ▸ hvn)
+      have hE : ((Finset.range (n + 1)).image fun i => s(v i, v (i + 1))).filter
+            (fun e => ¬ e.IsDiag) =
+          insert s(v n, v (n + 1))
+            (((Finset.range n).image fun i => s(v i, v (i + 1))).filter fun e => ¬ e.IsDiag) := by
+        have hnd : ¬ (s(v n, v (n + 1))).IsDiag := by simpa [Sym2.mk_isDiag_iff] using hne
+        rw [Finset.range_add_one, Finset.image_insert, Finset.filter_insert]
+        simp only [hnd, not_false_eq_true, ↓reduceIte]
+      have hnot : s(v n, v (n + 1)) ∉
+          ((Finset.range n).image fun i => s(v i, v (i + 1))).filter fun e => ¬ e.IsDiag := by
+        intro h
+        simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_range] at h
+        obtain ⟨⟨i, hi, he⟩, -⟩ := h
+        rw [Sym2.eq_iff] at he
+        apply hv
+        rcases he with ⟨-, h2⟩ | ⟨h1, -⟩
+        · exact Finset.mem_image.2 ⟨i + 1, Finset.mem_range.2 (by omega), h2⟩
+        · exact Finset.mem_image.2 ⟨i, Finset.mem_range.2 (by omega), h1⟩
+      rw [hE, Finset.card_insert_of_notMem hnot]
+      omega
+
+/-- The edge of the step `t` of a closed word. -/
+def stepEdge {k : ℕ} (w : Fin k → ℕ) (t : Fin k) : Sym2 ℕ := s(w t, w (finRotate k t))
+
+/-- The letters of a closed word are at most its distinct non-loop edges plus one. -/
+lemma numLetters_le_edges {k : ℕ} (hk : 0 < k) (w : Fin k → ℕ) :
+    numLetters w ≤ #((Finset.univ.image (stepEdge w)).filter fun e => ¬ e.IsDiag) + 1 := by
+  set v : ℕ → ℕ := fun i => w ⟨i % k, Nat.mod_lt _ hk⟩ with hvdef
+  have hL : Finset.univ.image w = (Finset.range k).image v := by
+    ext a
+    simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_range, hvdef]
+    constructor
+    · rintro ⟨t, rfl⟩
+      exact ⟨t, t.2, by simp [Nat.mod_eq_of_lt t.2]⟩
+    · rintro ⟨i, -, rfl⟩
+      exact ⟨_, rfl⟩
+  have hsub : (((Finset.range (k - 1)).image fun i => s(v i, v (i + 1))).filter
+      fun e => ¬ e.IsDiag) ⊆ (Finset.univ.image (stepEdge w)).filter fun e => ¬ e.IsDiag := by
+    intro e he
+    simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_range, Finset.mem_univ,
+      true_and] at he ⊢
+    obtain ⟨⟨i, hi, rfl⟩, hd⟩ := he
+    refine ⟨⟨⟨i, by omega⟩, ?_⟩, hd⟩
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    have hr : finRotate (k' + 1) ⟨i, by omega⟩ = ⟨i + 1, by omega⟩ := finRotate_of_lt (by omega)
+    simp only [stepEdge, hr, hvdef, Nat.mod_eq_of_lt (show i < k' + 1 by omega),
+      Nat.mod_eq_of_lt (show i + 1 < k' + 1 by omega)]
+  have h1 := card_letters_le_edges v (k - 1)
+  rw [show k - 1 + 1 = k by omega] at h1
+  unfold numLetters
+  rw [hL]
+  exact h1.trans (Nat.add_le_add_right (Finset.card_le_card hsub) 1)
+
+/-- The step counts of the distinct edges add up to the length, and each is at least `2`. -/
+lemma two_mul_card_edges_le {k : ℕ} (w : Fin k → ℕ) (hw : ∀ e, edgeCount w e ≠ 1) :
+    (∀ e ∈ Finset.univ.image (stepEdge w), 2 ≤ edgeCount w e) ∧
+      ∑ e ∈ Finset.univ.image (stepEdge w), edgeCount w e = k := by
+  refine ⟨fun e he => ?_, ?_⟩
+  · obtain ⟨t, -, rfl⟩ := Finset.mem_image.1 he
+    have hpos : 0 < edgeCount w (stepEdge w t) :=
+      Finset.card_pos.2 ⟨t, by simp [stepEdge]⟩
+    have := hw (stepEdge w t)
+    omega
+  · have := Finset.card_eq_sum_card_image (stepEdge w) Finset.univ
+    simp only [Finset.card_univ, Fintype.card_fin] at this
+    exact this.symm
+
+/-- **(4) The vertex bound.** -/
+theorem vertexBound : VertexBound := by
+  intro k w hw
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp [numLetters]
+  obtain ⟨h2, hsum⟩ := two_mul_card_edges_le w hw
+  have hle : 2 * #(Finset.univ.image (stepEdge w)) ≤ k := by
+    have h3 := Finset.sum_le_sum h2
+    rw [Finset.sum_const, smul_eq_mul] at h3
+    omega
+  have := numLetters_le_edges hk w
+  have := Finset.card_filter_le (Finset.univ.image (stepEdge w)) fun e => ¬ e.IsDiag
+  omega
+
+/-- **(5) The equality case of the vertex bound.** -/
+theorem vertexBoundEq : VertexBoundEq := by
+  intro m w hm hw hL
+  have hk : 0 < 2 * m := by omega
+  obtain ⟨h2, hsum⟩ := two_mul_card_edges_le w hw
+  have hlet := numLetters_le_edges hk w
+  set D := Finset.univ.image (stepEdge w) with hD
+  have hle : 2 * #D ≤ 2 * m := by
+    have h3 := Finset.sum_le_sum h2
+    rw [Finset.sum_const, smul_eq_mul] at h3
+    omega
+  have hfilt : D.filter (fun e => ¬ e.IsDiag) = D :=
+    Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (by omega)
+  have hcard : #D = m := by
+    have := Finset.card_filter_le D fun e => ¬ e.IsDiag
+    omega
+  refine ⟨fun t => ?_, fun e => ?_, hL⟩
+  · have ht : stepEdge w t ∈ D.filter (fun e => ¬ e.IsDiag) := by
+      rw [hfilt]; exact Finset.mem_image_of_mem _ (Finset.mem_univ t)
+    have := (Finset.mem_filter.1 ht).2
+    simpa [stepEdge, Sym2.mk_isDiag_iff] using this
+  · by_cases he : e ∈ D
+    · right
+      have heq : ∑ e ∈ D, edgeCount w e = ∑ _e ∈ D, 2 := by
+        rw [hsum, Finset.sum_const, hcard, smul_eq_mul, mul_comm]
+      exact ((Finset.sum_eq_sum_iff_of_le h2).1 heq.symm e he).symm
+    · left
+      refine Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun t _ ht => he ?_)
+      exact ht ▸ Finset.mem_image_of_mem _ (Finset.mem_univ t)
 
 end Lightlike.RandomGeometry.Wigner
