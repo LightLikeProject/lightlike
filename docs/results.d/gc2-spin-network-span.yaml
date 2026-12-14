@@ -1,0 +1,26 @@
+- id: LL-XXXX-i
+  title: "The gauge average is the orthogonal projection onto the gauge-invariant functions: for a finite directed graph with edge set E and vertex set V, P f = ∫_{SU(2)^V} gauge(g) f dg (product Haar measure) is the orthogonal projection of L²(SU(2)^E) onto the gauge-invariant subspace"
+  area: Canonical
+  file: Lightlike/Canonical/SpinNetworkBasis/Span.lean
+  decls: [Lightlike.Canonical.SpinNetworkBasis.gaugeAvg, Lightlike.Canonical.SpinNetworkBasis.gaugeAvg_eq_starProjection]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Comparison pending: no source was read at a cited location for this entry. For finite types V and E, maps src, tgt : E → V (loops, multiple edges and isolated vertices allowed) and the gauge action of g : V → SU(2) on L²(SU(2)^E), gaugeAvg is the Bochner integral of gauge(g) f against the product Haar measure on SU(2)^V, and gaugeAvg_eq_starProjection says it equals the orthogonal projection (starProjection) onto gaugeInv, for every f. No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis."
+  since: unreleased
+
+- id: LL-XXXX-j
+  title: "Spin networks span the gauge-invariant functions: for every finite directed graph, the closed linear span of the SU(2) spin-network functions (a spin on each edge, an invariant tensor at each vertex) is the subspace of gauge-invariant functions in L²(SU(2)^E)"
+  area: Canonical
+  file: Lightlike/Canonical/SpinNetworkBasis/Span.lean
+  decls: [Lightlike.Canonical.SpinNetworkBasis.spinNetwork, Lightlike.Canonical.SpinNetworkBasis.spinNetwork_mem_gaugeInv, Lightlike.Canonical.SpinNetworkBasis.gaugeInv_eq_closure_spinNetwork]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: baez-1996, location: "Lemma 3", check: "spin network"}
+      - {ref: ashtekar-lewandowski-2004, location: "Section IV", check: "gauge invariant"}
+  review: kernel-checked
+  note: "spinNetwork n ι is the contraction of the edge matrix coefficients D^{n_e/2}(h_e) with vertex tensors ι_v (spins doubled, n_e = 2j_e); spinNetwork_mem_gaugeInv: it is gauge invariant when every ι_v is invariant (IsVertexInt); gaugeInv_eq_closure_spinNetwork: the topological closure of the span of these functions is gaugeInv. Compared with J. Baez, Spin networks in gauge theory (gr-qc/9411007), Lemma 3, p. 5: L²(A/G) is spanned by the spin network states Ψ_{ρ,ι} = ⊗_v ι_v, with ρ a labelling of the edges by irreducible representations and ι_v ∈ Inv(v, ρ); for a graph, L²(A/G) is the gauge-invariant subspace of L²(G^E). Also A. Ashtekar and J. Lewandowski, Background independent quantum gravity: a status report (gr-qc/0404018), Section IV.B.3, eqs. (4.22), (4.23) and the SU(2) case (4.24)-(4.27): the gauge-invariant subspace of H_α is the part with the trivial representation at every vertex. Differences: Baez states the lemma for any compact connected gauge group, the Lean statement is the case G = SU(2) (the case Ashtekar and Lewandowski work out); only the spanning clause is formalized, not the orthonormal basis obtained from orthonormal bases of the Inv(v, ρ); intertwiners are invariant coefficient tensors on the magnetic indices rather than invariant vectors of abstract tensor products. No unproved hypothesis."
+  since: unreleased
