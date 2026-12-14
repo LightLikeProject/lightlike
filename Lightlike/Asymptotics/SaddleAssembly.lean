@@ -55,26 +55,49 @@ lemma lengths_eq_add_half (j : Fin 6 → ℕ) (lam : ℕ) :
 /-! ## Racah's kernel in the rescaled variable -/
 
 /-- The part of the real axis, in the rescaled variable `w = (z + 3/2)/λ`, on which the kernel
+bound of `exists_norm_racahKernel_le_of_sums` holds, for face sums `A` and quadrilateral sums
+`B`: `0 ≤ q ≤ Aᵢ` for some `i`, or `q ≥ Bₖ + 2/λ` for some `k`. -/
+def kernelRegionAB (A : Fin 4 → ℕ) (B : Fin 3 → ℕ) (lam : ℕ) (q : ℝ) : Prop :=
+  (0 ≤ q ∧ ∃ i, q ≤ (A i : ℝ)) ∨ ∃ k, (B k : ℝ) + 2 / lam ≤ q
+
+/-- The part of the real axis, in the rescaled variable `w = (z + 3/2)/λ`, on which the kernel
 bound of `exists_norm_racahKernel_le` holds: `0 ≤ q ≤ (face sum of j)` or
 `q ≥ (quadrilateral sum of j) + 2/λ`. -/
 def kernelRegion (j : Fin 6 → ℕ) (lam : ℕ) (q : ℝ) : Prop :=
-  (0 ≤ q ∧ ∃ i, q ≤ (faceN j i : ℝ)) ∨ ∃ k, (quadN j k : ℝ) + 2 / lam ≤ q
+  kernelRegionAB (faceN j) (quadN j) lam q
+
+/-- The derivative `λ K(λw − 3/2)` of `w ↦ Φ(λw − 3/2)`, where `K` is Racah's kernel of the face
+sums `λA` and quadrilateral sums `λB`. -/
+noncomputable def scaledKernelAB (A : Fin 4 → ℕ) (B : Fin 3 → ℕ) (lam : ℕ) (w : ℂ) : ℂ :=
+  ((lam : ℝ) : ℂ) * racahKernel (fun i => lam * A i) (fun k => lam * B k)
+    (((lam : ℝ) : ℂ) * w - 3 / 2)
 
 /-- The derivative `λ K(λw − 3/2)` of `w ↦ Φ(λw − 3/2)`, where `K` is Racah's kernel of the
 spins `λj`. -/
 noncomputable def scaledKernel (j : Fin 6 → ℕ) (lam : ℕ) (w : ℂ) : ℂ :=
-  ((lam : ℝ) : ℂ) * racahKernel (faceN fun e => lam * j e) (quadN fun e => lam * j e)
-    (((lam : ℝ) : ℂ) * w - 3 / 2)
+  scaledKernelAB (faceN j) (quadN j) lam w
 
-/-- **Kernel bound in the rescaled variable**: off a strip along the real axis, and on the parts
-of the real axis given by `kernelRegion`, `|λ K(λw − 3/2)| ≤ λ C e^{λ Re ψ_{m_λ}(w)}` with `C`
-independent of `λ`. -/
-theorem exists_norm_scaledKernel_le (j : Fin 6 → ℕ) {c : ℝ} (hc : 0 < c) :
+/-- The face sums of the lengths `λ l + ½` are `λ` times those of `l`, plus `3/2`. -/
+lemma faceSum_lam_add_half (l : Fin 6 → ℝ) (lam : ℝ) (i : Fin 4) :
+    faceSum (fun e => lam * l e + 1 / 2) i = lam * faceSum l i + 3 / 2 := by
+  fin_cases i <;> simp [faceSum] <;> ring
+
+/-- The quadrilateral sums of the lengths `λ l + ½` are `λ` times those of `l`, plus `2`. -/
+lemma quadSum_lam_add_half (l : Fin 6 → ℝ) (lam : ℝ) (k : Fin 3) :
+    quadSum (fun e => lam * l e + 1 / 2) k = lam * quadSum l k + 2 := by
+  fin_cases k <;> simp [quadSum] <;> ring
+
+/-- **Kernel bound in the rescaled variable**, for face sums `A` and quadrilateral sums `B` of
+real lengths `l`: off a strip along the real axis, and on the parts of the real axis given by
+`kernelRegionAB`, `|λ K(λw − 3/2)| ≤ λ C e^{λ Re ψ_{m_λ}(w)}` with `C` independent of `λ`. -/
+theorem exists_norm_scaledKernelAB_le (l : Fin 6 → ℝ) (A : Fin 4 → ℕ) (B : Fin 3 → ℕ)
+    (hA : ∀ i, faceSum l i = A i) (hB : ∀ k, quadSum l k = B k) {c : ℝ} (hc : 0 < c) :
     ∃ C : ℝ, 0 < C ∧ ∀ lam : ℕ, lam ≠ 0 → ∀ w : ℂ, 0 < w.im →
-      (c ≤ w.im ∨ kernelRegion j lam w.re) →
-      ‖scaledKernel j lam w‖ ≤ lam * C *
-        Real.exp (lam * (phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam)) w).re) := by
-  obtain ⟨C, hC, hK⟩ := exists_norm_racahKernel_le hc
+      (c ≤ w.im ∨ kernelRegionAB A B lam w.re) →
+      ‖scaledKernelAB A B lam w‖ ≤ lam * C *
+        Real.exp (lam * (phaseC (faceSum (lengthsDirR l lam))
+          (quadSum (lengthsDirR l lam)) w).re) := by
+  obtain ⟨C, hC, hK⟩ := exists_norm_racahKernel_le_of_sums hc
   refine ⟨C, hC, fun lam hlam w hw hreg => ?_⟩
   have hN : (0 : ℝ) < lam := Nat.cast_pos.2 (Nat.pos_of_ne_zero hlam)
   have hN1 : (1 : ℝ) ≤ lam := Nat.one_le_cast.2 (Nat.pos_of_ne_zero hlam)
@@ -83,29 +106,40 @@ theorem exists_norm_scaledKernel_le (j : Fin 6 → ℕ) {c : ℝ} (hc : 0 < c) :
   have hzpos : 0 < (((lam : ℝ) : ℂ) * w - 3 / 2).im := by rw [hzim]; exact mul_pos hN hw
   have hreg' : c ≤ (((lam : ℝ) : ℂ) * w - 3 / 2).im ∨
       (-3 / 2 ≤ (((lam : ℝ) : ℂ) * w - 3 / 2).re ∧
-        ∃ i, (((lam : ℝ) : ℂ) * w - 3 / 2).re ≤ (faceN (fun e => lam * j e) i : ℝ) - 1 / 2) ∨
-      ∃ k, (quadN (fun e => lam * j e) k : ℝ) + 1 / 2 ≤ (((lam : ℝ) : ℂ) * w - 3 / 2).re := by
+        ∃ i, (((lam : ℝ) : ℂ) * w - 3 / 2).re ≤ ((lam * A i : ℕ) : ℝ) - 1 / 2) ∨
+      ∃ k, ((lam * B k : ℕ) : ℝ) + 1 / 2 ≤ (((lam : ℝ) : ℂ) * w - 3 / 2).re := by
     rw [hzim, hzre]
     rcases hreg with h | ⟨h0, i, hi⟩ | ⟨k, hk⟩
     · exact Or.inl (h.trans (le_mul_of_one_le_left hw.le hN1))
     · refine Or.inr (Or.inl ⟨by nlinarith [mul_nonneg hN.le h0], i, ?_⟩)
-      rw [faceN_mul]
       push_cast
       nlinarith [mul_le_mul_of_nonneg_left hi hN.le]
     · refine Or.inr (Or.inr ⟨k, ?_⟩)
-      rw [quadN_mul]
       push_cast
       have h2 : (lam : ℝ) * (2 / lam) = 2 := by field_simp
       nlinarith [mul_le_mul_of_nonneg_left hk hN.le]
-  have hb : ‖racahKernel (faceN fun e => lam * j e) (quadN fun e => lam * j e)
-      (((lam : ℝ) : ℂ) * w - 3 / 2)‖ ≤ C * Real.exp (phaseC (faceSum (PR.lengths j lam))
-        (quadSum (PR.lengths j lam)) (((lam : ℝ) : ℂ) * w - 3 / 2 + 3 / 2)).re := by
-    rw [lengths_eq_add_half]
-    exact hK _ _ hzpos hreg'
-  rw [lengths_eq_smul j hlam, sub_add_cancel, phaseC_faceSum_smul _ hN, re_ofReal_mul] at hb
-  unfold scaledKernel
+  have hb : ‖racahKernel (fun i => lam * A i) (fun k => lam * B k)
+      (((lam : ℝ) : ℂ) * w - 3 / 2)‖ ≤ C * Real.exp (phaseC
+        (faceSum fun e => (lam : ℝ) * l e + 1 / 2) (quadSum fun e => (lam : ℝ) * l e + 1 / 2)
+        (((lam : ℝ) : ℂ) * w - 3 / 2 + 3 / 2)).re :=
+    hK (fun i => lam * A i) (fun k => lam * B k) (fun e => (lam : ℝ) * l e + 1 / 2)
+      (fun i => by rw [faceSum_lam_add_half, hA]; push_cast; ring)
+      (fun k => by rw [quadSum_lam_add_half, hB]; push_cast; ring) _ hzpos hreg'
+  rw [lengths_eq_smulR l hlam, sub_add_cancel, phaseC_faceSum_smul _ hN, re_ofReal_mul] at hb
+  unfold scaledKernelAB
   rw [norm_mul, norm_real, Real.norm_of_nonneg hN.le, mul_assoc]
   exact mul_le_mul_of_nonneg_left hb hN.le
+
+/-- **Kernel bound in the rescaled variable**: off a strip along the real axis, and on the parts
+of the real axis given by `kernelRegion`, `|λ K(λw − 3/2)| ≤ λ C e^{λ Re ψ_{m_λ}(w)}` with `C`
+independent of `λ`. -/
+theorem exists_norm_scaledKernel_le (j : Fin 6 → ℕ) {c : ℝ} (hc : 0 < c) :
+    ∃ C : ℝ, 0 < C ∧ ∀ lam : ℕ, lam ≠ 0 → ∀ w : ℂ, 0 < w.im →
+      (c ≤ w.im ∨ kernelRegion j lam w.re) →
+      ‖scaledKernel j lam w‖ ≤ lam * C *
+        Real.exp (lam * (phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam)) w).re) :=
+  exists_norm_scaledKernelAB_le (fun e => (j e : ℝ)) (faceN j) (quadN j) (faceSum_natCast j)
+    (quadSum_natCast j) hc
 
 /-! ## Scaling of the prefactor and of the action -/
 
@@ -479,32 +513,35 @@ theorem IsEuclid.outer_side {l : Fin 6 → ℝ} (h : IsEuclid l) {ψ : ℕ → �
 /-! ## The asymptotic formula -/
 
 set_option maxHeartbeats 1600000 in
-/-- **Ponzano–Regge asymptotics of Racah's sum.** For spins `j` whose lengths form a Euclidean
-tetrahedron, `√√V²(ℓ) e^{−Re ψ(s)} {λj} − cos(S_R(ℓ) + π/4)/(√(12π)(2π)²) → 0` with
-`ℓ = λj + ½`. Racah's sum is `−Im(F(p_R) − F(p_L))/π` for a primitive `F` of the rescaled
-kernel; the path from `p_L` to `p_R` runs along the two descent rays of the saddle, whose
-contributions are given by `ray_estimate`, and two outer pieces, which `IsEuclid.outer_side`
-shows to be exponentially smaller. -/
-theorem racahSumAsymptotics : RacahSumAsymptotics := by
-  intro j hj
-  obtain ⟨l, hl⟩ : ∃ l : Fin 6 → ℝ, l = fun e => (j e : ℝ) := ⟨_, rfl⟩
-  have h : IsEuclid l := by rw [hl]; exact hj
-  have hlim : Tendsto (lengthsDir j) atTop (𝓝 l) := by rw [hl]; exact tendsto_lengthsDir j
-  have hsad : Tendsto (fun lam : ℕ => saddle (lengthsDir j lam)) atTop (𝓝 (saddle l)) := by
-    rw [hl]; exact tendsto_saddle_lengthsDir hj
-  have hphs : Tendsto (fun lam : ℕ => phaseC (faceSum (lengthsDir j lam))
-      (quadSum (lengthsDir j lam)) (saddle (lengthsDir j lam))) atTop
-      (𝓝 (phaseC (faceSum l) (quadSum l) (saddle l))) := by
-    rw [hl]; exact tendsto_phaseC_saddle_lengthsDir hj
-  have hdir : Tendsto (fun lam : ℕ => saddleDir (lengthsDir j lam)) atTop
-      (𝓝 (saddleDir l)) := by
-    rw [hl]; exact tendsto_saddleDir_lengthsDir hj
+/-- **Ponzano–Regge asymptotics of Racah's sum, for real lengths and natural face sums.** Let
+`l` be the edge lengths of a Euclidean tetrahedron whose face sums are the naturals `A` and
+whose quadrilateral sums are the naturals `B`. With `ℓ = λ l + ½`,
+`√√V²(ℓ) e^{−D(ℓ)} Σ_{λA, λB} − cos(S_R(ℓ) + π/4)/(√(12π)(2π)²) → 0`, where `Σ_{a, b}` is the
+alternating sum `racahSumAB` of Racah's formula. Racah's sum is `−Im(F(p_R) − F(p_L))/π` for a
+primitive `F` of the rescaled kernel; the path from `p_L` to `p_R` runs along the two descent
+rays of the saddle, whose contributions are given by `ray_estimate`, and two outer pieces,
+which `IsEuclid.outer_side` shows to be exponentially smaller. -/
+theorem racahSumAB_asymptotics (l : Fin 6 → ℝ) (A : Fin 4 → ℕ) (B : Fin 3 → ℕ)
+    (hfN : ∀ i, faceSum l i = A i) (hqN : ∀ k, quadSum l k = B k) (h : IsEuclid l) :
+    Tendsto (fun lam : ℕ =>
+      √(√(vol2l (fun e => (lam : ℝ) * l e + 1 / 2))) *
+          Real.exp (-prefactorRate (fun e => (lam : ℝ) * l e + 1 / 2)) *
+          racahSumAB (fun i => lam * A i) (fun k => lam * B k) -
+        Real.cos (PR.reggeAction (fun e => (lam : ℝ) * l e + 1 / 2) + π / 4) /
+          (√(12 * π) * (2 * π) ^ 2)) atTop (𝓝 0) := by
+  have hlim : Tendsto (lengthsDirR l) atTop (𝓝 l) := tendsto_lengthsDirR l
+  have hsad : Tendsto (fun lam : ℕ => saddle (lengthsDirR l lam)) atTop (𝓝 (saddle l)) :=
+    tendsto_saddle_lengthsDirR h
+  have hphs : Tendsto (fun lam : ℕ => phaseC (faceSum (lengthsDirR l lam))
+      (quadSum (lengthsDirR l lam)) (saddle (lengthsDirR l lam))) atTop
+      (𝓝 (phaseC (faceSum l) (quadSum l) (saddle l))) :=
+    tendsto_phaseC_saddle_lengthsDirR h
+  have hdir : Tendsto (fun lam : ℕ => saddleDir (lengthsDirR l lam)) atTop
+      (𝓝 (saddleDir l)) := tendsto_saddleDir_lengthsDirR h
   have hU : ∀ K : Set ℂ, IsCompact K → K ⊆ {z : ℂ | 0 ≤ z.im} → ∀ δ : ℝ, 0 < δ →
-      ∀ᶠ lam : ℕ in atTop, ∀ z ∈ K, ‖phaseC (faceSum (lengthsDir j lam))
-        (quadSum (lengthsDir j lam)) z - phaseC (faceSum l) (quadSum l) z‖ < δ :=
-    fun K hK hKH δ hδ => by rw [hl]; exact eventually_norm_phaseC_lengthsDir_sub_lt j hK hKH hδ
-  have hfN : ∀ i, faceSum l i = faceN j i := fun i => by rw [hl]; exact faceSum_natCast j i
-  have hqN : ∀ k, quadSum l k = quadN j k := fun k => by rw [hl]; exact quadSum_natCast j k
+      ∀ᶠ lam : ℕ in atTop, ∀ z ∈ K, ‖phaseC (faceSum (lengthsDirR l lam))
+        (quadSum (lengthsDirR l lam)) z - phaseC (faceSum l) (quadSum l) z‖ < δ :=
+    fun K hK hKH δ hδ => eventually_norm_phaseC_lengthsDirR_sub_lt l hK hKH hδ
   -- the contour of the limit tetrahedron
   obtain ⟨K₀, rc, τ₁, τ₂, T₁, T₂, α₁, α₂, x₁, x₂, hrc, -, hτ₁, hτ₂, hray₀, -, -, hα₁, hx₁, hα₂,
     hx₂, -, -, ⟨k₀, hk₀⟩, hx₂pos, ⟨i₀, hi₀⟩⟩ := h.exists_contour
@@ -537,17 +574,18 @@ theorem racahSumAsymptotics : RacahSumAsymptotics := by
   have hβl : 0 < ‖saddleCoeff l‖ := norm_pos_iff.2 h.saddleCoeff_ne_zero
   have hvc : ∀ ε τ : ℝ, Continuous fun u : ℂ => valleyDir u ε τ := fun ε τ => by
     unfold valleyDir; fun_prop
-  have hD : Tendsto (fun lam : ℕ => (phaseC (faceSum (lengthsDir j lam))
-      (quadSum (lengthsDir j lam)) (saddle (lengthsDir j lam))).re) atTop
+  have hD : Tendsto (fun lam : ℕ => (phaseC (faceSum (lengthsDirR l lam))
+      (quadSum (lengthsDirR l lam)) (saddle (lengthsDirR l lam))).re) atTop
       (𝓝 (phaseC (faceSum l) (quadSum l) (saddle l)).re) := (continuous_re.tendsto _).comp hphs
   have hG : ∀ c : ℝ, 0 < c → ∃ C : ℝ, 0 < C ∧ ∀ᶠ lam : ℕ in atTop, ∀ w : ℂ, 0 < w.im →
-      (c ≤ w.im ∨ kernelRegion j lam w.re) → ‖scaledKernel j lam w‖ ≤ lam * C *
-        Real.exp (lam * (phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam)) w).re) :=
+      (c ≤ w.im ∨ kernelRegionAB A B lam w.re) → ‖scaledKernelAB A B lam w‖ ≤ lam * C *
+        Real.exp (lam * (phaseC (faceSum (lengthsDirR l lam))
+          (quadSum (lengthsDirR l lam)) w).re) :=
     fun c hc => by
-    obtain ⟨C, hC, hb⟩ := exists_norm_scaledKernel_le j hc
+    obtain ⟨C, hC, hb⟩ := exists_norm_scaledKernelAB_le l A B hfN hqN hc
     exact ⟨C, hC, (eventually_ne_atTop 0).mono fun lam hlam => hb lam hlam⟩
-  have hQ : ∀ ε τ : ℝ, Tendsto (fun lam : ℕ => saddle (lengthsDir j lam) +
-      r * valleyDir (saddleDir (lengthsDir j lam)) ε τ) atTop
+  have hQ : ∀ ε τ : ℝ, Tendsto (fun lam : ℕ => saddle (lengthsDirR l lam) +
+      r * valleyDir (saddleDir (lengthsDirR l lam)) ε τ) atTop
       (𝓝 (saddle l + r * valleyDir (saddleDir l) ε τ)) := fun ε τ =>
     hsad.add (tendsto_const_nhds.mul (((hvc ε τ).tendsto _).comp hdir))
   have hrayR : ∀ t ∈ Icc (0 : ℝ) rc, 0 < (saddle l + t * valleyDir (saddleDir l) 1 τ₁).im ∧
@@ -561,42 +599,43 @@ theorem racahSumAsymptotics : RacahSumAsymptotics := by
       (hray₀ (-1) (by norm_num) τ₂ hτ₂ t ht).2.2⟩
   rw [hqN] at hk₀
   rw [hfN] at hi₀
-  obtain ⟨ηR, hηR⟩ : ∃ ηR : ℝ, ηR = (x₁ - quadN j k₀) / 2 := ⟨_, rfl⟩
+  obtain ⟨ηR, hηR⟩ : ∃ ηR : ℝ, ηR = (x₁ - B k₀) / 2 := ⟨_, rfl⟩
   have hηR0 : 0 < ηR := by rw [hηR]; linarith
-  have hcondR : ∀ᶠ lam : ℕ in atTop, ∀ q : ℝ, |q - x₁| < ηR → kernelRegion j lam q := by
+  have hcondR : ∀ᶠ lam : ℕ in atTop, ∀ q : ℝ, |q - x₁| < ηR → kernelRegionAB A B lam q := by
     filter_upwards [(tendsto_const_div_atTop_nhds_zero_nat 2).eventually (gt_mem_nhds hηR0)]
       with lam hlam q hq
     have := (abs_lt.1 hq).1
     exact Or.inr ⟨k₀, by linarith⟩
-  obtain ⟨ηL, hηL⟩ : ∃ ηL : ℝ, ηL = min (x₂ / 2) ((faceN j i₀ - x₂) / 2) := ⟨_, rfl⟩
+  obtain ⟨ηL, hηL⟩ : ∃ ηL : ℝ, ηL = min (x₂ / 2) ((A i₀ - x₂) / 2) := ⟨_, rfl⟩
   have hηL1 : ηL ≤ x₂ / 2 := by rw [hηL]; exact min_le_left _ _
-  have hηL2 : ηL ≤ (faceN j i₀ - x₂) / 2 := by rw [hηL]; exact min_le_right _ _
+  have hηL2 : ηL ≤ (A i₀ - x₂) / 2 := by rw [hηL]; exact min_le_right _ _
   have hηL0 : 0 < ηL := by rw [hηL]; exact lt_min (by linarith) (by linarith)
-  have hcondL : ∀ᶠ lam : ℕ in atTop, ∀ q : ℝ, |q - x₂| < ηL → kernelRegion j lam q :=
+  have hcondL : ∀ᶠ lam : ℕ in atTop, ∀ q : ℝ, |q - x₂| < ηL → kernelRegionAB A B lam q :=
     Eventually.of_forall fun lam q hq => by
       have h1 := (abs_lt.1 hq).1
       have h2 := (abs_lt.1 hq).2
       exact Or.inl ⟨by linarith, i₀, by linarith⟩
   obtain ⟨pR, hpR, CR, δR, hδR, hRev⟩ := h.outer_side
-    (ψ := fun lam => phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))) hU hβl hD
-    (G := scaledKernel j) (reg := kernelRegion j) hG hr0 hrrc hrayR hα₁ hx₁ hηR0 hcondR (hQ 1 τ₁)
+    (ψ := fun lam => phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))) hU hβl hD
+    (G := scaledKernelAB A B) (reg := kernelRegionAB A B) hG hr0 hrrc hrayR hα₁ hx₁ hηR0 hcondR
+    (hQ 1 τ₁)
   obtain ⟨pL, hpL, CL, δL, hδL, hLev⟩ := h.outer_side
-    (ψ := fun lam => phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))) hU hβl hD
-    (G := scaledKernel j) (reg := kernelRegion j) hG hr0 hrrc hrayL hα₂ hx₂ hηL0 hcondL
+    (ψ := fun lam => phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))) hU hβl hD
+    (G := scaledKernelAB A B) (reg := kernelRegionAB A B) hG hr0 hrrc hrayL hα₂ hx₂ hηL0 hcondL
     (hQ (-1) τ₂)
-  have hpRq : (quadN j k₀ : ℝ) + ηR < pR := by
+  have hpRq : (B k₀ : ℝ) + ηR < pR := by
     have := (abs_lt.1 hpR).1; rw [hηR] at this ⊢; linarith
-  have hpLf : pL < faceN j i₀ := by have := (abs_lt.1 hpL).2; linarith
+  have hpLf : pL < A i₀ := by have := (abs_lt.1 hpL).2; linarith
   -- eventual facts along the sequence `λ`
-  have hsc : ∀ᶠ lam : ℕ in atTop, ‖saddle (lengthsDir j lam) - saddle l‖ <
+  have hsc : ∀ᶠ lam : ℕ in atTop, ‖saddle (lengthsDirR l lam) - saddle l‖ <
       min 1 ((saddle l).im / 3) :=
     (Metric.tendsto_nhds.1 hsad _ (lt_min one_pos (div_pos hs₀ (by norm_num : (0 : ℝ) < 3)))).mono
       fun lam h => by rwa [dist_eq_norm] at h
-  have hAc : ∀ᶠ lam : ℕ in atTop, ∀ i, |faceSum (lengthsDir j lam) i - faceSum l i| < 1 :=
+  have hAc : ∀ᶠ lam : ℕ in atTop, ∀ i, |faceSum (lengthsDirR l lam) i - faceSum l i| < 1 :=
     Filter.eventually_all.2 fun i =>
       (Metric.tendsto_nhds.1 (((continuous_faceSum i).tendsto l).comp hlim) 1 one_pos).mono
         fun lam h => by rw [Real.dist_eq] at h; exact h
-  have hBc : ∀ᶠ lam : ℕ in atTop, ∀ k, |quadSum (lengthsDir j lam) k - quadSum l k| < 1 :=
+  have hBc : ∀ᶠ lam : ℕ in atTop, ∀ k, |quadSum (lengthsDirR l lam) k - quadSum l k| < 1 :=
     Filter.eventually_all.2 fun k =>
       (Metric.tendsto_nhds.1 (((continuous_quadSum k).tendsto l).comp hlim) 1 one_pos).mono
         fun lam h => by rw [Real.dist_eq] at h; exact h
@@ -611,12 +650,12 @@ theorem racahSumAsymptotics : RacahSumAsymptotics := by
     (tendsto_natCast_atTop_atTop.eventually_ge_atTop (2 / ηR)).mono
       fun lam h => (div_le_iff₀ hηR0).1 h
   -- the bound and its limit
-  refine squeeze_zero_norm' (a := fun lam : ℕ => √(√(vol2l (lengthsDir j lam))) /
+  refine squeeze_zero_norm' (a := fun lam : ℕ => √(√(vol2l (lengthsDirR l lam))) /
       (π * (2 * π) ^ 2) * (2 * (Cr / √(lam : ℝ)) +
         (2 * π) ^ 2 * (CR * ((lam : ℝ) ^ 2 * √(lam : ℝ) * Real.exp (-(lam * δR)))) +
         (2 * π) ^ 2 * (CL * ((lam : ℝ) ^ 2 * √(lam : ℝ) * Real.exp (-(lam * δL)))))) ?_ ?_
   swap
-  · have hq : Tendsto (fun lam : ℕ => √(√(vol2l (lengthsDir j lam))) / (π * (2 * π) ^ 2)) atTop
+  · have hq : Tendsto (fun lam : ℕ => √(√(vol2l (lengthsDirR l lam))) / (π * (2 * π) ^ 2)) atTop
         (𝓝 (√(√(vol2l l)) / (π * (2 * π) ^ 2))) :=
       ((continuous_vol2l.sqrt.sqrt.tendsto l).comp hlim).div_const _
     have h1 : Tendsto (fun lam : ℕ => Cr / √(lam : ℝ)) atTop (𝓝 0) :=
@@ -632,21 +671,21 @@ theorem racahSumAsymptotics : RacahSumAsymptotics := by
   obtain ⟨hmE, hmβ, hmray⟩ := hm
   have hN : (0 : ℝ) < lam := Nat.cast_pos.2 (Nat.pos_of_ne_zero hl0)
   -- the primitive of the rescaled kernel
-  have hxL : (lam * pL - 3 / 2 : ℝ) < faceN (fun e => lam * j e) i₀ := by
-    rw [faceN_mul]; push_cast
+  have hxL : (lam * pL - 3 / 2 : ℝ) < ((lam * A i₀ : ℕ) : ℝ) := by
+    push_cast
     nlinarith [mul_le_mul_of_nonneg_left hpLf.le hN.le]
-  have hxR : (quadN (fun e => lam * j e) k₀ : ℝ) < lam * pR - 3 / 2 := by
-    rw [quadN_mul]; push_cast
+  have hxR : ((lam * B k₀ : ℕ) : ℝ) < lam * pR - 3 / 2 := by
+    push_cast
     have := mul_lt_mul_of_pos_left hpRq hN
     rw [mul_add] at this
     linarith
   obtain ⟨Φ, hΦd, hΦ1, hΦ2, hΦs⟩ :=
-    racahSum_eq_im_primitive (fun e => lam * j e) ⟨i₀, hxL⟩ ⟨k₀, hxR⟩
+    racahSumAB_eq_im_primitive (fun i => lam * A i) (fun k => lam * B k) ⟨i₀, hxL⟩ ⟨k₀, hxR⟩
   obtain ⟨F, hF⟩ : ∃ F : ℂ → ℂ, F = fun w => Φ (((lam : ℝ) : ℂ) * w - 3 / 2) := ⟨_, rfl⟩
-  have hFd : ∀ w : ℂ, 0 < w.im → HasDerivAt F (scaledKernel j lam w) w := fun w hw => by
-    rw [hF]; unfold scaledKernel
-    exact hasDerivAt_rescale (f := racahKernel (faceN fun e => lam * j e)
-      (quadN fun e => lam * j e)) hN hΦd hw
+  have hFd : ∀ w : ℂ, 0 < w.im → HasDerivAt F (scaledKernelAB A B lam w) w := fun w hw => by
+    rw [hF]; unfold scaledKernelAB
+    exact hasDerivAt_rescale (f := racahKernel (fun i => lam * A i)
+      (fun k => lam * B k)) hN hΦd hw
   have hcast : ∀ p : ℝ, (((lam : ℝ) * p - 3 / 2 : ℝ) : ℂ) = ((lam : ℝ) : ℂ) * (p : ℂ) - 3 / 2 :=
     fun p => by push_cast; ring
   have hFc : ∀ p : ℝ, ContinuousAt Φ (((lam : ℝ) * p - 3 / 2 : ℝ) : ℂ) →
@@ -654,61 +693,61 @@ theorem racahSumAsymptotics : RacahSumAsymptotics := by
     rw [hF]
     exact ContinuousAt.comp_of_eq (f := fun w : ℂ => ((lam : ℝ) : ℂ) * w - 3 / 2) hp
       (by fun_prop) (hcast p).symm
-  have hsum : racahSum (fun e => lam * j e) = -(F pR - F pL).im / π := by
+  have hsum : racahSumAB (fun i => lam * A i) (fun k => lam * B k) = -(F pR - F pL).im / π := by
     rw [hΦs, hcast, hcast, hF]
   -- the two rays
-  have hA : ∀ i, (lam : ℝ) * faceSum (lengthsDir j lam) i = faceN (fun e => lam * j e) i + 3 / 2 :=
+  have hA : ∀ i, (lam : ℝ) * faceSum (lengthsDirR l lam) i = ((lam * A i : ℕ) : ℝ) + 3 / 2 :=
     fun i => by
-    rw [← faceSum_smul, ← lengths_eq_smul j hl0, lengths_eq_add_half, faceSum_add_half]
-  have hB : ∀ k, (lam : ℝ) * quadSum (lengthsDir j lam) k = quadN (fun e => lam * j e) k + 2 :=
+    rw [← faceSum_smul, ← lengths_eq_smulR l hl0, faceSum_lam_add_half, hfN i, Nat.cast_mul]
+  have hB : ∀ k, (lam : ℝ) * quadSum (lengthsDirR l lam) k = ((lam * B k : ℕ) : ℝ) + 2 :=
     fun k => by
-    rw [← quadSum_smul, ← lengths_eq_smul j hl0, lengths_eq_add_half, quadSum_add_half]
+    rw [← quadSum_smul, ← lengths_eq_smulR l hl0, quadSum_lam_add_half, hqN k, Nat.cast_mul]
   have hbox : ∀ ε τ : ℝ, ε ^ 2 = 1 → |τ| ≤ 1 / 2 → ∀ t ∈ Icc (0 : ℝ) r,
-      y ≤ (saddle (lengthsDir j lam) + t * valleyDir (saddleDir (lengthsDir j lam)) ε τ).im ∧
-      ‖saddle (lengthsDir j lam) + t * valleyDir (saddleDir (lengthsDir j lam)) ε τ‖ ≤ R ∧
-      (∀ i, ‖saddle (lengthsDir j lam) + t * valleyDir (saddleDir (lengthsDir j lam)) ε τ -
-        faceSum (lengthsDir j lam) i‖ ≤ R) ∧
-      ∀ k, ‖saddle (lengthsDir j lam) + t * valleyDir (saddleDir (lengthsDir j lam)) ε τ -
-        quadSum (lengthsDir j lam) k‖ ≤ R := fun ε τ hε hτ t ht => by
-    have hv := norm_valleyDir_le (norm_saddleDir (lengthsDir j lam)) hε hτ
-    have htv : ‖(t : ℂ) * valleyDir (saddleDir (lengthsDir j lam)) ε τ‖ ≤ 3 / 2 * r := by
+      y ≤ (saddle (lengthsDirR l lam) + t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ).im ∧
+      ‖saddle (lengthsDirR l lam) + t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ‖ ≤ R ∧
+      (∀ i, ‖saddle (lengthsDirR l lam) + t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ -
+        faceSum (lengthsDirR l lam) i‖ ≤ R) ∧
+      ∀ k, ‖saddle (lengthsDirR l lam) + t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ -
+        quadSum (lengthsDirR l lam) k‖ ≤ R := fun ε τ hε hτ t ht => by
+    have hv := norm_valleyDir_le (norm_saddleDir (lengthsDirR l lam)) hε hτ
+    have htv : ‖(t : ℂ) * valleyDir (saddleDir (lengthsDirR l lam)) ε τ‖ ≤ 3 / 2 * r := by
       rw [norm_mul, norm_real, Real.norm_of_nonneg ht.1]
       linarith [mul_le_mul ht.2 hv (norm_nonneg _) hr0.le]
-    have hs1 : ‖saddle (lengthsDir j lam) - saddle l‖ < 1 := hscl.trans_le (min_le_left _ _)
-    have hs2 : ‖saddle (lengthsDir j lam) - saddle l‖ < (saddle l).im / 3 :=
+    have hs1 : ‖saddle (lengthsDirR l lam) - saddle l‖ < 1 := hscl.trans_le (min_le_left _ _)
+    have hs2 : ‖saddle (lengthsDirR l lam) - saddle l‖ < (saddle l).im / 3 :=
       hscl.trans_le (min_le_right _ _)
-    have hz : ‖saddle (lengthsDir j lam) + t * valleyDir (saddleDir (lengthsDir j lam)) ε τ‖ ≤
+    have hz : ‖saddle (lengthsDirR l lam) + t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ‖ ≤
         ‖saddle l‖ + 1 + 3 / 2 * r := by
-      have := norm_sub_norm_le (saddle (lengthsDir j lam)) (saddle l)
-      have := norm_add_le (saddle (lengthsDir j lam))
-        ((t : ℂ) * valleyDir (saddleDir (lengthsDir j lam)) ε τ)
+      have := norm_sub_norm_le (saddle (lengthsDirR l lam)) (saddle l)
+      have := norm_add_le (saddle (lengthsDirR l lam))
+        ((t : ℂ) * valleyDir (saddleDir (lengthsDirR l lam)) ε τ)
       linarith
-    have hi1 := (abs_im_le_norm (saddle (lengthsDir j lam) - saddle l)).trans hs2.le
-    have hi2 := (abs_im_le_norm ((t : ℂ) * valleyDir (saddleDir (lengthsDir j lam)) ε τ)).trans htv
+    have hi1 := (abs_im_le_norm (saddle (lengthsDirR l lam) - saddle l)).trans hs2.le
+    have hi2 := (abs_im_le_norm ((t : ℂ) * valleyDir (saddleDir (lengthsDirR l lam)) ε τ)).trans htv
     rw [sub_im] at hi1
-    have hi1' := neg_abs_le ((saddle (lengthsDir j lam)).im - (saddle l).im)
-    have hi2' := neg_abs_le (((t : ℂ) * valleyDir (saddleDir (lengthsDir j lam)) ε τ).im)
+    have hi1' := neg_abs_le ((saddle (lengthsDirR l lam)).im - (saddle l).im)
+    have hi2' := neg_abs_le (((t : ℂ) * valleyDir (saddleDir (lengthsDirR l lam)) ε τ).im)
     refine ⟨?_, hz.trans (by linarith), fun i => ?_, fun k => ?_⟩
     · rw [add_im, hy]; linarith
-    · have h1 := norm_sub_le (saddle (lengthsDir j lam) +
-        t * valleyDir (saddleDir (lengthsDir j lam)) ε τ) ((faceSum (lengthsDir j lam) i : ℝ) : ℂ)
+    · have h1 := norm_sub_le (saddle (lengthsDirR l lam) +
+        t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ) ((faceSum (lengthsDirR l lam) i : ℝ) : ℂ)
       rw [norm_real, Real.norm_eq_abs] at h1
-      have h2 := abs_sub_abs_le_abs_sub (faceSum (lengthsDir j lam) i) (faceSum l i)
+      have h2 := abs_sub_abs_le_abs_sub (faceSum (lengthsDirR l lam) i) (faceSum l i)
       linarith [hAcl i, hΛA i]
-    · have h1 := norm_sub_le (saddle (lengthsDir j lam) +
-        t * valleyDir (saddleDir (lengthsDir j lam)) ε τ) ((quadSum (lengthsDir j lam) k : ℝ) : ℂ)
+    · have h1 := norm_sub_le (saddle (lengthsDirR l lam) +
+        t * valleyDir (saddleDir (lengthsDirR l lam)) ε τ) ((quadSum (lengthsDirR l lam) k : ℝ) : ℂ)
       rw [norm_real, Real.norm_eq_abs] at h1
-      have h2 := abs_sub_abs_le_abs_sub (quadSum (lengthsDir j lam) k) (quadSum l k)
+      have h2 := abs_sub_abs_le_abs_sub (quadSum (lengthsDirR l lam) k) (quadSum l k)
       linarith [hBcl k, hΛB k]
-  have hr1 := hCr (faceN fun e => lam * j e) (quadN fun e => lam * j e)
-    (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam)) (saddle (lengthsDir j lam))
-    (saddleCoeff (lengthsDir j lam)) (saddleDir (lengthsDir j lam)) 1 τ₁ lam F
+  have hr1 := hCr (fun i => lam * A i) (fun k => lam * B k)
+    (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam)) (saddle (lengthsDirR l lam))
+    (saddleCoeff (lengthsDirR l lam)) (saddleDir (lengthsDirR l lam)) 1 τ₁ lam F
     (norm_saddleDir _) hmE.mul_saddleDir_sq hmβ (by norm_num) hτ₁
     (fun t ht => hmray 1 (by norm_num) τ₁ hτ₁ t ⟨ht.1, ht.2.trans hrru⟩)
     (hbox 1 τ₁ (by norm_num) hτ₁) hA hB (sum_faceSum_eq_sum_quadSum _) hl1l hlRl hlYl hFd
-  have hr2 := hCr (faceN fun e => lam * j e) (quadN fun e => lam * j e)
-    (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam)) (saddle (lengthsDir j lam))
-    (saddleCoeff (lengthsDir j lam)) (saddleDir (lengthsDir j lam)) (-1) τ₂ lam F
+  have hr2 := hCr (fun i => lam * A i) (fun k => lam * B k)
+    (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam)) (saddle (lengthsDirR l lam))
+    (saddleCoeff (lengthsDirR l lam)) (saddleDir (lengthsDirR l lam)) (-1) τ₂ lam F
     (norm_saddleDir _) hmE.mul_saddleDir_sq hmβ (by norm_num) hτ₂
     (fun t ht => hmray (-1) (by norm_num) τ₂ hτ₂ t ⟨ht.1, ht.2.trans hrru⟩)
     (hbox (-1) τ₂ (by norm_num) hτ₂) hA hB (sum_faceSum_eq_sum_quadSum _) hl1l hlRl hlYl hFd
@@ -719,31 +758,46 @@ theorem racahSumAsymptotics : RacahSumAsymptotics := by
   have key := norm_four_le hr1 hr2 h3 h4
   -- the norm of the normalising factor
   have hEn : ‖(((2 * π) ^ 2 * (lam : ℝ) * √(lam : ℝ) : ℝ) : ℂ) * cexp (-(((lam : ℝ) : ℂ) *
-      phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))
-        (saddle (lengthsDir j lam))))‖ = (2 * π) ^ 2 * lam * √(lam : ℝ) * Real.exp (-(lam *
-      (phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))
-        (saddle (lengthsDir j lam))).re)) := by
+      phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+        (saddle (lengthsDirR l lam))))‖ = (2 * π) ^ 2 * lam * √(lam : ℝ) * Real.exp (-(lam *
+      (phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+        (saddle (lengthsDirR l lam))).re)) := by
     rw [norm_mul, norm_real, Real.norm_of_nonneg (by positivity), norm_exp, neg_re, re_ofReal_mul]
-  have hEo : ∀ C δ : ℝ, ‖(((2 * π) ^ 2 * (lam : ℝ) * √(lam : ℝ) : ℝ) : ℂ) * cexp (-(((lam : ℝ) : ℂ) *
-      phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))
-        (saddle (lengthsDir j lam))))‖ * (C * lam * Real.exp (lam *
-      ((phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))
-        (saddle (lengthsDir j lam))).re - δ))) =
+  have hEo : ∀ C δ : ℝ, ‖(((2 * π) ^ 2 * (lam : ℝ) * √(lam : ℝ) : ℝ) : ℂ) *
+      cexp (-(((lam : ℝ) : ℂ) *
+      phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+        (saddle (lengthsDirR l lam))))‖ * (C * lam * Real.exp (lam *
+      ((phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+        (saddle (lengthsDirR l lam))).re - δ))) =
       (2 * π) ^ 2 * (C * ((lam : ℝ) ^ 2 * √(lam : ℝ) * Real.exp (-(lam * δ)))) := fun C δ => by
     rw [hEn]
-    have hx : Real.exp (-(lam * (phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))
-        (saddle (lengthsDir j lam))).re)) * Real.exp (lam *
-        ((phaseC (faceSum (lengthsDir j lam)) (quadSum (lengthsDir j lam))
-          (saddle (lengthsDir j lam))).re - δ)) = Real.exp (-(lam * δ)) := by
+    have hx : Real.exp (-(lam * (phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+        (saddle (lengthsDirR l lam))).re)) * Real.exp (lam *
+        ((phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+          (saddle (lengthsDirR l lam))).re - δ)) = Real.exp (-(lam * δ)) := by
       rw [← Real.exp_add]; congr 1; ring
     rw [← hx]; ring
   rw [mul_add, hEo CR δR, hEo CL δL] at key
   -- the target
-  rw [Real.norm_eq_abs, lengths_eq_smul j hl0, sqrt_sqrt_vol2l_smul hN,
+  rw [Real.norm_eq_abs, lengths_eq_smulR l hl0, sqrt_sqrt_vol2l_smul hN,
     hmE.prefactorRate_smul hN, hmE.reggeAction_smul hN, hsum, ← hmE.im_lead_main]
   refine (abs_lead_sub_le (N := lam) (Real.sqrt_nonneg _) _ _ _).trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (div_nonneg (Real.sqrt_nonneg _) (by positivity))
   linarith
+
+/-- **Ponzano–Regge asymptotics of Racah's sum.** For spins `j` whose lengths form a Euclidean
+tetrahedron, `√√V²(ℓ) e^{−Re ψ(s)} {λj} − cos(S_R(ℓ) + π/4)/(√(12π)(2π)²) → 0` with
+`ℓ = λj + ½`; the case of integer lengths of `racahSumAB_asymptotics`. -/
+theorem racahSumAsymptotics : RacahSumAsymptotics := by
+  intro j hj
+  have := racahSumAB_asymptotics (fun e => (j e : ℝ)) (faceN j) (quadN j) (faceSum_natCast j)
+    (quadSum_natCast j) hj
+  refine this.congr fun lam => ?_
+  have hL : PR.lengths j lam = fun e => (lam : ℝ) * (j e : ℝ) + 1 / 2 := by
+    rw [lengths_eq_add_half]; funext e; push_cast; ring
+  have hF : faceN (fun e => lam * j e) = fun i => lam * faceN j i := funext (faceN_mul j lam)
+  have hQ : quadN (fun e => lam * j e) = fun k => lam * quadN j k := funext (quadN_mul j lam)
+  rw [hL, racahSum_eq_racahSumAB, hF, hQ]
 
 /-- **The Ponzano–Regge formula** for the 6j symbol, without hypotheses: for integer spins `j`
 with triangular faces and `V²(j) > 0`, `√(12π √V²(ℓ)) {λj} − cos(S_R(ℓ) + π/4) → 0` as
