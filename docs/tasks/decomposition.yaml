@@ -788,13 +788,13 @@ tasks:
   - id: T-GC4-P2
     milestone: GC4
     kind: proof
-    title: "A level set of a regular value of a smooth map is a closed embedded submanifold whose tangent space is the kernel of the differential"
+    title: "A level set of a regular value of a smooth map between manifolds is a closed embedded submanifold whose tangent space is the kernel of the differential"
     file: Tasks/GC4/T_GC4_P2.lean
     decl: Lightlike.Gauge.Reduction.levelSet_isSubmanifold
     size: L
     difficulty: advanced
     routes:
-      - "In a chart, the implicit function theorem (Mathlib's `HasStrictFDerivAt.implicitFunction` / `ImplicitFunctionData`) straightens f near each point of the level set; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."
+      - "Near a point of the level set, compose f with the chart of N at c: on the open preimage of the chart's source the level set is the level set of a map into the model space EN. The submersion normal form (`Lightlike.Geometry.Submanifold.exists_submersionChart`, from the C^∞ inverse function theorem) straightens that map near each point; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."
   - id: T-GC4-P3
     milestone: GC4
     kind: proof

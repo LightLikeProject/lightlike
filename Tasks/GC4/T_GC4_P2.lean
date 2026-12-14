@@ -10,9 +10,11 @@ The statement is `Lightlike.Gauge.Reduction.levelSet_isSubmanifold`, at the end 
 Replace its `sorry` by a proof and change nothing else in the file: the proof-task check rejects any
 other change (CONTRIBUTING.md).
 
-Hint. In a chart, the implicit function theorem (Mathlib's `HasStrictFDerivAt.implicitFunction` /
-`ImplicitFunctionData`) straightens f near each point of the level set; the straightening charts
-form an atlas of f⁻¹{c} modelled on ker df_x.
+Hint. Near a point of the level set, compose f with the chart of N at c: on the open preimage of the
+chart's source the level set is the level set of a map into the model space EN. The submersion normal
+form (`Lightlike.Geometry.Submanifold.exists_submersionChart`, from the C^∞ inverse function theorem)
+straightens that map near each point; the straightening charts form an atlas of f⁻¹{c} modelled on
+ker df_x.
 
 ## What the statement uses
 
@@ -49,20 +51,22 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {G : Type} [Group G] [TopologicalSpace G] [ChartedSpace V G]
 
-/-- **GC4/p2, first half.** A level set of a regular value of a smooth map is a closed embedded submanifold of
-codimension `dim W`, with tangent space the kernel of the differential. -/
+/-- **GC4/p2, first half** (Robbin–Salamon, Theorem 1.36, with Theorem 1.40 (ii)). A level set of a regular
+value of a smooth map between manifolds is a closed embedded submanifold of codimension `dim N`, with tangent
+space the kernel of the differential. -/
 theorem levelSet_isSubmanifold [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
-    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-    (f : M → W) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, W) ∞ f) (c : W)
-    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, W) f x)) :
+    {EN : Type} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
+    {N : Type} [TopologicalSpace N] [T2Space N] [ChartedSpace EN N] [IsManifold 𝓘(ℝ, EN) ∞ N]
+    (f : M → N) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f) (c : N)
+    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) :
     IsClosed (f ⁻¹' {c}) ∧
     ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F) (_ : ChartedSpace F (f ⁻¹' {c})),
-      FiniteDimensional ℝ F ∧ Module.finrank ℝ F + Module.finrank ℝ W = Module.finrank ℝ E ∧
+      FiniteDimensional ℝ F ∧ Module.finrank ℝ F + Module.finrank ℝ EN = Module.finrank ℝ E ∧
       IsManifold 𝓘(ℝ, F) ∞ (f ⁻¹' {c}) ∧
       IsSmoothEmbedding 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ (Subtype.val : f ⁻¹' {c} → M) ∧
       ∀ z : f ⁻¹' {c},
         LinearMap.range (dmap (F := F) (W := E) (Subtype.val : f ⁻¹' {c} → M) z).toLinearMap =
-          LinearMap.ker (dmap (F := E) (W := W) f z).toLinearMap := by
+          LinearMap.ker (dmap (F := E) (W := EN) f z).toLinearMap := by
   sorry
 
 end
