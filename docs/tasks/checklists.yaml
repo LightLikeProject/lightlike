@@ -1973,7 +1973,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The EPRL state sum is independent of the vertex order of the 4-simplices"
-        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeIeps_relabel]
+        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeIeps_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_relabel]
         hint: "No statement found."
       - id: p3
         kind: piece
