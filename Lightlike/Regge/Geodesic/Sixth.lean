@@ -28,6 +28,9 @@ segment: the metric part by a fourth-order Taylor estimate on `[−½, 0]` (`abs
 The expansion is the coordinate form of the expansion of Synge's world function about one end
 point; see L. Brewin, *Riemann normal coordinate expansions using Cadabra*, arXiv:0903.2087
 (2009), Section 9.
+
+The order is sharp: for the metric cubicShear of the plane the error is not O(‖Δ‖⁷) near any point
+(dist_sq_expansion_midpoint6_sharp, in Lightlike/Regge/Geodesic/Tests.lean).
 -/
 
 open Set Filter Topology Metric MeasureTheory

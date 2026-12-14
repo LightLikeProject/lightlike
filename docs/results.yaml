@@ -756,7 +756,7 @@
   title: Expansion of the squared geodesic distance about the midpoint to sixth order, uniformly on compact sets, with the order sharp
   area: Regge
   file: Lightlike/Regge/Geodesic/Sixth.lean
-  decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6]
+  decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6, Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp]
   status: proven
   tier: established
   source:
@@ -1566,7 +1566,7 @@
   title: For γ < 1 the Euclidean EPRL vertex, contracted with the coherent boundary intertwiners, is the coherent EPRL integral, which is the product of two coherent 15j integrals
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/EprlCoherentVertex.lean
-  decls: [Lightlike.Asymptotics.EPRL.k5Contract4_eprlCohNode, Lightlike.Asymptotics.EPRL.eprlVertex_coherent]
+  decls: [Lightlike.Asymptotics.EPRL.k5Contract4_eprlCohNode, Lightlike.Asymptotics.EPRL.eprlVertex_coherent, Lightlike.Asymptotics.EPRL.eprlCoh_eq_mul]
   status: proven
   tier: frontier
   source:
@@ -3689,7 +3689,7 @@
   title: "The principal series of SL(2,R), |cx+d|^{iν-1} on L²(R), is a unitary representation"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPrincipal.lean
-  decls: [Lightlike.Lorentz.SL2R.principalSeries_mem_unitary]
+  decls: [Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.continuous_principalSeries_action]
   status: proven
   tier: established
   source:
