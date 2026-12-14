@@ -785,12 +785,12 @@ tasks:
     labels: ["milestone", "area: geometry", "size: M", "intermediate"]
     checklist:
       - {"id": "m1", "kind": "main", "text": "The Riemann, Ricci and scalar curvature of a coordinate metric transform as tensors under a change of chart", "decls": ["Lightlike.riemann_pullback", "Lightlike.ricci_pullback", "Lightlike.scalarCurvature_pullback"]}
-      - {"id": "p1", "kind": "piece", "text": "Lorentzian metrics on a manifold are defined, and their chart components are Lorentzian coordinate metrics", "decls": ["Lightlike.LorentzianMetric", "Lightlike.LorentzianMetric.isLorentzianCoordMetric_coordMetric"]}
+      - {"id": "p1", "kind": "piece", "text": "Lorentzian metrics on a manifold are defined, and their chart components are Lorentzian coordinate metrics", "decls": ["Lightlike.LorentzianMetric", "Lightlike.LorentzianMetric.isLorentzianCoordMetric_coordMetric"], "gap": "the chart components are shown Lorentzian for the preferred chart extChartAt x₀ at each point, not for every chart of the atlas"}
       - {"id": "p2", "kind": "piece", "text": "Minkowski space is defined as a Lorentzian metric on ℝⁿ", "decls": ["Lightlike.minkowskiMetric", "Lightlike.minkowskiForm_isLorentzian"]}
       - {"id": "p3", "kind": "piece", "text": "The coordinate Christoffel symbols, Riemann, Ricci and scalar curvature are defined, and Minkowski space is flat", "decls": ["Lightlike.christoffel", "Lightlike.riemann", "Lightlike.ricci", "Lightlike.scalarCurvature", "Lightlike.IsFlatOn", "Lightlike.minkowski_flat"]}
       - {"id": "p4", "kind": "piece", "text": "The Riemann tensor has the pair symmetry, the antisymmetry and the first Bianchi identity", "decls": ["Lightlike.IsCoordMetric.riemannLower_pair_symm", "Lightlike.riemannLower_antisymm_last", "Lightlike.IsCoordMetric.bianchi_first", "Lightlike.IsCoordMetric.bianchi_first_lower"]}
       - {"id": "p5", "kind": "piece", "text": "A chart change is defined, and the vacuum equations are chart-invariant", "decls": ["Lightlike.IsChartChange", "Lightlike.isVacuumSolution_pullback"]}
-      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
+      - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": [], "gap": "LL-0003 (every chart of the atlas) and LL-0501 (every constant coordinate metric) are partial"}
   - id: "T-GE10"
     kind: "milestone"
     title: "Vacuum Einstein equations; Minkowski and exterior Schwarzschild as solutions"
@@ -5077,7 +5077,7 @@ tasks:
     checklist:
       - {"id": "m1", "kind": "main", "text": "The 4D deficit angles vanish at every interior triangle for a flat (geometric) triangulation of a region of ℝ⁴", "decls": ["Lightlike.Regge4.IsGeometric4.deficit4_eq_zero", "Lightlike.Regge4.Tests.flatRing_deficit", "Lightlike.Regge4.Tests.cone5_deficit"], "hint": "General theorem needs finrank = 4, nondegenerate 4-simplices with disjoint interiors, a triangulated manifold and an interior triangle."}
       - {"id": "m2", "kind": "main", "text": "The 4D deficit angles are nonzero on a curved example (the boundary of the 5-simplex)", "decls": ["Lightlike.Regge4.Tests.sphere5_deficit"]}
-      - {"id": "m3", "kind": "main", "text": "A wrong angle formula is shown to fail: it gives a non-zero deficit on the flat 4D ring", "decls": ["Lightlike.Regge4.Tests.flatRing_exterior", "Lightlike.Regge4.Tests.flatRing_noSqrt"]}
+      - {"id": "m3", "kind": "main", "text": "A wrong angle formula is shown to fail: it gives a non-zero deficit on the flat 4D ring", "decls": ["Lightlike.Regge4.Tests.flatRing_exterior", "Lightlike.Regge4.Tests.flatRing_noSqrt"], "gap": "no wrong face-angle formula is tested in 4D"}
       - {"id": "p1", "kind": "piece", "text": "The dihedral angle of a 4-simplex from its edge lengths is defined and equals the Euclidean dihedral angle", "decls": ["Lightlike.Regge4.dihedral4", "Lightlike.Regge4.dihedral4_dist"]}
       - {"id": "p2", "kind": "piece", "text": "The 4D deficit angle and the 4D Regge action are defined, and the Regge action is stationary exactly under the Regge equations", "decls": ["Lightlike.Regge4.deficit4", "Lightlike.Regge4.reggeAction4", "Lightlike.Regge4.IsGeometric4.reggeAction4_eq", "Lightlike.Regge4.reggeAction4_stationary_iff", "Lightlike.Regge4.Tests.sphere5_reggeAction"]}
       - {"id": "c1", "kind": "catalogue", "text": "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map", "decls": []}
