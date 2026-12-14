@@ -1349,6 +1349,7 @@ import Lightlike.RandomGeometry.PlanarMaps.Bipartite
 import Lightlike.RandomGeometry.PlanarMaps.TutteMap
 import Lightlike.RandomGeometry.PlanarMaps.ChordForests
 import Lightlike.RandomGeometry.PlanarMaps.ChordTrees
+import Lightlike.RandomGeometry.PlanarMaps.CvsClosure
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal

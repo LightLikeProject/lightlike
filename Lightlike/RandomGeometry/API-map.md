@@ -44,6 +44,9 @@ Toward it, the contour of a labelled plane forest is encoded as a non-crossing c
 labelled forests with e edges correspond to valid labelled chord diagrams on 2e points [10]; a chord diagram
 read as a one-face map is planar exactly when its chords do not cross, so the contour map of a plane tree is a
 planar map with one face [11].
+The closure of a labelled tree, read from a corner of least label, joins every corner to the next corner with
+label one less (or to an extra vertex); each tree edge lies in one face of four arcs, given by the label steps
+at its two ends, and the closure is a planar quadrangulation [12].
 
 ## Lean References
 
@@ -75,6 +78,10 @@ planar map with one face [11].
 11. Lightlike/RandomGeometry/PlanarMaps/ChordTrees.lean - `RandomGeometry.PlanarMap.isPlanar_contourMap`,
    `RandomGeometry.PlanarMap.numCycles_chordσ`, `RandomGeometry.PlanarMap.nonCrossing_of_numCycles`,
    `RandomGeometry.PlanarMap.numCycles_chordσ_remove`, `RandomGeometry.PlanarMap.numCycles_of_intertwine`
+12. Lightlike/RandomGeometry/PlanarMaps/CvsClosure.lean - `RandomGeometry.PlanarMap.Closure.Data.isPlanar_closure`,
+   `RandomGeometry.PlanarMap.Closure.Data.isQuadrangulation_closure`, `RandomGeometry.PlanarMap.Closure.Data.faceFun_four`,
+   `RandomGeometry.PlanarMap.Closure.Data.key_up`, `RandomGeometry.PlanarMap.Closure.Data.key_down`,
+   `RandomGeometry.PlanarMap.Closure.Data.isConnected_closure`, `RandomGeometry.PlanarMap.Closure.Data.numCycles_σc`
 
 ## References
 
