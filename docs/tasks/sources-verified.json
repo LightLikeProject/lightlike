@@ -3109,6 +3109,26 @@
   "citations": 408,
   "citations_via": "Semantic Scholar"
  },
+ "gracia-hoang-mateu-2023": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv abs page",
+  "fetched_title": "Mathematical Aspects of the Asymptotic Expansion in Contour Improved Perturbation Theory for Hadronic Tau Decays",
+  "locations": {
+   "Corollary A.11.1": {
+    "verified": true,
+    "snippet": "Corollary A.11.1. The coefficients of the previously defined asymptotic expansion of f (x) as x → x0 with respect to the asymptotic sequence P{ϕn (x)} can be determined through the n−1 following recurrence formula: cn =",
+    "why": null
+   },
+   "Definition A.11": {
+    "verified": true,
+    "snippet": "Definition A.11, it is mandatory that the Hn,ℓ functions form an asymptotic sequence {Hn,ℓ (a)} = {H1,ℓ (a), H2,ℓ (a), . . .} as a → 0 for any complex domain R containing the origin as a limit point. This means that they",
+    "why": null
+   }
+  },
+  "citations": 13,
+  "citations_via": "OpenAlex"
+ },
  "grosse-wulkenhaar-2005": {
   "checked": "2026-11-08",
   "exists": true,
