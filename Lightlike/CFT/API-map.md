@@ -43,7 +43,8 @@ algebras: fields in modes that are pairwise local and translation covariant, reg
 translation, and whose monomials span the space, extend to a state-field correspondence satisfying the vertex algebra
 axioms with locality (the reconstruction theorem) [11], and the free boson at momentum `0` with `ω = ½ a₋₁² |0⟩`,
 central charge `1` and the grading by degree is a vertex operator algebra (the Heisenberg vertex operator algebra)
-[12]; no source location has been compared with either yet. The Kac
+[12]; no source location has been compared with either yet. Its weight spaces have dimension `p(n)`, so its
+character is `∏_{n ≥ 1} (1 - qⁿ)⁻¹`, and the field `a(z)` is local with itself of order `2` but not of order `1` [13]. The Kac
 determinant at higher levels and tensor products of modules are not covered yet. [TODO]
 
 ## Lean References
@@ -94,6 +95,8 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.vReconstruction`, `Lightlike.CFT.vRecY_mode_mem`, `Lightlike.CFT.vToVO`
 12. Lightlike/CFT/VOAHeisenberg.lean - `Lightlike.CFT.heisω`, `Lightlike.CFT.heisY_ω`, `Lightlike.CFT.heisenbergVOA`,
    `Lightlike.CFT.heisenberg_isVOA`
+13. Lightlike/CFT/VOAHeisenbergChecks.lean - `Lightlike.CFT.finrank_heisenbergVOA_wt`, `Lightlike.CFT.heisenberg_character`,
+   `Lightlike.CFT.not_vlocal_bosonA_one`
 
 ## References
 

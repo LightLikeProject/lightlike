@@ -3615,6 +3615,7 @@ import Lightlike.CFT.VOA
 import Lightlike.CFT.VOAFields
 import Lightlike.CFT.VOAReconstruction
 import Lightlike.CFT.VOAHeisenberg
+import Lightlike.CFT.VOAHeisenbergChecks
 import Lightlike.CFT.BcSystem
 import Lightlike.CFT.Majorana
 import Lightlike.CFT.BetaGamma
