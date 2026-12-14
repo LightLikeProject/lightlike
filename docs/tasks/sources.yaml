@@ -568,6 +568,10 @@ references:
     cite: "S. Johnston, Feynman propagator for a free scalar field on a causal set, Phys. Rev. Lett. 103 (2009) 180401"
     title: "Feynman Propagator for a Free Scalar Field on a Causal Set"
     arxiv: "0909.0944"
+  fewster-2018:
+    cite: "C. J. Fewster, The art of the state, Int. J. Mod. Phys. D 27 (2018) 1843007"
+    title: "The art of the state"
+    arxiv: "1803.06836"
   aas-2012:
     cite: "N. Afshordi, S. Aslanbeigi and R. D. Sorkin, A distinguished vacuum state for a quantum field in a curved spacetime, JHEP 08 (2012) 137"
     title: "A Distinguished Vacuum State for a Quantum Field in a Curved Spacetime: Formalism, Features, and Cosmology"

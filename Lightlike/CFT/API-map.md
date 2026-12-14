@@ -72,7 +72,8 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.bcL_comm_bcB`, `Lightlike.CFT.bcL_comm_bcC`, `Lightlike.CFT.bcL_isVirasoroRel`,
    `Lightlike.CFT.bcL_two_isVirasoroRel`
 7. Lightlike/CFT/Majorana.lean - `Lightlike.CFT.majPsi`, `Lightlike.CFT.majPsi_anticomm`, `Lightlike.CFT.majL`,
-   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`
+   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`, `Lightlike.CFT.majLSrc`,
+   `Lightlike.CFT.majL_eq_src`
 8. Lightlike/CFT/BetaGamma.lean - `Lightlike.CFT.ccrCre`, `Lightlike.CFT.ccrAnn`, `Lightlike.CFT.ccrAnn_cre`,
    `Lightlike.CFT.bgB`, `Lightlike.CFT.bgG`, `Lightlike.CFT.bgG_bgB`, `Lightlike.CFT.bgNord`, `Lightlike.CFT.bgL`,
    `Lightlike.CFT.bgL_isVirasoroRel`, `Lightlike.CFT.bgL_three_halves_isVirasoroRel`

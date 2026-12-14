@@ -390,7 +390,9 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
     `β = 0`)
 91. Lightlike/OperatorAlgebras/ModularFinite.lean - `OperatorAlgebras.kms`, `OperatorAlgebras.inner_tomita`, `OperatorAlgebras.tomita_apply`,
     `OperatorAlgebras.omega_flow`, `OperatorAlgebras.flow_add`, `OperatorAlgebras.flow_mul`,
-    `OperatorAlgebras.isKMS_boltz`, `OperatorAlgebras.not_isKMS_of_ne`
+    `OperatorAlgebras.isKMS_boltz`, `OperatorAlgebras.not_isKMS_of_ne`,
+    `OperatorAlgebras.tomitaTensor_apply`, `OperatorAlgebras.modTensor_single`, `OperatorAlgebras.modTensor_eq_kron`,
+    `OperatorAlgebras.matVec_tomita_diagonal`
 92. Lightlike/OperatorAlgebras/PureStates.lean - `OperatorAlgebras.PureStates.states`, `OperatorAlgebras.PureStates.IsPure`,
     `OperatorAlgebras.PureStates.mul_of_isPure`, `OperatorAlgebras.PureStates.exists_eq_eval_of_mul`,
     `OperatorAlgebras.PureStates.isPure_evalAt`, `OperatorAlgebras.PureStates.isPure_iff_exists_eval`,

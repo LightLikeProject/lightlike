@@ -2906,6 +2906,21 @@
   "citations": 2,
   "citations_via": "OpenAlex"
  },
+ "fewster-2018": {
+  "checked": "2026-12-14",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "The art of the state",
+  "locations": {
+   "Theorem 2": {
+    "verified": true,
+    "snippet": "Theorem 2. (a) If A is self-adjoint, then the SJ prescription yields a pure, quasifree state which has distributional n-point functions. (b) In particular, if M can be suitably embedded as a relatively compact subset of",
+    "why": null
+   }
+  },
+  "citations": 6,
+  "citations_via": "Semantic Scholar"
+ },
  "finster-2010": {
   "checked": "2026-11-08",
   "exists": true,
@@ -3395,12 +3410,18 @@
   "citations_via": "Semantic Scholar"
  },
  "gurau-ryan-2012": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Colored Tensor Models - a Review",
-  "locations": {},
-  "citations": 141,
+  "locations": {
+   "Definition 4.9": {
+    "verified": true,
+    "snippet": "Definition 4.9. A colored jacket J is a 2-subcomplex of G, labeled by a (D + 1)-cycle τ , such that: • J and G have identical vertex sets, VJ = VG ; • J and G have identical edge sets, EJ = EG ; • the face set of J is a",
+    "why": null
+   }
+  },
+  "citations": 170,
   "citations_via": "Semantic Scholar"
  },
  "gurau-ryan-2013": {
@@ -6436,19 +6457,24 @@
   "citations_via": "OpenAlex"
  },
  "visser-2007": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "The Kerr spacetime: A brief introduction",
   "locations": {
+   "Section 3, p. 5": {
+    "verified": true,
+    "snippet": "3 Kerr’s original coordinates The very first version of the Kerr spacetime geometry to be explicitly written down in the literature was the line element [1] \u0014 \u0015",
+    "why": null
+   },
    "Section 9": {
     "verified": true,
     "snippet": "9 Horizons To briefly survey the key properties of the horizons and ergospheres occurring in the Kerr spacetime, let us concentrate on using the Boyer–Lindquist co- ordinates. First, consider the components of the",
     "why": null
    }
   },
-  "citations": 242,
-  "citations_via": "Semantic Scholar"
+  "citations": 347,
+  "citations_via": "OpenAlex"
  },
  "wang-li-2024": {
   "checked": "2026-12-10",

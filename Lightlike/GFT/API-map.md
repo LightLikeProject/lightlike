@@ -73,7 +73,7 @@ The generating function of plane trees counted by edges satisfies T = 1 + zT², 
 9. Lightlike/GFT/DualSurface.lean - `GFT.ColoredGraph.face`, `GFT.ColoredGraph.flag`,
    `GFT.ColoredGraph.surf`, `GFT.ColoredGraph.isSurface_surf`, `GFT.ColoredGraph.euler2_surf`,
    `GFT.ColoredGraph.euler_le_two`
-10. Lightlike/GFT/CatalanAsymptotics/PlaneTreeGeneratingFunction.lean - `PlaneTree.planeTree_generatingFunction`, `PlaneTree.count_eq_catalan`, `PlaneTree.genSeries_sq_mul_X_add_one`, `PlaneTree.summable_norm_gf`, `PlaneTree.not_summable_gf`, `PlaneTree.gf_eq`, `PlaneTree.gf_sqrt_form`, `PlaneTree.not_analyticExtension_gf`, `PlaneTree.count_small`
+10. Lightlike/GFT/CatalanAsymptotics/PlaneTreeGeneratingFunction.lean - `PlaneTree.planeTree_generatingFunction`, `PlaneTree.count_eq_catalan`, `PlaneTree.genSeries_sq_mul_X_add_one`, `PlaneTree.summable_norm_gf`, `PlaneTree.not_summable_gf`, `PlaneTree.gf_eq`, `PlaneTree.gf_sqrt_form`, `PlaneTree.not_analyticExtension_gf`, `PlaneTree.count_small`, `PlaneTree.nodeCount_succ`, `PlaneTree.nodeSeries_sq_add_X`, `PlaneTree.nodeGf_eq`
 
 ## References
 
