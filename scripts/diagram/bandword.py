@@ -210,6 +210,40 @@ INS = {'cup': [], 'cap': [0, 1], 'jw': [0], 'V': [0], 'W': [0, 1], 'X': [0, 1]}
 OUTS = {'cup': [0, 1], 'cap': [], 'jw': [1], 'V': [2, 1], 'W': [2], 'X': [3, 2]}
 
 
+INS = {'cup': [], 'cap': [0, 1], 'jw': [0], 'V': [0], 'W': [0, 1], 'X': [0, 1]}
+OUTS = {'cup': [0, 1], 'cap': [], 'jw': [1], 'V': [2, 1], 'W': [2], 'X': [3, 2]}
+
+
+def gen_kind(g):
+    """BGenB.kind: 1 projector, 2 vertex V, 3 vertex W, 4/5 crossing (direct/inverse), 0 bend"""
+    return {'jw': 1, 'V': 2, 'W': 3}.get(g[0], (4 if g[2] else 5) if g[0] == 'X' else 0)
+
+
+def lean_trace(w):
+    """BWord.trace: the bands before each generator (apply order) and after the last; [] after one that does not fit"""
+    tr = [[]]
+    for g in w:
+        nb = gen_bands(g, tr[-1])
+        tr.append(nb if nb is not None else [])
+    return tr
+
+
+def dart_band(w, tr, d):
+    """dartBand: the band at dart d, from the bands before its generator (a port it takes in) or after it (a port
+    it gives out); None when there is none"""
+    j, p = d // 4, d % 4
+    if j >= len(w):
+        return None
+    g = w[j]
+    if p in INS[g[0]]:
+        bs, k = tr[j] if j < len(tr) else [], g[1] + INS[g[0]].index(p)
+    elif p in OUTS[g[0]]:
+        bs, k = tr[j + 1] if j + 1 < len(tr) else [], g[1] + OUTS[g[0]].index(p)
+    else:
+        return None
+    return bs[k] if k < len(bs) else None
+
+
 def raw(w):
     """BWord.raw on the apply-order word: (darts at the lower ends of the open bands, pairs)"""
     open_, pairs = [], []
@@ -252,18 +286,12 @@ def band_map(w, code):
                 return e
         return d
 
+    tr = lean_trace(w)
+
     def label(d):
         g = w[d // 4]
-        p = d % 4
-        if g[0] == 'jw':
-            return 8 * p + 1
-        if g[0] == 'V':
-            return 8 * p + 2 + 64 * (code[g[2]] + 1) + 4096 * (code[g[3]] + 1)
-        if g[0] == 'W':
-            return 8 * p + 3 + 64 * (code[g[2]] + 1)
-        if g[0] == 'X':
-            return 8 * p + (4 if g[2] else 5)
-        return 0
+        b = dart_band(w, tr, d)
+        return 8 * (d % 4) + gen_kind(g) + 64 * (code[b] + 1 if b is not None else 0)
 
     rot = [idx[4 * (d // 4) + (d % 4 + 1) % PORTS[w[d // 4][0]]] for d in ds]
     alpha = [idx.get(follow(d), follow(d)) for d in ds]
@@ -271,7 +299,8 @@ def band_map(w, code):
     return dict(rot=rot, alpha=alpha, lab=lab, darts=ds)
 
 
-def free_loops(w):
+def free_loop_darts(w):
+    """BWord.freeLoopDarts: the least left bend dart of each cycle of bends"""
     _, pairs = raw(w)
     pmap = {}
     for x, y in pairs:
@@ -281,7 +310,7 @@ def free_loops(w):
             pmap[y] = x
     isbend = lambda d: d // 4 < len(w) and w[d // 4][0] in ('cup', 'cap')
     through = lambda d: d + 1 if d % 4 == 0 else d - 1
-    n = 0
+    out = []
     for d in range(4 * len(w)):
         if not (isbend(d) and d % 4 == 0):
             continue
@@ -297,8 +326,18 @@ def free_loops(w):
                 break
             cur = f
         if ok == d:
-            n += 1
-    return n
+            out.append(d)
+    return out
+
+
+def free_loops(w):
+    return len(free_loop_darts(w))
+
+
+def free_loop_labels(w, code):
+    """BWord.freeLoopLabels code: the codes of the bands of the free loops (no + 1; 0 when none), sorted"""
+    tr = lean_trace(w)
+    return sorted(code[b] if b is not None else 0 for b in (dart_band(w, tr, d) for d in free_loop_darts(w)))
 
 
 def self_test():
@@ -309,6 +348,16 @@ def self_test():
     assert (m1['rot'], m1['alpha'], m1['lab']) == (m2['rot'], m2['alpha'], m2['lab'])
     assert free_loops(to_lean_order([('cap', 0), ('cup', 0, 0)])) == 1
     assert free_loops(w1) == 0
+    # the label examples of BandMap.lean (Lean order there)
+    ids = {n: n for n in range(8)}
+    assert band_map(to_lean_order([('W', 0, 0), ('V', 0, 1, 2), ('cup', 0, 0)]), ids)['lab'] == \
+        [66, 202, 146, 131, 203, 83]
+    assert band_map(to_lean_order([('X', 0, True), ('cup', 1, 6), ('cup', 0, 5)]), ids)['lab'] == [388, 460, 404, 476]
+    assert free_loop_labels(to_lean_order([('cap', 0), ('cup', 0, 1)]), ids) == [1]
+    assert free_loop_labels(to_lean_order([('cap', 0), ('cup', 0, 2)]), ids) == [2]
+    # wrong input: two loops of different bands are not the same labelled map
+    assert band_map(to_lean_order([('cap', 0), ('jw', 0), ('cup', 0, 1)]), ids)['lab'] != \
+        band_map(to_lean_order([('cap', 0), ('jw', 0), ('cup', 0, 2)]), ids)['lab']
     # the closed band with a projector is the loop value Delta_c = (-1)^c [c + 1] (r = 5); without it, c loops
     import cmath, math
     a = cmath.exp(-1j * math.pi / 10)
