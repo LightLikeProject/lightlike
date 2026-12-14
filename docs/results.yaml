@@ -214,7 +214,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/PrincipalSeries.lean
   decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_mul]
-  status: proven
+  status: partial
+  gap: "A unitary representation in the sense of Knapp (1986), Chapter II, and Martin-Dussaud (2019), §7.3, is also strongly continuous; the Lean proves only that each π(g) is unitary and that π(gh) = π(g)π(h), and strong continuity is not among the declarations (it is the separate entry LL-0420)."
   tier: established
   source:
     refs:
@@ -505,7 +506,8 @@
   area: Spin4
   file: Lightlike/Spin4/EPRL.lean
   decls: [Lightlike.Spin4.eprlMap_equivariant, Lightlike.Spin4.eprlMap_isometry, Lightlike.Spin4.eprl_weak_simplicity, Lightlike.Spin4.weak_simplicity_iff]
-  status: proven
+  status: partial
+  gap: "Engle, Pereira, Rovelli and Livine (2008), Section III, treat both 0 < γ < 1 (the highest irreducible component, k = j⁺ + j⁻, eq. (27)) and γ > 1 (the lowest); the Lean proves equivariance, isometry and the characterisation of EPRL labels for 0 < γ < 1 only."
   tier: frontier
   source:
     refs:
@@ -636,7 +638,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/EPRLFormula.lean
   decls: [Lightlike.Asymptotics.EPRL.eprlAsymptoticFormula]
-  status: proven
+  status: partial
+  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves only case 1 (Regge data, Regge state) for 0 < γ < 1."
   tier: frontier
   main: true
   source:
@@ -1221,7 +1224,8 @@
   area: PL
   file: Lightlike/PL/PolygonPLHomeo.lean
   decls: [Lightlike.PL.Polygon.polygon_plHomeo_triangle]
-  status: proven
+  status: partial
+  gap: "The PL Schoenflies theorem for polygons (Moise (1977); Radchenko (2010), Proposition 1) extends a PL homeomorphism of the boundary, so the polygon goes to the boundary of the triangle; the Lean gives a PL homeomorphism of the closed region onto the standard triangle without showing that the polygon goes to the triangle's boundary."
   tier: established
   source:
     refs:
@@ -3238,7 +3242,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/FLRWSphereEinstein.lean
   decls: [Lightlike.flrwSphere_einsteinEq_leviCivita_iff_friedmann, Lightlike.closedDeSitter_einsteinEq, Lightlike.closedDeSitter_wrong_sign]
-  status: proven
+  status: partial
+  gap: "Carroll (1997), eq. (8.36), gives Friedmann's equations for spatial curvature k = +1, 0 and −1; the Lean proves the equivalence for k = 1 only (an open interval times the 3-sphere), with a comoving perfect fluid whose ρ and p depend on t only by assumption."
   tier: established
   source:
     refs:
@@ -7806,7 +7811,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RIrreducible/Principal.lean
   decls: [Lightlike.Lorentz.SL2R.principalSeries_isIrreducible, Lightlike.Lorentz.SL2R.exists_weightExp_sub_eq_zero_iff]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (10) and §3.2, item 1, state the irreducibility of the continuous series of the universal cover of SL(2,ℝ) for every μ ∈ ℝ/ℤ; the Lean proves only the cases μ ∈ {0, 1/2}, that is the representations of SL(2,ℝ)."
   tier: established
   source:
     refs:
@@ -7820,7 +7826,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RIrreducible/Discrete.lean
   decls: [Lightlike.Lorentz.SL2R.discreteSeries_isIrreducible]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (10) and §3.2, item 2, state the irreducibility of the discrete series D_λ^± for every λ > 0 of the universal cover of SL(2,ℝ); the Lean proves only D_n^+ of SL(2,ℝ) with n ≥ 2 (λ = n/2 ≥ 1)."
   tier: established
   source:
     refs:
@@ -8245,7 +8252,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelNormalized.lean
   decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_normalized, Lightlike.Lorentz.SL2ROddPlancherel.plancherel_normalized_L2, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae_normalized, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_ae_normalized, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_unique_normalized, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_unique_normalized, Lightlike.Lorentz.SL2ROddPlancherel.norm_eHat, Lightlike.Lorentz.SL2ROddPlancherel.norm_oHat]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (79), gives the Plancherel measure on the irreducible representations of the universal cover of SL(2,ℝ), and eq. (80) its PSL(2,ℝ) form; the Lean gives only the SL(2,ℝ) case (μ ∈ {0, 1/2}), whose densities ρ tanh(πρ), ρ coth(πρ) and Haar normalisation haarR/(4π²) the source does not print."
   tier: established
   source:
     refs:
@@ -8503,7 +8511,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTieOne.lean
   decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_tie, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie_kitaev]
-  status: proven
+  status: partial
+  gap: "The title's Kitaev-labelled statement includes the uniqueness of the continuous extension and the bijectivity of the Plancherel transform (Kitaev (2017), Section 4 and eqs. (79)-(80)); the Lean statement in Kitaev's labelling omits both (they are proved only in the library's own labelling)."
   tier: established
   source:
     refs:
