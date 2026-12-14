@@ -20,6 +20,11 @@ only for tree words, whose expectation is `1`. The alternating tree words are co
 * `WishartEntries.toWigner`: the Wigner entries for the row bound `p`;
 * `wishartMoment_eq_sum`: the word expansion;
 * `wishartMomentsConverge`: the theorem.
+
+Used from the other files: `wishartMomentOne` (the first moment is exactly `1`) and
+`mpMoment_ne_semicircleMoment` (the limits differ from the semicircle moments at `k = 1` and `k = 2`) in
+`WishartMoments`; `card_dyck_evenUps` (Dyck words by up-steps at even positions are counted by the
+Narayana numbers) and `card_prefixes` (the reflection count of their prefixes) in `NarayanaDyck`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Finset
