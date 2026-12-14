@@ -13,6 +13,15 @@ admissible (`cyVertexLoc_eq_closedVal_rev`). Otherwise the vertex is `0` (`cyVer
 for every colouring within the level the vertex is the reversed network if the colouring is admissible and `0`
 otherwise (`cyVertexLoc_eq_ite`), and its conjugate is the network with all crossings inverted
 (`conj_cyVertexLoc_eq_ite`).
+
+**Convention.** Crane–Kauffman–Yetter take `q = e^{iπ/r}` and `A` its principal square root, `A = e^{iπ/(2r)}`; the
+crossing parameter `a = e^{-iπ/(2r)}` of `cyVertexLoc_eq_ite` is their `A⁻¹`. So `cyVertexLoc` is the mirror image of
+their Fig. 23 (on the reversed colouring), and Fig. 23 at their own `A` is the conjugate (`conj_cyVertexLoc_eq_ite`).
+Numerically (every nonzero colouring for `r = 3, …, 6`; not proven) the closed form is unchanged by the reversal
+`m ↦ 4 - m`. Their per-simplex rule (p. 20) gives orientation `o = 1` the Fig. 23 network at `A` and the mirror otherwise;
+`cyVertexAt` gives `o = 1` the closed form, that is the network at `A⁻¹`. The two conventions differ by the map
+orientation reversal ↔ `A ↦ A⁻¹` (`q ↦ q⁻¹`, complex conjugation of each vertex): the library's vertex for `o` is
+theirs for `-o`. With this choice `craneYetter` reproduces their closed formula `κ^{σ}` for the oriented `ℂP²`.
 -/
 
 open Lightlike.TemperleyLieb
