@@ -7116,7 +7116,8 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/AdSBoundary.lean
   decls: [Lightlike.adsCompact_boundary]
-  status: proven
+  status: partial
+  gap: "every dimension d and radius L: the boundary metric -dt² + dΩ²_{d-1} of R × S^{d-1} (Harlow §6.2.1 eq. (6.6)); only d = 3, L = 1 is proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -7639,7 +7640,8 @@
   area: GR
   file: Lightlike/Dirac/SphereSpectrumSections.lean
   decls: [Lightlike.Dirac.sphere_dirac_spectrum_sections, Lightlike.Dirac.eigenSections, Lightlike.Dirac.mem_eigenSections]
-  status: proven
+  status: partial
+  gap: "the round sphere S^N for every N (Camporesi–Higuchi eq. (3.44)); only N = 2 is proved"
   tier: established
   source: pending
   review: kernel-checked
