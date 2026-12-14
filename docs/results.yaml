@@ -509,7 +509,7 @@
   file: Lightlike/Spin4/EPRL.lean
   decls: [Lightlike.Spin4.eprlMap_equivariant, Lightlike.Spin4.eprlMap_isometry, Lightlike.Spin4.eprl_weak_simplicity, Lightlike.Spin4.weak_simplicity_iff]
   status: partial
-  gap: "Engle, Pereira, Rovelli and Livine (2008), Section III, treat both 0 < γ < 1 (the highest irreducible component, k = j⁺ + j⁻, eq. (27)) and γ > 1 (the lowest); the Lean proves equivariance, isometry and the characterisation of EPRL labels for 0 < γ < 1 only."
+  gap: "Engle, Pereira, Rovelli and Livine (2008), Section III, treat both 0 < γ < 1 (the highest irreducible component, k = j⁺ + j⁻, eq. (27)) and γ > 1 (the lowest); the Lean proves equivariance, isometry and the characterisation of EPRL labels for 0 < γ < 1 only. For γ > 1 the paper obtains its solutions (25) only for a suitable ordering, or up to ℏ corrections, so the γ > 1 case must be stated in that qualified form; in the library's ordering the exact γ > 1 statement is likely false (numerical evidence, not a proof)."
   tier: frontier
   source:
     refs:
@@ -643,7 +643,7 @@
   file: Lightlike/Asymptotics/EPRL/EPRLFormula.lean
   decls: [Lightlike.Asymptotics.EPRL.eprlAsymptoticFormula]
   status: partial
-  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves only case 1 (Regge data, Regge state) for 0 < γ < 1."
+  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves case 1 (Regge data, Regge state) for 0 < γ < 1; case 3 for 0 < γ < 1 is LL-0119 (eprlCoh_exp_decay_of_no_gluing with norm_cohAmp_eq_one_iff); missing are γ > 1 and case 2."
   tier: frontier
   main: true
   source:
@@ -2186,7 +2186,7 @@
   title: In Minkowski space every slice of constant time is a Cauchy surface
   area: Spacetime
   file: Lightlike/Spacetime/Causal/MinkowskiCauchy.lean
-  decls: [Lightlike.Causal.minkowski_slice_isCauchySurface]
+  decls: [Lightlike.Causal.minkowski_timeSlice_isCauchySurface, Lightlike.Causal.minkowski_slice_isCauchySurface]
   status: proven
   tier: established
   source:
@@ -2376,7 +2376,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/PalatiniCoord.lean
   decls: [Lightlike.palatini_coord, Lightlike.hasDerivAt_lagrangian]
-  status: proven
+  status: partial
+  gap: "the Lean is the contracted form g^{ab} δR_ab = ∇_c W^c in coordinates (palatini_coord); Carroll (4.60) is the uncontracted Palatini identity δR_ab = ∇_c δΓ^c_ab − ∇_b δΓ^c_ac"
   tier: established
   source:
     refs:
@@ -2389,7 +2390,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/VariationIntegral.lean
   decls: [Lightlike.eh_first_variation, Lightlike.contDiffAt_lagDensity]
-  status: proven
+  status: partial
+  gap: "the first variation is proved for perturbations on coordinate regions of ℝⁿ, not for a compact region of a manifold as in Carroll (4.66)"
   tier: established
   source:
     refs:
@@ -2402,7 +2404,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/VariationCritical.lean
   decls: [Lightlike.isEHCritical_iff]
-  status: proven
+  status: partial
+  gap: "criticality iff the vacuum Einstein equations is proved for a metric on an open set of ℝⁿ in coordinates, not on a manifold as in Carroll (4.67)"
   tier: established
   source:
     refs:
@@ -2431,7 +2434,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/SchwarzschildKilling.lean
   decls: [Lightlike.schwarzschild_killing]
-  status: proven
+  status: partial
+  gap: "the Killing field is on the chart domain {r > 2M, 0 < θ < π} of Schwarzschild coordinates, not on the full exterior spacetime (axis missing, φ not periodic)"
   tier: established
   source:
     refs:
@@ -2460,7 +2464,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/IsometryKilling.lean
   decls: [Lightlike.killing_of_isometry_family, Lightlike.killing_of_isometry_family_on]
-  status: proven
+  status: partial
+  gap: "the Lean is a coordinate statement on a normed space E (maps Φ, a field G of bilinear forms, Φ jointly C²), not the generator of a one-parameter family of isometries of a metric on a manifold with L_V g = 0 (Carroll (5.39)–(5.41))"
   tier: established
   source:
     refs:
@@ -2538,7 +2543,7 @@
   title: The electromagnetic field satisfies the null, weak, strong and dominant energy conditions
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditionsEM.lean
-  decls: [Lightlike.em_weakEC, Lightlike.em_dominantEC, Lightlike.em_strongEC_dim, Lightlike.em_strongEC_of_eq]
+  decls: [Lightlike.em_nullEC_dim, Lightlike.em_weakEC, Lightlike.em_dominantEC, Lightlike.em_strongEC_dim, Lightlike.em_strongEC_of_eq]
   status: proven
   tier: established
   source:
@@ -2579,7 +2584,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/RaychaudhuriManifold.lean
   decls: [Lightlike.raychaudhuri_manifold, Lightlike.raychaudhuri_leviCivita, Lightlike.raychaudhuri_focusing_manifold_at, Lightlike.raychaudhuri_focusing_manifold]
-  status: proven
+  status: partial
+  gap: "on the manifold only the trace form V(Θ) = −tr((∇V)²) − Ric(V, V) and focusing for a field rotation-free at x are proved; Kar–SenGupta (12) with the σ², ω² split and (16) are in coordinates only (LL-0192, LL-0193)"
   tier: established
   source:
     refs:
@@ -2608,7 +2614,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/RaychaudhuriCoord.lean
   decls: [Lightlike.covD, Lightlike.expansion, Lightlike.shear, Lightlike.rotation, Lightlike.raychaudhuri_coord, Lightlike.raychaudhuri_equation]
-  status: proven
+  status: partial
+  gap: "coordinate form (IsCoordMetric on an open U ⊆ ℝⁿ, the field geodesic on all of U), while Kar–SenGupta (12) is the equation for a geodesic congruence in a spacetime"
   tier: established
   source:
     refs:
@@ -2621,7 +2628,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/RaychaudhuriFocusing.lean
   decls: [Lightlike.covD_orthogonal, Lightlike.raychaudhuri_convergence, Lightlike.shear_normSq_nonneg, Lightlike.raychaudhuri_focusing_at, Lightlike.raychaudhuri_focusing]
-  status: proven
+  status: partial
+  gap: "coordinate form only, and the conclusion is the bound L ≤ (n−1)/|Θ₀| on an interval where Θ is finite, not Θ → −∞ at a finite parameter as Kar–SenGupta (16) state"
   tier: established
   source:
     refs:
@@ -2873,9 +2881,10 @@
 - id: LL-0212
   title: Raychaudhuri's equation and focusing for a null geodesic congruence, in coordinates and on a manifold
   area: Spacetime
-  file: Lightlike/Spacetime/RaychaudhuriNull.lean
-  decls: [Lightlike.raychaudhuri_null_equation, Lightlike.nullShear_normSq_nonneg, Lightlike.nullRotation_eq_zero, Lightlike.raychaudhuri_null_focusing_at, Lightlike.raychaudhuri_null_focusing]
-  status: proven
+  file: Lightlike/Spacetime/RaychaudhuriNullManifold.lean
+  decls: [Lightlike.raychaudhuri_null_equation, Lightlike.nullShear_normSq_nonneg, Lightlike.nullRotation_eq_zero, Lightlike.raychaudhuri_null_focusing_at, Lightlike.raychaudhuri_null_focusing, Lightlike.raychaudhuri_null_focusing_manifold_at, Lightlike.raychaudhuri_null_focusing_manifold]
+  status: partial
+  gap: "focusing is the bound L ≤ (n−2)/|Θ₀| on an interval where Θ is finite, not Θ → −∞ at a finite affine parameter as Kar–SenGupta (17) state"
   tier: established
   source:
     refs:
@@ -2995,7 +3004,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/HomogeneousIsotropic.lean
   decls: [Lightlike.lieDerivMetric_affField_basis, Lightlike.flat_flrw_of_killing]
-  status: proven
+  status: partial
+  gap: "flat case k = 0 only, and the spatial translations and rotations are assumed to be Killing fields rather than derived from homogeneity and isotropy; Carroll (8.1) covers every maximally symmetric 3-space (k = +1, 0, −1)"
   tier: established
   source:
     refs:
@@ -3022,7 +3032,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/HomogeneousIsotropicCurved.lean
   decls: [Lightlike.ray_relation, Lightlike.curved_flrw_of_killing]
-  status: proven
+  status: partial
+  gap: "the curved translations and rotations are assumed Killing in the isotropic chart on D_k (local; a point is missing for k > 0), not derived from homogeneity and isotropy of a complete Σ as in Carroll (8.1)"
   tier: established
   source:
     refs:
@@ -3035,7 +3046,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/KillingOrbitChart.lean
   decls: [Lightlike.isometric_spaceForm, Lightlike.gram_of_isotropy]
-  status: proven
+  status: partial
+  gap: "the Killing algebra with the space-form structure constants, isotropy at a point and C¹ regularity are hypotheses, not derived from maximal symmetry (Carroll (8.2), R_ijkl = k(g g − g g)); the conclusion is local near a point"
   tier: established
   source:
     refs:
@@ -3048,7 +3060,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/KillingOrbitFLRW.lean
   decls: [Lightlike.flrw_of_killing_algebra, Lightlike.orbit_time_data, Lightlike.pairing_zero_of_isotropy]
-  status: proven
+  status: partial
+  gap: "the Killing algebra with structure constants S_k, isotropy along a worldline and C¹ regularity are hypotheses, not derived from homogeneity and isotropy (Carroll (8.1)); the conclusion is local in the orbit chart, with an unnormalised b(t) dt²"
   tier: established
   source:
     refs:
@@ -3091,7 +3104,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/FLRWManifold.lean
   decls: [Lightlike.Cosmology.flrwManifoldMetric_coordMetric, Lightlike.Cosmology.flrwManifold_einstein_iff_friedmann]
-  status: proven
+  status: partial
+  gap: "the manifold is the chart domain {t ∈ I, 1 + k|x|²/4 > 0} of isotropic coordinates (a point of S³ is missing for k > 0), not I × Σ with Σ complete, and the fluid is comoving with ρ, p functions of t by assumption (Carroll (8.36))"
   tier: established
   source:
     refs:
@@ -3118,7 +3132,7 @@
   title: The curvature of a Levi-Civita connection has the symmetries of the Riemann tensor and the Ricci tensor is symmetric
   area: Spacetime
   file: Lightlike/Spacetime/CurvatureSymmetries.lean
-  decls: [Lightlike.bianchi_first_proved, Lightlike.riemannLowerAt_pair_symm, Lightlike.ricciAt_symm_proved]
+  decls: [Lightlike.bianchi_first_proved, Lightlike.riemannLowerAt_pair_symm, Lightlike.ricciAt_symm_proved, Lightlike.curvatureAt_antisymm_left, Lightlike.riemannLowerAt_antisymm_last]
   status: proven
   tier: established
   source:
@@ -3602,7 +3616,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CoordKilling.lean
   decls: [Lightlike.coordField_killing]
-  status: proven
+  status: partial
+  gap: "Carroll (5.40) and the sentence after it state the converse for any tensor T (components independent of a coordinate give L_V T = 0); only the metric case is proved"
   tier: established
   source:
     refs:
@@ -5097,7 +5112,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/MinkowskiCompactification.lean
   decls: [Lightlike.minkowski_eq_conformal_esu, Lightlike.bijOn_comp, Lightlike.compOmega_eq_zero_iff]
-  status: proven
+  status: partial
+  gap: "the Lean identity is the polar-form metric identity on χ > 0 with the axis excluded; no embedding into the Einstein static universe and no conformal boundary are constructed, while Carroll's compactification (p. 196) includes χ = 0 and the boundary"
   tier: established
   source:
     refs:
@@ -5123,7 +5139,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/AdSCompactification.lean
   decls: [Lightlike.ads_eq_conformal_esu, Lightlike.bijOn_tan_ads, Lightlike.ads_boundary_metric]
-  status: proven
+  status: partial
+  gap: "the decls are a pointwise identity at R = 1 with an abstract sphere form, the bijection tan : [0, π/2) → [0, ∞) and the value at the boundary; no anti-de Sitter manifold or metric is constructed, and (2.24) carries R"
   tier: established
   source:
     refs:
@@ -7195,7 +7212,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: the module docstring records Aharony-Gubser-Maldacena-Ooguri-Oz, arXiv:hep-th/9905111, section 2, and Harlow, arXiv:1409.1231, section 6.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read for this entry, and not registered as sources. A coordinate statement (the pullback of adsGlobal along tanChart, as 4x4 matrices), fixed d = 3 and L = 1; the same conformal map is the manifold statement of LL-0378 in Spacetime/AdSCompactification.lean."
+  note: "Comparison pending: the module docstring records Aharony-Gubser-Maldacena-Ooguri-Oz, arXiv:hep-th/9905111, section 2, and Harlow, arXiv:1409.1231, section 6.2.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read for this entry, and not registered as sources. A coordinate statement (the pullback of adsGlobal along tanChart, as 4x4 matrices), fixed d = 3 and L = 1; the same conformal map is the manifold statement of LL-0378 in Spacetime/AdSCompactification.lean."
   since: unreleased
 - id: LL-0540
   title: "The compactified anti-de Sitter metric restricted to the conformal boundary rho = pi/2 is -dt^2 + drho^2 + dtheta^2 + sin^2 theta dphi^2, whose (t, theta, phi) block is -dt^2 + dtheta^2 + sin^2 theta dphi^2, the metric of R x S^2"
@@ -7207,7 +7224,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: the module docstring records Harlow, arXiv:1409.1231, section 6.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read here, and not registered as a source. The conformal class of the boundary metric is canonical, the metric itself is not (the defining function cos rho is fixed only up to a positive factor); fixed d = 3, L = 1, in coordinates."
+  note: "Comparison pending: the module docstring records Harlow, arXiv:1409.1231, section 6.2.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read here, and not registered as a source. The conformal class of the boundary metric is canonical, the metric itself is not (the defining function cos rho is fixed only up to a positive factor); fixed d = 3, L = 1, in coordinates."
   since: unreleased
 - id: LL-0541
   title: "A Lorentz matrix with positive time-time entry sends the future null vector (1, n), |n| = 1, to K (1, n') with K > 0 and |n'| = 1, where K is the time component of the image and n' its spatial part divided by K"
@@ -7563,7 +7580,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/ConstantCurvature.lean
   decls: [Lightlike.HasConstantCurvature, Lightlike.IsMaximallySymmetric, Lightlike.HasConstantCurvature.of_charts, Lightlike.curvatureAt_of_chart, Lightlike.hasConstantCurvature_minkowski]
-  status: proven
+  status: partial
+  gap: "IsMaximallySymmetric adds constant curvature K to Carroll's definition by n(n+1)/2 Killing fields ((5.44) paragraph), where constant curvature (3.106) is a consequence"
   tier: established
   source:
     refs:
@@ -7623,7 +7641,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/SpaceForms/DeSitterKilling.lean
   decls: [Lightlike.dSForm_eq_minkowski, Lightlike.dSField, Lightlike.dι_dSField, Lightlike.contMDiff_dSField, Lightlike.isKillingAt_dSField, Lightlike.eq_zero_of_vanish_dSIncl, Lightlike.exists_killing_deSitterSpace]
-  status: proven
+  status: partial
+  gap: "the n(n+1)/2 independent Killing fields are proved, but the identification of their Lie algebra with the Lorentz algebra so(1, m+1) is not a declaration"
   tier: established
   source:
     refs:
