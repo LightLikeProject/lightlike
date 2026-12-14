@@ -166,6 +166,117 @@ theorem BWord.eval_jwAbsorbWQ (x y e : L) {i : ℕ} (hi : l₁.length = i)
 
 end Absorb
 
+/-! ### A projector on one leg
+
+A single projector on one leg of a vertex is absorbed as well: the leg projector is idempotent and the two leg
+projectors commute, so `p_x V = p_x Q V = Q V = V` and likewise on the other leg and for `W`. -/
+
+section Leg
+
+variable (a : kˣ) (ν : L → ℕ) (l₁ l₂ : List L)
+
+/-- The projector on the strands `c, …, c + n - 1` is idempotent below the width `n`. -/
+lemma jwAt_idem_at (q : kˣ) (c : ℕ) {n : ℕ} (hd : ∀ j, j < n → chebD (loopVal q) j ≠ 0) :
+    jwAt q c n * jwAt q c n = (jwAt q c n : Module.End k (ModelSpace k)) := by
+  have h := congrArg (sh c) (jwAt_idem (k := k) q (c := n) (N := n) le_rfl hd)
+  rwa [sh_mul, sh_jwAt, zero_add] at h
+
+/-- The two leg projectors of `Q(x, y)` commute. -/
+lemma jwAt_leg_comm (q : kˣ) (x y : ℕ) :
+    jwAt q x y * jwAt q 0 x = (jwAt q 0 x * jwAt q x y : Module.End k (ModelSpace k)) := by
+  have h := jwAt_comm_sh (k := k) q (u := 0) (n := x) (s := x) (by omega) (jwAt q 0 y)
+  rw [sh_jwAt, zero_add] at h
+  exact h.symm
+
+/-- `p_x V = V` and `p_y V = V`, the operator forms. -/
+lemma jwAt_left_mul_Vop (q : kˣ) (x y m : ℕ) (hd : ∀ j, j < max x y → chebD (loopVal q) j ≠ 0) :
+    jwAt q 0 x * Vop q x y m = (Vop q x y m : Module.End k (ModelSpace k)) ∧
+      jwAt q x y * Vop q x y m = (Vop q x y m : Module.End k (ModelSpace k)) := by
+  have hx := jwAt_idem_at (k := k) q 0 (n := x) fun j hj => hd j (lt_of_lt_of_le hj (le_max_left _ _))
+  have hy := jwAt_idem_at (k := k) q x (n := y) fun j hj => hd j (lt_of_lt_of_le hj (le_max_right _ _))
+  have hc := jwAt_leg_comm (k := k) q x y
+  have hQ : Qab q x y * Vop q x y m = (Vop q x y m : Module.End k (ModelSpace k)) := by
+    unfold Vop; rw [← mul_assoc, ← mul_assoc, Qab_idem q x y hd]
+  constructor
+  · rw [← hQ, Qab, ← mul_assoc, ← mul_assoc, hx]
+  · rw [← hQ, Qab, ← mul_assoc, ← mul_assoc, hc, mul_assoc (jwAt q 0 x) (jwAt q x y) (jwAt q x y), hy]
+
+/-- `W p_x = W` and `W p_y = W`, the operator forms. -/
+lemma Wop_mul_jwAt_left (q : kˣ) (x y m : ℕ) (hd : ∀ j, j < max x y → chebD (loopVal q) j ≠ 0) :
+    Wop q x y m * jwAt q 0 x = (Wop q x y m : Module.End k (ModelSpace k)) ∧
+      Wop q x y m * jwAt q x y = (Wop q x y m : Module.End k (ModelSpace k)) := by
+  have hx := jwAt_idem_at (k := k) q 0 (n := x) fun j hj => hd j (lt_of_lt_of_le hj (le_max_left _ _))
+  have hy := jwAt_idem_at (k := k) q x (n := y) fun j hj => hd j (lt_of_lt_of_le hj (le_max_right _ _))
+  have hc := jwAt_leg_comm (k := k) q x y
+  have hQ : Wop q x y m * Qab q x y = (Wop q x y m : Module.End k (ModelSpace k)) := by
+    unfold Wop; rw [mul_assoc, Qab_idem q x y hd]
+  constructor
+  · rw [← hQ, Qab, mul_assoc, mul_assoc, hc, ← mul_assoc (jwAt q 0 x), hx]
+  · rw [← hQ, Qab, mul_assoc, mul_assoc, hy]
+
+theorem BWord.bandsFrom_jwAbsorbVLeg (x y e : L) {i : ℕ} (hi : l₁.length = i) (t : ℕ) (ht : t < 2) :
+    BWord.bandsFrom (l₁ ++ e :: l₂) [.jw (i + t), .V i x y] = BWord.bandsFrom (l₁ ++ e :: l₂) [.V i x y] := by
+  subst hi; interval_cases t <;> box_simp
+
+/-- **`p V = V` on one leg**: a projector on one of the two bands that a vertex `V i x y` produces (`t = 0` the band
+`x`, `t = 1` the band `y`) is absorbed, on the bands `l₁ ++ e :: l₂`, `i = |l₁|`. -/
+theorem BWord.evalFrom_jwAbsorbVLeg (x y e : L) {i : ℕ} (hi : l₁.length = i) (t : ℕ) (ht : t < 2)
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν (l₁ ++ e :: l₂) [.jw (i + t), .V i x y] =
+      BWord.evalFrom a ν (l₁ ++ e :: l₂) [.V i x y] := by
+  subst hi
+  obtain ⟨h0, h1⟩ := jwAt_left_mul_Vop (k := k) (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) hd
+  interval_cases t
+  · box_simp
+    have h' := congrArg (sh (bandStrands ν l₁)) h0
+    rw [sh_mul, sh_jwAt, zero_add] at h'
+    simpa using h'
+  · box_simp
+    have h' := congrArg (sh (bandStrands ν l₁)) h1
+    rw [sh_mul, sh_jwAt, add_comm (ν x) (bandStrands ν l₁)] at h'
+    simpa using h'
+
+theorem BWord.bandsFrom_jwAbsorbWLeg (x y e : L) {i : ℕ} (hi : l₁.length = i) (t : ℕ) (ht : t < 2) :
+    BWord.bandsFrom (l₁ ++ x :: y :: l₂) [.W i e, .jw (i + t)] =
+      BWord.bandsFrom (l₁ ++ x :: y :: l₂) [.W i e] := by
+  subst hi; interval_cases t <;> box_simp
+
+/-- **`W p = W` on one leg**: a projector on one of the two bands that a dual vertex `W i e` joins (`t = 0` the band
+`x`, `t = 1` the band `y`) is absorbed, on the bands `l₁ ++ x :: y :: l₂`, `i = |l₁|`. -/
+theorem BWord.evalFrom_jwAbsorbWLeg (x y e : L) {i : ℕ} (hi : l₁.length = i) (t : ℕ) (ht : t < 2)
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e, .jw (i + t)] =
+      BWord.evalFrom a ν (l₁ ++ x :: y :: l₂) [.W i e] := by
+  subst hi
+  obtain ⟨h0, h1⟩ := Wop_mul_jwAt_left (k := k) (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) hd
+  interval_cases t
+  · box_simp
+    have h' := congrArg (sh (bandStrands ν l₁)) h0
+    rw [sh_mul, sh_jwAt, zero_add] at h'
+    simpa using h'
+  · box_simp
+    have h' := congrArg (sh (bandStrands ν l₁)) h1
+    rw [sh_mul, sh_jwAt, add_comm (ν x) (bandStrands ν l₁)] at h'
+    simpa using h'
+
+/-- **`p V = V` on one leg, inside any word.** -/
+theorem BWord.eval_jwAbsorbVLeg (x y e : L) {i : ℕ} (hi : l₁.length = i) (t : ℕ) (ht : t < 2)
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ e :: l₂)) :
+    BWord.eval a ν (A ++ [.jw (i + t), .V i x y] ++ B) = BWord.eval a ν (A ++ [.V i x y] ++ B) :=
+  BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbVLeg l₁ l₂ x y e hi t ht)
+    (BWord.evalFrom_jwAbsorbVLeg a ν l₁ l₂ x y e hi t ht hd) A hB
+
+/-- **`W p = W` on one leg, inside any word.** -/
+theorem BWord.eval_jwAbsorbWLeg (x y e : L) {i : ℕ} (hi : l₁.length = i) (t : ℕ) (ht : t < 2)
+    (hd : ∀ j, j < max (ν x) (ν y) → chebD (loopVal (a ^ 2)) j ≠ 0)
+    (A : BWord L) {B : BWord L} (hB : BWord.bands B = some (l₁ ++ x :: y :: l₂)) :
+    BWord.eval a ν (A ++ [.W i e, .jw (i + t)] ++ B) = BWord.eval a ν (A ++ [.W i e] ++ B) :=
+  BWord.eval_rewrite a ν (BWord.bandsFrom_jwAbsorbWLeg l₁ l₂ x y e hi t ht)
+    (BWord.evalFrom_jwAbsorbWLeg a ν l₁ l₂ x y e hi t ht hd) A hB
+
+end Leg
+
 /-- Non-vacuity: the two leg projectors and the vertex splitting the band `[2]` fit, with the bands of the vertex. -/
 example : BWord.bandsFrom ([2] : List ℕ) [.jw 0, .jw 1, .V 0 1 1] = some [1, 1] := by decide
 
