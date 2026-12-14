@@ -4825,7 +4825,7 @@
   "citations_via": "OpenAlex"
  },
  "nielsen-petz-2005": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "A simple proof of the strong subadditivity inequality",
@@ -4834,9 +4834,14 @@
     "verified": true,
     "snippet": "arguably the deepest fact known about the von neumann entropy the strong subadditivity inequality is a potent hammer in the quantum information theorist s toolkit this short tutorial describes a simpl",
     "why": null
+   },
+   "eq. (2)": {
+    "verified": true,
+    "snippet": "(2) That is, strong subadditivity expresses the intuition that our uncertainty about A when B and C are known is not more than when only B is known. This intuition is perhaps best 1 2 A simple proof of the strong subaddi",
+    "why": null
    }
   },
-  "citations": 96,
+  "citations": 95,
   "citations_via": "Semantic Scholar"
  },
  "noui-perez-2005": {
@@ -6192,6 +6197,21 @@
   "citations": 1741,
   "citations_via": "Semantic Scholar"
  },
+ "wilde-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "From Classical to Quantum Shannon Theory",
+  "locations": {
+   "Section 11.4.2": {
+    "verified": true,
+    "snippet": "11.4.2 Negative Conditional Quantum Entropy One of the properties of the conditional quantum entropy in Definition 11.4.1 that seems counterintuitive at first sight is that it can be negative. This negativity ho",
+    "why": null
+   }
+  },
+  "citations": 515,
+  "citations_via": "OpenAlex"
+ },
  "witten-2018": {
   "checked": "2026-11-08",
   "exists": true,
@@ -6205,6 +6225,21 @@
    }
   },
   "citations": 138,
+  "citations_via": "Semantic Scholar"
+ },
+ "witten-mini-2018": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A Mini-Introduction To Information Theory",
+  "locations": {
+   "eq. (3.33)": {
+    "verified": true,
+    "snippet": "(3.33) Thus a system A and a purifying system B always have the same entropy. Note that in this situation, since the combined system AB is in a pure state, its entropy SAB vanishes. 15 3.3 Concavity The von Neumann entro",
+    "why": null
+   }
+  },
+  "citations": 167,
   "citations_via": "Semantic Scholar"
  },
  "wolf-2010": {

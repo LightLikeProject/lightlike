@@ -6051,9 +6051,11 @@
   status: proven
   tier: established
   kind: wrapper
-  source: pending
+  source:
+    refs:
+      - {ref: nielsen-petz-2005, location: "eq. (2)", check: "subadditivity"}
   review: kernel-checked
-  note: "Comparison pending: the original is E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, not read; it has no arXiv text, so the source registry cannot verify a location in it and the entry has no registered source. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
+  note: "Compared with Nielsen and Petz (2005), eqs. (1) and (2), p. 1 (read): (1) is S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC) for a density matrix of a three-component system and (2) is S(A|BC) ≤ S(A|B) with S(A|B) = S(ρ_AB) − S(ρ_B), the form here. The original, E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, is not read. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
   since: unreleased
 - id: LL-0460
   title: "The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) is negative, so the classical inequality S(AB) >= S(A) fails"
@@ -6062,9 +6064,12 @@
   decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg, Lightlike.OperatorAlgebras.bell_conditional_entropy]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: wilde-2017, location: "Section 11.4.2", check: "ebit"}
+      - {ref: witten-mini-2018, location: "eq. (3.33)", check: "pure"}
   review: kernel-checked
-  note: "Comparison pending (a textbook value, no location cited). The Bell state is Physlib's Ket.MES (Fin 2), the maximally entangled state (|00> + |11>)/sqrt 2: a pure state has zero entropy and its reduced state is maximally mixed, with entropy log 2. bell_conditional_entropy_neg is qConditionalEnt < 0, which is S(AB) - S(B) = -log 2; with S(B) = S(A) by symmetry this is S(AB) < S(A). These are the trust checks of strong subadditivity (the previous entry)."
+  note: "Compared with Wilde (2017), Section 11.4.2, p. 330, and Witten (2018), eqs. (3.28)-(3.33), p. 15, and p. 18 (read): for the ebit |Φ⁺⟩ the reduced state is maximally mixed and the joint entropy vanishes, so the conditional entropy is −1 in Wilde's base-2 logarithms, −log 2 in the natural logarithm used here; S(A) = S(B) for a pure bipartite state is Witten's (3.33). The Bell state is Physlib's Ket.MES (Fin 2), the maximally entangled state (|00> + |11>)/sqrt 2: a pure state has zero entropy and its reduced state is maximally mixed, with entropy log 2. bell_conditional_entropy_neg is qConditionalEnt < 0, which is S(AB) - S(B) = -log 2; with S(B) = S(A) by symmetry this is S(AB) < S(A). These are the trust checks of strong subadditivity (the previous entry)."
   since: unreleased
 - id: LL-0461
   title: "The standard models of closed surfaces are fixed by orientability and Euler characteristic: the sphere with g handles has χ = 2 − 2g, the connected sum of k + 1 projective planes has χ = 1 − k, and two standard models of the same orientability and the same Euler characteristic are equal"
