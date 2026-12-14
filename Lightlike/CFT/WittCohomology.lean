@@ -283,5 +283,67 @@ theorem shiftCocycle_section :
   ⟨(shiftCocycle_split (K := K)).toLieHom.comp trivSection, fun x => by
     simp [shiftCocycle_split, trivSection]⟩
 
-end Lightlike.CFT
+/-! ### Rosellen's normalisation -/
 
+section Rosellen
+
+omit [CharZero K] in
+/-- Two 2-cochains of the Witt algebra with trivial coefficients are equal when their values on the basis are. -/
+lemma twoCochain_ext_cv {ω ω' : twoCochain K (witt K) (wittTriv K)} (h : ∀ m n : ℤ, cv ω m n = cv ω' m n) :
+    ω = ω' :=
+  Subtype.ext (witt_bilin_ext fun m n => (TrivialLieModule.equiv K (witt K) K).injective (h m n))
+
+/-- A diagonal cochain `ℓₘ ∧ ℓₙ ↦ (m³ a + m b) δ_{m+n,0}` is `12a` times the Virasoro cocycle plus `a + b` times the
+cocycle `m δ_{m+n,0}`. -/
+lemma deltaCochain_eq_of_coeffs (c : ℤ → K) (hc : ∀ m, c (-m) = -c m) (h0 : c 0 = 0) {a b : K}
+    (hab : ∀ n : ℤ, c n = (n : K) ^ 3 * a + n * b) :
+    deltaCochain c hc h0 = (12 * a) • (virasoroCocycle K : twoCochain K (witt K) (wittTriv K)) +
+      (a + b) • shiftCochain := by
+  refine twoCochain_ext_cv fun m n => ?_
+  rw [cv_add, cv_smul, cv_smul, cv_virasoro, cv_shift]
+  simp only [cv, deltaCochain_wittL, LinearEquiv.apply_symm_apply]
+  split_ifs
+  · rw [hab]; ring
+  · ring
+
+/-- **Rosellen, §2.1.5, Lemma (ii), the cocycle part**: the diagonal cochain `ℓₘ ∧ ℓₙ ↦ c_m δ_{m+n,0}` is a 2-cocycle
+if and only if `c_n = n³ a + n b` for some `a, b`, the source's normalisation (`n³` rather than `(n³ - n)/12`). -/
+theorem deltaCochain_mem_twoCocycle_iff (c : ℤ → K) (hc : ∀ m, c (-m) = -c m) (h0 : c 0 = 0) :
+    deltaCochain c hc h0 ∈ twoCocycle K (witt K) (wittTriv K) ↔
+      ∃ a b : K, ∀ n : ℤ, c n = (n : K) ^ 3 * a + n * b := by
+  constructor
+  · intro hω
+    obtain ⟨A, f, hAf⟩ := witt_twoCocycle_eq hω
+    refine ⟨A / 12, -(A / 12) - 2 * TrivialLieModule.equiv K (witt K) K (f (wittL K 0)), fun n => ?_⟩
+    have h := congrArg (fun ω => cv ω n (-n)) hAf
+    simp only [cv_add, cv_smul, cv_virasoro, cv_d₁₂, add_neg_cancel, if_true] at h
+    have hd : cv (deltaCochain c hc h0) n (-n) = c n := by
+      simp [cv, deltaCochain_wittL]
+    rw [hd] at h
+    rw [h]
+    push_cast
+    ring
+  · rintro ⟨a, b, hab⟩
+    rw [deltaCochain_eq_of_coeffs c hc h0 hab]
+    exact Submodule.add_mem _ (Submodule.smul_mem _ _ (virasoroCocycle K).2)
+      (Submodule.smul_mem _ _ (shiftCocycle (K := K)).2)
+
+/-- **Rosellen, §2.1.5, Lemma (ii), the coboundary part**: a diagonal cocycle `ℓₘ ∧ ℓₙ ↦ (m³ a + m b) δ_{m+n,0}` is a
+coboundary if and only if `a = 0`. -/
+theorem deltaCochain_coboundary_iff (c : ℤ → K) (hc : ∀ m, c (-m) = -c m) (h0 : c 0 = 0) {a b : K}
+    (hab : ∀ n : ℤ, c n = (n : K) ^ 3 * a + n * b) :
+    (∃ f : witt K →ₗ[K] wittTriv K, deltaCochain c hc h0 = d₁₂ K (witt K) (wittTriv K) f) ↔ a = 0 := by
+  have hshift : (shiftCochain (K := K)) = d₁₂ K (witt K) (wittTriv K) shiftPrimitive := shiftCochain_eq_d₁₂
+  rw [deltaCochain_eq_of_coeffs c hc h0 hab, hshift, ← map_smul]
+  constructor
+  · rintro ⟨f, hf⟩
+    have h := witt_twoCocycle_unique (A := 12 * a) (A' := 0) (f := (a + b) • shiftPrimitive) (f' := f)
+      (by rw [hf, zero_smul, zero_add])
+    have h12 : (12 : K) ≠ 0 := by norm_num
+    exact (mul_eq_zero.1 h).resolve_left h12
+  · rintro rfl
+    exact ⟨(0 + b) • shiftPrimitive, by rw [mul_zero, zero_smul, zero_add]⟩
+
+end Rosellen
+
+end Lightlike.CFT

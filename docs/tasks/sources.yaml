@@ -2060,6 +2060,8 @@ milestones:
     class: sourced
     refs:
       - {ref: dms-1997, location: "Chapter: The Operator Formalism|10.1007/978-1-4612-2256-9_6"}
+      - {ref: ginsparg-1988, location: "Section 3.1", check: "central charge"}
+      - {ref: ginsparg-1988, location: "Section 3.3", check: "Virasoro algebra"}
   CF3:
     class: sourced
     refs:
