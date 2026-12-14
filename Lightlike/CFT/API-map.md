@@ -24,7 +24,10 @@ characteristic zero, with `L₋₂ v` and `L₋₁² v` linearly independent, an
 algebra with trivial coefficients is a unique multiple of the Virasoro cocycle plus a coboundary, so the second
 cohomology is one-dimensional, spanned by the class of the Virasoro cocycle [4] {2}; a symmetric form
 such as `δ_{m+n,0}` is not even a 2-cochain [4]. The coboundary `m · δ_{m+n,0}` gives a split extension: it is
-isomorphic to the trivial one and has a Lie algebra section [4]. The free boson: on the Fock module of momentum `p`
+isomorphic to the trivial one and has a Lie algebra section [4]. The Witt and Virasoro algebras are perfect, every 2-cocycle of the Witt algebra with values in a trivial
+module `V` is `vir ⊗ a` plus a coboundary with `a ∈ V` unique, and so the Virasoro algebra is the universal central
+extension of the Witt algebra: every central extension of the Witt algebra receives exactly one Lie algebra
+homomorphism from it over the Witt algebra [10] {2}. The free boson: on the Fock module of momentum `p`
 (basis: multisets of positive integers) the modes satisfy the Heisenberg relations `[a_m, a_n] = m δ_{m+n,0}`, and the
 normal-ordered `Lₙ = ½ Σ_k :a_{n-k} a_k:` satisfy the Virasoro relations with central charge `c = 1` on the whole
 module, for all `m, n ∈ ℤ`, in characteristic zero; operators satisfying the relations give a Lie algebra homomorphism
@@ -73,6 +76,10 @@ determinant at higher levels and tensor products of modules are not covered yet.
 9. Lightlike/CFT/FreeFieldCentralCharges.lean - `Lightlike.CFT.IsVirasoroRel.unique`,
    `Lightlike.CFT.free_field_ghost_cancellation`, `Lightlike.CFT.bcL_centralCharge_unique`,
    `Lightlike.CFT.bgL_centralCharge_unique`
+10. Lightlike/CFT/WittUniversal.lean - `Lightlike.CFT.virProj`, `Lightlike.CFT.witt_perfect`,
+   `Lightlike.CFT.virasoro_perfect`, `Lightlike.CFT.virasoroCocycleVec`, `Lightlike.CFT.witt_twoCocycle_eq_vec`,
+   `Lightlike.CFT.witt_twoCocycle_unique_vec`, `Lightlike.CFT.virasoro_isCentralExtension`,
+   `Lightlike.CFT.virasoro_universal`
 
 ## References
 
