@@ -473,8 +473,12 @@
   tier: established
   source:
     refs:
-      - {ref: gurau-2008, location: "Theorem 1", check: "saddle"}
+      - {ref: gurau-2008, location: "eq. (36)", check: "imaginary part"}
+      - {ref: gurau-2008, location: "eq. (40)", check: "dihedral angle"}
+      - {ref: gurau-2008, location: "eq. (43)", check: "saddle point"}
+      - {ref: gurau-2008, location: "eq. (32)", check: "Substituting"}
   review: kernel-checked
+  note: "Compared with the saddle-point steps of Gurau's proof of Theorem 1, not with Theorem 1 itself (the 6j law, LL-0290): im_phase_saddle is (36) with (40), the imaginary part of the phase at the saddle x+ is the sum of the lengths times the exterior dihedral angles; re_phase_saddle is (43), h + Re f = 0, the real part cancels the prefactor rate; d2phase_saddle is (32) with (31), the second derivative of the phase times the product of the factors is -i sqrt(Delta), with sqrt(Delta) = 24 V as used in (44)."
   since: 0.1.0
 - id: LL-0035
   title: The 4D Pachner move is an involution that preserves the Euler characteristic
@@ -483,9 +487,7 @@
   decls: [Lightlike.FourD.Complex4.move_move, Lightlike.FourD.Complex4.euler4_move]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+  source: pending
   review: kernel-checked
   since: 0.1.0
 - id: LL-0036
@@ -495,9 +497,7 @@
   decls: [Lightlike.FourD.Complex4.isOrientable_move_iff]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+  source: pending
   review: kernel-checked
   since: 0.1.0
 - id: LL-0037
@@ -608,7 +608,8 @@
   area: Regge
   file: Lightlike/Regge/Geodesic/DistExpansion.lean
   decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion, Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint]
-  status: proven
+  status: partial
+  gap: "Brewin (11.21) expands (Δs)² in Riemann normal coordinates through Δ5 (terms in ∇R, ∇∇R, R², ∇³R); the decls give the coordinate jet with second derivatives of g only and remainder C‖w‖⁵, with no term-by-term comparison to (11.21b-e)"
   tier: established
   source:
     refs:
@@ -3917,7 +3918,8 @@
   area: PonzanoRegge
   file: Lightlike/Asymptotics/SaddleAssembly.lean
   decls: [Lightlike.Asymptotics.racahSumAsymptotics]
-  status: proven
+  status: partial
+  gap: "Gurau's Theorem 1 is the asymptotics of the 6j symbol (Racah's sum times the Stirling prefactor of eq. (8)), with relative error 1 + O(1/k) and integer or half-integer spins; racahSumAsymptotics is the normalised Racah sum only, with an additive o(1) error and no rate, for integer spins"
   tier: established
   source:
     refs:
@@ -4472,7 +4474,8 @@
   area: Regge
   file: Lightlike/Upstream/GeodesicExpansion/Final.lean
   decls: [Lightlike.Upstream.GeodesicExpansion.IsRiemMetric.riemannianEDist_sq_expansion, Lightlike.Upstream.GeodesicExpansion.IsRiemMetric.riemannianEDist_sq_expansion_midpoint]
-  status: proven
+  status: partial
+  gap: "Brewin (11.21) expands (Δs)² in Riemann normal coordinates through Δ5 (terms in ∇R, ∇∇R, R², ∇³R); the decls give the quartic coordinate jet F_x(y−x) for riemannianEDist on an open subset of R^n with remainder C‖y−x‖⁵, with no term-by-term comparison to (11.21b-e)"
   tier: established
   source:
     refs:
@@ -5433,11 +5436,9 @@
   decls: [Lightlike.FourD.Complex4.bdryTets_move, Lightlike.FourD.Complex4.isPseudo4_move_iff, Lightlike.FourD.Complex4.isClosed4_move_iff]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+  source: pending
   review: kernel-checked
-  note: "Compared with Lickorish (1999), Section 2 (bistellar move: remove A * boundary(B), insert boundary(A) * B, for lk(A, K) = boundary(B) and B not in K) and Theorem 5.9 (closed combinatorial n-manifolds are PL homeomorphic iff bistellar equivalent) (read): the move is the one of this entry. The statements here, that a 4D move leaves the boundary tetrahedra unchanged and preserves the pseudo-manifold and closedness conditions defined in Boundary.lean, are combinatorial properties of the library's definitions that the paper does not state; for closed manifolds the preservation of the combinatorial manifold property is implicit in Theorem 5.9. The move is the one of LL-0035 (an involution, IsMove precondition on a pair of complementary faces of a 5-simplex)."
+  note: "Compared with Lickorish (1999), Section 2 (bistellar move: remove A * boundary(B), insert boundary(A) * B, for lk(A, K) = boundary(B) and B not in K) and Theorem 5.9 (closed combinatorial n-manifolds are PL homeomorphic iff bistellar equivalent) (read): the move is the one of this entry. The statements here, that a 4D move leaves the boundary tetrahedra unchanged and preserves the pseudo-manifold and closedness conditions defined in Boundary.lean, are combinatorial properties of the library's definitions that the paper does not state; for closed manifolds the preservation of the combinatorial manifold property is implicit in Theorem 5.9. Theorem 5.9 is therefore not cited for this entry; source pending. The move is the one of LL-0035 (an involution, IsMove precondition on a pair of complementary faces of a 5-simplex)."
   since: unreleased
 - id: LL-0408
   title: "The Spin(4) representation (j₊, j₋) = (n/2, m/2) is unitary and continuous: the matrices of the tensor product of two SU(2) spin representations are unitary, depend continuously on the group element, and the tensor form preserves the inner product"
