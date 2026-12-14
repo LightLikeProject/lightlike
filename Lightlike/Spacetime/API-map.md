@@ -21,8 +21,8 @@ Under a smooth change of coordinates the Riemann tensor, the Ricci tensor and th
 transform as tensors, and solutions of the vacuum Einstein equations pull back to solutions, for any cosmological constant [3].
 
 A Lorentzian metric on a smooth manifold modelled on `ℝⁿ` is a smooth symmetric bilinear form on
-each tangent space with signature (−,+,…,+), in the mostly-plus convention {2} [4]. In every chart
-of the atlas its components form a coordinate metric of Lorentzian signature [5].
+each tangent space with signature (−,+,…,+), in the mostly-plus convention {2} [4]. In the preferred chart
+at each point its components form a coordinate metric of Lorentzian signature [5].
 
 On a manifold modelled on a normed space the Lie bracket of vector fields is the commutator of derivations of smooth functions, `[X, Y] g = X (Y g) - Y (X g)` [9]; Mathlib has this for a vector space only, and the identity is the step for the tensoriality of the curvature below.
 
@@ -157,7 +157,7 @@ Causal simplicity implies stable causality [166].
 13. Lightlike/Spacetime/ChartCurvature.lean - `gamHat`, `mdiffAt_gamHat`, `hat_cov`, `hv_bracket`,
    `Rhat`, `curvature_hat`, `curvatureAt_apply_proved`
 14. Lightlike/Spacetime/CurvatureSymmetries.lean - `bianchi_first_proved`, `riemannLowerAt_antisymm_last`,
-   `riemannLowerAt_pair_symm`, `ricciAt_symm_proved`
+   `riemannLowerAt_pair_symm`, `ricciAt_symm_proved`, `curvatureAt_antisymm_left`
 15. Lightlike/Spacetime/ChartAgreement.lean - `riemann_coord_comp`, `ricciAt_coord`, `scalarCurvatureAt_coord`,
    `satisfiesEinstein_iff_chart_proved`
 16. Lightlike/Spacetime/BianchiSecond.lean - `bianchi_second_proved`
@@ -192,7 +192,7 @@ Causal simplicity implies stable causality [166].
 45. Lightlike/Spacetime/EnergyConditionsField.lean - `LorentzianMetric.NullECField`, `LorentzianMetric.fluidField_dominantEC_iff`, `LorentzianMetric.nullECField_iff_ricci`, `LorentzianMetric.strongECField_iff_ricci`, `LorentzianMetric.dominantECField_iff_einstein`, `LorentzianMetric.weakECField_iff_einstein`, `LorentzianMetric.fluidField_nullEC_iff`, `LorentzianMetric.fluidField_weakEC_iff`, `LorentzianMetric.fluidField_strongEC_iff`, `LorentzianMetric.fluidField_dust`, `LorentzianMetric.scalarField_const_violates_weak`, `LorentzianMetric.emField_nullEC`: the energy conditions of a stress-energy field on a Lorentzian 4-manifold, the perfect-fluid forms, and the equivalence of the physical and geometric forms under the Einstein equations.
 46. Lightlike/Spacetime/EnergyConditionsPhyslib.lean - `fluid_nullEC_iff_physlib`, `fluid_weakEC_iff_physlib`, `fluid_strongEC_iff_physlib`, `fluid_dominantEC_iff_physlib`: for a perfect fluid the tensor energy conditions are Physlib's effective energy conditions on a cosmic fluid at c = 1.
 47. Lightlike/Spacetime/HypersurfaceConstraints.lean - `curvatureAt_linear`, `ricciAt_frame`, `scalarCurvatureAt_frame`, `exists_frame`, `hamiltonian_constraint`, `momentum_constraint`: the Hamiltonian and momentum constraints from the contracted Gauss and Codazzi relations.
-48. Lightlike/Spacetime/EnergyConditionsEM.lean - `exists_frame_of_timelike`, `em_weakEC`, `em_dominantEC`, `em_strongEC_of_eq`, `emT_traceless`, `em_strongEC_dim`: every unit timelike vector starts a Lorentz frame; the electromagnetic field satisfies the weak, dominant and strong energy conditions.
+48. Lightlike/Spacetime/EnergyConditionsEM.lean - `exists_frame_of_timelike`, `em_weakEC`, `em_nullEC_dim`, `em_dominantEC`, `em_strongEC_of_eq`, `emT_traceless`, `em_strongEC_dim`: every unit timelike vector starts a Lorentz frame; the electromagnetic field satisfies the weak, dominant and strong energy conditions.
 49. Lightlike/Spacetime/RiccatiFocusing.lean - `focusing`: the focusing lemma for the Riccati inequality.
 50. Lightlike/Spacetime/RaychaudhuriAlgebra.lean - `Raychaudhuri.raychaudhuri_algebra`: the index computation of the Raychaudhuri identity.
 51. Lightlike/Spacetime/RaychaudhuriCoord.lean - `covD`, `expansion`, `covDMat`, `shear`, `rotation`, `pd_covD`, `raychaudhuri_coord`, `raychaudhuri_equation`: Raychaudhuri's identity and equation for a geodesic field in coordinates.

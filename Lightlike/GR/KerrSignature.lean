@@ -31,7 +31,7 @@ lemma isOpen_kerrUext : IsOpen (kerrUext M a) := by
         (isOpen_lt (continuous_apply 2) continuous_const)))
 
 lemma kerrUext_sub : kerrUext M a ⊆ kerrU M a :=
-  fun _ hy => ⟨hy.1, hy.2.1.ne', hy.2.2.1, hy.2.2.2⟩
+  fun _ hy => ⟨(kerrS_pos a hy.1).ne', hy.2.1.ne', hy.2.2.1, hy.2.2.2⟩
 
 /-- **Completing the square in the `(t, φ)` block.** -/
 theorem block_congruent (g00 g03 g33 g11 g22 : ℝ) (h33 : 0 < g33) (h11 : 0 < g11) (h22 : 0 < g22)
@@ -114,7 +114,7 @@ lemma isOpen_kerrUint : IsOpen (kerrUint M a) := by
         (isOpen_lt (continuous_apply 2) continuous_const)))
 
 lemma kerrUint_sub : kerrUint M a ⊆ kerrU M a :=
-  fun _ hy => ⟨hy.1, hy.2.1.ne, hy.2.2.1, hy.2.2.2⟩
+  fun _ hy => ⟨(kerrS_pos a hy.1).ne', hy.2.1.ne, hy.2.2.1, hy.2.2.2⟩
 
 /-- **Completing the square inside the horizon**: `g_rr < 0` (`r` is timelike) and the `(t, φ)` block is
 positive definite. -/

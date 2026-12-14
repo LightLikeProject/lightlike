@@ -75,9 +75,11 @@ tetrahedra glued along a triangle violate `N₂ = 2N₃` [10].
    `PL.SComplex.IsClosedCombManifold.two_mul_card_eq`, `PL.SComplex.euler_eq_sum_card`,
    `PL.SComplex.IsClosedCombManifold.euler_link`,
    `PL.SComplex.IsClosedCombManifold.dehnSommerville_link`,
-   `PL.SComplex.IsClosedCombManifold.dehnSommerville`
+   `PL.SComplex.IsClosedCombManifold.dehnSommerville`, `PL.SComplex.IsClosedCombManifold.euler_relation`,
+   `PL.SComplex.IsClosedCombManifold.euler_relation_eq`
 2. Lightlike/DynamicalTriangulations/Action.lean - `DynamicalTriangulations.dtAction`
-   (the action), `PL.IsCombManifold4.card_triangles`,
+   (the action), `PL.IsCombManifold4.card_triangles`, `PL.IsCombManifold4.euler4_eq_euler`,
+   `PL.IsCombManifold4.euler4_eq_of_stellarEquiv`,
    `DynamicalTriangulations.dtAction_eq`, `FourD.Complex4.card_faces_zero_move`,
    `DynamicalTriangulations.dtAction_move` (change under 2-4, 3-3 and 4-2 moves),
    `FourD.Complex4.card_faces_zero_move_one_five`, `DynamicalTriangulations.dtAction_move_one_five`

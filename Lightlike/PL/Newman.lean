@@ -14,6 +14,8 @@ the dimension.
 
 * `SComplex.StellarEquiv.of_plHomeomorphic`: **Newman's theorem**, for complexes that either both
   have the empty face or both have none.
+* `SComplex.plHomeomorphic_iff_stellarEquiv`: with the easy direction, Lickorish's Theorem 4.5 as an
+  equivalence.
 * `SComplex.derivedBoundary_isSphere_of_infinite`, `SComplex.cutSpheres_of_infinite`,
   `SComplex.isSB_of_polytope_boundary_of_infinite`: the sphere results that assumed stellar
   equivalence of lower-dimensional subdivisions, now without that assumption.
@@ -76,6 +78,15 @@ theorem isSB_of_polytope_boundary_of_infinite {κ : Type*} [Fintype κ] [Nonempt
     (hspace : γ.space = {x | x ∈ A ∧ (∀ k, g k x ≤ 0) ∧ ∃ k, g k x = 0}) :
     IsSB false d γ :=
   isSB_of_polytope_boundary (subdivStellar _) A hd hvA g hneg hbdd hγ h₀γ hγn hspace
+
+/-- **PL homeomorphism and stellar equivalence agree** (Lickorish, Theorem 4.5): two simplicial
+complexes that either both contain the empty face or both do not are PL homeomorphic if and only if
+they are stellar equivalent. In Lickorish the empty simplex is a face of every simplex, so the two
+n-dimensional complexes of Theorem 4.5 both contain it; the hypothesis `h0` only excludes comparing
+the complex with no faces at all with one that has a face. -/
+theorem plHomeomorphic_iff_stellarEquiv {K L : SComplex V} (h0 : ∅ ∈ K ↔ ∅ ∈ L) :
+    PLHomeomorphic K L ↔ StellarEquiv K L :=
+  ⟨StellarEquiv.of_plHomeomorphic h0, PLHomeomorphic.of_stellarEquiv⟩
 
 end SComplex
 end Lightlike.PL

@@ -69,6 +69,12 @@ lemma measurable_ptCount_nat {B : Set α} (hB : MeasurableSet B) :
     have h := (measurable_ptCount_real B hB n).nat_floor
     simpa only [Nat.floor_natCast] using h
 
+/-- The counting measure of a configuration is finite, with values in `ℕ`. -/
+lemma configMeasure_finite_nat (p : ℕ × (ℕ → α)) :
+    IsFiniteMeasure (configMeasure p) ∧ ∀ B, MeasurableSet B → ∃ n : ℕ, configMeasure p B = n :=
+  ⟨⟨by rw [configMeasure_apply _ MeasurableSet.univ]; exact ENNReal.natCast_lt_top _⟩,
+    fun B hB => ⟨_, configMeasure_apply p hB⟩⟩
+
 /-- The superposition of the pieces: `∑ⱼ ∑_{i < nⱼ} δ_{xⱼᵢ}`. -/
 noncomputable def superN (ω : ℕ → ℕ × (ℕ → α)) : Measure α :=
   Measure.sum fun j => configMeasure (ω j)
@@ -78,6 +84,10 @@ lemma superN_apply (ω : ℕ → ℕ × (ℕ → α)) {B : Set α} (hB : Measura
     superN ω B = ∑' j, (ptCount B (ω j).1 (ω j).2 : ℝ≥0∞) := by
   rw [superN, Measure.sum_apply _ hB]
   simp_rw [configMeasure_apply _ hB]
+
+/-- The superposition is a point configuration. -/
+lemma isCountingSum_superN (ω : ℕ → ℕ × (ℕ → α)) : IsCountingSum (superN ω) :=
+  ⟨fun j => configMeasure (ω j), fun j => configMeasure_finite_nat (ω j), rfl⟩
 
 lemma measurable_superN : Measurable (superN (α := α)) := by
   refine Measure.measurable_of_measurable_coe _ fun B hB => ?_
