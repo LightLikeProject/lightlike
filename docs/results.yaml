@@ -2707,7 +2707,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantization.lean
   decls: [Lightlike.OperatorAlgebras.FockRep.gamma, Lightlike.OperatorAlgebras.FockRep.gamma_W_Ω, Lightlike.OperatorAlgebras.FockRep.norm_gamma_le, Lightlike.OperatorAlgebras.FockRep.gamma_comp, Lightlike.OperatorAlgebras.FockRep.adjoint_gamma, Lightlike.OperatorAlgebras.FockRep.gamma_mem_unitary_iff, Lightlike.OperatorAlgebras.FockRep.norm_le_one_of_gamma]
-  status: proven
+  status: partial
+  gap: "the second quantization as p^{⊗n} on the n-particle spaces of the symmetric Fock space Γ_s(Z) (Dereziński Sec. 5.2, 5.5), for p: Z₁ → Z₂ and closed operators: here Γ(p) is defined through the exponential vectors of a Fock representation (a cyclic vacuum with ⟨Ω, W f Ω⟩ = exp(-|f|²/4)), for bounded p on one space"
   tier: established
   source:
     refs:
@@ -5163,7 +5164,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARShaleMain.lean
   decls: [Lightlike.OperatorAlgebras.CARShale.fermionic_shale_of_HS, Lightlike.OperatorAlgebras.CARShale.exists_vacuum_of_HS, Lightlike.OperatorAlgebras.CARShale.decoupling]
-  status: proven
+  status: partial
+  gap: "the antisymmetric Fock space Γ_a(Z) itself (Dereziński Sec. 5.3): the implementer is built on a Hilbert space with a basis indexed by finite subsets, a model of Γ_a(Z) without the identification"
   tier: established
   source:
     refs:
@@ -5176,7 +5178,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARShaleUnique.lean
   decls: [Lightlike.OperatorAlgebras.CARShale.implementer_unique]
-  status: proven
+  status: partial
+  gap: "the antisymmetric Fock space Γ_a(Z) itself (Dereziński Sec. 5.3), and the homomorphism O₂(Y) → U(Γ_a(Z))/U(1) of Theorem 31 (2): uniqueness up to a phase is proved on a Hilbert space with a basis indexed by finite subsets, a model of Γ_a(Z) without the identification"
   tier: established
   source:
     refs:
