@@ -30,7 +30,16 @@ connectivity overcounts at n = 3 (a torus beside a sphere). There are 3ⁿ Cat_n
 Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex and Tutte's map–quadrangulation bijection
 together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}. The pointing step is proven: a planar quadrangulation with
 n faces has n + 2 vertices by Euler's formula, and relabellings act freely on rooted pointed maps, so there are n + 2
-times as many rooted pointed quadrangulations as rooted ones [6]. The two bijections are stated, not yet proven.
+times as many rooted pointed quadrangulations as rooted ones [6].
+A connected map has Euler characteristic at most 2: for a permutation σ and an involution τ, the cycles of σ, τ and
+στ number at most the number of darts plus twice the number of components, proven by splitting off one
+transposition of τ at a time [7]. By this bound a planar quadrangulation is bipartite: its double cover
+(the edges change sheet) has Euler characteristic 4, so it is disconnected, and the sheets colour the vertices [8].
+Tutte's bijection is proven: the quadrangulation of a map has one edge per corner, joining the vertex and the
+face of the corner; it keeps the Euler characteristic and connectivity, and the map is recovered on the black
+darts of the bipartition, so rooted planar maps with n edges and rooted planar quadrangulations with n faces
+correspond [9]. Tutte's count therefore depends only on the Cori–Vauquelin–Schaeffer bijection, which is stated,
+not yet proven.
 
 ## Lean References
 
@@ -48,6 +57,14 @@ times as many rooted pointed quadrangulations as rooted ones [6]. The two biject
    `RandomGeometry.PlanarMap.tutteCount_of`
 6. Lightlike/RandomGeometry/PlanarMaps/Pointing.lean - `RandomGeometry.PlanarMap.cardPointedQuadrangulation`,
    `RandomGeometry.PlanarMap.card_pointed_eq_mul`, `RandomGeometry.PlanarMap.PreMap.numCycles_σ_of_quadrangulation`
+7. Lightlike/RandomGeometry/PlanarMaps/EulerBound.lean - `RandomGeometry.PlanarMap.PreMap.euler_le_two`,
+   `RandomGeometry.PlanarMap.numCycles_add_le`, `RandomGeometry.PlanarMap.numCycles_mul_swap_add_one`,
+   `RandomGeometry.PlanarMap.not_sameCycle_mul_swap`
+8. Lightlike/RandomGeometry/PlanarMaps/Bipartite.lean - `RandomGeometry.PlanarMap.PreMap.exists_bipartition`,
+   `RandomGeometry.PlanarMap.numCycles_liftσ`, `RandomGeometry.PlanarMap.not_conn_sheets`
+9. Lightlike/RandomGeometry/PlanarMaps/TutteMap.lean - `RandomGeometry.PlanarMap.mapsEquivQuadrangulations`,
+   `RandomGeometry.PlanarMap.tutteCount_of_cvs`, `RandomGeometry.PlanarMap.PreMap.tutte`,
+   `RandomGeometry.PlanarMap.PreMap.euler_tutte`, `RandomGeometry.PlanarMap.PreMap.isConnected_tutte_iff`
 
 ## References
 

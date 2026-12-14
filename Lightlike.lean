@@ -1205,6 +1205,7 @@ import Lightlike.OperatorAlgebras.Semigroup.Defs
 import Lightlike.OperatorAlgebras.Semigroup.ExpBound
 import Lightlike.OperatorAlgebras.Semigroup.ExpMVT
 import Lightlike.OperatorAlgebras.Semigroup.Generation
+import Lightlike.OperatorAlgebras.Semigroup.QuasiContraction
 import Lightlike.OperatorAlgebras.Semigroup.Generator
 import Lightlike.OperatorAlgebras.Semigroup.LaplaceResolvent
 import Lightlike.OperatorAlgebras.Semigroup.Limit
@@ -1345,6 +1346,9 @@ import Lightlike.RandomGeometry.GaltonWatson.Lagrange
 import Lightlike.RandomGeometry.GaltonWatson.LocalLimit
 import Lightlike.RandomGeometry.PlanarMaps.Statements
 import Lightlike.RandomGeometry.PlanarMaps.Pointing
+import Lightlike.RandomGeometry.PlanarMaps.EulerBound
+import Lightlike.RandomGeometry.PlanarMaps.Bipartite
+import Lightlike.RandomGeometry.PlanarMaps.TutteMap
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
