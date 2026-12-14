@@ -177,8 +177,9 @@
     refs:
       - {ref: brocker-tom-dieck-1985, location: "Chapter: Elementary Representation Theory|10.1007/978-3-662-12918-0_2"}
       - {ref: lawson-michelsohn-1989, location: "Chapter: I. Clifford Algebras, Spin Groups and Their Representations|10.1515/9781400883912-004"}
+      - {ref: martin-dussaud-2019, location: "§7.1", check: "cartesian product"}
   review: kernel-checked
-  note: "T-UP-10 (G3-149) is not started: the upstream form needs the classification of the representations of SU(2) and the double cover in Mathlib first (T-UP-2, T-UP-8), which this project has not upstreamed."
+  note: "T-UP-10 (G3-149) is not started: the upstream form needs the classification of the representations of SU(2) and the double cover in Mathlib first (T-UP-2, T-UP-8), which this project has not upstreamed. Martin-Dussaud (arXiv:1902.08439) §7.1 (read): the Lie algebra of SU(2) × SU(2) and sl2(C)_R share their finite-dimensional representation theory, and by Peter-Weyl the irreps of a cartesian product are the tensor products of irreps of the factors, the representations (j1, j2) on Q_j1 ⊗ Q_j2; spin4Rep_complete states this for continuous irreducible representations of Spin4 = SU(2) × SU(2) on ℂ^d, with spin4Mat n m the (n/2, m/2) representation."
   since: 0.1.0
 - id: LL-0013
   title: Clebsch–Gordan decomposition of (j₊, j₋) on the diagonal SU(2)
@@ -191,8 +192,9 @@
     refs:
       - {ref: edmonds-1957, location: "Chapter: Chapter 3. The Coupling of Angular Momentum Vectors|10.1515/9781400884186-004"}
       - {ref: varshalovich-1988, location: "Chapter: Clebsch-Gordan Coefficients and 3jm Symbols|10.1142/9789814415491_0009"}
+      - {ref: martin-dussaud-2019, location: "eq. (7)", check: "direct sum of irreps"}
   review: kernel-checked
-  note: "The comparison with Edmonds (1957) and Varshalovich et al. (1988) is pending: the books were not read at the cited locations."
+  note: "The comparison with Edmonds (1957) and Varshalovich et al. (1988) is pending: the books were not read at the cited locations. Martin-Dussaud (arXiv:1902.08439) §5.1, eq. (7) (read): Q_j1 ⊗ Q_j2 is equivalent, as a representation of SU(2), to the direct sum of Q_k for k from |j1 - j2| to j1 + j2; spin4_diag_clebschGordan is this for the restriction of the (n/2, m/2) representation of Spin4 to the diagonal SU(2), with the blocks of spin (n + m)/2 - k for k ≤ min(n, m) (cgMat)."
   since: 0.1.0
 - id: LL-0014
   title: SL(2,ℂ) is unimodular
@@ -4552,26 +4554,31 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARBogoliubov.lean
   decls: [Lightlike.OperatorAlgebras.bogAnn_bogCre_anticomm, Lightlike.OperatorAlgebras.bogAnn_anticomm, Lightlike.OperatorAlgebras.isCARPairs_bog, Lightlike.OperatorAlgebras.bog_inv, Lightlike.OperatorAlgebras.isCAROn_bogFam, Lightlike.OperatorAlgebras.isIrreducibleCAR_bogFam, Lightlike.OperatorAlgebras.bogoliubov_implementable]
-  status: proven
+  status: partial
+  gap: "Dereziński (2006), Theorem 11, p. 17, states that every orthogonal transformation is implemented by a unitary unique up to a phase; only the existence of the implementer is proved here, not its uniqueness up to a phase or the homomorphism property of r ↦ U_r. Section 7.3, p. 31, characterises orthogonality by four block conditions (iff); only the sufficiency of the Bogoliubov conditions is proved, not their necessity."
   tier: established
   source:
     refs:
       - {ref: derezinski-2006, location: "Theorem 10, p. 17", check: "Theorem 10"}
+      - {ref: derezinski-2006, location: "Theorem 11, p. 17", check: "Theorem 11"}
+      - {ref: derezinski-2006, location: "Section 7.3, p. 31", check: "orthogonal transformations"}
   review: kernel-checked
-  note: "The implementer exists by the uniqueness of irreducible representations of the CAR over R^{2n} (Dereziński Theorem 10, p. 17, read; the file CARUnique.lean, entry above), applied to the original and the transformed Majorana families. The Bogoliubov conditions alpha alpha* + beta beta* = 1, alpha beta^T + beta alpha^T = 0 and the formulas are computed here; no statement of Section 7 on fermionic Bogoliubov transformations was read, so no comparison with it is claimed. WEAKER: only sufficiency of the two conditions is proved (necessity, that a CAR-preserving map has them, is not), only finitely many modes (the infinite-mode criterion, beta Hilbert-Schmidt, is not formalised), and the spaces are finite-dimensional with modes indexed by Fin n. For one mode the conditions force alpha beta = 0 (TestsCARBogoliubov: one_mode_trivial), the fermionic contrast to |alpha|^2 - |beta|^2 = 1."
+  note: "The implementer exists by the uniqueness of irreducible representations of the CAR over R^{2n} (Dereziński Theorem 10, p. 17, read; the file CARUnique.lean, entry above), applied to the original and the transformed Majorana families. The Bogoliubov conditions alpha alpha* + beta beta* = 1, alpha beta^T + beta alpha^T = 0 and the formulas are computed here; compared with Dereziński (2006), Section 7.3, p. 31 (read): writing r on Y = Re(Z ⊕ Z̄) as the block matrix (p, q; q̄, p̄), r is orthogonal iff p*p + q#q = 1, p#q + q*p = 0, pp* + qq* = 1, pq# + qp# = 0; the conditions here are the last two with p = alpha, q = beta, which in finite dimensions already make r orthogonal. Theorem 11, p. 17 (read): for dim Y even, every r ∈ O(Y) is implemented, U φ(y) U* = φ(ry), by a unitary unique up to a phase; the implementer here is its existence part (the phase uniqueness and the group homomorphism are not stated). WEAKER: only sufficiency of the two conditions is proved (necessity, that a CAR-preserving map has them, is not), only finitely many modes (the infinite-mode criterion, beta Hilbert-Schmidt, is not formalised), and the spaces are finite-dimensional with modes indexed by Fin n. For one mode the conditions force alpha beta = 0 (TestsCARBogoliubov: one_mode_trivial), the fermionic contrast to |alpha|^2 - |beta|^2 = 1."
   since: unreleased
 - id: LL-0340
   title: "Bogoliubov vacua of the CAR: a vector killed by every transformed annihilation operator has two-point functions <a_i Psi, a_j Psi> = (beta* beta)_ij |Psi|^2, <c_i Psi, c_j Psi> = (alpha* alpha)_ij |Psi|^2, <a_i Psi, c_j Psi> = (beta* alpha)_ij |Psi|^2; it exists for the Jordan-Wigner representation and is unique up to a scalar"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARQuasiFree.lean
   decls: [Lightlike.OperatorAlgebras.bogVacuum_inner_a_a, Lightlike.OperatorAlgebras.bogVacuum_inner_c_c, Lightlike.OperatorAlgebras.bogVacuum_inner_a_c, Lightlike.OperatorAlgebras.bogVacuum_exists, Lightlike.OperatorAlgebras.bogVacuum_unique, Lightlike.OperatorAlgebras.exists_bogVacuum_jordanWigner]
-  status: proven
+  status: partial
+  gap: "The two-point functions of a Bogoliubov vacuum, the main content of the title, are stated in no source read. Dereziński (2006), Theorem 29, p. 30, defines the vacuum by the explicit Gaussian formula (55), Ωc = det(1 + cc*)^(-1/4) exp(a*(c)/2) Ω, and states that it is the unique such vector; the formula (55) is not formalised (existence here comes from the implementing unitary), only existence and uniqueness are. Wick's formula for the higher functions, mixed quasi-free states, the converse (every pure quasi-free state is a Bogoliubov vacuum) and infinitely many modes are not formalised."
   tier: established
   source:
     refs:
       - {ref: derezinski-2006, location: "Theorem 10, p. 17", check: "Theorem 10"}
+      - {ref: derezinski-2006, location: "Theorem 29, p. 30", check: "unique vector"}
   review: kernel-checked
-  note: "The pure quasi-free (Gaussian) state x -> <Psi, x Psi>/<Psi, Psi> of the CAR over R^{2n}, as the Fock vacuum of the transformed representation. Existence is the implementing unitary of the previous entry applied to the Fock vacuum; uniqueness is that the vacuum space of the irreducible transformed representation is one-dimensional (isIrreducibleCAR_iff, the theorem 10 file above). WEAKER: only the two-point functions are computed (Wick's formula for the higher functions, mixed quasi-free states and the converse that every pure quasi-free state is a Bogoliubov vacuum are not proved); finite-dimensional. No comparison with a published statement of the two-point function is claimed. Trust check: the two-mode mixing has occupation s^2 and pairing -sc (TestsCARQuasiFree)."
+  note: "The pure quasi-free (Gaussian) state x -> <Psi, x Psi>/<Psi, Psi> of the CAR over R^{2n}, as the Fock vacuum of the transformed representation. Existence is the implementing unitary of the previous entry applied to the Fock vacuum; uniqueness is that the vacuum space of the irreducible transformed representation is one-dimensional (isIrreducibleCAR_iff, the theorem 10 file above). WEAKER: only the two-point functions are computed (Wick's formula for the higher functions, mixed quasi-free states and the converse that every pure quasi-free state is a Bogoliubov vacuum are not proved); finite-dimensional. Existence and uniqueness compared with Dereziński (2006), Theorem 29, p. 30 (read): for c ∈ Γa2(Z) the vector Ωc is the unique unit vector with (Ωc|Ω) > 0 and (a(z) + a*(cz))Ωc = 0 for all z, the Bogoliubov vacuum of a j-nondegenerate transformation (c = p⁻¹q); here the transformation may be j-degenerate (finite dimensions), and uniqueness is up to a scalar. The two-point functions are not stated in the source read, and no published statement of them is claimed. Trust check: the two-mode mixing has occupation s^2 and pairing -sc (TestsCARQuasiFree)."
   since: unreleased
 - id: LL-0341
   title: "The expansion Θ = tr ∇V of a smooth null geodesic field V of the Levi-Civita connection is the frame expansion Σᵢ g(∇_{eᵢ} V, eᵢ) over any n − 2 orthonormal vectors orthogonal to the null pair V, N with g(V, N) = −1"
@@ -7148,7 +7155,7 @@
     refs:
       - {ref: minguzzi-2016, location: "Section 2, p. 4", check: "conformal"}
   review: kernel-checked
-  note: "GE7 m1, first layer (the action of the Lorentz group on future null infinity); the milestone m1 stays open. Compared with Minguzzi (2016), Section 2, p. 4 (read): for two observers u, u′ and a future null direction y normalised by g(y, u) = g(y′, u′) = −1 the paper states that there is some s > 0 with y′ = sy, in any dimension; with u′ = Λ⁻¹e₀ this is Λ (1, n) = K (1, n′) with K > 0 and |n′| = 1. Narrower than the source: four dimensions only. For Λ with Λᵀ η Λ = η and Λ 0 0 > 0 the first row gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1 (lorentz_row_zero, from Λ η Λᵀ = η), and Cauchy-Schwarz gives |Σ_j Λ₀ⱼ nⱼ| < Λ₀₀, so the time component of Λ (1, n) is positive; the spatial part over K has unit length because Λ preserves the Minkowski square (minkSq_mulVec) and (1, n) is null. Non-vacuity: a boost along the first axis with cosh = 5/4, sinh = 3/4 is a Lorentz matrix and multiplies (1, e₁) by 2 and (1, -e₁) by 1/2 (nullDirFactor_boostX_pos, nullDirFactor_boostX_neg). Limits: no action on the retarded time, no conformal factor on the sphere and no relation to the compactified chart yet; the matrix is arbitrary with the stated hypotheses, not an element of a group type."
+  note: "GE7 m1, first layer (the action of the Lorentz group on future null infinity); the milestone m1 stays open. Compared with Minguzzi (2016), Section 2, p. 4 (read): for two observers u, u′ and a future null direction y normalised by g(y, u) = g(y′, u′) = −1 the paper states that there is some s > 0 with y′ = sy, in any dimension; with u′ = Λ⁻¹e₀ this is Λ (1, n) = K (1, n′) with K > 0 and |n′| = 1. Narrower than the source: four dimensions only. For Λ with Λᵀ η Λ = η and Λ 0 0 > 0 the first row gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1 (lorentz_row_zero, from Λ η Λᵀ = η), and Cauchy-Schwarz gives |Σ_j Λ₀ⱼ nⱼ| < Λ₀₀, so the time component of Λ (1, n) is positive; the spatial part over K has unit length because Λ preserves the Minkowski square (minkSq_mulVec) and (1, n) is null. Non-vacuity: a boost along the first axis with cosh = 5/4, sinh = 3/4 is a Lorentz matrix and multiplies (1, e₁) by 2 and (1, -e₁) by 1/2 (nullDirFactor_boostX_pos, nullDirFactor_boostX_neg). Limits: no action on the retarded time, no conformal factor on the sphere and no relation to the compactified chart yet; the matrix is arbitrary with the stated hypotheses, not an element of a group type. The form in every dimension ℝ^{1,d} is its own entry (NullDirectionGeneral.lean)."
   since: unreleased
 - id: LL-0542
   title: "The Poincaré transformations x ↦ Λ x + a (Λ orthochronous Lorentz) act on the points (u, n) of future null infinity, u a retarded time and n a unit vector, by (u, n) ↦ (u / K + a₀ - n' · a⃗, n') with Λ (1, n) = K (1, n'); the factor and the direction satisfy the cocycle rule, and acting by (Λ₂, a₂) and then by (Λ₁, a₁) is acting by (Λ₁ Λ₂, Λ₁ a₂ + a₁)"
@@ -7290,7 +7297,7 @@
     refs:
       - {ref: sleight-2017, location: "Section 1.2", check: "light cone"}
   review: kernel-checked
-  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Compared with Sleight (2017), Section 1.2, eqs. (1.17)-(1.19), p. 5 (read): the boundary of AdS_{d+1} is the projective null cone P² = 0, P ∼ λP in R^{d,2}, and the SO(d, 2) isometry of AdS acts on it as a group of conformal symmetries, a rescaling of P rescaling the metric by an overall factor. Narrower than the source: d = 3 only. Blau, Lecture Notes on General Relativity, Sections 39.1 and 39.3.2, is not read. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean."
+  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Compared with Sleight (2017), Section 1.2, eqs. (1.17)-(1.19), p. 5 (read): the boundary of AdS_{d+1} is the projective null cone P² = 0, P ∼ λP in R^{d,2}, and the SO(d, 2) isometry of AdS acts on it as a group of conformal symmetries, a rescaling of P rescaling the metric by an overall factor. Narrower than the source: d = 3 only. Blau, Lecture Notes on General Relativity, Sections 39.1 and 39.3.2, is not read. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean. The form for every d, AdS_{d+1} with boundary S¹ × S^{d-1}, is its own entry (AdSBoundaryGeneral.lean)."
   since: unreleased
 - id: LL-0554
   title: The round 2-sphere of radius r has scalar curvature 2/r^2 at every point, for the intrinsic scalar curvature of every locally smooth Levi-Civita connection
@@ -9843,4 +9850,82 @@
       - {ref: ashtekar-lewandowski-2004, location: "Section IV", check: "gauge invariant"}
   review: kernel-checked
   note: "spinNetwork n ι is the contraction of the edge matrix coefficients D^{n_e/2}(h_e) with vertex tensors ι_v (spins doubled, n_e = 2j_e); spinNetwork_mem_gaugeInv: it is gauge invariant when every ι_v is invariant (IsVertexInt); gaugeInv_eq_closure_spinNetwork: the topological closure of the span of these functions is gaugeInv. Compared with J. Baez, Spin networks in gauge theory (gr-qc/9411007), Lemma 3, p. 5: L²(A/G) is spanned by the spin network states Ψ_{ρ,ι} = ⊗_v ι_v, with ρ a labelling of the edges by irreducible representations and ι_v ∈ Inv(v, ρ); for a graph, L²(A/G) is the gauge-invariant subspace of L²(G^E). Also A. Ashtekar and J. Lewandowski, Background independent quantum gravity: a status report (gr-qc/0404018), Section IV.B.3, eqs. (4.22), (4.23) and the SU(2) case (4.24)-(4.27): the gauge-invariant subspace of H_α is the part with the trivial representation at every vertex. Differences: Baez states the lemma for any compact connected gauge group, the Lean statement is the case G = SU(2) (the case Ashtekar and Lewandowski work out); only the spanning clause is formalized, not the orthonormal basis obtained from orthonormal bases of the Inv(v, ρ); intertwiners are invariant coefficient tensors on the magnetic indices rather than invariant vectors of abstract tensor products. No unproved hypothesis."
+  since: unreleased
+- id: LL-0754
+  title: "The n^(−3/2) law for simply generated trees (γ = 1/2): for weights w with w₀ > 0, some w_k > 0 with k ≥ 2, τ > 0 with τΦ′(τ) = Φ(τ), σ² finite and span d, Z_n ∼ d/√(2πσ²) · Φ(τ)ⁿ τ^(1−n) n^(−3/2) for n ≡ 1 (mod d); for a critical offspring law of finite positive variance, P(|T| = n) ∼ d/√(2πσ²) · n^(−3/2)"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/GaltonWatson/Asymptotics.lean
+  decls: [Lightlike.RandomGeometry.partitionFunction_isEquivalent, Lightlike.RandomGeometry.partitionFunction_isEquivalent_critical, Lightlike.RandomGeometry.coeff_pow_tilt, Lightlike.RandomGeometry.coeff_pow_span]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: janson-2011, location: "Theorem 17.11, p. 77", check: "simply generated"}
+  review: kernel-checked
+  note: "Z_n is the rooted partition function partitionFunction w n, the sum over plane trees with n nodes of ∏_v w(outdeg v); Φ(τ) = ∑ₖ w_k τᵏ, criticality is ∑ₖ k w_k τᵏ = Φ(τ), and σ² = ∑ₖ k² w_k τᵏ / Φ(τ) − 1, which equals Janson's τΦ″(τ)/Φ′(τ) at criticality; the existence of such τ with σ² < ∞ is Janson's ν ≥ 1 with σ² < ∞. The span d is the greatest common divisor of {k : w_k ≠ 0} (IsSpan), and n runs over d j + 1. The proof: Z_n = (1/n) [x^(n−1)] Φ(x)ⁿ (LL-0731), tilting by τ to a critical offspring law (coeff_pow_tilt), the substitution x ↦ x^d to span 1 (coeff_pow_span), and the local limit theorem (localLimit in LocalLimit.lean). For a critical offspring law (τ = 1, Φ(1) = 1) Z_n = P(|T| = n), and the exponent n^(−3/2) is γ − 2 with γ = 1/2 in the rooted convention Z_n ∼ C μⁿ n^(γ−2). Compared with Janson (2011), Theorem 17.11 and eq. (17.13), p. 77, at the cited location: the constant is d/√(2πσ²)."
+  since: unreleased
+- id: LL-0755
+  title: "A local limit theorem for powers of a probability generating function: for a probability law q on ℕ with q₀ > 0, span 1, mean μ and variance s² > 0, √n [x^(k_n)] P(x)ⁿ → 1/√(2πs²) whenever (k_n − nμ)/√n → 0"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/GaltonWatson/LocalLimit.lean
+  decls: [Lightlike.RandomGeometry.localLimit, Lightlike.RandomGeometry.coeff_pow_eq_integral, Lightlike.RandomGeometry.integral_trig_mul, Lightlike.RandomGeometry.trig_injective, Lightlike.RandomGeometry.norm_trig_lt_one, Lightlike.RandomGeometry.exists_norm_charShift_le]
+  status: proven
+  tier: established
+  kind: supporting
+  source: pending
+  review: kernel-checked
+  note: "[x^k] P(x)ⁿ is the probability that a sum of n independent q-distributed numbers equals k. It is the Fourier coefficient (1/2π) ∫_{−π}^{π} P(e^{it})ⁿ e^{−ikt} dt (coeff_pow_eq_integral, from the Fourier coefficients of absolutely convergent trigonometric series, integral_trig_mul). Aperiodicity: |P(e^{it})| < 1 for 0 < |t| ≤ π (norm_trig_lt_one), which with the Taylor expansion of the characteristic function (Mathlib's taylor_charFun_two) gives the Gaussian bound |P(e^{it}) e^{−iμt}| ≤ e^{−ct²} on [−π, π] (exists_norm_charShift_le); after the substitution t = u/√n, dominated convergence and Mathlib's tendsto_charFun_inv_sqrt_mul_pow give the limit ∫ e^{−s²u²/2} du / 2π. Used for the n^(−3/2) law of simply generated trees (partitionFunction_isEquivalent in Asymptotics.lean). The lattice local limit theorem is standard (Gnedenko); no source location was read for this entry."
+  since: unreleased
+- id: LL-0756
+  title: "Rooted planar maps as permutations: a map with n edges is a vertex permutation σ and a fixed-point-free edge involution α of the 2n darts, planar when ⟨σ, α⟩ is transitive and c(σ) − n + c((σα)⁻¹) = 2, rooted up to relabelling; a rooted connected map has no automorphism, so #M_n · (2n)! = 2n · #(labelled planar maps)"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.RootedPlanarMap, Lightlike.RandomGeometry.PlanarMap.PreMap.IsPlanar, Lightlike.RandomGeometry.PlanarMap.PreMap.eq_one_of_relabel_eq, Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_mul, Lightlike.RandomGeometry.PlanarMap.PreMap.isConnected_iff_reach, Lightlike.RandomGeometry.PlanarMap.numCycles_eq_card_cycleMins]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Darts are Fin (2n); vertices, edges and faces are the cycles of σ, α and φ = (σα)⁻¹ (Bouttier, Enumeration of maps, §26.2.3); numCycles counts the SameCycle classes, fixed points included. A relabelling fixing σ, α and the root of a connected map is the identity (eq_one_of_relabel_eq), so relabellings act freely on rooted planar maps and every rooted map is (2n)! labelled rooted maps."
+  since: unreleased
+- id: LL-0757
+  title: "Counting rooted planar maps: #M_1 = 2 and #M_2 = 9; with connectivity dropped there are more rooted maps with 3 edges and Euler characteristic 2 than rooted planar maps with 3 edges; there are 3ⁿ Cat_n labelled trees with n edges; and Tutte's count #M_n · n!(n + 2)! = 2 · 3ⁿ (2n)! follows from the Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex and Tutte's map–quadrangulation bijection, stated as hypotheses"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two, Lightlike.RandomGeometry.PlanarMap.card_rootedEulerTwo_gt, Lightlike.RandomGeometry.PlanarMap.card_labelledTree, Lightlike.RandomGeometry.PlanarMap.tutteCount_of, Lightlike.RandomGeometry.PlanarMap.TutteCount, Lightlike.RandomGeometry.PlanarMap.CvsBijection, Lightlike.RandomGeometry.PlanarMap.CardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.MapsEquivQuadrangulations]
+  status: partial
+  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) and Tutte's map–quadrangulation bijection are not proven: they and the pointing count are the hypotheses CvsBijection, CardPointedQuadrangulation and MapsEquivQuadrangulations of tutteCount_of, so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from them. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "The counts 2 and 9 are kernel computations (decide, no native_decide): with the edge involution fixed to (0 1) resp. (0 1)(2 3), 2 resp. 18 vertex permutations give planar maps, every edge involution is conjugate to it (cycle type), and cycles are counted by their least darts. The overcount: a torus with one vertex and two edges beside a planar map with one edge has Euler characteristic 2 and is not connected. Labelled trees: plane trees with integer labels, root label 0, adjacent labels differing by at most 1 (Le Gall–Miermont §5.4); card_labelledTree counts them by the Catalan recursion."
+  since: unreleased
+- id: LL-0758
+  title: "In every dimension d + 1 ≥ 2, a Lorentz matrix Λ of ℝ^{1,d} with Λ₀₀ > 0 sends the future null vector (1, n), n a unit vector of ℝ^d, to K (1, n') with K > 0 the time component of Λ (1, n) and n' a unit vector"
+  area: GR
+  file: Lightlike/GR/AdSConformalBoundary/NullDirectionGeneral.lean
+  decls: [Lightlike.NullDir.nullDirFactor_pos, Lightlike.NullDir.mulVec_nullVec_eq, Lightlike.NullDir.sum_sq_nullDirMap]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: minguzzi-2016, location: "Section 2, p. 4", check: "conformal"}
+  review: kernel-checked
+  note: "The every-dimension form of LL-0541. Minguzzi (2016), Section 2, p. 4, states for two observers and a future null direction y normalised against each that y' = s y with s > 0, on a tangent space of any dimension; with u' = Λ⁻¹e₀ this is Λ (1, n) = K (1, n') with K > 0 and |n'| = 1. Proof as for d = 3: the first row of Λ η Λᵀ = η gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1, Cauchy-Schwarz makes K positive, and the Minkowski square makes n' a unit vector. For d = 3 the factor and the map are those of LL-0541 (nullDirFactor_three, nullDirMap_three, by rfl); non-vacuity in ℝ^{1,1}: the boost with cosh = 5/4 sends the direction +1 to itself with factor 2 (nullDirFactor_boost_two)."
+  since: unreleased
+- id: LL-0759
+  title: "For every d ≥ 1, the isometry group of anti-de Sitter space AdS_{d+1} acts conformally on its conformal boundary: for Λ with Λᵀ η' Λ = η', η' = diag(-1, -1, 1, …, 1) on ℝ^{2,d}, and a boundary point (cos τ, sin τ, ω), ω ∈ S^{d-1}, the image is ρ (cos τ', sin τ', ω') with ρ > 0 and |ω'| = 1, this is a group action, and the boundary metric -dτ² + dΩ² is multiplied by ρ⁻²"
+  area: GR
+  file: Lightlike/GR/AdSConformalBoundary/AdSBoundaryGeneral.lean
+  decls: [Lightlike.AdSGen.ads_isometry_conformal_boundary, Lightlike.AdSGen.bdyMetric_conformal, Lightlike.AdSGen.factor_mul, Lightlike.AdSGen.hasDerivAt_dirCurve, Lightlike.AdSGen.hasDerivAt_cos_curve, Lightlike.AdSGen.hasDerivAt_sin_curve]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: sleight-2017, location: "Section 1.2", check: "light cone"}
+  review: kernel-checked
+  note: "The every-dimension form of LL-0553. Sleight (2017), Section 1.2: the AdS_{d+1} boundary is the projectivised light cone of ℝ^{2,d}, on which SO(d, 2) acts conformally; the section (cos τ, sin τ, ω) fixes the representative with conformal-boundary metric -dτ² + dΩ² of S¹ × S^{d-1}. Proof as for d = 3, with the sum over the d sphere components in place of three terms: the image is never zero (Λ is injective and the point is not 0), so ρ > 0; ω' is a unit vector because Λ preserves η'; the group law follows by uniqueness of the positive scaling; conformality from the derivative of the image curve Λ (X + t T), with Lagrange's identity in the (X₀, X₁) plane. For d = 3 the form, the section and the factor are those of LL-0553 (eta2_three, nullVec_three, factor_three). The angle τ' is read through (cos τ', sin τ'), as in LL-0553."
   since: unreleased

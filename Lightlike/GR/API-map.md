@@ -140,7 +140,7 @@ point of retarded time `u` [59]. Global anti-de Sitter space with `r = tan ρ` h
 `cos⁻² ρ (-dt² + dρ² + sin² ρ dΩ²)` [60], and the compactified metric restricts on the boundary
 `ρ = π/2` to `-dt² + dθ² + sin² θ dφ²`, the metric of `ℝ × S²` [61].
 A Lorentz matrix with positive time-time entry sends the future null vector `(1, n)`, `|n| = 1`, to `K (1, n')`
-with `K > 0` and `|n'| = 1` [62].
+with `K > 0` and `|n'| = 1` [62], and the same in every dimension `ℝ^{1,d}` [90].
 The Poincaré transformations `x ↦ Λ x + a` act on the points `(u, n)` of null infinity by `(u / K + a₀ - n' · a⃗, n')`, with the group law [63].
 A Lorentz transformation acts conformally on the sphere of directions: the differential of `n ↦ n'` divides
 lengths by `K` [64].
@@ -153,7 +153,7 @@ with the factor `K⁻²` [67].
 The conformal boundary of anti-de Sitter space is the projectivised null cone of `ℝ^{2,3}` with `η' = diag(-1, -1, 1, 1, 1)`, the circle times the sphere (no universal cover); a boundary point is `(cos τ, sin τ, ω)` with `|ω| = 1`.
 A matrix `Λ` with `Λᵀ η' Λ = η'` sends it to `ρ (cos τ', sin τ', ω')` with `ρ > 0` and `|ω'| = 1` [68], and the action is compatible with the product of matrices, the angle read modulo `2π` [69].
 For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `(-a² + |v|²) / ρ²` [70].
-**The isometry group of anti-de Sitter space acts conformally on its conformal boundary**: the three statements together [71].
+**The isometry group of anti-de Sitter space acts conformally on its conformal boundary**: the three statements together [71], and the same for `AdS_{d+1}`, every `d ≥ 1`, on `S¹ × S^{d-1}` [91].
 
 ## Lean References
 
@@ -324,6 +324,10 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 88. Lightlike/GR/MHVFiveAmplitude.lean - `SpinorHelicity.trueAmp_five`, `SpinorHelicity.trueAmp_five_point`
 89. Lightlike/GR/BCFWBadShift.lean - `SpinorHelicity.badShift_residue_misses`,
     `SpinorHelicity.goodShift_residue_recovers`, `SpinorHelicity.badAmp_eq`, `SpinorHelicity.goodAmp_eq`
+90. Lightlike/GR/AdSConformalBoundary/NullDirectionGeneral.lean - `NullDir.nullDirFactor_pos`, `NullDir.mulVec_nullVec_eq`,
+    `NullDir.sum_sq_nullDirMap`
+91. Lightlike/GR/AdSConformalBoundary/AdSBoundaryGeneral.lean - `AdSGen.ads_isometry_conformal_boundary`,
+    `AdSGen.bdyMetric_conformal`, `AdSGen.factor_mul`
 
 ## References
 
