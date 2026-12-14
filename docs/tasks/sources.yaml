@@ -1151,6 +1151,7 @@ references:
   gotay-nester-1980:
     cite: "M. J. Gotay and J. M. Nester, Generalized constraint algorithm and special presymplectic manifolds, in: Geometric Methods in Mathematical Physics, Lecture Notes in Mathematics 775, Springer (1980), 78-104"
     title: "Generalized constraint algorithm and special presymplectic manifolds"
+    doi: "10.1007/BFb0092022"
     fulltext: https://pims.math.ca/~gotay/Lowell.pdf
     edition: "the authors' typescript copy of LNM 775 (1980) 78-104; printed page numbers"
     sha256: 4d5f39ddc6611d134e49b99962ed46017b639ef8abdd51df8ece706640476739
