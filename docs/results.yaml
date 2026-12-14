@@ -8322,7 +8322,7 @@
   kind: elementary
   source: pending
   review: kernel-checked
-  note: "qFifteenJ r a b c (doubled spins) is the sign (-1)^((Σ a + b + c)/2) times the sum over x ≤ a₀ + b₀ of the quantum dimension [x + 1] times five quantum 6j symbols qSixJ at q = e^{iπ/r}. qFifteenJ_zero: for r ≥ 2 the all-zero symbol is 1. The definition is QU2's piece p2; the value at zero is the only theorem about it, hence kind elementary. Comparison pending: the closure convention and the sum range were not compared with Crane–Kauffman–Yetter (cky-1997), as the docstring of the file says."
+  note: "qFifteenJ r a b c (doubled spins) is the sign (-1)^((Σ a + b + c)/2) times the sum over x ≤ a₀ + b₀ of the quantum dimension [x + 1] times five quantum 6j symbols qSixJ at q = e^{iπ/r}. qFifteenJ_zero: for r ≥ 2 the all-zero symbol is 1. The definition is QU2's piece p2; the value at zero is the only theorem about it, hence kind elementary. It is not the 15j symbol of Crane–Kauffman–Yetter (cky-1997, Fig. 23): theirs is a network with crossings whose evaluation carries a braiding eigenvalue inside the sum over the cut spin; that braided vertex is cyVertexLoc / cyVertexAt (CraneYetter.lean), and the Crane–Yetter state sum craneYetter is built from it, not from qFifteenJ."
   since: unreleased
 - id: LL-0635
   title: "The Crane–Yetter state sum of a 4-complex at q = e^{iπ/r} is defined, with the vertex of a reversed orientation taken as the complex conjugate; the zero colouring has weight 1 for every orientation"
