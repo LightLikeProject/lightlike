@@ -4058,11 +4058,9 @@
   decls: [Lightlike.Regge.Linearized.thin_triangle_sensitivity_unbounded, Lightlike.Regge.Linearized.thin_triangle_not_uniformly_lipschitz]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Abstract", check: "converge to their continuous counterparts"}
+  source: structural
   review: kernel-checked
-  note: "Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
+  note: "A trust check of the angle estimates; no published source states it in this form (Christiansen, 2011, shows that the eigenpairs of the linearised Regge action converge to their continuous counterparts). Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
   since: unreleased
 - id: LL-0303
   title: "The flat hexagonal star (six equilateral triangles) has zero deficit"
