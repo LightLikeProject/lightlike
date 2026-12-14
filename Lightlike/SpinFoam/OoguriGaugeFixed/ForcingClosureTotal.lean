@@ -13,6 +13,9 @@ closure of a union is the closure of the union of the closures.
 * `amplitudeGF_forcedTris`: replacing a gauge set by its closure does not change the state sum.
 * `forcedTris_union_subset`: the closure of a union contains the union of the closures.
 * `forcedTris_union_eq`: the closure of a union is the closure of the union of the closures.
+* `amplitudeGF_eq_one_of_forcedTris_eq_tris`: a gauge set whose closure is every triangle gives the state sum `1`;
+  with `amplitudeGF_union_of_forces`, `amplitudeGF_eq_forcedTris` and `amplitudeGF_eq_of_mutual_forces` of
+  `ForcingClosure.lean` this is the closure form of gauge independence.
 
 Limits: finite cutoff statements; no claim about gauge sets with different closures.
 -/
