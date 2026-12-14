@@ -51,6 +51,10 @@ The Cori–Vauquelin–Schaeffer map sends a labelled tree and a sign to its clo
 and rooted at the arc of the root corner. The labels of the closure are its distances from the extra vertex,
 so an isomorphism of rooted pointed closures is a rotation of the contour that keeps the root corner, and the
 map is injective [13].
+Conversely, in a pointed planar quadrangulation labelled by distances, every face has two arcs going down; joined
+in pairs within faces and ordered around their starts, they form a map with at least n + 1 vertices that is
+connected, so by the Euler bound it has one face: the contour of a tree whose closure is the quadrangulation.
+So the map is a bijection, and Tutte's count of rooted planar maps follows [14].
 
 ## Lean References
 
@@ -89,6 +93,10 @@ map is injective [13].
 13. Lightlike/RandomGeometry/PlanarMaps/CvsInj.lean - `RandomGeometry.PlanarMap.cvsMap_injective`,
    `RandomGeometry.PlanarMap.cvsMap`, `RandomGeometry.PlanarMap.Closure.Data.iso_rotation`,
    `RandomGeometry.PlanarMap.Closure.Data.isDistLabel`, `RandomGeometry.PlanarMap.IsDistLabel.unique`
+14. Lightlike/RandomGeometry/PlanarMaps/CvsSurj.lean - `RandomGeometry.PlanarMap.cvsMap_bijective`,
+   `RandomGeometry.PlanarMap.cvsMap_surjective`, `RandomGeometry.PlanarMap.cvsBijection`,
+   `RandomGeometry.PlanarMap.tutteCount`, `RandomGeometry.PlanarMap.Opening.Lab.numCycles_succ`,
+   `RandomGeometry.PlanarMap.Opening.Lab.firstRet_walk`, `RandomGeometry.PlanarMap.Opening.Lab.rmap_face`
 
 ## References
 
