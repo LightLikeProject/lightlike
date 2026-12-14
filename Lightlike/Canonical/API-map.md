@@ -95,7 +95,8 @@ representations with a chosen representative. Every matrix coefficient of a fini
 representation is a combination of coefficients of the representatives [48]; with the Stone–Weierstrass theorem on
 `G^E`, the normalised products of these coefficients are a Hilbert basis of `L²(G^E)` [49]. The gauge average is the
 orthogonal projection onto the gauge-invariant functions, and the average of a product coefficient is the spin network
-of the averaged vertex tensors [50].
+of the averaged vertex tensors [50]. Orthonormal bases of the invariant vertex tensors exist, so every finite graph has an orthonormal
+basis of spin networks [51].
 
 A grid computation in dimension two (`scripts/adm_algebra_check.py`) supports the three brackets; with the kinetic
 coefficient `1/2` of dimension three, used in dimension two, the bracket of two Hamiltonian constraints differs from
@@ -213,6 +214,8 @@ the momentum constraint of the structure function.
 49. Lightlike/Canonical/SpinNetworkCompact/Complete.lean - `Lightlike.Canonical.SpinNetworkCompact.phiAHilbertBasis`,
     `Lightlike.Canonical.SpinNetworkCompact.dense_phiASpanC`
 50. Lightlike/Canonical/SpinNetworkCompact/Gauge.lean - `Lightlike.Canonical.SpinNetworkCompact.gaugeAvg_eq_starProjection`
+51. Lightlike/Canonical/SpinNetworkCompact/NonVacuity.lean - `Lightlike.Canonical.SpinNetworkCompact.exists_vertexInt_orthonormal`,
+    `Lightlike.Canonical.SpinNetworkCompact.exists_spinNetwork_orthonormal_basis`
 
 ## References
 
