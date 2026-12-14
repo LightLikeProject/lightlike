@@ -4716,11 +4716,16 @@
   "citations_via": "Semantic Scholar"
  },
  "martin-dussaud-2019": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "A Primer of Group Theory for Loop Quantum Gravity and Spin-foams",
   "locations": {
+   "eq. (7)": {
+    "verified": true,
+    "snippet": "(7) k=|j1 −j2 | The equivalence is given by the bijective intertwiner \u000e Qj1 ⊗ Qj2 → jk=|j L 1 +j2 1 −j2 | Qk ι (8) |j1 , j2 ; km⟩ 7→ |km⟩ . The action of J3 on both sides of (7) implies the existence of an ar- bitrary ph",
+    "why": null
+   },
    "§2.7": {
     "verified": true,
     "snippet": "2.7 Measure and integration Haar measure. A Borel set in SU(2) is any subset of SU(2) obtained from open sets through countable union, countable intersection, or taking the complement. Al",
@@ -4751,6 +4756,11 @@
     "snippet": "5.6 Yutsis diagrams . . . . . . . . . . . . . . . . . . . . . . . 47 5.7 Penrose binor calculus . . . . . . . . . . . . . . . . . . . 52 6 harmonic analysis over su(2)",
     "why": null
    },
+   "§7.1": {
+    "verified": true,
+    "snippet": "7.1 Finite irreps The finite irreps of SL2 (C) are well-known. They can be obtained from the finite irreps of its 3-dimensional (complex) Lie algebra Ŋl2 (C). In section 4.1, we have already seen them: they are index",
+    "why": null
+   },
    "§7.3": {
     "verified": true,
     "snippet": "7.3 Principal unitary series In this section, we review several ways to build the principal series and we expand on its properties. 7.3.1 Induced representation The construction of t",
@@ -4767,8 +4777,8 @@
     "why": null
    }
   },
-  "citations": 36,
-  "citations_via": "Semantic Scholar"
+  "citations": 50,
+  "citations_via": "OpenAlex"
  },
  "martinetti-2016": {
   "checked": "2026-11-24",
