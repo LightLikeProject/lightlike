@@ -9,6 +9,7 @@ import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.CrossingRotateCap
+import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.Twist
 import Lightlike.TemperleyLieb.Slide
 import Lightlike.TemperleyLieb.FusionIdentity
@@ -891,6 +892,73 @@ theorem Rule.sound_curl (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLo
   · rw [cp, smul_mul_assoc, jwAt_idem_of_level hn, smul_mul_assoc, one_mul]
   · rw [cn, smul_mul_assoc, jwAt_idem_of_level hn, smul_mul_assoc, one_mul]
 
+/-- Soundness of `rotJw`: the projector between a zigzag and its mirror is the projector. -/
+theorem Rule.sound_rotJw (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
+    (ℓ : L) (X Y : List L) (h : Word.Typed (Rule.lhs (.rotJw ℓ : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.rotJw ℓ : Rule L S)) =
+      (((Rule.rotJw ℓ : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, -⟩ := h
+  have hz : Word.Typed (Rule.lhs (.zig x0 : Rule L S)) (x0 :: R) (x0 :: R) := by
+    simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply]
+  have hg : Word.Typed (Rule.lhs (.zag x0 : Rule L S)) (x0 :: R) (x0 :: R) := by
+    simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply]
+  have hj : Word.Typed (sl 0 (Gen.jw x0) : Word L S) (x0 :: R) (x0 :: R) := by
+    simp [Word.Typed, Word.cod, sl, Gen.src, Gen.tgt, Slice.apply]
+  have e : Rule.lhs (.rotJw x0 : Rule L S) = Rule.lhs (.zig x0) ++ (sl 0 (Gen.jw x0) ++ Rule.lhs (.zag x0)) := by
+    simp [Rule.lhs]
+  simp only [Rule.rhs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul]
+  rw [e, eval_comp_word D hD hlev hz (FreeRibbon.typed_append hj hg), eval_comp_word D hD hlev hj hg,
+    Rule.sound_zig D hD x0 (hlev x0) _ _ hz, Rule.sound_zag D hD x0 (hlev x0) _ _ hg, eval_jw_slice D hlev 0 x0 hj]
+  simp only [Rule.rhs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul, Word.eval,
+    Word.evalFrom, one_mul, projOn_idem a ν hlev]
+
+/-- Admissibility is symmetric in the two legs. -/
+lemma adm_swap {x y e : ℕ} (h : Adm x y e) : Adm y x e := by
+  unfold Adm at *; omega
+
+/-- Soundness of `legBraidV`: the crossing of the legs of a vertex is its half-twist eigenvalue (main's
+`twist_Vop'`). -/
+theorem Rule.sound_legBraidV (D : S.C → Module.End k (ModelSpace k)) (x y e : L)
+    (hc : Adm (ν x) (ν y) (ν e) ∧ Level a (ν x + ν y + 2)) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.legBraidV x y e : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.legBraidV x y e : Rule L S)) =
+      (((Rule.legBraidV x y e : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, List.take,
+    List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero,
+    sh_zero_left', one_mul]
+  obtain ⟨hA, hL⟩ := hc
+  have hA' := adm_swap hA
+  simp only [Gen.op, hA, hA', ite_true, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl,
+    show (fun i => eA (k := k) a i) = eA a from rfl, Nat.add_comm (ν y) (ν x)]
+  rw [twist_Vop' a (by unfold Adm at hA; omega) (by unfold Adm at hA; omega) hL le_rfl, smul_mul_assoc]
+
+/-- Soundness of `legBraidW`: the crossing of the legs of a dual vertex is its half-twist eigenvalue (main's
+`twist_Wop'`). -/
+theorem Rule.sound_legBraidW (D : S.C → Module.End k (ModelSpace k)) (x y e : L)
+    (hc : Adm (ν x) (ν y) (ν e) ∧ Level a (ν x + ν y + 2)) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.legBraidW x y e : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.legBraidW x y e : Rule L S)) =
+      (((Rule.legBraidW x y e : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, R⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨⟨h0, h1⟩, -⟩ := h
+  subst x0 x1
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, List.take,
+    List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero,
+    sh_zero_left', one_mul]
+  obtain ⟨hA, hL⟩ := hc
+  have hA' := adm_swap hA
+  simp only [Gen.op, hA, hA', ite_true, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl,
+    show (fun i => eA (k := k) a i) = eA a from rfl, Nat.add_comm (ν y) (ν x)]
+  rw [twist_Wop' a (by unfold Adm at hA; omega) (by unfold Adm at hA; omega) hL le_rfl, smul_mul_assoc]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -910,6 +978,9 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | natCap ℓ m s => exact Rule.sound_natCap D ℓ m s X Y h
   | R3 ℓ m n s₁ s₂ s₃ => exact Rule.sound_R3 D ℓ m n s₁ s₂ s₃ hc X Y h
   | curl ℓ s => exact Rule.sound_curl D hD ℓ s hc X Y h
+  | rotJw ℓ => exact Rule.sound_rotJw D hD hlev ℓ X Y h
+  | legBraidV x y e => exact Rule.sound_legBraidV D x y e hc X Y h
+  | legBraidW x y e => exact Rule.sound_legBraidW D x y e hc X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
