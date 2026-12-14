@@ -1736,7 +1736,8 @@
   area: Regge
   file: Lightlike/Regge/Linear3/EtaCoefficient.lean
   decls: [Lightlike.Regge.Linear3.eh_eta_sq_coeff, Lightlike.Regge.Linear3.eh_eta_sq_coeff_zero]
-  status: proven
+  status: partial
+  gap: "special case: 3-dimensional Riemannian background with time-independent Z³-periodic h; Hinterbichler (6.5) states the second-order expansion for D-dimensional Lorentzian fields"
   tier: frontier
   source:
     refs:
