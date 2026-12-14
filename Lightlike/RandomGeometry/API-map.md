@@ -41,6 +41,10 @@ darts of the bipartition, so rooted planar maps with n edges and rooted planar q
 correspond [9]. Tutte's count therefore depends only on the Cori–Vauquelin–Schaeffer bijection, which is stated,
 not yet proven.
 
+A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
+Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
+odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [10]. The general k is stated, not yet proven.
+
 ## Lean References
 
 1. Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean - `RandomGeometry.forestSum_eq`,
@@ -65,9 +69,14 @@ not yet proven.
 9. Lightlike/RandomGeometry/PlanarMaps/TutteMap.lean - `RandomGeometry.PlanarMap.mapsEquivQuadrangulations`,
    `RandomGeometry.PlanarMap.tutteCount_of_cvs`, `RandomGeometry.PlanarMap.PreMap.tutte`,
    `RandomGeometry.PlanarMap.PreMap.euler_tutte`, `RandomGeometry.PlanarMap.PreMap.isConnected_tutte_iff`
+10. Lightlike/RandomGeometry/RandomMatrix/WignerMoments.lean - `RandomGeometry.Wigner.wignerMatrix`,
+   `RandomGeometry.Wigner.WignerEntries.expMoment_two`, `RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two`,
+   `RandomGeometry.Wigner.WignerMomentsConverge`
 
 ## References
 
 1. S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and condensation*,
    arXiv:1112.0510.
 2. J.-F. Le Gall and G. Miermont, *Scaling limits of random trees and planar maps*, arXiv:1101.4856, §5.4.
+3. G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge University Press
+   (2010), §2.1.
