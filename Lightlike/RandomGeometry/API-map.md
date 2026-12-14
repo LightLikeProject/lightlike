@@ -43,7 +43,10 @@ not yet proven.
 
 A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
 Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
-odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [10]. The general k is stated, not yet proven.
+odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [10]. The general k is stated, not yet proven; its proof by the
+expansion into closed words is split into statements: the expansion, the vanishing of words with an edge
+used once, a uniform bound, the vertex bound with its equality case, the weight and the Catalan count of
+the tree words [11].
 
 ## Lean References
 
@@ -72,6 +75,8 @@ odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [10]. The gener
 10. Lightlike/RandomGeometry/RandomMatrix/WignerMoments.lean - `RandomGeometry.Wigner.wignerMatrix`,
    `RandomGeometry.Wigner.WignerEntries.expMoment_two`, `RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two`,
    `RandomGeometry.Wigner.WignerMomentsConverge`
+11. Lightlike/RandomGeometry/RandomMatrix/WignerWords.lean - `RandomGeometry.Wigner.ExpMomentWordExpansion`,
+   `RandomGeometry.Wigner.VertexBound`, `RandomGeometry.Wigner.CardTreeWords`
 
 ## References
 
