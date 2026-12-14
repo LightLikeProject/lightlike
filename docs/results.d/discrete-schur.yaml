@@ -1,9 +1,10 @@
 - id: LL-XXXX-a
-  title: "Schur orthogonality of the holomorphic discrete series of SL(2,R) for all K-weight vectors: for n >= 2 and all j, l >= 0, the integral over SL(2,R) of |<e_j, D_n(g) e_l>|^2 equals (2 pi |c_0|^2/||e_0||^2) ||e_j||^2 ||e_l||^2, and 2 pi |c_0|^2/||e_0||^2 = 8 pi^2/(n-1)"
+  title: "Schur orthogonality of the holomorphic discrete series of SL(2,R) for all K-weight vectors: for n >= 2 and all j, l >= 0, the integral over SL(2,R) of |<e_j, D_n(g) e_l>|^2 equals (2 pi |c_0|^2/||e_0||^2) ||e_j||^2 ||e_l||^2"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurKfinal.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_kvec, Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_coh_eq]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source:
     refs:
@@ -16,7 +17,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurOrth.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.integral_mcoef_orth]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source:
     refs:
@@ -29,7 +31,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurAll.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_eq, Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_finite]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source:
     refs:
@@ -49,4 +52,18 @@
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
   note: "The representations of the intertwining of the regular representations by the Plancherel transform (PlancherelRegular.lean: planT_regRep, planT_regRepR); Kitaev eq. (36) and eqs. (73)-(74) state the intertwining in matrix-element form. planU g and planUR g are unitary by type (linear isometric equivalences of planH); the multiplicativity is componentwise, from princOp_mul and princREquiv_mul on the principal blocks and discEquiv_mul, discREquiv_mul on the discrete blocks."
+  since: unreleased
+- id: LL-XXXX-e
+  title: "The normalised matrix coefficients of all holomorphic and antiholomorphic discrete series D_n^+ and D_n^- of SL(2,R), n >= 2, form an orthonormal system of L^2(SL(2,R))"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscretePlancherelTotal.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.discFam_orthonormal]
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2; here the discrete series of SL(2,R), integer n ≥ 2 (λ = n/2)"
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "Kitaev (76) for both D^± and across representations (his δ(λ - λ') is a Kronecker delta between the discrete series n ≠ n'), at λ = n/2 with n ≥ 2 an integer, on SL(2,R): within one series by Schur orthogonality, for n ≠ n' by inner_uLp_uLp_ne and for D^+ against D^- by inner_uLp_uLpBar (DiscreteMinus.lean). The normalisation uses the formal degree 8π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean); haarR is Kitaev's measure on the PSL(2,R) fundamental domain."
   since: unreleased
