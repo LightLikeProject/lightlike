@@ -4856,8 +4856,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005). In dimension 4 with Λ = 0, G = κ T, κ > 0 and the strong energy condition for the field T: for a unit (g(V,V) = -1) geodesic rotation-free field V along an integral curve on [0, L) with Θ(γ 0) < 0, L ≤ 3/|Θ(γ 0)|. By strongECField_iff_ricci the strong condition is Ric(ξ,ξ) ≥ 0, and then raychaudhuri_focusing_manifold applies. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4870,8 +4869,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005). The same hypotheses as the focusing theorem with Θ(γ 0) ≤ C < 0: L ≤ 3/|C|, built on hawking_bound_manifold. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
