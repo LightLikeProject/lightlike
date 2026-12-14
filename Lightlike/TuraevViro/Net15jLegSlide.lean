@@ -160,7 +160,7 @@ theorem net15jWord_nf04 (W : Module.End k (ModelSpace k)) {g : ℕ} (hg3 : g ≤
   generalize J {2, 3, 4} = f234 at *
   simp only [bandCross, mul_assoc]
   rw [show 2 * f024 + f012 + f014 + f123 + f134 = 2 * f024 + f012 + f014 + (f123 + f134) by ring,
-    ← ra (sh_Vop_comm_sh (a ^ 2) (2 * f024 + f012 + f014) hg3 hg4 (D 1)),
+    ← ra (Lightlike.TemperleyLieb.sh_Vop_comm_sh (a ^ 2) (2 * f024 + f012 + f014) hg3 hg4 (D 1)),
     show 2 * f024 + f012 + f014 = f012 + f014 + 2 * f024 by ring,
     ra (nestCap_comm_sh (a ^ 2) (s := f012 + f014) (Nat.zero_le _) (Vop (a ^ 2) f123 f134 g) f024),
     ra3 (twistSlide_Vop a (f012 + f014) f034 hg3 hg4 hd hN)]
