@@ -6001,6 +6001,12 @@
     "why": null,
     "page": 144
    },
+   "Theorem 3.7": {
+    "verified": true,
+    "snippet": "Theorem 3.7 (Spectral theorem). To every self-adjoint operator A there corresponds a unique projection-valued measure PA such that Z A= λdPA (λ).",
+    "why": null,
+    "page": 96
+   },
    "Theorem 5.1": {
     "verified": true,
     "snippet": "Theorem 5.1. Let A be self-adjoint and let U (t) = exp(−itA). (i) U (t) is a strongly continuous one-parameter unitary group. 123",

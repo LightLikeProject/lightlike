@@ -109,7 +109,7 @@
       - {ref: hall-2015, location: "Chapter: Basic Representation Theory|10.1007/978-3-319-13467-3_4"}
       - {ref: martin-dussaud-2019, location: "§4.1", check: "representations"}
   review: kernel-checked
-  note: "Mathlib-ready rework (T-UP-1, G3-147): Lightlike/Upstream/SU2Spin/SpinRep.lean proves the same statement as SU2Spin.spinRepresentation_isIrreducible, for Mathlib's specialUnitaryGroup in Mathlib style (no Lightlike namespace, so it is not a separate registry entry); AxiomsCheck.lean and Tests.lean check it. The pull request to Mathlib has not been opened by this project."
+  note: "Mathlib-ready rework (T-UP-1, G3-147): Lightlike/Upstream/SU2Spin/SpinRep.lean proves the same statement as SU2Spin.spinRepresentation_isIrreducible, for Mathlib's specialUnitaryGroup in Mathlib style (no Lightlike namespace, so it is not a separate registry entry); AxiomsCheck.lean and Tests.lean check it. The pull request to Mathlib has not been opened by this project. Identification with the source's exponentiated sl(2) representations: the derivatives of spinRep n along rotations with velocities iH, F - E, i(E + F) (a basis of su(2)) are dSpin n of those, and Psi n carries Physlib's rho E, rho F, rho H on V(n) to dSpin n E, F, H. Lemmas it uses from other files: Lightlike.SU2.hasDerivAt_spinRep_curveZ, Lightlike.SU2.hasDerivAt_spinRep_curveY, Lightlike.SU2.hasDerivAt_spinRep_curveX, Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H (Lightlike/SU2/LieBridge.lean, which imports SpinRep.lean, so they cannot be decls of this entry)."
   since: 0.1.0
 - id: LL-0008
   title: Every continuous irreducible finite-dimensional representation of SU(2) is a spin representation
@@ -2713,7 +2713,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FermiFockGeneral.lean
   decls: [Lightlike.OperatorAlgebras.fockField_anticomm, Lightlike.OperatorAlgebras.isSelfAdjoint_fockField, Lightlike.OperatorAlgebras.fockField_irreducible]
-  status: proven
+  status: partial
+  gap: "the antisymmetric Fock space Γ_a(Z) itself (Dereziński Sec. 5.3): the CAR and irreducibility are proved on a Hilbert space with a basis indexed by finite subsets, a model of Γ_a(Z) without the identification"
   tier: established
   source:
     refs:
@@ -3482,7 +3483,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantRank.lean
   decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsFieldAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.rankOp, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.rankOp_comp, Lightlike.OperatorAlgebras.SecondQuantFinite.dGammaRank_commutator]
-  status: proven
+  status: partial
+  gap: "dΓ(h) for every bounded h on the Fock space of Sects. 5.2/5.5: only finite-rank h = Σ |uₖ⟩⟨vₖ| in an abstract algebra with the CAR/CCR relations"
   tier: established
   source:
     refs:
@@ -3580,7 +3582,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantFock.lean
   decls: [Lightlike.OperatorAlgebras.SecondQuantFock.Statistics, Lightlike.OperatorAlgebras.SecondQuantFock.theta, Lightlike.OperatorAlgebras.SecondQuantFock.theta_theta, Lightlike.OperatorAlgebras.SecondQuantFock.adjoint_theta, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_theta, Lightlike.OperatorAlgebras.SecondQuantFock.adjoint_dGammaT, Lightlike.OperatorAlgebras.SecondQuantFock.creF, Lightlike.OperatorAlgebras.SecondQuantFock.annF, Lightlike.OperatorAlgebras.SecondQuantFock.creF_of_theta, Lightlike.OperatorAlgebras.SecondQuantFock.theta_creF, Lightlike.OperatorAlgebras.SecondQuantFock.theta_annF, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_creF, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_annF, Lightlike.OperatorAlgebras.SecondQuantFock.dGammaT_comm, Lightlike.OperatorAlgebras.SecondQuantFock.embCLM_creW, Lightlike.OperatorAlgebras.SecondQuantFock.embCLM_dGammaFock]
-  status: proven
+  status: partial
+  gap: "Γ_{s/a}(Z) as the direct sum of the n-particle spaces (Dereziński Sec. 5.3): a*, a and dΓ(h) are proved sector by sector in a coordinate model"
   tier: established
   source:
     refs:
@@ -7114,7 +7117,8 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/AdSBoundary.lean
   decls: [Lightlike.adsCompact_boundary]
-  status: proven
+  status: partial
+  gap: "every dimension d and radius L: the boundary metric -dt² + dΩ²_{d-1} of R × S^{d-1} (Harlow §6.2.1 eq. (6.6)); only d = 3, L = 1 is proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -7550,9 +7554,11 @@
   decls: [Lightlike.Dirac.SpinStructure.dirac_sq_eq_rough_add_scal_div_four, Lightlike.Dirac.SpinStructure.dirac_sq]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location): the formula is Lawson and Michelsohn, Spin Geometry (1989), Chapter II, Theorem 8.8 (D^2 = nabla*nabla + kappa/4), to be read before the comparison is claimed. KIND representation: the spin structure is the atlas form (SpinStructure: local orthonormal frames on open domains covering M, with Spin(n) lifts of the frame changes satisfying the cocycle condition), equivalent to the principal Spin(n)-bundle form of II Def. 1.3 for every lift of the orthonormal frame bundle (SpinLift.exists_spinStructure_equiv, Lightlike/Dirac/SpinLiftSmooth.lean), so not a difference of meaning. Spinor fields are families of local representations related by rho(lift) on overlaps (SpinorField); D and nabla*nabla are defined frame-wise and shown to transform correctly (SpinStructure.dirac_lift, SpinStructure.roughLaplacian_lift), so they are operators on spinor fields. The identity is pointwise in every frame (SpinStructure.dirac_sq: for phi smooth near x), for smooth spinor fields (SpinorField.IsSmooth); no compactness, L2 or self-adjointness statement. Non-vacuity: constant spinor fields of the Euclidean spin structure of R^n. The 2-sphere carries a SpinStructure instance: sphereSpinStructure (Lightlike/Dirac/SphereSpin.lean) on the library's S2 (Mathlib's unit sphere of R^3, model I2) with the round metric, its two orthonormal frames built from explicit stereographic projections from the north and the south pole (not from Mathlib's stereographic charts, whose orthonormal basis is not explicit), the frame change a rotation with the Spin(2) lift iota(y/|y|) iota(e_1). On it the trust check holds on the smooth sections of the spinor bundle (sphere_dirac_spectrum_sections, Lightlike/Dirac/SphereSpectrumSections.lean: spectrum ±(k+1), real multiplicity 4(k+1)); its proof uses the two-chart model of sphere_spectrum (Lightlike/Dirac/SphereSpectrum.lean: a smooth V-valued f on the north chart with D f = λ f for the chart operator diracF and smooth transfer f_S(y/|y|²) = |y|⁻¹ ρ(y) J f(y)) as the engine, identified with the eigensections by a linear isomorphism (eigenSectionsEquiv). Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry. Not stated yet: the isomorphism of this cocycle-built spinor bundle with the associated bundle P x_rho Sigma of the principal Spin(n)-bundle (the two spin structures are proved equivalent, the two spinor bundles are not compared)."
+  note: "Compared with Friedrich and Kirchberg, arXiv:math/0104121, eq. (11) (read), the Schrödinger-Lichnerowicz formula ∇*∇ = D² − R/4 on the spinor bundle of a Riemannian spin manifold, used there as a known identity in Section 1, where the manifold is not assumed compact (compactness enters in Section 2); D² = ∇*∇ + R/4 is the same identity rearranged. The Lean states it pointwise for every smooth section on any Riemannian spin manifold, with no compactness. Lawson and Michelsohn, Spin Geometry, Chapter II, Theorem 8.8, the standard reference, is not compared (no open copy). KIND representation: the spin structure is the atlas form (SpinStructure: local orthonormal frames on open domains covering M, with Spin(n) lifts of the frame changes satisfying the cocycle condition), equivalent to the principal Spin(n)-bundle form of II Def. 1.3 for every lift of the orthonormal frame bundle (SpinLift.exists_spinStructure_equiv, Lightlike/Dirac/SpinLiftSmooth.lean), so not a difference of meaning. Spinor fields are families of local representations related by rho(lift) on overlaps (SpinorField); D and nabla*nabla are defined frame-wise and shown to transform correctly (SpinStructure.dirac_lift, SpinStructure.roughLaplacian_lift), so they are operators on spinor fields. The identity is pointwise in every frame (SpinStructure.dirac_sq: for phi smooth near x), for smooth spinor fields (SpinorField.IsSmooth); no compactness, L2 or self-adjointness statement. Non-vacuity: constant spinor fields of the Euclidean spin structure of R^n. The 2-sphere carries a SpinStructure instance: sphereSpinStructure (Lightlike/Dirac/SphereSpin.lean) on the library's S2 (Mathlib's unit sphere of R^3, model I2) with the round metric, its two orthonormal frames built from explicit stereographic projections from the north and the south pole (not from Mathlib's stereographic charts, whose orthonormal basis is not explicit), the frame change a rotation with the Spin(2) lift iota(y/|y|) iota(e_1). On it the trust check holds on the smooth sections of the spinor bundle (sphere_dirac_spectrum_sections, Lightlike/Dirac/SphereSpectrumSections.lean: spectrum ±(k+1), real multiplicity 4(k+1)); its proof uses the two-chart model of sphere_spectrum (Lightlike/Dirac/SphereSpectrum.lean: a smooth V-valued f on the north chart with D f = λ f for the chart operator diracF and smooth transfer f_S(y/|y|²) = |y|⁻¹ ρ(y) J f(y)) as the engine, identified with the eigensections by a linear isomorphism (eigenSectionsEquiv). Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry. Not stated yet: the isomorphism of this cocycle-built spinor bundle with the associated bundle P x_rho Sigma of the principal Spin(n)-bundle (the two spin structures are proved equivalent, the two spinor bundles are not compared)."
   since: unreleased
 - id: LL-0578
   title: "Spin structures: the principal-bundle definition and the atlas form are equivalent; every lift of the orthonormal frame bundle through Spin(n) -> SO(n) is the principal bundle of a spin structure in atlas form, and has a smooth spin atlas"
@@ -7624,16 +7630,19 @@
   decls: [Lightlike.Dirac.SpinorSection.dirac_dirac]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location): the formula is Lawson and Michelsohn, Spin Geometry (1989), Chapter II, Theorem 8.8, to be read before the comparison is claimed. The sections are the smooth sections (Mathlib ContMDiffSection) of the spinor bundle built from the spin structure's Spin(n) cocycle (Lightlike/Dirac/SpinorBundle.lean); D and ∇*∇ act on them; the identity is pointwise at every point of the manifold (no compactness, L² or self-adjointness statement). The spin structure is given by local orthonormal frames with Spin(n) lifts of the frame changes (atlas form); this is equivalent to the principal Spin(n)-bundle form of Lawson and Michelsohn II Def. 1.3 for every lift of the orthonormal frame bundle (SpinLift.exists_spinStructure_equiv, Lightlike/Dirac/SpinLiftSmooth.lean), so not a difference of meaning. Non-vacuity: constant sections of the Euclidean spin structure of ℝⁿ; it applies to the round 2-sphere through sphereSpinStructure."
+  note: "Compared with Friedrich and Kirchberg, arXiv:math/0104121, eq. (11) (read), the Schrödinger-Lichnerowicz formula ∇*∇ = D² − R/4 on the spinor bundle of a Riemannian spin manifold, used there as a known identity in Section 1, where the manifold is not assumed compact (compactness enters in Section 2); D² = ∇*∇ + R/4 is the same identity rearranged. The Lean states it pointwise for every smooth section on any Riemannian spin manifold, with no compactness. Lawson and Michelsohn, Spin Geometry, Chapter II, Theorem 8.8, the standard reference, is not compared (no open copy). The sections are the smooth sections (Mathlib ContMDiffSection) of the spinor bundle built from the spin structure's Spin(n) cocycle (Lightlike/Dirac/SpinorBundle.lean); D and ∇*∇ act on them; the identity is pointwise at every point of the manifold (no compactness, L² or self-adjointness statement). The spin structure is given by local orthonormal frames with Spin(n) lifts of the frame changes (atlas form); this is equivalent to the principal Spin(n)-bundle form of Lawson and Michelsohn II Def. 1.3 for every lift of the orthonormal frame bundle (SpinLift.exists_spinStructure_equiv, Lightlike/Dirac/SpinLiftSmooth.lean), so not a difference of meaning. Non-vacuity: constant sections of the Euclidean spin structure of ℝⁿ; it applies to the round 2-sphere through sphereSpinStructure."
   since: unreleased
 - id: LL-0584
   title: "The Dirac spectrum of the round unit 2-sphere on the sections of its spinor bundle: for a Clifford module of real dimension 4 and the spin structure of the 2-sphere, a nonzero smooth section σ of the spinor bundle with Dσ = λσ exists exactly for λ = ±(k+1), k a natural number, and these eigenvalues have real multiplicity 4(k+1), i.e. complex multiplicity 2(k+1)"
   area: GR
   file: Lightlike/Dirac/SphereSpectrumSections.lean
   decls: [Lightlike.Dirac.sphere_dirac_spectrum_sections, Lightlike.Dirac.eigenSections, Lightlike.Dirac.mem_eigenSections]
-  status: proven
+  status: partial
+  gap: "the round sphere S^N for every N (Camporesi–Higuchi eq. (3.44)); only N = 2 is proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -7957,22 +7966,23 @@
     refs:
       - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
-      - {ref: moretti-2016, location: "Theorem 142", check: "Stone"}
+      - {ref: teschl-2009, location: "Theorem 3.7", check: "spectral"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Teschl, Mathematical Methods in Quantum Mechanics (2009), Theorem 3.7, eq. (3.49) (read): to every self-adjoint operator A there corresponds a unique projection-valued measure P_A with A = ∫ λ dP_A(λ). The Lean states it on every complex Hilbert space; Teschl assumes all Hilbert spaces separable (Section 1.2: \"We will assume all Hilbert spaces to be separable\"), so the Lean is at least as general. Moretti, Theorem 142 (Stone's theorem), previously cited here, does not state it. Hall (2013) is not compared (no open copy)."
   since: unreleased
 - id: LL-0611
   title: "Every nonzero vector of a Fock representation is cyclic for the Weyl unitaries (the Fock representation is irreducible)"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FockIrreducible.lean
-  decls: [Lightlike.OperatorAlgebras.fockRep_cyclic]
+  decls: [Lightlike.OperatorAlgebras.fockRep_cyclic, Lightlike.OperatorAlgebras.commutant_scalar]
   status: proven
   tier: established
   source:
     refs:
       - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
+      - {ref: derezinski-2006, location: "Theorem 21, p. 25", check: "Fock"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Dereziński (2006), Theorem 21, p. 25 (read): the Fock representation y ↦ W(y) = e^{iφ(y)} of the CCR is regular and irreducible. Here irreducibility is stated as: every nonzero vector is cyclic for the Weyl unitaries (fockRep_cyclic), with the commutant of the representation the scalars (commutant_scalar), for every Fock representation (Weyl unitaries with a cyclic vacuum of the Fock expectation), which contains the source's concrete one. Existence is LL-0168. Bratteli-Robinson is not compared (no open copy)."
   since: unreleased
 - id: LL-0612
   title: "A Bogoliubov transformation is implemented in a Fock representation iff there is a vector with Gaussian characteristic function exp(-|T f|^2/4)"
