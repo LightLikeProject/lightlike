@@ -3270,18 +3270,23 @@
   "citations_via": "OpenAlex"
  },
  "grumiller-kummer-vassilevich-2002": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Dilaton Gravity in Two Dimensions",
   "locations": {
-   "eq. (1.50)": {
+   "eq. (1.48)": {
     "verified": true,
-    "snippet": "(1.50) Mγ Also the torsion simplifies to a volume form 1 T a = Tµν a dxµ ∧ dxν , Tµν a = (Dµ eν )a − (Dν eµ )a , (1.51) 2 with (Dµ )a b = ∂µ δ a b + ωµ ǫa b . (1.52) The Hodge dual of T a here is a diffeomorphism scalar:",
+    "snippet": "(1.48) From now on for simplicity we shall refer to the 1-form ω as the “spin connec- tion”. This shows that the curvature in D = 2 only possesses one independent component which we take to be the Ricci-scalar 14 : R = 2",
+    "why": null
+   },
+   "eq. (1.49)": {
+    "verified": true,
+    "snippet": "(1.49) 14 Our convention corresponds to the contraction R νµ = R aν bν µν µν ab e e where Rµν ab are the tensor components of Rab . Rµν ρσ then coincides with the usual textbook definition [428]. 16 1 INTRODUCTION It is",
     "why": null
    }
   },
-  "citations": 540,
+  "citations": 545,
   "citations_via": "Semantic Scholar"
  },
  "gurau-2008": {
