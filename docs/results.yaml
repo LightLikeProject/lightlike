@@ -277,8 +277,8 @@
 - id: LL-0020
   title: The contraction of ten 3j symbols over the 4-simplex is the 15j symbol
   area: Recoupling
-  file: Lightlike/Recoupling/Simplex.lean
-  decls: [Lightlike.Recoupling.fifteenJSimplex_eq]
+  file: Lightlike/Recoupling/TenThreeJ.lean
+  decls: [Lightlike.Recoupling.tenThreeJSimplex_eq, Lightlike.Recoupling.tenThreeJSimplex, Lightlike.Recoupling.fifteenJSimplex_eq]
   status: proven
   tier: established
   source:
@@ -2721,7 +2721,7 @@
   title: A unitary U of the one-particle space is implemented in the Fock representation by Gamma(U), Gamma(U) W(f) Gamma(U)* = W(U f), unique up to a phase, and Gamma(U) is the implementer with (Omega | V Omega) > 0
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantization.lean
-  decls: [Lightlike.OperatorAlgebras.FockRep.secondQuant_conj, Lightlike.OperatorAlgebras.FockRep.eq_smul_secondQuant, Lightlike.OperatorAlgebras.FockRep.eq_secondQuant_of_pos]
+  decls: [Lightlike.OperatorAlgebras.FockRep.secondQuant_conj, Lightlike.OperatorAlgebras.FockRep.eq_smul_secondQuant, Lightlike.OperatorAlgebras.FockRep.eq_secondQuant_of_pos, Lightlike.OperatorAlgebras.FockRep.secondQuant_vacuum, Lightlike.OperatorAlgebras.FockRep.inner_secondQuant_vacuum_pos]
   status: proven
   tier: established
   source:
@@ -3136,7 +3136,7 @@
   title: J_1 is the trace class, and the trace norm of a product of two Hilbert-Schmidt operators is at most the product of their Hilbert-Schmidt norms (Lemma 6.13, (6.24))
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/Spectral/SchattenTrace.lean
-  decls: [Lightlike.OperatorAlgebras.CompactSpectral.schattenSum_one_mul_le, Lightlike.OperatorAlgebras.CompactSpectral.isTraceClass_iff, Lightlike.OperatorAlgebras.CompactSpectral.abs_apply_of_adjoint_apply_apply]
+  decls: [Lightlike.OperatorAlgebras.CompactSpectral.schattenSum_one_mul_le_hs, Lightlike.OperatorAlgebras.CompactSpectral.schattenSum_one_mul_le, Lightlike.OperatorAlgebras.CompactSpectral.isTraceClass_iff, Lightlike.OperatorAlgebras.CompactSpectral.abs_apply_of_adjoint_apply_apply]
   status: proven
   tier: established
   source:

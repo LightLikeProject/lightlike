@@ -1709,6 +1709,7 @@ import Lightlike.Recoupling.NineJ
 import Lightlike.Recoupling.NineJSwap
 import Lightlike.Recoupling.Orthogonality
 import Lightlike.Recoupling.Simplex
+import Lightlike.Recoupling.TenThreeJ
 import Lightlike.Recoupling.Span
 import Lightlike.Recoupling.Symmetry
 import Lightlike.Recoupling.Tests
