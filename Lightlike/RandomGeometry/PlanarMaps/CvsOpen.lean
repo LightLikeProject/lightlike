@@ -25,10 +25,15 @@ variable {n : ℕ}
 
 /-- **A planar quadrangulation labelled by the distances from the vertex of `p`.** -/
 structure Lab (Q : PreMap (2 * n)) (p : Fin (2 * (2 * n))) where
+  /-- the label of the vertex of each dart -/
   lab : Fin (2 * (2 * n)) → ℤ
+  /-- the labels are the distances from the vertex of `p` -/
   dist : IsDistLabel Q.σ Q.α p lab
+  /-- the labels at the two ends of an edge differ by exactly `1` -/
   edge : ∀ x, lab (Q.α x) = lab x + 1 ∨ lab (Q.α x) = lab x - 1
+  /-- `Q` is planar -/
   planar : Q.IsPlanar
+  /-- `Q` is a quadrangulation -/
   quad : Q.IsQuadrangulation
 
 /-- **Every pointed planar quadrangulation has its distance labels.** -/
@@ -46,6 +51,7 @@ variable {Q : PreMap (2 * n)} {p : Fin (2 * (2 * n))} (H : Lab Q p)
 /-- A **downward** arc: it ends at the lower of its two vertices. -/
 def IsF (x : Fin (2 * (2 * n))) : Prop := H.lab x < H.lab (Q.α x)
 
+/-- Being downward is decidable. -/
 instance : DecidablePred H.IsF := fun _ => Int.decLt _ _
 
 lemma isF_iff (x : Fin (2 * (2 * n))) : H.IsF x ↔ H.lab (Q.α x) = H.lab x + 1 := by
