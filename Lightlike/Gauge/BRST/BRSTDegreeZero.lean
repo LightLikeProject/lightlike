@@ -15,8 +15,9 @@ regular value of `Φ = (μ b_1, …, μ b_n) : M → ℝⁿ`. `K = Λ𝔤* ⊗ �
 * `brstOne` is its unit `1 ∈ K^{0,0}`.
 
 `brst_degree_zero`: with `M₀ = Φ⁻¹(0)` and `f` *invariant* if `{μ b_i, f}` vanishes on `M₀` for every `i` (the functions
-on `M₀` annihilated by the Hamiltonian vector fields of the constraints, which for a connected group are the functions
-constant on the orbits of the identity component), the map `ω ↦ ω_{∅∅}|_{M₀}` sends the degree-`0` cocycles of `D` onto
+on `M₀` annihilated by the Hamiltonian vector fields of the constraints, FO-K's `H⁰_V(M₀)`; for a connected group `G`
+these are the `G`-invariant functions on `M₀`, the orbits being the leaves),
+the map `ω ↦ ω_{∅∅}|_{M₀}` sends the degree-`0` cocycles of `D` onto
 the invariant functions, its kernel is the coboundaries `D η` of degree `-1`, on which it vanishes, and it is
 multiplicative for the product of `K` with `1 ↦ 1`. So `H⁰_BRST` is isomorphic, as an algebra, to the invariant
 functions on `M₀`.
@@ -204,7 +205,8 @@ theorem ghostIota_brstMul (i : Fin n) (x y : 𝒦) :
     refine sum_eq_zero fun t ht => sum_eq_zero fun S₁ _ => ?_
     have ht' : i ∉ t := fun h => hT' (mem_powerset.1 ht h)
     have hB : i ∉ T' \ t := fun h => hT' (mem_sdiff.1 h).1
-    rw [ite_eq_right ht', ite_eq_left (mem_sdiff.2 ⟨mem_insert_self _ _, ht'⟩), sdiff_insert_insert hT', ite_eq_right hB,
+    rw [ite_eq_right ht', ite_eq_left (mem_sdiff.2 ⟨mem_insert_self _ _, ht'⟩), sdiff_insert_insert hT',
+      ite_eq_right hB,
       insert_sdiff_of_notMem' ht']
     simp only [Pi.zero_apply, mul_zero, smul_zero, parK, Pi.smul_apply, smul_mul_assoc, mul_smul_comm,
       smul_smul]
@@ -321,7 +323,8 @@ theorem antiIotaK_brstMul (l : Fin n) (x y : 𝒦) :
     refine sum_eq_zero fun t ht => sum_eq_zero fun S₁ h₁ => ?_
     have h₁' : l ∉ S₁ := fun h => hS' (mem_powerset.1 h₁ h)
     have hB : l ∉ S' \ S₁ := fun h => hS' (mem_sdiff.1 h).1
-    rw [ite_eq_right h₁', ite_eq_left (mem_sdiff.2 ⟨mem_insert_self _ _, h₁'⟩), sdiff_insert_insert hS', ite_eq_right hB,
+    rw [ite_eq_right h₁', ite_eq_left (mem_sdiff.2 ⟨mem_insert_self _ _, h₁'⟩), sdiff_insert_insert hS',
+      ite_eq_right hB,
       insert_sdiff_of_notMem' h₁']
     simp only [mul_zero, smul_zero, zero_add, parK, smul_mul_assoc, mul_smul_comm, smul_smul, ← add_smul]
     convert zero_smul ℤ (x t (insert l S₁) * y (T \ t) (insert l (S' \ S₁))) using 2
@@ -791,7 +794,8 @@ theorem brst_exact [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) (⊤ : ℕ
         rcases Nat.lt_succ_iff_lt_or_eq.1 hT with hlt | heq
         · rw [hνk T hlt, brstD_zero_of b br μ ν' T fun T' hT' => by
             simp only [hν']; rw [ite_eq_right_iff.2 fun h => absurd h (by omega)], add_zero]
-        · rw [brstD_eq_koszul_of b br μ ν' T fun T' hT' => by simp only [hν']; rw [ite_eq_right_iff.2 fun h => absurd h (by omega)],
+        · rw [brstD_eq_koszul_of b br μ ν' T fun T' hT' => by
+              simp only [hν']; rw [ite_eq_right_iff.2 fun h => absurd h (by omega)],
             brstKoszul_eq_koszulSm]
           simp only [hν', heq, ↓reduceIte, koszulSm_zsmul, zsmul_neg_one_pow_cancel, hσ T heq, hr, Pi.sub_apply]
           abel
@@ -843,7 +847,8 @@ theorem brst_degree_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
     rw [h, brstKoszul_eq_koszulSm, koszulSm_vanish b μ _ _ hx]
   -- cocycles whose `S = ∅` part vanishes on `Φ⁻¹(0)` are exact
   have hex := brst_exact b μ br hleib hjac hμ hreg
-  refine ⟨fun ω _ hD => hinv ω hD, fun f hf => ?_, fun ω hω hD h0 => ?_, fun η _ x hx => ?_, fun ω ω' hω hD hω' hD' => ?_,
+  refine ⟨fun ω _ hD => hinv ω hD, fun f hf => ?_, fun ω hω hD h0 => ?_, fun η _ x hx => ?_,
+    fun ω ω' hω hD hω' hD' => ?_,
     ?_⟩
   · -- every invariant `f` is hit
     set ω₀ : Finset (Fin n) → Finset (Fin n) → SmoothFn E M := fun T S => if T = ∅ ∧ S = ∅ then f else 0 with hω₀
