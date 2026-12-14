@@ -4722,14 +4722,14 @@
   area: Gauge
   file: Lightlike/Gauge/DiracPoissonChart.lean
   decls: [Lightlike.Gauge.pairing_hamField_eq_zero_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero, Lightlike.Gauge.tangentCone_constraintSet_eq, Lightlike.Gauge.hamField_mem_tangentCone_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone]
-  status: partial
-  gap: "source unread: Henneaux and Teitelboim (1992), Chapter 1, has no open copy (Gotay and Nester 1980, Section III, is a candidate, not yet compared)"
+  status: proven
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
+      - {ref: gotay-nester-1980, location: "Section III, pp. 82-83", check: "Classification"}
   review: kernel-checked
-  note: "For regular constraints the tangent cone of the constraint surface is the common kernel of the dφ_b (tangentCone_constraintSet_eq); the Hamiltonian field of a first-class constraint lies in it (hamField_mem_tangentCone_of_firstClass) and is Ω-orthogonal to it (gradForm_hamField_eq_zero_of_mem_tangentCone). GC4 (G3-132). Infinitesimal gauge directions: df(X_g) = {f,g}, Ω(X_g, v) = dg(v). The flows themselves are not covered here; see the gauge orbit theorem for the integral manifolds. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "Compared with Gotay and Nester (1980), Section III, p. 83 (read): a submanifold N is first class when TN^⊥ ⊂ TN, and for a regular constraint surface TN^⊥ is spanned by the X_{φ_a}; Henneaux and Teitelboim Chapter 1 is unread. For regular constraints the tangent cone of the constraint surface is the common kernel of the dφ_b (tangentCone_constraintSet_eq); the Hamiltonian field of a first-class constraint lies in it (hamField_mem_tangentCone_of_firstClass) and is Ω-orthogonal to it (gradForm_hamField_eq_zero_of_mem_tangentCone). GC4 (G3-132). Infinitesimal gauge directions: df(X_g) = {f,g}, Ω(X_g, v) = dg(v). The flows themselves are not covered here; see the gauge orbit theorem for the integral manifolds. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0355
   title: "Gauge orbits (Wipf, Theorem 5): for C² first-class constraints with C¹ structure functions and independent gradients at x₀, through every point of the constraint surface near x₀ there is a map t ↦ f(t, x) of ℝ^m near 0 into the surface whose range is the span of the constraint Hamiltonian fields"

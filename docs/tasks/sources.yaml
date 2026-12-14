@@ -1148,6 +1148,12 @@ references:
     fulltext: https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf
     edition: "the author's preliminary online version of GSM 140 (AMS 2012); its page numbers are not the printed ones"
     sha256: 362433156525216abf596c17ce843204510e96d57afa4284a37c7aa5a9ffc36e
+  gotay-nester-1980:
+    cite: "M. J. Gotay and J. M. Nester, Generalized constraint algorithm and special presymplectic manifolds, in: Geometric Methods in Mathematical Physics, Lecture Notes in Mathematics 775, Springer (1980), 78-104"
+    title: "Generalized constraint algorithm and special presymplectic manifolds"
+    fulltext: https://pims.math.ca/~gotay/Lowell.pdf
+    edition: "the authors' typescript copy of LNM 775 (1980) 78-104; printed page numbers"
+    sha256: 4d5f39ddc6611d134e49b99962ed46017b639ef8abdd51df8ece706640476739
   berglund-2001:
     cite: "N. Berglund, Geometrical Theory of Dynamical Systems, lecture notes, ETH Zürich (2001), arXiv:math/0111177"
     title: "Geometrical Theory of Dynamical Systems"
