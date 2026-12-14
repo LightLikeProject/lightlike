@@ -29,7 +29,7 @@ boundary (`𝓘(ℝ, E)`), where every tangent space is `E`.
   trivialisations `π⁻¹(U) ≅ G × U`.
 -/
 
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff Pointwise
 open Manifold
 
 namespace Lightlike.Gauge.Reduction
@@ -174,6 +174,34 @@ abbrev levelSetAt (μ : M → V →L[ℝ] ℝ) (ν : V →L[ℝ] ℝ) : Set M :=
     change μ ((g : G) • z.1) X = ν X
     rw [hμ.equivariant, hz]
     exact congrArg (fun f : V →L[ℝ] ℝ => f X) hg⟩
+  one_smul z := Subtype.ext (one_smul G z.1)
+  mul_smul g h z := Subtype.ext (mul_smul (g : G) (h : G) z.1)
+
+/-- A moment for a symplectic action, in Marsden–Weinstein's sense (1974, §2, after Souriau): a smooth
+`μ : M → 𝔤*` whose components are Hamiltonians of the infinitesimal generators,
+`d⟨μ, X⟩ = ι_{X#} Ω`. No equivariance is asked; Souriau showed that `μ` is equivariant for an affine
+action of `G` on `𝔤*` whose linear part is the coadjoint action. -/
+structure IsMoment [MulAction G M] (Ω : Form₂ E M) (μ : M → V →L[ℝ] ℝ) : Prop where
+  smooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V →L[ℝ] ℝ) ∞ μ
+  hamiltonian : ∀ (X : V) (x : M) (v : E),
+    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun y : M => μ y X) x v = Ω x (infAction (G := G) x X) v
+
+/-- The subgroup of `G` mapping the level set `μ⁻¹(ν)` onto itself. For a moment `μ` on a connected
+manifold with `μ⁻¹(ν)` nonempty it is Marsden–Weinstein's `G_ν`, the isotropy group of `ν` under
+Souriau's affine action: `μ(g • x) = g · μ(x)` for that action, so `g · ν = ν` exactly when `g` maps
+`μ⁻¹(ν)` into itself, and then `g⁻¹` does too. -/
+def levelStabilizer [MulAction G M] (μ : M → V →L[ℝ] ℝ) (ν : V →L[ℝ] ℝ) : Subgroup G :=
+  MulAction.stabilizer G (μ ⁻¹' {ν})
+
+/-- The subgroup `levelStabilizer μ ν` acts on `μ⁻¹(ν)`. -/
+@[reducible] def levelStabAction [MulAction G M] (μ : M → V →L[ℝ] ℝ) (ν : V →L[ℝ] ℝ) :
+    MulAction (levelStabilizer (G := G) μ ν) (levelSetAt μ ν) where
+  smul g z := ⟨(g : G) • z.1, by
+    have hg : (g : G) • (μ ⁻¹' {ν}) = μ ⁻¹' {ν} := g.2
+    have hz : z.1 ∈ μ ⁻¹' {ν} := z.2
+    have h := Set.smul_mem_smul_set (a := (g : G)) hz
+    rw [hg] at h
+    exact h⟩
   one_smul z := Subtype.ext (one_smul G z.1)
   mul_smul g h z := Subtype.ext (mul_smul (g : G) (h : G) z.1)
 
