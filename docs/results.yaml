@@ -4214,14 +4214,15 @@
   title: "Nevanlinna–Sokal theorem: if f is analytic in the disk Re z⁻¹ > 1/R and its Taylor remainders obey |f(z) − Σ_{k<q} a_k z^k| ≤ K q! ρ^{-q} |z|^q, then the Borel transform of the series continues analytically to a strip and f is its Laplace transform on the whole disk"
   area: FieldTheory
   file: Lightlike/GFT/Borel/Nevanlinna.lean
-  decls: [Lightlike.FieldTheory.Borel.SokalHyp.nevanlinna_sokal]
-  status: proven
+  decls: [Lightlike.FieldTheory.Borel.SokalHypβ.nevanlinna_sokal, Lightlike.FieldTheory.Borel.SokalHypβ.sokalHyp, Lightlike.FieldTheory.Borel.SokalHyp.nevanlinna_sokal]
+  status: partial
+  gap: "the exponential bound on the continued Borel transform is proved with a constant for each narrower strip dist(t, R₊) < ρ' < ρ; Theorem 1 states one constant K on the whole strip dist(t, R₊) < ρ"
   tier: established
   source:
     refs:
       - {ref: benedetti-gurau-keppler-lettera-2022, location: "Theorem 1"}
   review: kernel-checked
-  note: "GF7 (G3-172), task T-GF7-P6, case β = 0 of Theorem 1 (eqs. (2.4)-(2.6)): the statement is the one of the closed task, non-vacuous by sokalHyp_const. The proof follows Appendix B (contour integrals along vertical lines, Hankel's formula; Hankel.lean, Contour.lean, Transform.lean, Local.lean, Exists.lean, Laplace.lean in Lightlike/GFT/Borel and Lightlike/FieldTheory/Borel). Not claimed: Gevrey or resurgence statements, β ≠ 0. The comparison with the source is pending: the paper was not read at the cited theorem."
+  note: "GF7 (G3-172), task T-GF7-P6, case β = 0 of Theorem 1 (eqs. (2.4)-(2.6)): the statement is the one of the closed task, non-vacuous by sokalHyp_const. The proof follows Appendix B (contour integrals along vertical lines, Hankel's formula; Hankel.lean, Contour.lean, Transform.lean, Local.lean, Exists.lean, Laplace.lean in Lightlike/GFT/Borel and Lightlike/FieldTheory/Borel). The full Theorem 1, with the factor q^β of eq. (2.4) for any fixed β ≥ 0, is SokalHypβ.nevanlinna_sokal: the hypotheses with β and radius ρ give the β = 0 hypotheses for every radius ρ' < ρ (SokalHypβ.sokalHyp, since q^β (ρ'/ρ)^q is bounded), and the continuations for an increasing sequence of radii agree on their common strips by the identity theorem (the strip is open and preconnected), so they glue to one continuation on the full strip dist(t, R₊) < ρ. The exponential bound is stated as |B(t)| ≤ C e^{|t|/R} on every strip dist(t, R₊) < ρ' with ρ' < ρ, with C depending on ρ'. Not claimed: Gevrey or resurgence statements."
   since: unreleased
 - id: LL-0315
   title: "The partition function Z(λ) = ∫ e^{-λφ⁴ − φ²/2} dφ of the zero-dimensional quartic model is Borel summable: the Borel transform of its perturbative series continues to a strip and Z is its Laplace transform on every disk Re λ⁻¹ > 1/R"
