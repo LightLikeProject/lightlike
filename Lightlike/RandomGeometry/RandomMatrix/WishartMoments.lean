@@ -68,6 +68,44 @@ def WishartMomentTwo : Prop :=
     (p N : ℕ), 1 ≤ p → 1 ≤ N →
     wishartMoment W p N 2 = 1 + ((p : ℝ) + ∫ ω, W.X 0 0 ω ^ 4 ∂μ - 2) / N
 
+namespace WishartEntries
+
+variable (W : WishartEntries μ)
+
+lemma integrable_sq (i a : ℕ) : Integrable (fun ω => W.X i a ω ^ 2) μ := by
+  have hint : Integrable (fun ω => W.X 0 0 ω ^ 2) μ := by
+    refine (W.mom 2).congr (Eventually.of_forall fun ω => ?_)
+    simp [sq_abs]
+  exact ((W.ident i a).comp (continuous_pow 2).measurable).integrable_iff.2 hint
+
+lemma integral_sq (i a : ℕ) : ∫ ω, W.X i a ω ^ 2 ∂μ = 1 :=
+  ((W.ident i a).comp (continuous_pow 2).measurable).integral_eq.trans W.var
+
+end WishartEntries
+
+/-- **The first moment** is exactly `1`. -/
+theorem wishartMomentOne : WishartMomentOne := by
+  intro Ω _ μ _ W p N hp hN
+  have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast (show p ≠ 0 by omega)
+  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+  have htr : ∀ ω, (wishartMatrix W p N ω ^ 1).trace =
+      ∑ i : Fin p, (N : ℝ)⁻¹ * ∑ a : Fin N, W.X i a ω ^ 2 := by
+    intro ω
+    simp [pow_one, Matrix.trace, wishartMatrix, sq]
+  unfold wishartMoment
+  simp_rw [htr]
+  have hI : ∀ i : Fin p, Integrable (fun ω => ∑ a : Fin N, W.X i a ω ^ 2) μ := fun i =>
+    integrable_finsetSum (Finset.univ : Finset (Fin N)) fun (a : Fin N) _ =>
+      W.integrable_sq (i : ℕ) (a : ℕ)
+  have hE : ∀ i : Fin p, ∫ ω, (N : ℝ)⁻¹ * ∑ a : Fin N, W.X i a ω ^ 2 ∂μ = 1 := by
+    intro i
+    rw [integral_const_mul, integral_finsetSum (Finset.univ : Finset (Fin N))
+      fun (a : Fin N) _ => W.integrable_sq (i : ℕ) (a : ℕ)]
+    simp [WishartEntries.integral_sq, hN0]
+  rw [integral_finsetSum (Finset.univ : Finset (Fin p)) fun (i : Fin p) _ => (hI i).const_mul _,
+    Finset.sum_congr rfl fun i _ => hE i]
+  simp [hp0]
+
 lemma mpMoment_one (lam : ℝ) : mpMoment lam 1 = 1 := by
   simp [mpMoment, narayana]
 
