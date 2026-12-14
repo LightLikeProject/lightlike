@@ -4779,6 +4779,12 @@
     "why": null,
     "page": 10
    },
+   "Lemma 9.14": {
+    "verified": true,
+    "snippet": "Lemma 9.14. Suppose that R is a point in R2 −(C ∪P Ω∪QΩ) and suppose that indR (ω1 ) �= indy (ω1 ) or indR (ω2 ) �= indx (ω2 ). Then R can be joined to Ω by a path in R2 − C. Proof: Suppose that indR (ω1 ) �= ±k1 . Since",
+    "why": null,
+    "page": 12
+   },
    "Proposition 9.8": {
     "verified": true,
     "snippet": "Proposition 9.8. If A ⊂ R2 is compact and P and Q are points in R2 − A, then there is a path in R2 − A connecting P to Q if and only if there is a grating G for which P and Q are vertices, and there is a 1-chain λ with P",
