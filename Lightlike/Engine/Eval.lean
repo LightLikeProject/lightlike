@@ -201,6 +201,7 @@ lemma bundleX_projOn (a : kˣ) (ν : L → ℕ) (c : k) (hc : c ≠ 0) (hTL : Is
   rw [projOn_pair, projOn_pair, ← mul_assoc, hR, mul_assoc, hL, ← mul_assoc,
     jwAt_comm_far (a ^ 2) (s := 0) (n := ν m) (by omega)]
 
+omit [DecidableEq L] in
 /-- **A generator absorbs the projectors of its target** after those of its source. -/
 theorem Gen.op_absorb (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ))
     (g : Gen L S) : projOn a ν g.tgt * (g.op a ν D * projOn a ν g.src) = g.op a ν D * projOn a ν g.src := by
@@ -311,6 +312,7 @@ theorem evalFrom_local (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLoc
     simp only [Word.evalFrom]
     rw [mul_assoc, hg, ← mul_assoc, evalFrom_local D hD w h Z, mul_assoc]
 
+omit [DecidableEq L] in
 /-- **Absorption at a slice** (in split form): a generator placed after the strands `A`, with the strands `B` after
 it, absorbs the projectors of its target strands after those of its source strands. -/
 theorem absorb_split (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -369,6 +371,13 @@ theorem eval_tensor_word (D : S.C → Module.End k (ModelSpace k)) (hD : CouponL
     Word.evalFrom_append_right a ν D X X' w ⟨_, hw⟩, projOn_append, sh_mul, ← mul_assoc, mul_assoc _ _ (sh _ _),
     evalFrom_local D hD w hw]
   simp only [mul_assoc]
+
+/-- **The evaluation of a composite of words** is the operator product, in the reverse order. -/
+theorem eval_comp_word (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
+    {X Y Z : List L} {w w' : Word L S} (hw : Word.Typed w X Y) (_hw' : Word.Typed w' Y Z) :
+    Word.eval a ν D X (w ++ w') = Word.eval a ν D Y w' * Word.eval a ν D X w := by
+  simp only [Word.eval]
+  rw [Word.evalFrom_append, applyAll_of_typed w hw, mul_assoc, mul_assoc, evalFrom_absorb D hD hlev w hw]
 
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
@@ -430,12 +439,27 @@ theorem eval_ofWord {X Y : FreeRibbon k a L ν S} (w : Word L S) (h : Word.Typed
 `Word.eval` (the zigzag rules make the identity word equal to a cup followed by a cap, whose value carries the
 projector). -/
 theorem eval_id (X : FreeRibbon k a L ν S) : evalM D hD hlev (𝟙 X) = projOn a ν X.as := by
-  sorry
+  rw [show 𝟙 X = FreeRibbon.ofWord (X := X) (Y := X) [] (FreeRibbon.typed_nil X.as) from rfl, eval_ofWord]
+  simp [Word.eval, Word.evalFrom]
 
 /-- **Composition** evaluates to the operator product, in the reverse (operator) order. -/
 theorem eval_comp {X Y Z : FreeRibbon k a L ν S} (f : X ⟶ Y) (g : Y ⟶ Z) :
     evalM D hD hlev (f ≫ g) = evalM D hD hlev g * evalM D hD hlev f := by
-  sorry
+  induction f using Submodule.Quotient.induction_on with | H x =>
+  induction g using Submodule.Quotient.induction_on with | H y =>
+  change evalF (a := a) (ν := ν) D X.as Z.as (FreeRibbon.compF _ _ _ x y) =
+    evalF (a := a) (ν := ν) D Y.as Z.as y * evalF (a := a) (ν := ν) D X.as Y.as x
+  induction x using Finsupp.induction_linear with
+  | zero => simp
+  | add x₁ x₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, mul_add]
+  | single w c =>
+    induction y using Finsupp.induction_linear with
+    | zero => simp
+    | add y₁ y₂ h₁ h₂ => simp only [map_add, h₁, h₂, add_mul]
+    | single w' c' =>
+      rw [FreeRibbon.compF_single]
+      simp only [evalF, Finsupp.linearCombination_single, smul_mul_smul_comm]
+      rw [eval_comp_word D hD hlev w.2 w'.2, mul_comm c c']
 
 /-- **The tensor product** evaluates to the product with the second factor translated past the strands of the
 first factor's target. -/
