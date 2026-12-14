@@ -357,6 +357,153 @@ theorem antiIotaK_brstMul (l : Fin n) (x y : 𝒦) :
 
 end Product
 
+section Leibniz
+
+variable {R : Type*} [CommRing R] {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra R L]
+  {A : Type*} [CommRing A] [Algebra R A] (b : Module.Basis (Fin n) R L) (br : A →ₗ[R] A →ₗ[R] A) (μ : L →ₗ[R] A)
+
+local notation "𝒦" => Finset (Fin n) → Finset (Fin n) → A
+
+/-- Multiplication by `a ∈ A`. -/
+def mulK (a : A) (ω : 𝒦) : 𝒦 := fun T S => a * ω T S
+
+/-- `{a, ·}` on the coefficients. -/
+def brK (a : A) (ω : 𝒦) : 𝒦 := fun T S => br a (ω T S)
+
+/-- `ρ'_i` acting on `K`, ghost set by ghost set. -/
+def rhoK (i : Fin n) (ω : 𝒦) : 𝒦 := fun T S => brstAction b br μ i (ω T) S
+
+theorem ghostWedge_add' (i : Fin n) (x y : 𝒦) : ghostWedge i (x + y) = ghostWedge i x + ghostWedge i y :=
+  (wedgeL (R := ℤ) i).map_add x y
+
+theorem ghostWedge_sub' (i : Fin n) (x y : 𝒦) : ghostWedge i (x - y) = ghostWedge i x - ghostWedge i y :=
+  (wedgeL (R := ℤ) i).map_sub x y
+
+theorem ghostWedge_smul' (i : Fin n) (r : R) (x : 𝒦) : ghostWedge i (r • x) = r • ghostWedge i x :=
+  (wedgeL (R := R) i).map_smul r x
+
+theorem ghostWedge_sum' {ι : Type*} (s : Finset ι) (i : Fin n) (x : ι → 𝒦) :
+    ghostWedge i (∑ l ∈ s, x l) = ∑ l ∈ s, ghostWedge i (x l) :=
+  map_sum (wedgeL (R := ℤ) i) x s
+
+theorem parK_parK (x : 𝒦) : parK (parK x) = x := by
+  funext T S; simp only [parK, smul_smul, neg_one_pow_mul_self', one_smul]
+
+theorem brstMul_sub_left (x x' y : 𝒦) : brstMul (x - x') y = brstMul x y - brstMul x' y := by
+  funext T S; simp only [brstMul_apply, Pi.sub_apply, sub_mul, smul_sub, sum_sub_distrib]
+
+theorem brstMul_sub_right (x y y' : 𝒦) : brstMul x (y - y') = brstMul x y - brstMul x y' := by
+  funext T S; simp only [brstMul_apply, Pi.sub_apply, mul_sub, smul_sub, sum_sub_distrib]
+
+theorem brstMul_smul_left (r : R) (x y : 𝒦) : brstMul (r • x) y = r • brstMul x y := by
+  funext T S; simp only [brstMul_apply, Pi.smul_apply, smul_mul_assoc, smul_sum]
+  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => smul_comm _ _ _
+
+theorem brstMul_smul_right (r : R) (x y : 𝒦) : brstMul x (r • y) = r • brstMul x y := by
+  funext T S; simp only [brstMul_apply, Pi.smul_apply, mul_smul_comm, smul_sum]
+  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => smul_comm _ _ _
+
+theorem brstMul_sum_left {ι : Type*} (s : Finset ι) (x : ι → 𝒦) (y : 𝒦) :
+    brstMul (∑ l ∈ s, x l) y = ∑ l ∈ s, brstMul (x l) y := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => funext T S; simp [brstMul_apply]
+  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, brstMul_add_left, ih]
+
+theorem brstMul_sum_right {ι : Type*} (s : Finset ι) (x : 𝒦) (y : ι → 𝒦) :
+    brstMul x (∑ l ∈ s, y l) = ∑ l ∈ s, brstMul x (y l) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => funext T S; simp [brstMul_apply]
+  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, brstMul_add_right, ih]
+
+theorem mulK_brstMul_left (a : A) (x y : 𝒦) : mulK a (brstMul x y) = brstMul (mulK a x) y := by
+  funext T S; simp only [mulK, brstMul_apply, mul_sum, mul_smul_comm, mul_assoc]
+
+theorem mulK_brstMul_right (a : A) (x y : 𝒦) : mulK a (brstMul x y) = brstMul x (mulK a y) := by
+  funext T S; simp only [mulK, brstMul_apply, mul_sum, mul_smul_comm, mul_left_comm]
+
+theorem parK_mulK (a : A) (x : 𝒦) : parK (mulK a x) = mulK a (parK x) := by
+  funext T S; simp only [parK, mulK, mul_smul_comm]
+
+/-- `{a, ·}` is an even derivation of the product of `K`. -/
+theorem brK_brstMul (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h) (a : A) (x y : 𝒦) :
+    brK br a (brstMul x y) = brstMul (brK br a x) y + brstMul x (brK br a y) := by
+  funext T S
+  simp only [brK, brstMul_apply, Pi.add_apply, map_sum, map_zsmul, hleib, smul_add, sum_add_distrib]
+
+theorem rhoK_eq (i : Fin n) (ω : 𝒦) :
+    rhoK b br μ i ω = ∑ j, ∑ k, structConst b i j k • antiWedgeK k (antiIotaK j ω) + brK br (μ (b i)) ω := by
+  funext T S
+  simp only [rhoK, brstAction, antiWedge, antiIota, antiWedgeK, antiIotaK, brK, Pi.add_apply, Finset.sum_apply,
+    Pi.smul_apply]
+  congr 1
+  refine sum_congr rfl fun j _ => sum_congr rfl fun k _ => ?_
+  congr 1
+  have : antiIotaK j ω T = (-1 : ℤ) ^ T.card • ghostIota j (ω T) := rfl
+  rw [this, show ghostWedge k ((-1 : ℤ) ^ T.card • ghostIota j (ω T)) =
+    (-1 : ℤ) ^ T.card • ghostWedge k (ghostIota j (ω T)) from (wedgeL (R := ℤ) k).map_smul _ _]
+  simp only [Pi.smul_apply, smul_smul, neg_one_pow_mul_self', one_smul]
+
+/-- `ρ'_i` is an even derivation of the product of `K`. -/
+theorem rhoK_brstMul (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h) (i : Fin n) (x y : 𝒦) :
+    rhoK b br μ i (brstMul x y) = brstMul (rhoK b br μ i x) y + brstMul x (rhoK b br μ i y) := by
+  simp only [rhoK_eq, brstMul_add_left, brstMul_add_right, brstMul_sum_left, brstMul_sum_right,
+    brstMul_smul_left, brstMul_smul_right, brK_brstMul br hleib, antiIotaK_brstMul, smul_add, sum_add_distrib]
+  have h1 : ∀ j k, antiWedgeK k (brstMul (antiIotaK j x) y + brstMul (parK x) (antiIotaK j y)) =
+      brstMul (antiWedgeK k (antiIotaK j x)) y + brstMul x (antiWedgeK k (antiIotaK j y)) := fun j k => by
+    have hadd : ∀ u v : 𝒦, antiWedgeK k (u + v) = antiWedgeK k u + antiWedgeK k v := fun u v => by
+      funext T S; simp only [antiWedgeK, Pi.add_apply, ghostWedge]; split_ifs <;> simp [smul_add]
+    rw [hadd, antiWedgeK_brstMul_left, antiWedgeK_brstMul_right, parK_parK]
+  simp only [h1, smul_add, sum_add_distrib]
+  abel
+
+theorem mulK_add (a : A) (u v : 𝒦) : mulK a (u + v) = mulK a u + mulK a v := by
+  funext T S; simp only [mulK, Pi.add_apply, mul_add]
+
+theorem brstD_decomp (ω : 𝒦) :
+    brstD b br μ ω = ∑ l, mulK (μ (b l)) (antiIotaK l ω) + (∑ i, ghostWedge i (rhoK b br μ i ω) -
+      ∑ i, ∑ j, ∑ k ∈ Ioi j, structConst b j k i • ghostWedge j (ghostWedge k (ghostIota i ω))) := by
+  funext T S
+  simp only [brstD, ceD, brstKoszul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Finset.sum_apply]
+  congr 1
+  rw [smul_sum, show (Sᶜ : Finset (Fin n)) = univ.filter (· ∉ S) by ext; simp, sum_filter]
+  refine sum_congr rfl fun l _ => ?_
+  simp only [mulK, antiIotaK, ghostIota]
+  by_cases h : l ∈ S
+  · simp [h]
+  · simp only [h, not_false_eq_true, ↓reduceIte, zsmul_eq_mul]
+    ring
+
+theorem mulJ_brstMul (a : A) (l : Fin n) (x y : 𝒦) :
+    mulK a (antiIotaK l (brstMul x y)) =
+      brstMul (mulK a (antiIotaK l x)) y + brstMul (parK x) (mulK a (antiIotaK l y)) := by
+  rw [antiIotaK_brstMul, mulK_add, mulK_brstMul_left, mulK_brstMul_right]
+
+theorem wedgeRho_brstMul (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h) (i : Fin n) (x y : 𝒦) :
+    ghostWedge i (rhoK b br μ i (brstMul x y)) =
+      brstMul (ghostWedge i (rhoK b br μ i x)) y + brstMul (parK x) (ghostWedge i (rhoK b br μ i y)) := by
+  rw [rhoK_brstMul b br μ hleib, ghostWedge_add', ghostWedge_brstMul_left i (rhoK b br μ i x) y,
+    ghostWedge_brstMul_right i x (rhoK b br μ i y)]
+
+theorem ghostTerm_brstMul (i j k : Fin n) (x y : 𝒦) :
+    ghostWedge j (ghostWedge k (ghostIota i (brstMul x y))) =
+      brstMul (ghostWedge j (ghostWedge k (ghostIota i x))) y +
+        brstMul (parK x) (ghostWedge j (ghostWedge k (ghostIota i y))) := by
+  rw [ghostIota_brstMul, ghostWedge_add', ghostWedge_add', ghostWedge_brstMul_left k (ghostIota i x) y,
+    ghostWedge_brstMul_left j _ y, ghostWedge_brstMul_right k (parK x) (ghostIota i y), parK_parK,
+    ghostWedge_brstMul_right j x]
+
+/-- **`D` is an odd derivation** of the product of `K`: `D (x y) = (D x) y + (-1)^{|x|} x (D y)`. -/
+theorem brstD_brstMul (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h) (x y : 𝒦) :
+    brstD b br μ (brstMul x y) = brstMul (brstD b br μ x) y + brstMul (parK x) (brstD b br μ y) := by
+  simp only [brstD_decomp, mulJ_brstMul, wedgeRho_brstMul b br μ hleib, ghostTerm_brstMul, smul_add,
+    sum_add_distrib, brstMul_add_left, brstMul_add_right, brstMul_sub_left, brstMul_sub_right, brstMul_sum_left,
+    brstMul_sum_right, brstMul_smul_left, brstMul_smul_right]
+  abel
+
+end Leibniz
+
 section Levels
 
 variable {R : Type*} [CommRing R] {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra R L]
@@ -725,7 +872,20 @@ theorem brst_degree_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
     exact ⟨ν, by simpa using hνdeg, hνD⟩
   · -- coboundaries vanish on `Φ⁻¹(0)`
     rw [brstD_empty_ghost, brstKoszul_eq_koszulSm, koszulSm_vanish b μ _ _ hx]
-  · sorry
+  · -- the product of two cocycles of degree `0`
+    refine ⟨fun T S h => ?_, ?_, ?_⟩
+    · rw [brstMul_apply]
+      refine sum_eq_zero fun t ht => sum_eq_zero fun S₁ h₁ => ?_
+      by_cases h' : (t.card : ℤ) - S₁.card = 0
+      · rw [hω' (T \ t) (S \ S₁) (by
+          rw [card_sdiff_of_subset (mem_powerset.1 ht), card_sdiff_of_subset (mem_powerset.1 h₁)]
+          have := card_le_card (mem_powerset.1 ht); have := card_le_card (mem_powerset.1 h₁); omega)]
+        simp
+      · rw [hω t S₁ h']; simp
+    · rw [brstD_brstMul b br μ hleib, hD, hD']
+      funext T S
+      simp [brstMul_apply]
+    · simp [brstMul_apply, shuffleSign]
   · -- the unit
     have hdeg₁ : brstDegree 0 (brstOne (n := n) (A := SmoothFn E M)) := fun T S h => by
       simp only [brstOne]; rw [if_neg]; rintro ⟨rfl, rfl⟩; simp at h
