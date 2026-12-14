@@ -37,3 +37,16 @@
   review: kernel-checked
   note: "The extension of Kitaev (76) from the basis to all vectors of one representation (λ = n/2, integer n on SL(2,R)), with the constant schurRatio = 8π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean); the Haar measure is haarR (RadialHaar.lean), not compared with Kitaev's. Proof: finite combinations of K-weight vectors from the diagonal values (DiscreteSchurKfinal.lean) and the orthogonality of distinct pairs (DiscreteSchurOrth.lean), then the K-weight truncations, which converge in A^2_n, with an ε-argument for the limit."
   since: unreleased
+- id: LL-XXXX-d
+  title: "The target of the Plancherel transform of SL(2,R) carries two unitary representations: planU and planUR, acting by the principal series at -2 rho and by the discrete series D_n^+ and D_n^- on the blocks, satisfy planU (g h) = planU g ∘ planU h and planUR (g h) = planUR g ∘ planUR h"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelRep.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planU_mul, Lightlike.Lorentz.SL2ROddPlancherel.planUR_mul]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  review: kernel-checked
+  note: "The representations of the intertwining of the regular representations by the Plancherel transform (PlancherelRegular.lean: planT_regRep, planT_regRepR); Kitaev eq. (36) and eqs. (73)-(74) state the intertwining in matrix-element form. planU g and planUR g are unitary by type (linear isometric equivalences of planH); the multiplicativity is componentwise, from princOp_mul and princREquiv_mul on the principal blocks and discEquiv_mul, discREquiv_mul on the discrete blocks."
+  since: unreleased
