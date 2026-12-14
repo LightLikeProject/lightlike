@@ -1168,6 +1168,7 @@ import Lightlike.OperatorAlgebras.MomentumDeficiency
 import Lightlike.OperatorAlgebras.MomentumInterval
 import Lightlike.OperatorAlgebras.MomentumMollify
 import Lightlike.OperatorAlgebras.MomentumSmooth
+import Lightlike.OperatorAlgebras.MomentumSmoothDeficiency
 import Lightlike.OperatorAlgebras.MomentumSpectrum
 import Lightlike.OperatorAlgebras.MomentumTheta
 import Lightlike.OperatorAlgebras.FockShale.Summary
@@ -1209,6 +1210,7 @@ import Lightlike.OperatorAlgebras.StoneCore
 import Lightlike.OperatorAlgebras.StoneGenerator
 import Lightlike.OperatorAlgebras.StoneUnique
 import Lightlike.OperatorAlgebras.StoneVN
+import Lightlike.OperatorAlgebras.StoneVNSymplectic
 import Lightlike.OperatorAlgebras.QuasiFree
 import Lightlike.OperatorAlgebras.QuasiFreeState.BoundedForm
 import Lightlike.OperatorAlgebras.QuasiFreeState.ComplexStructure

@@ -11,7 +11,8 @@ of the Peter–Weyl files (`su2Spin`, `su2Spin_isIrreducible`), pairwise inequiv
 (`su2Spin_not_equivalent`). So for a Haar probability measure `μ` on `SU(2)`:
 
 * `su2_character_orthogonality`: `∫ χ_n · conj χ_m dμ = δ_{nm}` for the characters `χ_n = tr ∘ spinRep n`;
-* `su2_schur_orthogonality`: `∫ D^n_{ij} · conj D^n_{lk} dμ = δ_{il} δ_{jk} / (n + 1)`.
+* `su2_schur_orthogonality`: `∫ D^n_{ij} · conj D^n_{lk} dμ = δ_{il} δ_{jk} / (n + 1)`, and
+  `su2_schur_orthogonality_ne`: `∫ D^n_{ij} · conj D^m_{lk} dμ = 0` for `n ≠ m`.
 
 Checks of the milestone; no catalogue entry.
 -/
@@ -62,6 +63,14 @@ theorem su2_schur_orthogonality (n : ℕ) (i j k l : Fin (n + 1)) :
     ∫ g : SU2, SU2.spinMat n g i j * starRingEnd ℂ (SU2.spinMat n g l k) ∂μ =
       if i = l ∧ j = k then 1 / ((n : ℂ) + 1) else 0 := by
   have h := schur_orthogonality_eq μ (su2Spin_isIrreducible n) i j k l
+  simpa [su2Spin_mat] using h
+
+/-- **Schur orthogonality of the matrix coefficients of two different spins**: for `n ≠ m` the matrix coefficients of
+the spin-`n/2` and spin-`m/2` representations are orthogonal in `L²(SU(2), μ)`. -/
+theorem su2_schur_orthogonality_ne {n m : ℕ} (hnm : n ≠ m) (i j : Fin (n + 1)) (k l : Fin (m + 1)) :
+    ∫ g : SU2, SU2.spinMat n g i j * starRingEnd ℂ (SU2.spinMat m g l k) ∂μ = 0 := by
+  have h := schur_orthogonality_ne μ (su2Spin_isIrreducible n) (su2Spin_isIrreducible m)
+    (su2Spin_not_equivalent hnm) i j k l
   simpa [su2Spin_mat] using h
 
 end

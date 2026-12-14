@@ -26,6 +26,7 @@ operator is an absolutely convergent sum whose value does not depend on the basi
 - `summable_trace_diagonal_of_isTraceClass` : the diagonal of a trace-class operator is absolutely
   summable.
 - `trace_eq_of_hilbertBasis` : the trace does not depend on the basis.
+- `hasSum_trace_of_hilbertBasis` : the diagonal series in every Hilbert basis converges to the trace.
 
 ## iii. Table of contents
 
@@ -131,6 +132,14 @@ lemma trace_eq_of_hilbertBasis {T : H →L[ℂ] H} (hT : IsTraceClass T) {w : Se
     (b : HilbertBasis w ℂ H) :
     trace T hT = ∑' i : w, ⟪b i, T (b i)⟫_ℂ :=
   trace_eq_of_hilbertBasis_unconditional hT b
+
+/-- **The diagonal series converges to the trace in every Hilbert basis**: for a trace-class `T` and every Hilbert
+basis `b`, the family `⟪b i, T (b i)⟫` is summable with sum `tr T`. -/
+lemma hasSum_trace_of_hilbertBasis {T : H →L[ℂ] H} (hT : IsTraceClass T) {w : Set H}
+    (b : HilbertBasis w ℂ H) :
+    HasSum (fun i : w => ⟪b i, T (b i)⟫_ℂ) (trace T hT) := by
+  rw [trace_eq_of_hilbertBasis hT b]
+  exact (summable_trace_diagonal_of_isTraceClass hT b).hasSum
 
 end Lightlike.OperatorAlgebras.TraceClass
 

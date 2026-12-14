@@ -23,6 +23,8 @@ Here the counts are written by number of vertices of the face (`#s = k + 1` for 
 * `euler_eq_sum_card`: the Euler characteristic is the alternating sum of the face numbers.
 * `IsClosedCombManifold.euler_link`: vertex links have the Euler characteristic of a sphere.
 * `IsClosedCombManifold.dehnSommerville`: `2N₁ − 3N₂ + 6N₃ − 10N₄ = 0`.
+* `IsClosedCombManifold.euler_relation`, `IsClosedCombManifold.euler_relation_eq`:
+  `N₀ − N₁ + N₂ − N₃ + N₄ = χ`, the Euler characteristic, a stellar and PL invariant.
 * `Tasks.boundary_fin6_dehnSommerville`, `Tasks.twoSimplices_not_dehnSommerville`: the boundary of
   the 5-simplex satisfies the relations with `N = (6, 15, 20, 15, 6)`; two 4-simplices glued along
   a tetrahedron (not a manifold) violate `2N₃ = 5N₄`.
@@ -274,6 +276,33 @@ theorem IsClosedCombManifold.dehnSommerville {K : SComplex V} (hK : IsClosedComb
   have h2' : (2 * #(K.faces.filter fun s => #s = 4) : ℤ) = 5 * #(K.faces.filter fun s => #s = 5) := by
     exact_mod_cast h2
   linarith
+
+/-- **The Euler relation** for closed combinatorial 4-manifolds: `N₀ − N₁ + N₂ − N₃ + N₄ = χ(K)`,
+where `N_k` is the number of faces with `k + 1` vertices and `χ` is the Euler characteristic
+`SComplex.euler`, an invariant of stellar equivalence (`StellarEquiv.euler_eq`) and hence of PL
+homeomorphism. Together with `two_mul_card_eq` and `dehnSommerville` these are the three relations
+of Ambjørn, Jurkiewicz and Loll for four-dimensional triangulations. -/
+theorem IsClosedCombManifold.euler_relation {K : SComplex V} (hK : IsClosedCombManifold 4 K) :
+    (#(K.faces.filter fun s => #s = 1) : ℤ) - #(K.faces.filter fun s => #s = 2) +
+      #(K.faces.filter fun s => #s = 3) - #(K.faces.filter fun s => #s = 4) +
+      #(K.faces.filter fun s => #s = 5) = K.euler := by
+  rw [K.euler_eq_sum_range (maxCard_le fun s hs => hK.card_le hs)]
+  simp only [sum_range_succ, sum_range_zero]
+  norm_num
+  ring
+
+/-- **The alternating face count is a topological invariant** of closed combinatorial 4-manifolds:
+stellar equivalent ones, equivalently PL homeomorphic ones (Newman's theorem), have the same
+`N₀ − N₁ + N₂ − N₃ + N₄`, the common Euler characteristic. -/
+theorem IsClosedCombManifold.euler_relation_eq {K L : SComplex V} (hK : IsClosedCombManifold 4 K)
+    (hL : IsClosedCombManifold 4 L) (h : StellarEquiv K L) :
+    (#(K.faces.filter fun s => #s = 1) : ℤ) - #(K.faces.filter fun s => #s = 2) +
+      #(K.faces.filter fun s => #s = 3) - #(K.faces.filter fun s => #s = 4) +
+      #(K.faces.filter fun s => #s = 5) =
+    (#(L.faces.filter fun s => #s = 1) : ℤ) - #(L.faces.filter fun s => #s = 2) +
+      #(L.faces.filter fun s => #s = 3) - #(L.faces.filter fun s => #s = 4) +
+      #(L.faces.filter fun s => #s = 5) := by
+  rw [hK.euler_relation, hL.euler_relation, h.euler_eq]
 
 end SComplex
 

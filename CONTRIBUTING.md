@@ -114,7 +114,7 @@ reviewed and locked (the `Proof task` workflow checks this). Other CI steps are 
   [v1.0](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+milestone%3Av1.0)) are
   worked in ranking order: take the lowest Rank in the Ready column of the Project board. The others
   ([milestone issues without the v1.0 Milestone](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+is%3Aopen+label%3Amilestone+no%3Amilestone), the column Not scheduled) are open to
-  you, not worked on by the maintainers' agents, except the 25 v2.0 milestones (the list `v2.0:` of
+  you, not worked on by the maintainers' agents, except the 26 v2.0 milestones (the list `v2.0:` of
   [docs/tasks/checklists.yaml](docs/tasks/checklists.yaml)): they are being worked on by the project and are not open for
   `/claim`.
 - **[Upstream](docs/tasks/README.md#upstream):** results to rework for Mathlib or Physlib.
@@ -147,7 +147,9 @@ on the Project board, and one status label:
 
 Nobody sets these by hand. A proof task is done when the workflow closes its issue, once the proof
 is on `main`. A milestone is done when every item of its checklist is ticked; the script then closes
-its issue. A review item (a comparison with a source) is ticked by whoever does the work, who writes
+its issue. An item whose declarations are narrower than what it and its source claim carries a `gap`
+and is never ticked until the gap is closed; a catalogue entry narrower than its title or source has
+`status: partial` and its `gap`, and is not counted as proven. A review item (a comparison with a source) is ticked by whoever does the work, who writes
 the evidence (what was compared with what, and the result) into the item's `review_evidence` in
 [docs/tasks/checklists.yaml](docs/tasks/checklists.yaml); there is no separate review step. A pull request never closes a milestone's issue: it names the
 milestone with the line `Task: T-<ID>`. The background of a milestone is in its area's

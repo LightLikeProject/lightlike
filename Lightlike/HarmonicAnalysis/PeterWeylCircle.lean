@@ -271,6 +271,16 @@ theorem circle_irreducible_classification {κ : Type} [Fintype κ] [DecidableEq 
     ⟨by simpa using Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts Circle))⟩
   exact circle_irreducible_classification_aux (Measure.haarMeasure ⊤) hσ
 
+/-- **The irreducible unitary representations of `U(1)` are exactly the characters**: a continuous unitary matrix
+representation of the circle group is irreducible iff it is one-dimensional and equal to `z ↦ zⁿ` for some `n : ℤ`
+(distinct `n` give inequivalent representations, `circleChar_not_equivalent`). -/
+theorem circle_isIrreducible_iff {κ : Type} [Fintype κ] [DecidableEq κ] (σ : UnitaryMatrixRep Circle κ) :
+    σ.IsIrreducible ↔ Fintype.card κ = 1 ∧ ∃ n : ℤ, ∀ z k l, σ.mat z k l = ((z ^ n : Circle) : ℂ) := by
+  refine ⟨circle_irreducible_classification, fun h => ?_⟩
+  obtain ⟨x, hx⟩ := Fintype.card_eq_one_iff.1 h.1
+  haveI : Unique κ := ⟨⟨x⟩, hx⟩
+  exact isIrreducible_of_unique σ
+
 end
 
 end Lightlike.HarmonicAnalysis

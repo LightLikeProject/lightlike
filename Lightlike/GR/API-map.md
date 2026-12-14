@@ -226,7 +226,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `SpinorHelicity.parkeTaylor_four_eq_square`
 30. Lightlike/GR/ColourAlgebra.lean - `Colour.expand_generators`, `Colour.fierz`, `Colour.fierz_su`,
     `Colour.commutator_eq_structureConst`, `Colour.i_mul_eq_trace_sub`, `Colour.structureConst_mul_sum`,
-    `Colour.jacobi_colour`
+    `Colour.jacobi_colour`, `Colour.structureConst_mul_sum_su`, `Colour.jacobi_colour_su`
 31. Lightlike/GR/BCFWFactorization.lean - `SpinorHelicity.conserved_bcfw`,
     `SpinorHelicity.mdot_momSum_bcfw`, `SpinorHelicity.mdot_momSum_bcfw_eq`,
     `SpinorHelicity.eval_div_nodal`, `SpinorHelicity.tendsto_residue`,

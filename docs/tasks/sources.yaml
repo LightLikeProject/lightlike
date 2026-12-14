@@ -1192,6 +1192,50 @@ references:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
     arxiv: "1901.10175"
+  coquereaux-2007:
+    cite: "R. Coquereaux, Racah-Wigner quantum 6j symbols, Ocneanu cells for A_N diagrams and quantum groupoids, arXiv:hep-th/0511293"
+    title: "Racah - Wigner quantum 6j Symbols, Ocneanu Cells for A_N diagrams and quantum groupoids"
+    arxiv: hep-th/0511293
+  bonzom-livine-speziale-2009:
+    cite: "V. Bonzom, E. R. Livine, S. Speziale, Recurrence relations for spin foam vertices (2009)"
+    title: "Recurrence relations for spin foam vertices"
+    arxiv: "0911.2204"
+  taylor-woodward-2005:
+    cite: "Y. U. Taylor and C. T. Woodward, 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra (2005)"
+    title: "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra"
+    arxiv: math/0305113
+  crane-yetter-1993:
+    cite: "L. Crane and D. Yetter, A categorical construction of 4D topological quantum field theories (1993)"
+    title: "A categorical construction of 4D TQFTs"
+    arxiv: hep-th/9301062
+  dixon-1996:
+    cite: "L. J. Dixon, Calculating scattering amplitudes efficiently, lectures at TASI 95: QCD and Beyond, arXiv:hep-ph/9601359 (1996)"
+    title: "Calculating Scattering Amplitudes Efficiently"
+    arxiv: hep-ph/9601359
+  barnich-troessaert-2016:
+    cite: "G. Barnich and C. Troessaert, Finite BMS transformations (2016)"
+    title: "Finite BMS transformations"
+    arxiv: "1601.04090"
+  oblak-2015:
+    cite: "B. Oblak, From the Lorentz Group to the Celestial Sphere (2015)"
+    title: "From the Lorentz Group to the Celestial Sphere"
+    arxiv: "1508.00920"
+  townsend-1997:
+    cite: "P. K. Townsend, Black Holes, lecture notes, DAMTP, University of Cambridge, arXiv:gr-qc/9707012 (1997)"
+    title: "Black Holes"
+    arxiv: gr-qc/9707012
+  wang-li-2024:
+    cite: "Liqiang Wang and Ran Li, Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes, arXiv:2406.13949 (2024)"
+    title: "Entanglement island and Page curve of Hawking radiation in rotating Kerr black holes"
+    arxiv: "2406.13949"
+  minguzzi-2016:
+    cite: "E. Minguzzi, The conformal transformation of the night sky (2016)"
+    title: "The conformal transformation of the night sky"
+    arxiv: "1606.07665"
+  sleight-2017:
+    cite: "C. Sleight, Lectures on higher spin holography, notes for the XII Modave School in Mathematical Physics (2017)"
+    title: "Lectures on Higher Spin Holography"
+    arxiv: "1701.08360"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
@@ -1227,6 +1271,7 @@ milestones:
     class: sourced
     refs:
       - {ref: carroll-1997, location: "Chapter 5", check: "Killing"}
+      - {ref: carroll-1997, location: "Section 8", check: "maximally symmetric"}
   GE13:
     class: sourced
     refs:

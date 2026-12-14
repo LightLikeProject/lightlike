@@ -369,6 +369,8 @@ undotted `φ_{α₁⋯α_{n+1}}` with `∂^{α₁β̇} φ_{α₁α₂⋯α_{n+1}
 structure IsZrmNeg (n : ℕ) (U : Set SpinorCoord) (φ : (Fin (n + 1) → Fin 2) → SpinorCoord → ℂ) :
     Prop where
   symm : IsSymmField n φ
+  /-- Every component is holomorphic on `U`. -/
+  holo : ∀ i, DifferentiableOn ℂ (φ i) U
   eqn : ∀ (β' : Fin 2) (i : Fin n → Fin 2), ∀ x ∈ U,
     ∑ α, ∑ γ, ∑ δ', eps α γ * eps β' δ' * pd (φ (Fin.cons α i)) γ δ' x = 0
 
@@ -377,6 +379,8 @@ dotted `φ̃_{α̇₁⋯α̇_{n+1}}` with `∂^{βα̇₁} φ̃_{α̇₁α̇₂�
 structure IsZrmPos (n : ℕ) (U : Set SpinorCoord) (φ : (Fin (n + 1) → Fin 2) → SpinorCoord → ℂ) :
     Prop where
   symm : IsSymmField n φ
+  /-- Every component is holomorphic on `U`. -/
+  holo : ∀ i, DifferentiableOn ℂ (φ i) U
   eqn : ∀ (β : Fin 2) (i : Fin n → Fin 2), ∀ x ∈ U,
     ∑ α', ∑ γ, ∑ δ', eps β γ * eps α' δ' * pd (φ (Fin.cons α' i)) γ δ' x = 0
 
@@ -548,6 +552,8 @@ theorem planeWave_isZrmNeg (n : ℕ) (p pt : Fin 2 → ℂ) :
     funext x
     simp only [Function.comp_apply]
     rw [Equiv.prod_comp σ (fun k => p (i k))]
+  holo i x _ :=
+    ((hasFDerivAt_planeWave p pt x).const_mul _).differentiableAt.differentiableWithinAt
   eqn β' i x _ := by
     simp only [pd_const_mul_planeWave, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ,
       Fin.sum_univ_two, eps_00, eps_01, eps_10, eps_11]
@@ -560,6 +566,8 @@ theorem planeWave_isZrmPos (n : ℕ) (p pt : Fin 2 → ℂ) :
     funext x
     simp only [Function.comp_apply]
     rw [Equiv.prod_comp σ (fun k => pt (i k))]
+  holo i x _ :=
+    ((hasFDerivAt_planeWave p pt x).const_mul _).differentiableAt.differentiableWithinAt
   eqn β i x _ := by
     simp only [pd_const_mul_planeWave, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ,
       Fin.sum_univ_two, eps_00, eps_01, eps_10, eps_11]
@@ -644,6 +652,24 @@ lemma pd_sd {U : Set SpinorCoord} (hU : IsOpen U) {F : FormField}
   rw [e, pd_sum_mul _ _ _ (fun p _ => hda _ _ _ _)]
   simp only [sdPart, FormField.deriv, Fintype.sum_prod_type, Finset.mul_sum, mul_assoc]
 
+lemma differentiableOn_asd {U : Set SpinorCoord} {F : FormField}
+    (hd : ∀ a a' b b', DifferentiableOn ℂ (F a a' b b') U) (i : Fin 2 → Fin 2) :
+    DifferentiableOn ℂ (F.asd i) U := by
+  have e : F.asd i = fun y => ∑ p : Fin 2 × Fin 2, ((1 / 2) * eps p.1 p.2) * F (i 0) p.1 (i 1) p.2 y := by
+    funext y
+    simp only [FormField.asd, asdPart, FormField.at, Fintype.sum_prod_type, Finset.mul_sum, mul_assoc]
+  rw [e]
+  exact DifferentiableOn.fun_sum fun p _ => (hd _ _ _ _).const_mul _
+
+lemma differentiableOn_sd {U : Set SpinorCoord} {F : FormField}
+    (hd : ∀ a a' b b', DifferentiableOn ℂ (F a a' b b') U) (i : Fin 2 → Fin 2) :
+    DifferentiableOn ℂ (F.sd i) U := by
+  have e : F.sd i = fun y => ∑ p : Fin 2 × Fin 2, ((1 / 2) * eps p.1 p.2) * F p.1 (i 0) p.2 (i 1) y := by
+    funext y
+    simp only [FormField.sd, sdPart, FormField.at, Fintype.sum_prod_type, Finset.mul_sum, mul_assoc]
+  rw [e]
+  exact DifferentiableOn.fun_sum fun p _ => (hd _ _ _ _).const_mul _
+
 lemma cons_fin_one (α : Fin 2) (i : Fin 1 → Fin 2) : (Fin.cons α i : Fin 2 → Fin 2) = ![α, i 0] := by
   funext k; fin_cases k <;> rfl
 
@@ -697,7 +723,8 @@ theorem maxwell_iff_zrm {U : Set SpinorCoord} (hU : IsOpen U) {F : FormField}
       linear_combination eps β 0 * h0 0 + eps β 1 * h0 1
   constructor
   · intro h
-    refine ⟨⟨hsymA, fun β' i x hx => ?_⟩, ⟨hsymS, fun β i x hx => ?_⟩⟩
+    refine ⟨⟨hsymA, differentiableOn_asd hd, fun β' i x hx => ?_⟩,
+      ⟨hsymS, differentiableOn_sd hd, fun β i x hx => ?_⟩⟩
     · exact ((hA x hx).2 ((maxwell_iff_zrm_D (deriv_antisymm hF x)).1 (h x hx)).1) β' i
     · exact ((hS x hx).2 ((maxwell_iff_zrm_D (deriv_antisymm hF x)).1 (h x hx)).2) β i
   · rintro ⟨hn, hp⟩ x hx
