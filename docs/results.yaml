@@ -651,11 +651,9 @@
   decls: [Lightlike.ReggeLor.IsGeometric4.lorReggeAction_stationary]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: sorkin-2019, location: "Section 9", check: "defect"}
+  source: structural
   review: kernel-checked
-  note: "Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Null triangles and tetrahedra are excluded (IsNonNull4); the null cases are not covered. Checked numerically (scripts/regge). That flat Minkowski regions have zero deficit angles is proved as `Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero` in Lightlike/Regge/Lorentzian/Embedded.lean."
+  note: "A library consequence of the definitions, which no published source states in this form: Sorkin, Section 9, eq. (26), defines the Lorentzian defect angle as the flat value minus the sum of the complex dihedral angles; that flat regions have zero defect and solve the Regge equations is derived here. Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Null triangles and tetrahedra are excluded (IsNonNull4); the null cases are not covered. Checked numerically (scripts/regge). That flat Minkowski regions have zero deficit angles is proved as `Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero` in Lightlike/Regge/Lorentzian/Embedded.lean."
   since: 0.2.0
 - id: LL-0049
   title: "The gauge-fixed Ooguri state sum at finite cutoff, for cutoffs large enough on the faces inside the move, is invariant under the 4D Pachner 3-3 move, and the gauge rule survives the move"
@@ -760,11 +758,9 @@
   decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: brewin-2009, location: "Section 9", check: "geodesic"}
+  source: structural
   review: kernel-checked
-  note: "For a Riemannian coordinate metric g on U and a compact K ⊆ U, |d(m − Δ/2, m + Δ/2)² − g_m(Δ,Δ) − Q_m(Δ)| ≤ C‖Δ‖⁶ for m in K and small Δ, with the quartic form Q_m(Δ) = (1/24)∂_Δ∂_Δ g(Δ,Δ) − (1/12)g(Γ(Δ,Δ),Γ(Δ,Δ)); about the midpoint the terms of order three and five vanish. The order is sharp: on the cubic shear the remainder is t⁶/576 along Δ = (t, 0), so it is not O(‖Δ‖⁷) (Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp), and the expansion is checked exactly there (Lightlike.Geodesic.cubicShear_dist_sq_expansion_midpoint6). Brewin (2009), Section 9, gives the expansion in Riemann normal coordinates and the midpoint form d² = g(m)(Δ, Δ) + O(‖Δ‖⁴); the quartic form Q_m and the sixth-order bound are derived here. That the order is sharp is proved as `Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp` in Lightlike/Regge/Geodesic/Tests.lean."
+  note: "No published source states the sixth-order midpoint expansion or its sharpness: Brewin, Section 9, gives the midpoint form of the squared geodesic length to fourth order and leaves higher orders open. For a Riemannian coordinate metric g on U and a compact K ⊆ U, |d(m − Δ/2, m + Δ/2)² − g_m(Δ,Δ) − Q_m(Δ)| ≤ C‖Δ‖⁶ for m in K and small Δ, with the quartic form Q_m(Δ) = (1/24)∂_Δ∂_Δ g(Δ,Δ) − (1/12)g(Γ(Δ,Δ),Γ(Δ,Δ)); about the midpoint the terms of order three and five vanish. The order is sharp: on the cubic shear the remainder is t⁶/576 along Δ = (t, 0), so it is not O(‖Δ‖⁷) (Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp), and the expansion is checked exactly there (Lightlike.Geodesic.cubicShear_dist_sq_expansion_midpoint6). Brewin (2009), Section 9, gives the expansion in Riemann normal coordinates and the midpoint form d² = g(m)(Δ, Δ) + O(‖Δ‖⁴); the quartic form Q_m and the sixth-order bound are derived here. That the order is sharp is proved as `Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp` in Lightlike/Regge/Geodesic/Tests.lean."
   since: 0.2.0
 - id: LL-0057
   title: The chart distance of a Riemannian coordinate metric is Mathlib's Riemannian distance
@@ -4058,11 +4054,9 @@
   decls: [Lightlike.Regge.Linearized.thin_triangle_sensitivity_unbounded, Lightlike.Regge.Linearized.thin_triangle_not_uniformly_lipschitz]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Abstract", check: "converge to their continuous counterparts"}
+  source: structural
   review: kernel-checked
-  note: "Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
+  note: "A trust check of the angle estimates; no published source states it in this form (Christiansen, 2011, shows that the eigenpairs of the linearised Regge action converge to their continuous counterparts). Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
   since: unreleased
 - id: LL-0303
   title: "The flat hexagonal star (six equilateral triangles) has zero deficit"
@@ -6581,12 +6575,9 @@
   decls: [Lightlike.SpinFoam.amplitudeGF_eq_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_isGauge_forces]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: freidel-louapre-2004, location: "Section III"}
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
+  source: structural
   review: kernel-checked
-  note: "For a 4-dimensional complex K and two sets of triangles T, T′ that each force every triangle of K (Forces K K.tris T: iterating the forcing rule, a tetrahedron with three triangles of spin 0 has its fourth triangle and its virtual spin at 0), the gauge-fixed Ooguri state sum amplitudeGF K T cut equals amplitudeGF K T′ cut′ for all cutoffs cut, cut′ (amplitudeGF_eq_of_forces): in a colouring of nonzero weight everything vanishes, so both state sums are 1 (amplitudeGF_eq_one_of_forces). The same holds for two gauge sets (IsGauge, the collapsibility rule) that force (amplitudeGF_eq_of_isGauge_forces). This is a sufficient criterion for independence of the gauge choice, not a theorem about all gauge sets: IsGauge does not imply Forces, and for gauge sets that do not force every triangle the finite-cutoff state sum can depend on the gauge set (numerical evidence, not a Lean statement: scripts/spinfoam/gauge_independence_check.py, five 4-simplices glued non-manifold-wise with four different values at cutoff 1/2, and scripts/spinfoam/gauge_manifold_check.py, a 4-sphere triangulation with 24 4-simplices with state sums 1 and 7/2 at cutoffs 1/2 and 1). The general case of non-forcing gauge sets is an open question and is not claimed. The gauge rule is this library's proposal for the 4D analogue of the maximal tree of Freidel–Louapre (Section III of their paper is the verified location of the 3D gauge fixing), not a construction from the literature, and the independence statement is not in the sources: comparison with a source is not applicable to the criterion and pending for the 3D analogy. Removal of the cutoff is not proven. The value 1 at every cutoff is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces` in Lightlike/SpinFoam/Ooguri.lean."
+  note: "A library lemma about the gauge-fixed sum under the forcing hypothesis; no published source states it: Freidel and Louapre, Section III, eq. (66), state the independence of the gauge-fixed Ponzano–Regge sum from the choice of maximal trees in three dimensions. For a 4-dimensional complex K and two sets of triangles T, T′ that each force every triangle of K (Forces K K.tris T: iterating the forcing rule, a tetrahedron with three triangles of spin 0 has its fourth triangle and its virtual spin at 0), the gauge-fixed Ooguri state sum amplitudeGF K T cut equals amplitudeGF K T′ cut′ for all cutoffs cut, cut′ (amplitudeGF_eq_of_forces): in a colouring of nonzero weight everything vanishes, so both state sums are 1 (amplitudeGF_eq_one_of_forces). The same holds for two gauge sets (IsGauge, the collapsibility rule) that force (amplitudeGF_eq_of_isGauge_forces). This is a sufficient criterion for independence of the gauge choice, not a theorem about all gauge sets: IsGauge does not imply Forces, and for gauge sets that do not force every triangle the finite-cutoff state sum can depend on the gauge set (numerical evidence, not a Lean statement: scripts/spinfoam/gauge_independence_check.py, five 4-simplices glued non-manifold-wise with four different values at cutoff 1/2, and scripts/spinfoam/gauge_manifold_check.py, a 4-sphere triangulation with 24 4-simplices with state sums 1 and 7/2 at cutoffs 1/2 and 1). The general case of non-forcing gauge sets is an open question and is not claimed. The gauge rule is this library's proposal for the 4D analogue of the maximal tree of Freidel–Louapre (Section III of their paper is the verified location of the 3D gauge fixing), not a construction from the literature, and the independence statement is not in the sources: comparison with a source is not applicable to the criterion and pending for the 3D analogy. Removal of the cutoff is not proven. The value 1 at every cutoff is proved as `Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces` in Lightlike/SpinFoam/Ooguri.lean."
   since: unreleased
 - id: LL-0498
   title: "The induced metric of a level set, defined pointwise as the metric restricted to the kernel of the differential of the defining function, is nondegenerate wherever the normal is not null: a tangent vector of the level set that is g-orthogonal to every tangent vector of the level set is zero"
