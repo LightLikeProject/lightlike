@@ -56,7 +56,26 @@ theorem ker_mfderiv_moment [IsManifold 𝓘(ℝ, E) ∞ M] [MulAction G M] {Ω :
     (LinearMap.ker (dmap (F := E) (W := V →L[ℝ] ℝ) μ x).toLinearMap : Set E) =
       {v : E | ∀ w ∈ LinearMap.range (infAction (G := G) (E := E) (M := M) (V := V) x).toLinearMap,
         Ω x w v = 0} := by
-  sorry
+  have hd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, V →L[ℝ] ℝ) μ x := hμ.smooth.mdifferentiable (by simp) x
+  have key : ∀ (X : V) (v : E), dmap (F := E) (W := V →L[ℝ] ℝ) μ x v X =
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun y : M => μ y X) x v := by
+    intro X v
+    have hL : MDifferentiableAt 𝓘(ℝ, V →L[ℝ] ℝ) 𝓘(ℝ, ℝ) (ContinuousLinearMap.apply ℝ ℝ X) (μ x) :=
+      (ContinuousLinearMap.apply ℝ ℝ X).mdifferentiableAt
+    have hc := mfderiv_comp_apply x hL hd v
+    rw [ContinuousLinearMap.mfderiv_eq] at hc
+    exact hc.symm
+  ext v
+  simp only [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe, LinearMap.mem_range,
+    Set.mem_setOf_eq]
+  constructor
+  · rintro h w ⟨X, rfl⟩
+    rw [← hμ.hamiltonian, ← key, h]
+    rfl
+  · intro h
+    ext X
+    rw [key, hμ.hamiltonian]
+    exact h _ ⟨X, rfl⟩
 
 end
 
