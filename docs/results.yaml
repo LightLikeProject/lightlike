@@ -82,6 +82,7 @@
       - {ref: carroll-1997, location: "eq. (7.29)", check: "Schwarzschild metric"}
       - {ref: hawking-ellis-1973, location: "Chapter: Exact solutions|10.1017/CBO9780511524646.006"}
   review: kernel-checked
+  note: "Compared with Carroll (1997), eq. (7.29) (read): the Schwarzschild metric, a vacuum solution for every M > 0, here on the exterior chart r > 2M, 0 < θ < π. Hawking and Ellis (1973), chapter on exact solutions, is not compared (no open copy)."
   since: 0.1.0
 - id: LL-0006
   title: Unitary evolution solves the Schrödinger equation
@@ -2390,11 +2391,13 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.dust_energyConditions, Lightlike.cosmo_energyConditions, Lightlike.scalar_negative_potential_violates_weak, Lightlike.fluid_weakEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.em_nullEC]
-  status: proven
+  status: partial
+  gap: "Kontou-Sanders eq. (35) and Curiel state the violations in any dimension; the Lean is four-dimensional and pointwise."
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (4.72)", check: "weak energy condition"}
+      - {ref: kontou-sanders-2020, location: "eq. (35)", check: "WEC can be violated"}
   review: kernel-checked
   note: "On a four-dimensional Lorentzian vector space (g, signature -+++) with a symmetric form T: the null condition T(k,k) >= 0 for null k, the weak condition T(v,v) >= 0 for timelike v (Carroll (4.72)), the strong condition (T - (1/2) tr_g(T) g)(v,v) >= 0 for timelike v, and the dominant condition (T(v,v) >= 0 and the g-dual of T(v,.) causal for timelike v, and T(v,w) >= 0 for co-oriented timelike v,w). For dust T = rho u u with g(u,u) = -1 and rho >= 0 all four hold; for T = -rho_Lambda g with rho_Lambda > 0 the null and weak conditions hold and the strong one fails; for the scalar-field tensor dphi dphi - (|dphi|^2/2 + V) g at dphi = 0 with V < 0 the weak condition fails. Proof ingredients: the reverse Cauchy-Schwarz inequality for a timelike vector and the sign rule for timelike vectors in a Lorentz frame. For a perfect fluid (rho + p) u u + p g with g(u,u) = -1 the null condition holds iff rho + p >= 0, the weak one iff rho >= 0 and rho + p >= 0, the strong one iff rho + p >= 0 and rho + 3p >= 0, the dominant one iff |p| <= rho (fluid_nullEC_iff, fluid_weakEC_iff, fluid_strongEC_iff, fluid_dominantEC_iff). For an electromagnetic field strength F (antisymmetric) the stress-energy F_ac F_b^c - F^2 g_ab / 4 satisfies the null condition (em_nullEC; the other three are not proved). Limits: pointwise on a vector space, not a field on a manifold. Compared with sources read: the weak condition with Carroll's lecture notes (gr-qc/9712019) eq. (4.72), p. 117; the null, strong and dominant conditions and the effective forms for a perfect fluid with E. Curiel, A Primer on Energy Conditions (arXiv 1405.0403), section 2.1, pp. 5-6 (not a registered source); the sign convention for the cosmological constant is the standard one (de Sitter = positive, G + Lambda g = 8 pi G T), opposite to Curiel's wording on p. 29-30, so the physical content (positive vacuum energy violates the strong condition) is the same; the stress-energy forms are those of Carroll's lecture notes (1.110), (1.112), (8.25) (pp. 30, 222); the statement that a Klein-Gordon field with negative potential violates the weak condition has no read source (open comparison; Carroll p. 117 and Curiel p. 31 say only that scalar fields can violate the conditions). See docs/notes/ge14-energy-conditions.md."
   since: unreleased
@@ -4774,11 +4777,13 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditionsField.lean
   decls: [Lightlike.LorentzianMetric.scalarField_const_violates_weak, Lightlike.LorentzianMetric.emField_nullEC]
-  status: proven
+  status: partial
+  gap: "the sources state the energy-condition violation in dimension n, with the Proca mass term and all four conditions; the Lean has dimension four, the null condition only and a constant Klein-Gordon field."
   tier: established
   source:
     refs:
-      - {ref: curiel-2014, location: "§2.1"}
+      - {ref: kontou-sanders-2020, location: "eq. (35)", check: "WEC can be violated"}
+      - {ref: kontou-sanders-2020, location: "eq. (36)", check: "Maxwell"}
       - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
   review: kernel-checked
   note: "GE14 (G1-010): the Klein–Gordon check of the milestone (negative potential violates the weak condition, on a nonempty manifold) and the null condition of the electromagnetic field. 4 dimensions. The null condition of the Klein–Gordon field is in Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonNEC.lean (not catalogued here). The comparison with the source is pending in the registry."
@@ -4905,11 +4910,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonNEC.lean
   decls: [Lightlike.scalar_nullEC, Lightlike.scalarField_nullECField, Lightlike.scalarField_const_nullEC_not_weakEC]
-  status: proven
+  status: partial
+  gap: "the sources state it in dimension n; all three declarations are four-dimensional."
   tier: established
   source:
     refs:
-      - {ref: curiel-2014, location: "§2.1"}
+      - {ref: kontou-sanders-2020, location: "eq. (35)", check: "WEC can be violated"}
   review: kernel-checked
   note: "GE14 (G1-010). For T = dφ⊗dφ − (½|dφ|² + V) g in 4-dimensional Lorentzian signature, T(k,k) = (dφ k)² ≥ 0 for null k, so the null energy condition holds for every φ and potential (pointwise and as a field); with dφ = 0 and a negative potential value the null condition holds and the weak condition fails (the trust check of the milestone, beyond scalarField_const_violates_weak). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4917,12 +4923,10 @@
   title: "With a Klein–Gordon source the Ricci curvature of a null vector is κ(dφ k)², nonnegative and zero exactly when dφ k = 0"
   area: Spacetime
   file: Lightlike/Spacetime/ScalarEnergyConditions/KleinGordonRicci.lean
-  decls: [Lightlike.scalarField_ricciAt_null_nonneg, Lightlike.scalarField_ricciAt_null_eq_zero_iff]
+  decls: [Lightlike.scalarField_ricciAt_null_nonneg, Lightlike.scalarField_ricciAt_null_eq_zero_iff, Lightlike.scalarField_ricciAt_null]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: curiel-2014, location: "§2.1"}
+  source: structural
   review: kernel-checked
   note: "GE14 (G1-010). Under the Einstein equations with Λ = 0 and κ ≥ 0, Ric(k,k) = κ (dφ k)² ≥ 0 for null k for the Klein–Gordon source, with equality for κ > 0 exactly when dφ k = 0. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -5901,9 +5905,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/EnergyConditions.lean
   decls: [Lightlike.fluid_nullEC_iff, Lightlike.fluid_strongEC_iff]
-  status: proven
+  status: partial
+  gap: "the sources treat dimension n and distinct principal pressures; the Lean has an isotropic perfect fluid in dimension four, pointwise on a vector space."
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: kontou-sanders-2020, location: "§2.1", check: "perfect fluid"}
   review: kernel-checked
   note: "Comparison pending for this entry: the null and strong conditions and the effective forms for a perfect fluid were compared, in the entry LL-0180 (which catalogues the weak and dominant forms of the same family), with Curiel, A Primer on Energy Conditions (arXiv 1405.0403), section 2.1, pp. 5-6, which is not a registered source, so no registered location is cited here. Hypotheses, stated in the Lean theorems: g is a Lorentzian form of dimension 4 (IsLorentzianForm 4 g) and u is a unit timelike vector (g u u = -1); the energy conditions are the pointwise ones on a vector space, not a field on a manifold (the field versions are LorentzianMetric.fluidField_nullEC_iff and fluidField_strongEC_iff, not catalogued here). The strong condition is the one for the trace-reversed tensor T - (1/2) tr_g(T) g, as defined by StrongEC. No unproved hypothesis."
   since: unreleased
@@ -6101,13 +6108,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.evolve_add, Lightlike.QM.inner_evolve]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "Theorem 5.1", check: "unitary"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "On a finite-dimensional complex inner product space, for a self-adjoint operator Hm, U(t) = exp(-i t Hm) (built as Mathlib's selfAdjoint.expUnitary of -t Hm, so U(t) is unitary by construction) satisfies U(s + t) = U(s) U(t) (evolve_add; with evolve_zero a one-parameter group) and ⟨U(t) φ, U(t) ψ⟩ = ⟨φ, ψ⟩ (inner_evolve: transition amplitudes are preserved; the norm case is norm_evolve in LL-0006). The Schrödinger equation is schrodinger (LL-0006). The source location is the chapter on quantum mechanics of Hall's book, chapter level only: no statement was compared at a section or equation number."
+  note: "Compared with Teschl (2009), Theorem 5.1 (i), p. 123 (read): for every self-adjoint A, exp(−itA) is a strongly continuous one-parameter unitary group, on any Hilbert space; this entry is the finite-dimensional case (partial). Hall (2013) is not compared. On a finite-dimensional complex inner product space, for a self-adjoint operator Hm, U(t) = exp(-i t Hm) (built as Mathlib's selfAdjoint.expUnitary of -t Hm, so U(t) is unitary by construction) satisfies U(s + t) = U(s) U(t) (evolve_add; with evolve_zero a one-parameter group) and ⟨U(t) φ, U(t) ψ⟩ = ⟨φ, ψ⟩ (inner_evolve: transition amplitudes are preserved; the norm case is norm_evolve in LL-0006). The Schrödinger equation is schrodinger (LL-0006). The source location is the chapter on quantum mechanics of Hall's book, chapter level only: no statement was compared at a section or equation number."
   since: unreleased
 
 - id: LL-0464
@@ -6115,13 +6124,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.sum_bornProb]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "eq. (4.1)", check: "probability"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "For a self-adjoint operator A on a finite-dimensional complex Hilbert space with eigenvalues μ and orthogonal projections P_μ onto the eigenspaces, the Born probability of the outcome μ in the state ψ is bornProb A ψ μ = ‖P_μ ψ‖², it is nonnegative, and for a unit vector ψ the probabilities sum to 1 (sum_bornProb; Parseval for the eigenspace decomposition, sum_bornProb_eq_norm_sq, from Mathlib's spectral theorem). They form a probability distribution bornPMF on the eigenvalues. The probability is defined with the eigenspace projection, so it does not depend on a choice of eigenvectors in a degenerate eigenspace. This is the Born rule as a definition plus a normalisation theorem: the statement that measurement outcomes occur with these probabilities is a postulate and is not proved. Source location chapter-level only (Hall 2013, chapter on a first approach to quantum mechanics)."
+  note: "Compared with Teschl (2009), Section 3.1 (the spectral measure μ_ψ(Ω) = ‖P(Ω)ψ‖² with μ_ψ(ℝ) = ‖ψ‖²) and eq. (4.1), p. 111 (read): the probability for a measurement to lie in Ω is ⟨ψ, χ_Ω(A)ψ⟩, and these sum to ‖ψ‖² = 1 for a unit state, on any Hilbert space; this entry is the finite-dimensional case with Ω the eigenvalues (partial). Hall (2013) is not compared. For a self-adjoint operator A on a finite-dimensional complex Hilbert space with eigenvalues μ and orthogonal projections P_μ onto the eigenspaces, the Born probability of the outcome μ in the state ψ is bornProb A ψ μ = ‖P_μ ψ‖², it is nonnegative, and for a unit vector ψ the probabilities sum to 1 (sum_bornProb; Parseval for the eigenspace decomposition, sum_bornProb_eq_norm_sq, from Mathlib's spectral theorem). They form a probability distribution bornPMF on the eigenvalues. The probability is defined with the eigenspace projection, so it does not depend on a choice of eigenvectors in a degenerate eigenspace. This is the Born rule as a definition plus a normalisation theorem: the statement that measurement outcomes occur with these probabilities is a postulate and is not proved. Source location chapter-level only (Hall 2013, chapter on a first approach to quantum mechanics)."
   since: unreleased
 
 - id: LL-0465
@@ -6129,13 +6140,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.expectation_eq_sum]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "eq. (4.2)", check: "spectral"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "For a self-adjoint operator A on a finite-dimensional complex Hilbert space and any vector ψ, ⟨ψ, A ψ⟩ = Σ_μ μ ‖P_μ ψ‖² over the eigenvalues μ of A, with P_μ the orthogonal projection onto the eigenspace (expectation_eq_sum), by the spectral theorem isometry H ≅ ⊕ E_μ. For a unit vector the weights are the Born probabilities of LL-0464. Source location chapter-level only (Hall 2013)."
+  note: "Compared with Teschl (2009), eqs. (3.50) and (4.2), pp. 97 and 112 (read): ⟨ψ, Aψ⟩ = ∫ λ dμ_ψ(λ), on any Hilbert space; this entry is the finite-dimensional case, where μ_ψ is the Born-weighted sum over the eigenvalues (partial). Hall (2013) is not compared. For a self-adjoint operator A on a finite-dimensional complex Hilbert space and any vector ψ, ⟨ψ, A ψ⟩ = Σ_μ μ ‖P_μ ψ‖² over the eigenvalues μ of A, with P_μ the orthogonal projection onto the eigenspace (expectation_eq_sum), by the spectral theorem isometry H ≅ ⊕ E_μ. For a unit vector the weights are the Born probabilities of LL-0464. Source location chapter-level only (Hall 2013)."
   since: unreleased
 
 - id: LL-0466
@@ -6143,13 +6156,15 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.bornProb_evolve_of_commute]
-  status: proven
+  status: partial
+  gap: "finite-dimensional Hilbert spaces only: the source states it on every (separable) Hilbert space"
   tier: established
   source:
     refs:
+      - {ref: teschl-2009, location: "Theorem 8.1", check: "conserved"}
       - {ref: hall-2013, location: "Chapter: A First Approach to Quantum Mechanics|10.1007/978-1-4614-7116-5_3"}
   review: kernel-checked
-  note: "If the self-adjoint operator A commutes with the self-adjoint Hamiltonian Hm, then for every real t, vector ψ and eigenvalue μ of A, bornProb A (U(t) ψ) μ = bornProb A ψ μ, where U(t) = exp(-i t Hm) (bornProb_evolve_of_commute). Proof: U(t) commutes with A, so it maps each eigenspace into itself, commutes with each eigenspace projection P_μ and preserves the norm. Source location chapter-level only (Hall 2013)."
+  note: "Compared with Teschl (2009), Theorem 8.1 (Noether) (read): if A commutes with H, then e^{−itH} commutes with A and the expectation ⟨ψ(t), Aψ(t)⟩ is conserved, on any Hilbert space; this entry proves the stronger conservation of every Born probability, in finite dimensions only (partial for the dimension). Hall (2013) is not compared. If the self-adjoint operator A commutes with the self-adjoint Hamiltonian Hm, then for every real t, vector ψ and eigenvalue μ of A, bornProb A (U(t) ψ) μ = bornProb A ψ μ, where U(t) = exp(-i t Hm) (bornProb_evolve_of_commute). Proof: U(t) commutes with A, so it maps each eigenspace into itself, commutes with each eigenspace projection P_μ and preserves the norm. Source location chapter-level only (Hall 2013)."
   since: unreleased
 - id: LL-0467
   title: The map from the ten squared edge lengths of a 4-simplex to the ten squared areas of its triangles is strictly differentiable at every point, with derivative the Jacobian matrix of the squared areas
@@ -6605,10 +6620,13 @@
   area: Spacetime
   file: Lightlike/Spacetime/Curvature.lean
   decls: [Lightlike.minkowski_flat]
-  status: proven
+  status: partial
+  gap: "Carroll (p. 77) states flatness for every metric with constant components in some coordinate system; the Lean proves it for the Minkowski metric eta only."
   tier: established
   kind: elementary
-  source: pending
+  source:
+    refs:
+      - {ref: carroll-1997, location: "§3", check: "components of the metric are constant"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). Flatness is the vanishing of the coordinate Riemann tensor of the constant metric eta on every point of R^n (IsFlatOn on Set.univ), for every dimension n."
   since: unreleased
@@ -6619,7 +6637,7 @@
   decls: [Lightlike.minkowskiForm_isLorentzian]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). The statement is IsLorentzianForm n (minkowskiForm n): the basis Pi.basisFun satisfies B (e i) (e j) = eta n i j (IsLorentzianForm n B), the definition of a Lorentzian form of dimension n."
   since: unreleased
@@ -6630,7 +6648,10 @@
   decls: [Lightlike.riemannLower_antisymm_last, Lightlike.IsCoordMetric.bianchi_first_lower]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: carroll-1997, location: "eq. (3.64)", check: "antisymmetric"}
+      - {ref: carroll-1997, location: "eq. (3.80)", check: "cyclic"}
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location; the unlowered identity and the pair symmetry are LL-0001, whose Carroll equations (3.79) and (3.80) these lowered forms accompany). The antisymmetry is a formula identity valid for every metric function and every point; the Bianchi identity needs IsCoordMetric (a smooth symmetric metric, invertible on the open set U) and a point of its domain U."
   since: unreleased
@@ -6641,7 +6662,7 @@
   decls: [Lightlike.isVacuumSolution_pullback]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
   note: "Comparison pending (no source was read at a cited location). Follows from the tensor transformation of the Einstein tensor (LL-0002 and einsteinTensor_pullback) and of the metric; IsChartChange is a smooth map from the open set V into U with invertible Jacobian determinant on V, and the equation is Einstein tensor plus Lambda times the metric equals zero in the coordinate formulation."
   since: unreleased
@@ -7982,7 +8003,7 @@
     refs:
       - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Surya (2019), §4.1, eq. (18) (read): ⟨R⟩/⟨n⟩² = Γ(d+1)Γ(d/2)/(4Γ(3d/2)) for an Alexandrov interval of d-dimensional Minkowski space; relProb d here is that value at d + 1, d counting space dimensions."
   since: unreleased
 - id: LL-0616
   title: "The Myrheim–Meyer relation probability in four dimensions is 1/20"
@@ -7995,7 +8016,7 @@
     refs:
       - {ref: surya-2019, location: "§4.1", check: "Myrheim–Meyer"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Compared with Surya (2019), §4.1, eq. (18) (read): in four dimensions Γ(5)Γ(2)/(4Γ(6)) = 1/20."
   since: unreleased
 - id: LL-0617
   title: "A rectangle instead of the diamond gives a different relation probability"
@@ -9470,22 +9491,23 @@
   kind: supporting
   source:
     refs:
-      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Theorem 14.5", check: "Lagrange inversion"}
   review: kernel-checked
-  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. The comparison with Janson is pending: the author of this entry has not read the source."
+  note: "For any weights p : ℕ → ℝ, the rooted partition function Z_n = ∑ over plane trees t with n nodes (trees n, mem_trees) of ∏_v p(outdeg v) equals (1/n) [x^{n−1}] Φ(x)^n with Φ(x) = ∑ₖ pₖ xᵏ, for n ≥ 1 (partitionFunction_eq); more generally the weighted number of ordered forests of m trees with n nodes is (m/n) [x^{n−m}] Φ(x)^n (forestSum_eq). For an offspring law this is the Otter–Dwass formula P(|T| = n) = (1/n) P(S_n = n − 1). A step towards the γ = 1/2 asymptotics of RN3 m2 (Janson, Theorem 17.11), not that theorem. Compared with Janson (2011), Theorem 14.5 (read): Z_n = (1/n) Z(n − 1, n), with Z(m, n) the coefficient of x^m in Φ(x)^n; Janson proves it by cyclic shifts and remarks that Lagrange inversion gives it too. Janson takes nonnegative weights; the statement here holds for any real weights."
   since: unreleased
 - id: LL-0732
   title: "A subcritical Galton–Watson tree dies out, and is finite, almost surely"
   area: RandomGeometry
   file: Lightlike/RandomGeometry/GaltonWatson/Extinction.lean
   decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen]
-  status: proven
+  status: partial
+  gap: "Janson (2011), Section 2, states that the Galton–Watson tree is finite almost surely when E ξ ⩽ 1; the critical case E ξ = 1 is not proved here, only the subcritical case E ξ < 1."
   tier: established
   source:
     refs:
-      - {ref: janson-2011, location: "Abstract", check: "Galton-Watson"}
+      - {ref: janson-2011, location: "Section 2", check: "simply generated"}
   review: kernel-checked
-  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. The comparison with Janson is pending: the author of this entry has not read the source."
+  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. Compared with Janson (2011), Section 2 (read): 'T is finite a.s. if E ξ ⩽ 1 (i.e., in the subcritical and critical cases)', a standard fact quoted there from Athreya and Ney. Limits: the subcritical case only; the critical case E ξ = 1 is not proved."
   since: unreleased
 - id: LL-0733
   title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
