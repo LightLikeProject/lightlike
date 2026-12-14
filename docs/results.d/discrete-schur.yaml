@@ -47,11 +47,9 @@
   decls: [Lightlike.Lorentz.SL2ROddPlancherel.planU_mul, Lightlike.Lorentz.SL2ROddPlancherel.planUR_mul]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
+  source: structural
   review: kernel-checked
-  note: "The representations of the intertwining of the regular representations by the Plancherel transform (PlancherelRegular.lean: planT_regRep, planT_regRepR); Kitaev eq. (36) and eqs. (73)-(74) state the intertwining in matrix-element form. planU g and planUR g are unitary by type (linear isometric equivalences of planH); the multiplicativity is componentwise, from princOp_mul and princREquiv_mul on the principal blocks and discEquiv_mul, discREquiv_mul on the discrete blocks."
+  note: "Library route lemma (of LL-0650, the cited result it serves); no published source states it in this form. The representations of the intertwining of the regular representations by the Plancherel transform (PlancherelRegular.lean: planT_regRep, planT_regRepR); Kitaev eq. (36) and eqs. (73)-(74) state the intertwining in matrix-element form. planU g and planUR g are unitary by type (linear isometric equivalences of planH); the multiplicativity is componentwise, from princOp_mul and princREquiv_mul on the principal blocks and discEquiv_mul, discREquiv_mul on the discrete blocks."
   since: unreleased
 - id: LL-XXXX-e
   title: "The normalised matrix coefficients of all holomorphic and antiholomorphic discrete series D_n^+ and D_n^- of SL(2,R), n >= 2, form an orthonormal system of L^2(SL(2,R))"
