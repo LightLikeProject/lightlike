@@ -19,6 +19,10 @@ An edge is different: forward moves only add edges (`ForwardMoves.edges_subset`)
 subdivision at an edge deletes it, so no edge subdivision is a forward descendant
 (`not_forwardMoves_starAt_edge`). An edge subdivision is reached only as a common forward
 descendant (`CommonForward`).
+
+For a closed combinatorial 3-manifold every triangle lies in exactly two tetrahedra, so the triangle
+case holds there with no further hypothesis (ForwardMoves.exists_starAt_triangle_of_isCombManifold,
+in StellarManifold.lean, which builds on this file).
 -/
 
 open Finset Lightlike.PR

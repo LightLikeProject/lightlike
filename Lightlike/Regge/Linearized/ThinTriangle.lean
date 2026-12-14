@@ -66,7 +66,9 @@ theorem thin_triangle_sensitivity_unbounded (M : ℝ) :
 there is a nondegenerate triangle with squared sides `1, 1, c` such that the apex angle, as a
 function of the squared base `c + ε`, is not `L`-Lipschitz on any neighbourhood of `ε = 0`.
 So the angle error of a metric perturbation of fixed size is not controlled by one constant over
-a non-fat family; this is the consistency estimate that fails, without using linearization. -/
+a non-fat family; this is the consistency estimate that fails, without using linearization.
+The variable is the squared base `c`; near `c = 4` the map `c ↦ √c` is bi-Lipschitz, so the same
+holds with the base length as the variable (with another `L`, which is arbitrary). -/
 theorem thin_triangle_not_uniformly_lipschitz (L : NNReal) :
     ∃ c : ℝ, 0 < c ∧ c < 4 ∧ ∀ s ∈ nhds (0 : ℝ),
       ¬ LipschitzOnWith L (fun ε : ℝ => triAngle (1 + ε * 0) (1 + ε * 0) (c + ε * 1)) s := by
