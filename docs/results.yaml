@@ -623,7 +623,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/EPRL.lean
   decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner, Lightlike.Lorentz.epVertex_finite, Lightlike.Lorentz.integrable_twistIntegrand, Lightlike.Lorentz.twistVertex_eq_integral]
-  status: proven
+  status: partial
+  gap: "Engle–Pereira (2009), Section 4, state finiteness of the vertex amplitude (30) for all labels {ρ_f, N_f, k_ft, i_t}, before the simplicity constraints; the Lean proves it only for the lowest SU(2) subspace of each link (k_ft = N_f/2)"
   tier: frontier
   main: true
   source:
