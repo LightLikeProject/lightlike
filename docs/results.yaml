@@ -5351,9 +5351,9 @@
   decls: [Lightlike.FourD.Complex4.card_faces_simplex, Lightlike.FourD.Complex4.card_faces_sphere, Lightlike.FourD.Complex4.euler4_simplex, Lightlike.FourD.Complex4.euler4_sphere]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). Proved for every vertex set of the right size: the face vectors are (5, 10, 10, 5, 1) and (6, 15, 20, 15, 6), with Euler characteristics 1 and 2; Euler characteristic here is the alternating sum of the face counts, not a homology invariant."
+  note: "Library check (of LL-0035, the cited result it serves); no published source states it in this form. Proved for every vertex set of the right size: the face vectors are (5, 10, 10, 5, 1) and (6, 15, 20, 15, 6), with Euler characteristics 1 and 2; Euler characteristic here is the alternating sum of the face counts, not a homology invariant."
   since: unreleased
 - id: LL-0405
   title: "A pure 4-complex is closed exactly when it is a pseudo-manifold without boundary tetrahedra; the boundary tetrahedra through a triangle are even in number in a pseudo-manifold; the boundary of a 4-simplex and of a 5-simplex are closed"
@@ -6929,9 +6929,9 @@
   decls: [Lightlike.Asymptotics.racahSum_eq_im_primitive]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The kernel has Racah's term as its residue at each integer (T is built from 1/Gamma), so the sum is given by the imaginary parts of the primitive at the two ends. The spins are given by the six natural numbers J (the integer edges); faceN and quadN are the face sums and quadrilateral sums of J. Hypotheses stated in the Lean theorem: x1 is below some face sum and x2 above some quadrilateral sum. No unproved hypothesis."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. The kernel has Racah's term as its residue at each integer (T is built from 1/Gamma), so the sum is given by the imaginary parts of the primitive at the two ends. The spins are given by the six natural numbers J (the integer edges); faceN and quadN are the face sums and quadrilateral sums of J. Hypotheses stated in the Lean theorem: x1 is below some face sum and x2 above some quadrilateral sum. No unproved hypothesis."
   since: unreleased
 - id: LL-0531
   title: "Complex Stirling on sectors: if Re w ≥ −c‖w‖ with 0 ≤ c < 1 and ‖w‖² ≥ 2/(1−c), the Stirling series Σ d(w+n) converges and the remainder satisfies ‖μ(w)‖ ≤ 3/(4(1−c)‖w‖); and Γ(w + N + ½) / (√(2π) exp(f(w+N) + μ(w+N))) → 1 as N → ∞ for w off the negative real axis, with f(w) = w log w − w"
@@ -6940,9 +6940,9 @@
   decls: [Lightlike.Asymptotics.norm_stirMu_le, Lightlike.Asymptotics.tendsto_Gamma_div_stir]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this statement; it is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. Complex Stirling bounds for the Gamma function in the form needed by the kernel of Racah's sum. Hypotheses stated in the Lean theorems: the sector condition and the size condition for the bound; w in the slit plane for the limit. The classical Stirling formula is not claimed as a new result: the entry records the explicit remainder bound on sectors with its constant, which is what the saddle-point estimate uses."
+  note: "Library route lemma (of LL-0290, the cited result it serves); no published source states it in this form. It is a step of the complex saddle-point proof of the Racah-sum asymptotics (LL-0290), which the library proves in place of the real-variable step of Gurau 2008. Complex Stirling bounds for the Gamma function in the form needed by the kernel of Racah's sum. Hypotheses stated in the Lean theorems: the sector condition and the size condition for the bound; w in the slit plane for the limit. The classical Stirling formula is not claimed as a new result: the entry records the explicit remainder bound on sectors with its constant, which is what the saddle-point estimate uses."
   since: unreleased
 - id: LL-0532
   title: "The leading form of Racah's kernel: for A_i = a_i + 3/2, B_k = b_k + 2 with ΣA = ΣB and Im Z > 0, the kernel at Z − 3/2 equals e^{ψ(Z)} P_A(Z) e^{E(Z)} / ((2π)²(1 + e^{2πiZ})) exactly, and under rescaling by N the kernel differs from e^{Nψ(x)} P_A(x) by a relative error at most C(y, R)/N"
