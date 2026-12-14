@@ -188,6 +188,82 @@ theorem loopIndex_triangle {z₁ z₂ z₃ q : ℂ} (h₁ : 0 < ((z₂ - q) * (s
     rw [← h, one_mul]
   exact_mod_cast h'
 
+lemma arg_mem_of_im_neg {u : ℂ} (h : u.im < 0) : -π < Complex.arg u ∧ Complex.arg u < 0 := by
+  have h1 : Complex.arg u < 0 := Complex.arg_neg_iff.2 h
+  have h2 : -π < Complex.arg u := Complex.neg_pi_lt_arg u
+  exact ⟨h2, h1⟩
+
+lemma im_div_neg {w₁ w₂ : ℂ} (h : (w₂ * (starRingEnd ℂ) w₁).im < 0) : (w₂ / w₁).im < 0 := by
+  have hw₁ : w₁ ≠ 0 := by
+    rintro rfl; simp at h
+  have hn : 0 < Complex.normSq w₁ := Complex.normSq_pos.2 hw₁
+  have : (w₂ / w₁).im = (w₂ * (starRingEnd ℂ) w₁).im / Complex.normSq w₁ := by
+    rw [Complex.div_im]
+    simp only [Complex.mul_im, Complex.conj_re, Complex.conj_im]
+    ring
+  rw [this]; exact div_neg_of_neg_of_pos h hn
+
+/-- **The three angles of a clockwise triangle around a point add up to `-2π`.** -/
+theorem triangle_log_sum_neg {w₁ w₂ w₃ : ℂ} (h₁ : (w₂ * (starRingEnd ℂ) w₁).im < 0)
+    (h₂ : (w₃ * (starRingEnd ℂ) w₂).im < 0) (h₃ : (w₁ * (starRingEnd ℂ) w₃).im < 0) :
+    Complex.log (w₂ / w₁) + Complex.log (w₃ / w₂) + Complex.log (w₁ / w₃) = -(2 * π * Complex.I) := by
+  have hw₁ : w₁ ≠ 0 := by rintro rfl; simp at h₁
+  have hw₂ : w₂ ≠ 0 := by rintro rfl; simp at h₂
+  have hw₃ : w₃ ≠ 0 := by rintro rfl; simp at h₃
+  obtain ⟨a1, a1'⟩ := arg_mem_of_im_neg (im_div_neg h₁)
+  obtain ⟨a2, a2'⟩ := arg_mem_of_im_neg (im_div_neg h₂)
+  obtain ⟨a3, a3'⟩ := arg_mem_of_im_neg (im_div_neg h₃)
+  have hprod : (w₂ / w₁) * (w₃ / w₂) * (w₁ / w₃) = 1 := by field_simp
+  have hexp : exp (Complex.log (w₂ / w₁) + Complex.log (w₃ / w₂) + Complex.log (w₁ / w₃)) = 1 := by
+    rw [Complex.exp_add, Complex.exp_add, Complex.exp_log (div_ne_zero hw₂ hw₁),
+      Complex.exp_log (div_ne_zero hw₃ hw₂), Complex.exp_log (div_ne_zero hw₁ hw₃)]
+    exact hprod
+  obtain ⟨m, hm⟩ := Complex.exp_eq_one_iff.1 hexp
+  have hme : (m : ℂ) * (2 * π * Complex.I) = ((2 * π * m : ℝ) : ℂ) * Complex.I := by push_cast; ring
+  rw [hme] at hm
+  have him := congrArg Complex.im hm
+  simp only [Complex.add_im, Complex.log_im, Complex.mul_I_im, Complex.ofReal_re] at him
+  have hπ := Real.pi_pos
+  have hm1 : (m : ℝ) < 0 := by
+    by_contra hcon; push Not at hcon
+    nlinarith
+  have hm2 : (-2 : ℝ) < m := by
+    by_contra hcon; push Not at hcon
+    nlinarith
+  have hm' : m = -1 := by
+    have : m < 0 := by exact_mod_cast hm1
+    have : -2 < m := by exact_mod_cast hm2
+    omega
+  rw [hm, hm']
+  push_cast
+  ring
+
+/-- **A triangle has index `−1` about an interior point seen clockwise** from the corners: the triangle loop
+traversed clockwise winds once negatively. -/
+theorem loopIndex_triangle_neg {z₁ z₂ z₃ q : ℂ} (h₁ : ((z₂ - q) * (starRingEnd ℂ) (z₁ - q)).im < 0)
+    (h₂ : ((z₃ - q) * (starRingEnd ℂ) (z₂ - q)).im < 0) (h₃ : ((z₁ - q) * (starRingEnd ℂ) (z₃ - q)).im < 0) :
+    loopIndex (triangleLoop z₁ z₂ z₃) q = -1 := by
+  have hz : ∀ {u v : ℂ}, ((v - q) * (starRingEnd ℂ) (u - q)).im < 0 → u - q ≠ 0 := fun h hu => by
+    rw [hu] at h; simp at h
+  have hr : ∀ {u v : ℂ}, ((v - q) * (starRingEnd ℂ) (u - q)).im < 0 → (v - q) / (u - q) ∈ Complex.slitPlane :=
+    fun h => Complex.mem_slitPlane_iff.2 (Or.inr (im_div_neg h).ne)
+  have a₁ := avoid_segPath (hz h₁) (hr h₁)
+  have a₂ := avoid_segPath (hz h₂) (hr h₂)
+  have a₃ := avoid_segPath (hz h₃) (hr h₃)
+  have hall : ∀ t, triangleLoop z₁ z₂ z₃ t ≠ q := avoid_trans a₁ (avoid_trans a₂ a₃)
+  have h := loopIndex_spec (triangleLoop z₁ z₂ z₃) hall
+  have hlog : logInc (triangleLoop z₁ z₂ z₃) q = -(2 * π * Complex.I) := by
+    show logInc ((segPath z₁ z₂).trans ((segPath z₂ z₃).trans (segPath z₃ z₁))) q = _
+    rw [logInc_trans _ _ a₁ (avoid_trans a₂ a₃), logInc_trans _ _ a₂ a₃,
+      logInc_segPath (hz h₁) (hr h₁), logInc_segPath (hz h₂) (hr h₂), logInc_segPath (hz h₃) (hr h₃),
+      ← add_assoc, triangle_log_sum_neg h₁ h₂ h₃]
+  rw [hlog] at h
+  have hne2 : (2 * π * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  have h' : ((loopIndex (triangleLoop z₁ z₂ z₃) q : ℤ) : ℂ) = -1 := by
+    apply mul_right_cancel₀ hne2
+    rw [← h, neg_one_mul]
+  exact_mod_cast h'
+
 /-- **A loop strictly below a point has index zero about it** (Lemma 9.12 with the half plane below the point). -/
 theorem loopIndex_eq_zero_of_below {a : ℂ} (α : Path a a) {Ω : ℂ} (h : ∀ t, (α t).im < Ω.im) :
     loopIndex α Ω = 0 := by
@@ -221,5 +297,12 @@ theorem loopIndex_eq_zero_of_far {a : ℂ} (α : Path a a) {Ω : ℂ} {ρ : ℝ}
     rw [map_neg, neg_mul, mul_sub, Complex.neg_re, Complex.sub_re, h2]; ring
   rw [this]
   nlinarith
+
+/-- **A loop has index zero about every point of the outer region**: about every point joined, in the complement of
+the loop, to a point outside a disc that contains the loop (the unbounded component of the complement). -/
+theorem loopIndex_eq_zero_of_joinedIn_far {a : ℂ} (α : Path a a) {Ω Ω' : ℂ} {ρ : ℝ} (hα : ∀ t, ‖α t‖ ≤ ρ)
+    (hΩ' : ρ < ‖Ω'‖) (h : JoinedIn (Set.range α)ᶜ Ω Ω') : loopIndex α Ω = 0 := by
+  rw [loopIndex_eq_of_joinedIn α h]
+  exact loopIndex_eq_zero_of_far α hα hΩ'
 
 end Lightlike.PL
