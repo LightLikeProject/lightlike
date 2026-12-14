@@ -1031,6 +1031,7 @@ milestones:
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
         decls: []
+        gap: "LL-0491 (the dual of the compact operators is the trace class) has its source unread: Reed–Simon (1972), Theorem VI.26"
   SP1:
     issue: 21
     ranking: 35
