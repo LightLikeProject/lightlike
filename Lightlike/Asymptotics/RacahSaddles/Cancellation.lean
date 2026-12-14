@@ -15,7 +15,7 @@ contour (`racahSumAsymptotics`).
   to more than `100`, `800` and `10^6` times the absolute value of the sum (the measured ratios are `111`, `835`
   and `1.04 · 10^6`), exponential growth in the spin.
 
-**Limits.** Three instances, not the asymptotic statement that the ratio is unbounded as the spins grow.
+The ratio is unbounded as the spins grow: `racah_cancellation_regular_unbounded` (`CancellationGrowth.lean`).
 -/
 
 open Finset PhyslibAlpha.Sl2
