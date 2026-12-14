@@ -327,6 +327,7 @@
   main: true
   source:
     refs:
+      - {ref: lickorish-1999, location: "Theorem 4.5", check: "stellar"}
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
   since: 0.1.0
@@ -868,7 +869,7 @@
     refs:
       - {ref: lickorish-1999, location: "Theorem 4.5"}
   review: kernel-checked
-  note: "Two simplicial complexes whose geometric realisations are PL homeomorphic (a map piecewise linear on one realisation and bijective onto the other) are related by finitely many stellar moves (StellarEquiv.of_plHomeomorphic). The proof shows that every geometric subdivision is stellar equivalent to the complex it subdivides (subdivStellar, Lightlike/PL/SubdivCells.lean), by induction on the dimension: a subdivision is cut out by finitely many affine functionals, the slicings of the two complexes are isomorphic (stellarEquiv_of_cutting), and each complex is stellar equivalent to its slicing. Both complexes must have or both lack the empty face: the complex with no faces is a geometric subdivision of {∅}, both with empty underlying set, but the two are not stellar equivalent (not_stellarEquiv_void_null)."
+  note: "Two simplicial complexes whose geometric realisations are PL homeomorphic (a map piecewise linear on one realisation and bijective onto the other) are related by finitely many stellar moves (StellarEquiv.of_plHomeomorphic). The proof shows that every geometric subdivision is stellar equivalent to the complex it subdivides (subdivStellar, Lightlike/PL/SubdivCells.lean), by induction on the dimension: a subdivision is cut out by finitely many affine functionals, the slicings of the two complexes are isomorphic (stellarEquiv_of_cutting), and each complex is stellar equivalent to its slicing. Both complexes must have or both lack the empty face: the complex with no faces is a geometric subdivision of {∅}, both with empty underlying set, but the two are not stellar equivalent (not_stellarEquiv_void_null). Limits: one direction of Theorem 4.5, which is an iff; the converse, stellar equivalent complexes are PL homeomorphic, is LL-0516 (PLHomeomorphic.of_stellarEquiv), and the two entries together give the theorem."
   since: 0.2.0
 - id: LL-0065
   title: Pachner's theorem, PL form, closed combinatorial manifolds are PL homeomorphic iff related by bistellar moves
@@ -1028,14 +1029,16 @@
   area: PL
   file: Lightlike/PL/PolygonJordan.lean
   decls: [Lightlike.PL.Polygon.polygon_jordan, Lightlike.PL.Polygon.frontier_class]
-  status: proven
+  status: partial
+  gap: "The title's clause 'with the inside of a triangle' is not among this entry's declarations: inside_eq_interior_hull proves it in Lightlike/PL/PolygonTriangle.lean, which the entry's file cannot import; the polygonal Jordan theorem itself matches Kupitz, Martini and Perles (2010), Theorem 1.2."
   tier: established
   main: true
   source:
     refs:
       - {ref: moise-1977, location: "Chapter: Separation properties of polygons in R 2|10.1007/978-1-4612-9906-6_3"}
+      - {ref: kupitz-martini-perles-2010, location: "Theorem 1.2", check: "piecewise affine Jordan theorem"}
   review: kernel-checked
-  note: "The complement of a simple closed polygon in the plane is the disjoint union of two nonempty, open, connected sets, one bounded (the inside) and one unbounded (the outside), and the polygon is the frontier of each (polygon_jordan, frontier_class). The proof uses the parity of the number of edges met by the horizontal ray to the right of a point, with a half-open rule at the endpoints. A bounded or unbounded connected piece of any such decomposition is identified with the inside or outside (eq_inside_of_isBounded), and the inside of a simple triangle is the interior of its convex hull (inside_eq_interior_hull). Simplicity (nondegenerate edges, non-consecutive edges disjoint, consecutive edges meeting only at the shared vertex) is needed: the bow tie has crossing edges (not_isSimple_bowtie). Checks: the triangle (0,0),(1,0),(0,1) is simple (triangle_isSimple), a polygon with a repeated vertex is not (not_isSimple_degenerate). The comparison with Moise (1977) is pending: the book was not read at the cited location."
+  note: "The complement of a simple closed polygon in the plane is the disjoint union of two nonempty, open, connected sets, one bounded (the inside) and one unbounded (the outside), and the polygon is the frontier of each (polygon_jordan, frontier_class). The proof uses the parity of the number of edges met by the horizontal ray to the right of a point, with a half-open rule at the endpoints. A bounded or unbounded connected piece of any such decomposition is identified with the inside or outside (eq_inside_of_isBounded), and the inside of a simple triangle is the interior of its convex hull (inside_eq_interior_hull). Simplicity (nondegenerate edges, non-consecutive edges disjoint, consecutive edges meeting only at the shared vertex) is needed: the bow tie has crossing edges (not_isSimple_bowtie). Checks: the triangle (0,0),(1,0),(0,1) is simple (triangle_isSimple), a polygon with a repeated vertex is not (not_isSimple_degenerate). Compared with Kupitz, Martini and Perles (2010), Theorem 1.2 (read): for a simple closed polygon with n ≥ 3 vertices the complement is the union of two disjoint nonempty open connected sets, one bounded and one unbounded, and the polygon is the boundary of each; polygon_jordan with frontier_class states this (simplicity forces n ≥ 3). The statement about the inside of a triangle (inside_eq_interior_hull) is in another file and is not stated in that source. The comparison with Moise (1977) is pending: the book was not read at the cited location."
   since: 0.3.0
 - id: LL-0077
   title: "A set of triangles that forces every triangle of a closed 4D complex forces every triangle after a 3-3 Pachner move if and only if the closure under the tetrahedra that do not contain the moved triangle is complete"
@@ -1127,14 +1130,16 @@
   area: PL
   file: Lightlike/PL/PolygonBoundary.lean
   decls: [Lightlike.PL.Polygon.polygon_schoenflies, Lightlike.PL.Polygon.mem_bd_closure_iff, Lightlike.PL.Polygon.bd_space_eq_carrier, Lightlike.PL.Polygon.unique_triangle_of_ball]
-  status: proven
+  status: partial
+  gap: "Radchenko (2010), Proposition 1 (the PL Schoenflies theorem) gives a PL homeomorphism of a triangle onto the closed region extending any given PL homeomorphism of its boundary onto the polygon; here only a triangulation of the region that is a combinatorial ball with the polygon as boundary is proved."
   tier: established
   main: true
   source:
     refs:
       - {ref: moise-1977, location: "Chapter: The Schönflies theorem for polygons in R 2|10.1007/978-1-4612-9906-6_4"}
+      - {ref: radchenko-2010, location: "Proposition 1, Appendix (Section 4)", check: "PL Schoenflies theorem"}
   review: kernel-checked
-  note: "For a simple closed polygon p with n ≥ 3 vertices there is a geometric complex K in the plane (IsGeom) whose underlying set is the closed region bounded by p (the inside together with the carrier), which is a PL ball (IsBallIn, stellar equivalent to a simplex), and whose boundary complex (SComplex.bd: the faces inside a face whose link is a PL ball) has underlying set exactly the polygon (polygon_schoenflies). The complex is the ear-clipping triangulation of the previous entry. The new ingredients are the invariant that every edge of the triangulation that is not an edge of the polygon lies in two triangles (NonBdry), and the computation, by the signed count of the link, that a face whose link is a ball lies in exactly one triangle (unique_triangle_of_ball); the faces of the boundary are then exactly the faces inside an edge of the polygon (mem_bd_closure_iff), and their hulls are the edges (bd_space_eq_carrier). Limits: the ball is combinatorial (stellar equivalent to a simplex) with the geometric realisation given by the triangles; a PL homeomorphism of the region onto a triangle exists (polygon_plHomeo_triangle, LL-0090), but that it maps the polygon onto the boundary of the triangle is not proven, and this is the polygonal case only, not the Schoenflies theorem for arbitrary Jordan curves. The polygon is simple in the sense of Polygon.IsSimple. Check: the theorem applies to the triangle (0,0), (1,0), (0,1) (triangle_schoenflies); the bow tie, which is not simple, is excluded (not_isSimple_bowtie). The comparison with Moise (1977) is pending: the book was not read at the cited location."
+  note: "For a simple closed polygon p with n ≥ 3 vertices there is a geometric complex K in the plane (IsGeom) whose underlying set is the closed region bounded by p (the inside together with the carrier), which is a PL ball (IsBallIn, stellar equivalent to a simplex), and whose boundary complex (SComplex.bd: the faces inside a face whose link is a PL ball) has underlying set exactly the polygon (polygon_schoenflies). The complex is the ear-clipping triangulation of the previous entry. The new ingredients are the invariant that every edge of the triangulation that is not an edge of the polygon lies in two triangles (NonBdry), and the computation, by the signed count of the link, that a face whose link is a ball lies in exactly one triangle (unique_triangle_of_ball); the faces of the boundary are then exactly the faces inside an edge of the polygon (mem_bd_closure_iff), and their hulls are the edges (bd_space_eq_carrier). Limits: the ball is combinatorial (stellar equivalent to a simplex) with the geometric realisation given by the triangles; a PL homeomorphism of the region onto a triangle exists (polygon_plHomeo_triangle, LL-0090), but that it maps the polygon onto the boundary of the triangle is not proven, and this is the polygonal case only, not the Schoenflies theorem for arbitrary Jordan curves. The polygon is simple in the sense of Polygon.IsSimple. Check: the theorem applies to the triangle (0,0), (1,0), (0,1) (triangle_schoenflies); the bow tie, which is not simple, is excluded (not_isSimple_bowtie). Compared with Radchenko (2010), Proposition 1 in the Appendix (read), the PL Schoenflies theorem: for a nondegenerate triangle Δ and a PL homeomorphism f from the boundary of Δ into the plane there is a PL homeomorphism h of Δ into the plane with h = f on the boundary. The statement here is weaker: it gives a triangulation of the closed region that is a combinatorial ball with the polygon as its boundary, and no PL homeomorphism from a triangle extending a given parametrisation of the polygon (see Limits). The comparison with Moise (1977) is pending: the book was not read at the cited location."
   since: 0.3.0
 - id: LL-0085
   title: One link of the principal-series Lorentzian vertex is the exponential of the coherent action times the density of Omega, for the lowest level and coherent boundary data (assembled over the ten links in LL-0087)
@@ -1681,8 +1686,9 @@
   source:
     refs:
       - {ref: mccleary-2006, location: "Chapter: The Jordan Curve Theorem|10.1090/stml/031/09"}
+      - {ref: klazar-2026, location: "Theorem 1.1", check: "circuit"}
   review: kernel-checked
-  note: "The complement of the image of a continuous injective map from the circle into the plane is the disjoint union of two open connected sets, one bounded and one unbounded, and the curve is the frontier of each. The proof compares the index about the curve, computed with two different theta configurations (the index does not depend on the splitting): it vanishes on the component of a point above the curve and is nonzero elsewhere, and a configuration at a point of another component shows there is at most one other component; the bounded and unbounded components come from the weak result on components, and the frontier statement from the arc theorem. The statement for maps into the complex numbers is transferred to the plane along the standard homeomorphism. The numbering of lemmas follows the lecture-notes version of chapter 9 of McCleary's book: the chapter location is verified, the lemma-level numbering is not. The statements and proofs are Lean's own. Proves: the Jordan curve theorem for continuous injective maps from the circle to the plane. Does not prove: the Schoenflies theorem. Limits: the plane as the product of two copies of the reals. Check: TestsJordanCurve.lean (the unit circle gives two components; a constant map is not injective, so it is excluded)."
+  note: "The complement of the image of a continuous injective map from the circle into the plane is the disjoint union of two open connected sets, one bounded and one unbounded, and the curve is the frontier of each. The proof compares the index about the curve, computed with two different theta configurations (the index does not depend on the splitting): it vanishes on the component of a point above the curve and is nonzero elsewhere, and a configuration at a point of another component shows there is at most one other component; the bounded and unbounded components come from the weak result on components, and the frontier statement from the arc theorem. The statement for maps into the complex numbers is transferred to the plane along the standard homeomorphism. The numbering of lemmas follows the lecture-notes version of chapter 9 of McCleary's book: the chapter location is verified, the lemma-level numbering is not. The statements and proofs are Lean's own. Compared with Klazar (2026), Theorem 1.1 (read): for a circuit f : I → R² (a map of an interval, injective except that the endpoints have one image, which is an injective map of the circle), R² \\ f[I] is the disjoint union of two nonempty open connected sets, one bounded and one unbounded, each with boundary f[I]; jordan_curve_theorem states this. Proves: the Jordan curve theorem for continuous injective maps from the circle to the plane. Does not prove: the Schoenflies theorem. Limits: the plane as the product of two copies of the reals. Check: TestsJordanCurve.lean (the unit circle gives two components; a constant map is not injective, so it is excluded)."
   since: 0.3.0
 - id: LL-0126
   title: "Stationary phase with complex phase, leading term (Hörmander, Theorem 7.7.5)"
@@ -5819,7 +5825,7 @@
     refs:
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
-  note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023."
+  note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023. Limits: the cases n = 3 and n = 4 of a theorem stated for all n; the full statement is LL-0065."
   since: unreleased
 
 - id: LL-0442
@@ -5831,10 +5837,10 @@
   tier: established
   source:
     refs:
-      - {ref: lickorish-1999, location: "Definition 2.2", check: "manifold"}
-      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+      - {ref: lickorish-1999, location: "Definition 3.1", check: "manifold"}
+      - {ref: lickorish-1999, location: "Definition 2.3", check: "bistellar"}
   review: kernel-checked
-  note: "On the simplicial complex generated by the tetrahedra of a Complex3 K (ofComplex3 K): the 2-3 move (IsMove23) is the bistellar move kappa(ABC, DE), the 3-2 move is kappa(DE, ABC), the 1-4 move is kappa(A, BCDE)-type and the 4-1 move its inverse (the sizes (#A, #B) = (3, 2), (2, 3), (1, 4), (4, 1)); and a closed combinatorial 3-manifold in the sense of the Ponzano-Regge file (every vertex link a combinatorial 2-sphere, reached from the boundary of a tetrahedron by 2D moves) is a closed combinatorial manifold of dimension 3 in the general sense of Lickorish's Definition 2.2 (vertex links PL spheres). Definition 2.2 and Theorem 5.9 are verified locations in the registry; the identification of the four named moves with the bistellar moves kappa(sigma, tau) of the stellar framework is this library's, not a statement of the source."
+  note: "On the simplicial complex generated by the tetrahedra of a Complex3 K (ofComplex3 K): the 2-3 move (IsMove23) is the bistellar move kappa(ABC, DE), the 3-2 move is kappa(DE, ABC), the 1-4 move is kappa(A, BCDE)-type and the 4-1 move its inverse (the sizes (#A, #B) = (3, 2), (2, 3), (1, 4), (4, 1)); and a closed combinatorial 3-manifold in the sense of the Ponzano-Regge file (every vertex link a combinatorial 2-sphere, reached from the boundary of a tetrahedron by 2D moves) is a closed combinatorial manifold of dimension 3 in the general sense, the closed stellar 3-manifold of Lickorish's Definition 3.1 (vertex links stellar 2-spheres), which agrees with the PL form of Definition 2.2 by Theorem 4.5 (LL-0064, LL-0516). The bistellar move kappa(A, B) is Definition 2.3 (read); the identification of the four named moves with the bistellar moves kappa(sigma, tau) of the stellar framework is this library's, not a statement of the source."
   since: unreleased
 
 - id: LL-0443
@@ -5846,9 +5852,10 @@
   tier: established
   source:
     refs:
-      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+      - {ref: lickorish-1999, location: "Definition 2.3", check: "bistellar"}
+      - {ref: lickorish-1999, location: "Lemma 3.2"}
   review: kernel-checked
-  note: "For a 4-dimensional pure complex K given by its 4-simplices (Complex4) with the 4D moves of the four-dimensional file: a move is the bistellar move kappa(sigma, tau) on the generated complex (isBistellar_move4) and the moved complex is the bistellar one (ofComplex4_move); conversely a bistellar move with #sigma + #tau = 6 on the generated complex is a 4D move (isMove_of_isBistellar); closed combinatorial 4-manifolds (all vertex links PL 3-spheres, IsCombManifold4) are preserved and reflected by the moves (isCombManifold4_move_iff); Pachner's theorem for these complexes is pachner4 (LL-0441). The identification of the 4D moves with the bistellar moves kappa(sigma, tau) is this library's (KIND representation); Theorem 5.9 is the verified location of Pachner's theorem."
+  note: "For a 4-dimensional pure complex K given by its 4-simplices (Complex4) with the 4D moves of the four-dimensional file: a move is the bistellar move kappa(sigma, tau) on the generated complex (isBistellar_move4) and the moved complex is the bistellar one (ofComplex4_move); conversely a bistellar move with #sigma + #tau = 6 on the generated complex is a 4D move (isMove_of_isBistellar); closed combinatorial 4-manifolds (all vertex links PL 3-spheres, IsCombManifold4) are preserved and reflected by the moves (isCombManifold4_move_iff); Pachner's theorem for these complexes is pachner4 (LL-0441). The identification of the 4D moves with the bistellar moves kappa(sigma, tau) is this library's (KIND representation); Compared with Lickorish (1999), Definition 2.3 (read): the moves are the bistellar moves kappa(A, B) with #A + #B = n + 2 for n = 4; preservation and reflection of the manifold condition follow from Lemma 3.2(2) (read: stellar equivalent complexes are both stellar n-manifolds or neither) and the remark after Definition 5.1 that a bistellar move is a stellar equivalence. Pachner's theorem itself is Theorem 5.9 (LL-0441)."
   since: unreleased
 - id: LL-0444
   title: "Minkowski space solves the vacuum Einstein equations with vanishing cosmological constant on all of R^n"
@@ -6813,7 +6820,7 @@
     refs:
       - {ref: lickorish-1999, location: "Theorem 4.5"}
   review: kernel-checked
-  note: "Compared with Lickorish (1999), Theorem 4.5 (read): the theorem says that two n-dimensional simplicial complexes are PL homeomorphic iff they are stellar equivalent; its proof begins 'Clearly, stellar equivalent complexes are piecewise linearly homeomorphic', which is the direction of this entry (the paper treats it as clear). Proved by induction on the stellar equivalence from the subdivision statement (LL-0515), for equivalence inside a fixed vertex type (of_stellarEquivIn) and, after relabelling the vertices into a common type, for StellarEquiv (of_stellarEquiv). The converse is Newman's theorem LL-0064. No unproved hypothesis."
+  note: "Compared with Lickorish (1999), Theorem 4.5 (read): the theorem says that two n-dimensional simplicial complexes are PL homeomorphic iff they are stellar equivalent; its proof begins 'Clearly, stellar equivalent complexes are piecewise linearly homeomorphic', which is the direction of this entry (the paper treats it as clear). Proved by induction on the stellar equivalence from the subdivision statement (LL-0515), for equivalence inside a fixed vertex type (of_stellarEquivIn) and, after relabelling the vertices into a common type, for StellarEquiv (of_stellarEquiv). No unproved hypothesis. Limits: one direction of Theorem 4.5, which is an iff; the converse is Newman's theorem LL-0064, and the two entries together give the theorem."
   since: unreleased
 - id: LL-0517
   title: "Links, stars and cones of finite simplicial complexes: the closed star of a face is the join of the face with its link, st(σ) = σ * lk(σ); the link of the apex of a cone on K is K; and lk(τ, lk(σ, K)) = lk(σ ∪ τ, K) for disjoint faces σ, τ"
@@ -6854,22 +6861,23 @@
   tier: established
   source:
     refs:
-      - {ref: lickorish-1999, location: "Theorem 5.9"}
+      - {ref: lickorish-1999, location: "Definition 5.1"}
   review: kernel-checked
-  note: "Compared with Lickorish (1999), Definition 5.1 and Theorem 5.9 (read): the paper notes that kappa(B, A) is the inverse move to kappa(A, B) (the involutivity here) and that any kappa(A, B) is the composition of a stellar subdivision and a weld, (B, a)^(-1) (A, a), which is the statement 'every bistellar move is a stellar equivalence' (the paper writes the composition with the new vertex a). Theorem 5.9 states that closed combinatorial n-manifolds are PL homeomorphic iff bistellar equivalent; the statements here are two ingredients (involutivity of the bistellar move, and the easy half 'bistellar moves are stellar equivalences', whose proof composes two stellar subdivisions through a new vertex taken from an unlimited supply, so no hypothesis on the vertex type is needed after relabelling), and the theorem itself is LL-0065 / LL-0023. Representation: the paper's vertex a is a new vertex of an unlimited supply; here that is made explicit by relabelling. Hypothesis: IsBistellar K A B for the move, as in the Lean theorems."
+  note: "Compared with Lickorish (1999), the remarks after Definition 5.1 (read): the paper notes that kappa(B, A) is the inverse move to kappa(A, B) (the involutivity here) and that any kappa(A, B) is the composition of a stellar subdivision and a weld, (B, a)^(-1) (A, a), which is the statement 'every bistellar move is a stellar equivalence' (the paper writes the composition with the new vertex a). Theorem 5.9 states that closed combinatorial n-manifolds are PL homeomorphic iff bistellar equivalent; the statements here are two ingredients (involutivity of the bistellar move, and the easy half 'bistellar moves are stellar equivalences', whose proof composes two stellar subdivisions through a new vertex taken from an unlimited supply, so no hypothesis on the vertex type is needed after relabelling), and the theorem itself is LL-0065 / LL-0023. Representation: the paper's vertex a is a new vertex of an unlimited supply; here that is made explicit by relabelling. Hypothesis: IsBistellar K A B for the move, as in the Lean theorems."
   since: unreleased
 - id: LL-0520
   title: "A PL n-sphere is a closed combinatorial n-manifold, and in a closed combinatorial n-manifold the link of every nonempty face σ is stellar equivalent to the boundary of a simplex on n + 2 − #σ vertices"
   area: PL
   file: Lightlike/PL/Links.lean
   decls: [Lightlike.PL.SComplex.IsPLSphere.isClosedCombManifold, Lightlike.PL.SComplex.IsClosedCombManifold.link_face]
-  status: proven
+  status: partial
+  gap: "Lickorish (1999), Lemma 3.2 (1), states that the link of an s-simplex of any stellar n-manifold is a stellar (n − s − 1)-ball or sphere; here only the closed case, where the link is a sphere, is in the entry (the general IsCombManifold.link_face has no catalogue entry)."
   tier: established
   source:
     refs:
-      - {ref: lickorish-1999, location: "Definition 2.2"}
+      - {ref: lickorish-1999, location: "Definition 3.1"}
   review: kernel-checked
-  note: "Compared with Lickorish (1999), Definition 2.2 (read): it gives the combinatorial n-ball and n-sphere as complexes PL homeomorphic to the n-simplex or its boundary; in this library IsPLSphere is the stellar-equivalence form (stellar equivalent to the boundary of an (n+1)-simplex), which agrees with the PL form by Newman's theorem (LL-0064), and IsClosedCombManifold requires every vertex link to be a PL sphere. The paper defines a combinatorial n-manifold by requiring that every vertex link is a combinatorial (n-1)-ball or (n-1)-sphere; this library requires a PL sphere for every vertex link of a closed manifold, which is the closed case. The claim about the link of every nonempty face is not stated in Definition 2.2 and is the library's own consequence. Hypotheses stated in the Lean theorems. No unproved hypothesis."
+  note: "Compared with Lickorish (1999), Definition 2.2 (read): it gives the combinatorial n-ball and n-sphere as complexes PL homeomorphic to the n-simplex or its boundary; in this library IsPLSphere is the stellar-equivalence form (stellar equivalent to the boundary of an (n+1)-simplex), which agrees with the PL form by Newman's theorem (LL-0064), and IsClosedCombManifold requires every vertex link to be a PL sphere. The paper defines a combinatorial n-manifold by requiring that every vertex link is a combinatorial (n-1)-ball or (n-1)-sphere; this library requires a PL sphere for every vertex link of a closed manifold, which is the closed case. Definition 3.1 (read) defines stellar n-balls, n-spheres and n-manifolds, which are the forms used here. Lickorish's Lemma 3.2 (read) is not cited as a source of these claims: its proof gives that a stellar sphere is a stellar manifold (the first claim), and its part (1) says that the link of an s-simplex in any stellar n-manifold is a stellar (n−s−1)-ball or sphere, of which the second claim here is only the closed case, where the link is a sphere. Limits: the closed case only; the general case IsCombManifold.link_face (same file) has no catalogue entry. Hypotheses stated in the Lean theorems. No unproved hypothesis."
   since: unreleased
 - id: LL-0521
   title: "Forward chains of 2-3 and 1-4 moves only enlarge the set of regularised Ponzano–Regge amplitude values: ampValues K ⊆ ampValues K' when K' is obtained from K by forward moves, and the complexes obtained by a 3-2 move or a 4-1 move have a subset of the values"
@@ -8375,7 +8383,7 @@
     refs:
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
-  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean."
+  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean. Limits: one direction of an iff (Theorem 5.9 with Theorem 4.5); the iff is LL-0065 and LL-0440."
   since: unreleased
 - id: LL-0644
   title: "Shale's criterion, necessity: a Bogoliubov transformation implemented in a Fock representation of the CCR has a Hilbert–Schmidt antilinear part"
