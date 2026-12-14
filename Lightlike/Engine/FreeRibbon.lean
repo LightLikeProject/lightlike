@@ -521,6 +521,230 @@ noncomputable def tensor {X Y X' Y' : List L} (f : HomQ k a ν S X Y) (g : HomQ 
       ((Submodule.quotientRel_def _).1 hx) ((Submodule.quotientRel_def _).1 hy)
     exact (Submodule.quotientRel_def _).2 this) f g
 
+/-- `tensor` on classes of combinations. -/
+lemma tensor_mk {X Y X' Y' : List L} (x : TW L S X Y →₀ k) (y : TW L S X' Y' →₀ k) :
+    tensor (a := a) (ν := ν) (Submodule.Quotient.mk x) (Submodule.Quotient.mk y) =
+      Submodule.Quotient.mk (tensorF X Y X' Y' x y) := rfl
+
+/-- Tensor product of basis words. -/
+lemma tensorF_single {X Y X' Y' : List L} (w : TW L S X Y) (w' : TW L S X' Y') (c c' : k) :
+    tensorF X Y X' Y' (Finsupp.single w c) (Finsupp.single w' c') =
+      Finsupp.single ⟨w.1 ++ Word.shiftR Y.length w'.1, typed_tensor w.2 w'.2⟩ (c * c') := by
+  simp [tensorF, Finsupp.linearCombination_single, Finsupp.smul_single]
+
+/-- The composition of words is their concatenation. -/
+lemma comp_word {X Y Z : List L} {w w' : Word L S} (h : Word.Typed w X Y) (h' : Word.Typed w' Y Z) :
+    comp (word w h : HomQ k a ν S X Y) (word w' h') = word (w ++ w') (typed_append h h') := by
+  simp only [word, comp_mk, compF_single, mul_one]
+
+/-- The tensor product of words. -/
+lemma tensor_word {X Y X' Y' : List L} {w w' : Word L S} (h : Word.Typed w X Y) (h' : Word.Typed w' X' Y') :
+    tensor (word w h : HomQ k a ν S X Y) (word w' h') = word (w ++ Word.shiftR Y.length w') (typed_tensor h h') := by
+  simp only [word, tensor_mk, tensorF_single, mul_one]
+
+/-- **Induction on morphisms**: a property closed under sums and scalar multiples that holds for the classes of
+words holds for every morphism. -/
+lemma hom_ind {X Y : List L} {P : HomQ k a ν S X Y → Prop} (h0 : P 0) (hadd : ∀ f g, P f → P g → P (f + g))
+    (hsmul : ∀ (c : k) f, P f → P (c • f)) (hw : ∀ w (h : Word.Typed w X Y), P (word w h)) (f : HomQ k a ν S X Y) :
+    P f := by
+  induction f using Submodule.Quotient.induction_on with
+  | H x =>
+    induction x using Finsupp.induction_linear with
+    | zero => exact h0
+    | add x y hx hy => rw [Submodule.Quotient.mk_add]; exact hadd _ _ hx hy
+    | single w c =>
+      have : (Submodule.Quotient.mk (Finsupp.single w c) : HomQ k a ν S X Y) = c • word w.1 w.2 := by
+        rw [word, ← Submodule.Quotient.mk_smul, Finsupp.smul_single, smul_eq_mul, mul_one]
+      rw [this]; exact hsmul c _ (hw w.1 w.2)
+
+section linear
+
+variable {X Y Z X' Y' : List L}
+
+lemma comp_add_left (f g : HomQ k a ν S X Y) (h : HomQ k a ν S Y Z) : comp (f + g) h = comp f h + comp g h := by
+  induction f using Submodule.Quotient.induction_on; induction g using Submodule.Quotient.induction_on
+  induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_add, comp_mk, map_add, LinearMap.add_apply]
+
+lemma comp_add_right (f : HomQ k a ν S X Y) (g h : HomQ k a ν S Y Z) : comp f (g + h) = comp f g + comp f h := by
+  induction f using Submodule.Quotient.induction_on; induction g using Submodule.Quotient.induction_on
+  induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_add, comp_mk, map_add]
+
+lemma comp_smul_left (c : k) (f : HomQ k a ν S X Y) (h : HomQ k a ν S Y Z) : comp (c • f) h = c • comp f h := by
+  induction f using Submodule.Quotient.induction_on; induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_smul, comp_mk, map_smul, LinearMap.smul_apply]
+
+lemma comp_smul_right (c : k) (f : HomQ k a ν S X Y) (h : HomQ k a ν S Y Z) : comp f (c • h) = c • comp f h := by
+  induction f using Submodule.Quotient.induction_on; induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_smul, comp_mk, map_smul]
+
+lemma comp_zero_left (h : HomQ k a ν S Y Z) : comp (0 : HomQ k a ν S X Y) h = 0 := by
+  induction h using Submodule.Quotient.induction_on
+  rw [← Submodule.Quotient.mk_zero, comp_mk, map_zero, LinearMap.zero_apply, Submodule.Quotient.mk_zero]
+
+lemma comp_zero_right (f : HomQ k a ν S X Y) : comp f (0 : HomQ k a ν S Y Z) = 0 := by
+  induction f using Submodule.Quotient.induction_on
+  rw [← Submodule.Quotient.mk_zero, comp_mk, map_zero, Submodule.Quotient.mk_zero]
+
+lemma tensor_add_left (f g : HomQ k a ν S X Y) (h : HomQ k a ν S X' Y') :
+    tensor (f + g) h = tensor f h + tensor g h := by
+  induction f using Submodule.Quotient.induction_on; induction g using Submodule.Quotient.induction_on
+  induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_add, tensor_mk, map_add, LinearMap.add_apply]
+
+lemma tensor_add_right (f : HomQ k a ν S X Y) (g h : HomQ k a ν S X' Y') :
+    tensor f (g + h) = tensor f g + tensor f h := by
+  induction f using Submodule.Quotient.induction_on; induction g using Submodule.Quotient.induction_on
+  induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_add, tensor_mk, map_add]
+
+lemma tensor_smul_left (c : k) (f : HomQ k a ν S X Y) (h : HomQ k a ν S X' Y') :
+    tensor (c • f) h = c • tensor f h := by
+  induction f using Submodule.Quotient.induction_on; induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_smul, tensor_mk, map_smul, LinearMap.smul_apply]
+
+lemma tensor_smul_right (c : k) (f : HomQ k a ν S X Y) (h : HomQ k a ν S X' Y') :
+    tensor f (c • h) = c • tensor f h := by
+  induction f using Submodule.Quotient.induction_on; induction h using Submodule.Quotient.induction_on
+  simp only [← Submodule.Quotient.mk_smul, tensor_mk, map_smul]
+
+lemma tensor_zero_left (h : HomQ k a ν S X' Y') : tensor (0 : HomQ k a ν S X Y) h = 0 := by
+  induction h using Submodule.Quotient.induction_on
+  rw [← Submodule.Quotient.mk_zero, tensor_mk, map_zero, LinearMap.zero_apply, Submodule.Quotient.mk_zero]
+
+lemma tensor_zero_right (f : HomQ k a ν S X Y) : tensor f (0 : HomQ k a ν S X' Y') = 0 := by
+  induction f using Submodule.Quotient.induction_on
+  rw [← Submodule.Quotient.mk_zero, tensor_mk, map_zero, Submodule.Quotient.mk_zero]
+
+end linear
+
+section monoidal
+
+variable {X₁ Y₁ Z₁ X₂ Y₂ Z₂ X₃ Y₃ : List L}
+
+/-- `tensorHom_def` on the quotient. -/
+lemma tensor_eq_whiskers (f : HomQ k a ν S X₁ Y₁) (g : HomQ k a ν S X₂ Y₂) :
+    tensor f g = comp (tensor f (word [] (typed_nil X₂))) (tensor (word [] (typed_nil Y₁)) g) := by
+  induction f using hom_ind with
+  | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+  | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+  | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+  | hw fw fh =>
+    induction g using hom_ind with
+    | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+    | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+    | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+    | hw gw gh =>
+      simp only [tensor_word, comp_word]
+      exact word_congr (by simp [Word.shiftR]) _ _
+
+/-- `tensorHom_comp_tensorHom` on the quotient: the interchange law. -/
+lemma tensor_comp_tensor (f₁ : HomQ k a ν S X₁ Y₁) (f₂ : HomQ k a ν S X₂ Y₂) (g₁ : HomQ k a ν S Y₁ Z₁)
+    (g₂ : HomQ k a ν S Y₂ Z₂) : comp (tensor f₁ f₂) (tensor g₁ g₂) = tensor (comp f₁ g₁) (comp f₂ g₂) := by
+  induction f₁ using hom_ind with
+  | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+  | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+  | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+  | hw f₁w f₁h =>
+    induction f₂ using hom_ind with
+    | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+    | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+    | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+    | hw f₂w f₂h =>
+      induction g₁ using hom_ind with
+      | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+      | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+      | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+      | hw g₁w g₁h =>
+        induction g₂ using hom_ind with
+        | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+        | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+        | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+        | hw g₂w g₂h =>
+          simp only [tensor_word, comp_word]
+          have e := word_ctx (a := a) (ν := ν) (typed_gf g₁h f₂h) (typed_fg g₁h f₂h) (interchange f₂h g₁w g₁h)
+            (pre := f₁w) (post := Word.shiftR Z₁.length g₂w) (typed_append_right_of f₁h X₂) (typed_shiftR g₂h Z₁)
+          calc _ = _ := word_congr (by simp [shiftR_append, List.append_assoc]) _ _
+            _ = _ := e
+            _ = _ := word_congr (by simp [shiftR_append, List.append_assoc]) _ _
+
+/-- `associator_naturality` on the quotient. -/
+lemma assoc_nat (f₁ : HomQ k a ν S X₁ Y₁) (f₂ : HomQ k a ν S X₂ Y₂) (f₃ : HomQ k a ν S X₃ Y₃)
+    (h : Word.Typed ([] : Word L S) ((Y₁ ++ Y₂) ++ Y₃) (Y₁ ++ (Y₂ ++ Y₃)))
+    (h' : Word.Typed ([] : Word L S) ((X₁ ++ X₂) ++ X₃) (X₁ ++ (X₂ ++ X₃))) :
+    comp (tensor (tensor f₁ f₂) f₃) (word [] h) = comp (word [] h') (tensor f₁ (tensor f₂ f₃)) := by
+  induction f₁ using hom_ind with
+  | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+  | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+  | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+  | hw f₁w f₁h =>
+    induction f₂ using hom_ind with
+    | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+    | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+    | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+    | hw f₂w f₂h =>
+      induction f₃ using hom_ind with
+      | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+      | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+      | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+      | hw f₃w f₃h =>
+        simp only [tensor_word, comp_word]
+        exact word_congr (by simp [shiftR_append, shiftR_shiftR, List.append_assoc, Nat.add_comm]) _ _
+
+/-- `leftUnitor_naturality` on the quotient. -/
+lemma left_unitor_nat (f : HomQ k a ν S X₁ Y₁) (h : Word.Typed ([] : Word L S) ([] ++ Y₁) Y₁)
+    (h' : Word.Typed ([] : Word L S) ([] ++ X₁) X₁) :
+    comp (tensor (word [] (typed_nil [])) f) (word [] h) = comp (word [] h') f := by
+  induction f using hom_ind with
+  | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+  | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+  | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+  | hw fw fh =>
+    simp only [tensor_word, comp_word]
+    exact word_congr (by simp [Word.shiftR]) _ _
+
+/-- `rightUnitor_naturality` on the quotient. -/
+lemma right_unitor_nat (f : HomQ k a ν S X₁ Y₁) (h : Word.Typed ([] : Word L S) (Y₁ ++ []) Y₁)
+    (h' : Word.Typed ([] : Word L S) (X₁ ++ []) X₁) :
+    comp (tensor f (word [] (typed_nil []))) (word [] h) = comp (word [] h') f := by
+  induction f using hom_ind with
+  | h0 => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right]
+  | hadd _ _ h₁ h₂ => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h₁, h₂]
+  | hsmul _ _ h => simp only [comp_add_left, comp_add_right, comp_smul_left, comp_smul_right, comp_zero_left, comp_zero_right, tensor_add_left, tensor_add_right, tensor_smul_left, tensor_smul_right, tensor_zero_left, tensor_zero_right, h]
+  | hw fw fh =>
+    simp only [tensor_word, comp_word]
+    exact word_congr (by simp [Word.shiftR]) _ _
+
+/-- Two empty words compose to the empty word. -/
+lemma comp_nil {X Y Z : List L} (h₁ : Word.Typed ([] : Word L S) X Y) (h₂ : Word.Typed ([] : Word L S) Y Z) :
+    comp (word [] h₁ : HomQ k a ν S X Y) (word [] h₂) =
+      word [] (show Word.Typed ([] : Word L S) X Z from typed_append h₁ h₂) := comp_word h₁ h₂
+
+/-- The tensor product of two empty words is the empty word. -/
+lemma tensor_nil {X Y X' Y' : List L} (h₁ : Word.Typed ([] : Word L S) X Y)
+    (h₂ : Word.Typed ([] : Word L S) X' Y') :
+    tensor (word [] h₁ : HomQ k a ν S X Y) (word [] h₂) =
+      word [] (show Word.Typed ([] : Word L S) (X ++ X') (Y ++ Y') from typed_tensor h₁ h₂) :=
+  (tensor_word h₁ h₂).trans (word_congr (by simp [Word.shiftR]) _ _)
+
+/-- The pentagon on the quotient (for any empty words with these types). -/
+lemma pentagon_q {A B D E F W Z : List L} (h₁ : Word.Typed ([] : Word L S) A B)
+    (h₂ : Word.Typed ([] : Word L S) (B ++ Z) (W ++ D)) (h₃ : Word.Typed ([] : Word L S) D E)
+    (h₄ : Word.Typed ([] : Word L S) (A ++ Z) F) (h₅ : Word.Typed ([] : Word L S) F (W ++ E)) :
+    comp (tensor (word [] h₁ : HomQ k a ν S A B) (word [] (typed_nil Z)))
+      (comp (word [] h₂) (tensor (word [] (typed_nil W)) (word [] h₃))) = comp (word [] h₄) (word [] h₅) := by
+  rw [tensor_nil, tensor_nil, comp_nil, comp_nil, comp_nil]
+
+/-- The triangle on the quotient (for any empty words with these types). -/
+lemma triangle_q {B D X Y : List L} (h₁ : Word.Typed ([] : Word L S) (B ++ Y) (X ++ D))
+    (h₂ : Word.Typed ([] : Word L S) D Y) (h₃ : Word.Typed ([] : Word L S) B X) :
+    comp (word [] h₁ : HomQ k a ν S (B ++ Y) (X ++ D)) (tensor (word [] (typed_nil X)) (word [] h₂)) =
+      tensor (word [] h₃) (word [] (typed_nil Y)) := by
+  rw [tensor_nil, tensor_nil, comp_nil]
+
+end monoidal
+
 end FreeRibbon
 
 open FreeRibbon
@@ -555,6 +779,12 @@ noncomputable instance (X Y : FreeRibbon k a L ν S) : Module k (X ⟶ Y) :=
 noncomputable def FreeRibbon.ofWord {X Y : FreeRibbon k a L ν S} (w : Word L S) (h : Word.Typed w X.as Y.as) : X ⟶ Y :=
   FreeRibbon.word w h
 
+/-- **Equal objects**: `eqToHom` is the class of the empty word. -/
+lemma eqToHom_eq_word {X Y : FreeRibbon k a L ν S} (e : X = Y) :
+    eqToHom e = (word [] (show Word.Typed ([] : Word L S) X.as Y.as by rw [e]; exact typed_nil _) :
+      HomQ k a ν S X.as Y.as) := by
+  subst e; rfl
+
 noncomputable instance : MonoidalCategory (FreeRibbon k a L ν S) where
   tensorObj X Y := ⟨X.as ++ Y.as⟩
   whiskerLeft X _ _ g := FreeRibbon.tensor (word [] (typed_nil X.as)) g
@@ -564,16 +794,27 @@ noncomputable instance : MonoidalCategory (FreeRibbon k a L ν S) where
   associator X Y Z := eqToIso (by simp [List.append_assoc])
   leftUnitor X := eqToIso (by simp)
   rightUnitor X := eqToIso (by simp)
-  tensorHom_def := sorry
-  id_tensorHom_id := sorry
-  tensorHom_comp_tensorHom := sorry
-  whiskerLeft_id := sorry
-  id_whiskerRight := sorry
-  associator_naturality := sorry
-  leftUnitor_naturality := sorry
-  rightUnitor_naturality := sorry
-  pentagon := sorry
-  triangle := sorry
+  tensorHom_def f g := tensor_eq_whiskers f g
+  id_tensorHom_id X Y := by
+    change tensor (word [] _) (word [] _) = word [] _
+    rw [tensor_word]; exact word_congr (by simp [Word.shiftR]) _ _
+  tensorHom_comp_tensorHom f₁ f₂ g₁ g₂ := tensor_comp_tensor f₁ f₂ g₁ g₂
+  whiskerLeft_id X Y := by
+    change tensor (word [] _) (word [] _) = word [] _
+    rw [tensor_word]; exact word_congr (by simp [Word.shiftR]) _ _
+  id_whiskerRight X Y := by
+    change tensor (word [] _) (word [] _) = word [] _
+    rw [tensor_word]; exact word_congr (by simp [Word.shiftR]) _ _
+  associator_naturality f₁ f₂ f₃ := by
+    simp only [eqToIso.hom, eqToHom_eq_word]; exact assoc_nat f₁ f₂ f₃ _ _
+  leftUnitor_naturality f := by
+    simp only [eqToIso.hom, eqToHom_eq_word]; exact left_unitor_nat f _ _
+  rightUnitor_naturality f := by
+    simp only [eqToIso.hom, eqToHom_eq_word]; exact right_unitor_nat f _ _
+  pentagon W X Y Z := by
+    simp only [eqToIso.hom, eqToHom_eq_word]; exact pentagon_q _ _ _ _ _
+  triangle X Y := by
+    simp only [eqToIso.hom, eqToHom_eq_word]; exact triangle_q _ _ _
 
 /-- A single strand. -/
 def FreeRibbon.strand (ℓ : L) : FreeRibbon k a L ν S := ⟨[ℓ]⟩
