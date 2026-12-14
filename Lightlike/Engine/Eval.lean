@@ -2,6 +2,13 @@ import Lightlike.Engine.FreeRibbon
 import Lightlike.TemperleyLieb.CrossingCup
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.RainbowCross
+import Lightlike.TemperleyLieb.CrossingInverse
+import Lightlike.TemperleyLieb.Twist
+import Lightlike.TemperleyLieb.Slide
+import Lightlike.TemperleyLieb.FusionIdentity
+import Lightlike.TemperleyLieb.Kappa
+import Lightlike.TemperleyLieb.ChannelFusion
+import Lightlike.TemperleyLieb.Contraction
 
 /-!
 # The evaluation of the free ribbon category into the Temperley–Lieb model
@@ -48,7 +55,7 @@ theorem not_isLocal_Vop_inadmissible (q : kˣ) : ¬ IsLocal 2 0 (Vop q 0 0 ((0 +
   have e := congrArg (fun T : Module.End k (ModelSpace k) => T (Finsupp.single (fun _ => false) 1)) (h Y)
   simp only [one_mul, mul_one, sh_single, one_smul, Y, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single] at e
   have := congrFun ((Finsupp.single_left_inj one_ne_zero).1 e) 0
-  simp [pre, tl] at this
+  simp [pre] at this
 
 /-- The translation by no strands is the identity. -/
 lemma sh_zero_left' (T : Module.End k (ModelSpace k)) : sh 0 T = T := by
@@ -89,10 +96,12 @@ theorem bundleX_comm_sh_any (a : kˣ) (c : k) (s m n : ℕ) {t : ℕ} (ht : s + 
   · simp [bundleX]
   exact CSub_comm_sh (a ^ 2) (N := s + m + n - 1) (by omega) (bundleX_mem_CSub a c s m n (by omega) hm) Y
 
+omit [DecidableEq L] in
 /-- The colour sum of a cons. -/
 lemma colSum_cons (ν : L → ℕ) (ℓ : L) (X : List L) : colSum ν (ℓ :: X) = ν ℓ + colSum ν X := by
   simp [colSum]
 
+omit [DecidableEq L] in
 /-- **The projectors of the strands `X` are local** to their model strands. -/
 theorem projOn_local (a : kˣ) (ν : L → ℕ) :
     ∀ X : List L, IsLocal (colSum ν X) (colSum ν X) (projOn (k := k) a ν X)
@@ -101,6 +110,7 @@ theorem projOn_local (a : kˣ) (ν : L → ℕ) :
     rw [colSum_cons, projOn, mul_assoc, jwAt_comm_sh (a ^ 2) (u := 0) (by omega) Y, ← mul_assoc,
       ← sh_sh, ← sh_mul, projOn_local a ν X, sh_mul, sh_sh, mul_assoc]
 
+omit [DecidableEq L] in
 /-- **The built-in generators are local** to their strands. -/
 theorem Gen.op_local (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D)
     (g : Gen L S) : IsLocal (colSum ν g.src) (colSum ν g.tgt) (g.op a ν D) := by
@@ -145,10 +155,117 @@ theorem Gen.op_local (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (Model
       projOn_local a ν _ Y]
     simp only [mul_assoc]
 
+omit [DecidableEq L] in
+/-- The projector of one strand. -/
+lemma projOn_single (a : kˣ) (ν : L → ℕ) (ℓ : L) : projOn (k := k) a ν [ℓ] = jwAt (a ^ 2) 0 (ν ℓ) := by
+  simp [projOn, sh_one]
+
+omit [DecidableEq L] in
+/-- The projectors of two strands. -/
+lemma projOn_pair (a : kˣ) (ν : L → ℕ) (ℓ m : L) :
+    projOn (k := k) a ν [ℓ, m] = jwAt (a ^ 2) (ν ℓ) (ν m) * jwAt (a ^ 2) 0 (ν ℓ) := by
+  rw [projOn, projOn_single, sh_jwAt, Nat.zero_add]
+
+/-- The level of a strand gives the projector of its band. -/
+lemma jwAt_idem_of_level {a : kˣ} {n : ℕ} (h : Level a n) :
+    jwAt (a ^ 2) 0 n * jwAt (a ^ 2) 0 n = (jwAt (a ^ 2) 0 n : Module.End k (ModelSpace k)) :=
+  jwAt_idem (a ^ 2) le_rfl h
+
+omit [DecidableEq L] in
+/-- **The projectors of the strands are idempotent** (at the level of every strand). -/
+theorem projOn_idem (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) :
+    ∀ X : List L, projOn (k := k) a ν X * projOn a ν X = projOn a ν X
+  | [] => by simp [projOn]
+  | ℓ :: X => by
+    have hc := jwAt_comm_sh (a ^ 2) (u := 0) (n := ν ℓ) (s := ν ℓ) (by omega) (projOn (k := k) a ν X)
+    calc projOn (k := k) a ν (ℓ :: X) * projOn a ν (ℓ :: X)
+        = sh (ν ℓ) (projOn a ν X) * (jwAt (a ^ 2) 0 (ν ℓ) * sh (ν ℓ) (projOn a ν X)) * jwAt (a ^ 2) 0 (ν ℓ) := by
+          simp only [projOn, mul_assoc]
+      _ = sh (ν ℓ) (projOn a ν X * projOn a ν X) * (jwAt (a ^ 2) 0 (ν ℓ) * jwAt (a ^ 2) 0 (ν ℓ)) := by
+          rw [hc, sh_mul]; simp only [mul_assoc]
+      _ = projOn a ν (ℓ :: X) := by rw [projOn_idem a ν hlev X, jwAt_idem_of_level (hlev ℓ), projOn]
+
+
+omit [DecidableEq L] in
+/-- **A bundle crossing carries the projectors of its source to those of its target** (either scalar `c` whose
+crossing is a Temperley–Lieb crossing for the model generators). -/
+lemma bundleX_projOn (a : kˣ) (ν : L → ℕ) (c : k) (hc : c ≠ 0) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (ℓ m : L) : bundleX c (eA a) 0 (ν ℓ) (ν m) * projOn a ν [ℓ, m] =
+      projOn a ν [m, ℓ] * bundleX c (eA a) 0 (ν ℓ) (ν m) := by
+  have hR : bundleX c (eA a) 0 (ν ℓ) (ν m) * jwAt (a ^ 2) (ν ℓ) (ν m) =
+      jwAt (a ^ 2) 0 (ν m) * bundleX c (eA a) 0 (ν ℓ) (ν m) := by
+    simpa [jwAt, eA] using bundleX_jw_right hc hTL (loopVal (a ^ 2)) 0 (ν ℓ) (ν m)
+  have hL : bundleX c (eA a) 0 (ν ℓ) (ν m) * jwAt (a ^ 2) 0 (ν ℓ) =
+      jwAt (a ^ 2) (ν m) (ν ℓ) * bundleX c (eA a) 0 (ν ℓ) (ν m) := by
+    simpa [jwAt, eA] using bundleX_jw_left hc hTL (loopVal (a ^ 2)) 0 (ν ℓ) (ν m)
+  rw [projOn_pair, projOn_pair, ← mul_assoc, hR, mul_assoc, hL, ← mul_assoc,
+    jwAt_comm_far (a ^ 2) (s := 0) (n := ν m) (by omega)]
+
+/-- **A generator absorbs the projectors of its target** after those of its source. -/
+theorem Gen.op_absorb (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ))
+    (g : Gen L S) : projOn a ν g.tgt * (g.op a ν D * projOn a ν g.src) = g.op a ν D * projOn a ν g.src := by
+  cases g with
+  | cup ℓ =>
+    simp only [Gen.src, Gen.tgt, Gen.op, projOn_pair, projOn, mul_one]
+    have hs := jwAt_mul_nestCup_slide (a ^ 2) (l := 0) (i := ν ℓ) (m := ν ℓ) le_rfl (hlev ℓ)
+    rw [Nat.zero_add, Nat.sub_self] at hs
+    rw [mul_assoc, ← mul_assoc (jwAt _ 0 _) (jwAt _ 0 _), jwAt_idem_of_level (hlev ℓ),
+      ← mul_assoc, ← jwAt_comm_far (a ^ 2) (s := 0) (n := ν ℓ) (s' := ν ℓ) (n' := ν ℓ) (by omega), mul_assoc, hs,
+      ← mul_assoc, jwAt_idem_of_level (hlev ℓ)]
+  | cap ℓ => simp [Gen.tgt, projOn]
+  | jw ℓ =>
+    simp only [Gen.src, Gen.tgt, Gen.op, projOn_single]
+    rw [jwAt_idem_of_level (hlev ℓ), jwAt_idem_of_level (hlev ℓ)]
+  | V x y e =>
+    simp only [Gen.src, Gen.tgt, Gen.op, projOn_pair]
+    split_ifs with h
+    · unfold Vop
+      have hQ := Qab_idem (a ^ 2) (ν x) (ν y) (fun j hj => by
+        rcases le_total (ν x) (ν y) with hxy | hxy
+        · exact hlev y j (by rw [max_eq_right hxy] at hj; exact hj)
+        · exact hlev x j (by rw [max_eq_left hxy] at hj; exact hj))
+      have hP : jwAt (a ^ 2) (ν x) (ν y) * jwAt (a ^ 2) 0 (ν x) = (Qab (a ^ 2) (ν x) (ν y) :
+          Module.End k (ModelSpace k)) := by
+        rw [Qab, jwAt_comm_far (a ^ 2) (s := 0) (n := ν x) (by omega)]
+      rw [hP]
+      simp only [← mul_assoc]
+      rw [hQ]
+    · simp
+  | W x y e =>
+    simp only [Gen.src, Gen.tgt, Gen.op, projOn_single]
+    split_ifs with h
+    · unfold Wop
+      obtain ⟨h1, h2, h3, h4⟩ := h
+      rw [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega]
+      simp only [← mul_assoc]
+      rw [jwAt_idem_of_level (hlev e)]
+    · simp
+  | X ℓ m s =>
+    have key : ∀ (c : k), c ≠ 0 → IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a) →
+        projOn a ν [m, ℓ] * (bundleX c (eA a) 0 (ν ℓ) (ν m) * projOn a ν [ℓ, m]) =
+          bundleX c (eA a) 0 (ν ℓ) (ν m) * projOn a ν [ℓ, m] := by
+      intro c hc hTL
+      rw [bundleX_projOn a ν c hc hTL, ← mul_assoc, projOn_idem a ν hlev]
+    cases s with
+    | pos => exact key (a : k) a.ne_zero (isTL_eA a)
+    | neg =>
+      refine key ((a⁻¹ : kˣ) : k) (a⁻¹).ne_zero ?_
+      rw [Units.val_inv_eq_inv_val]; exact isTL_eA_inv a
+  | tw ℓ s =>
+    cases s <;>
+    · simp only [Gen.src, Gen.tgt, Gen.op, projOn_single, smul_mul_assoc, one_mul, mul_smul_comm]
+      rw [jwAt_idem_of_level (hlev ℓ)]
+  | coupon c =>
+    simp only [Gen.src, Gen.tgt, Gen.op]
+    rw [← mul_assoc, ← mul_assoc, ← mul_assoc, projOn_idem a ν hlev, mul_assoc _ (projOn a ν _) (projOn a ν _),
+      projOn_idem a ν hlev]
+
+omit [DecidableEq L] in
 /-- The colour sum of a concatenation. -/
 lemma colSum_append (ν : L → ℕ) (X Y : List L) : colSum ν (X ++ Y) = colSum ν X + colSum ν Y := by
   simp [colSum]
 
+omit [DecidableEq L] in
 /-- **The projectors of a concatenation**: those of the second part translated past the first. -/
 theorem projOn_append (a : kˣ) (ν : L → ℕ) :
     ∀ X X' : List L, projOn (k := k) a ν (X ++ X') = sh (colSum ν X) (projOn a ν X') * projOn a ν X
@@ -193,6 +310,53 @@ theorem evalFrom_local (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLoc
         ← sh_sh (colSum ν s.g.tgt), ← sh_mul, ← sh_mul, Gen.op_local a ν D hD]
     simp only [Word.evalFrom]
     rw [mul_assoc, hg, ← mul_assoc, evalFrom_local D hD w h Z, mul_assoc]
+
+/-- **Absorption at a slice** (in split form): a generator placed after the strands `A`, with the strands `B` after
+it, absorbs the projectors of its target strands after those of its source strands. -/
+theorem absorb_split (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
+    (A B : List L) (g : Gen L S) :
+    projOn a ν (A ++ (g.tgt ++ B)) * (sh (colSum ν A) (g.op a ν D) * projOn a ν (A ++ (g.src ++ B))) =
+      sh (colSum ν A) (g.op a ν D) * projOn a ν (A ++ (g.src ++ B)) := by
+  rw [projOn_append a ν A, projOn_append a ν A, projOn_append a ν g.tgt, projOn_append a ν g.src]
+  have e1 : sh (colSum ν A) (g.op a ν D) * (sh (colSum ν A) (sh (colSum ν g.src) (projOn a ν B) *
+      projOn a ν g.src) * projOn a ν A) = sh (colSum ν A) (sh (colSum ν g.tgt) (projOn a ν B) *
+      (g.op a ν D * projOn a ν g.src)) * projOn a ν A := by
+    rw [← mul_assoc, ← sh_mul, ← mul_assoc, Gen.op_local a ν D hD, mul_assoc]
+  rw [e1, mul_assoc, ← mul_assoc (projOn a ν A), projOn_local a ν A, mul_assoc, projOn_idem a ν hlev A,
+    ← mul_assoc, ← sh_mul]
+  congr 2
+  rw [mul_assoc, ← mul_assoc (projOn a ν g.tgt), projOn_local a ν g.tgt, mul_assoc, Gen.op_absorb a ν D hlev,
+    ← mul_assoc, ← sh_mul, projOn_idem a ν hlev B]
+
+omit [DecidableEq L] in
+/-- A slice that fits splits its strands into those before it, its source and those after it. -/
+lemma slice_split {s : Slice L S} {X : List L}
+    (hfit : s.k + s.g.src.length ≤ X.length ∧ (X.drop s.k).take s.g.src.length = s.g.src) :
+    X = X.take s.k ++ (s.g.src ++ X.drop (s.k + s.g.src.length)) := by
+  conv_lhs => rw [← List.take_append_drop s.k X, ← List.take_append_drop s.g.src.length (X.drop s.k)]
+  rw [hfit.2, List.drop_drop, Nat.add_comm]
+
+/-- **A typed word absorbs the projectors of its target** after those of its source. -/
+theorem evalFrom_absorb (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D)
+    (hlev : ∀ ℓ, Level a (ν ℓ)) :
+    ∀ (w : Word L S) {X Y : List L}, Word.Typed w X Y →
+      projOn a ν Y * (Word.evalFrom a ν D X w * projOn a ν X) = Word.evalFrom a ν D X w * projOn a ν X
+  | [], X, Y, h => by
+    unfold Word.Typed Word.cod at h
+    cases Option.some.inj h
+    simp [Word.evalFrom, projOn_idem a ν hlev]
+  | s :: w, X, Y, h => by
+    unfold Word.Typed Word.cod at h
+    split_ifs at h with hfit
+    have hs : projOn a ν (s.apply X) * (sh (colSum ν (X.take s.k)) (s.g.op a ν D) * projOn a ν X) =
+        sh (colSum ν (X.take s.k)) (s.g.op a ν D) * projOn a ν X := by
+      have := absorb_split D hD hlev (X.take s.k) (X.drop (s.k + s.g.src.length)) s.g
+      rwa [← slice_split hfit, show X.take s.k ++ (s.g.tgt ++ X.drop (s.k + s.g.src.length)) = s.apply X by
+        simp [Slice.apply, List.append_assoc]] at this
+    simp only [Word.evalFrom]
+    rw [mul_assoc, ← hs]
+    simp only [← mul_assoc]
+    rw [mul_assoc (projOn a ν Y) _ (projOn a ν (s.apply X)), evalFrom_absorb D hD hlev w h]
 
 /-- **The evaluation of a tensor product of words**: the second word translated past the target of the first. -/
 theorem eval_tensor_word (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) {X Y X' Y' : List L}
