@@ -66,7 +66,7 @@ theorem levelStabilizer_eq_affineIsotropy [ConnectedSpace M] [IsManifold 𝓘(�
       (∀ (g : G) (x : M), μ (g • x) = coadjoint (V := V) g (μ x) + σ g) ∧
       ∀ ν : V →L[ℝ] ℝ, (∃ x : M, μ x = ν) →
         ∀ g : G, g ∈ levelStabilizer (G := G) μ ν ↔ coadjoint (V := V) g ν + σ g = ν := by
-  sorry
+  exact affineEquivariance_levelStabilizer hact hμ
 
 end
 

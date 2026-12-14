@@ -11,3 +11,14 @@
   review: kernel-checked
   note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
   since: unreleased
+- id: LL-XXXX-h
+  title: "Souriau: a moment of a symplectic action on a connected manifold is equivariant for an affine action with linear part Ad*, and the stabilizer of a nonempty level set is the isotropy group of its value"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/Basic.lean
+  decls: [Lightlike.Gauge.Reduction.affineEquivariance_levelStabilizer, Lightlike.Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero, Lightlike.Gauge.Reduction.mfderiv_smul_infAction]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The locked statement of a proof task (T-GC4-P8), proven there and promoted into the library with its proof. Marsden-Weinstein (1974), §2, p. 122 (read), attribute the affine equivariance to Souriau and define G_μ as the isotropy group of the affine action; a comparison of this statement with that page by a reviewer other than its author is pending, and the reference has no key in docs/tasks/sources.yaml yet. The proof: for fixed g and X, y ↦ ⟨μ(g • y), X⟩ − ⟨μ y, Ad_{g⁻¹} X⟩ has zero differential (the moment property, mfderiv_smul_infAction, and the invariance of Ω), hence is locally constant (isLocallyConstant_of_mfderiv_eq_zero) and constant on the connected manifold."
+  since: unreleased
