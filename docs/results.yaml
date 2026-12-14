@@ -3803,7 +3803,8 @@
   area: SU2
   file: Lightlike/HarmonicAnalysis/PeterWeylIsotypic.lean
   decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
-  status: proven
+  status: partial
+  gap: "the Hilbert sum is proved for the normalised Haar measure (IsProbabilityMeasure μ); the title says a Haar measure"
   tier: established
   source:
     refs:
