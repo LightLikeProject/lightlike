@@ -19,7 +19,8 @@ and `1/(1+x²) = -(q⁻¹ - 2 + q)/4` the derived operators act by three-term la
   but `H w_1 + i (E + F) w_1 = 2 w_0`, so `B(w_0, w_0) = 0`.
 
 The statements are about the derived action on `K`-finite vectors (skewness of `E, F, H`), not
-about a group representation. Milestone HA3.
+about a group representation. The statements on all smooth functions, `no_invariant_form_smooth_boundary`
+and the Casimir step `eq_zero_of_casimir_zero`, are in the imported file. Milestone HA3.
 -/
 
 open Complex Lightlike.Lorentz.SL2R

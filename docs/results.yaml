@@ -6627,7 +6627,7 @@
 - id: LL-0506
   title: "No positive definite form on smooth functions makes the generators E, F, H of the principal-series model of SL(2,R) skew when |τ| ≥ 1, τ ≠ −1: infinitesimal statement outside the complementary series"
   area: Lorentz
-  file: Lightlike/Lorentz/SL2RPlancherel/NoInvariantFormBoundary.lean
+  file: Lightlike/Lorentz/SL2RPlancherel/NoInvariantFormKType.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.eq_zero_of_casimir_zero, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one]
   status: partial
   gap: "form taken on all smooth functions, which is degenerate for every τ; the source's statement is on the smooth vectors of the representation"
