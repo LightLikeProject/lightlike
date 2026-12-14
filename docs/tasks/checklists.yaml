@@ -789,7 +789,7 @@ milestones:
       - id: m2
         kind: main
         text: "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0"
-        decls: [Lightlike.Lorentz.Poincare.wigner_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
+        decls: [Lightlike.Lorentz.Poincare.wigner_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless, Lightlike.Poincare.massless_oneParticle_L2, Lightlike.Poincare.ConeTest.pauliLubanski_sq_stone_massless, Lightlike.Poincare.ConeTest.span_toL2_dense]
       - id: m3
         kind: main
         text: "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement"
@@ -806,7 +806,7 @@ milestones:
       - id: t1
         kind: trust
         text: "Massless finite-helicity states satisfy W = h P"
-        decls: [Lightlike.Lorentz.Poincare.lightPL_eq, Lightlike.Lorentz.Poincare.lightPL_square]
+        decls: [Lightlike.Lorentz.Poincare.lightPL_eq, Lightlike.Lorentz.Poincare.lightPL_square, Lightlike.Poincare.ConeTest.pauliLubanski_stone_massless, Lightlike.Poincare.ConeTest.plStone_eq, Lightlike.Poincare.ConeTest.span_toL2_dense]
         hint: "Helicity convention h/2: W = (h/2) P."
       - id: t2
         kind: trust
@@ -1389,7 +1389,7 @@ milestones:
         kind: piece
         text: "The quantum 15j symbol at q = e^{iπ/r} is defined, as the sum over one spin of five quantum 6j symbols weighted by a quantum dimension"
         decls: [Lightlike.TV.qFifteenJ]
-        hint: "Also Lightlike.TV.qFifteenJ_zero (all spins zero gives 1 for r ≥ 2). The closure convention and the sum range are not compared with Crane–Kauffman–Yetter (the docstring says so)."
+        hint: "Also Lightlike.TV.qFifteenJ_zero (all spins zero gives 1 for r ≥ 2). qFifteenJ has no braiding; the 15j symbol of Crane–Kauffman–Yetter (Fig. 23) is the braided network, whose closed form is Lightlike.TV.cyVertexLoc (piece p1). The item text describes the unbraided symbol, which the cited source does not define."
       - id: p3
         kind: piece
         text: "The Crane–Yetter state sum of m1 does not depend on the ordering of the vertices of the complex, for the same complexes and the same q = e^{iπ/r} as m1"
