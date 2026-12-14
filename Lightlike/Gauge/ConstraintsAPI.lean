@@ -7,7 +7,7 @@ The bracket matrix of the constraints is antisymmetric, the Dirac bracket is ant
 constraints, an even number of constraints is second class, and for a linear symplectic action the reduced
 tangent space at a zero of the moment map has dimension `dim E - 2 dim (orbit)` (Marsden-Weinstein, without
 quotient manifolds). Definitions in `Lightlike/Gauge/Constraints.lean`. The particle on a circle, with the
-constraints `|q|² - 1` and `⟨p, q⟩`, is second class (`circle_isSecondClass`, in `Lightlike/Tests/Constraints.lean`,
+constraints `|q|² - 1` and `⟨p, q⟩`, is second class (circle_isSecondClass, in Lightlike/Tests/Constraints.lean,
 which imports the definitions only).
 
 ## References
