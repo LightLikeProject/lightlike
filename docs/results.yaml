@@ -539,7 +539,8 @@
   area: Spin4
   file: Lightlike/Spin4/CoherentSuppression.lean
   decls: [Lightlike.Spin4.normSq_cohInt_le_exp, Lightlike.Spin4.cohInt_suppressed]
-  status: proven
+  status: partial
+  gap: "The source gives the suppression exponent λ N·H⁻¹N at the saddle point (supported by numerical simulations) and the exact bivalent value of its eq. (19); the Lean proves the cruder bound exp(−n|N|²/(12 ΣK))."
   tier: frontier
   source:
     refs:
@@ -662,7 +663,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/Move33.lean
   decls: [Lightlike.SpinFoam.amplitudeGF_move33, Lightlike.SpinFoam.amplitudeGF_move33_gauge]
-  status: proven
+  status: partial
+  gap: "Ooguri states the invariance of the unregularised partition function under the Alexander moves, up to multiplicative factors (p. 7); the Lean proves a finite-cutoff identity with explicit cutoff inequalities for the library's gauge-fixed sum; the removal of the cutoff and the gauge independence are not proved."
   tier: frontier
   source:
     refs:
@@ -676,7 +678,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/Move24Global.lean
   decls: [Lightlike.SpinFoam.amplitudeGF_move24, Lightlike.SpinFoam.IsGauge.move24, Lightlike.SpinFoam.amplitudeGF_move24_gauge, Lightlike.SpinFoam.amplitudeGF_move42_gauge]
-  status: proven
+  status: partial
+  gap: "Ooguri states the invariance of the unregularised partition function under all Alexander moves, the 2-4 move included (p. 7); the Lean proves a finite-cutoff identity under nine cutoff inequalities for the library's gauge-fixed sum; the removal of the cutoff and the gauge independence are not proved."
   tier: frontier
   source:
     refs:
@@ -690,7 +693,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/Move15Global.lean
   decls: [Lightlike.SpinFoam.Move15.amplitudeGF_move15, Lightlike.SpinFoam.Move15.isGauge_move15, Lightlike.SpinFoam.Move15.amplitudeGF_move15_gauge, Lightlike.SpinFoam.Move15.amplitudeGF_move51_gauge]
-  status: proven
+  status: partial
+  gap: "Ooguri states the invariance of the unregularised sum under the 1-5 move, whose divergent factor is regularised by a cutoff (p. 7); the Lean proves a finite-cutoff identity under the cutoff hypothesis Cut15 for the library's gauge-fixed sum; the removal of the cutoff and the gauge independence are not proved."
   tier: frontier
   source:
     refs:
@@ -704,7 +708,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/BarrettCrane.lean
   decls: [Lightlike.SpinFoam.BC.bcVertex_eq_sum, Lightlike.SpinFoam.BC.bcVertex_im, Lightlike.SpinFoam.BC.bcVertex_nonneg, Lightlike.SpinFoam.BC.abs_bcVertexBC, Lightlike.SpinFoam.BC.bcVertexBC_nonneg_of_even, Lightlike.SpinFoam.BC.bcVertexBC_nonpos_of_odd]
-  status: proven
+  status: partial
+  gap: "Baez–Christensen write the Riemannian 10j symbol as a sum of products of (2k_i + 1) and squared 15j symbols with the sign (−1)^{2J} (Lemma 4); the Lean bcVertex is the unweighted sum over an orthonormal basis, and its equality with their 10j symbol (bcVertexBC) is not proved."
   tier: frontier
   source:
     refs:
@@ -2324,7 +2329,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Hypersurface.lean
   decls: [Lightlike.Hypersurface.secondFF_symm_fields, Lightlike.Hypersurface.gauss_relation, Lightlike.Hypersurface.codazzi_relation]
-  status: proven
+  status: partial
+  gap: "The source's R is the Riemann tensor of the induced metric of the hypersurface (p. 35); gauss_relation and codazzi_relation use the curvature R^D and the derivative D of the tangential connection, which are not shown to be those of the Levi-Civita connection of the induced metric."
   tier: established
   source:
     refs:
@@ -2512,7 +2518,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/HypersurfaceConstraints.lean
   decls: [Lightlike.curvatureAt_linear, Lightlike.ricciAt_frame, Lightlike.scalarCurvatureAt_frame, Lightlike.hamiltonian_constraint, Lightlike.momentum_constraint]
-  status: proven
+  status: partial
+  gap: "The source's scalar Gauss and contracted Codazzi relations use the Ricci scalar and the derivative of the induced metric of the leaf; hamiltonian_constraint and momentum_constraint use the curvature R^D of the tangential connection, which is not shown to be that of the induced metric."
   tier: established
   source:
     refs:
@@ -3180,7 +3187,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/EHManifold/GHYManifold.lean
   decls: [Lightlike.eh_ghy_variation_manifold]
-  status: proven
+  status: partial
+  gap: "The source's variation (4.4) uses the canonical boundary term 2∮K√|h|; the Lean's boundary term is given through an existentially chosen graph-chart atlas, with no partition-of-unity condition and no proof of atlas independence, so it is not shown to be the canonical term."
   tier: established
   source:
     refs:
@@ -7657,7 +7665,8 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarEdge.lean
   decls: [Lightlike.PR.commonForward_starAt_edge]
-  status: proven
+  status: partial
+  gap: "Lickorish Corollary 5.8 gives, in every dimension n, a combinatorial manifold bistellar equivalent to its stellar subdivision at any interior simplex with shellable link; the Lean is the case n = 3 at an edge whose link is a cycle of at least three tetrahedra and one of whose vertices has a 2-sphere link. The general statement is not in the library."
   tier: established
   source: pending
   review: kernel-checked
@@ -7798,7 +7807,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/BarrettCraneUnique.lean
   decls: [Lightlike.SpinFoam.BC.bcNode_unique, Lightlike.SpinFoam.BC.bcNode_hyp, Lightlike.SpinFoam.BC.sixJSym_extreme_ne_zero]
-  status: proven
+  status: partial
+  gap: "The source's uniqueness up to normalization holds for relativistic spin network vertices of every valence; the Lean covers valence four. The general statement is not in the library."
   tier: frontier
   source:
     refs:
@@ -8646,7 +8656,8 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarManifold.lean
   decls: [Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold, Lightlike.PR.edgeData_of_isCombManifold]
-  status: proven
+  status: partial
+  gap: "Lickorish Corollary 5.8 gives, in every dimension n, a combinatorial manifold bistellar equivalent to its stellar subdivision at any interior simplex with shellable link; the Lean is the case n = 3 at the triangles and edges of a closed combinatorial 3-manifold. The general statement is not in the library."
   tier: established
   source: pending
   review: kernel-checked
@@ -8721,7 +8732,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/Suppression15j.lean
   decls: [Lightlike.Asymptotics.EPRL.coh15j_suppression, Lightlike.Asymptotics.EPRL.coh15j_smul_eq_integral, Lightlike.Asymptotics.EPRL.contDiff_gaugeF_chartMap]
-  status: proven
+  status: partial
+  gap: "The source states that for boundary data with no solution of the critical point equations the SU(2) 15j symbol decays faster than any power of λ; the Lean assumes that the maxima form a finite set K with non-critical phase and does not identify this hypothesis with the absence of solutions."
   tier: frontier
   source: pending
   review: kernel-checked
