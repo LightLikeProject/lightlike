@@ -2237,12 +2237,12 @@ milestones:
       - id: p1
         kind: piece
         text: "For a Hamiltonian action of a Lie group with moment map µ and 0 a regular value, the Koszul complex of the components of µ is a resolution of the smooth functions on µ⁻¹(0)"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.koszul_resolution]
         hint: "Figueroa-O'Farrill–Kimura, Homological approach to symplectic reduction (the author's PDF), Corollary 2.14 (read). Tau Ceti RingTheory/KoszulComplex/Basic.lean and Regular.lean (acyclic for regular sequences; cite)"
       - id: p2
         kind: piece
         text: "The Chevalley–Eilenberg complex of the Lie algebra of G with values in a module, and the classical BRST complex as the total complex of the Koszul and Chevalley–Eilenberg complexes, with a differential D satisfying D² = 0"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.ceD_ceD, Lightlike.Gauge.BRST.brstD_brstD]
         hint: "Tau Ceti Algebra/Lie/Cohomology/ChevalleyEilenberg.lean (cite)"
       - id: m1
         kind: main
@@ -2252,12 +2252,12 @@ milestones:
       - id: t1
         kind: trust
         text: "For U(1) acting on ℝ² by rotations with µ(x) = |x|²/2 − c, c > 0, the degree-0 BRST cohomology is the constant functions (the invariant functions on the circle µ⁻¹(0))"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.brst_u1_degree_zero]
         hint: "The milestone's trust check"
       - id: t2
         kind: trust
         text: "A non-nilpotent differential is shown to fail: dropping the ghost term of D gives D² ≠ 0"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.brst_ghost_term_needed, Lightlike.Gauge.BRST.brst_ghost_term_needed_model]
         hint: "The milestone's trust check (the wrong model)"
       - id: r1
         kind: review
