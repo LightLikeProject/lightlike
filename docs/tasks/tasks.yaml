@@ -3324,7 +3324,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P1.lean"
     decl: "Lightlike.TV.qOrthogonality_four"
-    duplicate_of: "LL-0075"
+    duplicate_of: "LL-0104"
     routes: ["As `qOrthogonality_three` (`Lightlike/TuraevViro/LevelOne.lean`) with colours `Fin 3`; the q-numbers involve √2, so evaluate exactly in ℚ(√2) instead of `decide` on reals."]
     lock: "e1f8fee660e6bb70"
     labels: ["proof-task", "area: quantum-groups", "size: M", "intermediate"]
@@ -3364,7 +3364,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P3.lean"
     decl: "Lightlike.TV.qOrthogonality_five"
-    duplicate_of: "LL-0075"
+    duplicate_of: "LL-0104"
     routes: ["As T-QU1-P1 with colours `Fin 4`; sin(π/5) involves the golden ratio, so work in ℚ(√5)."]
     lock: "f6a02ca2e41a673e"
     labels: ["proof-task", "area: quantum-groups", "size: M", "intermediate"]
@@ -3404,7 +3404,7 @@ tasks:
     deps: []
     file: "Tasks/QU/T_QU1_P5.lean"
     decl: "Lightlike.TV.qOrthogonality_all"
-    duplicate_of: "LL-0075"
+    duplicate_of: "LL-0104"
     promoted_to: "Lightlike.TV.Refl.qOrthogonality_proved"
     routes: ["The q-Racah formula and q-hypergeometric summation (Kirillov–Reshetikhin 1989).", "Representation theory of U_q(sl₂) at roots of unity (Turaev, Quantum invariants of knots and 3-manifolds, 1994).", "Kauffman–Lins recoupling theory (Temperley–Lieb recoupling theory and invariants of 3-manifolds, 1994)."]
     lock: "783f0bc350942e8f"
@@ -3800,6 +3800,7 @@ tasks:
     file: "Tasks/CA/T_CA1_P3.lean"
     decl: "Lightlike.Canonical.momentumConstraint_eq_adm"
     duplicate_of: "LL-0152"
+    partial: "LL-0152"
     routes: ["Pointwise `π^{ij} (ℒ_ξ h)_ij + 2 (h ξ)_i ∇_k π^{ik} = 2 ∂_j (π^{ij} h_{ik} ξ^k)` and `integral_pd_eq_zero`.", "ADM (1962), eq. (3.14b)."]
     labels: ["proof-task", "area: canonical-qg", "size: M", "intermediate"]
   - id: "T-CA1-P4"
@@ -5065,7 +5066,7 @@ tasks:
     area: "regge"
     tier: "frontier"
     source_class: "sourced"
-    source: "dittrich-freidel-speziale-2007, eq. (1); dittrich-freidel-speziale-2007, eq. (7); brw-1999, eq. (6)"
+    source: "dittrich-freidel-speziale-2007, eq. (1); dittrich-freidel-speziale-2007, eq. (33); dittrich-freidel-speziale-2007, eq. (7); brw-1999, eq. (6)"
     priority: 2
     priority_basis: "unlocks many"
     size: "M"
