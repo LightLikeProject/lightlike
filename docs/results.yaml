@@ -89,7 +89,8 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.norm_evolve, Lightlike.QM.schrodinger]
-  status: proven
+  status: partial
+  gap: "The Lean assumes a finite-dimensional Hilbert space, so the Hamiltonian is bounded; the title is unqualified, and the cited chapter of Hall (2013) on the spectral theorem treats unbounded self-adjoint Hamiltonians (evolution through Stone's theorem), which are not covered."
   tier: established
   source:
     refs:
@@ -1709,7 +1710,8 @@
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
   decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen]
-  status: proven
+  status: partial
+  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has only the leading term L_0 = q(x_s), for smooth data, with a non-uniform O(λ^{−n/2−1}) remainder."
   tier: established
   main: true
   source:
@@ -1961,7 +1963,8 @@
   area: Canonical
   file: Lightlike/Canonical/MomentumBracket.lean
   decls: [Lightlike.Canonical.bracket_momentum_momentum]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states the momentum–momentum bracket on a spatial manifold σ without boundary; the Lean proves it on one global chart ℝ^d with compactly supported smooth test fields."
   tier: established
   source:
     refs:
@@ -1974,7 +1977,8 @@
   area: Canonical
   file: Lightlike/Canonical/HamiltonianBracket.lean
   decls: [Lightlike.Canonical.admBracket_momentum_hamiltonian]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states the momentum–Hamiltonian bracket on a spatial manifold σ without boundary; the Lean proves it on one global chart ℝ^d with compactly supported smooth test fields."
   tier: established
   source:
     refs:
@@ -2052,7 +2056,8 @@
   area: Canonical
   file: Lightlike/Canonical/HamiltonianHHBracket.lean
   decls: [Lightlike.Canonical.bracket_hamiltonian_hamiltonian_of_smooth]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states the Hamiltonian–Hamiltonian bracket on a spatial manifold σ without boundary; the Lean proves it on one global chart ℝ^d, d ≥ 2, with compactly supported smooth test fields."
   tier: established
   source:
     refs:
@@ -2769,7 +2774,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/GibbsKMS.lean
   decls: [Lightlike.OperatorAlgebras.GibbsKMS.hamiltonian, Lightlike.OperatorAlgebras.GibbsKMS.gibbs, Lightlike.OperatorAlgebras.GibbsKMS.gibbs_one, Lightlike.OperatorAlgebras.GibbsKMS.gibbs_star_mul_self_nonneg, Lightlike.OperatorAlgebras.GibbsKMS.gibbs_dyn, Lightlike.OperatorAlgebras.GibbsKMS.kmsFun, Lightlike.OperatorAlgebras.GibbsKMS.continuousOn_kmsFun, Lightlike.OperatorAlgebras.GibbsKMS.differentiableOn_kmsFun, Lightlike.OperatorAlgebras.GibbsKMS.norm_kmsFun_le, Lightlike.OperatorAlgebras.GibbsKMS.kmsFun_ofReal, Lightlike.OperatorAlgebras.GibbsKMS.kmsFun_add_I_mul]
-  status: proven
+  status: partial
+  gap: "Panangaden (2021), Propositions 5.4 and 5.9, take an abstract self-adjoint Hamiltonian H with e^{−βH} trace class; the Lean takes H as an explicit eigenbasis with eigenvalues ev and summable e^{−β ev}, and the reduction from the abstract H (by the spectral theorem) is not proved."
   tier: established
   source:
     refs:
@@ -4247,7 +4253,8 @@
   area: FieldTheory
   file: Lightlike/GFT/Borel/Quartic.lean
   decls: [Lightlike.FieldTheory.quarticZ_sokalHyp, Lightlike.FieldTheory.quarticZ_borel_summable]
-  status: proven
+  status: partial
+  gap: "Rivasseau and Wang (2010), Theorem IV.1, state Borel summability of order k − 1 for the partition function with potential λφ^{2k}, for every k; the Lean proves only k = 2 (the quartic model, order 1)."
   tier: established
   source:
     refs:
@@ -4273,7 +4280,8 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/ZeroDim/QuarticComplex.lean
   decls: [Lightlike.FieldTheory.differentiableOn_quarticZ, Lightlike.FieldTheory.norm_quarticZ_sub_le, Lightlike.FieldTheory.quarticZ_nevanlinna]
-  status: proven
+  status: partial
+  gap: "Rivasseau and Wang (2010), Theorem IV.1, state Borel summability for every potential λφ^{2k}; the Lean proves only, for k = 2, the analyticity and Taylor-remainder hypotheses of that theorem, not the summability conclusion for every k."
   tier: established
   source:
     refs:
@@ -6229,7 +6237,8 @@
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
   decls: [Lightlike.Oscillatory.stationary_phase_pi]
-  status: proven
+  status: partial
+  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has only the leading term, for smooth data, with a non-uniform O(τ^{−n/2−1}) remainder."
   tier: established
   source:
     refs:
@@ -6805,7 +6814,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FiniteModular.lean
   decls: [Lightlike.OperatorAlgebras.modOpSqrt_modOpSqrt, Lightlike.OperatorAlgebras.modConj_modOp_sqrt, Lightlike.OperatorAlgebras.modOpPow_mul_modOpPow_neg]
-  status: proven
+  status: partial
+  gap: "Jakšić, Ogata, Pautrat and Pillet (2012), §2.12.1 and after eq. (2.34), characterise Δ^{1/2} and J by the polar decomposition S = J Δ^{1/2} on the Hilbert–Schmidt space; the Lean defines Δ^{1/2}, Δ^{it} and J by their closed forms ρ^{1/2} ξ ρ^{−1/2}, ρ^{it} ξ ρ^{−it} and ξ^†, proves the three printed identities, and does not state the positivity of Δ^{1/2}, the antiunitarity of J or the uniqueness of the polar decomposition."
   tier: established
   source:
     refs:
