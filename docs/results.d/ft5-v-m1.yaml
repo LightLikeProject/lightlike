@@ -1,0 +1,11 @@
+- id: LL-XXXX-u
+  title: "For a Poisson bracket on the smooth functions of a manifold and an equivariant moment map with 0 a regular value, the degree-0 classical BRST cohomology is isomorphic, as an algebra, to the functions on the constraint set annihilated by the constraints"
+  area: Gauge
+  file: Lightlike/Gauge/BRST/BRSTDegreeZero.lean
+  decls: [Lightlike.Gauge.BRST.brst_degree_zero, Lightlike.Gauge.BRST.brstD_brstMul]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT5 m1, in the form of Figueroa-O'Farrill and Kimura, Homological approach to symplectic reduction, preprint (Leuven/Austin, 1991), https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Theorem 3.18, p. 17 (H⁰_D ≅ H⁰_V(M₀)), with the product of §4; the source is not in sources.yaml, so the source field is pending. M is a finite-dimensional, Hausdorff, second-countable smooth manifold, A = C^∞(M) with a bilinear bracket satisfying the Leibniz rule and the Jacobi identity, 𝔤 a Lie algebra with basis b_1, …, b_n, μ : 𝔤 → A linear with {μ x, μ y} = μ [x, y], and Φ = (μ b_i)_i with surjective derivative at every point of M₀ = Φ⁻¹(0). D is the BRST differential of Lightlike/Gauge/BRST/BRSTComplex.lean, a cochain has degree k if its components ω_{T,S} with #T − #S ≠ k vanish, and brstMul is the product of K = Λ𝔤* ⊗ Λ𝔤 ⊗ A in which ghosts and antighosts anticommute. The theorem: ω ↦ ω_{∅∅}|M₀ sends the degree-0 cocycles onto the functions f with {μ b_i, f} = 0 on M₀ for every i (FO-K's H⁰_V(M₀); for a connected group G, the G-invariant functions on M₀), its kernel is the D-image of degree −1 cochains, it vanishes on that image, it is multiplicative for brstMul, and brstOne is a degree-0 cocycle sent to 1. brstD_brstMul: D is an odd derivation of brstMul, D(xy) = (Dx)y + (−1)^{|x|} x (Dy). The proof uses the Koszul resolution (Lightlike/Gauge/BRST/KoszulResolution.lean, koszul_resolution) for exactness level by level in the ghost number, and the Leibniz rules of the ghost and antighost wedge and contraction operators for the derivation property. The milestone's compactness and freeness are not hypotheses: Theorem 3.18 does not need them for H⁰."
+  since: unreleased
