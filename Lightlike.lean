@@ -740,6 +740,7 @@ import Lightlike.Lorentz.Plancherel
 import Lightlike.Lorentz.PlancherelFourier
 import Lightlike.Lorentz.PlancherelKernel
 import Lightlike.Lorentz.PlancherelOperator
+import Lightlike.Lorentz.PlancherelHilbertSchmidt
 import Lightlike.Lorentz.PlancherelTests
 import Lightlike.Lorentz.PlancherelTrace
 import Lightlike.Lorentz.PoincareIrreps.Momentum
@@ -1080,6 +1081,7 @@ import Lightlike.ODE.Gronwall
 import Lightlike.ODE.GlobalLipschitz
 import Lightlike.ODE.HigherVariational
 import Lightlike.ODE.Instability
+import Lightlike.ODE.OpenDomain
 import Lightlike.ODE.InvolutiveFrame
 import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
@@ -1627,6 +1629,7 @@ import Lightlike.Poincare.MasslessGenerators
 import Lightlike.Poincare.MulOperatorL2
 import Lightlike.Poincare.OneOrbit
 import Lightlike.Poincare.OneParticle
+import Lightlike.Poincare.MassiveL2
 import Lightlike.Poincare.OneParticleContinuity
 import Lightlike.Poincare.OneParticleRestricted
 import Lightlike.Poincare.OneParticleSpectrum
@@ -1634,6 +1637,7 @@ import Lightlike.Poincare.OrbitMeasureClass
 import Lightlike.Poincare.OrbitMeasureClassConverse
 import Lightlike.Poincare.Orbits
 import Lightlike.Poincare.PauliLubanskiAlgebra
+import Lightlike.Poincare.PauliLubanskiBridge
 import Lightlike.Poincare.PauliLubanskiCasimir
 import Lightlike.Poincare.PauliLubanskiGenerators
 import Lightlike.Poincare.PauliLubanskiL2
@@ -2942,8 +2946,16 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
+import Lightlike.Diagram.BandBlockPass
 import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
+import Lightlike.Diagram.BandJwAbsorb
+import Lightlike.Diagram.BandVertexTurn
+import Lightlike.Diagram.BandCert
+import Lightlike.Diagram.BandCertJb1
+import Lightlike.Diagram.BandCertJb2
+import Lightlike.Diagram.BandCertJbDefs
+import Lightlike.Diagram.BandFarComm
 import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
 import Lightlike.Diagram.BandCrossQuarter
@@ -3092,6 +3104,7 @@ import Lightlike.FieldTheory.Gaussian.Wick
 import Lightlike.FieldTheory.Gaussian.WickSemidef
 import Lightlike.FieldTheory.Legendre.FenchelMoreau
 import Lightlike.FieldTheory.Legendre.FormalLegendre
+import Lightlike.FieldTheory.Legendre.QuarticGaussian
 import Lightlike.FieldTheory.ZeroDim.Components
 import Lightlike.FieldTheory.ZeroDim.Connected
 import Lightlike.FieldTheory.ZeroDim.ConnectedGraphs
@@ -3579,3 +3592,4 @@ import Lightlike.TuraevViro.CraneYetterReversal
 import Lightlike.Diagram.BandRelabel
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
+import Lightlike.TuraevViro.Star33JBCert

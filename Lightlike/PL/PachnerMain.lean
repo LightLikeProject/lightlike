@@ -832,6 +832,13 @@ theorem StellarEquivIn.bistellarEquivIn [Infinite V] {n : ℕ} {K L : SComplex V
   | symm X Y hXY ih => exact (ih ((hinv hXY).2 hK)).symm
   | trans X Y Z hXY _ ih₁ ih₂ => exact (ih₁ hK).trans (ih₂ ((hinv hXY).1 hK))
 
+/-- **Stellar and bistellar equivalence agree** for closed combinatorial manifolds inside an infinite
+vertex type, in both directions (Lickorish 1999, Theorem 5.9 with Theorem 4.5): the forward
+direction is `StellarEquivIn.bistellarEquivIn`, the converse `BistellarEquivIn.stellarEquivIn`. -/
+theorem stellarEquivIn_iff_bistellarEquivIn [Infinite V] {n : ℕ} {K L : SComplex V}
+    (hK : IsMfdIn false n K) : StellarEquivIn K L ↔ BistellarEquivIn K L :=
+  ⟨fun h => h.bistellarEquivIn hK, BistellarEquivIn.stellarEquivIn⟩
+
 /-- **Pachner's theorem, stellar version: closed combinatorial manifolds are stellar equivalent
 iff related by bistellar moves** (no renamings of the vertices are needed). The closed
 combinatorial manifolds are the stellar ones of `Lightlike/PL/Manifold.lean` (Lickorish 1999,
