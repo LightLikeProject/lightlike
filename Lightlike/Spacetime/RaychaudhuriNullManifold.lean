@@ -9,7 +9,9 @@ congruences follows as for timelike ones under the null convergence condition `R
 on a manifold modelled on `ℝⁿ` (`n ≥ 3`) with its Levi-Civita connection and a smooth null geodesic vector field `V`
 (rotation-free, `Ric(V, V) ≥ 0`, an auxiliary null vector `N` with `g(V, N) = -1`): `V(Θ) ≤ -Θ²/(n-2)`
 (`raychaudhuri_null_focusing_manifold_at`), and along an integral curve with `Θ(γ(0)) < 0`, `L ≤ (n-2)/|Θ(γ(0))|`
-(`raychaudhuri_null_focusing_manifold`), read in the chart from the coordinate statements (`RaychaudhuriNull.lean`).
+(`raychaudhuri_null_focusing_manifold`), read in the chart from the coordinate statements of `RaychaudhuriNull.lean`: the equation
+(`raychaudhuri_null_equation`), the nonnegative shear (`nullShear_normSq_nonneg`), the vanishing rotation
+(`nullRotation_eq_zero`) and focusing (`raychaudhuri_null_focusing_at`, `raychaudhuri_null_focusing`).
 -/
 
 open Bundle Manifold Set VectorField NormedSpace FiberBundle Filter
