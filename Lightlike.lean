@@ -1875,6 +1875,7 @@ import Lightlike.Regge.CMS4.Second4
 import Lightlike.Regge.CMS4.Second4b
 import Lightlike.Regge.Linear3.AngleSmooth
 import Lightlike.Regge.Linear3.SecondOrder
+import Lightlike.Regge.Linear3.SecondOrderFamily
 import Lightlike.Regge.Linear3.SaintVenantHvec
 import Lightlike.Regge.Linear3.SaintVenantSigma0
 import Lightlike.Regge.Linear3.SaintVenantSigma1
