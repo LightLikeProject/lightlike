@@ -31,6 +31,9 @@ Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex an
 together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}. The pointing step is proven: a planar quadrangulation with
 n faces has n + 2 vertices by Euler's formula, and relabellings act freely on rooted pointed maps, so there are n + 2
 times as many rooted pointed quadrangulations as rooted ones [6]. The two bijections are stated, not yet proven.
+A connected map has Euler characteristic at most 2: for a permutation σ and an involution τ, the cycles of σ, τ and
+στ number at most the number of darts plus twice the number of components, proven by splitting off one
+transposition of τ at a time [7].
 
 ## Lean References
 
@@ -48,6 +51,9 @@ times as many rooted pointed quadrangulations as rooted ones [6]. The two biject
    `RandomGeometry.PlanarMap.tutteCount_of`
 6. Lightlike/RandomGeometry/PlanarMaps/Pointing.lean - `RandomGeometry.PlanarMap.cardPointedQuadrangulation`,
    `RandomGeometry.PlanarMap.card_pointed_eq_mul`, `RandomGeometry.PlanarMap.PreMap.numCycles_σ_of_quadrangulation`
+7. Lightlike/RandomGeometry/PlanarMaps/EulerBound.lean - `RandomGeometry.PlanarMap.PreMap.euler_le_two`,
+   `RandomGeometry.PlanarMap.numCycles_add_le`, `RandomGeometry.PlanarMap.numCycles_mul_swap_add_one`,
+   `RandomGeometry.PlanarMap.not_sameCycle_mul_swap`
 
 ## References
 
