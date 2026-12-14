@@ -5,6 +5,9 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 /-!
 # Symplectic manifolds, Hamiltonian actions and principal bundles (the minimum for GC4)
@@ -205,6 +208,60 @@ def levelStabilizer [MulAction G M] (μ : M → V →L[ℝ] ℝ) (ν : V →L[�
   one_smul z := Subtype.ext (one_smul G z.1)
   mul_smul g h z := Subtype.ext (mul_smul (g : G) (h : G) z.1)
 
+/-- A map from a manifold modelled on a normed space to a normed space with zero differential at every point is
+locally constant: in the chart at each point it has zero derivative on the open chart target. -/
+theorem isLocallyConstant_of_mfderiv_eq_zero [IsManifold 𝓘(ℝ, E) ∞ M] {F : Type} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {f : M → F} (hf : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, F) f)
+    (h0 : ∀ x, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f x = 0) : IsLocallyConstant f := by
+  rw [IsLocallyConstant.iff_eventually_eq]
+  intro x
+  set e := extChartAt 𝓘(ℝ, E) x with he
+  have hg : ∀ y ∈ e.target, HasFDerivAt (f ∘ e.symm) (0 : E →L[ℝ] F) y := by
+    intro y hy
+    have hs : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y := by
+      have h := mdifferentiableWithinAt_extChartAt_symm (I := 𝓘(ℝ, E)) hy
+      rw [ModelWithCorners.range_eq_univ, mdifferentiableWithinAt_univ] at h
+      exact h
+    have h1 := (hf (e.symm y)).hasMFDerivAt.comp y hs.hasMFDerivAt
+    rw [h0, ContinuousLinearMap.zero_comp] at h1
+    exact h1.hasFDerivAt
+  have ho := (isOpen_extChartAt_target (I := 𝓘(ℝ, E)) x).isOpen_inter_preimage_of_fderiv_eq_zero
+    (fun y hy => (hg y hy).differentiableAt.differentiableWithinAt) (fun y hy => (hg y hy).fderiv) {f x}
+  have hx : e x ∈ e.target ∩ (f ∘ e.symm) ⁻¹' {f x} :=
+    ⟨mem_extChartAt_target x, by simp [he]⟩
+  filter_upwards [extChartAt_source_mem_nhds (I := 𝓘(ℝ, E)) x,
+    continuousAt_extChartAt (I := 𝓘(ℝ, E)) x (ho.mem_nhds hx)] with y hy1 hy2
+  have h2 := hy2.2
+  simp only [Set.mem_preimage, Function.comp_apply, Set.mem_singleton_iff] at h2
+  rwa [e.left_inv hy1] at h2
+
+/-- The differential of `y ↦ g • y` carries the generator of `Ad_{g⁻¹} X` at `x` to the generator of `X` at
+`g • x`: differentiate `h • (g • x) = g • ((g⁻¹ h g) • x)` at `h = 1`. -/
+theorem mfderiv_smul_infAction [IsManifold 𝓘(ℝ, E) ∞ M] [LieGroup 𝓘(ℝ, V) ∞ G] [MulAction G M]
+    {Ω : Form₂ E M} (hact : IsSymplecticAction (G := G) (V := V) (E := E) Ω) (g : G) (x : M) (X : V) :
+    dmap (F := E) (W := E) (fun y : M => g • y) x
+        (infAction (G := G) x (adjoint (V := V) g⁻¹ X)) = infAction (G := G) (g • x) X := by
+  have hL : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun y : M => g • y) :=
+    hact.smooth.comp (contMDiff_const.prodMk contMDiff_id)
+  have hO : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E) ∞ (fun h : G => h • x) :=
+    hact.smooth.comp (contMDiff_id.prodMk contMDiff_const)
+  have hc : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ (fun h : G => g⁻¹ * h * g⁻¹⁻¹) :=
+    (contMDiff_mul_right (a := g⁻¹⁻¹)).comp (contMDiff_mul_left (a := g⁻¹))
+  have hfun : (fun h : G => h • (g • x)) =
+      (fun y : M => g • y) ∘ (fun h : G => h • x) ∘ (fun h : G => g⁻¹ * h * g⁻¹⁻¹) := by
+    funext h
+    simp [smul_smul, mul_assoc]
+  have h1 : g⁻¹ * (1 : G) * g⁻¹⁻¹ = 1 := by group
+  have hx : ((fun h : G => h • x) ∘ (fun h : G => g⁻¹ * h * g⁻¹⁻¹)) 1 = x := by simp
+  have e1 := mfderiv_comp_apply_of_eq (1 : G) (y := x) (hL.mdifferentiable (by simp) x)
+    ((hO.comp hc).mdifferentiable (by simp) 1) hx X
+  have e2 := mfderiv_comp_apply_of_eq (1 : G) (y := (1 : G)) (hO.mdifferentiable (by simp) 1)
+    (hc.mdifferentiable (by simp) 1) h1 X
+  unfold infAction adjoint dmap
+  rw [hfun]
+  erw [e1, e2]
+  rfl
+
 /-- The preimage of an open set under a continuous map, as an open set. -/
 def openPreimage {P B : Type} [TopologicalSpace P] [TopologicalSpace B] (π : P → B) (hπ : Continuous π)
     (U : TopologicalSpace.Opens B) : TopologicalSpace.Opens P :=
@@ -251,6 +308,109 @@ theorem ker_mfderiv_moment_eq_orthogonal [IsManifold 𝓘(ℝ, E) ∞ M] [MulAct
     ext X
     rw [key, hμ.hamiltonian]
     exact h _ ⟨X, rfl⟩
+
+/-- **Souriau's affine action, and `G_ν`** (Marsden–Weinstein 1974, §2, after Souriau). For a moment `μ` of a
+symplectic action of a Lie group `G` on a connected manifold `(M, Ω)`, there is `σ : G → 𝔤*` with
+`μ(g • x) = Ad*_g μ(x) + σ(g)` for all `g` and `x`: `μ` is equivariant for the affine action
+`g · ν = Ad*_g ν + σ(g)`, whose linear part is the coadjoint action. If the level set `μ⁻¹(ν)` is nonempty,
+the subgroup of `G` mapping it onto itself (`levelStabilizer μ ν`) is the isotropy group of `ν` under this
+affine action, Marsden–Weinstein's `G_ν`. -/
+theorem affineEquivariance_levelStabilizer [ConnectedSpace M] [IsManifold 𝓘(ℝ, E) ∞ M]
+    [LieGroup 𝓘(ℝ, V) ∞ G] [MulAction G M] {Ω : Form₂ E M}
+    (hact : IsSymplecticAction (G := G) (V := V) (E := E) Ω)
+    {μ : M → V →L[ℝ] ℝ} (hμ : IsMoment (G := G) (E := E) Ω μ) :
+    ∃ σ : G → V →L[ℝ] ℝ,
+      (∀ (g : G) (x : M), μ (g • x) = coadjoint (V := V) g (μ x) + σ g) ∧
+      ∀ ν : V →L[ℝ] ℝ, (∃ x : M, μ x = ν) →
+        ∀ g : G, g ∈ levelStabilizer (G := G) μ ν ↔ coadjoint (V := V) g ν + σ g = ν := by
+  rcases isEmpty_or_nonempty M with hM | ⟨⟨x₀⟩⟩
+  · exact ⟨0, fun _ x => (IsEmpty.false x).elim, fun _ ⟨x, _⟩ => (IsEmpty.false x).elim⟩
+  have hev : ∀ X : V, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun y : M => μ y X) := fun X =>
+    (ContinuousLinearMap.apply ℝ ℝ X).contMDiff.comp hμ.smooth
+  -- Souriau: for fixed `g` and `X`, `y ↦ ⟨μ(g • y), X⟩ - ⟨μ y, Ad_{g⁻¹} X⟩` has zero differential
+  have hconst : ∀ (g : G) (X : V) (x : M),
+      μ (g • x) X - μ x (adjoint (V := V) g⁻¹ X) = μ (g • x₀) X - μ x₀ (adjoint (V := V) g⁻¹ X) := by
+    intro g X
+    have hL : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun y : M => g • y) :=
+      hact.smooth.comp (contMDiff_const.prodMk contMDiff_id)
+    have hA : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun y : M => μ (g • y) X) := (hev X).comp hL
+    have hB := hev (adjoint (V := V) g⁻¹ X)
+    have hD : ∀ y, HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun y : M => μ (g • y) X - μ y (adjoint (V := V) g⁻¹ X)) y
+        (dmap (F := E) (W := ℝ) (fun y : M => μ (g • y) X) y -
+          dmap (F := E) (W := ℝ) (fun y : M => μ y (adjoint (V := V) g⁻¹ X)) y) := fun y =>
+      ((hA.mdifferentiable (by simp) y).hasMFDerivAt).sub ((hB.mdifferentiable (by simp) y).hasMFDerivAt)
+    have hzero : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ)
+        (fun y : M => μ (g • y) X - μ y (adjoint (V := V) g⁻¹ X)) y = 0 := by
+      intro y
+      rw [(hD y).mfderiv]
+      ext v
+      have hc : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun y : M => μ (g • y) X) y v =
+          mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z : M => μ z X) (g • y)
+            (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun y : M => g • y) y v) :=
+        mfderiv_comp_apply_of_eq (f := fun y : M => g • y) (g := fun z : M => μ z X) y (y := g • y)
+          ((hev X).mdifferentiable (by simp) _) (hL.mdifferentiable (by simp) y) rfl v
+      change dmap (F := E) (W := ℝ) (fun y : M => μ (g • y) X) y v -
+        dmap (F := E) (W := ℝ) (fun y : M => μ y (adjoint (V := V) g⁻¹ X)) y v = 0
+      unfold dmap
+      erw [hc, hμ.hamiltonian, hμ.hamiltonian, ← mfderiv_smul_infAction hact g y X]
+      unfold dmap
+      erw [hact.preserves, sub_self]
+    have hlc := isLocallyConstant_of_mfderiv_eq_zero
+      (fun y => (hA.mdifferentiable (by simp) y).sub (hB.mdifferentiable (by simp) y)) hzero
+    intro x
+    exact hlc.apply_eq_of_preconnectedSpace x x₀
+  refine ⟨fun g => μ (g • x₀) - coadjoint (V := V) g (μ x₀), ?_, ?_⟩
+  · intro g x
+    ext X
+    have h := hconst g X x
+    change μ (g • x) X = μ x (adjoint (V := V) g⁻¹ X) + (μ (g • x₀) X - μ x₀ (adjoint (V := V) g⁻¹ X))
+    linarith
+  · -- the affine equivariance, as a statement about every point
+    have heq : ∀ (g : G) (x : M), μ (g • x) = coadjoint (V := V) g (μ x) +
+        (μ (g • x₀) - coadjoint (V := V) g (μ x₀)) := by
+      intro g x
+      ext X
+      have h := hconst g X x
+      change μ (g • x) X = μ x (adjoint (V := V) g⁻¹ X) + (μ (g • x₀) X - μ x₀ (adjoint (V := V) g⁻¹ X))
+      linarith
+    have hinj : ∀ g : G, Function.Injective (coadjoint (V := V) g) := by
+      intro g a b hab
+      ext X
+      have h := congrArg (fun f : V →L[ℝ] ℝ => f (adjoint (V := V) g X)) hab
+      simp only [coadjoint, ContinuousLinearMap.comp_apply] at h
+      rwa [← ContinuousLinearMap.comp_apply (adjoint (V := V) g⁻¹) (adjoint (V := V) g), ← adjoint_mul,
+        inv_mul_cancel, adjoint_one, ContinuousLinearMap.id_apply] at h
+    rintro ν ⟨x₁, hx₁⟩ g
+    have hset : (∀ x, μ x = ν → μ (g • x) = ν) ↔
+        coadjoint (V := V) g ν + (μ (g • x₀) - coadjoint (V := V) g (μ x₀)) = ν := by
+      constructor
+      · intro h
+        have := h x₁ hx₁
+        rwa [heq, hx₁] at this
+      · intro h x hx
+        rw [heq, hx]
+        exact h
+    show g ∈ MulAction.stabilizer G (μ ⁻¹' {ν}) ↔ _
+    rw [MulAction.mem_stabilizer_iff, ← hset]
+    constructor
+    · intro h x hx
+      have hmem : g • x ∈ g • (μ ⁻¹' {ν}) := Set.smul_mem_smul_set (a := g) (by simpa using hx)
+      rw [h] at hmem
+      simpa using hmem
+    · intro h
+      have hA := hset.mp h
+      have hinv : ∀ x, μ x = ν → μ (g⁻¹ • x) = ν := by
+        intro x hx
+        have e1 := heq g (g⁻¹ • x)
+        rw [smul_inv_smul, hx] at e1
+        exact hinj g (add_right_cancel (e1.symm.trans hA.symm))
+      ext y
+      simp only [Set.mem_smul_set, Set.mem_preimage, Set.mem_singleton_iff]
+      constructor
+      · rintro ⟨x, hx, rfl⟩
+        exact h x hx
+      · intro hy
+        exact ⟨g⁻¹ • y, hinv y hy, smul_inv_smul g y⟩
 
 end
 

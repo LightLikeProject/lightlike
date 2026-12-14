@@ -50,6 +50,10 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
 For a moment map `μ` of a symplectic Lie group action, the kernel of `dμ` at a point is the symplectic orthogonal
 of the tangent space of the orbit through it [18] {3}.
 
+A moment map of a symplectic Lie group action on a connected manifold is equivariant for an affine action of the
+group whose linear part is the coadjoint action (Souriau), and the subgroup preserving a nonempty level set is the
+isotropy group of its value under that action [18].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -86,7 +90,9 @@ of the tangent space of the orbit through it [18] {3}.
     `Gauge.ChernSimons.integral_rsq_eq`
 17. Lightlike/Gauge/ChernSimons/LevelQuantization.lean - `Gauge.ChernSimons.exp_chernSimons_basicMap_iff`,
     `Gauge.ChernSimons.exp_chernSimons_basicMap_wrong`, `Gauge.ChernSimons.not_quantised_wrong`
-18. Lightlike/Gauge/Reduction/Basic.lean - `Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal`
+18. Lightlike/Gauge/Reduction/Basic.lean - `Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal`,
+    `Gauge.Reduction.affineEquivariance_levelStabilizer`,
+    `Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero`, `Gauge.Reduction.mfderiv_smul_infAction`
 
 ## References
 

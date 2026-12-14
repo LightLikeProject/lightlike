@@ -3605,3 +3605,4 @@ import Lightlike.TuraevViro.CraneYetterReversal
 import Lightlike.Diagram.BandRelabel
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
+import Lightlike.Geometry.Submanifold.RegularValue
