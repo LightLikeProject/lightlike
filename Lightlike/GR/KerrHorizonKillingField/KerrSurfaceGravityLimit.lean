@@ -16,6 +16,8 @@ inverse metric entries are `g^{rr} = Δ/Σ` and `g^{θθ} = 1/Σ` (`kerr_inv_rr`
 the metric). The proof writes `N = (r − r₊) Q` (`kerrChiNorm_eq`) and `Δ = (r − r₊)(r − r₋)`; the quotient is
 `−((r − r₋)(∂_r N)² + (r − r₊)(∂_θ Q)²)/(4ΣQ)`, continuous at `r₊` with value `−(r₊ − r₋) Q(r₊, θ)/(4Σ)`, and
 `Q(r₊, θ) = −(r₊ − r₋) Σ/(r₊² + a²)²` (`kerrChiQ_rplus`), which gives `(r₊ − M)²/(r₊² + a²)² = κ²`, independent of `θ`.
+
+The value is `κ = √(M² − a²)/(2M r₊)` (`kerrKappa_eq`, `KerrHorizon.lean`).
 -/
 
 open Filter Topology Real Matrix

@@ -601,11 +601,11 @@ milestones:
       - id: m1
         kind: main
         text: "The principal-series representations of SL(2,C) (n in Z, rho real) are unitary, and decompose as a Hilbert sum of SU(2) representations of spin j = |k|, |k|+1, ... , each once"
-        decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_isHilbertSum]
+        decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_isHilbertSum, Lightlike.Lorentz.principalSeries_suV, Lightlike.Lorentz.intertwiner_eq_smul]
       - id: p1
         kind: piece
         text: "The principal series pi_{n,rho} is defined as a continuous representation of SL(2,C) on L2(C), a group homomorphism"
-        decls: [Lightlike.Lorentz.principalSeries, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.principalSeries_one]
+        decls: [Lightlike.Lorentz.principalSeries, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.principalSeries_one, Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
       - id: p2
         kind: piece
         text: "Each pi_{n,rho}(g) preserves the L2 inner product, and the representation is strongly continuous"
@@ -671,7 +671,7 @@ milestones:
       - id: m1
         kind: main
         text: "The unitary irreducible representations of SL(2,R) used by JT gravity and AdS3 (principal and discrete series) are defined and unitary"
-        decls: [Lightlike.Lorentz.SL2R.principalSeries, Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.discreteSeries, Lightlike.Lorentz.SL2R.discreteSeries_mem_unitary]
+        decls: [Lightlike.Lorentz.SL2R.principalSeries, Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.discreteSeries, Lightlike.Lorentz.SL2R.discreteSeries_mem_unitary, Lightlike.Lorentz.SL2R.discreteSeriesMinus, Lightlike.Lorentz.SL2R.discreteSeriesMinus_inner]
         hint: "Discrete series: only D_n^+ (holomorphic) on main; D_n^- not found. Irreducibility of either family is not stated (rg irreducible in SL2R*.lean, SL2RPlancherel/*.lean finds nothing)."
       - id: m2
         kind: main
@@ -702,7 +702,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Plancherel density of the principal series is proportional to rho tanh(pi rho)"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.density_pos]
+        decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.density_pos, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie]
         hint: "Spherical part only: pi^2 * integral |F|^2 = 1/4 * integral rho tanh(pi rho) |f^(rho)|^2; no discrete-series weight, density not tied to an abstract decomposition of L2(SL(2,R))."
       - id: t3
         kind: trust
@@ -732,7 +732,7 @@ milestones:
       - id: p3
         kind: piece
         text: "The Lie-algebra action of the spin representation is linked to Physlib's sl2-modules (E, F, H intertwined; Lie-algebra completeness)"
-        decls: [Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H, Lightlike.SU2.exists_dSpin_equiv]
+        decls: [Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H, Lightlike.SU2.exists_dSpin_equiv, Lightlike.SU2.hasDerivAt_spinMat]
       - id: p4
         kind: piece
         text: "The 6j symbols are linked to the SU(2) representations (recoupling coefficients of the tensor products of spinRep)"

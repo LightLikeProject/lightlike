@@ -5,6 +5,8 @@ import Lightlike.GR.MHVFive
 
 An explicit rational five-gluon point is in the closed class `Gen5`, for every position of the second negative gluon,
 so the Parke-Taylor theorem for the true amplitudes is not vacuous for five gluons.
+The point is `gen5_point`; five-gluon kinematics satisfy the hypotheses of the recursion under explicit bracket
+conditions (`trueKin_five`, `MHVFive.lean`).
 -/
 
 noncomputable section
