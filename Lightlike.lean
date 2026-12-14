@@ -3608,3 +3608,4 @@ import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.Geometry.Submanifold.RegularValue
 import Lightlike.Gauge.Reduction.LevelSet
 import Lightlike.Gauge.Reduction.Circle
+import Lightlike.Gauge.Reduction.FreeAction
