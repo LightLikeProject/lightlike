@@ -209,7 +209,8 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
    `Lorentz.principalSeries_one`, `Lorentz.principalSeries_norm`, `Lorentz.principalSeries_inner`
 3. Lightlike/Lorentz/Continuity.lean - `Lorentz.continuous_principalSeries`,
    `Lorentz.continuous_principalSeries_action`
-4. Lightlike/Lorentz/Homogeneous.lean - `Lorentz.casimir1_eq`, `Lorentz.casimir2_eq`
+4. Lightlike/Lorentz/Homogeneous.lean - `Lorentz.casimir1_eq`, `Lorentz.casimir2_eq`,
+   `Lorentz.chart_actH`, `Lorentz.chartCasimir1_eq`, `Lorentz.chartCasimir2_eq`
 5. Lightlike/Lorentz/SU2Decomposition.lean - `Lorentz.principalSeries_suV`,
    `Lorentz.principalSeries_isHilbertSum`, `Lorentz.intertwiner_eq_smul`,
    `Lorentz.intertwiner_eq_zero`
@@ -240,7 +241,9 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
 22. Lightlike/Lorentz/EPRL.lean - `Lorentz.eprlVec`, `Lorentz.eprlVertex`,
     `Lorentz.integrable_linkProd_inner`, `Lorentz.integrable_eprlIntegrand`,
     `Lorentz.eprlVertex_eq_integral`, `Lorentz.lintegral_enorm_eprlIntegrand_lt_top`
-23. Lightlike/Lorentz/EPRLTests.lean - `Lorentz.eprlVertex_spinZero`,
+    `Lorentz.twistVertex`, `Lorentz.epVertex`, `Lorentz.integrable_twistIntegrand`,
+    `Lorentz.twistVertex_eq_integral`, `Lorentz.epVertex_finite`
+23. Lightlike/Lorentz/EPRLTests.lean - `Lorentz.eprlVertex_spinZero`, `Lorentz.epVertex_spinZero_ne_zero`,
     `Lorentz.exists_pos_eprlVertex_spinZero_ne_zero`, `Lorentz.lintegral_linkProd_ungauged_eq_top`,
     `Lorentz.casimir2_eprlVec_fun`, `Lorentz.casimir2_hvec_eq_iff`,
     `Lorentz.casimir2_wrong_label_ne`

@@ -47,6 +47,38 @@ origin to `0` outside a ball, satisfies these hypotheses and has winding number 
 exactly `−8π²κ` [16]. Hence `exp(i S_CS)` is invariant under it for every such field exactly
 when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes sign [17] {5}.
 
+For a moment map `μ` of a symplectic Lie group action, the kernel of `dμ` at a point is the symplectic orthogonal
+of the tangent space of the orbit through it [18] {3}.
+
+A moment map of a symplectic Lie group action on a connected manifold is equivariant for an affine action of the
+group whose linear part is the coadjoint action (Souriau), and the subgroup preserving a nonempty level set is the
+isotropy group of its value under that action [18].
+
+The Koszul complex of a smooth map `Φ : M → ℝᵏ` on a smooth manifold, with `0` a regular value, has the smooth chains
+`Σ_S c_S e_S` and the contraction `(dc)_S = Σ_{i ∉ S} ε(i, S) Φ_i c_{S ∪ {i}}` with `d² = 0`; it is an acyclic resolution
+of the smooth functions on `Φ⁻¹(0)`: exact in positive degrees, the smooth functions vanishing on `Φ⁻¹(0)` are the ideal
+`(Φ₁, …, Φ_k)`, and every function on `Φ⁻¹(0)` that is locally the restriction of a smooth function is globally one
+[19] {6}. For a Hamiltonian action, `Φ` is the moment map in a basis.
+
+For a Lie algebra with a basis `e_1, …, e_n` over a commutative ring and any module `N`, the Chevalley–Eilenberg
+differential on `Λ𝔤* ⊗ N`, the derivation with `d m = Σ_i c^i ⊗ e_i · m` and `d c^i = -½ f_{jk}^i c^j c^k`, squares to
+zero [20] {6}; the proof is Cartan's formula `ι_i d + d ι_i = L_i` in the ghost Clifford algebra. For a Poisson
+algebra `A` (for example the smooth functions on a symplectic manifold) and a linear `μ : 𝔤 → A` with
+`{μ x, μ y} = μ [x, y]` (an equivariant moment map), the BRST complex `Λ𝔤* ⊗ Λ𝔤 ⊗ A` with `D = (-1)^c δ_K + δ_1`
+squares to zero, where `δ_K e_i = μ(e_i)` is the Koszul differential and `δ_1` is the Chevalley–Eilenberg differential of
+the module `Λ𝔤 ⊗ A` (adjoint action on `Λ𝔤`, `{μ x, ·}` on `A`) [21] {6}.
+The ghost term `-Σ_i Σ_{j<k} f_{jk}^i c^j c^k ι_i` of `δ_1` cannot be dropped: for `su(2)` (`ℝ³` with the cross
+product) and any Poisson algebra, `D'²(e_1)` without it has the coefficient `1` at `c^1 c^2 ⊗ e_2`, while on the model
+`A = ℝ`, `{·,·} = 0`, `μ = 0` the full `D` squares to zero [22] {6}.
+For `U(1)` acting on `ℝ²` by rotations with `μ = (x² + y²)/2 - c`, `c > 0`, on the smooth functions with the standard
+Poisson bracket, `ω ↦ ω_{∅∅}|_{μ⁻¹(0)}` maps the degree-`0` cocycles of `D` onto the constants on the circle with kernel the
+coboundaries, so `H⁰_BRST ≅ ℝ`, the invariant functions on `μ⁻¹(0)` [23] {6}.
+For a Poisson bracket on the smooth functions of a finite-dimensional manifold `M`, an equivariant `μ : 𝔤 → C^∞(M)`
+and `0` a regular value of `Φ = (μ b_i)_i`, `ω ↦ ω_{∅∅}|_{Φ⁻¹(0)}` maps the degree-`0` cocycles of `D` onto the functions
+`f` with `{μ b_i, f} = 0` on `Φ⁻¹(0)`, with kernel the coboundaries, and is multiplicative for the product of `K`; `D` is
+an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, to the invariant functions on `Φ⁻¹(0)`
+[24] {6}.
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -83,6 +115,16 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
     `Gauge.ChernSimons.integral_rsq_eq`
 17. Lightlike/Gauge/ChernSimons/LevelQuantization.lean - `Gauge.ChernSimons.exp_chernSimons_basicMap_iff`,
     `Gauge.ChernSimons.exp_chernSimons_basicMap_wrong`, `Gauge.ChernSimons.not_quantised_wrong`
+18. Lightlike/Gauge/Reduction/Basic.lean - `Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal`,
+    `Gauge.Reduction.affineEquivariance_levelStabilizer`,
+    `Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero`, `Gauge.Reduction.mfderiv_smul_infAction`
+19. Lightlike/Gauge/BRST/KoszulResolution.lean - `Gauge.BRST.koszul_resolution`
+20. Lightlike/Gauge/BRST/CEComplex.lean - `Gauge.BRST.ceD_ceD`
+21. Lightlike/Gauge/BRST/BRSTSquare.lean - `Gauge.BRST.brstD_brstD`
+22. Lightlike/Gauge/BRST/BRSTGhostTerm.lean - `Gauge.BRST.brst_ghost_term_needed`,
+    `Gauge.BRST.brst_ghost_term_needed_model`
+23. Lightlike/Gauge/BRST/BRSTU1.lean - `Gauge.BRST.brst_u1_degree_zero`
+24. Lightlike/Gauge/BRST/BRSTDegreeZero.lean - `Gauge.BRST.brst_degree_zero`, `Gauge.BRST.brstD_brstMul`
 
 ## References
 
@@ -91,3 +133,5 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
 3. A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764, Springer (2001), Lemma 23.3.
 4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
 5. G. V. Dunne, *Aspects of Chern–Simons theory*, arXiv:hep-th/9902115, Section 2.6, eqs. (55)–(59).
+6. J. M. Figueroa-O'Farrill, T. Kimura, *Homological approach to symplectic reduction*, preprint (Leuven/Austin, 1991),
+   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7); §3, (3.5)–(3.9), pp. 14–15; Theorem 3.18, p. 17; §4.

@@ -428,4 +428,74 @@ theorem majRep_virC : majRep (K := K) (virC K) = (1 / 2 : K) • LinearMap.id :=
 
 end majRep
 
+/-! ### The generators in Gaberdiel's printed form -/
+
+section printed
+
+variable {K : Type*} [Field K]
+
+/-- The fermionic normal ordering is antisymmetric: `:ψ_a ψ_b: = -:ψ_b ψ_a:`. -/
+lemma majNord_antisymm (a b : ℤ) : majNord K a b + majNord K b a = 0 := by
+  have hab := majPsi_anticomm (K := K) a b
+  rw [majNord_eq, majNord_eq]
+  by_cases h : a + b + 1 = 0
+  · rw [ite_eq_left h] at hab
+    by_cases ha : 0 ≤ a
+    · rw [ite_eq_left ⟨ha, by omega, h⟩, ite_eq_right (by omega)]; simp only [zero_smul]; rw [← hab]; abel
+    · rw [ite_eq_right (by omega), ite_eq_left ⟨by omega, by omega, by omega⟩]; simp only [zero_smul]; rw [← hab]; abel
+  · rw [ite_eq_right h, zero_smul] at hab
+    rw [ite_eq_right (fun h' => h h'.2.2), ite_eq_right (fun h' => h (by omega))]; simp only [zero_smul]; convert hab using 1; abel
+
+variable [CharZero K]
+
+/-- On a state `S`, the normal-ordered terms `:ψ_{m-1-j+½} ψ_{j+½}:` sum to zero over any window that contains the
+nonzero ones: the reflection `j ↦ m - 1 - j` changes the sign of each term. -/
+lemma sum_majNord_single_eq_zero (m : ℤ) (S : Finset ℕ) {C : ℕ} (hC : majDeg S + m.natAbs + 1 ≤ C) :
+    ∑ j ∈ Finset.Icc (-(C : ℤ)) C, majNord K (m - 1 - j) j (single S 1) = 0 := by
+  set D : ℤ := C + m.natAbs + 1
+  rw [Finset.sum_subset (s₂ := Finset.Icc (-D) (m - 1 + D))
+    (fun j hj => by simp only [Finset.mem_Icc] at hj ⊢; omega)
+    (fun j _ hj => majNord_single_eq_zero (by
+      simp only [Finset.mem_Icc, not_and_or, not_le] at hj; rcases abs_cases j with ⟨_, _⟩ | ⟨_, _⟩ <;> omega))]
+  have hpair : ∀ j : ℤ, majNord K (m - 1 - j) j (single S 1) + majNord K (m - 1 - (m - 1 - j)) (m - 1 - j)
+      (single S 1) = 0 := fun j => by
+    rw [show m - 1 - (m - 1 - j) = j by ring, ← LinearMap.add_apply, majNord_antisymm, LinearMap.zero_apply]
+  refine Finset.sum_involution (fun j _ => m - 1 - j) (fun j _ => hpair j) (fun j _ hj hfix => hj ?_)
+    (fun j hj => by simp only [Finset.mem_Icc] at hj ⊢; omega) (fun j _ => by ring)
+  have h2 : majNord K j j (single S 1) + majNord K j j (single S 1) = 0 := by
+    rw [← LinearMap.add_apply, majNord_antisymm, LinearMap.zero_apply]
+  rw [← two_smul K] at h2
+  rw [hfix]
+  exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+
+variable (K) in
+/-- The window sum with Gaberdiel's printed coefficient, `½ Σ_{|j| ≤ B} (r - ½) :ψ_{m-r} ψ_r:` with `r = j + ½`. -/
+noncomputable def majLsSrc (m : ℤ) (B : ℕ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
+  ∑ j ∈ Finset.Icc (-(B : ℤ)) B, ((1 / 2 : K) * (((j : K) + 1 / 2) - 1 / 2)) • majNord K (m - 1 - j) j
+
+variable (K) in
+/-- The Majorana Virasoro generators as printed by Gaberdiel (2000), eq. (162): `L_m = ½ Σ_r (r - ½) :ψ_{m-r} ψ_r:`,
+taken over the window of `majL`. -/
+noncomputable def majLSrc (m : ℤ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
+  Finsupp.linearCombination K fun S => majLsSrc K m (majDeg S + m.natAbs + 1) (single S 1)
+
+/-- **The two coefficient conventions give the same generators**: `½ Σ_r (r + m/2) :ψ_{m-r} ψ_r:` (`majL`) equals
+Gaberdiel's `½ Σ_r (r - ½) :ψ_{m-r} ψ_r:`, since the coefficients differ by a constant and the normal-ordered terms
+sum to zero. -/
+theorem majL_eq_src (m : ℤ) : majL K m = majLSrc K m := by
+  unfold majL majLSrc
+  congr 1
+  funext S
+  unfold majLs majLsSrc
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply]
+  rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
+  have hc : ∀ j : ℤ, ((1 / 2 : K) * ((j : K) + 1 / 2 + (m : K) / 2)) • majNord K (m - 1 - j) j (single S 1) -
+      ((1 / 2 : K) * (((j : K) + 1 / 2) - 1 / 2)) • majNord K (m - 1 - j) j (single S 1) =
+      ((1 / 2 : K) * (1 / 2 + (m : K) / 2)) • majNord K (m - 1 - j) j (single S 1) := fun j => by
+    rw [← sub_smul]; congr 1; ring
+  simp only [hc]
+  rw [← Finset.smul_sum, sum_majNord_single_eq_zero m S le_rfl, smul_zero]
+
+end printed
+
 end Lightlike.CFT

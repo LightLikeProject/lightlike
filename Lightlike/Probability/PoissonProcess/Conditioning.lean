@@ -43,14 +43,18 @@ lemma measurable_restrict_of {M : Ω → Measure α} (hM : Measurable M) {B : Se
 /-- **The restriction of a Poisson process** to a measurable set `B` is a Poisson process with intensity `λ|_B`. -/
 theorem IsPoissonProcess.restrict (h : IsPoissonProcess P N lam) {B : Set α} (hB : MeasurableSet B) :
     IsPoissonProcess P (fun ω => (N ω).restrict B) (lam.restrict B) := by
-  refine ⟨measurable_restrict_of h.1 hB, fun ω C hC => ?_, fun C hC hfin => ?_, fun k C hC hd => ?_⟩
+  refine ⟨measurable_restrict_of h.1 hB, fun ω C hC => ?_, fun C hC hfin => ?_, fun k C hC hd => ?_,
+    fun C hC hinf => ?_, fun ω => (h.isCountingSum ω).restrict hB⟩
   · rw [Measure.restrict_apply hC]; exact h.2.1 ω _ (hC.inter hB)
   · rw [Measure.restrict_apply hC] at hfin ⊢
     simp_rw [Measure.restrict_apply hC]
     exact h.2.2.1 _ (hC.inter hB) hfin
   · simp_rw [Measure.restrict_apply (hC _)]
-    exact h.2.2.2 k (fun i => C i ∩ B) (fun i => (hC i).inter hB)
+    exact h.2.2.2.1 k (fun i => C i ∩ B) (fun i => (hC i).inter hB)
       fun i j hij => (hd hij).mono inter_subset_left inter_subset_left
+  · rw [Measure.restrict_apply hC] at hinf
+    simp_rw [Measure.restrict_apply hC]
+    exact h.eq_top_ae (hC.inter hB) hinf
 
 /-! ### The finite construction as a Poisson process -/
 
@@ -63,7 +67,10 @@ lemma measurable_configMeasure : Measurable (configMeasure (α := α)) :=
 process with intensity `r ν`. -/
 theorem isPoissonProcess_configMeasure (r : ℝ≥0) (ν : Measure α) [IsProbabilityMeasure ν] :
     IsPoissonProcess (poissonProcess r ν) configMeasure ((r : ℝ≥0∞) • ν) := by
-  refine ⟨measurable_configMeasure, fun p C hC => ?_, fun C hC hfin => ?_, fun k C hC hd => ?_⟩
+  refine ⟨measurable_configMeasure, fun p C hC => ?_, fun C hC hfin => ?_, fun k C hC hd => ?_,
+    fun C _ hinf => absurd hinf (by
+      rw [Measure.smul_apply, smul_eq_mul]; exact ENNReal.mul_ne_top ENNReal.coe_ne_top (measure_ne_top ν C)),
+    fun p => haveI := (configMeasure_finite_nat p).1; IsCountingSum.of_finite (configMeasure_finite_nat p).2⟩
   · rw [configMeasure_apply _ hC]; exact ⟨(ptCount C p.1 p.2 : ℕ∞), by simp⟩
   · have e : (fun p : ℕ × (ℕ → α) => configMeasure p C) =
         (fun x : ℝ => ENNReal.ofReal x) ∘ fun p => (ptCount C p.1 p.2 : ℝ) := by

@@ -15,7 +15,7 @@ nondegenerate metric on it (`kerrNondeg`, through `openNondeg`):
   `kerrChiNorm` vanishes on `r = r₊` (`kerr_chi_null`, `kerrChiNorm_eq`) and whose limit
   `(∇N·∇N)/(−4N) → κ²` is `kerr_surfaceGravity`.
 
-**Limits.** The Boyer–Lindquist domain (`r > 0`, `Δ ≠ 0`, `0 < θ < π`), which does not contain the horizon; the
+**Limits.** The Boyer–Lindquist domain (`Σ ≠ 0` (`r > 0`, and `r ≤ 0` off the ring `r = 0, θ = π/2`), `Δ ≠ 0`, `0 < θ < π`), which does not contain the horizon; the
 statements hold at every point of every chart domain, for any connection that is the Levi-Civita connection.
 -/
 
