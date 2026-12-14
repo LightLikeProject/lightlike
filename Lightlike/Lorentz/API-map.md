@@ -90,7 +90,8 @@ closed subspace that the action preserves and that is nonzero for `n ≥ 2` [29]
 operator is `-(1 + ν²)/4` on the principal series and `(n/2)(n/2 - 1)` on holomorphic functions,
 attained by the nonzero vector `lowestVec n` of `A²_n` [31]. On `L²(ℝ)` the three one-parameter subgroups of the unitary principal series have
 Stone generators that contain the smooth compactly supported functions in their domains and act there by `-i` times
-the derived actions; the Casimir combination of these generators is `(1 + ν²)/4` on each such function [132]. For the discrete series `D_n⁺`, `n ≥ 2`, on `A²_n` the one-parameter subgroups along `lower`, `upper`, `expH` are
+the derived actions; the Casimir combination of these generators is `(1 + ν²)/4` on each such function [132]; the smooth compactly supported
+functions are dense in `L²(ℝ)` [136]. For the discrete series `D_n⁺`, `n ≥ 2`, on `A²_n` the one-parameter subgroups along `lower`, `upper`, `expH` are
 unitary groups whose Stone generators contain the `K`-finite vectors `e_k` in their domains and act there by the ladder
 relations; the Casimir `H²/4 + (EF + FE)/2` built from them is `(n/2)(n/2 - 1)` on the span of the `e_k`, which is
 dense in `A²_n` [135]. For the principal-series model with parameter
@@ -516,6 +517,7 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
     `Lorentz.SL2RPlancherel.hasDerivAt_act_expH_opH`
 135. Lightlike/Lorentz/SL2RDiscreteGeneratorL2.lean - `Lorentz.SL2R.casimir_discrete_L2`, `Lorentz.SL2R.casimirD_kEl`,
     `Lorentz.SL2R.generator_kEl`, `Lorentz.SL2R.tendsto_generatorQuotient_ladder`, `Lorentz.SL2R.isOneParameterUnitaryGroup_curveU`
+136. Lightlike/Lorentz/SL2RTestDense.lean - `Lorentz.SL2R.TestFunction.span_toL2_dense`, `Lorentz.SL2R.TestFunction.dense_range_toL2`
 
 ## References
 
