@@ -9188,12 +9188,12 @@
   title: "The Neveu–Schwarz Majorana fermion: on the fermionic Fock module of its modes ψ_r, r ∈ ℤ + ½, {ψ_r, ψ_s} = δ_{r+s,0}, and L_m = ½ Σ_r (r + m/2) :ψ_{m−r} ψ_r: satisfy the Virasoro relations with central charge c = 1/2"
   area: CFT
   file: Lightlike/CFT/Majorana.lean
-  decls: [Lightlike.CFT.majPsi, Lightlike.CFT.majPsi_anticomm, Lightlike.CFT.majL, Lightlike.CFT.majL_comm_majPsi, Lightlike.CFT.majL_isVirasoroRel, Lightlike.CFT.majRep]
+  decls: [Lightlike.CFT.majPsi, Lightlike.CFT.majPsi_anticomm, Lightlike.CFT.majL, Lightlike.CFT.majL_comm_majPsi, Lightlike.CFT.majL_isVirasoroRel, Lightlike.CFT.majRep, Lightlike.CFT.majLSrc, Lightlike.CFT.majL_eq_src]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field of characteristic zero; the relation is an operator identity on the whole module, and the module is a Virasoro module with C acting as 1/2. Comparison pending: no source location was read for this entry."
+  note: "Over a field of characteristic zero; the relation is an operator identity on the whole module, and the module is a Virasoro module with C acting as 1/2. Comparison pending: no source location was read for this entry. Gaberdiel (2000), eq. (162), prints the coefficient as (r − ½) where majL has (r + m/2); the two give the same operators (majL_eq_src, with majLSrc the printed form), because the coefficients differ by a constant and the normal-ordered terms :ψ_{m−r} ψ_r: sum to zero (majNord_antisymm, sum_majNord_single_eq_zero)."
   since: unreleased
 - id: LL-0703
   title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
