@@ -1355,6 +1355,7 @@ milestones:
     refs:
       - {ref: carroll-1997, location: "eq. (4.72)", check: "Weak Energy Condition"}
       - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: curiel-2014, location: "§2.1"}
   GE15:
     class: sourced
     refs:
