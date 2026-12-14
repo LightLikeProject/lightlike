@@ -959,6 +959,223 @@ theorem Rule.sound_legBraidW (D : S.C → Module.End k (ModelSpace k)) (x y e : 
     show (fun i => eA (k := k) a i) = eA a from rfl, Nat.add_comm (ν y) (ν x)]
   rw [twist_Wop' a (by unfold Adm at hA; omega) (by unfold Adm at hA; omega) hL le_rfl, smul_mul_assoc]
 
+omit [DecidableEq L] in
+/-- **Transposition of an operator identity** for the pairing of the model space: if `A B = C D` and the four
+operators have transposes with matching scalars, then `B' A' = D' C'`. -/
+lemma adj_transpose {A A' B B' C C' D D' : Module.End k (ModelSpace k)} {c d c' d' : k} (hA : Adj A A' c)
+    (hB : Adj B B' d) (hC : Adj C C' c') (hD : Adj D D' d') (h : A * B = C * D) (hcd : c * d = c' * d')
+    (hne : c * d ≠ 0) : B' * A' = D' * C' := by
+  refine eq_of_pairB fun x y => mul_left_cancel₀ hne ?_
+  have h1 := (hA.mul hB) x y
+  have h2 := (hC.mul hD) x y
+  rw [h, h2, ← hcd] at h1
+  exact h1.symm
+
+omit [DecidableEq L] in
+/-- The channel index of an admissible vertex is at most each leg, and recovers the channel. -/
+lemma vertex_dims {x y e : ℕ} (h : Adm x y e) :
+    (x + y - e) / 2 ≤ x ∧ (x + y - e) / 2 ≤ y ∧ x + y - 2 * ((x + y - e) / 2) = e := by
+  unfold Adm at h; omega
+
+omit [DecidableEq L] in
+/-- Two crossings of one block over consecutive blocks are one bundle crossing. -/
+lemma bundleX_merge_right (c : k) (e : ℕ → Module.End k (ModelSpace k)) (l x y : ℕ) :
+    bundleX c e x l y * bundleX c e 0 l x = bundleX c e 0 l (x + y) := by
+  simpa using (bundleX_add_right_gen c e 0 l x y).symm
+
+omit [DecidableEq L] in
+/-- Two crossings of consecutive blocks over one block are one bundle crossing. -/
+lemma bundleX_merge_left (a : kˣ) (c : k) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a)) (x y n : ℕ) :
+    bundleX c (eA a) 0 x n * bundleX c (eA a) x y n = bundleX c (eA a) 0 (x + y) n := by
+  simpa using (bundleX_split_gen a c hTL 0 x n y).symm
+
+section
+variable (a : kˣ) {x y f : ℕ} (hfx : f ≤ x) (hfy : f ≤ y)
+include hfx hfy
+
+omit [DecidableEq L] in
+/-- **A vertex passes under a bundle crossing in its moving block** (main's `bundleX_Vop` is the over-crossing),
+from the crossed-block form by the inverse crossings. -/
+theorem bundleX_inv_Vop (l : ℕ) :
+    bundleX ((a : k)⁻¹) (eA a) 0 l (x + y) * sh l (Vop (a ^ 2) x y f) =
+      Vop (a ^ 2) x y f * bundleX ((a : k)⁻¹) (eA a) 0 l (x + y - 2 * f) := by
+  have hC := bundleX_Vop_crossed (k := k) a (n := l) hfx hfy
+  have i1 := bundleX_inv_mul_gen a (a : k) a.ne_zero (isTL_eA a) 0 (x + y) l
+  have i2 := bundleX_inv_mul_gen a ((a : k)⁻¹) (inv_ne_zero a.ne_zero) (isTL_eA_inv a) 0 l (x + y - 2 * f)
+  rw [inv_inv] at i2
+  calc bundleX ((a : k)⁻¹) (eA a) 0 l (x + y) * sh l (Vop (a ^ 2) x y f)
+      = bundleX ((a : k)⁻¹) (eA a) 0 l (x + y) * (sh l (Vop (a ^ 2) x y f) *
+          (bundleX (a : k) (eA a) 0 (x + y - 2 * f) l * bundleX ((a : k)⁻¹) (eA a) 0 l (x + y - 2 * f))) := by
+        rw [i2, mul_one]
+    _ = bundleX ((a : k)⁻¹) (eA a) 0 l (x + y) * (bundleX (a : k) (eA a) 0 (x + y) l * Vop (a ^ 2) x y f) *
+          bundleX ((a : k)⁻¹) (eA a) 0 l (x + y - 2 * f) := by rw [hC]; simp only [mul_assoc]
+    _ = _ := by rw [← mul_assoc, i1, one_mul]
+
+omit [DecidableEq L] in
+/-- **A vertex passes under a bundle crossing in its crossed block** (main's `bundleX_Vop_crossed` is the
+over-crossing), from the moving-block form by the inverse crossings. -/
+theorem bundleX_inv_Vop_crossed (n : ℕ) :
+    bundleX ((a : k)⁻¹) (eA a) 0 (x + y) n * Vop (a ^ 2) x y f =
+      sh n (Vop (a ^ 2) x y f) * bundleX ((a : k)⁻¹) (eA a) 0 (x + y - 2 * f) n := by
+  have hM := bundleX_Vop (k := k) a (c := n) hfx hfy
+  have i1 := bundleX_inv_mul_gen a (a : k) a.ne_zero (isTL_eA a) 0 n (x + y)
+  have i2 := bundleX_inv_mul_gen a ((a : k)⁻¹) (inv_ne_zero a.ne_zero) (isTL_eA_inv a) 0 (x + y - 2 * f) n
+  rw [inv_inv] at i2
+  calc bundleX ((a : k)⁻¹) (eA a) 0 (x + y) n * Vop (a ^ 2) x y f
+      = bundleX ((a : k)⁻¹) (eA a) 0 (x + y) n * (Vop (a ^ 2) x y f *
+          (bundleX (a : k) (eA a) 0 n (x + y - 2 * f) * bundleX ((a : k)⁻¹) (eA a) 0 (x + y - 2 * f) n)) := by
+        rw [i2, mul_one]
+    _ = bundleX ((a : k)⁻¹) (eA a) 0 (x + y) n * (bundleX (a : k) (eA a) 0 n (x + y) * sh n (Vop (a ^ 2) x y f)) *
+          bundleX ((a : k)⁻¹) (eA a) 0 (x + y - 2 * f) n := by rw [hM]; simp only [mul_assoc]
+    _ = _ := by rw [← mul_assoc, i1, one_mul]
+
+omit [DecidableEq L] hfx hfy in
+/-- **A dual vertex passes a bundle crossing in its moving block**, either sense: the transpose of the vertex in the
+crossed block. -/
+theorem Wop_bundleX_gen (c : k) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (hV : ∀ n, bundleX c (eA a) 0 (x + y) n * Vop (a ^ 2) x y f =
+      sh n (Vop (a ^ 2) x y f) * bundleX c (eA a) 0 (x + y - 2 * f) n) (l : ℕ) :
+    Wop (a ^ 2) x y f * bundleX c (eA a) 0 l (x + y) =
+      bundleX c (eA a) 0 l (x + y - 2 * f) * sh l (Wop (a ^ 2) x y f) := by
+  have hV0 := adj_sh_Vop (k := k) (a ^ 2) 0 x y f
+  rw [sh_zero_left', sh_zero_left'] at hV0
+  exact adj_transpose (adj_bundleX_coef a hTL 0 (x + y) l) hV0 (adj_sh_Vop (a ^ 2) l x y f)
+    (adj_bundleX_coef a hTL 0 (x + y - 2 * f) l) (hV l) (by ring) (by simp)
+
+omit [DecidableEq L] hfx hfy in
+/-- **A dual vertex passes a bundle crossing in its crossed block**, either sense (main's `bundleX_Wop_crossed` is the
+over-crossing): the transpose of the vertex in the moving block. -/
+theorem bundleX_Wop_gen (c : k) (hTL : IsTL (-(c ^ 2 + c⁻¹ ^ 2)) (eA (k := k) a))
+    (hV : ∀ l, bundleX c (eA a) 0 l (x + y) * sh l (Vop (a ^ 2) x y f) =
+      Vop (a ^ 2) x y f * bundleX c (eA a) 0 l (x + y - 2 * f)) (n : ℕ) :
+    bundleX c (eA a) 0 (x + y - 2 * f) n * Wop (a ^ 2) x y f =
+      sh n (Wop (a ^ 2) x y f) * bundleX c (eA a) 0 (x + y) n := by
+  have hV0 := adj_sh_Vop (k := k) (a ^ 2) 0 x y f
+  rw [sh_zero_left', sh_zero_left'] at hV0
+  exact (adj_transpose (adj_bundleX_coef a hTL 0 n (x + y)) (adj_sh_Vop (a ^ 2) n x y f) hV0
+    (adj_bundleX_coef a hTL 0 n (x + y - 2 * f)) (hV n) (by ring) (by simp)).symm
+end
+
+/-- Soundness of `natVl`: a strand from the left crossing both legs of a vertex crosses its channel. An inadmissible vertex is `0` on both sides. -/
+theorem Rule.sound_natVl (D : S.C → Module.End k (ModelSpace k)) (ℓ x y e : L) (s : Sense) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.natVl ℓ x y e s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natVl ℓ x y e s : Rule L S)) =
+      (((Rule.natVl ℓ x y e s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, R⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨h1, h0, -⟩ := h
+  subst x0 x1
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt, List.take,
+    List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero,
+    sh_zero_left', one_mul, one_smul]
+  congr 1
+  simp only [Gen.op]
+  split_ifs with hA
+  swap
+  · cases s <;> simp [sh_zero]
+  obtain ⟨hfx, hfy, he⟩ := vertex_dims hA
+  have hp := isTL_eA (k := k) a
+  have hn := isTL_eA_inv (k := k) a
+  cases s <;> simp only [Units.val_inv_eq_inv_val, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl,
+    show (fun i => eA (k := k) a i) = eA a from rfl, sh_bundleX_gen]
+  all_goals rw [bundleX_merge_right]
+  · have := bundleX_Vop (k := k) a (c := ν ℓ) hfx hfy; rwa [he] at this
+  · have := bundleX_inv_Vop (k := k) a hfx hfy (ν ℓ); rwa [he] at this
+
+/-- Soundness of `natVr`: a strand from the right crossing both legs of a vertex crosses its channel. An inadmissible vertex is `0` on both sides. -/
+theorem Rule.sound_natVr (D : S.C → Module.End k (ModelSpace k)) (ℓ x y e : L) (s : Sense) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.natVr ℓ x y e s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natVr ℓ x y e s : Rule L S)) =
+      (((Rule.natVr ℓ x y e s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, R⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨h0, h1, -⟩ := h
+  subst x0 x1
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt, List.take,
+    List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero,
+    sh_zero_left', one_mul, one_smul]
+  congr 1
+  simp only [Gen.op]
+  split_ifs with hA
+  swap
+  · cases s <;> simp [sh_zero]
+  obtain ⟨hfx, hfy, he⟩ := vertex_dims hA
+  have hp := isTL_eA (k := k) a
+  have hn := isTL_eA_inv (k := k) a
+  cases s <;> simp only [Units.val_inv_eq_inv_val, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl,
+    show (fun i => eA (k := k) a i) = eA a from rfl, sh_bundleX_gen]
+  · rw [bundleX_merge_left a _ hp]
+    have := bundleX_Vop_crossed (k := k) a (n := ν ℓ) hfx hfy; rwa [he] at this
+  · rw [bundleX_merge_left a _ hn]
+    have := bundleX_inv_Vop_crossed (k := k) a hfx hfy (ν ℓ); rwa [he] at this
+
+/-- Soundness of `natWl`: a strand from the left crossing the channel of a dual vertex crosses both its legs. An inadmissible vertex is `0` on both sides. -/
+theorem Rule.sound_natWl (D : S.C → Module.End k (ModelSpace k)) (ℓ x y e : L) (s : Sense) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.natWl ℓ x y e s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natWl ℓ x y e s : Rule L S)) =
+      (((Rule.natWl ℓ x y e s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, _ | ⟨x2, R⟩⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨⟨h0, h1⟩, h2, -⟩ := h
+  subst x0 x1 x2
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt, List.take,
+    List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero,
+    sh_zero_left', one_mul, one_smul]
+  congr 1
+  simp only [Gen.op]
+  split_ifs with hA
+  swap
+  · cases s <;> simp [sh_zero]
+  obtain ⟨hfx, hfy, he⟩ := vertex_dims hA
+  have hp := isTL_eA (k := k) a
+  have hn := isTL_eA_inv (k := k) a
+  cases s <;> simp only [Units.val_inv_eq_inv_val, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl,
+    show (fun i => eA (k := k) a i) = eA a from rfl, sh_bundleX_gen]
+  all_goals rw [mul_assoc, bundleX_merge_right]
+  · have := Wop_bundleX_gen (k := k) a (a : k) hp (fun n => bundleX_Vop_crossed a hfx hfy) (ν ℓ)
+    rwa [he] at this
+  · have := Wop_bundleX_gen (k := k) a ((a : k)⁻¹) hn (fun n => bundleX_inv_Vop_crossed a hfx hfy n) (ν ℓ)
+    rwa [he] at this
+
+/-- Soundness of `natWr`: a strand from the right crossing the channel of a dual vertex crosses both its legs. An inadmissible vertex is `0` on both sides. -/
+theorem Rule.sound_natWr (D : S.C → Module.End k (ModelSpace k)) (ℓ x y e : L) (s : Sense) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.natWr ℓ x y e s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natWr ℓ x y e s : Rule L S)) =
+      (((Rule.natWr ℓ x y e s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, _ | ⟨x2, R⟩⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨⟨h1, h2⟩, h0, -⟩ := h
+  subst x0 x1 x2
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt, List.take,
+    List.nil_append, List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero,
+    sh_zero_left', one_mul, one_smul]
+  congr 1
+  simp only [Gen.op]
+  split_ifs with hA
+  swap
+  · cases s <;> simp [sh_zero]
+  obtain ⟨hfx, hfy, he⟩ := vertex_dims hA
+  have hp := isTL_eA (k := k) a
+  have hn := isTL_eA_inv (k := k) a
+  cases s <;> simp only [Units.val_inv_eq_inv_val, show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl,
+    show (fun i => eA (k := k) a i) = eA a from rfl, sh_bundleX_gen]
+  · rw [mul_assoc, bundleX_merge_left a _ hp]
+    have := bundleX_Wop_gen (k := k) a (a : k) hp (fun l => bundleX_Vop a hfx hfy) (ν ℓ)
+    rw [he] at this; exact this.symm
+  · rw [mul_assoc, bundleX_merge_left a _ hn]
+    have := bundleX_Wop_gen (k := k) a ((a : k)⁻¹) hn (fun l => bundleX_inv_Vop a hfx hfy l) (ν ℓ)
+    rw [he] at this; exact this.symm
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -981,6 +1198,10 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | rotJw ℓ => exact Rule.sound_rotJw D hD hlev ℓ X Y h
   | legBraidV x y e => exact Rule.sound_legBraidV D x y e hc X Y h
   | legBraidW x y e => exact Rule.sound_legBraidW D x y e hc X Y h
+  | natVl ℓ x y e s => exact Rule.sound_natVl D ℓ x y e s X Y h
+  | natVr ℓ x y e s => exact Rule.sound_natVr D ℓ x y e s X Y h
+  | natWl ℓ x y e s => exact Rule.sound_natWl D ℓ x y e s X Y h
+  | natWr ℓ x y e s => exact Rule.sound_natWr D ℓ x y e s X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
