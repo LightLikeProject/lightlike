@@ -22,14 +22,15 @@ The Dirac algorithm builds a chain of constraint surfaces by adding the consiste
 independence of the gradients a regular stage has at most `dim E` constraint functions, and nested regular stages with
 nonempty zero sets are constant from some stage on [3]; without regularity it need not terminate (`{x ≤ 1/(k+1)}` in `ℝ`).
 The secondary constraints do not depend on the choice of the invertible block, for a first-order bracket and regular stages
-[4] {2}. Constant rank of the consistency matrix gives local admissibility only, and the local charts are glued into a
+[4] {2}; Physlib's Poisson bracket is first order, so for it no bracket hypothesis is needed [19]. Constant rank of the consistency matrix gives local admissibility only, and the local charts are glued into a
 finite atlas, so that the surfaces are constant from stage `dim E + 1` and the consistency system is solvable on the
 final surface [5].
 
 The form `σ` induced on `D^⊥/D` for an isotropic `D` is alternating and nondegenerate [6] {3}; this is the linear case of
 Marsden–Weinstein. If the matrix `{G_a, φ_b}` of gauge-fixing functions with the constraints is invertible, the gauge
 directions `X_{φ_b}` are independent and meet the slice tangent only in `0` [7]; the Hamiltonian fields of first-class
-constraints are tangent to the constraint surface and `Ω`-orthogonal to its tangent directions [8]; and through every point of
+constraints are tangent to the constraint surface and `Ω`-orthogonal to its tangent directions [8], the tangent cone of a regular
+constraint surface being the common kernel of the `dφ_b` [19]; and through every point of
 the surface near `x₀` there is a gauge orbit, by Frobenius for a family involutive only on an invariant set [9] {2}.
 
 Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r [11].
@@ -85,6 +86,9 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
     `Gauge.ChernSimons.exp_chernSimons_basicMap_wrong`, `Gauge.ChernSimons.not_quantised_wrong`
 18. Lightlike/Gauge/ConstraintsSummary.lean - (module documentation only: the constraint facts with the particle on a
     circle, `Gauge.circle_isSecondClass`)
+19. Lightlike/Gauge/DiracPoissonChart.lean - `Gauge.physBr_eq_poissonForm`, `Gauge.zeroSet_stages_eq_physBr`,
+    `Gauge.tangentCone_constraintSet_eq`, `Gauge.hamField_mem_tangentCone_of_firstClass`,
+    `Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone`
 
 ## References
 
