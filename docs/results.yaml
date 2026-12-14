@@ -9863,3 +9863,30 @@
   review: kernel-checked
   note: "[x^k] P(x)ⁿ is the probability that a sum of n independent q-distributed numbers equals k. It is the Fourier coefficient (1/2π) ∫_{−π}^{π} P(e^{it})ⁿ e^{−ikt} dt (coeff_pow_eq_integral, from the Fourier coefficients of absolutely convergent trigonometric series, integral_trig_mul). Aperiodicity: |P(e^{it})| < 1 for 0 < |t| ≤ π (norm_trig_lt_one), which with the Taylor expansion of the characteristic function (Mathlib's taylor_charFun_two) gives the Gaussian bound |P(e^{it}) e^{−iμt}| ≤ e^{−ct²} on [−π, π] (exists_norm_charShift_le); after the substitution t = u/√n, dominated convergence and Mathlib's tendsto_charFun_inv_sqrt_mul_pow give the limit ∫ e^{−s²u²/2} du / 2π. Used for the n^(−3/2) law of simply generated trees (partitionFunction_isEquivalent in Asymptotics.lean). The lattice local limit theorem is standard (Gnedenko); no source location was read for this entry."
   since: unreleased
+- id: LL-0756
+  title: "Rooted planar maps as permutations: a map with n edges is a vertex permutation σ and a fixed-point-free edge involution α of the 2n darts, planar when ⟨σ, α⟩ is transitive and c(σ) − n + c((σα)⁻¹) = 2, rooted up to relabelling; a rooted connected map has no automorphism, so #M_n · (2n)! = 2n · #(labelled planar maps)"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.RootedPlanarMap, Lightlike.RandomGeometry.PlanarMap.PreMap.IsPlanar, Lightlike.RandomGeometry.PlanarMap.PreMap.eq_one_of_relabel_eq, Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_mul, Lightlike.RandomGeometry.PlanarMap.PreMap.isConnected_iff_reach, Lightlike.RandomGeometry.PlanarMap.numCycles_eq_card_cycleMins]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Darts are Fin (2n); vertices, edges and faces are the cycles of σ, α and φ = (σα)⁻¹ (Bouttier, Enumeration of maps, §26.2.3); numCycles counts the SameCycle classes, fixed points included. A relabelling fixing σ, α and the root of a connected map is the identity (eq_one_of_relabel_eq), so relabellings act freely on rooted planar maps and every rooted map is (2n)! labelled rooted maps."
+  since: unreleased
+- id: LL-0757
+  title: "Counting rooted planar maps: #M_1 = 2 and #M_2 = 9; with connectivity dropped there are more rooted maps with 3 edges and Euler characteristic 2 than rooted planar maps with 3 edges; there are 3ⁿ Cat_n labelled trees with n edges; and Tutte's count #M_n · n!(n + 2)! = 2 · 3ⁿ (2n)! follows from the Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex and Tutte's map–quadrangulation bijection, stated as hypotheses"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two, Lightlike.RandomGeometry.PlanarMap.card_rootedEulerTwo_gt, Lightlike.RandomGeometry.PlanarMap.card_labelledTree, Lightlike.RandomGeometry.PlanarMap.tutteCount_of, Lightlike.RandomGeometry.PlanarMap.TutteCount, Lightlike.RandomGeometry.PlanarMap.CvsBijection, Lightlike.RandomGeometry.PlanarMap.CardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.MapsEquivQuadrangulations]
+  status: partial
+  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) and Tutte's map–quadrangulation bijection are not proven: they and the pointing count are the hypotheses CvsBijection, CardPointedQuadrangulation and MapsEquivQuadrangulations of tutteCount_of, so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from them. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "The counts 2 and 9 are kernel computations (decide, no native_decide): with the edge involution fixed to (0 1) resp. (0 1)(2 3), 2 resp. 18 vertex permutations give planar maps, every edge involution is conjugate to it (cycle type), and cycles are counted by their least darts. The overcount: a torus with one vertex and two edges beside a planar map with one edge has Euler characteristic 2 and is not connected. Labelled trees: plane trees with integer labels, root label 0, adjacent labels differing by at most 1 (Le Gall–Miermont §5.4); card_labelledTree counts them by the Catalan recursion."
+  since: unreleased

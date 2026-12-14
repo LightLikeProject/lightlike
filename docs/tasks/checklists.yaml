@@ -2305,7 +2305,7 @@ milestones:
       - id: p1
         kind: piece
         text: "Rooted planar maps with n edges as connected permutation triples (σ, α, φ) on 2n half-edges with α a fixed-point-free involution, σαφ = 1 and genus 0, up to rooted isomorphism"
-        decls: []
+        decls: [Lightlike.RandomGeometry.PlanarMap.RootedPlanarMap, Lightlike.RandomGeometry.PlanarMap.PreMap.IsPlanar]
         hint: "Tau Ceti Combinatorics/PermutationTriple/ (Basic, IsoClass, EulerCharacteristic: genus, ConnectedTriple, MarkedIsoClass; cite)"
       - id: p2
         kind: piece

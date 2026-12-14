@@ -23,6 +23,13 @@ asymptotic to d/√(2πσ²) n^{−3/2} for n ≡ 1 (mod d), and for general wei
 (the exponent γ = 1/2 of branched polymers) [3]. The proof goes through a local limit theorem for the coefficients of
 powers of a probability generating function, from their Fourier integral by dominated convergence [4].
 
+A rooted planar map with n edges is a vertex permutation σ and a fixed-point-free edge involution α of 2n darts,
+connected and of Euler characteristic 2, with a root dart, up to relabelling. A rooted connected map has no
+automorphism, so #M_n · (2n)! = 2n times the number of labelled planar maps; #M_1 = 2 and #M_2 = 9; dropping
+connectivity overcounts at n = 3 (a torus beside a sphere). There are 3ⁿ Cat_n labelled trees with n edges, and the
+Cori–Vauquelin–Schaeffer bijection, the n + 2 choices of a pointed vertex and Tutte's map–quadrangulation bijection
+together give #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) [5] {2}; the three bijective steps are stated, not yet proven.
+
 ## Lean References
 
 1. Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean - `RandomGeometry.forestSum_eq`,
@@ -33,8 +40,13 @@ powers of a probability generating function, from their Fourier integral by domi
    `RandomGeometry.partitionFunction_isEquivalent_critical`
 4. Lightlike/RandomGeometry/GaltonWatson/LocalLimit.lean - `RandomGeometry.localLimit`,
    `RandomGeometry.coeff_pow_eq_integral`, `RandomGeometry.norm_trig_lt_one`
+5. Lightlike/RandomGeometry/PlanarMaps/Statements.lean - `RandomGeometry.PlanarMap.RootedPlanarMap`,
+   `RandomGeometry.PlanarMap.card_rootedPlanarMap_mul`, `RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two`,
+   `RandomGeometry.PlanarMap.card_rootedEulerTwo_gt`, `RandomGeometry.PlanarMap.card_labelledTree`,
+   `RandomGeometry.PlanarMap.tutteCount_of`
 
 ## References
 
 1. S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and condensation*,
    arXiv:1112.0510.
+2. J.-F. Le Gall and G. Miermont, *Scaling limits of random trees and planar maps*, arXiv:1101.4856, §5.4.
