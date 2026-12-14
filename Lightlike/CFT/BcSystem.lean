@@ -18,8 +18,12 @@ to the right) satisfy `[L_m, bₖ] = (m(λ - 1) - k) b_{m+k}`, `[L_m, cₖ] = -(
 `bcL_comm_bcC`) and **the Virasoro relations with central charge `c = -2(6λ² - 6λ + 1)`** on the whole Fock module, for
 all `m, n ∈ ℤ` (`bcL_isVirasoroRel`). At `λ = 2` (the reparametrisation ghosts of the bosonic string) `c = -26`.
 
-The modes are integer for every `λ` (for half-integer `λ` this is the Ramond-sector moding), with one fixed vacuum. The
-central charge does not depend on the sector or on the vacuum; only the constant `λ(1 - λ)/2` of `L₀` does.
+**Sectors.** In the sector shifted by `s` (`bcLSh`) the integer-labelled modes `bₙ`, `cₙ` stand for `b_{n+s}`, `c_{n-s}`
+and `L_m = Σ_n (mλ - n - s) :bₙ c_{m-n}: + (λ(1 - λ) + s(1 + s))/2 · δ_{m,0}`, the modes of the stress tensor
+`T = -λ b ∂c + (1 - λ)(∂b) c` (`bc_stress_mode_coeff`). The central charge is the same in every sector
+(`bcLSh_isVirasoroRel`); only the constant of `L₀` changes. At `s = 0` the modes are integer for every `λ` (`bcL`; for
+half-integer `λ` the Ramond-sector moding); at `s = -λ` they are `b_r`, `r ∈ ℤ - λ`, `c_r`, `r ∈ ℤ + λ`, and the vacuum is
+`SL(2)`-invariant, `L₋₁|0⟩ = L₀|0⟩ = L₁|0⟩ = 0` (`bcLSh_neg_lam_neg_one_vac`, `bcLSh_neg_lam_zero_vac`).
 
 The proof is the one of the free boson (`Lightlike.CFT.FreeBoson`): the defect `[L_m, L_n] - (m - n) L_{m+n}` commutes
 with every mode, hence is a scalar (`bcVirDefect_eq`); the grading by level kills it off the diagonal, and on the vacuum
@@ -443,21 +447,36 @@ section bcVir
 variable {K : Type*} [Field K]
 
 variable (K) in
-/-- The normal-ordered sum `Σ_{|n| ≤ B} (mλ - n) :bₙ c_{m-n}:` over a window. -/
-noncomputable def bcLs (lam : K) (m : ℤ) (B : ℕ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
-  ∑ n ∈ Finset.Icc (-(B : ℤ)) B, ((m : K) * lam - n) • bcNord K n (m - n)
+/-- The normal-ordered sum `Σ_{|n| ≤ B} (mλ - n - s) :bₙ c_{m-n}:` over a window. -/
+noncomputable def bcLs (lam s : K) (m : ℤ) (B : ℕ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
+  ∑ n ∈ Finset.Icc (-(B : ℤ)) B, ((m : K) * lam - n - s) • bcNord K n (m - n)
 
 variable (K) in
-/-- **The Virasoro generators of the bc system of weight `λ`**: `L_m = Σ_n (mλ - n) :bₙ c_{m-n}: + λ(1 - λ)/2 · δ_{m,0}`.
-On a state of level `d` only the terms with `|n| ≤ d + |m|` contribute. The modes are integer for every `λ` (for
-half-integer `λ` this is the Ramond-sector moding) and the vacuum is the one of `bcB`; the central charge does not
-depend on the sector or on the vacuum, only the constant `λ(1 - λ)/2` of `L₀` does. -/
-noncomputable def bcL (lam : K) (m : ℤ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
-  Finsupp.linearCombination K (fun S => bcLs K lam m (bcDeg S + m.natAbs + 1) (single S 1)) +
-    (if m = 0 then lam * (1 - lam) / 2 else 0) • LinearMap.id
+/-- **The Virasoro generators of the bc system of weight `λ` in the sector shifted by `s`**:
+`L_m = Σ_n (mλ - n - s) :bₙ c_{m-n}: + (λ(1 - λ) + s(1 + s))/2 · δ_{m,0}`. Here `bₙ` is the mode `b_{n+s}` and `cₙ` the
+mode `c_{n-s}` of the fields `b(z) = Σ_r b_r z^{-r-λ}`, `c(z) = Σ_r c_r z^{-r-(1-λ)}`, so that `{b_r, c_{r'}} = δ_{r+r',0}`
+and `L_m = Σ_r (mλ - r) :b_r c_{m-r}:` (`bc_stress_mode_coeff`); the vacuum is killed by `b_r`, `r ≥ 1 + s`, and by
+`c_r`, `r ≥ -s`. At `s = 0` the modes are integer (`bcL`); at `s = -λ` they are `b_r`, `r ∈ ℤ - λ`, `c_r`, `r ∈ ℤ + λ`,
+on the `SL(2)`-invariant vacuum (`bcLSh_neg_lam_zero_vac`, `bcLSh_neg_lam_neg_one_vac`). On a state of level `d` only
+the terms with `|n| ≤ d + |m|` contribute. -/
+noncomputable def bcLSh (lam s : K) (m : ℤ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
+  Finsupp.linearCombination K (fun S => bcLs K lam s m (bcDeg S + m.natAbs + 1) (single S 1)) +
+    (if m = 0 then (lam * (1 - lam) + s * (1 + s)) / 2 else 0) • LinearMap.id
 
-lemma bcLs_single_eq {lam : K} {m : ℤ} {S : Finset ℕ} {B B' : ℕ} (hB : bcDeg S + m.natAbs ≤ B) (hB' : B ≤ B') :
-    bcLs K lam m B' (single S 1) = bcLs K lam m B (single S 1) := by
+variable (K) in
+/-- **The Virasoro generators of the bc system of weight `λ`** with integer modes: `L_m = Σ_n (mλ - n) :bₙ c_{m-n}: +
+λ(1 - λ)/2 · δ_{m,0}`, the sector `s = 0` of `bcLSh` (for half-integer `λ` the Ramond-sector moding). The central charge
+does not depend on the sector (`bcLSh_isVirasoroRel`); only the constant of `L₀` does. -/
+noncomputable def bcL (lam : K) (m : ℤ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) := bcLSh K lam 0 m
+
+/-- **The modes of the stress tensor** `T = -λ b ∂c + (1 - λ)(∂b) c` with `b(z) = Σ_r b_r z^{-r-λ}`,
+`c(z) = Σ_r c_r z^{-r-(1-λ)}`: the coefficient of `b_r c_{m-r}` in `L_m = ∮ z^{m+1} T` is
+`-λ (-(m - r) - (1 - λ)) + (1 - λ)(-r - λ) = mλ - r`. -/
+lemma bc_stress_mode_coeff (lam m r : K) :
+    -lam * (-(m - r) - (1 - lam)) + (1 - lam) * (-r - lam) = m * lam - r := by ring
+
+lemma bcLs_single_eq {lam s : K} {m : ℤ} {S : Finset ℕ} {B B' : ℕ} (hB : bcDeg S + m.natAbs ≤ B) (hB' : B ≤ B') :
+    bcLs K lam s m B' (single S 1) = bcLs K lam s m B (single S 1) := by
   unfold bcLs
   simp only [LinearMap.sum_apply, LinearMap.smul_apply]
   symm
@@ -467,19 +486,20 @@ lemma bcLs_single_eq {lam : K} {m : ℤ} {S : Finset ℕ} {B B' : ℕ} (hB : bcD
     simp only [Finset.mem_Icc, not_and_or, not_le] at hk
     rw [bcNord_single_eq_zero (by rcases abs_cases k with ⟨_, _⟩ | ⟨_, _⟩ <;> omega), smul_zero]
 
-lemma bcL_single (lam : K) (m : ℤ) (S : Finset ℕ) :
-    bcL K lam m (single S 1) = bcLs K lam m (bcDeg S + m.natAbs + 1) (single S 1) +
-      (if m = 0 then lam * (1 - lam) / 2 else 0) • single S 1 := by
-  rw [bcL, LinearMap.add_apply, Finsupp.linearCombination_single, one_smul, LinearMap.smul_apply, LinearMap.id_apply]
+lemma bcLSh_single (lam s : K) (m : ℤ) (S : Finset ℕ) :
+    bcLSh K lam s m (single S 1) = bcLs K lam s m (bcDeg S + m.natAbs + 1) (single S 1) +
+      (if m = 0 then (lam * (1 - lam) + s * (1 + s)) / 2 else 0) • single S 1 := by
+  rw [bcLSh, LinearMap.add_apply, Finsupp.linearCombination_single, one_smul, LinearMap.smul_apply, LinearMap.id_apply]
 
-lemma bcL_eq_bcLs {lam : K} {m : ℤ} {B : ℕ} {X : Finset ℕ →₀ K} (hX : ∀ t ∈ X.support, bcDeg t + m.natAbs ≤ B) :
-    bcL K lam m X = bcLs K lam m B X + (if m = 0 then lam * (1 - lam) / 2 else 0) • X := by
+lemma bcLSh_eq_bcLs {lam s : K} {m : ℤ} {B : ℕ} {X : Finset ℕ →₀ K}
+    (hX : ∀ t ∈ X.support, bcDeg t + m.natAbs ≤ B) :
+    bcLSh K lam s m X = bcLs K lam s m B X + (if m = 0 then (lam * (1 - lam) + s * (1 + s)) / 2 else 0) • X := by
   classical
   conv_lhs => rw [← Finsupp.sum_single X]
   conv_rhs => rw [← Finsupp.sum_single X]
   simp only [Finsupp.sum, map_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun t ht => ?_
-  rw [← smul_single_one t (X t), map_smul, map_smul, bcL_single, smul_add, smul_comm]
+  rw [← smul_single_one t (X t), map_smul, map_smul, bcLSh_single, smul_add, smul_comm]
   congr 1
   rcases le_total (bcDeg t + m.natAbs + 1) B with h | h
   · rw [bcLs_single_eq (B := bcDeg t + m.natAbs + 1) (B' := B) (by omega) h]
@@ -493,8 +513,8 @@ lemma support_bcC (k : ℤ) (S : Finset ℕ) : ∀ t ∈ (bcC K k (single S 1)).
   fun t ht => by
     have := deg_le_of_mem_bcDegSub (bcC_mem_bcDegSub k rfl (single_mem_bcDegSub (K := K) rfl)) ht; omega
 
-lemma bcLs_comm_bcB (lam : K) (m k : ℤ) {B : ℕ} (h : (m + k).natAbs ≤ B) (x : Finset ℕ →₀ K) :
-    bcLs K lam m B (bcB K k x) - bcB K k (bcLs K lam m B x) = ((m : K) * (lam - 1) - k) • bcB K (m + k) x := by
+lemma bcLs_comm_bcB (lam s : K) (m k : ℤ) {B : ℕ} (h : (m + k).natAbs ≤ B) (x : Finset ℕ →₀ K) :
+    bcLs K lam s m B (bcB K k x) - bcB K k (bcLs K lam s m B x) = ((m : K) * (lam - 1) - k - s) • bcB K (m + k) x := by
   unfold bcLs
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul]
   rw [← Finset.sum_sub_distrib]
@@ -503,8 +523,8 @@ lemma bcLs_comm_bcB (lam : K) (m k : ℤ) {B : ℕ} (h : (m + k).natAbs ≤ B) (
   · intro n _ hn; rw [ite_eq_right (by intro e; apply hn; omega), mul_zero, zero_smul]
   · intro hn; exfalso; apply hn; simp only [Finset.mem_Icc]; omega
 
-lemma bcLs_comm_bcC (lam : K) (m k : ℤ) {B : ℕ} (h : k.natAbs ≤ B) (x : Finset ℕ →₀ K) :
-    bcLs K lam m B (bcC K k x) - bcC K k (bcLs K lam m B x) = (-((m : K) * lam + k)) • bcC K (m + k) x := by
+lemma bcLs_comm_bcC (lam s : K) (m k : ℤ) {B : ℕ} (h : k.natAbs ≤ B) (x : Finset ℕ →₀ K) :
+    bcLs K lam s m B (bcC K k x) - bcC K k (bcLs K lam s m B x) = (-((m : K) * lam + k - s)) • bcC K (m + k) x := by
   unfold bcLs
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul]
   rw [← Finset.sum_sub_distrib]
@@ -514,64 +534,74 @@ lemma bcLs_comm_bcC (lam : K) (m k : ℤ) {B : ℕ} (h : k.natAbs ≤ B) (x : Fi
   · intro n _ hn; rw [ite_eq_right (by intro e; apply hn; omega), mul_zero, zero_smul, neg_zero]
   · intro hn; exfalso; apply hn; simp only [Finset.mem_Icc]; omega
 
-/-- **`[L_m, bₖ] = (m(λ - 1) - k) b_{m+k}`.** -/
-theorem bcL_comm_bcB (lam : K) (m k : ℤ) :
-    bcL K lam m ∘ₗ bcB K k - bcB K k ∘ₗ bcL K lam m = ((m : K) * (lam - 1) - k) • bcB K (m + k) := by
+/-- **`[L_m, bₖ] = (m(λ - 1) - k - s) b_{m+k}`** in the sector shifted by `s`. -/
+theorem bcLSh_comm_bcB (lam s : K) (m k : ℤ) :
+    bcLSh K lam s m ∘ₗ bcB K k - bcB K k ∘ₗ bcLSh K lam s m = ((m : K) * (lam - 1) - k - s) • bcB K (m + k) := by
   apply Finsupp.lhom_ext; intro S b
   rw [← smul_single_one]
   simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, map_smul]
   congr 1
   set B := bcDeg S + k.natAbs + m.natAbs + (m + k).natAbs + 1
-  rw [bcL_eq_bcLs (B := B) (fun t ht => by have := support_bcB (K := K) k S t ht; omega),
-    bcL_eq_bcLs (B := B) (X := single S 1) (fun t ht => by
+  rw [bcLSh_eq_bcLs (B := B) (fun t ht => by have := support_bcB (K := K) k S t ht; omega),
+    bcLSh_eq_bcLs (B := B) (X := single S 1) (fun t ht => by
       have := Finsupp.support_single_subset ht; rw [Finset.mem_singleton] at this; subst this; omega),
-    map_add, map_smul, ← bcLs_comm_bcB lam m k (B := B) (by omega)]
+    map_add, map_smul, ← bcLs_comm_bcB lam s m k (B := B) (by omega)]
   abel
+
+/-- **`[L_m, cₖ] = -(mλ + k - s) c_{m+k}`** in the sector shifted by `s`. -/
+theorem bcLSh_comm_bcC (lam s : K) (m k : ℤ) :
+    bcLSh K lam s m ∘ₗ bcC K k - bcC K k ∘ₗ bcLSh K lam s m = (-((m : K) * lam + k - s)) • bcC K (m + k) := by
+  apply Finsupp.lhom_ext; intro S b
+  rw [← smul_single_one]
+  simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, map_smul]
+  congr 1
+  set B := bcDeg S + k.natAbs + m.natAbs + (m + k).natAbs + 1
+  rw [bcLSh_eq_bcLs (B := B) (fun t ht => by have := support_bcC (K := K) k S t ht; omega),
+    bcLSh_eq_bcLs (B := B) (X := single S 1) (fun t ht => by
+      have := Finsupp.support_single_subset ht; rw [Finset.mem_singleton] at this; subst this; omega),
+    map_add, map_smul, ← bcLs_comm_bcC lam s m k (B := B) (by omega)]
+  abel
+
+/-- **`[L_m, bₖ] = (m(λ - 1) - k) b_{m+k}`.** -/
+theorem bcL_comm_bcB (lam : K) (m k : ℤ) :
+    bcL K lam m ∘ₗ bcB K k - bcB K k ∘ₗ bcL K lam m = ((m : K) * (lam - 1) - k) • bcB K (m + k) := by
+  simpa only [bcL, sub_zero] using bcLSh_comm_bcB (K := K) lam 0 m k
 
 /-- **`[L_m, cₖ] = -(mλ + k) c_{m+k}`.** -/
 theorem bcL_comm_bcC (lam : K) (m k : ℤ) :
     bcL K lam m ∘ₗ bcC K k - bcC K k ∘ₗ bcL K lam m = (-((m : K) * lam + k)) • bcC K (m + k) := by
-  apply Finsupp.lhom_ext; intro S b
-  rw [← smul_single_one]
-  simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, map_smul]
-  congr 1
-  set B := bcDeg S + k.natAbs + m.natAbs + (m + k).natAbs + 1
-  rw [bcL_eq_bcLs (B := B) (fun t ht => by have := support_bcC (K := K) k S t ht; omega),
-    bcL_eq_bcLs (B := B) (X := single S 1) (fun t ht => by
-      have := Finsupp.support_single_subset ht; rw [Finset.mem_singleton] at this; subst this; omega),
-    map_add, map_smul, ← bcLs_comm_bcC lam m k (B := B) (by omega)]
-  abel
+  simpa only [bcL, sub_zero] using bcLSh_comm_bcC (K := K) lam 0 m k
 
-lemma bcL_bcB_apply (lam : K) (m k : ℤ) (x : Finset ℕ →₀ K) :
-    bcL K lam m (bcB K k x) = bcB K k (bcL K lam m x) + ((m : K) * (lam - 1) - k) • bcB K (m + k) x := by
-  have := congrArg (fun f => f x) (bcL_comm_bcB lam m k)
+lemma bcLSh_bcB_apply (lam s : K) (m k : ℤ) (x : Finset ℕ →₀ K) :
+    bcLSh K lam s m (bcB K k x) = bcB K k (bcLSh K lam s m x) + ((m : K) * (lam - 1) - k - s) • bcB K (m + k) x := by
+  have := congrArg (fun f => f x) (bcLSh_comm_bcB lam s m k)
   simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply] at this
   rw [← this]; abel
 
-lemma bcL_bcC_apply (lam : K) (m k : ℤ) (x : Finset ℕ →₀ K) :
-    bcL K lam m (bcC K k x) = bcC K k (bcL K lam m x) + (-((m : K) * lam + k)) • bcC K (m + k) x := by
-  have := congrArg (fun f => f x) (bcL_comm_bcC lam m k)
+lemma bcLSh_bcC_apply (lam s : K) (m k : ℤ) (x : Finset ℕ →₀ K) :
+    bcLSh K lam s m (bcC K k x) = bcC K k (bcLSh K lam s m x) + (-((m : K) * lam + k - s)) • bcC K (m + k) x := by
+  have := congrArg (fun f => f x) (bcLSh_comm_bcC lam s m k)
   simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply] at this
   rw [← this]; abel
 
 /-! ### The defect is a scalar -/
 
 variable (K) in
-/-- The defect `[L_m, L_n] - (m - n) L_{m+n}` of the bc generators. -/
-noncomputable def bcVirDefect (lam : K) (m n : ℤ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
-  bcL K lam m ∘ₗ bcL K lam n - bcL K lam n ∘ₗ bcL K lam m - ((m - n : ℤ) : K) • bcL K lam (m + n)
+/-- The defect `[L_m, L_n] - (m - n) L_{m+n}` of the bc generators in the sector shifted by `s`. -/
+noncomputable def bcVirDefect (lam s : K) (m n : ℤ) : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K) :=
+  bcLSh K lam s m ∘ₗ bcLSh K lam s n - bcLSh K lam s n ∘ₗ bcLSh K lam s m - ((m - n : ℤ) : K) • bcLSh K lam s (m + n)
 
-lemma bcVirDefect_bcB (lam : K) (m n k : ℤ) (x : Finset ℕ →₀ K) :
-    bcVirDefect K lam m n (bcB K k x) = bcB K k (bcVirDefect K lam m n x) := by
-  simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, bcL_bcB_apply,
+lemma bcVirDefect_bcB (lam s : K) (m n k : ℤ) (x : Finset ℕ →₀ K) :
+    bcVirDefect K lam s m n (bcB K k x) = bcB K k (bcVirDefect K lam s m n x) := by
+  simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, bcLSh_bcB_apply,
     map_add, map_smul, map_sub]
   rw [show n + (m + k) = m + n + k by ring, show m + (n + k) = m + n + k by ring]
   push_cast
   module
 
-lemma bcVirDefect_bcC (lam : K) (m n k : ℤ) (x : Finset ℕ →₀ K) :
-    bcVirDefect K lam m n (bcC K k x) = bcC K k (bcVirDefect K lam m n x) := by
-  simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, bcL_bcC_apply,
+lemma bcVirDefect_bcC (lam s : K) (m n k : ℤ) (x : Finset ℕ →₀ K) :
+    bcVirDefect K lam s m n (bcC K k x) = bcC K k (bcVirDefect K lam s m n x) := by
+  simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, bcLSh_bcC_apply,
     map_add, map_smul, map_sub]
   rw [show n + (m + k) = m + n + k by ring, show m + (n + k) = m + n + k by ring]
   push_cast
@@ -588,23 +618,23 @@ lemma carAnn_eq_mode (x : ℕ) : (∃ k, carAnn K x = bcB K k) ∨ ∃ k, carAnn
   · exact Or.inl ⟨(i : ℤ) + 1, by unfold bcB cLab; rw [ite_eq_right (by omega)]; congr 1⟩
 
 /-- **The defect is a scalar**, its vacuum coefficient on the vacuum. -/
-lemma bcVirDefect_eq (lam : K) (m n : ℤ) :
-    bcVirDefect K lam m n = (bcVirDefect K lam m n (carVac (K := K)) ∅) • LinearMap.id := by
+lemma bcVirDefect_eq (lam s : K) (m n : ℤ) :
+    bcVirDefect K lam s m n = (bcVirDefect K lam s m n (carVac (K := K)) ∅) • LinearMap.id := by
   have hcomm : ∀ (A : (Finset ℕ →₀ K) →ₗ[K] (Finset ℕ →₀ K)),
-      ((∃ k, A = bcB K k) ∨ ∃ k, A = bcC K k) → ∀ X, bcVirDefect K lam m n (A X) = A (bcVirDefect K lam m n X) := by
+      ((∃ k, A = bcB K k) ∨ ∃ k, A = bcC K k) → ∀ X, bcVirDefect K lam s m n (A X) = A (bcVirDefect K lam s m n X) := by
     rintro A (⟨k, rfl⟩ | ⟨k, rfl⟩) X
-    · exact bcVirDefect_bcB lam m n k X
-    · exact bcVirDefect_bcC lam m n k X
+    · exact bcVirDefect_bcB lam s m n k X
+    · exact bcVirDefect_bcC lam s m n k X
   refine car_eq_smul_of_comm (fun x X => hcomm _ (carCre_eq_mode x) X) ?_
   refine car_eq_smul_vac_of_ann fun x => ?_
   rw [← hcomm _ (carAnn_eq_mode x), carAnn_vac, map_zero]
 
 /-! ### Grading and the vacuum -/
 
-lemma bcL_mem_bcDegSub (lam : K) (m : ℤ) {d e : ℤ} (he : e = d - m) {X : Finset ℕ →₀ K}
-    (hX : X ∈ bcDegSub K d) : bcL K lam m X ∈ bcDegSub K e := by
+lemma bcLSh_mem_bcDegSub (lam s : K) (m : ℤ) {d e : ℤ} (he : e = d - m) {X : Finset ℕ →₀ K}
+    (hX : X ∈ bcDegSub K d) : bcLSh K lam s m X ∈ bcDegSub K e := by
   refine map_mem_bcDegSub (fun S hS => ?_) hX
-  rw [bcL_single, bcLs, LinearMap.sum_apply]
+  rw [bcLSh_single, bcLs, LinearMap.sum_apply]
   refine Submodule.add_mem _ (Submodule.sum_mem _ fun n _ => ?_) ?_
   · rw [LinearMap.smul_apply]
     exact Submodule.smul_mem _ _ (bcNord_mem_bcDegSub n (m - n) (by omega) (single_mem_bcDegSub hS))
@@ -617,15 +647,15 @@ lemma bcDeg_empty : bcDeg ∅ = 0 := by simp [bcDeg]
 lemma carVac_mem_bcDegSub : carVac (K := K) ∈ bcDegSub K 0 := single_mem_bcDegSub (by rw [bcDeg_empty]; rfl)
 
 /-- **Off the diagonal the scalar vanishes.** -/
-lemma bcVirDefect_vac_of_ne (lam : K) {m n : ℤ} (hmn : m + n ≠ 0) :
-    bcVirDefect K lam m n (carVac (K := K)) ∅ = 0 := by
+lemma bcVirDefect_vac_of_ne (lam s : K) {m n : ℤ} (hmn : m + n ≠ 0) :
+    bcVirDefect K lam s m n (carVac (K := K)) ∅ = 0 := by
   have hv := carVac_mem_bcDegSub (K := K)
-  have hD : bcVirDefect K lam m n (carVac (K := K)) ∈ bcDegSub K (-(m + n)) := by
+  have hD : bcVirDefect K lam s m n (carVac (K := K)) ∈ bcDegSub K (-(m + n)) := by
     simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply]
     refine Submodule.sub_mem _ (Submodule.sub_mem _ ?_ ?_) (Submodule.smul_mem _ _ ?_)
-    · exact bcL_mem_bcDegSub lam m (by ring) (bcL_mem_bcDegSub lam n rfl hv)
-    · exact bcL_mem_bcDegSub lam n (by ring) (bcL_mem_bcDegSub lam m rfl hv)
-    · exact bcL_mem_bcDegSub lam (m + n) (by ring) hv
+    · exact bcLSh_mem_bcDegSub lam s m (by ring) (bcLSh_mem_bcDegSub lam s n rfl hv)
+    · exact bcLSh_mem_bcDegSub lam s n (by ring) (bcLSh_mem_bcDegSub lam s m rfl hv)
+    · exact bcLSh_mem_bcDegSub lam s (m + n) (by ring) hv
   by_contra h
   have := deg_le_of_mem_bcDegSub hD (Finsupp.mem_support_iff.mpr h)
   rw [bcDeg_empty] at this
@@ -638,8 +668,8 @@ lemma bcC_vac {n : ℤ} (hn : 0 ≤ n) : bcC K n (carVac (K := K)) = 0 := by
   unfold bcC; rw [ite_eq_right (by omega)]; exact carAnn_vac _
 
 /-- `L_m |0⟩ = 0` for `m ≥ 1`. -/
-lemma bcL_vac_pos (lam : K) {m : ℤ} (hm : 1 ≤ m) : bcL K lam m (carVac (K := K)) = 0 := by
-  rw [carVac, bcL_single, ite_eq_right (by omega), zero_smul, add_zero, bcLs, LinearMap.sum_apply,
+lemma bcLSh_vac_pos (lam s : K) {m : ℤ} (hm : 1 ≤ m) : bcLSh K lam s m (carVac (K := K)) = 0 := by
+  rw [carVac, bcLSh_single, ite_eq_right (by omega), zero_smul, add_zero, bcLs, LinearMap.sum_apply,
     Finset.sum_eq_zero]
   intro n _
   rw [LinearMap.smul_apply, ← carVac]
@@ -648,9 +678,10 @@ lemma bcL_vac_pos (lam : K) {m : ℤ} (hm : 1 ≤ m) : bcL K lam m (carVac (K :=
   · rw [LinearMap.neg_apply, LinearMap.comp_apply, bcB_vac h.1, map_zero, neg_zero, smul_zero]
   · rw [LinearMap.comp_apply, bcC_vac (by omega), map_zero, smul_zero]
 
-/-- `L₀ |0⟩ = λ(1 - λ)/2 |0⟩`. -/
-lemma bcL_zero_vac (lam : K) : bcL K lam 0 (carVac (K := K)) = (lam * (1 - lam) / 2) • carVac (K := K) := by
-  rw [carVac, bcL_single, ite_eq_left rfl, bcLs, LinearMap.sum_apply, Finset.sum_eq_zero, zero_add]
+/-- `L₀ |0⟩ = (λ(1 - λ) + s(1 + s))/2 |0⟩`. -/
+lemma bcLSh_zero_vac (lam s : K) :
+    bcLSh K lam s 0 (carVac (K := K)) = ((lam * (1 - lam) + s * (1 + s)) / 2) • carVac (K := K) := by
+  rw [carVac, bcLSh_single, ite_eq_left rfl, bcLs, LinearMap.sum_apply, Finset.sum_eq_zero, zero_add]
   intro n _
   rw [LinearMap.smul_apply, ← carVac]
   unfold bcNord
@@ -671,15 +702,15 @@ lemma bcB_bcC_vac_coeff (k : ℤ) :
   · rw [ite_eq_right hk, bcC_vac (by omega), map_zero, Finsupp.coe_zero, Pi.zero_apply]
 
 /-- The vacuum coefficient of `L_m :bₙ c_{-m-n}: |0⟩`, `m ≥ 1`, term by term. -/
-lemma bcL_nord_vac_coeff (lam : K) {m : ℤ} (hm : 1 ≤ m) (n : ℤ) :
-    bcL K lam m (bcNord K n (-m - n) (carVac (K := K))) ∅ =
-      ((m : K) * (lam - 1) - n) * (if n ≤ 0 ∧ 1 ≤ m + n then 1 else 0) := by
+lemma bcLSh_nord_vac_coeff (lam s : K) {m : ℤ} (hm : 1 ≤ m) (n : ℤ) :
+    bcLSh K lam s m (bcNord K n (-m - n) (carVac (K := K))) ∅ =
+      ((m : K) * (lam - 1) - n - s) * (if n ≤ 0 ∧ 1 ≤ m + n then 1 else 0) := by
   unfold bcNord
   by_cases h : 1 ≤ n ∧ -m - n ≤ -1
   · rw [ite_eq_left h, LinearMap.neg_apply, LinearMap.comp_apply, bcB_vac h.1, map_zero, neg_zero, map_zero,
       ite_eq_right (by omega), mul_zero]
     rfl
-  · rw [ite_eq_right h, LinearMap.comp_apply, bcL_bcB_apply, bcL_bcC_apply, bcL_vac_pos lam hm, map_zero, zero_add,
+  · rw [ite_eq_right h, LinearMap.comp_apply, bcLSh_bcB_apply, bcLSh_bcC_apply, bcLSh_vac_pos lam s hm, map_zero, zero_add,
       map_smul, show m + (-m - n) = -n by ring, show -m - n = -(m + n) by ring]
     simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, bcB_bcC_vac_coeff]
     rw [ite_eq_right (by omega)]
@@ -703,46 +734,49 @@ lemma sum_Ioc_neg (m : ℕ) :
     push_cast
     refine ⟨by ring, by field_simp; ring, by field_simp; ring⟩
 
-/-- **The diagonal scalar**: `[L_m, L₋ₘ] - 2m L₀ = -2(6λ² - 6λ + 1)(m³ - m)/12` on the vacuum, `m > 0`. -/
-lemma bcVirDefect_vac_diag (lam : K) (m : ℕ+) :
-    bcVirDefect K lam m (-(m : ℤ)) (carVac (K := K)) ∅ =
+/-- **The diagonal scalar**: `[L_m, L₋ₘ] - 2m L₀ = -2(6λ² - 6λ + 1)(m³ - m)/12` on the vacuum, `m > 0`, in every
+sector. -/
+lemma bcVirDefect_vac_diag (lam s : K) (m : ℕ+) :
+    bcVirDefect K lam s m (-(m : ℤ)) (carVac (K := K)) ∅ =
       -2 * (6 * lam ^ 2 - 6 * lam + 1) * (((m : K) ^ 3 - m) / 12) := by
   have hm : (1 : ℤ) ≤ m := by have := m.pos; omega
-  simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, bcL_vac_pos lam hm,
-    map_zero, show (m : ℤ) + -(m : ℤ) = 0 by ring, bcL_zero_vac]
-  rw [carVac, bcL_single, ite_eq_right (by omega), zero_smul, add_zero, bcLs, LinearMap.sum_apply, map_sum, ← carVac]
+  simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply, bcLSh_vac_pos lam s hm,
+    map_zero, show (m : ℤ) + -(m : ℤ) = 0 by ring, bcLSh_zero_vac]
+  rw [carVac, bcLSh_single, ite_eq_right (by omega), zero_smul, add_zero, bcLs, LinearMap.sum_apply, map_sum,
+    ← carVac]
   simp only [Finsupp.sub_apply, Finsupp.smul_apply, Finsupp.finsetSum_apply, LinearMap.smul_apply, map_smul,
-    smul_eq_mul, bcL_nord_vac_coeff lam hm, sub_zero]
+    smul_eq_mul, bcLSh_nord_vac_coeff lam s hm, sub_zero]
+  set A : K := -((m : K) ^ 2 * (lam * (lam - 1))) + (m : K) * s + s ^ 2 with hA
   have e : ∀ n ∈ Finset.Icc (-((bcDeg ∅ + (-(m : ℤ)).natAbs + 1 : ℕ) : ℤ)) ((bcDeg ∅ + (-(m : ℤ)).natAbs + 1 : ℕ) : ℤ),
-      (((-(m : ℤ) : ℤ) : K) * lam - n) * ((((m : ℤ) : K) * (lam - 1) - n) * (if n ≤ 0 ∧ 1 ≤ (m : ℤ) + n then 1 else 0)) =
-        if n ∈ Finset.Ioc (-(m : ℤ)) 0 then
-          -((m : K) ^ 2 * (lam * (lam - 1))) + (m : K) * n + (n : K) ^ 2 else 0 := by
+      (((-(m : ℤ) : ℤ) : K) * lam - n - s) *
+          ((((m : ℤ) : K) * (lam - 1) - n - s) * (if n ≤ 0 ∧ 1 ≤ (m : ℤ) + n then 1 else 0)) =
+        if n ∈ Finset.Ioc (-(m : ℤ)) 0 then A + ((m : K) + 2 * s) * n + (n : K) ^ 2 else 0 := by
     intro n _
     by_cases h : n ≤ 0 ∧ 1 ≤ (m : ℤ) + n
-    · rw [ite_eq_left h, ite_eq_left (by simp; omega)]; push_cast; ring
+    · rw [ite_eq_left h, ite_eq_left (by simp; omega), hA]; push_cast; ring
     · rw [ite_eq_right h, ite_eq_right (by simp; omega), mul_zero, mul_zero]
   rw [Finset.sum_congr rfl e, Finset.sum_ite_mem,
     Finset.inter_eq_right.mpr (fun n hn => by simp [bcDeg_empty] at hn ⊢; omega), Finset.sum_add_distrib,
     Finset.sum_add_distrib, ← Finset.mul_sum]
   obtain ⟨s0, s1, s2⟩ := sum_Ioc_neg (K := K) m
-  rw [show ∑ n ∈ Finset.Ioc (-(m : ℤ)) 0, -((m : K) ^ 2 * (lam * (lam - 1))) =
-      (∑ _n ∈ Finset.Ioc (-(m : ℤ)) 0, (1 : K)) * -((m : K) ^ 2 * (lam * (lam - 1))) by rw [Finset.sum_mul]; simp only [one_mul],
-    s0, s1, s2]
+  rw [show ∑ _n ∈ Finset.Ioc (-(m : ℤ)) 0, A = (∑ _n ∈ Finset.Ioc (-(m : ℤ)) 0, (1 : K)) * A by
+      rw [Finset.sum_mul]; simp only [one_mul],
+    s0, s1, s2, hA]
   simp only [carVac, Finsupp.single_eq_same]
   push_cast
   ring
 
-/-- **The bc system of weight `λ` has central charge `c = -2(6λ² - 6λ + 1)`**: on its whole Fock module, for all
-`m, n ∈ ℤ`, `[L_m, L_n] = (m - n) L_{m+n} + c (m³ - m)/12 · δ_{m+n,0}`. -/
-theorem bcL_isVirasoroRel (lam : K) : IsVirasoroRel (bcL K lam) (-2 * (6 * lam ^ 2 - 6 * lam + 1)) := by
+/-- **The bc system of weight `λ` has central charge `c = -2(6λ² - 6λ + 1)` in every sector**: on its whole Fock
+module, for every shift `s` and all `m, n ∈ ℤ`, `[L_m, L_n] = (m - n) L_{m+n} + c (m³ - m)/12 · δ_{m+n,0}`. -/
+theorem bcLSh_isVirasoroRel (lam s : K) : IsVirasoroRel (bcLSh K lam s) (-2 * (6 * lam ^ 2 - 6 * lam + 1)) := by
   intro m n
-  have h := bcVirDefect_eq (K := K) lam m n
-  have hc : bcVirDefect K lam m n (carVac (K := K)) ∅ =
+  have h := bcVirDefect_eq (K := K) lam s m n
+  have hc : bcVirDefect K lam s m n (carVac (K := K)) ∅ =
       if m + n = 0 then -2 * (6 * lam ^ 2 - 6 * lam + 1) * (((m : K) ^ 3 - m) / 12) else 0 := by
     split_ifs with hmn
     · obtain rfl : n = -m := by omega
       rcases int_trichotomy_pnat m with ⟨a, rfl⟩ | rfl | ⟨a, rfl⟩
-      · have e := bcVirDefect_vac_diag (K := K) lam a
+      · have e := bcVirDefect_vac_diag (K := K) lam s a
         simp only [bcVirDefect, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.smul_apply,
           Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul, neg_neg, show -(a : ℤ) + a = 0 by ring,
           show (a : ℤ) + -(a : ℤ) = 0 by ring] at e ⊢
@@ -750,11 +784,41 @@ theorem bcL_isVirasoroRel (lam : K) : IsVirasoroRel (bcL K lam) (-2 * (6 * lam ^
         linear_combination -e
       · simp [bcVirDefect]
       · rw [bcVirDefect_vac_diag]; push_cast; ring
-    · exact bcVirDefect_vac_of_ne lam hmn
+    · exact bcVirDefect_vac_of_ne lam s hmn
   rw [hc, bcVirDefect] at h
   rw [← h]; abel
 
+/-- **The bc system of weight `λ` has central charge `c = -2(6λ² - 6λ + 1)`** with integer modes: on its whole Fock
+module, for all `m, n ∈ ℤ`, `[L_m, L_n] = (m - n) L_{m+n} + c (m³ - m)/12 · δ_{m+n,0}`. -/
+theorem bcL_isVirasoroRel (lam : K) : IsVirasoroRel (bcL K lam) (-2 * (6 * lam ^ 2 - 6 * lam + 1)) :=
+  bcLSh_isVirasoroRel lam 0
+
+/-- `L₀ |0⟩ = λ(1 - λ)/2 |0⟩` with integer modes. -/
+lemma bcL_zero_vac (lam : K) : bcL K lam 0 (carVac (K := K)) = (lam * (1 - lam) / 2) • carVac (K := K) := by
+  rw [bcL, bcLSh_zero_vac]; congr 1; ring
+
+/-- **The sector of the sources, `s = -λ`** (modes `b_r`, `r ∈ ℤ - λ`, and `c_r`, `r ∈ ℤ + λ`): `L₀ |0⟩ = 0`. -/
+lemma bcLSh_neg_lam_zero_vac (lam : K) : bcLSh K lam (-lam) 0 (carVac (K := K)) = 0 := by
+  rw [bcLSh_zero_vac, show (lam * (1 - lam) + -lam * (1 + -lam)) / 2 = 0 by ring, zero_smul]
+
+omit [CharZero K] in
+/-- **The sector of the sources, `s = -λ`**: `L₋₁ |0⟩ = 0`, so with `L₀ |0⟩ = L₁ |0⟩ = 0` the vacuum is
+`SL(2)`-invariant. -/
+lemma bcLSh_neg_lam_neg_one_vac (lam : K) : bcLSh K lam (-lam) (-1) (carVac (K := K)) = 0 := by
+  rw [carVac, bcLSh_single, ite_eq_right (by omega), zero_smul, add_zero, bcLs, LinearMap.sum_apply,
+    Finset.sum_eq_zero]
+  intro n _
+  rw [LinearMap.smul_apply, ← carVac]
+  by_cases hn : n = 0
+  · subst hn
+    rw [show ((((-1 : ℤ) : ℤ) : K) * lam - ((0 : ℤ) : K) - -lam) = 0 by push_cast; ring, zero_smul]
+  · unfold bcNord
+    split_ifs with h
+    · rw [LinearMap.neg_apply, LinearMap.comp_apply, bcB_vac h.1, map_zero, neg_zero, smul_zero]
+    · rw [LinearMap.comp_apply, bcC_vac (by omega), map_zero, smul_zero]
+
 end bcVir
+
 
 /-- **The bc system at `λ = 2` has `c = -26`.** -/
 theorem bcL_two_isVirasoroRel {K : Type*} [Field K] [CharZero K] : IsVirasoroRel (bcL K 2) (-26) := by
