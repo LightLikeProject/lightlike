@@ -90,6 +90,13 @@ yet: its first definitions follow its sources and record their choices here.
   finite-dimensional quantum mechanics is in `Lightlike/QM/`.
 - **PL topology, dynamical triangulations.** Simplicial complexes are finite sets of finite vertex
   sets closed under subsets (`Lightlike/PL/`); a face with `n + 1` vertices is `n`-dimensional.
+- **Colored graphs and their duals (group field theory).** The dual `Δ_G` of a colored graph is a graded poset of
+  pairs `(S, B)`, a set of colors and a bubble of the other colors (`Lightlike/GFT/Dual.lean`), not a simplicial
+  complex on a vertex set: Gurau's `Δ_G` is a multiset, and two simplices may have the same vertices (two vertices
+  joined by three lines). Faces are `S' ⊆ S`, `B ⊆ B'`, and every lower interval is a Boolean lattice (a simplicial
+  poset). A normal pseudo-manifold of top rank `n` is pure, non-branching and strongly connected, with the link of
+  every simplex of rank at most `n - 2` a pseudo-manifold; the links of rank `n - 1` simplices are two points
+  (`Lightlike/GFT/PseudoComplex.lean`).
 - **Regge calculus.** Edge lengths `ℓ` are the variables; the deficit angle at an interior edge is
   `2π` minus the sum of the dihedral angles around it (`Lightlike/Regge/Complex.lean`).
 - **Spin foams.** Spins are doubled; Spin(4) = SU(2) × SU(2), with irreducible representations
