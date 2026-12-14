@@ -2256,7 +2256,7 @@
   title: Every complex inner product space has a Fock representation of the Weyl relations
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FockExists.lean
-  decls: [Lightlike.OperatorAlgebras.fockRepOf]
+  decls: [Lightlike.OperatorAlgebras.fockRepOf, Lightlike.OperatorAlgebras.fockRepOf_regular, Lightlike.OperatorAlgebras.fockRepOf_strongContinuous]
   status: proven
   tier: established
   source:
@@ -2264,7 +2264,7 @@
       - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
       - {ref: derezinski-2006, location: "Theorem 21, p. 25", check: "Fock"}
   review: kernel-checked
-  note: "For a complex inner product space h, fockRepOf h is a Fock representation: Weyl unitaries W(f) satisfying the Weyl relations, with a unit vector Omega that is cyclic for them and has <Omega, W(f) Omega> = exp(-|f|^2 / 4). The Hilbert space is the reproducing kernel Hilbert space of the Fock kernel (Mathlib's RKHS.OfKernel). The representation difference is approved by the maintainers (18 November 2026): a Fock representation is characterised by its cyclic vacuum and vacuum expectation, not built on the symmetric Fock space; any two such representations are unitarily equivalent (uniqueness of the Fock representation). Compared with Dereziński, Theorem 21, p. 25 (read): Theorem 21 states that the Fock representation y ↦ W(y) = e^{iφ(y)} on Γs(Z) is a regular irreducible representation of the CCR; fockRepOf gives the existence part, the irreducibility (commutant_scalar) is not among this entry's declarations, and Bratteli–Robinson, cited at chapter level, was not read."
+  note: "For a complex inner product space h, fockRepOf h is a Fock representation: Weyl unitaries W(f) satisfying the Weyl relations, with a unit vector Omega that is cyclic for them and has <Omega, W(f) Omega> = exp(-|f|^2 / 4). The Hilbert space is the reproducing kernel Hilbert space of the Fock kernel (Mathlib's RKHS.OfKernel). The representation difference is approved by the maintainers (18 November 2026): a Fock representation is characterised by its cyclic vacuum and vacuum expectation, not built on the symmetric Fock space; any two such representations are unitarily equivalent (uniqueness of the Fock representation). Compared with Dereziński, Theorem 21, p. 25 (read): Theorem 21 states that the Fock representation y ↦ W(y) = e^{iφ(y)} on Γs(Z) is a regular irreducible representation of the CCR; fockRepOf gives the existence part; fockRepOf_regular states that it is regular in Dereziński's sense (p. 11: t ↦ W(ty) strongly continuous for each y), and fockRepOf_strongContinuous the stronger continuity of f ↦ W(f)ψ on all of h; the irreducibility is LL-0611 (fockRep_cyclic and commutant_scalar in FockIrreducible.lean, which hold for every Fock representation on a complete space, fockRepOf among them); Bratteli–Robinson, cited at chapter level, was not read."
   since: 0.3.0
 - id: LL-0169
   title: Any two Fock representations of the Weyl relations are unitarily equivalent

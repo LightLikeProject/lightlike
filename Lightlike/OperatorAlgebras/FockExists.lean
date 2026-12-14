@@ -358,3 +358,33 @@ noncomputable def fockRepOf (h : Type u) [NormedAddCommGroup h] [InnerProductSpa
     simp [symp]
 
 end Lightlike.OperatorAlgebras
+
+namespace Lightlike.OperatorAlgebras
+
+variable {h : Type u} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+
+/-- **The Fock representation is regular** (Dereziński, Theorem 21, with the definition of a regular
+representation before it: `t ↦ W(t y)` is strongly continuous for every `y`). -/
+theorem fockRepOf_regular (f : h) (ψ : FockSpace h) :
+    Continuous fun t : ℝ => (fockRepOf h).W ((t : ℂ) • f) ψ :=
+  continuous_fockW_line f ψ
+
+/-- **The Fock representation is strongly continuous** on all of `h`: `f ↦ W(f) ψ` is continuous for every `ψ`
+(stronger than regularity, which asks for continuity along real lines only). -/
+theorem fockRepOf_strongContinuous (ψ : FockSpace h) :
+    Continuous fun f : h => (fockRepOf h).W f ψ := by
+  refine continuous_of_dense_isometries (fun g : h => fockW g) (dense_range_fockPhi (h := h)) (fun ψ hψ => ?_) ψ
+  have hr : LinearMap.range (fockPhi h) = Submodule.span ℂ (Set.range kf) :=
+    Finsupp.range_linearCombination _
+  have hψ' : ψ ∈ Submodule.span ℂ (Set.range kf) := hr ▸ hψ
+  clear hψ
+  induction hψ' using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨y, rfl⟩ := hx
+    simp only [fockW_kf]
+    exact (continuous_fockPhase_left y).smul (continuous_kf.comp (continuous_const.add continuous_id))
+  | zero => simp only [map_zero]; exact continuous_const
+  | add x y _ _ hx hy => simp only [map_add]; exact hx.add hy
+  | smul a x _ hx => simp only [map_smul]; exact hx.const_smul a
+
+end Lightlike.OperatorAlgebras
