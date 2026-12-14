@@ -1,4 +1,5 @@
 import Lightlike.Gauge.Reduction.Basic
+import Lightlike.Gauge.Reduction.LevelSet
 
 /-!
 # Task T-GC4-P2
@@ -67,7 +68,7 @@ theorem levelSet_isSubmanifold [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E
       ∀ z : f ⁻¹' {c},
         LinearMap.range (dmap (F := F) (W := E) (Subtype.val : f ⁻¹' {c} → M) z).toLinearMap =
           LinearMap.ker (dmap (F := E) (W := EN) f z).toLinearMap := by
-  sorry
+  exact regularLevelSet_isSubmanifold f hf c hreg
 
 end
 
