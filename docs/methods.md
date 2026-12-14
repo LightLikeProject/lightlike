@@ -293,6 +293,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `TemperleyLieb.hopfOp`, `TemperleyLieb.hopfOp_eq`, `TemperleyLieb.hopf_sum`, `TemperleyLieb.hopfOp_eq_qb`
 - **Used in:** 1 file in 1 area, 1 outside TemperleyLieb; e.g. `TuraevViro/HopfLinkRoot.lean`
 
+### Equal closed values of band words from their wiring at one strand per band
+
+- **Area:** TemperleyLieb
+- **Does:** Two closed band words have the same closed value for all admissible widths when a computable check passes: their boxes correspond with the same generator on the same bands, and their wiring runs at one strand per band join the same ports and close loops of the same labels. The check runs by `decide +kernel` on concrete words.
+- **Files:** `TemperleyLieb/BandRunCert.lean`
+- **Key declarations:** `TemperleyLieb.bandRunCert`, `TemperleyLieb.closedVal_eval_eq_of_bandRunCert`, `TemperleyLieb.ho_hu_of_lookup`, `TemperleyLieb.CabM.closed_lookup_same`
+- **Used in:** 0 files in 0 areas, 0 outside TemperleyLieb
+
 ## SU2
 
 ### Spin representations of SU(2) and their completeness

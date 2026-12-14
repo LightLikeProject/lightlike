@@ -1056,6 +1056,27 @@ lemma fl_eq_iff {a b : Bool} {n s s' : ℕ} (hs : s < n) (hs' : s' < n) :
     fl a n s = fl b n s' ↔ s' = fl (a ^^ b) n s := by
   unfold fl; cases a <;> cases b <;> simp <;> constructor <;> intro <;> omega
 
+/-- When no band is open, the strands of the marked ports are distinct. -/
+lemma CabM.nodup_closed {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : ℕ × ℕ → Bool} {M₁ M : List ((ℕ × ℕ) × OKey)}
+    {m J : ℕ} (h : CabM pws nm isOut [] [] [] M₁ M m J) : (M.map (·.1)).Nodup := by
+  obtain ⟨Fr, ds, pm, h1, -, -, -, rfl, h4, h5, h8, h9⟩ := h
+  obtain rfl : ds = [] := List.map_eq_nil_iff.1 h1
+  rw [List.map_flatten, List.map_map, List.nodup_flatten]
+  refine ⟨fun l hl => ?_, ?_⟩
+  · obtain ⟨e, -, rfl⟩ := List.mem_map.1 hl
+    simp only [Function.comp, pblk_eq, List.map_map]
+    exact List.Nodup.map (fun u v h => by simpa using h) List.nodup_range
+  · rw [List.pairwise_map]
+    refine (List.pairwise_map.1 h8).imp_of_mem fun {e e'} he he' hne' x hx hx' => hne' ?_
+    simp only [Function.comp, pblk_eq, List.map_map, List.mem_map, List.mem_range] at hx hx'
+    obtain ⟨r, hr, rfl⟩ := hx; obtain ⟨r', hr', hrr⟩ := hx'
+    simp only [Prod.mk.injEq] at hrr
+    obtain ⟨hb, hq⟩ := hrr
+    rw [(h9 e he).1] at hr; rw [(h9 e' he').1, hb] at hr'
+    rw [hb] at hq
+    have := (prefix_inj (pws e.1.1) hr' hr hq).1
+    exact Prod.ext hb.symm this.symm
+
 /-- **The strand ports of a closed word**: when no band is open, two strands `s`, `s'` of distinct marked band ports
 `P`, `P'` have the same class exactly when the ports do, and then `s'` is `s` for an input and an output and
 `w - 1 - s` for two ports of one kind (`w` the width). -/
@@ -1065,25 +1086,10 @@ theorem CabM.closed_lookup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : 
     (hs' : s' < (pws P'.1).getD P'.2 0) :
     M.lookup (P.1, ((pws P.1).take P.2).sum + s) = M.lookup (P'.1, ((pws P'.1).take P'.2).sum + s') ↔
       M₁.lookup P = M₁.lookup P' ∧ s' = fl (!(isOut P ^^ isOut P')) ((pws P.1).getD P.2 0) s := by
+  have hst := h.nodup_closed
   obtain ⟨Fr, ds, pm, h1, -, -, rfl, rfl, h4, h5, h8, h9⟩ := h
   obtain rfl : ds = [] := List.map_eq_nil_iff.1 h1
   simp only [List.nil_append] at h4 h5
-  have hst : ((pm.map (pblk pws isOut (cabF pws Fr))).flatten.map (·.1)).Nodup := by
-    rw [List.map_flatten, List.map_map, List.nodup_flatten]
-    refine ⟨fun l hl => ?_, ?_⟩
-    · obtain ⟨e, -, rfl⟩ := List.mem_map.1 hl
-      simp only [Function.comp, pblk_eq, List.map_map]
-      exact List.Nodup.map (fun u v h => by simpa using h) List.nodup_range
-    · rw [List.pairwise_map]
-      refine (List.pairwise_map.1 h8).imp_of_mem fun {e e'} he he' hne' x hx hx' => hne' ?_
-      simp only [Function.comp, pblk_eq, List.map_map, List.mem_map, List.mem_range] at hx hx'
-      obtain ⟨r, hr, rfl⟩ := hx; obtain ⟨r', hr', hrr⟩ := hx'
-      simp only [Prod.mk.injEq] at hrr
-      obtain ⟨hb, hq⟩ := hrr
-      rw [(h9 e he).1] at hr; rw [(h9 e' he').1, hb] at hr'
-      rw [hb] at hq
-      have := (prefix_inj (pws e.1.1) hr' hr hq).1
-      exact Prod.ext hb.symm this.symm
   simp only [List.map_map, List.mem_map, Function.comp] at hP hP'
   obtain ⟨⟨Q, K, φ, w⟩, he, rfl⟩ := hP
   obtain ⟨⟨Q', K', φ', w'⟩, he', rfl⟩ := hP'
@@ -1120,6 +1126,28 @@ theorem CabM.closed_lookup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : 
     congr 1
     rw [fl_eq_iff (hw ▸ hs) (hw' ▸ hs'), hs'e, ← hw]; try dsimp only
     congr 1; cases φ <;> cases isOut Q <;> cases isOut Q' <;> rfl
+
+/-- **Two strands of one port of a closed word** have the same class only when they are the same strand. -/
+theorem CabM.closed_lookup_same {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : ℕ × ℕ → Bool}
+    {M₁ M : List ((ℕ × ℕ) × OKey)} {m J : ℕ} (h : CabM pws nm isOut [] [] [] M₁ M m J) {P : ℕ × ℕ}
+    (hP : P ∈ M₁.map (·.1)) {s s' : ℕ} (hs : s < (pws P.1).getD P.2 0) (hs' : s' < (pws P.1).getD P.2 0) :
+    M.lookup (P.1, ((pws P.1).take P.2).sum + s) = M.lookup (P.1, ((pws P.1).take P.2).sum + s') ↔ s = s' := by
+  have hst := h.nodup_closed
+  obtain ⟨Fr, ds, pm, h1, -, -, rfl, rfl, h4, h5, h8, h9⟩ := h
+  obtain rfl : ds = [] := List.map_eq_nil_iff.1 h1
+  simp only [List.nil_append] at h4 h5
+  simp only [List.map_map, List.mem_map, Function.comp] at hP
+  obtain ⟨⟨Q, K, φ, w⟩, he, rfl⟩ := hP
+  dsimp only at hs hs' ⊢
+  have hw : w = _ := (h9 _ he).1
+  dsimp only at hw
+  rw [lookup_of_mem hst (List.mem_flatten.2 ⟨_, List.mem_map_of_mem he, by
+      rw [pblk_eq]; exact List.mem_map.2 ⟨s, List.mem_range.2 (hw ▸ hs), rfl⟩⟩),
+    lookup_of_mem hst (List.mem_flatten.2 ⟨_, List.mem_map_of_mem he, by
+      rw [pblk_eq]; exact List.mem_map.2 ⟨s', List.mem_range.2 (hw ▸ hs'), rfl⟩⟩), Option.some.injEq]
+  have mX : (K, φ, w) ∈ pm.map (·.2) := List.mem_map_of_mem (f := (·.2)) he
+  exact ⟨fun hF => fl_inj (hw ▸ hs) (hw ▸ hs') (h5.cabF_inj mX mX (fl_lt (hw ▸ hs)) (fl_lt (hw ▸ hs')) hF).2,
+    fun e => by rw [e]⟩
 
 /-- Non-vacuity of `CabM.closed_lookup`: two output ports of width two in one class with nothing open (as when a band
 cap joins two outputs of a box); their strands pair in reverse, strand `0` of the first port with strand `3`, the last
