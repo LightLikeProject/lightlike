@@ -157,7 +157,7 @@ Causal simplicity implies stable causality [166].
 13. Lightlike/Spacetime/ChartCurvature.lean - `gamHat`, `mdiffAt_gamHat`, `hat_cov`, `hv_bracket`,
    `Rhat`, `curvature_hat`, `curvatureAt_apply_proved`
 14. Lightlike/Spacetime/CurvatureSymmetries.lean - `bianchi_first_proved`, `riemannLowerAt_antisymm_last`,
-   `riemannLowerAt_pair_symm`, `ricciAt_symm_proved`, `curvatureAt_antisymm_left`, `riemannLowerAt_antisymm_last`
+   `riemannLowerAt_pair_symm`, `ricciAt_symm_proved`, `curvatureAt_antisymm_left`
 15. Lightlike/Spacetime/ChartAgreement.lean - `riemann_coord_comp`, `ricciAt_coord`, `scalarCurvatureAt_coord`,
    `satisfiesEinstein_iff_chart_proved`
 16. Lightlike/Spacetime/BianchiSecond.lean - `bianchi_second_proved`
