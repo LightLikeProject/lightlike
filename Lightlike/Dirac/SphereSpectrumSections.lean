@@ -2,6 +2,7 @@ import Mathlib
 import Lightlike.Dirac.SphereDirac
 import Lightlike.Dirac.SpinorLichnerowicz
 import Lightlike.Dirac.SphereSpectrum
+import Lightlike.Spacetime.RoundSphereTwoCurvature
 
 /-!
 # The Dirac spectrum on the spinor sections of the 2-sphere
@@ -431,6 +432,38 @@ theorem sphere_dirac_spectrum_sections (lam : ℝ) :
     · intro h; exact (eigenSectionsEquiv ρ lam).toEquiv.nontrivial
   · rw [(eigenSectionsEquiv ρ _).finrank_eq]
     exact sphereEigenspace_finrank ρ hV k hε
+
+omit hV in
+/-- The scalar curvature of the Levi-Civita connection of the round unit 2-sphere is `2` at every point. -/
+lemma scalarCurvatureAt_roundUnit (x : S2) :
+    (leviCivita (roundMetric2I 1 one_ne_zero)).scalarCurvatureAt (roundMetric2I 1 one_ne_zero) x = 2 := by
+  have h := roundSphere2_scalarCurvatureAt (r := 1) (hr := one_ne_zero)
+    (leviCivita (roundMetric2I 1 one_ne_zero)) ⟨leviCivita_torsion _, leviCivita_compat _⟩ x
+  simpa using h
+
+/-- **`D² = ∇*∇ + R/2` fails on the spinor sections of the 2-sphere** (wrong-constant control for the Lichnerowicz
+formula `SpinorSection.dirac_dirac`, `D² = ∇*∇ + R/4`): for a Clifford module of real dimension `4` there are a smooth
+section `σ` of the spinor bundle of the round unit 2-sphere and a point `x` with
+`D(Dσ)(x) ≠ ∇*∇σ(x) + (R(x)/2) σ(x)`. The section is a nonzero eigensection for `λ = 1` and `R = 2`, so the two sides
+differ by `(R/4) σ(x) = (1/2) σ(x) ≠ 0`. -/
+theorem sphere_half_operator_fails :
+    ∃ (σ : SpinorSection sphereSpinStructure ρ) (x : S2),
+      σ.dirac.dirac x ≠ σ.roughLaplacian x +
+        ((1 / 2 : ℝ) * (leviCivita (roundMetric2I 1 one_ne_zero)).scalarCurvatureAt
+          (roundMetric2I 1 one_ne_zero) x) • σ x := by
+  have hne : eigenSections ρ 1 ≠ ⊥ :=
+    ((sphere_dirac_spectrum_sections hV 1).1).2 ⟨0, Or.inl (by norm_num)⟩
+  obtain ⟨σ, -, hσ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  obtain ⟨x, hx⟩ : ∃ x, σ x ≠ 0 := by
+    by_contra h
+    push_neg at h
+    exact hσ0 (ContMDiffSection.ext h)
+  refine ⟨σ, x, fun h => hx ?_⟩
+  rw [SpinorSection.dirac_dirac, scalarCurvatureAt_roundUnit] at h
+  have h' := add_left_cancel h
+  have h2 : ((1 / 4 * 2 : ℝ) - 1 / 2 * 2) • σ x = 0 := by rw [sub_smul, h', sub_self]
+  norm_num at h2
+  exact h2
 
 end Main
 

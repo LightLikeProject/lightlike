@@ -115,7 +115,8 @@ The renormalization-group flow of finitely many couplings is the autonomous ODE 
 28. Lightlike/FieldTheory/ZeroDim/QuarticComplex.lean - `FieldTheory.cexpNegRem`, `FieldTheory.norm_cexpNegRem_le`,
    `FieldTheory.quarticZ`, `FieldTheory.quarticCoeff`, `FieldTheory.differentiableOn_quarticZ`,
    `FieldTheory.norm_quarticZ_sub_le`, `FieldTheory.diskC`, `FieldTheory.quarticZ_nevanlinna`
-29. Lightlike/GFT/Borel/Nevanlinna.lean - `FieldTheory.Borel.SokalHyp.nevanlinna_sokal`
+29. Lightlike/GFT/Borel/Nevanlinna.lean - `FieldTheory.Borel.SokalHypβ.nevanlinna_sokal`, `FieldTheory.Borel.SokalHypβ.sokalHyp`,
+    `FieldTheory.Borel.SokalHyp.nevanlinna_sokal`
 30. Lightlike/GFT/Borel/Quartic.lean - `FieldTheory.quarticZ_sokalHyp`, `FieldTheory.quarticZ_borel_summable`
 31. Lightlike/GFT/Borel/Tests.lean - `FieldTheory.quartic_coeff_factorial_bound`,
     `FieldTheory.not_sokalHyp_of_superfactorial`, `FieldTheory.quartic_borelSum_vs_series`
