@@ -550,6 +550,50 @@ theorem Rule.sound_R2 (D : S.C → Module.End k (ModelSpace k)) (ℓ m : L) (s :
     rw [inv_inv] at this
     rw [this, one_mul]
 
+omit [DecidableEq L] in
+/-- The projector of the first strand is absorbed by the projectors of the strands. -/
+lemma jwAt_mul_projOn_cons (hlev : ∀ ℓ, Level a (ν ℓ)) (m : L) (B : List L) :
+    jwAt (a ^ 2) 0 (ν m) * projOn a ν (m :: B) = projOn (k := k) a ν (m :: B) := by
+  simp only [projOn]
+  rw [← mul_assoc, jwAt_comm_sh (a ^ 2) (u := 0) (n := ν m) (s := ν m) (by omega), mul_assoc,
+    jwAt_idem_of_level (hlev m)]
+
+/-- **A projector slice evaluates as the projectors of its strands**: it is absorbed by them. -/
+theorem eval_jw_slice (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ)) (j : ℕ) (m : L)
+    {X Y : List L} (h : Word.Typed (sl j (Gen.jw m) : Word L S) X Y) :
+    Word.eval a ν D X (sl j (Gen.jw m)) = projOn a ν X := by
+  simp only [Word.Typed, sl] at h
+  unfold Word.cod at h
+  split_ifs at h with hfit
+  have e := congrArg (projOn (k := k) a ν) (slice_split hfit)
+  simp only [Word.eval, Word.evalFrom, sl, one_mul, Gen.op]
+  simp only [Gen.src, List.length_singleton] at e
+  rw [e, projOn_append, ← mul_assoc, ← sh_mul]
+  exact congrArg (· * projOn a ν (X.take j)) (congrArg (sh _) (jwAt_mul_projOn_cons hlev m _))
+
+/-- Soundness of `natJw`: a projector passes a crossing; under the projected evaluation both sides are the crossing
+with the projectors of its strands. -/
+theorem Rule.sound_natJw (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
+    (ℓ m : L) (s : Sense) (X Y : List L) (h : Word.Typed (Rule.lhs (.natJw ℓ m s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.natJw ℓ m s : Rule L S)) =
+      (((Rule.natJw ℓ m s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, _ | ⟨x1, R⟩⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, rfl, -⟩ := h
+  have h1 : Word.Typed (sl 1 (Gen.jw x1) : Word L S) (x0 :: x1 :: R) (x0 :: x1 :: R) := by
+    simp [Word.Typed, Word.cod, sl, Gen.src, Gen.tgt, Slice.apply]
+  have h2 : Word.Typed (sl 0 (Gen.X x0 x1 s) : Word L S) (x0 :: x1 :: R) (x1 :: x0 :: R) := by
+    simp [Word.Typed, Word.cod, sl, Gen.src, Gen.tgt, Slice.apply]
+  have h3 : Word.Typed (sl 0 (Gen.jw x1) : Word L S) (x1 :: x0 :: R) (x1 :: x0 :: R) := by
+    simp [Word.Typed, Word.cod, sl, Gen.src, Gen.tgt, Slice.apply]
+  simp only [Rule.lhs, Rule.rhs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul]
+  rw [eval_comp_word D hD hlev h1 h2, eval_comp_word D hD hlev h2 h3, eval_jw_slice D hlev 1 x1 h1,
+    eval_jw_slice D hlev 0 x1 h3]
+  simp only [Word.eval]
+  rw [mul_assoc, projOn_idem a ν hlev, evalFrom_absorb D hD hlev _ h2]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -564,6 +608,7 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | loop ℓ => exact Rule.sound_loop D ℓ hc X
   | swap g₁ g₂ d => exact Rule.sound_swap D hD g₁ g₂ d X Y h
   | R2 ℓ m s => exact Rule.sound_R2 D ℓ m s X
+  | natJw ℓ m s => exact Rule.sound_natJw D hD hlev ℓ m s X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
