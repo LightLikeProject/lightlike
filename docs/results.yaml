@@ -4684,11 +4684,12 @@
   file: Lightlike/Gauge/DiracGlueAll.lean
   decls: [Lightlike.Gauge.DiracAtlas.final_consistent, Lightlike.Gauge.final_consistent_of_constantRank, Lightlike.Gauge.final_consistent_of_constantRank_all]
   status: partial
-  gap: "source unread: Henneaux and Teitelboim (1992), Chapter 1, has no open copy (Gotay and Nester 1980, Section V, is a candidate, not yet compared); the constant-rank hypothesis of the Lean also asks for independent stage derivatives and strict differentiability near each point (Dirac's regularity conditions)"
+  gap: "source unread: Henneaux and Teitelboim (1992), Chapter 1, has no open copy (Gotay and Nester 1980, Section V, is cited and awaits comparison); the constant-rank hypothesis of the Lean also asks for independent stage derivatives and strict differentiability near each point (Dirac's regularity conditions)"
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
+      - {ref: gotay-nester-1980, location: "Section V, pp. 86-88", check: "constraint algorithm"}
   review: kernel-checked
   note: "With the constant-rank hypothesis at every stage, the glued surfaces are equal at every stage k ≥ dim E + 1 (final_consistent_of_constantRank_all), each from the atlas built up to stage k; the glued surfaces do not depend on the atlas. GC4 (G3-132). Removes the hypothesis of one globally admissible selection of DiracAlgo.final_consistent_of_cover: constant rank gives local admissibility only, and the charts are glued with overlap compatibility (zeroSet_stages_inter_eq). Hypotheses: first-order bracket and ConstantRankAt (constant rank near each point, independent stage derivatives, strict differentiability). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
