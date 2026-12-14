@@ -2254,7 +2254,7 @@ milestones:
       - id: t2
         kind: trust
         text: "A non-nilpotent differential is shown to fail: dropping the ghost term of D gives D² ≠ 0"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.brst_ghost_term_needed, Lightlike.Gauge.BRST.brst_ghost_term_needed_model]
         hint: "The milestone's trust check (the wrong model)"
       - id: r1
         kind: review
