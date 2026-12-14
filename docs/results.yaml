@@ -9534,31 +9534,6 @@
   review: kernel-checked
   note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. Compared with Janson (2011), Section 2 (read): 'T is finite a.s. if E ξ ⩽ 1 (i.e., in the subcritical and critical cases)', a standard fact quoted there from Athreya and Ney. Limits: the subcritical case only; the critical case E ξ = 1 is not proved."
   since: unreleased
-- id: LL-XXXX-a
-  title: "The n^(−3/2) law for simply generated trees (γ = 1/2): for weights w with w₀ > 0, some w_k > 0 with k ≥ 2, τ > 0 with τΦ′(τ) = Φ(τ), σ² finite and span d, Z_n ∼ d/√(2πσ²) · Φ(τ)ⁿ τ^(1−n) n^(−3/2) for n ≡ 1 (mod d); for a critical offspring law of finite positive variance, P(|T| = n) ∼ d/√(2πσ²) · n^(−3/2)"
-  area: RandomGeometry
-  file: Lightlike/RandomGeometry/GaltonWatson/Asymptotics.lean
-  decls: [Lightlike.RandomGeometry.partitionFunction_isEquivalent, Lightlike.RandomGeometry.partitionFunction_isEquivalent_critical, Lightlike.RandomGeometry.coeff_pow_tilt, Lightlike.RandomGeometry.coeff_pow_span]
-  status: proven
-  tier: established
-  source:
-    refs:
-      - {ref: janson-2011, location: "Theorem 17.11, p. 77", check: "simply generated"}
-  review: kernel-checked
-  note: "Z_n is the rooted partition function partitionFunction w n, the sum over plane trees with n nodes of ∏_v w(outdeg v); Φ(τ) = ∑ₖ w_k τᵏ, criticality is ∑ₖ k w_k τᵏ = Φ(τ), and σ² = ∑ₖ k² w_k τᵏ / Φ(τ) − 1, which equals Janson's τΦ″(τ)/Φ′(τ) at criticality; the existence of such τ with σ² < ∞ is Janson's ν ≥ 1 with σ² < ∞. The span d is the greatest common divisor of {k : w_k ≠ 0} (IsSpan), and n runs over d j + 1. The proof: Z_n = (1/n) [x^(n−1)] Φ(x)ⁿ (LL-0731), tilting by τ to a critical offspring law (coeff_pow_tilt), the substitution x ↦ x^d to span 1 (coeff_pow_span), and the local limit theorem (localLimit in LocalLimit.lean). For a critical offspring law (τ = 1, Φ(1) = 1) Z_n = P(|T| = n), and the exponent n^(−3/2) is γ − 2 with γ = 1/2 in the rooted convention Z_n ∼ C μⁿ n^(γ−2). Compared with Janson (2011), Theorem 17.11 and eq. (17.13), p. 77, at the cited location: the constant is d/√(2πσ²)."
-  since: unreleased
-- id: LL-XXXX-b
-  title: "A local limit theorem for powers of a probability generating function: for a probability law q on ℕ with q₀ > 0, span 1, mean μ and variance s² > 0, √n [x^(k_n)] P(x)ⁿ → 1/√(2πs²) whenever (k_n − nμ)/√n → 0"
-  area: RandomGeometry
-  file: Lightlike/RandomGeometry/GaltonWatson/LocalLimit.lean
-  decls: [Lightlike.RandomGeometry.localLimit, Lightlike.RandomGeometry.coeff_pow_eq_integral, Lightlike.RandomGeometry.integral_trig_mul, Lightlike.RandomGeometry.trig_injective, Lightlike.RandomGeometry.norm_trig_lt_one, Lightlike.RandomGeometry.exists_norm_charShift_le]
-  status: proven
-  tier: established
-  kind: supporting
-  source: pending
-  review: kernel-checked
-  note: "[x^k] P(x)ⁿ is the probability that a sum of n independent q-distributed numbers equals k. It is the Fourier coefficient (1/2π) ∫_{−π}^{π} P(e^{it})ⁿ e^{−ikt} dt (coeff_pow_eq_integral, from the Fourier coefficients of absolutely convergent trigonometric series, integral_trig_mul). Aperiodicity: |P(e^{it})| < 1 for 0 < |t| ≤ π (norm_trig_lt_one), which with the Taylor expansion of the characteristic function (Mathlib's taylor_charFun_two) gives the Gaussian bound |P(e^{it}) e^{−iμt}| ≤ e^{−ct²} on [−π, π] (exists_norm_charShift_le); after the substitution t = u/√n, dominated convergence and Mathlib's tendsto_charFun_inv_sqrt_mul_pow give the limit ∫ e^{−s²u²/2} du / 2π. Used for the n^(−3/2) law of simply generated trees (partitionFunction_isEquivalent in Asymptotics.lean). The lattice local limit theorem is standard (Gnedenko); no source location was read for this entry."
-  since: unreleased
 - id: LL-0733
   title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
   area: FieldTheory
