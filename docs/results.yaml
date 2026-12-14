@@ -594,7 +594,8 @@
   area: Regge
   file: Lightlike/Regge/D4/ReggeEquations.lean
   decls: [Lightlike.Regge4.reggeAction4_stationary_iff]
-  status: proven
+  status: partial
+  gap: "No cited location states the 4D Regge equations as titled: Dittrich, Freidel and Speziale (2007), eq. (1), define the action, their eq. (7) is the derivative of one simplex's action in hinge-volume variables, and Barrett, Roček and Williams (1999), eq. (6), is Schläfli's identity; the comparison with a source stating the equations is pending."
   tier: established
   source:
     refs:
@@ -944,7 +945,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/RacahReal.lean
   decls: [Lightlike.TV.Refl.real_recurrence]
-  status: proven
+  status: partial
+  gap: "Koekoek and Swarttouw (1996), eqs. (3.2.1)-(3.2.2), give the recurrence without side conditions (for 0 < q < 1); at the root of unity the Lean assumes some a_i = L + 1, that r does not divide b₂ + b₃ − a₂ − a₃ + k for k = 0, 1, 2, and level bounds, so the case with all a_i zero and the cases divisible by r are not covered."
   tier: established
   source:
     refs:
@@ -958,7 +960,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/EndRowCoef.lean
   decls: [Lightlike.TV.Refl.row_at]
-  status: proven
+  status: partial
+  gap: "The title names the quantum 6j symbol; the Lean proves the three-term identity for the unnormalised q-Racah sum (the quantum 6j symbol without its four quantum triangle factors), for r ≥ 3, and the transfer to the 6j symbol itself, whose triangle factors depend on the third colour, is not stated."
   tier: established
   source:
     refs:
@@ -1016,7 +1019,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/QDougallAll.lean
   decls: [Lightlike.TV.Refl.qOrthogonality_proved]
-  status: proven
+  status: partial
+  gap: "only the diagonal n = n′ of the orthogonality relations of Coquereaux (2007) §2.6.1, pp. 15–16; the off-diagonal relations (n ≠ n′, sum 0) are not stated"
   tier: established
   source:
     refs:
@@ -1723,7 +1727,8 @@
   area: Regge
   file: Lightlike/Regge/Conv3/ReggeConvergence.lean
   decls: [Lightlike.Regge.Conv3.reggeAction3, Lightlike.Regge.Conv3.regge3d_tendsto]
-  status: proven
+  status: partial
+  gap: "The convergence theorem of Cheeger, Müller and Schrader, cited through Christiansen (2011), Section 1, holds for arbitrary fine triangulations; the Lean proves only the Kuhn triangulation of a grid of mesh 1/N in one chart, in Riemannian signature and dimension 3."
   tier: frontier
   source:
     refs:
@@ -1775,7 +1780,8 @@
   area: Regge
   file: Lightlike/Regge/Linear3/TorusConvergence.lean
   decls: [Lightlike.Regge.Linear3.torus_regge_converges]
-  status: proven
+  status: partial
+  gap: "The convergence theorem of Cheeger, Müller and Schrader, cited through Christiansen (2011), Section 1, holds for arbitrary fine triangulations; the Lean proves only convergence for one periodic Kuhn family of the 3-torus (N ≥ 3) with the geodesic lengths of one periodic metric."
   tier: frontier
   source:
     refs:
@@ -8329,7 +8335,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetter.lean
   decls: [Lightlike.TV.craneYetter, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetterWeight_zero, Lightlike.TV.cyVertexAt_neg]
-  status: proven
+  status: partial
+  gap: "Crane, Kauffman and Yetter (1997) define the vertex as the evaluation of the network of their Fig. 23; the Lean uses a closed form for the vertex that is checked against that network numerically only, and its tetrahedron factor Δ/(θθ) follows Fig. 19 and the text of p. 36, while the display on p. 34 puts the θ factors in the numerator."
   tier: established
   kind: elementary
   source:
@@ -8356,7 +8363,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterMoves.lean
   decls: [Lightlike.TV.craneYetter_eq_outer_sum, Lightlike.TV.craneYetter_move_of_local, Lightlike.TV.craneYetter_move33_of_local, Lightlike.TV.craneYetter_move24_of_local, Lightlike.TV.craneYetter_move15_of_local, Lightlike.TV.craneYetter_move_of_locals]
-  status: proven
+  status: partial
+  gap: "Crane, Kauffman and Yetter (1997), Definition 3.3 and Lemma 3.5, prove invariance under the Pachner moves; the Lean proves invariance only from the local identities of the star of each move, taken as a hypothesis, and does not prove those identities."
   tier: established
   source:
     refs:
