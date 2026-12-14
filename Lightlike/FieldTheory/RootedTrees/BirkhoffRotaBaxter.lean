@@ -3,7 +3,8 @@ import Lightlike.FieldTheory.RootedTrees.Birkhoff
 /-!
 # The algebraic Birkhoff decomposition for an arbitrary Rota–Baxter map
 
-For a commutative `ℚ`-algebra `A` and a linear map `T : A → A` satisfying the Rota–Baxter identity of weight `−1`,
+For a commutative `ℚ`-algebra `A` and a linear map `T : A → A` satisfying the Rota–Baxter identity of weight `θ = 1`
+in the convention of Ebrahimi-Fard–Guo–Kreimer (weight `λ = −1` in Guo's),
 `T(x) T(y) + T(xy) = T(T(x) y + x T(y))` (`RotaBaxterMap`), and a character `φ` of the Hopf algebra of rooted forests,
 the twisted antipode `φ₋` (`counterChar`) and the renormalized character `φ₊ = φ₋ * φ` (`renormChar`) satisfy, on all of
 `ker ε`,
@@ -27,11 +28,12 @@ namespace Lightlike.FieldTheory.RootedTrees
 
 open PTree RTree MvPolynomial TensorProduct
 
-/-- **A Rota–Baxter map of weight `−1`**, in the convention `T(x) T(y) + T(xy) = T(T(x) y + x T(y))`. -/
+/-- **A Rota–Baxter map** `T(x) T(y) + T(xy) = T(T(x) y + x T(y))`: weight `θ = 1` in the convention of
+Ebrahimi-Fard–Guo–Kreimer, weight `λ = −1` in Guo's. -/
 structure RotaBaxterMap (A : Type*) [CommRing A] [Algebra ℚ A] where
   /-- The linear operator. -/
   T : A →ₗ[ℚ] A
-  /-- The Rota–Baxter identity of weight `−1`. -/
+  /-- The Rota–Baxter identity (weight `θ = 1`, Ebrahimi-Fard–Guo–Kreimer). -/
   rb : ∀ x y, T (x * y) + T x * T y = T (T x * y + x * T y)
 
 /-- A Rota–Baxter projection is a Rota–Baxter map. -/
@@ -189,9 +191,10 @@ theorem renormChar_eq_convMul_of_rb :
   | add a b ha hb => simp only [map_add, ha, hb]
 
 /-- **The algebraic Birkhoff decomposition for a Rota–Baxter map** (Connes–Kreimer; Ebrahimi-Fard–Guo–Kreimer,
-arXiv:hep-th/0407082, (25)–(26)): for a Rota–Baxter map `T` of weight `−1` on a commutative `ℚ`-algebra `A`, with no
-idempotence, and every character `φ`, `φ = φ₋^{*−1} * φ₊`, where `φ₋ = −T(φ̄)` on `ker ε`, `φ₋^{*−1} = φ₋ ∘ S`, and
-`φ₊ = (1 − T)(φ̄)` on `ker ε`; `φ₋` takes values in `T(A)` and `φ₊` in `(1 − T)(A)` on `ker ε`. -/
+arXiv:hep-th/0407082, (25)–(26)): for a Rota–Baxter map `T` of weight `θ = 1` (EFGK; `λ = −1` in Guo's convention) on
+a commutative `ℚ`-algebra `A`, with no idempotence, and every character `φ`, `φ = φ₋^{*−1} * φ₊`, where `φ₋ = −T(φ̄)`
+on `ker ε`, `φ₋^{*−1} = φ₋ ∘ S`, and `φ₊ = (1 − T)(φ̄)` on `ker ε`; `φ₋` takes values in `T(A)` and `φ₊` in
+`(1 − T)(A)` on `ker ε`. -/
 theorem birkhoff_decomposition_of_rb :
     toConv φ = toConv ((counterChar R.T φ).comp antipode) * toConv (renormChar R.T φ) ∧
       toConv ((counterChar R.T φ).comp antipode) * toConv (counterChar R.T φ) = 1 ∧
