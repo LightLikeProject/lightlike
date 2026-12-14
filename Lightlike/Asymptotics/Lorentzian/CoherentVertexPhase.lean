@@ -5,12 +5,13 @@ import Lightlike.Asymptotics.Lorentzian.CoherentVertex
 
 `eprlVertex_eq_lorVertex` writes the coherent principal-series vertex as a Haar factor times
 `lorVertex` with the positive edge constants `(n_e + 1)/π`. Barrett, Dowdall, Fairbairn, Hellmann
-and Pereira (arXiv:0907.2440, Section 4, eq. (17) and Appendix, eq. (57)) put `d_k c_ab` on each
-edge, with `d_k = 2k + 1` and the unit-modulus constant `c_ab = (1/π) √(k² + p²)/(k − i p)`.
+and Pereira (arXiv:0907.2440, Section 4, eq. (17)) put `d_k c_ab` on each edge, with `d_k = 2k + 1`
+and the unit-modulus constant `c_ab = (1/π) √(k² + p²)/(k − i p)` of their Section 3.3 (after eq. (11);
+its form at `p = γ k` is used in Section 6, eq. (57)).
 `lorVertex` is linear in the product of its edge constants (`lorVertex_const_change`), so the two
 normalisations differ by the product of the ten phases `√(k² + p²)/(k − i p)`
-(`eprlVertex_eq_lorVertex_bdfhp`). The overall sign `(−1)^χ` of the source is a convention of its
-orientation and is not part of `lorVertex`.
+(`eprlVertex_eq_lorVertex_bdfhp`). The overall sign `(−1)^χ` of the source, determined by its graphical
+calculus, is not part of `lorVertex` and is not compared.
 -/
 
 open MeasureTheory Finset
@@ -24,7 +25,7 @@ namespace Lightlike.Asymptotics.Lorentzian
 noncomputable def bdfhpPhase (k p : ℝ) : ℂ :=
   ((Real.sqrt (k ^ 2 + p ^ 2) : ℝ) : ℂ) / ((k : ℂ) - Complex.I * p)
 
-/-- The BDFHP edge constant `c_ab = (1/π) √(k² + p²)/(k − i p)` (arXiv:0907.2440, eq. (57)). -/
+/-- The BDFHP edge constant `c_ab = (1/π) √(k² + p²)/(k − i p)` (arXiv:0907.2440, Section 3.3). -/
 noncomputable def bdfhpConst (k p : ℝ) : ℂ := ((1 / Real.pi : ℝ) : ℂ) * bdfhpPhase k p
 
 lemma bdfhpPhase_ne_zero {k p : ℝ} (hk : 0 < k) : bdfhpPhase k p ≠ 0 := by
