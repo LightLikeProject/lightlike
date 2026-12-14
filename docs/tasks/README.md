@@ -232,7 +232,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#conformal-field-
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
 | [`T-CF1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF1%22) | Witt and Virasoro algebras; Verma modules; the Kac determinant | schottenloher-2008, ginsparg-1988, rosellen-2006 | M | intermediate |  |
-| [`T-CF2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF2%22) | Free fields and central charges: free boson, bc and βγ systems | dms-1997 | M | intermediate | CF1 |
+| [`T-CF2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF2%22) | Free fields and central charges: free boson, bc and βγ systems | dms-1997, ginsparg-1988 | M | intermediate | CF1 |
 | [`T-CF4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF4%22) | Modular forms for partition functions: η and θ functions, the compact boson | dms-1997, ginsparg-1988 | L | advanced | CF2 |
 | [`T-CF3`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF3%22) | Vertex operator algebras: the Heisenberg and lattice VOAs | lepowsky-li-2004, frenkel-ben-zvi-2004 | L | advanced | CF1 |
 | [`T-CF5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-CF5%22) | Cardy's formula from modular invariance, with the Tauberian error control of Mukhametzhanov–Zhiboedov (2019) | mukhametzhanov-zhiboedov-2019 | L | advanced | CF4 |
