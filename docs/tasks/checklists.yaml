@@ -693,8 +693,7 @@ milestones:
       - id: p3
         kind: piece
         text: "The spherical Plancherel transform is an isometry onto its image on K-biinvariant functions"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.lintegral_haarR_coshRadius, Lightlike.Lorentz.SL2RPlancherel.biLift, Lightlike.Lorentz.SL2RPlancherel.norm_biLift_eq_norm_sphericalL2Equiv]
-        gap: "converse: every K-biinvariant L² class on SL(2,R) is a lift (2π)⁻¹F(v(g)) of some F in L²(1,∞); only the lift direction is proved"
+        decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.lintegral_haarR_coshRadius, Lightlike.Lorentz.SL2RPlancherel.biLift, Lightlike.Lorentz.SL2RPlancherel.norm_biLift_eq_norm_sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.exists_biLift_eq, Lightlike.Lorentz.SL2RPlancherel.range_biLift]
       - id: t1
         kind: trust
         text: "The Casimir values of the principal and discrete series"

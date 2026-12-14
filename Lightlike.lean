@@ -959,6 +959,7 @@ import Lightlike.Lorentz.SL2RPlancherel.BlockSameSurjective
 import Lightlike.Lorentz.SL2RPlancherel.EvenBlockSurjective
 import Lightlike.Lorentz.SL2RPlancherel.SphericalSurjective
 import Lightlike.Lorentz.SL2RPlancherel.BiInvariant
+import Lightlike.Lorentz.SL2RPlancherel.BiInvariantConverse
 import Lightlike.Lorentz.SL2RPlancherel.Test
 import Lightlike.Lorentz.SL2RPlancherel.TorusParseval
 import Lightlike.Lorentz.SL2RPlancherel.ArcsinIntegral
