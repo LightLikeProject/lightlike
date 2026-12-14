@@ -1146,7 +1146,6 @@ import Lightlike.OperatorAlgebras.FockJW
 import Lightlike.OperatorAlgebras.GaussAvg
 import Lightlike.OperatorAlgebras.GaussKernel
 import Lightlike.OperatorAlgebras.FockKernel
-import Lightlike.OperatorAlgebras.FockRepIrreducible
 import Lightlike.OperatorAlgebras.FockReduction
 import Lightlike.OperatorAlgebras.HilbertSchmidtBasis
 import Lightlike.OperatorAlgebras.KernelOperator
