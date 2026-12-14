@@ -2561,11 +2561,13 @@ milestones:
       - id: t1
         kind: trust
         text: "The character of the Heisenberg VOA is ∏_{n ≥ 1} (1 − qⁿ)^{−1}"
-        decls: []
+        decls: [Lightlike.CFT.heisenberg_character, Lightlike.CFT.finrank_heisenbergVOA_wt]
+        gap: "source unread: no location stating it has been read and compared (the Heisenberg vertex operator algebra of m1 has no read source yet)"
       - id: t2
         kind: trust
         text: "A field with a wrong locality order is shown not to satisfy locality"
-        decls: []
+        decls: [Lightlike.CFT.not_vlocal_bosonA_one]
+        gap: "source unread: no location stating it has been read and compared (the Heisenberg vertex operator algebra of m1 has no read source yet)"
       - id: r1
         kind: review
         text: "The axioms and both constructions match Lepowsky–Li, chapter 6, and Frenkel–Ben-Zvi, chapter 2, in their hypotheses"
