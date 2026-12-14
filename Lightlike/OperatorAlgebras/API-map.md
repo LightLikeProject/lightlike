@@ -409,7 +409,7 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
     `OperatorAlgebras.Transport.wasserstein1_le`, `OperatorAlgebras.Transport.wasserstein1_dirac`
 96. Lightlike/OperatorAlgebras/TestsWasserstein.lean - `OperatorAlgebras.Transport.diag_mem_couplings`,
     `OperatorAlgebras.Transport.wasserstein1_self`, `OperatorAlgebras.Transport.wasserstein1_dirac_pos`
-97. Lightlike/OperatorAlgebras/MongeKantorovich.lean - `OperatorAlgebras.Transport.omega`,
+97. Lightlike/OperatorAlgebras/MongeKantorovich.lean - `OperatorAlgebras.Transport.omega`, `OperatorAlgebras.Transport.exists_dual_max`,
     `OperatorAlgebras.Transport.integral_le_omega`, `OperatorAlgebras.Transport.exists_linear_le_omega`,
     `OperatorAlgebras.Transport.exists_coupling_eq_omega`, `OperatorAlgebras.Transport.dualValues`,
     `OperatorAlgebras.Transport.exists_optimal_coupling`, `OperatorAlgebras.Transport.integral_optimal_eq_sSup`
@@ -540,12 +540,14 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 130. Lightlike/OperatorAlgebras/CARWick.lean - `OperatorAlgebras.carField`,
      `OperatorAlgebras.carField_anticomm`, `OperatorAlgebras.car_wick`, `OperatorAlgebras.car_wick_two`
 131. Lightlike/OperatorAlgebras/StoneMomentum/MomentumCapstone.lean -
-     `OperatorAlgebras.StoneMomentum.stone_theorem`
+     `OperatorAlgebras.StoneMomentum.stone_theorem`, `OperatorAlgebras.UnitaryGroup.eq_expUnitary_generator`,
+     `OperatorAlgebras.UnitaryGroup.generator_invariant`, `OperatorAlgebras.UnitaryGroup.neg_generator_apply`
 132. Lightlike/OperatorAlgebras/EntropyBell.lean - `OperatorAlgebras.strong_subadditivity`,
      `OperatorAlgebras.bell_entropies`, `OperatorAlgebras.bell_conditional_entropy_neg`, `OperatorAlgebras.bell_conditional_entropy`
 133. Lightlike/OperatorAlgebras/CompactDualIso.lean - `OperatorAlgebras.compact_dual_eq_traceClass_proof`
 134. Lightlike/OperatorAlgebras/TraceClass/Banach.lean - `OperatorAlgebras.TraceClass.isTraceClass_smul`
-135. Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean - `OperatorAlgebras.TraceClass.traceNorm_mul_mul_le`
+135. Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean - `OperatorAlgebras.TraceClass.traceNorm_mul_mul_le`,
+     `OperatorAlgebras.TraceClass.isTraceClass_mul_mul_and_traceNorm_le`
 136. Lightlike/OperatorAlgebras/TraceClass/GeneralIdeal.lean -
      `OperatorAlgebras.TraceClass.trace_eq_of_hilbertBasis`
 137. Lightlike/OperatorAlgebras/TraceClass/TraceAlgebra.lean - `OperatorAlgebras.TraceClass.trace_add`,
