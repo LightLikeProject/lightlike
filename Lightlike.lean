@@ -2924,6 +2924,12 @@ import Lightlike.TemperleyLieb.MarkedComponents
 import Lightlike.TemperleyLieb.StrandLocal
 import Lightlike.TemperleyLieb.StrandMarks
 import Lightlike.TemperleyLieb.StrandBoxes
+import Lightlike.TemperleyLieb.BandBoxes
+import Lightlike.TemperleyLieb.BoxLinear
+import Lightlike.TemperleyLieb.StrandValid
+import Lightlike.TemperleyLieb.ClassKeys
+import Lightlike.TemperleyLieb.OuterRun
+import Lightlike.TemperleyLieb.OuterBox
 import Lightlike.TemperleyLieb.DartMap
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.BandMap

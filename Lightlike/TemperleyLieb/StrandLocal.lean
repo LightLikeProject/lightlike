@@ -11,6 +11,8 @@ inside a larger state, with its generators numbered from `j0`, it gives the same
 becomes the maker of the open strand `s + x`, a local generator `n + k` becomes `j0 + k`, and the open strands
 outside the window are untouched (`gRunFrom_shift`). So the part of a strand graph made by a box depends only on
 the box's word and on the makers of the strands it receives.
+
+Beyond QU2: locality of the strand graph for any word run in a window, used for any boxed or coupon network.
 -/
 
 namespace Lightlike.TemperleyLieb

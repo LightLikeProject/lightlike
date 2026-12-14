@@ -17,6 +17,8 @@ generators still to come. For a closed word this gives `ncomp_eq_loops`: the num
 graph is the number of loops of `sRun`, so the closed value is `loopVal q` to that power
 (`closedVal_sWordEval_eq_pow_ncomp`). The count is a cardinality of a quotient, so it is invariant under any
 relabelling of the vertices that keeps the edges.
+
+Beyond QU2: any isotopy-invariance argument for Temperley–Lieb or spin networks can compare loop counts through this graph.
 -/
 
 namespace Lightlike.TemperleyLieb
