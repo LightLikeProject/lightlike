@@ -2020,7 +2020,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/SchwarzschildManifold.lean
   decls: [Lightlike.schwarzschild_coordMetric, Lightlike.schwarzschild_satisfiesEinstein, Lightlike.schwarzschild_ricci_eq_zero, Lightlike.schwarzschild_exists_vacuum_connection]
-  status: proven
+  status: partial
+  gap: "the manifold is the chart domain {r > 2M, 0 < θ < π} of Schwarzschild coordinates, not the exterior region ℝ × (2M, ∞) × S² of Carroll (7.29): the axis is missing and φ is not periodic"
   tier: established
   source:
     refs:
@@ -2033,7 +2034,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/LimitCurve.lean
   decls: [Lightlike.Causal.exists_limit_curve]
-  status: proven
+  status: partial
+  gap: "Hawking–Ellis state the limit-curve lemma on the manifold; the Lean gives a causal limit curve in one chart near a point, for curves with converging endpoints"
   tier: established
   source:
     refs:
