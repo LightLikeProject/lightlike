@@ -8,6 +8,7 @@ import Lightlike.TemperleyLieb.WordMembership
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.CrossingCapMoving
+import Lightlike.TemperleyLieb.CrossingRotateCap
 import Lightlike.TemperleyLieb.Twist
 import Lightlike.TemperleyLieb.Slide
 import Lightlike.TemperleyLieb.FusionIdentity
@@ -811,6 +812,85 @@ theorem Rule.sound_R3 (D : S.C → Module.End k (ModelSpace k)) (ℓ m n : L) (s
     | exact bundleX_ybe_crossed a _ _ ap hp _ _ _
     | exact bundleX_ybe_crossed a _ _ an hn _ _ _
 
+/-- The twist eigenvalue of a band cup is the inverse of the twist scalar of the engine. -/
+lemma twistEig_self' (a : kˣ) (n : ℕ) : twistEig a n n n = (twistScal a n)⁻¹ := by
+  simp only [twistEig, twistScal, Nat.sub_self, pow_zero, mul_one]
+  rw [neg_pow, ← pow_mul, mul_inv, ← inv_pow (a : k), ← inv_pow (-1 : k), inv_neg, inv_one, mul_comm (n + 2) n]
+
+/-- The band cup with its projectors is the vertex from the empty channel. -/
+lemma jwAt_nestCup_eq_Vop (a : kˣ) (n : ℕ) (hc : Level a n) :
+    (jwAt (a ^ 2) n n * nestCup (a ^ 2) n n : Module.End k (ModelSpace k)) = sh n (Vop (a ^ 2) n n n) := by
+  have hs := jwAt_mul_nestCup_slide (a ^ 2) (l := n) (i := n) (m := n) le_rfl hc
+  rw [Nat.add_sub_cancel] at hs
+  simp only [Vop, Qab, Nat.sub_self, show n + n - 2 * n = 0 by omega, sh_mul, sh_jwAt, sh_nestCup, zero_add]
+  rw [show (jwAt (a ^ 2) n 0 : Module.End k (ModelSpace k)) = 1 from rfl, mul_one, mul_assoc, hs, ← mul_assoc,
+    show (jwAt (a ^ 2) n n : Module.End k (ModelSpace k)) = sh n (jwAt (a ^ 2) 0 n) by rw [sh_jwAt, zero_add],
+    ← sh_mul, jwAt_idem_of_level hc]
+
+/-- A level bounds the levels below it. -/
+lemma level_le {a : kˣ} {N M : ℕ} (h : Level a N) (hM : M ≤ N) : Level a M := fun j hj => h j (by omega)
+
+/-- The twist of a band cup, both crossing senses (main's `bundleX_curl_cup` in `Diagram/BandCurl.lean`). -/
+lemma bundleX_cup_twist (a : kˣ) (n : ℕ) (hc : Level a (2 * n + 2)) :
+    bundleX (a : k) (eA a) n n n * sh n (Vop (a ^ 2) n n n) = (twistScal a n)⁻¹ • sh n (Vop (a ^ 2) n n n) ∧
+    bundleX ((a : k)⁻¹) (eA a) n n n * sh n (Vop (a ^ 2) n n n) = twistScal a n • sh n (Vop (a ^ 2) n n n) := by
+  have h := congrArg (sh n) (twist_Vop' a (le_refl n) (le_refl n) hc (by omega))
+  rw [sh_mul, sh_bundleX, sh_smul, twistEig_self'] at h
+  refine ⟨h, ?_⟩
+  have hne : twistScal a n ≠ 0 := by
+    unfold twistScal; exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (pow_ne_zero _ a.ne_zero)
+  calc bundleX ((a : k)⁻¹) (eA a) n n n * sh n (Vop (a ^ 2) n n n)
+      = twistScal a n • ((twistScal a n)⁻¹ • (bundleX ((a : k)⁻¹) (eA a) n n n * sh n (Vop (a ^ 2) n n n))) := by
+        rw [smul_smul, mul_inv_cancel₀ hne, one_smul]
+    _ = twistScal a n • (bundleX ((a : k)⁻¹) (eA a) n n n *
+          (bundleX (a : k) (eA a) n n n * sh n (Vop (a ^ 2) n n n))) := by rw [h, mul_smul_comm]
+    _ = twistScal a n • sh n (Vop (a ^ 2) n n n) := by rw [← mul_assoc, bundleX_inv_mul a n n n, one_mul]
+
+/-- **A curl on a band**, both senses: the cap turns the crossing beside the cup into the inverse crossing on the
+cup, which is the twist of the cup; the zigzag then straightens the band. -/
+theorem curl_op (a : kˣ) (n : ℕ) (hc : Level a (2 * n + 2)) :
+    nestCap (a ^ 2) n n * bundleX (a : k) (eA a) 0 n n * (jwAt (a ^ 2) n n * nestCup (a ^ 2) n n) =
+      twistScal a n • (jwAt (a ^ 2) 0 n : Module.End k (ModelSpace k)) ∧
+    nestCap (a ^ 2) n n * bundleX ((a : k)⁻¹) (eA a) 0 n n * (jwAt (a ^ 2) n n * nestCup (a ^ 2) n n) =
+      (twistScal a n)⁻¹ • (jwAt (a ^ 2) 0 n : Module.End k (ModelSpace k)) := by
+  have hn : Level a n := level_le hc (by omega)
+  have hr := nestCap_bundleX_rotate (k := k) a n n 0
+  have hr' := nestCap_bundleX_inv_rotate (k := k) a n n 0
+  have hb := nestCap_jwAt_nestCup_bend_right (k := k) (a ^ 2) 0 n hn
+  simp only [zero_add] at hr hr' hb
+  rw [mul_assoc] at hb
+  obtain ⟨tp, tn⟩ := bundleX_cup_twist (k := k) a n hc
+  rw [jwAt_nestCup_eq_Vop a n hn] at hb ⊢
+  constructor
+  · rw [hr, mul_assoc, tn, mul_smul_comm, ← hb]
+  · rw [hr', mul_assoc, tp, mul_smul_comm, ← hb]
+
+/-- Soundness of `curl`: a curl on a strand is its twist. -/
+theorem Rule.sound_curl (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (ℓ : L) (s : Sense)
+    (hc : Level a (2 * ν ℓ + 2)) (X Y : List L) (h : Word.Typed (Rule.lhs (.curl ℓ s : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.curl ℓ s : Rule L S)) =
+      (((Rule.curl ℓ s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, -⟩ := h
+  have hl : Word.Typed (Rule.lhs (.curl x0 s : Rule L S)) [x0] [x0] := by
+    simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply]
+  have hr : Word.Typed (sl 0 (Gen.tw x0 s) : Word L S) [x0] [x0] := by
+    simp [Word.Typed, Word.cod, sl, Gen.src, Gen.tgt, Slice.apply]
+  simp only [Rule.rhs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul]
+  rw [show x0 :: R = [x0] ++ R from rfl, eval_split D hD hl, eval_split D hD hr]
+  congr 1
+  have hn : Level a (ν x0) := level_le hc (by omega)
+  obtain ⟨cp, cn⟩ := curl_op (k := k) a (ν x0) hc
+  simp only [Rule.lhs, Word.eval, Word.evalFrom, sl, Slice.apply, Gen.src, Gen.tgt, List.take, List.nil_append,
+    List.cons_append, colSum, List.map_nil, List.map_cons, List.sum_nil, List.sum_cons, add_zero, sh_zero_left',
+    one_mul, projOn_single]
+  cases s <;> simp only [Gen.op, sh_mul, sh_jwAt, sh_nestCup, sh_nestCap, zero_add, Units.val_inv_eq_inv_val,
+    show (fun i => modelE (a ^ 2) i) = eA (k := k) a from rfl, show (fun i => eA (k := k) a i) = eA a from rfl]
+  · rw [cp, smul_mul_assoc, jwAt_idem_of_level hn, smul_mul_assoc, one_mul]
+  · rw [cn, smul_mul_assoc, jwAt_idem_of_level hn, smul_mul_assoc, one_mul]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -829,6 +909,7 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | natCup ℓ m s => exact Rule.sound_natCup D ℓ m s X Y h
   | natCap ℓ m s => exact Rule.sound_natCap D ℓ m s X Y h
   | R3 ℓ m n s₁ s₂ s₃ => exact Rule.sound_R3 D ℓ m n s₁ s₂ s₃ hc X Y h
+  | curl ℓ s => exact Rule.sound_curl D hD ℓ s hc X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
