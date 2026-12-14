@@ -223,10 +223,10 @@
 - id: LL-0016
   title: The Casimirs of the principal series (k, ρ) are k² − ρ² − 1 and kρ
   area: Lorentz
-  file: Lightlike/Lorentz/Homogeneous.lean
-  decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
-  status: partial
-  gap: "Martin-Dussaud §7.3.6 states the Casimir values for the operators of the principal series on its representation space; the Lean values are for the differential operators on homogeneous C² functions and on functions of the chart z ∈ ℂ, not for the Casimir operators on L²(ℂ) with their domains."
+  file: Lightlike/Lorentz/PrincipalSeriesGeneratorL2.lean
+  decls: [Lightlike.Lorentz.principalSeries_casimir_L2, Lightlike.Lorentz.casimir_L2_dense_domain, Lightlike.Lorentz.PSTest.casimir1L2_toL2, Lightlike.Lorentz.PSTest.casimir2L2_toL2]
+  status: proven
+  note: "The Casimirs are built from the Stone generators of the boost and rotation one-parameter groups on L²(ℂ) and act by the two values on the charts of smooth homogeneous functions, whose span is dense; the route is the computation on homogeneous functions on ℂ² and on their charts in Homogeneous.lean (casimir1_eq, casimir2_eq, chartCasimir1_eq, chartCasimir2_eq, chart_actH, principalSeries_chart). dπ = i·A is the anti-Hermitian Lie-algebra action (A the Stone generator); in Hermitian generators the values read K² − J² = ρ² − k² + 1 and K·J = kρ, as in Martin-Dussaud (48) with p = ρ."
   tier: established
   source:
     refs:
