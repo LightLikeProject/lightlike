@@ -503,13 +503,15 @@ theorem eval_X [IsEmpty S.C] [FreeRibbon.Good a ν] (ℓ m : L) :
 theorem eval_cup [FreeRibbon.Rigid a ν] (ℓ : L) :
     evalM D hD hlev (η_ (FreeRibbon.strand ℓ) (FreeRibbon.strand ℓ : FreeRibbon k a L ν S)) =
       jwAt (a ^ 2) 0 (ν ℓ) * nestCup (a ^ 2) 0 (ν ℓ) := by
-  sorry
+  have := eval_gen D hD hlev (.cup ℓ) (typed_sl0 (.cup ℓ))
+  simp only [Gen.op, Gen.src, projOn, mul_one] at this
+  exact this
 
 /-- **The cap** (evaluation of the self-duality of `[ℓ]`) evaluates to `nestCap` after the projectors. -/
 theorem eval_cap [FreeRibbon.Rigid a ν] (ℓ : L) :
     evalM D hD hlev (ε_ (FreeRibbon.strand ℓ) (FreeRibbon.strand ℓ : FreeRibbon k a L ν S)) =
       nestCap (a ^ 2) 0 (ν ℓ) * projOn a ν [ℓ, ℓ] := by
-  sorry
+  exact eval_gen D hD hlev (.cap ℓ) (typed_sl0 (.cap ℓ))
 
 end FreeRibbon
 

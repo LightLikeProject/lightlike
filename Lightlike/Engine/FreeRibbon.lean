@@ -828,6 +828,12 @@ noncomputable instance : MonoidalCategory (FreeRibbon k a L ν S) where
   triangle X Y := by
     simp only [eqToIso.hom, eqToHom_eq_word]; exact triangle_q _ _ _
 
+/-- A generator at the left edge is typed from its source to its target. -/
+lemma typed_sl0 (g : Gen L S) : Word.Typed (sl 0 g) g.src g.tgt := by
+  unfold Word.Typed sl Word.cod
+  rw [ite_eq_left (by simp)]
+  simp [Word.cod, Slice.apply]
+
 /-- A single strand. -/
 def FreeRibbon.strand (ℓ : L) : FreeRibbon k a L ν S := ⟨[ℓ]⟩
 
@@ -892,8 +898,8 @@ example : FreeRibbon.Good (k := ℚ) (1 : ℚˣ) (fun _ : Unit => 0) := by
 level of its projector (`FreeRibbon.Rigid`). -/
 noncomputable instance [FreeRibbon.Rigid a ν] (ℓ : L) :
     ExactPairing (FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ) (FreeRibbon.strand ℓ) where
-  coevaluation' := FreeRibbon.word (sl 0 (.cup ℓ)) (by sorry)
-  evaluation' := FreeRibbon.word (sl 0 (.cap ℓ)) (by sorry)
+  coevaluation' := FreeRibbon.word (sl 0 (.cup ℓ)) (typed_sl0 (.cup ℓ))
+  evaluation' := FreeRibbon.word (sl 0 (.cap ℓ)) (typed_sl0 (.cap ℓ))
   coevaluation_evaluation' := sorry
   evaluation_coevaluation' := sorry
 
@@ -959,8 +965,8 @@ noncomputable instance [IsEmpty S.C] [FreeRibbon.Good a ν] : BraidedCategory (F
 /-- The twist of a single strand: the generator `tw ℓ pos`. -/
 noncomputable def FreeRibbon.twistStrand [FreeRibbon.Rigid a ν] (ℓ : L) : FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ ≅
     FreeRibbon.strand ℓ where
-  hom := FreeRibbon.word (sl 0 (.tw ℓ .pos)) (by sorry)
-  inv := FreeRibbon.word (sl 0 (.tw ℓ .neg)) (by sorry)
+  hom := FreeRibbon.word (sl 0 (.tw ℓ .pos)) (typed_sl0 (.tw ℓ .pos))
+  inv := FreeRibbon.word (sl 0 (.tw ℓ .neg)) (typed_sl0 (.tw ℓ .neg))
   hom_inv_id := sorry
   inv_hom_id := sorry
 
