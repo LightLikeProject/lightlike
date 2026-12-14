@@ -6676,11 +6676,12 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/BarrettCrane.lean
   decls: [Lightlike.SpinFoam.BC.simple_iff]
-  status: proven
+  status: partial
+  gap: "Perez eq. (129) states the weak simplicity criterion for every Barbero-Immirzi parameter gamma; the Lean covers gamma = 0 only."
   tier: frontier
   source:
     refs:
-      - {ref: barrett-crane-1998, location: "Section IV", check: "New Model"}
+      - {ref: perez-2013, location: "eq. (129)", check: "maximum weight"}
   review: kernel-checked
   note: "Compared with Barrett and Crane (1998), Sections III and IV (read): the paper labels the triangles of a 4-simplex with representations of SU(2) x SU(2) of the form (j, j), called simple (condition (2) of Section III), and builds the vertex of Section IV from them; this is the right-hand side n = m of the statement. The left-hand side, the weak simplicity constraint as the vanishing of Y^H (K - gamma L) Y on the image of the highest-spin embedding at gamma = 0, is the EPRL form of the constraint (the library's Spin4/EPRL.lean), which the paper does not use; the equivalence of the two is this entry's statement, not the paper's. Doubled spins n, m; the constraint is stated for every traceless X in sl(2, C) in the form of the library, eprlMap n m is the embedding of the highest-spin representation and simplicityOp 0 n m X the constraint operator. The statement is the case gamma = 0 of weak_simplicity_iff (the previous simplicity entry): the constraint holds iff n - m = gamma (n + m), which for gamma = 0 is n = m. Hypothesis 0 < n + m. A non-simple representation, spins (1/2, 0), violates it (the test not_simple_half_zero), the simple one, spins (1/2, 1/2), satisfies it (simple_half_half)."
   since: unreleased
