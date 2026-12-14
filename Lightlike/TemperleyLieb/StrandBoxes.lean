@@ -13,6 +13,8 @@ value: a box evaluates to its translated word (`sWordEval_piece_box`).
 In the strand graph, the box's part is its local run relabelled into the word (`gRunFrom_shift`); the local run of
 a marked box starts with the input zigzags, whose cups become the makers of the box's strands
 (`gRunFrom_boxW_inputs`).
+
+Beyond QU2: drawing independence for any network of coupons wired by bends, the planar part of a string-diagram calculus.
 -/
 
 namespace Lightlike.TemperleyLieb
