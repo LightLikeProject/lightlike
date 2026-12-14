@@ -690,6 +690,28 @@ _data6["issues"][0]["comments"].append(_c("bot", tk.MARK.format("proven"), "2026
 expect("tasks sync: a proof task proven on main has its issue closed, once",
        len(_on(_s6, "T-X1-P1", "close")) == 1 and "has no `sorry`" in _on(_s6, "T-X1-P1", "close")[0]["body"]
        and not _on(_sync(_ts6, _cfg2, _data6, _card)[1], "T-X1-P1", "close"))
+_ts7 = json.loads(json.dumps(_ts6))
+for _t in _ts7:
+    if _t["id"] == "T-X1-P1":
+        _t["partial"] = "LL-0001"  # proven, but rests on a partial entry
+_data7 = json.loads(json.dumps(_data))
+_data7["issues"][0].update(state="closed", reason="completed")
+_data7["issues"][0]["comments"].append(_c("bot", "Done.\n\n" + tk.MARK.format("proven"), "2026-11-06T00:00:00Z"))
+_s7 = _sync(_ts7, _cfg2, _data7, _card)[1]
+_r7 = _on(_s7, "T-X1-P1", "reopen")
+_data7b = json.loads(json.dumps(_data7))  # after the run: reopened, with its one comment
+_data7b["issues"][0].update(state="open", reason="")
+_data7b["issues"][0]["comments"].append(_c("bot", _r7[0]["body"] if _r7 else "", "2026-11-07T00:00:00Z"))
+_s7b = _sync(_ts7, _cfg2, _data7b, _card)[1]
+_data7c = json.loads(json.dumps(_data7b))  # closed again by hand afterwards
+_data7c["issues"][0].update(state="closed", reason="completed")
+_s7c = _sync(_ts7, _cfg2, _data7c, _card)[1]
+expect("tasks sync: a closed issue of a task resting on a partial entry is reopened once, with one comment",
+       len(_r7) == 1 and _r7[0]["body"].startswith("partial: rests on LL-0001, which is narrower than its cited source")
+       and tk.MARK.format("partial") in _r7[0]["body"]
+       and not [x for x in _s7 if x.get("task") == "T-X1-P1" and x["op"] in ("close", "comment")])
+expect("tasks sync: a second run on a reopened partial task does nothing to it, and never closes it",
+       not [x for x in _s7b + _s7c if x.get("task") == "T-X1-P1" and x["op"] in ("reopen", "close", "comment")])
 _kind = {t["id"]: t["kind"] for t in _ts2 + _ts6}
 expect("tasks sync: a milestone's issue is never opened or closed by `sync`, even when all its proof tasks are proven",
        not [a for a in _acts + _s1 + _s6 if a["op"] in ("create", "close") and _kind.get(a.get("task")) == "milestone"])
