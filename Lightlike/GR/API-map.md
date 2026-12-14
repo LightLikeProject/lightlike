@@ -154,6 +154,9 @@ The conformal boundary of anti-de Sitter space is the projectivised null cone of
 A matrix `Λ` with `Λᵀ η' Λ = η'` sends it to `ρ (cos τ', sin τ', ω')` with `ρ > 0` and `|ω'| = 1` [68], and the action is compatible with the product of matrices, the angle read modulo `2π` [69].
 For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `(-a² + |v|²) / ρ²` [70].
 **The isometry group of anti-de Sitter space acts conformally on its conformal boundary**: the three statements together [71].
+**Anti-de Sitter space is not globally hyperbolic, in every dimension `d + 1 ≥ 2`**: the universal cover of global
+`AdS_{d+1}`, as `ℝ` times the Poincaré ball with its time orientation `∂_t`, has a causal diamond containing the
+points `(2, R e₁)` for every `|R| < 1`, which is not compact [90].
 
 ## Lean References
 
@@ -324,6 +327,8 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 88. Lightlike/GR/MHVFiveAmplitude.lean - `SpinorHelicity.trueAmp_five`, `SpinorHelicity.trueAmp_five_point`
 89. Lightlike/GR/BCFWBadShift.lean - `SpinorHelicity.badShift_residue_misses`,
     `SpinorHelicity.goodShift_residue_recovers`, `SpinorHelicity.badAmp_eq`, `SpinorHelicity.goodAmp_eq`
+90. Lightlike/GR/AdSBall.lean - `adsBall_not_globallyHyperbolic`, `adsBallMetric`, `adsBallOrientation`,
+    `adsBall_isLorentzian`
 
 ## References
 
