@@ -9158,12 +9158,12 @@
   title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
   area: CFT
   file: Lightlike/CFT/FreeFieldCentralCharges.lean
-  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique]
+  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique, Lightlike.CFT.bosonicStringSystem_isVirasoroRel, Lightlike.CFT.superStringSystem_isVirasoroRel, Lightlike.CFT.IsVirasoroRel.tensor, Lightlike.CFT.VirMod.tensorList_isVirasoroRel]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "The cancellations are sums of the central charges of separate modules; the central charge of a tensor product of modules is not constructed. The 10 free fermions are Majorana fermions (c = 1/2 each). Comparison pending: no source location was read for this entry."
+  note: "The total Virasoro operators on a tensor product are L_m ⊗ 1 + 1 ⊗ L'_m (virTensor); IsVirasoroRel.tensor shows the central charges add, and VirMod.tensorList_isVirasoroRel iterates it over a list of modules. The total systems are bosonicStringSystem (bc ghosts and 26 free bosons of any momenta) and superStringSystem (bc and βγ ghosts, 10 free bosons, 10 Majorana fermions); the ghosts are in the integer-moded sector, and the central charge is the same in every sector (LL-0700, LL-0701). The central charges are operator identities on the Fock modules, not the T(z)T(w) operator product expansion. In addition, the Lean proves that the central charge of a nontrivial module is unique (IsVirasoroRel.unique, bcL_centralCharge_unique, bgL_centralCharge_unique). Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0704
   title: A family of MHV amplitudes with the three-point seeds and the single-diagram BCFW recursions exists, so the BCFW characterisation of the Parke–Taylor amplitudes is not vacuous
