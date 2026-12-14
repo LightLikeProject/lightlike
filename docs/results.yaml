@@ -51,7 +51,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Coordinates.lean
   decls: [Lightlike.LorentzianMetric.isLorentzianCoordMetric_coordMetric]
-  status: proven
+  status: partial
+  gap: "the title says every atlas chart; the Lean is for the preferred chart extChartAt x₀ at each point; the signature in an arbitrary chart of the maximal atlas (Sylvester's law of inertia through the transition derivative) is not proven"
   tier: established
   source:
     refs:

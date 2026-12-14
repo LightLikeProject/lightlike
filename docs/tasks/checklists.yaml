@@ -343,6 +343,7 @@ milestones:
         kind: piece
         text: "Lorentzian metrics on a manifold are defined, and their chart components are Lorentzian coordinate metrics"
         decls: [Lightlike.LorentzianMetric, Lightlike.LorentzianMetric.isLorentzianCoordMetric_coordMetric]
+        gap: "the chart components are shown Lorentzian for the preferred chart extChartAt x₀ at each point, not for every chart of the atlas"
       - id: p2
         kind: piece
         text: "Minkowski space is defined as a Lorentzian metric on ℝⁿ"
@@ -363,6 +364,7 @@ milestones:
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
         decls: []
+        gap: "LL-0003 (every chart of the atlas) and LL-0501 (every constant coordinate metric) are partial"
   GE10:
     issue: 7
     ranking: 16
