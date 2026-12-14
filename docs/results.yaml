@@ -9711,9 +9711,9 @@
   title: "The local stable and unstable manifolds of a hyperbolic fixed point of a C¹ renormalization-group flow: there is an exponential dichotomy of the linearization whose unstable subspace contains exactly the real eigenvectors with positive eigenvalues and whose stable subspace those with negative ones, the trajectories staying near the fixed point in the past (future) start exactly on a Lipschitz graph over the unstable (stable) subspace tangent to it, and ν is the inverse of the largest eigenvalue of an eigenvector in the unstable subspace"
   area: FieldTheory
   file: Lightlike/FieldTheory/RG/Manifolds.lean
-  decls: [Lightlike.FieldTheory.RG.flow_near_hyperbolic_fixedPoint, Lightlike.FieldTheory.RG.nuExponent_eq_inv_sSup_unstable, Lightlike.ODE.hyperbolic_local_manifolds]
+  decls: [Lightlike.FieldTheory.RG.flow_near_hyperbolic_fixedPoint, Lightlike.FieldTheory.RG.nuExponent_eq_inv_sSup_unstable, Lightlike.ODE.hyperbolic_local_manifolds, Lightlike.ODE.hyperbolic_local_manifolds_decay]
   status: partial
-  gap: "Teschl Theorems 9.4 and 9.5 give C^k stable and unstable manifolds (k ≥ 1 the smoothness of the flow) with the exponential decay estimate (9.21) on them; the Lean gives Lipschitz graphs tangent at the fixed point that characterize the trajectories staying near it, without the C^k regularity or the decay estimate; the topological conjugacy of Hartman–Grobman is not stated."
+  gap: "Teschl Theorems 9.4 and 9.5 give C^k manifolds on one neighbourhood, with (9.21) for every α below the spectral gap min|Re λ|; the Lean gives Lipschitz graphs, and the decay estimate for rates below the rate of the dichotomy it constructs, on a radius depending on the rate; Hartman–Grobman is not stated."
   tier: established
   source:
     refs:
