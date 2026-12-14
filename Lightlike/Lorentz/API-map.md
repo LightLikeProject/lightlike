@@ -21,7 +21,10 @@ transformations and a multiplier, in the convention of Rühl {1} and of Barrett 
 jointly continuous [3].
 
 On homogeneous functions on `ℂ²` of the matching degree, the two Casimir operators act as the
-scalars `k² − ρ² − 1` and `kρ` [4].
+scalars `k² − ρ² − 1` and `kρ` [4]. As operators on `L²(ℂ)`: the one-parameter groups of the boosts and
+rotations in the principal series are strongly continuous unitary groups, their Stone generators act on the
+charts of smooth homogeneous functions by the derivatives of the action, and the Casimirs built from them act by
+`k² − ρ² − 1` and `kρ` on the span of these vectors, which is dense in `L²(ℂ)` [133].
 
 Restricted to SU(2), the representation `(k, ρ)` is the Hilbert direct sum of the spins `|k| + ℓ`
 for `ℓ ∈ ℕ`, each occurring exactly once [5].
@@ -502,6 +505,9 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
     `Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one`, `Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one`
 132. Lightlike/Lorentz/SL2RGeneratorL2.lean - `Lorentz.SL2R.tendsto_generatorQuotient`,
     `Lorentz.SL2R.toL2_mem_domain`, `Lorentz.SL2R.generator_toL2`, `Lorentz.SL2R.casimir_principal_L2`
+133. Lightlike/Lorentz/PrincipalSeriesGeneratorL2.lean - `Lorentz.principalSeries_casimir_L2`, `Lorentz.casimir_L2_dense_domain`,
+    `Lorentz.PSTest.casimir1L2_toL2`, `Lorentz.PSTest.casimir2L2_toL2`, `Lorentz.topologicalClosure_span_toL2`,
+    `Lorentz.PSTest.tendsto_generatorQuotient_toL2`, `Lorentz.isOneParameterUnitaryGroup_boostU`, `Lorentz.isOneParameterUnitaryGroup_rotU`
 
 ## References
 

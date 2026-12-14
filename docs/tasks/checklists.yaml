@@ -621,8 +621,8 @@ milestones:
       - id: t1
         kind: trust
         text: "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho"
-        decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
-        hint: "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C)."
+        decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart, Lightlike.Lorentz.principalSeries_casimir_L2, Lightlike.Lorentz.casimir_L2_dense_domain, Lightlike.Lorentz.PSTest.casimir1L2_toL2, Lightlike.Lorentz.PSTest.casimir2L2_toL2]
+        hint: "On homogeneous functions on C^2 (casimir1_eq, casimir2_eq) and on their charts (chartCasimir1_eq, chartCasimir2_eq). On L2(C): principalSeries_casimir_L2 builds the Casimirs from the Stone generators of the boost and rotation one-parameter groups and gives the two values on the charts of smooth homogeneous functions, whose span is dense (casimir_L2_dense_domain); a core statement for the generators is not given."
         gap: "the Casimir operators on the smooth vectors of the principal series on L²(ℂ), with domains, and their two values; the Lean gives the values for the differential operators on homogeneous functions and on chart functions"
       - id: t2
         kind: trust
