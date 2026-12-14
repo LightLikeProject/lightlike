@@ -694,6 +694,20 @@ theorem isIrreducibleCAR_iff [Nontrivial E] (h : IsCAROn φ) :
     rw [carFockMap_apply]
     exact W.sum_mem fun x _ => invariant_cWord hWc x _ (hKW _ (g x).2)
 
+/-- **Dereziński, Theorem 10, part 1, for every `E`**: an irreducible representation acts on a nonzero space, and
+`E ≠ {0}` together with irreducibility holds iff the multiplicity space `K` is one-dimensional. At `E = {0}` both sides
+fail (`K = {0}`). -/
+theorem nontrivial_and_isIrreducibleCAR_iff (h : IsCAROn φ) :
+    (Nontrivial E ∧ IsIrreducibleCAR φ) ↔ Module.finrank ℂ (carVacuum φ) = 1 := by
+  constructor
+  · rintro ⟨hE, hirr⟩
+    exact (isIrreducibleCAR_iff h).1 hirr
+  · intro h1
+    have hK : Nontrivial (carVacuum φ) := Module.nontrivial_of_finrank_eq_succ h1
+    obtain ⟨v, hv⟩ := exists_ne (0 : carVacuum φ)
+    have hE : Nontrivial E := ⟨⟨(v : E), 0, fun h0 => hv (Subtype.ext h0)⟩⟩
+    exact ⟨hE, (isIrreducibleCAR_iff h).2 h1⟩
+
 end Hilbert
 
 open scoped InnerProductSpace Kronecker
