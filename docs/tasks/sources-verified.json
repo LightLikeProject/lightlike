@@ -3734,7 +3734,7 @@
   "citations_via": "OpenAlex"
  },
  "johnston-2009": {
-  "checked": "2026-11-24",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Feynman Propagator for a Free Scalar Field on a Causal Set",
@@ -3743,10 +3743,15 @@
     "verified": true,
     "snippet": "(10) ∆ := KR − KA , (18) We drop the dimension-superscripts whenever we refer to arbitrary dimension. is the causal set analogue of the Pauli-Jordan function. The matrix i∆ is skew-symmetric and Hermitian. These two prop",
     "why": null
+   },
+   "eq. (18), p. 2": {
+    "verified": true,
+    "snippet": "(18) We drop the dimension-superscripts whenever we refer to arbitrary dimension. is the causal set analogue of the Pauli-Jordan function. The matrix i∆ is skew-symmetric and Hermitian. These two properties ensure its ra",
+    "why": null
    }
   },
-  "citations": 88,
-  "citations_via": "Semantic Scholar"
+  "citations": 102,
+  "citations_via": "OpenAlex"
  },
  "junker-schrohe-2002": {
   "checked": "2026-11-11",
