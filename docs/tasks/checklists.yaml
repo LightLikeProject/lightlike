@@ -2177,7 +2177,7 @@ milestones:
       - id: t1
         kind: trust
         text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
-        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two]
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.card_stabilizer_figEights, Lightlike.FieldTheory.card_stabilizer_dumbbell, Lightlike.FieldTheory.card_stabilizer_melon]
       - id: t2
         kind: trust
         text: "A wrong symmetry factor is shown to fail"
@@ -2899,7 +2899,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Gaussian fixed point gives ν = 1/2"
-        decls: [Lightlike.FieldTheory.RG.nu_gaussian]
+        decls: [Lightlike.FieldTheory.RG.nu_gaussian, Lightlike.FieldTheory.RG.nuExponent_gaussian]
       - id: r1
         kind: review
         text: "The flow, the fixed points and ν match the cited source"

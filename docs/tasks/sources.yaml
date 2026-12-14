@@ -1260,6 +1260,10 @@ references:
     cite: "E. Witten, A mini-introduction to information theory (2018), arXiv:1805.11965"
     title: "A Mini-Introduction To Information Theory"
     arxiv: "1805.11965"
+  ebrahimi-fard-guo-kreimer-2004:
+    cite: "K. Ebrahimi-Fard, L. Guo and D. Kreimer, Spitzer's identity and the algebraic Birkhoff decomposition in pQFT, J. Phys. A 37 (2004) 11037, arXiv:hep-th/0407082"
+    title: "Spitzer's identity and the algebraic Birkhoff decomposition in pQFT"
+    arxiv: "hep-th/0407082"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]
