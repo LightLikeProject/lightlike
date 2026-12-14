@@ -55,6 +55,9 @@ Conversely, in a pointed planar quadrangulation labelled by distances, every fac
 in pairs within faces and ordered around their starts, they form a map with at least n + 1 vertices that is
 connected, so by the Euler bound it has one face: the contour of a tree whose closure is the quadrangulation.
 So the map is a bijection, and Tutte's count of rooted planar maps follows [14].
+With the pointing count and Tutte's bijection this gives Le Gall–Miermont's Corollary 5.6, that is
+the count #M_n = #Q_n = 2·3ⁿ(2n)!/(n!(n+2)!) for n ≥ 1; at n = 3 it gives 54, which the rooted maps with Euler
+characteristic 2 and connectivity dropped exceed [15].
 
 ## Lean References
 
@@ -97,6 +100,9 @@ So the map is a bijection, and Tutte's count of rooted planar maps follows [14].
    `RandomGeometry.PlanarMap.cvsMap_surjective`, `RandomGeometry.PlanarMap.cvsBijection`,
    `RandomGeometry.PlanarMap.tutteCount`, `RandomGeometry.PlanarMap.Opening.Lab.numCycles_succ`,
    `RandomGeometry.PlanarMap.Opening.Lab.firstRet_walk`, `RandomGeometry.PlanarMap.Opening.Lab.rmap_face`
+15. Lightlike/RandomGeometry/PlanarMaps/CvsCount.lean - `RandomGeometry.PlanarMap.card_rootedPlanarMap`,
+   `RandomGeometry.PlanarMap.card_rootedPlanarMap_three`, `RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two_three`,
+   `RandomGeometry.PlanarMap.formula_lt_card_rootedEulerTwo`
 
 ## References
 

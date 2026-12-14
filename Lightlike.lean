@@ -1358,6 +1358,7 @@ import Lightlike.RandomGeometry.PlanarMaps.CvsDist
 import Lightlike.RandomGeometry.PlanarMaps.CvsOpen
 import Lightlike.RandomGeometry.PlanarMaps.CvsWalk
 import Lightlike.RandomGeometry.PlanarMaps.CvsSurj
+import Lightlike.RandomGeometry.PlanarMaps.CvsCount
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
