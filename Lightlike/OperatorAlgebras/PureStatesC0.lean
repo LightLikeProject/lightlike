@@ -17,7 +17,8 @@ For a locally compact Hausdorff space `X`:
   p. 36);
 * `ext ω`: the extension `ω̃(F) = ω(F - F(∞)) + F(∞)` to `C(OnePoint X, ℂ)`, a state (`ext_mem_states`; Proposition 2.8.7,
   p. 37);
-* `isPure₀_iff_exists_eval`: the pure states of `C₀(X)` are the evaluations at the points of `X`.
+* `isPure₀_iff_exists_eval`: the pure states of `C₀(X)` are the evaluations at the points of `X`;
+* `exists_homeomorph_pureState₀`: the pure state space with the weak-* topology is homeomorphic to `X` by `x ↦ ω_x`.
 -/
 
 open scoped ComplexOrder ZeroAtInfty CompactlySupported
@@ -271,5 +272,81 @@ theorem isPure₀_iff_exists_eval (ω : C₀(X, ℂ) →ₗ[ℂ] ℂ) : IsPure�
       rfl
   · rintro ⟨x, rfl⟩
     exact isPure₀_evalAt₀ x
+
+/-! ### The pure state space of `C₀(X)` with the weak-* topology is homeomorphic to `X` -/
+
+section Topology
+
+variable (X)
+
+/-- **The pure state space** of `C₀(X)`: the pure states, as a type. -/
+def PureState₀ : Type _ := {ω : C₀(X, ℂ) →ₗ[ℂ] ℂ // IsPure₀ X ω}
+
+/-- **The weak-* topology** on the pure states of `C₀(X)`: induced by `ω ↦ ω f` for every `f ∈ C₀(X)`. -/
+noncomputable instance : TopologicalSpace (PureState₀ X) :=
+  TopologicalSpace.induced (fun ω : PureState₀ X => fun f : C₀(X, ℂ) => ω.1 f) inferInstance
+
+variable {X}
+
+/-- The evaluation at a point, as a pure state of `C₀(X)`. -/
+noncomputable def toPureState₀ (x : X) : PureState₀ X := ⟨evalAt₀ x, isPure₀_evalAt₀ x⟩
+
+/-- The evaluations depend continuously on the point, for the weak-* topology. -/
+theorem continuous_toPureState₀ : Continuous (toPureState₀ : X → PureState₀ X) :=
+  continuous_induced_rng.2 (continuous_pi fun f => by simpa [toPureState₀, evalAt₀_apply] using f.continuous)
+
+/-- The extension `ω ↦ ω̃` as a map of pure state spaces, `C₀(X)` to `C(X̃)`. -/
+noncomputable def extPure (ω : PureState₀ X) : PureState (OnePoint X) := ⟨ext ω.1, isPure_ext ω.2⟩
+
+/-- The extension is continuous for the weak-* topologies: `ω̃(F) = ω(F - F(∞)) + F(∞)`. -/
+theorem continuous_extPure : Continuous (extPure : PureState₀ X → PureState (OnePoint X)) := by
+  refine continuous_induced_rng.2 (continuous_pi fun F => ?_)
+  show Continuous fun ω : PureState₀ X => ω.1 (restr F) + F ∞
+  have h1 : Continuous fun ω : PureState₀ X => fun f : C₀(X, ℂ) => ω.1 f := continuous_induced_dom
+  exact ((continuous_apply (restr F)).comp h1).add continuous_const
+
+/-- The extension of the evaluation at `x` is the evaluation at `x` in `X̃`. -/
+theorem extPure_toPureState₀ (x : X) : extPure (toPureState₀ x) = toPureState (x : OnePoint X) :=
+  Subtype.ext (ext_evalAt₀ x)
+
+/-- **Distinct points give distinct evaluations** on `C₀(X)` (through the compact case on `X̃`). -/
+theorem toPureState₀_injective : Function.Injective (toPureState₀ : X → PureState₀ X) := by
+  intro x y h
+  have := congrArg extPure h
+  rw [extPure_toPureState₀, extPure_toPureState₀] at this
+  exact OnePoint.coe_injective (toPureState_injective this)
+
+/-- Every pure state of `C₀(X)` is an evaluation at a point (`isPure₀_iff_exists_eval`). -/
+theorem toPureState₀_surjective : Function.Surjective (toPureState₀ : X → PureState₀ X) := by
+  rintro ⟨ω, hω⟩
+  obtain ⟨x, rfl⟩ := (isPure₀_iff_exists_eval ω).1 hω
+  exact ⟨x, rfl⟩
+
+/-- The homeomorphism `x ↦ ω_x` of `X` onto the pure state space of `C₀(X)`. The inverse is continuous because, read
+in `X̃`, it is the extension followed by the inverse of the compact case, and `X → X̃` is an embedding. -/
+noncomputable def pureStateHomeomorph₀ : X ≃ₜ PureState₀ X where
+  toEquiv := Equiv.ofBijective toPureState₀ ⟨toPureState₀_injective, toPureState₀_surjective⟩
+  continuous_toFun := continuous_toPureState₀
+  continuous_invFun := by
+    rw [OnePoint.isOpenEmbedding_coe.isEmbedding.continuous_iff]
+    have h : ((↑) : X → OnePoint X) ∘ (Equiv.ofBijective toPureState₀
+        ⟨toPureState₀_injective, toPureState₀_surjective⟩).symm =
+        (pureStateHomeomorph (X := OnePoint X)).symm ∘ extPure := by
+      funext ω
+      obtain ⟨x, rfl⟩ := toPureState₀_surjective ω
+      simp only [Function.comp_apply, extPure_toPureState₀]
+      rw [show (Equiv.ofBijective toPureState₀ ⟨toPureState₀_injective, toPureState₀_surjective⟩).symm
+          (toPureState₀ x) = x from (Equiv.ofBijective _ _).symm_apply_apply x,
+        ← pureStateHomeomorph_apply, Homeomorph.symm_apply_apply]
+    have hc := (pureStateHomeomorph (X := OnePoint X)).symm.continuous.comp continuous_extPure
+    rw [← h] at hc
+    exact hc
+
+/-- **The pure state space of `C₀(X)` with the weak-* topology is homeomorphic to `X`** (Landsman, Theorem 2.12.9,
+p. 46, for locally compact `X`), by `x ↦ ω_x`. -/
+theorem exists_homeomorph_pureState₀ : ∃ e : X ≃ₜ PureState₀ X, ∀ x, (e x).1 = evalAt₀ x :=
+  ⟨pureStateHomeomorph₀, fun _ => rfl⟩
+
+end Topology
 
 end Lightlike.OperatorAlgebras.PureStates
