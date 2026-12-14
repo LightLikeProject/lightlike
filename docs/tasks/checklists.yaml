@@ -698,8 +698,8 @@ milestones:
       - id: t1
         kind: trust
         text: "The Casimir values of the principal and discrete series"
-        decls: [Lightlike.Lorentz.SL2R.casimir_principal, Lightlike.Lorentz.SL2R.casimir_discrete, Lightlike.Lorentz.SL2RPlancherel.casimir_complementary, Lightlike.Lorentz.SL2R.generator_toL2, Lightlike.Lorentz.SL2R.casimir_principal_L2]
-        gap: "the discrete series: casimir_discrete is a pointwise identity for holomorphic functions on the upper half-plane, not a statement about the Stone generators of discreteSeries on the Bergman space; the principal-series L² statement covers the smooth compactly supported vectors"
+        decls: [Lightlike.Lorentz.SL2R.casimir_principal, Lightlike.Lorentz.SL2R.casimir_discrete, Lightlike.Lorentz.SL2RPlancherel.casimir_complementary, Lightlike.Lorentz.SL2R.generator_toL2, Lightlike.Lorentz.SL2R.casimir_principal_L2, Lightlike.Lorentz.SL2R.casimir_discrete_L2, Lightlike.Lorentz.SL2R.casimirD_kEl]
+        gap: "the principal-series L² statement covers the smooth compactly supported vectors; that they are dense in L²(ℝ) is not stated (the discrete-series statement is on a dense span)"
       - id: t2
         kind: trust
         text: "The Plancherel density of the principal series is proportional to rho tanh(pi rho)"
