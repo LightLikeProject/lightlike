@@ -1544,7 +1544,7 @@
   "citations_via": "OpenAlex"
  },
  "carlip-2014": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Black Hole Thermodynamics",
@@ -1552,6 +1552,11 @@
    "Section 2": {
     "verified": true,
     "snippet": "2. The area of the event horizon of a black hole never decreases, δAhor ≥ 0. (2.2) 3. It is impossible",
+    "why": null
+   },
+   "eq. (2.1)": {
+    "verified": true,
+    "snippet": "(2.1) 8πG where ΩH is the angular velocity and ΦH is the electric potential at the horizon. 2. The area of the event horizon of a black hole never decreases, δAhor ≥ 0. (2.2) 3. It is impossible by any procedure to reduc",
     "why": null
    },
    "eq. (5.9)": {
@@ -1565,7 +1570,7 @@
     "why": null
    }
   },
-  "citations": 32,
+  "citations": 33,
   "citations_via": "Semantic Scholar"
  },
  "carroll-1997": {
@@ -6400,11 +6405,16 @@
   "citations_via": "Semantic Scholar"
  },
  "townsend-1997": {
-  "checked": "2026-12-10",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Black Holes",
   "locations": {
+   "eq. (6.77)": {
+    "verified": true,
+    "snippet": "(6.77) 4π where ΦH is the co-rotating electric potential on the horizon (see Question III.6&7). 6.2.3 First Law If a stationary black hole of mass M , charge Q and angular momentum J, with future event horizon of surface",
+    "why": null
+   },
    "eqs. (4.31)-(4.32), pp. 84-85": {
     "verified": true,
     "snippet": "(4.31) 84 where a J ΩH = 2 + a2 = h √ i (4.32) r+ 2M M2 + M4 − J2 In coordinates for which k = ∂/∂t and m = ∂/∂φ we have that ξ µ ∂µ (φ − ΩH t) = 0 (4.33) i.e. φ = ΩH t + constant, on orbits of ξ, whereas φ is constant o",
