@@ -645,6 +645,7 @@ tasks:
     file: "Tasks/GE6/T_GE6_P4.lean"
     decl: "Lightlike.kerr_mass_zero"
     promoted_to: "Lightlike.kerrMetric_zero_mass"
+    partial: "LL-0622"
     routes: ["Entrywise: `Matrix.ext` with `fin_cases`, then `simp [kerrMetric, kerrD]` and `field_simp`."]
     lock: "82a83265e184a5a9"
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
@@ -3759,6 +3760,7 @@ tasks:
     file: "Tasks/CA/T_CA1_P1.lean"
     decl: "Lightlike.Canonical.bracket_momentum_hamiltonian"
     duplicate_of: "LL-0147"
+    partial: "LL-0147"
     routes: ["Covariance of the scalar density `√h R` under the flow of `ξ`, from `Lightlike.scalarCurvature_pullback`, and the first variation of the scalar curvature.", "Hojman–Kuchař–Teitelboim (1976) and Thiemann (2007), Chapter 1: the hypersurface deformation algebra."]
     labels: ["proof-task", "area: canonical-qg", "size: L", "research-level"]
   - id: "T-CA1-P2"
@@ -3778,6 +3780,7 @@ tasks:
     file: "Tasks/CA/T_CA1_P2.lean"
     decl: "Lightlike.Canonical.bracket_hamiltonian_hamiltonian"
     duplicate_of: "LL-0153"
+    partial: "LL-0153"
     routes: ["The first variation of `√h R` (Palatini identity in coordinates), an integration by parts, and the antisymmetry in `N, M`.", "Hojman–Kuchař–Teitelboim (1976) and Thiemann (2007), Chapter 1: the hypersurface deformation algebra."]
     labels: ["proof-task", "area: canonical-qg", "size: L", "research-level"]
   - id: "T-CA1-P3"
