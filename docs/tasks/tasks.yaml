@@ -5255,7 +5255,7 @@ tasks:
     area: "spin-foams"
     tier: "frontier"
     source_class: "sourced"
-    source: "eprl-2008; engle-pereira-2009, Section 4"
+    source: "eprl-2008; engle-pereira-2009, Section 4; ding-rovelli-2010, eq. (24)"
     priority: 9
     priority_basis: "highly cited"
     size: "L"

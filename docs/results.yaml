@@ -529,8 +529,7 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
-      - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
+      - {ref: perez-2013, location: "eq. (172)", check: "maximum weight"}
   review: kernel-checked
   since: 0.1.0
 - id: LL-0040
@@ -563,14 +562,15 @@
   area: Regge
   file: Lightlike/Regge/Schlaefli.lean
   decls: [Lightlike.Regge.schlaefli]
-  status: proven
+  status: partial
+  gap: "the Schläfli identity for an n-simplex in every dimension n, eq. (8) of Dittrich, Freidel and Speziale; only the tetrahedron (n = 3) is proved"
   tier: established
   main: true
   source:
     refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (17)", check: "3d Schläfli identity"}
+      - {ref: dittrich-freidel-speziale-2007, location: "eq. (8)", check: "Schläfli identity"}
   review: kernel-checked
-  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. This is the 3d Schläfli identity of Dittrich, Freidel and Speziale, Section 3 (after eq. (17)); their eq. (8) is the n-simplex identity, whose general case, which the 4-simplex needs, is not formalized here."
+  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. The cited identity, eq. (8) of Dittrich, Freidel and Speziale, holds for an n-simplex; the general case, which the 4-simplex needs, is not formalized here."
   since: 0.1.0
 - id: LL-0043
   title: The Regge equations are the vanishing of the interior deficit angles, in 3D
@@ -968,7 +968,7 @@
   title: Detailed balance and weighted orthogonality of the q-6j rows for different sixth colours
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/SixJOrth.lean
-  decls: [Lightlike.TV.Refl.sixj_offdiag]
+  decls: [Lightlike.TV.Refl.sixj_balance, Lightlike.TV.Refl.sixj_offdiag]
   status: proven
   tier: established
   source:
@@ -982,8 +982,8 @@
 - id: LL-0073
   title: The weighted norms of all rows and columns of the q-6j matrix are one common constant
   area: TuraevViro
-  file: Lightlike/TuraevViro/Reflect/GramConst.lean
-  decls: [Lightlike.TV.Refl.gram_const]
+  file: Lightlike/TuraevViro/Reflect/SixJNorm.lean
+  decls: [Lightlike.TV.Refl.gram_const, Lightlike.TV.Refl.sixj_norm_const]
   status: proven
   tier: established
   source:
@@ -4855,8 +4855,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005). In dimension 4 with Λ = 0, G = κ T, κ > 0 and the strong energy condition for the field T: for a unit (g(V,V) = -1) geodesic rotation-free field V along an integral curve on [0, L) with Θ(γ 0) < 0, L ≤ 3/|Θ(γ 0)|. By strongECField_iff_ricci the strong condition is Ric(ξ,ξ) ≥ 0, and then raychaudhuri_focusing_manifold applies. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -4869,8 +4868,7 @@
   tier: established
   source:
     refs:
-      - {ref: carroll-1997, location: "Chapter 4"}
-      - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: kontou-sanders-2020, location: "eq. (106)", check: "diverges"}
   review: kernel-checked
   note: "GE3 (G1-005). The same hypotheses as the focusing theorem with Θ(γ 0) ≤ C < 0: L ≤ 3/|C|, built on hawking_bound_manifold. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
@@ -5528,33 +5526,42 @@
   area: Lorentz
   file: Lightlike/Lorentz/PrincipalSeries.lean
   decls: [Lightlike.Lorentz.principalSeries_one, Lightlike.Lorentz.principalSeries_norm, Lightlike.Lorentz.principalSeries_inner]
-  status: proven
+  status: partial
+  gap: "the cited statement is that the principal series is a unitary representation (homomorphism, continuous action and preserved scalar product, Martin-Dussaud §2.8 and §7.3); these declarations give the unit and the preservation of norm and inner product only, the homomorphism and the continuity being separate entries"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for these three statements (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3, for the unitarity of the principal series in LL-0015, whose theorems are the bundled forms principalSeries_mem_unitary and principalSeries_mul). Here n is an integer and rho a real number; the representation is the one defined in PrincipalSeries.lean on L2 of the plane C. Proved for all n, rho, g and functions, with no hypotheses."
+  note: "Martin-Dussaud §7.2 states that the principal series (ρ, m) on L²(C) is unitary, in the sense of §2.8 (homomorphism, continuous action, scalar product preserved); these three statements are the unit and the preservation of norm and inner product, the homomorphism is LL-0015 and continuity LL-0420 (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3, for the unitarity of the principal series in LL-0015, whose theorems are the bundled forms principalSeries_mem_unitary and principalSeries_mul). Here n is an integer and rho a real number; the representation is the one defined in PrincipalSeries.lean on L2 of the plane C. Proved for all n, rho, g and functions, with no hypotheses."
   since: unreleased
 - id: LL-0420
   title: "The principal series of SL(2,ℂ) is strongly continuous: g ↦ π_{n,ρ}(g) f is continuous in g for every f ∈ L²(ℂ), and the action map (g, f) ↦ π_{n,ρ}(g) f is jointly continuous"
   area: Lorentz
   file: Lightlike/Lorentz/Continuity.lean
   decls: [Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
-  status: proven
+  status: partial
+  gap: "the cited statement is that the principal series is a unitary representation (Martin-Dussaud §2.8 and §7.3); these declarations give the continuity of the action only, not the homomorphism and unitarity parts"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location. The proof is the standard density argument: continuity on compactly supported continuous functions plus the uniform bound from unitarity (principalSeries_norm). Proved for all n, rho, with no hypotheses."
+  note: "Martin-Dussaud §2.8 includes the continuity of the action map in the definition of a representation and §7.3.1 states that the principal series is a unitary representation; this entry is the continuity part. The proof is the standard density argument: continuity on compactly supported continuous functions plus the uniform bound from unitarity (principalSeries_norm). Proved for all n, rho, with no hypotheses."
   since: unreleased
 - id: LL-0421
   title: "The principal series (n, ρ) restricted to SU(2): the spin-(|n|/2 + ℓ) vectors are carried equivariantly into L²(ℂ), and a linear map from a spin-m/2 space that intertwines SU(2) with the principal series is zero unless m = 2ℓ + |n| for some ℓ"
   area: Lorentz
   file: Lightlike/Lorentz/SU2Decomposition.lean
   decls: [Lightlike.Lorentz.principalSeries_suV, Lightlike.Lorentz.intertwiner_eq_zero]
-  status: proven
+  status: partial
+  gap: "the cited decomposition (Martin-Dussaud §7.3.5, eq. (38)) states that the spin |k| + l subspaces, each once, span the representation; these declarations give the SU(2) embeddings and the vanishing of intertwiners for other spins, not the spanning or multiplicity one"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3.4, for the decomposition itself in LL-0017). The statement intertwiner_eq_zero has the hypotheses that m is not of the form 2 l + |n| for any natural number l and that S is an SU(2) intertwiner of the spin-m/2 representation with the principal series (IsPSIntertwiner), both stated in the Lean theorem; it is a theorem about all such S, not conditional on an unproved proposition. With principalSeries_isHilbertSum and intertwiner_eq_smul (LL-0017) it gives that each spin occurs once."
+  note: "Martin-Dussaud §7.3.5, eq. (38), states the full SU(2) decomposition; this entry gives the embeddings and the vanishing of intertwiners for other spins, while spanning and multiplicity one are principalSeries_isHilbertSum and intertwiner_eq_smul (the library cites Knapp 1986, Chapter II, and Martin-Dussaud 2019, section 7.3.4, for the decomposition itself in LL-0017). The statement intertwiner_eq_zero has the hypotheses that m is not of the form 2 l + |n| for any natural number l and that S is an SU(2) intertwiner of the spin-m/2 representation with the principal series (IsPSIntertwiner), both stated in the Lean theorem; it is a theorem about all such S, not conditional on an unproved proposition. With principalSeries_isHilbertSum and intertwiner_eq_smul (LL-0017) it gives that each spin occurs once."
   since: unreleased
 - id: LL-0422
   title: "The Haar measure of SL(2,ℂ) has infinite total volume: haar univ = ⊤"
@@ -5572,11 +5579,14 @@
   area: Lorentz
   file: Lightlike/Lorentz/HaarChart.lean
   decls: [Lightlike.Lorentz.isHaarMeasure_haarC]
-  status: proven
+  status: partial
+  gap: "the cited Haar measure (Martin-Dussaud §2.7, eq. (59)) is in the chart a12 ≠ 0 with density |a12|^-2; the Lean statement is the chart d ≠ 0 with density |d|^-2, and their equivalence by left multiplication by [[0,1],[-1,0]] is not stated in the source or the Lean"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: martin-dussaud-2019, location: "§2.7", check: "invariant"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for the chart density |d|^-2 (the library cites Knapp 1986, Chapter II, in LL-0014 for unimodularity). Proved by the explicit chart computation in HaarChart.lean; the Lean declaration is an instance (haarC.IsHaarMeasure). No hypotheses."
+  note: "Martin-Dussaud §2.7, eq. (59), gives the Haar measure in the chart a12 ≠ 0 with density |a12|^-2; the chart d ≠ 0 with density |d|^-2 used here is its image under left multiplication by [[0,1],[-1,0]], which the source does not state (the library cites Knapp 1986, Chapter II, in LL-0014 for unimodularity). Proved by the explicit chart computation in HaarChart.lean; the Lean declaration is an instance (haarC.IsHaarMeasure). No hypotheses."
   since: unreleased
 - id: LL-0424
   title: In a geometric triangulation of a region of 3-space every interior edge has deficit angle zero, and the Regge action is a pure boundary term
@@ -6183,8 +6193,8 @@
   tier: established
   source:
     refs:
-      - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (20)", check: "2j"}
+      - {ref: livine-speziale-2007, location: "eq. (44)", check: "scalar product"}
   review: kernel-checked
   note: "The coherent state of spin j = n/2 and group element g is cohState n g = spinMat n g applied to the highest weight vector. For 2×2 matrices (and so for SU(2) elements) g, h its overlap is ⟨j, g | j, h⟩ = ((gᴴ h)₀₀)^n (inner_cohState); for SU(2) elements the modulus squared is ((1 + ν(g)·ν(h))/2)^n with ν the Bloch normal vector, the point of the sphere to which g sends the highest weight (normSq_inner_cohState); for Spin(4) = SU(2) × SU(2) with the spins n and m the overlap is the product ((g₁ᴴ h₁)₀₀)^n ((g₂ᴴ h₂)₀₀)^m (inner_cohState4). Source locations: the chapter of Perelomov on the rotation group (the SU(2) coherent states) and the abstract of Livine–Speziale (coherent states for the vertex), chapter and abstract level only: no formula was compared at an equation number."
   since: unreleased
@@ -6198,7 +6208,7 @@
   tier: established
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "group averaging"}
   review: kernel-checked
   note: "For a node with N links of doubled spins J_a, ρ(g) = ⊗_a D^{J_a/2}(g) is a unitary representation of SU(2) on the functions on Π_a Fin(J_a + 1) and avgP J is the Haar integral of ρ over SU(2). The matrix avgP J fixes the invariant vectors, has invariant range, is Hermitian and idempotent (avgP_mul_avgP), hence the orthogonal projection onto the invariant subspace. The coherent intertwiner cohInt J g = avgP J (⊗_a cohState (J a) (g a)) is invariant (cohInt_isInvariantN). The definition of the coherent intertwiners as a group average of tensor products of coherent states is that of Livine–Speziale (abstract and the definition in the text); the comparison is at the level of the abstract only."
   since: unreleased
@@ -8617,9 +8627,12 @@
   area: Lorentz
   file: Lightlike/Lorentz/EPRLTwisted.lean
   decls: [Lightlike.Lorentz.eprlAmplitude, Lightlike.Lorentz.eprlAmplitude_eq_integral, Lightlike.Lorentz.integrable_eprlAmplitude_integrand, Lightlike.Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top]
-  status: proven
+  status: partial
+  gap: "Engle and Pereira (Section 4) prove the finiteness of the vertex for all labels {ρ, N, k, i} before the simplicity constraints and every finite Immirzi parameter; these declarations give it only for the labels k = j, ρ = γ(j+1)"
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
   review: kernel-checked
   note: "The twist ε: e_m ↦ (-1)^m e_{J−m} on the legs b > a is moved onto the coefficients (eprlTwist), so the twisted amplitude is the untwisted vertex of another coefficient array, and the finiteness of LL-0046, which holds for every array, applies. The convention follows the module docstring of Lightlike/Lorentz/EPRL.lean; arXiv:0711.0146 (Sec. IV, eqs. (38)-(41)) and arXiv:0705.2388 were read and do not define ε, so the convention is not matched against a source. Finiteness does not depend on the convention."
   since: unreleased

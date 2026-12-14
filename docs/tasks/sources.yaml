@@ -1073,6 +1073,10 @@ references:
     cite: "Etera R. Livine and Simone Speziale, A new spinfoam vertex for quantum gravity, arXiv:0705.0674 (2007)"
     title: "A new spinfoam vertex for quantum gravity"
     arxiv: "0705.0674"
+  ding-rovelli-2010:
+    cite: "You Ding and Carlo Rovelli, Physical boundary Hilbert space and volume operator in the Lorentzian new spin-foam theory, Class. Quantum Grav. 27 (2010) 205003, arXiv:1006.1294"
+    title: "Physical boundary Hilbert space and volume operator in the Lorentzian new spin-foam theory"
+    arxiv: "1006.1294"
   conrady-freidel-2009:
     cite: "Florian Conrady and Laurent Freidel, Quantum geometry from phase space reduction, arXiv:0902.0351 (2009)"
     title: "Quantum geometry from phase space reduction"
@@ -1480,6 +1484,7 @@ milestones:
     refs:
       - {ref: eprl-2008, location: "Abstract", check: "Lorentzian"}
       - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
+      - {ref: ding-rovelli-2010, location: "eq. (24)", check: "γ(j + 1)"}
   SF8:
     class: sourced
     refs:
