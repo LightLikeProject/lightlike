@@ -600,7 +600,7 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 
 - **Area:** OperatorAlgebras
 - **Does:** The Weyl (CCR) representations on Fock space, the Stone–von Neumann theorem for finitely many degrees of freedom (Gaussian kernel identity), the reduction of implementability of a Bogoliubov map to a Gaussian vector, irreducibility of the Fock representation through coherent vectors, and one-slot embeddings h ⊗ 1 for second quantization.
-- **Files:** `OperatorAlgebras/FockIrreducible.lean`, `OperatorAlgebras/FockReduction.lean`, `OperatorAlgebras/FockVacuumAverage.lean`, `OperatorAlgebras/GaussKernel.lean`, `OperatorAlgebras/StoneVN.lean`, `OperatorAlgebras/SecondQuantSlot.lean`, `OperatorAlgebras/FockUnique.lean`
+- **Files:** `OperatorAlgebras/FockExists.lean`, `OperatorAlgebras/FockReduction.lean`, `OperatorAlgebras/FockVacuumAverage.lean`, `OperatorAlgebras/GaussKernel.lean`, `OperatorAlgebras/StoneVN.lean`, `OperatorAlgebras/SecondQuantSlot.lean`, `OperatorAlgebras/FockUnique.lean`
 - **Key declarations:** `OperatorAlgebras.CCRRep.IsIrreducible`, `OperatorAlgebras.gaussian_vector_of_implements`, `OperatorAlgebras.implements_of_gaussian_vector`, `OperatorAlgebras.symp_eq_real_inner`, `OperatorAlgebras.SecondQuantSlot.slotMap`, `OperatorAlgebras.fockUnitary`, `OperatorAlgebras.fockUnitary_spec`
 - **Used in:** 7 files in 2 areas, 1 outside OperatorAlgebras; e.g. `Errata/DerezinskiZeroSpace.lean`, `OperatorAlgebras/GaussAvg.lean`, `OperatorAlgebras/SecondQuantWedge.lean`
 
