@@ -21,6 +21,10 @@ On the projective twistor space `CP3 = ℙ ℂ (Fin 2 ⊕ Fin 2 → ℂ)` the si
 (`mem_PTplus_mk`, ..., `cp3_partition`), each is nonempty, and `PT = {π ≠ 0}` is ADM's
 `CP³ - CP¹`. The lines of real points lie in `PN ∩ PT` (`mk_incidencePenrose_mem`).
 
+In the coordinates of `TwistorConformal.lean`, the twistor line of `x` consists of null twistors iff `x` is a real
+point (`twistorLine_null_iff`), and the stabilizer of the infinity twistor in SU(2, 2) is the Poincaré group
+(`isSU22_and_fixesInfinity_iff`).
+
 ## References
 
 * M. Atiyah, M. Dunajski, L. Mason, *Twistor theory at fifty*, arXiv:1704.07464, §2.1, p. 7: `PT`

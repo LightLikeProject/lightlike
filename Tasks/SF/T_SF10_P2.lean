@@ -85,7 +85,8 @@ namespace Lightlike.Asymptotics.Lorentzian
 `lorVertex_asymptotics_fixChart`): for positive spin parameters `j`, `p = γ j`, unit boundary spinors, closure
 of the normals at every node and nondegenerate boundary data (at each node the normals span `ℝ³`), at every
 point `x` of the chart domain with `Re S(x) = 0` and `dS(x) = 0` the matrix `-H(x)` has nonzero determinant.
-The hypotheses are the natural ones; whether they suffice is part of the task. -/
+The hypotheses are the natural ones; whether they suffice is part of the task. Barrett et al. (2010), eq. (57),
+divide by `√det H` at the critical points: they assume `det H ≠ 0` there and do not state or prove it. -/
 theorem lorHessian_invertible_at_critical {j p : Fin 10 → ℝ} {γ : ℝ} (hj : ∀ k, 0 < j k)
     (hp : ∀ k, p k = γ * j k) {g : BdryData}
     (hξ : ∀ k, ‖firstCol (g k 0)‖ = 1) (hξ' : ∀ k, ‖firstCol (g k 1)‖ = 1)
