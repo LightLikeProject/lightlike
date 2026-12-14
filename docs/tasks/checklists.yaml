@@ -755,7 +755,7 @@ milestones:
       - id: m3
         kind: main
         text: "L2(G) is the Hilbert direct sum of the isotypic components End(V_pi), indexed by the irreducible classes"
-        decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_haar]
+        decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_haar, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv]
       - id: p1
         kind: piece
         text: "The span of matrix coefficients, the irreducible classes and the isotypic component are defined"

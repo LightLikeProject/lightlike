@@ -3802,7 +3802,7 @@
   title: "Peter–Weyl (Hilbert sum form): L²(G) of a compact group with a Haar measure is the Hilbert direct sum of the isotypic components of the irreducible unitary representation classes"
   area: SU2
   file: Lightlike/HarmonicAnalysis/PeterWeylIsotypic.lean
-  decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum]
+  decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
   status: proven
   tier: established
   source:
