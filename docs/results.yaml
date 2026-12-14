@@ -3901,7 +3901,7 @@
       - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
   review: kernel-checked
   hypotheses: [Lightlike.Dirac.CurvPairSymm, Lightlike.Dirac.CurvBianchi]
-  note: "Conditional (inventory, 25 Nov 2026) on the pair symmetry and the first Bianchi identity of the frame curvature (hypotheses hP, hB: CurvPairSymm, CurvBianchi). Both are derived elsewhere on main: lichnerowicz_general' (Lightlike/Dirac/CurvatureSymmetry.lean) derives the pair symmetry from the Bianchi identity, and lichnerowicz_frame_general (Lightlike/Dirac/LichnerowiczFrame.lean) proves the same formula with neither hypothesis. It is not this entry's statement, because its conditions are stronger: a C² frame (not only differentiable), a frame linearly independent at x, and the skewness, bracket and torsion relations on a neighbourhood of x (not only at x). That theorem is left for a later entry of its own. Compared with Friedrich and Kirchberg, arXiv:math/0104121, the Schrödinger-Lichnerowicz formula (11), nabla*nabla = D^2 - R/4 (read; the formula is displayed in the proof of the Weitzenböck estimate, not at the start). Differences: REPRESENTATION, the statement is local, for V-valued C^2 functions on R^n with a Clifford representation (no spinor bundle, no spin structure), a torsion-free skew frame connection with structure functions and the Riemann pair and first Bianchi symmetries as hypotheses (the symmetries are not derived from torsion freeness), and it is pointwise at a point x, so it is not the global operator identity on a closed spin manifold. The Bochner Laplacian is the frame Hessian trace -sum hessF f x i i. Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry."
+  note: "Conditional (inventory, 25 Nov 2026) on the pair symmetry and the first Bianchi identity of the frame curvature (hypotheses hP, hB: CurvPairSymm, CurvBianchi). Both are derived elsewhere on main: lichnerowicz_general' (Lightlike/Dirac/CurvatureSymmetry.lean) derives the pair symmetry from the Bianchi identity, and lichnerowicz_frame_general (Lightlike/Dirac/LichnerowiczFrame.lean) proves the same formula with neither hypothesis. It is the form without the two curvature hypotheses, catalogued as its own entry (Lightlike/Dirac/LichnerowiczFrame.lean): there the pair symmetry and the first Bianchi identity are derived (curvF_bianchi_frame) from a C² frame, linearly independent at x, with the skewness, bracket and torsion relations on a neighbourhood of x, conditions that a smooth frame of the source's spin manifold satisfies; at a single point (lichnerowicz_general) they cannot be derived, which is why that form assumes them. Compared with Friedrich and Kirchberg, arXiv:math/0104121, the Schrödinger-Lichnerowicz formula (11), nabla*nabla = D^2 - R/4 (read; the formula is displayed in the proof of the Weitzenböck estimate, not at the start). Differences: REPRESENTATION, the statement is local, for V-valued C^2 functions on R^n with a Clifford representation (no spinor bundle, no spin structure), a torsion-free skew frame connection with structure functions, and in lichnerowicz_general the Riemann pair and first Bianchi symmetries as hypotheses (derived in lichnerowicz_frame_general), and it is pointwise at a point x, so it is not the global operator identity on a closed spin manifold. The Bochner Laplacian is the frame Hessian trace -sum hessF f x i i. Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry."
   since: unreleased
 - id: LL-0292
   title: "Friedrich's eigenvalue bound on the round sphere in the stereographic chart: a nonzero compactly supported C^2 eigenspinor of the Dirac operator has lambda^2 at least n^2/4 (n at least 2)"
@@ -5219,7 +5219,7 @@
     refs:
       - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "A3"}
   review: kernel-checked
-  note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
+  note: "Compared with Elvang-Huang (2.72) and (2.77) (the three-gluon amplitude from the Feynman rules, then <12>^3/(<23><31>), read). The proof evaluates the vertex rule bgAmplitude_three on the polarizations of (2.49)-(2.50) and uses only momentum conservation (three contractions); the angle brackets need to be nonzero. With independent references for every leg (|q₁], |q₂] and ⟨q₃| for 1⁻2⁻3⁺, as in (2.73)-(2.77)) the same values hold (bgAmplitude_three_mmp_refs, bgAmplitude_three_mpm_refs in Lightlike/GR/MHVRefs.lean, catalogued as their own entry), from the reference independence bgAmplitude_refs and momentum conservation, which makes the common-reference brackets nonzero. WEAKER: three gluons only; the n-point MHV amplitudes from the Feynman rules (needing the BCFW large-z falloff) are not covered, so the conditional LL-0267 stays conditional."
   since: unreleased
 - id: LL-0394
   title: "The BCFW large-z falloff for the colour-ordered Feynman amplitudes in the MHV configuration: under the [0,1> shift |0^] = |0] + z|1], |1^> = |1> - z|0> of a negative gluon 0 and its positive neighbour 1, with the second negative gluon at any position j ≥ 2 and the polarizations of Elvang-Huang (2.49)-(2.50) with constant reference spinors, the Berends-Giele amplitude of any number of gluons tends to 0 as z tends to infinity (generic kinematics)"
@@ -9568,4 +9568,31 @@
   source: structural
   review: kernel-checked
   note: "Library route lemma (of LL-0637, the local star identity of the 3-3 move); no published source states it in this form. The gate-vanishing half of the 3-3 move. For every r and every colouring c with colours ≤ r - 2 whose 18 boundary triads are admissible (star33BeforeBdry: the six triads away from the slots and from the faces 012, 0123 in each of the 4-simplices 01245, 01235, 01234) and for which no colouring of 0123 and 012 admits the glued host (¬ star33JoinAdm r c), the ungated joined word ⟨T'' · sh_s Q(x, y) · B''⟩ has closed value 0 at q = e^{-iπ/r}. So the gate of star33JoinBefore can be dropped on such colourings. For r ≤ 2 the hypothesis is empty. These are parts of the local 3-3 identity, not that identity itself, and not the invariance of the state sum (QU2's main theorem m1), which is not yet proved. Comparison with the source at a cited location pending."
+  since: unreleased
+- id: LL-0745
+  title: "The Lichnerowicz formula in a torsion-free skew frame on R^n without curvature hypotheses: for a C² frame, linearly independent at x, with the skewness, bracket and torsion relations on a neighbourhood of x, D^2 f = -sum of second covariant derivatives plus (s/4) f at x, with s the scalar curvature of the frame connection"
+  area: GR
+  file: Lightlike/Dirac/LichnerowiczFrame.lean
+  decls: [Lightlike.Dirac.lichnerowicz_frame_general]
+  status: partial
+  gap: "operator form on a spin manifold (spinor bundle, Dirac operator on sections); the library has the local-frame identity on ℝⁿ"
+  tier: established
+  source:
+    refs:
+      - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
+  review: kernel-checked
+  note: "The pair symmetry and the first Bianchi identity of the frame curvature, assumed in lichnerowicz_general (LL-0291), are derived here from the frame (curvF_bianchi_frame), so the formula holds with no curvature hypothesis. Representation as in LL-0291: V-valued C² functions on R^n with a Clifford representation, a local frame with structure functions, pointwise at x; not the global operator identity on a closed spin manifold. Riemannian only (Spin(n))."
+  since: unreleased
+- id: LL-0746
+  title: "The three-gluon MHV amplitudes with independent reference spinors: for conserved spinor kinematics and references chosen independently for each leg (|q1], |q2] for the negative legs and <q3| for the positive leg of 1-2-3+), the colour-ordered Feynman amplitude is <12>^3/(<23><31>), and <31>^3/(<12><23>) for 1-2+3-"
+  area: GR
+  file: Lightlike/GR/MHVRefs.lean
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_three_mmp_refs, Lightlike.SpinorHelicity.bgAmplitude_three_mpm_refs]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (2.77)", check: "MHV"}
+  review: kernel-checked
+  note: "Elvang-Huang (2.73)-(2.77) compute the three-gluon amplitude with independent references q1, q2, q3. Proved from the reference independence of the Feynman amplitude (bgAmplitude_refs, LL-0396) and the common-reference values (LL-0393): momentum conservation with nonzero angle brackets makes the common-reference square brackets nonzero. Hypotheses: nonzero reference brackets for each leg and the two angle brackets of the denominator."
   since: unreleased
