@@ -224,6 +224,34 @@ structure IsPrincipalBundle [IsManifold 𝓘(ℝ, V) ∞ G]
       (∀ (g : G) (u : U), π (τ (g, u)) = u) ∧
       ∀ (g h : G) (u : U), ((τ (g * h, u) : P)) = g • (τ (h, u) : P)
 
+/-- **The kernel of `dμ` is the symplectic orthogonal of the orbit** (Cannas da Silva, §23.2, ingredient 1).
+For a moment map, `ker dμ_x` is the `Ω_x`-orthogonal of the tangent space of the orbit, `{X#_x | X ∈ 𝔤}`. -/
+theorem ker_mfderiv_moment_eq_orthogonal [IsManifold 𝓘(ℝ, E) ∞ M] [MulAction G M] {Ω : Form₂ E M}
+    {μ : M → V →L[ℝ] ℝ} (hμ : IsMomentMap (G := G) (E := E) Ω μ) (x : M) :
+    (LinearMap.ker (dmap (F := E) (W := V →L[ℝ] ℝ) μ x).toLinearMap : Set E) =
+      {v : E | ∀ w ∈ LinearMap.range (infAction (G := G) (E := E) (M := M) (V := V) x).toLinearMap,
+        Ω x w v = 0} := by
+  have hd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, V →L[ℝ] ℝ) μ x := hμ.smooth.mdifferentiable (by simp) x
+  have key : ∀ (X : V) (v : E), dmap (F := E) (W := V →L[ℝ] ℝ) μ x v X =
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun y : M => μ y X) x v := by
+    intro X v
+    have hL : MDifferentiableAt 𝓘(ℝ, V →L[ℝ] ℝ) 𝓘(ℝ, ℝ) (ContinuousLinearMap.apply ℝ ℝ X) (μ x) :=
+      (ContinuousLinearMap.apply ℝ ℝ X).mdifferentiableAt
+    have hc := mfderiv_comp_apply x hL hd v
+    rw [ContinuousLinearMap.mfderiv_eq] at hc
+    exact hc.symm
+  ext v
+  simp only [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe, LinearMap.mem_range,
+    Set.mem_setOf_eq]
+  constructor
+  · rintro h w ⟨X, rfl⟩
+    rw [← hμ.hamiltonian, ← key, h]
+    rfl
+  · intro h
+    ext X
+    rw [key, hμ.hamiltonian]
+    exact h _ ⟨X, rfl⟩
+
 end
 
 end Lightlike.Gauge.Reduction

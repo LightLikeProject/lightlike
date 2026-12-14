@@ -56,7 +56,7 @@ theorem ker_mfderiv_moment [IsManifold 𝓘(ℝ, E) ∞ M] [MulAction G M] {Ω :
     (LinearMap.ker (dmap (F := E) (W := V →L[ℝ] ℝ) μ x).toLinearMap : Set E) =
       {v : E | ∀ w ∈ LinearMap.range (infAction (G := G) (E := E) (M := M) (V := V) x).toLinearMap,
         Ω x w v = 0} := by
-  sorry
+  exact ker_mfderiv_moment_eq_orthogonal hμ x
 
 end
 
