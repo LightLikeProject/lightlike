@@ -3145,6 +3145,21 @@
     "verified": true,
     "snippet": "(9.50a) k+2 k+2 It follows from (9.41) and (9.52) that modular invariants for SU (2) at levels with j, j ′ = 0, . . . , k2 (and we use the notation S ≡ M (γ : τ → −1/τ )). In 1, k, and k +1 can be used to construct modul",
     "why": null
+   },
+   "Section 3.1": {
+    "verified": true,
+    "snippet": "3.1. The central charge . . . . . . . . . . . . . . . . . . . . . 26 9.5. Coset construction . . . . . . . . . . . . . . . . . . . . 152 3.2. The free fermion . . . . . . . . .",
+    "why": null
+   },
+   "Section 3.3": {
+    "verified": true,
+    "snippet": "3.3. Mode expansions and the Virasoro algebra . . . . . . . . . . 30 9.7. The A-D-E classification of SU (2) invariants . . . . . . . . 160 3.4. In- and out-states . . . . . .",
+    "why": null
+   },
+   "eq. (2.17)": {
+    "verified": true,
+    "snippet": "(2.17) 1 1 ≡ − lim ∂x(z)∂x(w) + . 2 z→w (z − w)2 2.3. Free boson, the example Using the Wick rules and Taylor expanding, we can compute the singular part We shall now illustrate the formalism developed thus far in the ca",
+    "why": null
    }
   },
   "citations": 873,
