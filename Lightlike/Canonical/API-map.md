@@ -88,6 +88,15 @@ the former, and then each holonomy of the coarser graph is a product of holonomi
 graphs have a common refinement, which contains their vertices: their edges are cut at finitely many points, and each
 segment of one graph meets the other only at its end points or is a segment of it, up to reparametrisation [38] {5}.
 
+For a compact Hausdorff second-countable group `G` with Haar probability measure and a finite directed graph, the
+spin networks span the gauge-invariant functions in `L²(G^E)`, and the spin networks of orthonormal bases of the
+invariant vertex tensors are an orthonormal basis of them [47] {7}. The edge labels are classes of irreducible unitary
+representations with a chosen representative. Every matrix coefficient of a finite-dimensional unitary
+representation is a combination of coefficients of the representatives [48]; with the Stone–Weierstrass theorem on
+`G^E`, the normalised products of these coefficients are a Hilbert basis of `L²(G^E)` [49]. The gauge average is the
+orthogonal projection onto the gauge-invariant functions, and the average of a product coefficient is the spin network
+of the averaged vertex tensors [50].
+
 A grid computation in dimension two (`scripts/adm_algebra_check.py`) supports the three brackets; with the kinetic
 coefficient `1/2` of dimension three, used in dimension two, the bracket of two Hamiltonian constraints differs from
 the momentum constraint of the structure function.
@@ -197,6 +206,13 @@ the momentum constraint of the structure function.
     `Lightlike.Canonical.palatiniPoly_eq`, `Lightlike.Canonical.epsMinor_eq`, `Lightlike.Canonical.epsMinor_mul_det`,
     `Lightlike.Canonical.palatiniPoly_critical_zero`, `Lightlike.Canonical.not_isCoordMetric_of_isTetrad_zero`,
     `Lightlike.Canonical.zero_tetrad_palatini`
+47. Lightlike/Canonical/SpinNetworkCompact/Basis.lean - `Lightlike.Canonical.SpinNetworkCompact.gaugeInv_eq_closure_spinNetwork`,
+    `Lightlike.Canonical.SpinNetworkCompact.spinNetwork_orthonormal_basis`
+48. Lightlike/Canonical/SpinNetworkCompact/Maschke.lean - `Lightlike.Canonical.SpinNetworkCompact.entry_mem_irrSpan`,
+    `Lightlike.Canonical.SpinNetworkCompact.coe_mem_irrSpan_of_mem_matrixCoeffSpan`
+49. Lightlike/Canonical/SpinNetworkCompact/Complete.lean - `Lightlike.Canonical.SpinNetworkCompact.phiAHilbertBasis`,
+    `Lightlike.Canonical.SpinNetworkCompact.dense_phiASpanC`
+50. Lightlike/Canonical/SpinNetworkCompact/Gauge.lean - `Lightlike.Canonical.SpinNetworkCompact.gaugeAvg_eq_starProjection`
 
 ## References
 
@@ -212,3 +228,4 @@ the momentum constraint of the structure function.
    equations (2.6), (2.16)-(2.21), (2.23), (4.14)-(4.17), (4.35)-(4.37).
 6. S. Holst, *Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action*, arXiv:gr-qc/9511026,
    equations (1), (3)-(6).
+7. J. C. Baez, *Spin network states in gauge theory*, arXiv:gr-qc/9411007, Lemma 3.

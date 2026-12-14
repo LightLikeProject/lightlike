@@ -1,0 +1,13 @@
+- id: LL-XXXX-a
+  title: "Spin networks span the gauge-invariant functions for every compact group: for a compact Hausdorff second-countable group G and a finite directed graph, the closed linear span of the spin-network functions (an irreducible representation class on each edge, an invariant tensor at each vertex) is the subspace of gauge-invariant functions in L²(G^E), and the spin networks of orthonormal bases of the invariant tensors are an orthonormal basis of it (Baez, Lemma 3)"
+  area: Canonical
+  file: Lightlike/Canonical/SpinNetworkCompact/Basis.lean
+  decls: [Lightlike.Canonical.SpinNetworkCompact.gaugeInv_eq_closure_spinNetwork, Lightlike.Canonical.SpinNetworkCompact.spinNetwork_orthonormal_basis]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: baez-1996, location: "Lemma 3", check: "spin network"}
+  review: kernel-checked
+  note: "G is a compact Hausdorff second-countable topological group (every compact Lie group is one) with Haar probability measure μ; L²(G^E) is taken for the product measure. The gauge action is (act g h)_e = g_{src e} h_e g_{tgt e}⁻¹; Baez uses g_{tgt e} h_e g_{src e}⁻¹, and the two are exchanged by h ↦ h⁻¹ with ρ ↔ ρ*. Edge labels are classes of irreducible continuous unitary matrix representations (IrrClass) with a chosen representative; intertwiners are invariant coefficient tensors on the matrix indices of the edges at each vertex (IsVertexInt), contracted with the matrix entries of the edge holonomies (spinNetwork). gaugeInv_eq_closure_spinNetwork: the closure of the span of all spin networks is gaugeInv. spinNetwork_orthonormal_basis: for families b n v of invariant tensors, orthonormal for the Frobenius inner product and spanning the invariant tensors, the spin networks with one basis tensor per vertex are orthonormal and their closed span is gaugeInv. Route: every matrix coefficient of a finite-dimensional unitary representation is a combination of coefficients of the class representatives (complete reducibility, coe_mem_irrSpan_of_mem_matrixCoeffSpan, Maschke.lean); with Stone–Weierstrass on G^E the normalised product coefficients are a Hilbert basis of L²(G^E) (phiAHilbertBasis, Complete.lean); the gauge average ∫ gauge g f dg is the orthogonal projection onto gaugeInv (gaugeAvg_eq_starProjection, Gauge.lean) and sends a product coefficient to the spin network of the averaged vertex tensors (gaugeAvg_phiLp, Span.lean). The SU(2) case is LL-0753."
+  since: unreleased

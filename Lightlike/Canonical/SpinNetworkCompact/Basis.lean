@@ -1,4 +1,4 @@
-import Lightlike.Canonical.SpinNetworkCompact.Basic
+import Lightlike.Canonical.SpinNetworkCompact.Span
 
 /-!
 # Spin networks span the gauge-invariant functions, for every compact group (Baez, Lemma 3)
@@ -42,7 +42,23 @@ theorem gaugeInv_eq_closure_spinNetwork :
     (Submodule.span ℂ {f | ∃ (n : E → IrrClass G) (ι : ∀ v, OutIdx src n v → InIdx tgt n v → ℂ),
       (∀ v, IsVertexInt src tgt n v (ι v)) ∧ f = spinNetwork μ src tgt n ι}).topologicalClosure =
       gaugeInv μ src tgt := by
-  sorry
+  apply le_antisymm
+  · refine Submodule.topologicalClosure_minimal _ ?_ (isClosed_gaugeInv μ src tgt)
+    rw [Submodule.span_le]
+    rintro f ⟨n, ι, hι, rfl⟩
+    exact spinNetwork_mem_gaugeInv μ src tgt n ι hι
+  · intro f hf
+    have hP : (gaugeInv μ src tgt).starProjection f = f := Submodule.starProjection_eq_self_iff.2 hf
+    have hsum := ((gaugeInv μ src tgt).starProjection).hasSum ((phiAHilbertBasis μ E).hasSum_repr f)
+    rw [hP] at hsum
+    refine (Submodule.isClosed_topologicalClosure _).mem_of_tendsto hsum
+      (Filter.Eventually.of_forall fun s => Submodule.le_topologicalClosure _ (Submodule.sum_mem _ fun a _ => ?_))
+    simp only [map_smul]
+    refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
+    rw [phiAHilbertBasis_apply, ← gaugeAvg_eq_starProjection]
+    refine ⟨fun e => (a e).1, avgInt μ src tgt (fun e => (a e).1) (fun e => (a e).2.1) (fun e => (a e).2.2),
+      fun v => isVertexInt_avgInt μ src tgt _ _ _ v, ?_⟩
+    exact gaugeAvg_phiLp μ src tgt (fun e => (a e).1) (fun e => (a e).2.1) (fun e => (a e).2.2)
 
 /-- **The spin networks of orthonormal bases of intertwiners are an orthonormal basis of the gauge-invariant
 functions** (Baez, Lemma 3), for every compact Hausdorff second-countable group `G`. For every colouring `n` and
@@ -60,7 +76,34 @@ theorem spinNetwork_orthonormal_basis (K : (E → IrrClass G) → V → Type) [�
         spinNetwork μ src tgt p.1 fun v => b p.1 v (p.2 v)) ∧
       (Submodule.span ℂ (Set.range fun p : Σ n : E → IrrClass G, ∀ v, K n v =>
         spinNetwork μ src tgt p.1 fun v => b p.1 v (p.2 v))).topologicalClosure = gaugeInv μ src tgt := by
-  sorry
+  classical
+  constructor
+  · rw [orthonormal_iff_ite]
+    rintro ⟨n, k⟩ ⟨m, k'⟩
+    by_cases h : n = m
+    · subst h
+      rw [inner_spinNetwork_same]
+      simp only [horth]
+      rw [Finset.prod_boole]
+      by_cases hk : k = k'
+      · subst hk; simp
+      · have h1 : ¬ ∀ v, k v = k' v := fun h' => hk (funext h')
+        simp [h1, hk]
+    · rw [inner_spinNetwork_ne μ src tgt h]
+      simp [h]
+  · rw [← gaugeInv_eq_closure_spinNetwork]
+    apply le_antisymm
+    · refine Submodule.topologicalClosure_mono (Submodule.span_le.2 ?_)
+      rintro f ⟨⟨n, k⟩, rfl⟩
+      exact Submodule.subset_span ⟨n, fun v => b n v (k v), fun v => hinv n v (k v), rfl⟩
+    · refine Submodule.topologicalClosure_mono (Submodule.span_le.2 ?_)
+      rintro f ⟨n, ι, hι, rfl⟩
+      have hc : ∀ v, ∃ c : K n v → ℂ, ∑ k, c k • b n v k = ι v := fun v =>
+        (Submodule.mem_span_range_iff_exists_fun ℂ).1 (hspan n v (ι v) (hι v))
+      choose c hc using hc
+      have hι' : ι = fun v => ∑ k, c v k • b n v k := funext fun v => (hc v).symm
+      rw [hι', spinNetwork_expand]
+      exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨n, k⟩, rfl⟩)
 
 end
 
