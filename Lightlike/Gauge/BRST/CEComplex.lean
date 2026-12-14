@@ -20,6 +20,8 @@ namespace Lightlike.Gauge.BRST
 
 open Finset
 
+section Body
+
 variable {R : Type*} [CommRing R] {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra R L]
   (b : Module.Basis (Fin n) R L)
 
@@ -258,8 +260,21 @@ theorem ceOp_mul_self : ceOp b ρ * ceOp b ρ = 0 := by
 
 end Rep
 
+end Body
+
+section Final
+
+variable {R : Type*} [CommRing R] {n : ℕ}
+
+variable {N : Type*} [AddCommGroup N]
+
+variable {L : Type*} [LieRing L] [LieAlgebra R L]
+
+variable [Module R N]
+
 /-- **`d² = 0`** for the Chevalley–Eilenberg complex `Λ𝔤* ⊗ N` of every `L`-module `N`. -/
-theorem ceD_ceD [LieRingModule L N] [LieModule R L N] (ω : Finset (Fin n) → N) :
+theorem ceD_ceD (b : Module.Basis (Fin n) R L) [LieRingModule L N] [LieModule R L N]
+    (ω : Finset (Fin n) → N) :
     ceD b (fun i m => ⁅b i, m⁆) (ceD b (fun i m => ⁅b i, m⁆) ω) = 0 := by
   set ρ : Fin n → N →ₗ[R] N := fun i => LieModule.toEnd R L N (b i) with hρdef
   have hρ : ∀ i j, ρ i * ρ j - ρ j * ρ i = ∑ k, structConst b i j k • ρ k := by
@@ -272,6 +287,8 @@ theorem ceD_ceD [LieRingModule L N] [LieModule R L N] (ω : Finset (Fin n) → N
   have e : ∀ ω, ceD b (fun i m => ⁅b i, m⁆) ω = ceOp b ρ ω := fun ω => ceD_eq b ρ ω
   rw [e, e, ← Module.End.mul_apply, ceOp_mul_self b hρ]
   rfl
+
+end Final
 
 end Lightlike.Gauge.BRST
 

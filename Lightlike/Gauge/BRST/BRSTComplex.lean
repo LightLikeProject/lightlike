@@ -17,7 +17,9 @@ sign between the two factors.
 * `𝔤` acts on `Λ𝔤 ⊗ A` (`brstAction`) by the adjoint action on `Λ𝔤` (the derivation with `e_i · e_j = [e_i, e_j]
   = Σ_k f_{ij}^k e_k`) and by `X · f = {φ_X, f}` on `A`. `δ_1 = δ_CE` is the Chevalley–Eilenberg differential of
   this module (`ceD`): `δ_1 f = Σ_i {φ_i, f} c^i`, `δ_1 c^i = -½ f_{jk}^i c^j c^k`, `δ_1 e_i = Σ_{j,k} f_{ji}^k c^j e_k`.
-* `D = (-1)^c δ_K + δ_1` (`brstD`).
+  FO-K (3.9) as printed, `δ_1 e_i = Σ_{j,k} f_{kj}^i c^j e_k`, agrees with this for an ad-invariant orthonormal
+  basis; the general form is fixed by `δ_0 δ_1 + δ_1 δ_0 = 0` (`δ_0 δ_1 e_i = δ_1 φ_i`) and by their (4.11)–(4.12).
+* `D = (-1)^c δ_K + δ_1` (`brstD`); `D² = 0` is `brstD_brstD` (`Lightlike/Gauge/BRST/BRSTSquare.lean`).
 
 Source: J. M. Figueroa-O'Farrill and T. Kimura, *Homological approach to symplectic reduction* (1991), §3, (3.5)–(3.9),
 pp. 14–15: "the total differential `D = (−1)^c δ_K + δ_1` would obey `D² = 0` acting on `K` … This is possible only in
@@ -52,15 +54,6 @@ def brstKoszul (b : Module.Basis (Fin n) R L) (μ : L →ₗ[R] A) (ω : Finset 
 def brstD (b : Module.Basis (Fin n) R L) (br : A →ₗ[R] A →ₗ[R] A) (μ : L →ₗ[R] A)
     (ω : Finset (Fin n) → Finset (Fin n) → A) (T : Finset (Fin n)) : Finset (Fin n) → A :=
   (-1 : ℤ) ^ T.card • brstKoszul b μ ω T + ceD b (brstAction b br μ) ω T
-
-/-- **`D² = 0`** for the BRST differential of a Hamiltonian action with equivariant moment map, on a Poisson algebra. -/
-theorem brstD_brstD (b : Module.Basis (Fin n) R L) (br : A →ₗ[R] A →ₗ[R] A)
-    (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h)
-    (hjac : ∀ f g h : A, br f (br g h) = br (br f g) h + br g (br f h))
-    (μ : L →ₗ[R] A) (hμ : ∀ x y : L, br (μ x) (μ y) = μ ⁅x, y⁆)
-    (ω : Finset (Fin n) → Finset (Fin n) → A) :
-    brstD b br μ (brstD b br μ ω) = 0 := by
-  sorry
 
 end Lightlike.Gauge.BRST
 

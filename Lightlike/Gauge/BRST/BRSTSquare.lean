@@ -188,7 +188,159 @@ theorem brstRho_rep (i j : Fin n) :
       Finset.sum_congr rfl fun _ _ => mul_comm _ _
     linear_combination -hj - hj2 + hj3
 
+
+theorem mulNeg (X Y : 𝔸) : X * -Y = -(X * Y) := mul_neg X Y
+
+theorem pointL_mulLeft_comm (a c : A) :
+    (pointL (LinearMap.mulLeft R a) * pointL (LinearMap.mulLeft R c) : 𝔸) =
+      pointL (LinearMap.mulLeft R c) * pointL (LinearMap.mulLeft R a) := by
+  refine LinearMap.ext fun ν => funext fun S => ?_
+  simp [mul_left_comm]
+
+theorem wedge_iota_mul_pointL (P : A →ₗ[R] A) (k j : Fin n) :
+    (wedgeL k * iotaL j * pointL P : 𝔸) = pointL P * (wedgeL k * iotaL j) := by
+  rw [mul_assoc, ← pointL_mul_iotaL, ← mul_assoc, ← pointL_mul_wedgeL, mul_assoc]
+
+include hleib hμ in
+theorem brstRho_mulLeft (i l : Fin n) :
+    brstRho b br μ i * pointL (LinearMap.mulLeft R (μ (b l))) - pointL (LinearMap.mulLeft R (μ (b l))) * brstRho b br μ i =
+      ∑ k, structConst b i l k • (pointL (LinearMap.mulLeft R (μ (b k))) : 𝔸) := by
+  have h1 : (∑ j, ∑ k, structConst b i j k • (wedgeL k * iotaL j : 𝔸)) * pointL (LinearMap.mulLeft R (μ (b l))) =
+      pointL (LinearMap.mulLeft R (μ (b l))) * ∑ j, ∑ k, structConst b i j k • (wedgeL k * iotaL j : 𝔸) := by
+    simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, wedge_iota_mul_pointL]
+  rw [brstRho, add_mul, mul_add, h1, add_sub_add_left_eq_sub]
+  refine LinearMap.ext fun ν => funext fun S => ?_
+  simp only [LinearMap.sub_apply, Module.End.mul_apply, Pi.sub_apply, pointL_apply, LinearMap.mulLeft_apply,
+    LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply, Pi.smul_apply]
+  rw [hleib, add_sub_cancel_right, hμ, lie_basis, map_sum, Finset.sum_mul]
+  simp only [map_smul, smul_mul_assoc]
+
+include hleib hμ in
+/-- **The Koszul differential is equivariant**: `κ ρ'_i = ρ'_i κ`. -/
+theorem brstRho_koszulOp (i : Fin n) : brstRho b br μ i * koszulOp b μ - koszulOp b μ * brstRho b br μ i = 0 := by
+  have e : ∀ X M I : 𝔸, X * (M * I) - M * I * X = (X * M - M * X) * I + M * (X * I - I * X) := by
+    intro X M I; simp only [mul_sub, sub_mul, mul_assoc]; abel
+  rw [koszulOp, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  simp only [e, brstRho_mulLeft b br μ hleib hμ, brstRho_lie_iotaL, Finset.sum_add_distrib, Finset.sum_mul,
+    Finset.mul_sum, smul_mul_assoc, mul_smul_comm]
+  rw [Finset.sum_comm (f := fun l q => (-structConst b i q l) • (pointL (LinearMap.mulLeft R (μ (b l))) * iotaL q : 𝔸))]
+  simp only [negSmul, Finset.sum_neg_distrib, add_neg_cancel]
+
+/-- **`κ² = 0`.** -/
+theorem koszulOp_mul_self : koszulOp b μ * koszulOp b μ = 0 := by
+  set M : Fin n → 𝔸 := fun l => pointL (LinearMap.mulLeft R (μ (b l))) with hM
+  set t : Fin n × Fin n → 𝔸 := fun q => M q.1 * M q.2 * (iotaL q.1 * iotaL q.2) with ht
+  have e : koszulOp b μ * koszulOp b μ = ∑ q ∈ univ ×ˢ univ, t q := by
+    rw [Finset.sum_product, koszulOp, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun l' _ => ?_
+    simp only [ht, hM]
+    rw [mul_assoc, ← mul_assoc (iotaL l), ← pointL_mul_iotaL, mul_assoc, ← mul_assoc, ← mul_assoc]
+  rw [e]
+  refine Finset.sum_involution (fun q _ => (q.2, q.1)) (fun q _ => ?_) (fun q _ hq => ?_) (fun q _ => by simp)
+    (fun q _ => rfl)
+  · simp only [ht]
+    rw [show M q.2 * M q.1 = M q.1 * M q.2 from pointL_mulLeft_comm _ _, iotaL_mul_iotaL q.2 q.1, mulNeg,
+      add_neg_cancel]
+  · intro h
+    apply hq
+    have h1 : q.1 = q.2 := (Prod.ext_iff.1 h).1.symm
+    simp only [ht, h1, iotaL_mul_self, mul_zero]
+
 end Anti
+
+section Total
+
+variable {R : Type*} [CommRing R] {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra R L]
+  (b : Module.Basis (Fin n) R L) {A : Type*} [CommRing A] [Algebra R A]
+  (br : A →ₗ[R] A →ₗ[R] A) (μ : L →ₗ[R] A)
+  (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h)
+  (hjac : ∀ f g h : A, br f (br g h) = br (br f g) h + br g (br f h))
+  (hμ : ∀ x y : L, br (μ x) (μ y) = μ ⁅x, y⁆)
+
+local notation "𝕂" => Module.End R (Finset (Fin n) → Finset (Fin n) → A)
+
+include hleib hμ in
+theorem koszul_lieDer (l : Fin n) :
+    (pointL (koszulOp b μ) * lieDer b (brstRho b br μ) l - lieDer b (brstRho b br μ) l * pointL (koszulOp b μ) : 𝕂)
+      = 0 := by
+  have h := brstRho_koszulOp b br μ hleib hμ l
+  rw [sub_eq_zero] at h
+  rw [lieDer, mul_add, add_mul, pointL_mul_thetaL, ← pointL_mul, ← pointL_mul, h]
+  abel
+
+include hleib hμ in
+theorem koszul_ceOp :
+    (pointL (koszulOp b μ) * ceOp b (brstRho b br μ) - ceOp b (brstRho b br μ) * pointL (koszulOp b μ) : 𝕂) = 0 := by
+  refine eq_zero_of_iotaL_mul _ (-1) (fun ω => ?_) (fun l => ?_)
+  · simp only [LinearMap.sub_apply, Module.End.mul_apply, Pi.sub_apply, pointL_apply, ceOp_apply_empty, map_zero,
+      sub_zero]
+  · rw [negSmul, one_smul, ← sub_eq_zero, sub_neg_eq_add]
+    have f : ∀ K I d : 𝕂, I * (K * d - d * K) + (K * d - d * K) * I =
+        (K * (I * d + d * I) - (I * d + d * I) * K) + ((I * K - K * I) * d + d * (I * K - K * I)) := by
+      intro K I d; simp only [mul_sub, sub_mul, mul_add, add_mul, mul_assoc]; abel
+    rw [f, iotaL_ceOp_add, koszul_lieDer b br μ hleib hμ, pointL_mul_iotaL, sub_self, zero_mul, mul_zero]
+    simp
+
+theorem parityL_ceOp (ρ : Fin n → (Finset (Fin n) → A) →ₗ[R] (Finset (Fin n) → A)) :
+    (ceOp b ρ * parityL + parityL * ceOp b ρ : 𝕂) = 0 := by
+  refine eq_zero_of_iotaL_mul _ 1 (fun ω => ?_) (fun m => ?_)
+  · simp only [LinearMap.add_apply, Module.End.mul_apply, Pi.add_apply, parityL_apply, ceOp_apply_empty,
+      smul_zero, add_zero]
+  · rw [one_smul, ← sub_eq_zero]
+    have f : ∀ I d s : 𝕂, I * (d * s + s * d) - (d * s + s * d) * I =
+        ((I * d + d * I) * s - s * (I * d + d * I)) - d * (I * s + s * I) + (I * s + s * I) * d := by
+      intro I d s; simp only [mul_add, add_mul, mul_assoc]; abel
+    have hIs : (iotaL m * parityL + parityL * iotaL m : 𝕂) = 0 := by rw [iotaL_mul_parityL, neg_add_cancel]
+    rw [f, iotaL_ceOp_add, hIs, mul_zero, zero_mul, sub_zero, add_zero, lieDer, add_mul, mul_add,
+      pointL_mul_parityL, parityL_mul_thetaL]
+    abel
+
+end Total
+
+section Final
+
+variable {R : Type*} [CommRing R] {n : ℕ} {L : Type*} [LieRing L] [LieAlgebra R L]
+  {A : Type*} [CommRing A] [Algebra R A]
+
+local notation "𝕂" => Module.End R (Finset (Fin n) → Finset (Fin n) → A)
+
+/-- **`D² = 0`** for the BRST differential of a Hamiltonian action with equivariant moment map, on a Poisson algebra. -/
+theorem brstD_brstD (b : Module.Basis (Fin n) R L) (br : A →ₗ[R] A →ₗ[R] A)
+    (hleib : ∀ f g h : A, br f (g * h) = br f g * h + g * br f h)
+    (hjac : ∀ f g h : A, br f (br g h) = br (br f g) h + br g (br f h))
+    (μ : L →ₗ[R] A) (hμ : ∀ x y : L, br (μ x) (μ y) = μ ⁅x, y⁆)
+    (ω : Finset (Fin n) → Finset (Fin n) → A) :
+    brstD b br μ (brstD b br μ ω) = 0 := by
+  set K : 𝕂 := pointL (koszulOp b μ)
+  set d : 𝕂 := ceOp b (brstRho b br μ)
+  set s : 𝕂 := parityL
+  have hρ := brstRho_rep b br μ hjac hμ
+  have hD : ∀ ω, brstD b br μ ω = (s * K + d) ω := by
+    intro ω
+    have hact : brstAction b br μ = fun i m => brstRho b br μ i m := funext fun i => funext fun ν =>
+      brstAction_eq b br μ i ν
+    funext T
+    simp only [brstD, hact, ceD_eq, LinearMap.add_apply, Module.End.mul_apply, Pi.add_apply, s, K, d,
+      parityL_apply, pointL_apply]
+    congr 2
+    funext S
+    exact brstKoszul_eq b μ ω T S
+  have hKs : K * s = s * K := pointL_mul_parityL _
+  have hsq : (s * K + d) * (s * K + d) = 0 := by
+    have e : (s * K + d) * (s * K + d) = s * s * (K * K) + s * (K * d - d * K) + (d * s + s * d) * K + d * d +
+        s * (K * s - s * K) * K := by
+      simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc]; abel
+    rw [e, hKs, sub_self, mul_zero, zero_mul, add_zero, koszul_ceOp b br μ hleib hμ, mul_zero, add_zero,
+      parityL_ceOp b _, zero_mul, add_zero, ceOp_mul_self b hρ, add_zero]
+    show s * s * pointL (koszulOp b μ * koszulOp b μ) = 0
+    rw [koszulOp_mul_self, show pointL (0 : (Finset (Fin n) → A) →ₗ[R] (Finset (Fin n) → A)) = (0 : 𝕂) from rfl,
+      mul_zero]
+  rw [hD, hD, ← Module.End.mul_apply, hsq]
+  rfl
+
+end Final
 
 end Lightlike.Gauge.BRST
 
