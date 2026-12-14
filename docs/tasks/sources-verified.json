@@ -1249,7 +1249,7 @@
   "citations_via": "OpenAlex"
  },
  "borinsky-2018": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Graphs in perturbation theory: Algebraic structure and asymptotics",
@@ -1258,10 +1258,30 @@
     "verified": true,
     "snippet": "this thesis provides an extension of the work of dirk kreimer and alain connes on the hopf algebra structure of feynman graphs and renormalization to general graphs additionally an algebraic structure",
     "why": null
+   },
+   "Proposition 3.1.1": {
+    "verified": true,
+    "snippet": "Proposition 3.1.1. If S(x) = − 2a + ∞ λd d d=3 d! x with a > 0, then Q √ √ X |EΓ |−|VΓ | a|EΓ | v∈VΓ λd(v) F[S(x)](~) = aφS (X) = a ~ . | Aut Γ| Γ∈G |HΓlegs |=0 This identity can also be used as deﬁnition of F. It is wel",
+    "why": null
+   },
+   "Section 7.1": {
+    "verified": true,
+    "snippet": "7.1 Partition function in ϕ3 -theory. . . . . . . . . . . . . . . . . . . . . . . . . 127 7.2 Free energy in ϕ3 -theory. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129 7.3 Eﬀective action in ϕ3 -theory.",
+    "why": null
+   },
+   "Theorem 2.4.1": {
+    "verified": true,
+    "snippet": "Theorem 2.4.1. The following algebraic identity holds in G: c X = eX Xc = log(X). (2.4.7) Proof. For the sum over all graphs with n connected components, we have X X n Y Γ 1 γi = , | Aut Γ| n! | Aut γi | Γ∈G γ1 ,...,γn ∈",
+    "why": null
+   },
+   "eq. (3.1.8)": {
+    "verified": true,
+    "snippet": "(3.1.8) 96 64 8 16 8 12 8 1 1 1 1 1 1 \u0011 + + + + + + + ··· 128 48 16\u0012\u0012 12\u0013 16 \u001348 √ \u0010 1 1 1 = a 1+ + λ23 a3 + λ4 a2 ~ 8 12 8 \u0012 \u0013 \u0011 385 4 6 35 2 5 35 2 4 7 4 1 3 + λ3 a + λ3 λ4 a + λ4 a + λ3 λ5 a + λ6 a ~2 + · · · . 1152 6",
+    "why": null
    }
   },
-  "citations": 1,
-  "citations_via": "Semantic Scholar"
+  "citations": 11,
+  "citations_via": "OpenAlex"
  },
  "bouchard-2007": {
   "checked": "2026-11-08",
@@ -1277,6 +1297,26 @@
   },
   "citations": 106,
   "citations_via": "Semantic Scholar"
+ },
+ "bouchitte-2006": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Convex Analysis and Duality",
+  "locations": {
+   "Lemma 1.9": {
+    "verified": true,
+    "snippet": "Lemma 1.9. (i) f ∗ is convex, lsc with respect to the weak star topology of X ∗ . (ii) f ∗ (0) = − inf f and f ≥ g ⇒ f ∗ ≤ g ∗ . (iii) (inf fi )∗ = sup fi∗ , for every family {fi }. i i ∗∗ (iv) f (x) = sup {g(x) : g affi",
+    "why": null
+   },
+   "Theorem 2.1": {
+    "verified": true,
+    "snippet": "Theorem 2.1. Let f : X → R ∪ {+∞} be convex and proper. Then (i) f is lsc at x0 if and only if f ∗ is proper and f ∗∗ (x0 ) = f (x0 ). In particular, the lower semicontinuity of f on all X is equivalent to the identity f",
+    "why": null
+   }
+  },
+  "citations": 4,
+  "citations_via": "OpenAlex"
  },
  "boulatov-1992": {
   "checked": "2026-11-08",
@@ -1919,22 +1959,32 @@
   "citations_via": "OpenAlex"
  },
  "connes-kreimer-1998": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Hopf Algebras, Renormalization and Noncommutative Geometry",
   "locations": {
+   "Lemma 1, Section 3": {
+    "verified": true,
+    "snippet": "Lemma 1. The coproduct ∆ is coassociative. Proof. It is enough to check the equality (1 ⊗ ∆) ∆ δT = (∆ ⊗ 1) ∆ δT ∀ T ∈ Σn , (72) 31 one can do it directly by introducing the notion of a double cut of T , but we shall use",
+    "why": null
+   },
    "eqs. (47)–(51)": {
     "verified": true,
     "snippet": "(47) i=1 Note that precisely one of these trees tji will contain the root of t. Let us denote this distinguished tree by RC (t). The monomial which is delivered by the n − 1 other factors is denoted by P C (t). The defin",
     "why": null
+   },
+   "eqs. (52)–(55)": {
+    "verified": true,
+    "snippet": "(52) X C C S(t) = −t − S[P (t)]R (t), (53) adm. cuts C of t 19 and one immediately checks that X m[(S ⊗ id)∆(t)] = t + S(t) + S[P C (t)]RC (t) (54) adm. cuts C of t = 0 = ǫ(t) . (55) To show that m[(id ⊗ S)∆(t)] = 0 one",
+    "why": null
    }
   },
-  "citations": 917,
+  "citations": 918,
   "citations_via": "Semantic Scholar"
  },
  "connes-kreimer-2000": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem",
@@ -1943,9 +1993,14 @@
     "verified": true,
     "snippet": "this paper gives a complete selfcontained proof of our result announced in hep th 9909126 showing that renormalization in quantum field theory is a special instance of a general mathematical procedure",
     "why": null
+   },
+   "§2, p. 9": {
+    "verified": true,
+    "snippet": "2 Our results extend in a straightforward manner to any theory renormalizable by local counterterms. 3 In the case of a massless theory, there will be only two kinds, as the two-line vertex corresponding",
+    "why": null
    }
   },
-  "citations": 949,
+  "citations": 957,
   "citations_via": "Semantic Scholar"
  },
  "conrady-freidel-2009": {
@@ -2067,6 +2122,31 @@
   },
   "citations": 844,
   "citations_via": "Semantic Scholar"
+ },
+ "cunningham-zach-friedl-2026": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean",
+  "locations": {
+   "Proposition 2.10": {
+    "verified": true,
+    "snippet": "Proposition 2.10 (link of face complement). If t ⊆ s, then Lk(K, s) = Lk(Lk(K, t), s \\ t). 10 Figure 2: Examples of subcomplexes of K formed by operations on the face s. From left to right: (a) the link Lk(K, s), (b) the",
+    "why": null
+   },
+   "Proposition 2.29": {
+    "verified": true,
+    "snippet": "Proposition 2.29 (simplicialJoin link). Lk(K ⋆ L, s ⊔s t) = Lk(K, s) ⋆ Lk(L, t). Proposition 2.30 (simplicialJoin starComplement left). (K \\ St(K, s)) ⋆ L = (K ⋆ L) \\ St(K ⋆ L, s ⊔s ∅). 3 Stellar Subdivisions Stellar sub",
+    "why": null
+   },
+   "Proposition 3.1": {
+    "verified": true,
+    "snippet": "Proposition 3.1 (stellarWeld faces). K = {t ∣ t ∈ σs K, x ∉ t} ∪ {s ∪ (t \\ {x}) ∣ t ∈ σs K, x ∈ t} = ((σs K) \\ St(σs K, {x})) ∪ {s ∪ (t \\ {x}) ∣ t ∈ σs K, x ∈ t}. As far as the authors are aware, there is no standard ref",
+    "why": null
+   }
+  },
+  "citations": 1,
+  "citations_via": "OpenAlex"
  },
  "curiel-2014": {
   "checked": "2026-11-18",
@@ -3777,6 +3857,26 @@
   "citations": 82,
   "citations_via": "Semantic Scholar"
  },
+ "jackson-kempf-morales-2017": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A robust generalization of the Legendre transform for QFT",
+  "locations": {
+   "Proposition 5": {
+    "verified": true,
+    "snippet": "Proposition 5. Let T (y) be the Legendre transform of F (x). Then (i) ∂T (y)/∂y = x(y). (ii) T (y) also has a Legendre transform. (iii) The Legendre transform L : F (x) 7→ T (y) is a quasi-involution, i.e. (L2 F )(−x) =",
+    "why": null
+   },
+   "Theorem 1": {
+    "verified": true,
+    "snippet": "Theorem 1. Given a formal power series F [Ψ] as above and the corresponding series of trees T [K], we relate the two indeterminates K and Ψ by defining K to be the formal power series K[Ψ]a := − ∂F [Ψ]/∂Ψa . Then, the fo",
+    "why": null
+   }
+  },
+  "citations": 36,
+  "citations_via": "Semantic Scholar"
+ },
  "jaksic-ogata-pautrat-pillet-2012": {
   "checked": "2026-11-24",
   "exists": true,
@@ -3813,14 +3913,24 @@
   "citations_via": "Semantic Scholar"
  },
  "janson-2011": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation",
   "locations": {
    "Abstract": {
     "verified": true,
     "snippet": "we give a unified treatment of the limit as the size tends to infinity of simply generated random trees including both the well known result in the standard case of critical galton watson trees and si",
+    "why": null
+   },
+   "Section 2": {
+    "verified": true,
+    "snippet": "2. Simply generated trees 4 2.1. Ordered rooted trees",
+    "why": null
+   },
+   "Theorem 14.5": {
+    "verified": true,
+    "snippet": "Theorem 14.5. 1 Zn = Z(n − 1, n). n Proof. By Corollary 14.4, the mapping (T, j) 7→ Λ(T )(j) , where (j) denotes a cyclic shift as in Lemma 14.3, is a bijection of Tn ×{1, . . . , n} → Bn−1,n . Con- sequently, by (10.4),",
     "why": null
    },
    "Theorem 14.5, p. 63": {
@@ -3991,7 +4101,7 @@
   "citations_via": "OpenAlex"
  },
  "klazar-2026": {
-  "checked": "2026-11-16",
+  "checked": "2026-12-10",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem",
@@ -4000,10 +4110,15 @@
     "verified": true,
     "snippet": "2 Thomassen’s proof of the WJT 10 3 Filippov’s proof of the WJT",
     "why": null
+   },
+   "Theorem 1.1": {
+    "verified": true,
+    "snippet": "Theorem 1.1 (Jordan, 1887) For any circuit f : I → R2 , the complement R2 \\ f [I] = A ∪ B is a disjoint union of two nonempty open connected sets A and B such that A is bounded, B is unbounded, and ∂A = ∂B = f [I]. We ex",
+    "why": null
    }
   },
   "citations": 0,
-  "citations_via": "OpenAlex"
+  "citations_via": "Semantic Scholar"
  },
  "knapp-1986": {
   "checked": "2026-11-08",
@@ -4175,6 +4290,41 @@
   "citations": 40,
   "citations_via": "OpenAlex"
  },
+ "kupitz-martini-perles-2010": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane",
+  "locations": {
+   "Theorem 1.2": {
+    "verified": true,
+    "snippet": "Theorem 1.2. (The piecewise affine Jordan theorem) Let p0 , p1 , . . . , pn−1, pn = p0 , n ≥ 3, be (n distinct) points in R2 . Assume that the polygon P =def Sn [pi−1 , pi ] is simple, i.e., the segments [pi−1 , pi ] do",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "OpenAlex"
+ },
+ "lalwani-2014": {
+  "checked": "2026-12-13",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Triangulation and Classification of 2-Manifolds",
+  "locations": {
+   "Theorem 4.4.1": {
+    "verified": true,
+    "snippet": "Theorem 4.4.1. Let M1 and M2 be two compact surfaces. The Euler characteristic of M1 #M2 is given by (4.4.2) χ(M1 #M2 ) = χ(M1 ) + χ(M2 ) − 2. Proof. Let M1 and M2 be two compact surfaces. Then M1 #M2 is formed by re- mo",
+    "why": null
+   },
+   "Theorem 5.2.4": {
+    "verified": true,
+    "snippet": "Theorem 5.2.4. χ(Σg,k ) = 2 − 2g − k and χ(Ug,k ) = 2 − g − k. Proof. We know that χ(Σ0 ) = 2. Also χ(Σg,k ) is the surface homeomorphic to connected sum of g copies of torus and k boundary components. And corresponding",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "Semantic Scholar"
+ },
  "landsman-1998": {
   "checked": "2026-11-19",
   "exists": true,
@@ -4326,7 +4476,7 @@
   "citations_via": "Semantic Scholar"
  },
  "lickorish-1999": {
-  "checked": "2026-11-10",
+  "checked": "2026-12-13",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Simplicial moves on complexes and manifolds",
@@ -4334,6 +4484,26 @@
    "Definition 2.2": {
     "verified": true,
     "snippet": "Definition 2.2 A combinatorial n–ball is a simplicial complex B n piece- wise linearly homeomorphic to ∆n . A combinatorial n–sphere is a simplicial complex S n piecewise linearly homeomorphic to ∂∆n+1 . A combinatorial",
+    "why": null
+   },
+   "Definition 2.3": {
+    "verified": true,
+    "snippet": "Definition 2.3 Suppose that A is an r–simplex in an abstract simplicial complex K and that lk (A, K) = ∂B for some (n − r)–simplex B ∈ / K . The bistellar move κ(A, B) consists of changing K by removing A⋆∂B and insertin",
+    "why": null
+   },
+   "Definition 3.1": {
+    "verified": true,
+    "snippet": "Definition 3.1 A stellar n–ball is a simplicial complex B n stellar equivalent to ∆n . A stellar n–sphere is a simplicial complex S n stellar equivalent to ∂∆n+1 . A stellar n–manifold is a simplicial complex M such that",
+    "why": null
+   },
+   "Definition 5.1": {
+    "verified": true,
+    "snippet": "Definition 5.1 Let A be a non-empty simplex in a combinatorial n–manifold M such that lk (A, M ) = ∂B ⋆ L for some simplex B with ∅ 6= B ∈/ M and some complex L. Then M is related to M ′ by the stellar exchange κ(A, B),",
+    "why": null
+   },
+   "Lemma 3.2": {
+    "verified": true,
+    "snippet": "Lemma 3.2 Suppose M is a stellar n–manifold. (1) If A is an s–simplex of M then lk (A, M ) is a stellar (n − s − 1)–ball or (n − s − 1)–sphere. (2) If M ∼ M ′ then M ′ is a stellar n–manifold. Proof Assume inductively th",
     "why": null
    },
    "Theorem 4.5": {
@@ -4344,6 +4514,16 @@
    "Theorem 5.9": {
     "verified": true,
     "snippet": "Theorem 5.9 ([9], [12]) Closed combinatorial n–manifolds are piecewise lin- early homeomorphic if and only if they are bistellar equivalent. There is also a version of this result for manifolds with boundary that will be",
+    "why": null
+   },
+   "Section 2": {
+    "verified": true,
+    "snippet": "2 Notation and other preliminaries Some standard notational conventions that will be used will now be outlined, but it is hoped that basic ideas of simplicial complexes will be familiar. Simpli- cial complexes ar",
+    "why": null
+   },
+   "Section 3": {
+    "verified": true,
+    "snippet": "3 Stellar subdivision theory Theorem 5.9 is entirely combinatorial in nature. It can be seen as an extension of the long known ([1], [9]) combinatorial theory of stellar subdivision. This stellar theory will now be",
     "why": null
    }
   },
@@ -5212,6 +5392,21 @@
   },
   "citations": 55,
   "citations_via": "Semantic Scholar"
+ },
+ "radchenko-2010": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "On two-dimensional shape-preserving approximation",
+  "locations": {
+   "Proposition 1, Appendix (Section 4)": {
+    "verified": true,
+    "snippet": "Proposition 1. (PL Schoenflies theorem) Let ∆ be a nondegenerate triangle and f : ∂∆ → R2 be a piecewise linear (PL) homeomorphism. Then there exists a PL homeomorphism h : ∆ → R2 such that h|∂∆ = f . The proof is found",
+    "why": null
+   }
+  },
+  "citations": 0,
+  "citations_via": "OpenAlex"
  },
  "rangamani-takayanagi-2016": {
   "checked": "2026-11-08",
