@@ -541,6 +541,7 @@ milestones:
         kind: trust
         text: "The sphere of radius r in ℝ³ has K = h/r and scalar curvature 2/r² from the Gauss relation"
         decls: [Lightlike.secondFF_sphere, Lightlike.gaussCurv_sphere, Lightlike.scalarCurv_sphere]
+        gap: "scalarCurv_sphere is the trace of the curvature of the tangential connection D, which is not shown to be the Levi-Civita connection of the sphere (the gap of m2)"
       - id: t2
         kind: trust
         text: "A constant-time slice of FLRW has K = (ȧ/a) h"
