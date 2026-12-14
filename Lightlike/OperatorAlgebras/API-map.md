@@ -340,7 +340,7 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 76. Lightlike/OperatorAlgebras/CARUnique.lean - `OperatorAlgebras.IsCAROn`, `OperatorAlgebras.carVacuum`,
     `OperatorAlgebras.car_unitarily_equivalent_jordanWigner`, `OperatorAlgebras.isIrreducibleCAR_iff`,
     `OperatorAlgebras.car_irreducible_unitarily_equivalent`, `OperatorAlgebras.car_odd_unitarily_equivalent`,
-    `OperatorAlgebras.isIrreducibleCAR_jordanWigner`
+    `OperatorAlgebras.isIrreducibleCAR_jordanWigner`, `OperatorAlgebras.isIrreducibleCAR_of_subsingleton`
 77. Lightlike/OperatorAlgebras/FockInner.lean - `OperatorAlgebras.fockInner`, `OperatorAlgebras.fockInner_fockVec`,
     `OperatorAlgebras.fockInner_creation`, `OperatorAlgebras.fockInner_unique`, `OperatorAlgebras.fock_irreducible`
 78. Lightlike/OperatorAlgebras/CCRJoint.lean - `OperatorAlgebras.CCRRep.continuous_W`,

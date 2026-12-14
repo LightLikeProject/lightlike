@@ -2655,14 +2655,14 @@
   title: Two irreducible representations of the CAR over R^{2n} on nonzero Hilbert spaces are unitarily equivalent
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARUnique.lean
-  decls: [Lightlike.OperatorAlgebras.car_irreducible_unitarily_equivalent]
+  decls: [Lightlike.OperatorAlgebras.car_irreducible_unitarily_equivalent, Lightlike.OperatorAlgebras.isIrreducibleCAR_of_subsingleton]
   status: proven
   tier: established
   source:
     refs:
       - {ref: derezinski-2006, location: "Corollary 2, p. 17", check: "Corollary 2"}
   review: kernel-checked
-  note: "Compared with Derezinski, Corollary 2, p. 17 (read): a representation over a 2n-dimensional real Hilbert space Y is the family phi_i = phi(y_i) on an orthonormal basis y_1, ..., y_2n (the source's identification, p. 14), i.e. a representation over R^{2n}; stated for nonzero spaces, as in LL-0196."
+  note: "Compared with Derezinski, Corollary 2, p. 17 (read): a representation over a 2n-dimensional real Hilbert space Y is the family phi_i = phi(y_i) on an orthonormal basis y_1, ..., y_2n (the source's identification, p. 14), i.e. a representation over R^{2n}; stated for nonzero spaces, as in LL-0196. The nonzero-space hypotheses are necessary: on the zero space every family is irreducible (isIrreducibleCAR_of_subsingleton), since Dereziński's definition (p. 15) holds vacuously there, and the zero representation is not equivalent to a nonzero one, so with two spaces E, F (the Lean statement) the hypotheses cannot be dropped. Corollary 2 itself has both representations in the same B_h(H) and holds trivially for H = {0}; the source's degenerate case is Theorem 10 (1), 'irreducible iff K = C', which fails literally at H = {0} (LL-0196)."
   since: unreleased
 - id: LL-0198
   title: The Stone-von Neumann theorem - a regular representation of the Weyl relations of a finite-dimensional symplectic space is a Hilbert sum of copies of the Fock (Schrodinger) representation, and it is irreducible iff the multiplicity space is one-dimensional
