@@ -17,6 +17,7 @@ import Tasks.GC4.T_GC4_P5
 import Tasks.GC4.T_GC4_P6
 import Tasks.GC4.T_GC4_P7
 import Tasks.GC4.T_GC4_P8
+import Tasks.GC4.T_GC4_P9
 import Tasks.GE2.T_GE2_P1
 import Tasks.GE2.T_GE2_P2
 import Tasks.GE2.T_GE2_P3
