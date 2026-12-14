@@ -1320,7 +1320,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices"
-        decls: [Lightlike.TV.turaevViro3_move32, Lightlike.TV.turaevViro3_move41, Lightlike.TV.turaevViro3_moveEquiv3]
+        decls: [Lightlike.TV.turaevViro3_move32, Lightlike.TV.turaevViro3_move41, Lightlike.TV.turaevViro3_moveEquiv3, Lightlike.TV.turaevViro3_mapComplex3]
       - id: p2
         kind: piece
         text: "The inputs from PL2 and PL4: Pachner's theorem on Complex3 and Newman's theorem"
@@ -2091,7 +2091,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The central term m δ_{m+n,0} is a coboundary, so it gives a split extension"
-        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂]
+        decls: [Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section]
         hint: "Mathlib LieAlgebra.LieEquiv.ofCoboundary; the coboundary of ℓ_n ↦ −δ_{n,0}/2 (Rosellen §2.1.5)"
       - id: r1
         kind: review
@@ -2222,7 +2222,8 @@ milestones:
       - id: r1
         kind: review
         text: "The master formula and its poles match Weinzierl, arXiv:hep-ph/0604068, §2.2 and §2.4.5"
-        review_evidence: null
+        review_evidence: "Independent review (a session that wrote none of the FT3 code) of integral_oneLoop (m1) and dimRegMaster, meromorphic_dimRegMaster, integral_oneLoop_eq_dimRegMaster, meromorphicOrderAt_dimRegMaster and analyticAt_dimRegMaster (m2) against Weinzierl, arXiv:hep-ph/0604068, read at §2.2 (2.13)-(2.17), §2.4.3 (2.40) (Wick rotation), §2.4.5 (2.45)-(2.50) and §2.4.6 eq. (2.63), p. 15. §2.2 and §2.4.5, the locations this item names, give the axioms of dimensional regularisation and the Gamma function; the master formula itself is (2.63). m1: (2.63) is stated in Minkowski space with the measure dᴰk/(iπ^{D/2}); after the Wick rotation (2.40) and the shift k → k − q (completing the square, as in the source's examples), its case a = 0, U = 1 reads ∫ dᴰK/π^{D/2} (K² + F)^{−ν} = Γ(ν − D/2)/Γ(ν) F^{D/2−ν} with F = M − |q|², which is integral_oneLoop with the same constants and exponent. The Lean is Euclidean from the start, with no scale μ, and proves integrability for every integer 0 < d < 2ν, where the source states the formula formally. Difference: (2.63) has a numerator power (−k²)^a and a general U, and the Lean is its case a = 0, U = 1. m2: §2.4.5 states that Γ has poles at x = 0, −1, −2, …; with π^{d/2} and F^{d/2−ν} entire and nonzero in d for F > 0, the poles of the right-hand side in d are d = 2ν + 2j, j ∈ ℕ, all simple, which is m2. The source does not print the poles of the formula in d; they are this composition. Result: m2 MATCH; m1 NARROWER, the case a = 0, U = 1 of (2.63)."
+        gap: "the master formula is the case a = 0, U = 1 of Weinzierl eq. (2.63): no numerator power (−k²)^a and no general U > 0"
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -2615,7 +2616,7 @@ milestones:
       - id: m1
         kind: main
         text: "For a modular-invariant partition function at zero angular potential with c_L = c_R = c, positive spectral density and a gap above the vacuum, the integrated count is F_ρ(Δ) = ∫₀^Δ ρ = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)}(1 + O(Δ^{−1/2})) (Mukhametzhanov–Zhiboedov eq. (1.8))"
-        decls: []
+        decls: [Lightlike.Tauberian.cardy_mz]
         hint: "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"
       - id: m2
         kind: main
