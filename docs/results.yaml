@@ -508,7 +508,7 @@
   file: Lightlike/Spin4/EPRL.lean
   decls: [Lightlike.Spin4.eprlMap_equivariant, Lightlike.Spin4.eprlMap_isometry, Lightlike.Spin4.eprl_weak_simplicity, Lightlike.Spin4.weak_simplicity_iff]
   status: partial
-  gap: "Engle, Pereira, Rovelli and Livine (2008), Section III, treat both 0 < γ < 1 (the highest irreducible component, k = j⁺ + j⁻, eq. (27)) and γ > 1 (the lowest); the Lean proves equivariance, isometry and the characterisation of EPRL labels for 0 < γ < 1 only."
+  gap: "Engle, Pereira, Rovelli and Livine (2008), Section III, treat both 0 < γ < 1 (the highest irreducible component, k = j⁺ + j⁻, eq. (27)) and γ > 1 (the lowest); the Lean proves equivariance, isometry and the characterisation of EPRL labels for 0 < γ < 1 only. For γ > 1 the paper obtains its solutions (25) only for a suitable ordering, or up to ℏ corrections, so the γ > 1 case must be stated in that qualified form; in the library's ordering the exact γ > 1 statement is likely false (numerical evidence, not a proof)."
   tier: frontier
   source:
     refs:
