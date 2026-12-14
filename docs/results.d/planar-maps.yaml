@@ -76,3 +76,16 @@
   review: kernel-checked
   note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here). The tree is given by its contour read from a corner of least label (Closure.Data: chord function, labels with steps of at most 1, the label after a chord's return equal to the label before it). The closure joins each corner x to its successor, the first later corner with label L x − 1, or to an extra vertex when L x is least; its darts are the corners with a direction. The face permutation is defined from the tree edges: the edge {x, f x} lies in one face of four arcs determined by the label steps at x and f x (−1, 0 or +1). key_up and key_down are the two facts about successors that close these faces, so the face permutation has order 4 with no shorter cycles (faceFun_four, isQuadrangulation_closure). The closure is connected, by induction along the contour (isConnected_closure). The end vertex of a dart is constant along the vertex permutation, and it takes the n + 1 tree vertices and the extra vertex as values, so there are at least n + 2 vertices (numCycles_σc). With the Euler bound this gives Euler characteristic 2 (isPlanar_closure)."
   since: unreleased
+- id: LL-XXXX-g
+  title: "The Cori–Vauquelin–Schaeffer map from labelled trees with a sign to rooted pointed planar quadrangulations is injective"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/CvsInj.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.cvsMap_injective, Lightlike.RandomGeometry.PlanarMap.cvsMap, Lightlike.RandomGeometry.PlanarMap.Closure.Data.iso_rotation, Lightlike.RandomGeometry.PlanarMap.Closure.Data.isDistLabel, Lightlike.RandomGeometry.PlanarMap.IsDistLabel.unique]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here; this is the injective half). cvsMap n sends a labelled tree with n ≥ 1 edges (root label 0) and a sign to the class in RootedPointedQuadrangulation n of its closure (LL-XXXX-f), read from a corner of least label, pointed at the extra vertex and rooted at the arc leaving the root corner (sign false) or arriving at it (sign true). The label of a dart of the closure, the label of its end vertex minus the least label plus 1, is a distance labelling from the extra vertex (isDistLabel: constant around vertices, changing by at most 1 along edges, zero exactly at the extra vertex, decreasing along some edge at every other vertex); such a labelling is unique (IsDistLabel.unique), so a relabelling of darts between two closures that keeps the root and the extra vertex keeps the labels and the direction of every arc. Reading the faces and the turns around vertices after a step down, it is then a rotation of the contour carrying chords to chords and labels to labels (iso_rotation). It keeps the root corner, so the two tree contours agree and the trees and signs are equal (cvsMap_injective)."
+  since: unreleased

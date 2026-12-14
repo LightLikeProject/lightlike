@@ -1351,6 +1351,9 @@ import Lightlike.RandomGeometry.PlanarMaps.ChordForests
 import Lightlike.RandomGeometry.PlanarMaps.ChordTrees
 import Lightlike.RandomGeometry.PlanarMaps.CvsClosure
 import Lightlike.RandomGeometry.PlanarMaps.CvsMap
+import Lightlike.RandomGeometry.PlanarMaps.CvsLabels
+import Lightlike.RandomGeometry.PlanarMaps.CvsIso
+import Lightlike.RandomGeometry.PlanarMaps.CvsInj
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal

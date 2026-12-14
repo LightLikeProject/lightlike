@@ -280,10 +280,15 @@ noncomputable def Contour.toData {n : ℕ} (hn : 1 ≤ n) {f : ℕ → ℕ} {L :
       · simp only [hy, h.hend]; exact hc.2 0 (by omega)
       · exact hc.2 y hy }
 
+/-- The contour of a labelled tree is a closed labelled contour. -/
+theorem treeContour {n : ℕ} (t : LabelledTree n) :
+    Contour (2 * n) (LTree.forestChord t.1.children) (LTree.forestLabel t.1.children 0) := by
+  have h := contour_forest t.1.children 0 (labelledTree_forest t).1
+  rwa [(labelledTree_forest t).2] at h
+
 /-- The contour data of a labelled tree, read from a corner of least label. -/
 noncomputable def treeData {n : ℕ} (hn : 1 ≤ n) (t : LabelledTree n) : Data n :=
-  have h := contour_forest t.1.children 0 (labelledTree_forest t).1
-  Contour.toData hn ((labelledTree_forest t).2 ▸ h)
+  Contour.toData hn (treeContour t)
 
 /-- The position of the root corner of the tree in its contour read from a corner of least label. -/
 noncomputable def treeRoot {n : ℕ} (hn : 1 ≤ n) (t : LabelledTree n) : ℕ :=

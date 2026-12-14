@@ -47,6 +47,10 @@ planar map with one face [11].
 The closure of a labelled tree, read from a corner of least label, joins every corner to the next corner with
 label one less (or to an extra vertex); each tree edge lies in one face of four arcs, given by the label steps
 at its two ends, and the closure is a planar quadrangulation [12].
+The Cori–Vauquelin–Schaeffer map sends a labelled tree and a sign to its closure, pointed at the extra vertex
+and rooted at the arc of the root corner. The labels of the closure are its distances from the extra vertex,
+so an isomorphism of rooted pointed closures is a rotation of the contour that keeps the root corner, and the
+map is injective [13].
 
 ## Lean References
 
@@ -82,6 +86,9 @@ at its two ends, and the closure is a planar quadrangulation [12].
    `RandomGeometry.PlanarMap.Closure.Data.isQuadrangulation_closure`, `RandomGeometry.PlanarMap.Closure.Data.faceFun_four`,
    `RandomGeometry.PlanarMap.Closure.Data.key_up`, `RandomGeometry.PlanarMap.Closure.Data.key_down`,
    `RandomGeometry.PlanarMap.Closure.Data.isConnected_closure`, `RandomGeometry.PlanarMap.Closure.Data.numCycles_σc`
+13. Lightlike/RandomGeometry/PlanarMaps/CvsInj.lean - `RandomGeometry.PlanarMap.cvsMap_injective`,
+   `RandomGeometry.PlanarMap.cvsMap`, `RandomGeometry.PlanarMap.Closure.Data.iso_rotation`,
+   `RandomGeometry.PlanarMap.Closure.Data.isDistLabel`, `RandomGeometry.PlanarMap.IsDistLabel.unique`
 
 ## References
 
