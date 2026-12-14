@@ -4,6 +4,8 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.RainbowCross
 import Lightlike.TemperleyLieb.BandBoxSymm
 import Lightlike.TemperleyLieb.CrossingPushPlanar
+import Lightlike.TemperleyLieb.WordMembership
+import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.Twist
 import Lightlike.TemperleyLieb.Slide
@@ -452,6 +454,34 @@ theorem Rule.sound_zag (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLoc
   simp only [mul_assoc]
   rw [← mul_assoc (nestCap _ _ _), nestCap_shift_mul_nestCup, one_mul, jwAt_idem_of_level hc]
 
+/-- **The subalgebra on no strands is the scalars** (as `eq_smul_of_mem_CSub_zero` of
+`TuraevViro/FreeLoop.lean`, repeated here to keep the engine free of the Turaev–Viro imports). -/
+theorem eq_smul_of_mem_CSub_zero' (q : kˣ) {X : Module.End k (ModelSpace k)} (hX : X ∈ CSub q 0) :
+    X = closedVal X • 1 := by
+  have he : {x : Module.End k (ModelSpace k) | ∃ j < 0, x = modelE q j} = ∅ := by
+    ext x; simp
+  simp only [CSub, tlSub, he, Algebra.adjoin_empty] at hX
+  obtain ⟨c, rfl⟩ := Algebra.mem_bot.mp hX
+  rw [Algebra.algebraMap_eq_smul_one, closedVal_smul, closedVal_one, mul_one]
+
+/-- **A closed loop of a band carrying its projector** is the quantum dimension `Δ_n`. -/
+theorem closed_loop (q : kˣ) (n : ℕ) (hd : ∀ j, j < n → chebD (loopVal q) j ≠ 0) :
+    nestCap q 0 n * jwAt q 0 n * nestCup q 0 n = chebD (loopVal q) n • (1 : Module.End k (ModelSpace k)) := by
+  have hW : IsTLWord q 0 0 (nestCap q 0 n * jwAt q 0 n * nestCup q 0 n : Module.End k (ModelSpace k)) :=
+    ((isTLWord_nestCap q (l := 0) (m := 0) le_rfl n).mul
+      (isTLWord_jwAt q (s := 0) (n := n) (m := 0 + 2 * n) (by omega))).mul
+      (isTLWord_nestCup q (l := 0) (m := 0) le_rfl n)
+  rw [eq_smul_of_mem_CSub_zero' q hW.mem_CSub, closedVal_trace_jw q n hd n le_rfl]
+
+omit [DecidableEq L] in
+/-- Soundness of `loop`: a closed loop is the quantum dimension of its colour. -/
+theorem Rule.sound_loop (D : S.C → Module.End k (ModelSpace k)) (ℓ : L) (hc : Level a (ν ℓ)) (X : List L) :
+    Word.eval a ν D X (Rule.lhs (.loop ℓ : Rule L S)) =
+      (((Rule.loop ℓ : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, List.cons_append, List.nil_append, List.take_zero,
+    colSum, List.map_nil, List.sum_nil, sh_zero_left', Gen.op, List.map_cons, List.sum_cons, add_zero, one_mul]
+  rw [← mul_assoc, closed_loop (a ^ 2) (ν ℓ) hc, smul_mul_assoc, one_mul]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -463,6 +493,7 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | jwAbs ℓ => exact Rule.sound_jwAbs D ℓ hc X Y h
   | zig ℓ => exact Rule.sound_zig D hD ℓ hc X Y h
   | zag ℓ => exact Rule.sound_zag D hD ℓ hc X Y h
+  | loop ℓ => exact Rule.sound_loop D ℓ hc X
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
