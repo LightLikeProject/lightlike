@@ -9,8 +9,9 @@ moments `(1/p) E tr W^k` tend to the moments of the Marchenko–Pastur law of ra
 polynomials `Σ_{j=1}^k N(k, j) λ^{j-1}` with `N(k, j) = C(k, j) C(k, j-1) / k`. They differ from the
 semicircle moments: the first is `1`, not `0`, and the second is `1 + λ`, not `C_1 = 1`.
 
-* `WishartMomentsConverge`: the convergence for every `k` (stated);
-* `WishartMomentOne`, `WishartMomentTwo`: the exact moments for `k = 1, 2`;
+* `WishartMomentsConverge`: the convergence for every `k`, proven in `WishartWords.lean`
+  (`wishartMomentsConverge`);
+* `wishartMomentOne`: the first moment is exactly `1`;
 * `mpMoment_ne_semicircleMoment`: the comparison with the semicircle moments at `k = 1, 2`.
 -/
 
@@ -60,13 +61,6 @@ def WishartMomentsConverge : Prop :=
 def WishartMomentOne : Prop :=
   ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (W : WishartEntries μ)
     (p N : ℕ), 1 ≤ p → 1 ≤ N → wishartMoment W p N 1 = 1
-
-/-- **The second moment**: `(1/p) E tr W² = 1 + (p + E X⁴ − 2)/N`, which tends to `1 + λ` when
-`p / N → λ`. -/
-def WishartMomentTwo : Prop :=
-  ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (W : WishartEntries μ)
-    (p N : ℕ), 1 ≤ p → 1 ≤ N →
-    wishartMoment W p N 2 = 1 + ((p : ℝ) + ∫ ω, W.X 0 0 ω ^ 4 ∂μ - 2) / N
 
 namespace WishartEntries
 

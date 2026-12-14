@@ -2706,7 +2706,7 @@ milestones:
       - id: t2
         kind: trust
         text: "Wishart matrices have the Narayana moments of Marchenko–Pastur, which differ from the Catalan numbers"
-        decls: []
+        decls: [Lightlike.RandomGeometry.Wishart.wishartMomentsConverge, Lightlike.RandomGeometry.Wishart.mpMoment_ne_semicircleMoment]
         hint: "Tau Ceti integral_pow_succ_marchenkoPastur_eq_sum_range"
       - id: r1
         kind: review

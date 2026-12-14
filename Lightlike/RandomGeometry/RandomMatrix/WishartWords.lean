@@ -457,4 +457,163 @@ lemma abs_wishartMoment_sub_le [IsProbabilityMeasure μ] {k p N : ℕ} (hk : 1 �
 
 end WishartEntries
 
+
+/-! ## The limit -/
+
+lemma narayana_eq (k j : ℕ) : narayana k j = NarayanaDyck.narayana k j := rfl
+
+/-- The Marchenko–Pastur moment, summed by the column count `o = k + 1 - j`. -/
+lemma mpMoment_eq_sum (lam : ℝ) {k : ℕ} (hk : 1 ≤ k) :
+    mpMoment lam k = ∑ o ∈ Finset.Icc 1 k, (NarayanaDyck.narayana k (k + 1 - o) : ℝ) * lam ^ (k - o) := by
+  rw [mpMoment, ite_eq_right (by omega)]
+  refine Finset.sum_nbij' (fun j => k + 1 - j) (fun o => k + 1 - o) ?_ ?_ ?_ ?_ ?_
+  · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
+  · intro o ho; simp only [Finset.mem_Icc] at ho ⊢; omega
+  · intro j hj; simp only [Finset.mem_Icc] at hj; omega
+  · intro o ho; simp only [Finset.mem_Icc] at ho; omega
+  · intro j hj
+    rw [Finset.mem_Icc] at hj
+    rw [narayana_eq, show k + 1 - (k + 1 - j) = j by omega, show k - (k + 1 - j) = j - 1 by omega]
+
+/-- The ratio `p(N)/N → λ > 0` forces `p(N) → ∞`, `p(N) ≥ 1` and `p(N) ≤ (λ + 1) N` eventually. -/
+lemma eventually_p {p : ℕ → ℕ} {lam : ℝ} (hlam : 0 < lam)
+    (hp : Tendsto (fun N => (p N : ℝ) / N) atTop (𝓝 lam)) :
+    Tendsto p atTop atTop ∧ ∀ᶠ N in atTop, 1 ≤ p N ∧ 1 ≤ N ∧ (p N : ℝ) ≤ (lam + 1) * N := by
+  have h1 := hp.eventually (lt_mem_nhds (half_lt_self hlam))
+  have h2 := hp.eventually (gt_mem_nhds (lt_add_one lam))
+  have hlow : ∀ᶠ N in atTop, lam / 2 * N ≤ (p N : ℝ) := by
+    filter_upwards [h1, eventually_ge_atTop 1] with N h1 hN
+    have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+    rw [lt_div_iff₀ hN0] at h1
+    linarith
+  refine ⟨?_, ?_⟩
+  · refine tendsto_natCast_atTop_iff.1 (tendsto_atTop_mono' _ hlow ?_)
+    exact (tendsto_natCast_atTop_atTop).const_mul_atTop (by positivity)
+  · filter_upwards [h1, h2, eventually_ge_atTop 1] with N h1 h2 hN
+    have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+    refine ⟨?_, hN, ?_⟩
+    · by_contra h0
+      have : p N = 0 := by omega
+      rw [this] at h1
+      simp only [Nat.cast_zero, zero_div] at h1
+      linarith
+    · rw [div_lt_iff₀ hN0] at h2
+      linarith
+
+/-- **The tree term converges** to the Narayana sum. -/
+lemma tendsto_treeTerm {p : ℕ → ℕ} {lam : ℝ} (hlam : 0 < lam)
+    (hp : Tendsto (fun N => (p N : ℝ) / N) atTop (𝓝 lam)) (k : ℕ) :
+    Tendsto (fun N => ((∑ o ∈ Finset.Icc 1 k, NarayanaDyck.narayana k (k + 1 - o) *
+        ((p N).descFactorial (k + 1 - o) * N.descFactorial o) : ℕ) : ℝ) *
+          (((p N : ℝ))⁻¹ * ((N : ℝ)⁻¹) ^ k)) atTop
+      (𝓝 (∑ o ∈ Finset.Icc 1 k, (NarayanaDyck.narayana k (k + 1 - o) : ℝ) * lam ^ (k - o))) := by
+  obtain ⟨hptop, hev⟩ := eventually_p hlam hp
+  have hterm : ∀ o ∈ Finset.Icc 1 k, Tendsto (fun N => (NarayanaDyck.narayana k (k + 1 - o) : ℝ) *
+      (((p N).descFactorial (k - o + 1) : ℝ) / (p N : ℝ) ^ (k - o + 1) *
+        ((N.descFactorial (o - 1 + 1) : ℝ) / (N : ℝ) ^ (o - 1 + 1)) * ((p N : ℝ) / N) ^ (k - o)))
+      atTop (𝓝 ((NarayanaDyck.narayana k (k + 1 - o) : ℝ) * lam ^ (k - o))) := by
+    intro o _
+    have ha := (tendsto_descFactorial_div (k - o)).comp hptop
+    have hb := tendsto_descFactorial_div (o - 1)
+    have := ((ha.mul hb).mul (hp.pow (k - o))).const_mul (NarayanaDyck.narayana k (k + 1 - o) : ℝ)
+    simpa using this
+  refine (tendsto_finsetSum _ hterm).congr' ?_
+  filter_upwards [hev] with N hN
+  obtain ⟨hp1, hN1, -⟩ := hN
+  have hp0 : (p N : ℝ) ≠ 0 := by exact_mod_cast (show p N ≠ 0 by omega)
+  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+  push_cast
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun o ho => ?_
+  rw [Finset.mem_Icc] at ho
+  rw [show k + 1 - o = k - o + 1 by omega, show o - 1 + 1 = o by omega]
+  obtain ⟨d, hd⟩ : ∃ d, k = o + d := ⟨k - o, by omega⟩
+  rw [show k - o = d by omega, hd]
+  simp only [div_pow, inv_pow]
+  field_simp
+  ring
+
+/-- **The Marchenko–Pastur law by moments**: if `p / N → λ > 0`, the expected moments
+`(1/p) E tr (X Xᵀ / N)^k` converge to the Narayana polynomials `Σ_{j=1}^k N(k, j) λ^{j-1}`. -/
+theorem wishartMomentsConverge : WishartMomentsConverge := by
+  intro Ω _ μ _ W p lam hlam hp k
+  obtain ⟨-, hev⟩ := eventually_p hlam hp
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [hev] with N hN
+    obtain ⟨hp1, -, -⟩ := hN
+    have hp0 : (p N : ℝ) ≠ 0 := by exact_mod_cast (show p N ≠ 0 by omega)
+    simp [wishartMoment, mpMoment, Matrix.trace_one, hp0]
+  rw [mpMoment_eq_sum lam hk]
+  set B : ℝ := (lam + 1) ^ k * ((k : ℝ) ^ k * (k : ℝ) ^ k) with hB
+  set Cw : ℝ := 1 + ((2 * k : ℕ) : ℝ) * (2 * ∫ ω, |W.X 0 0 ω| ^ (2 * k) ∂μ) with hCw
+  have hC0 : 0 ≤ Cw :=
+    (abs_nonneg _).trans (W.abs_wordWeight_toWigner_le 0 (fun _ : Fin (2 * k) => 0))
+  have hB0 : 0 ≤ B := by positivity
+  have hdiff : Tendsto (fun N => wishartMoment W (p N) N k -
+      ((∑ o ∈ Finset.Icc 1 k, NarayanaDyck.narayana k (k + 1 - o) *
+        ((p N).descFactorial (k + 1 - o) * N.descFactorial o) : ℕ) : ℝ) *
+          (((p N : ℝ))⁻¹ * ((N : ℝ)⁻¹) ^ k)) atTop (𝓝 0) := by
+    refine squeeze_zero_norm' ?_ (tendsto_const_div_atTop_nhds_zero_nat (Cw * ((k + 1) * B)))
+    filter_upwards [hev] with N hN
+    obtain ⟨hp1, hN1, hpN⟩ := hN
+    have hp0 : (0 : ℝ) < p N := by exact_mod_cast hp1
+    have hN0 : (0 : ℝ) < N := by exact_mod_cast hN1
+    rw [Real.norm_eq_abs]
+    refine (W.abs_wishartMoment_sub_le hk hp1 hN1).trans ?_
+    -- the count of the pairs with at most `k` letters
+    have hfew : (#{q : (Fin k → Fin (p N)) × (Fin k → Fin N) |
+        #(univ.image q.1) + #(univ.image q.2) ≤ k} : ℝ) ≤ (k + 1) * ((p N : ℝ) * (N : ℝ) ^ (k - 1) * B) := by
+      have h := card_few_le (k := k) hp1 hN1
+      have h' : (#{q : (Fin k → Fin (p N)) × (Fin k → Fin N) |
+          #(univ.image q.1) + #(univ.image q.2) ≤ k} : ℝ) ≤
+          ∑ L ∈ range (k + 1), ((p N : ℝ) ^ L * (L : ℝ) ^ k) * ((N : ℝ) ^ (k - L) * ((k - L : ℕ) : ℝ) ^ k) := by
+        exact_mod_cast h
+      refine h'.trans ?_
+      calc _ ≤ ∑ _L ∈ range (k + 1), (p N : ℝ) * (N : ℝ) ^ (k - 1) * B := by
+            refine Finset.sum_le_sum fun L hL => ?_
+            rw [Finset.mem_range] at hL
+            rcases Nat.eq_zero_or_pos L with rfl | hL0
+            · simp only [pow_zero, Nat.cast_zero, zero_pow (by omega : k ≠ 0), mul_zero, zero_mul]
+              positivity
+            · have hpL : (p N : ℝ) ^ L * (N : ℝ) ^ (k - L) ≤ (p N : ℝ) * ((lam + 1) ^ k * (N : ℝ) ^ (k - 1)) := by
+                obtain ⟨L', rfl⟩ : ∃ L', L = L' + 1 := ⟨L - 1, by omega⟩
+                have h1 : (p N : ℝ) ^ L' ≤ ((lam + 1) * N) ^ L' := by
+                  gcongr
+                have h2 : (lam + 1) ^ L' ≤ (lam + 1) ^ k :=
+                  pow_le_pow_right₀ (by linarith) (by omega)
+                have h3 : (N : ℝ) ^ L' * (N : ℝ) ^ (k - (L' + 1)) = (N : ℝ) ^ (k - 1) := by
+                  rw [← pow_add]; congr 1; omega
+                calc (p N : ℝ) ^ (L' + 1) * (N : ℝ) ^ (k - (L' + 1))
+                    = (p N : ℝ) * ((p N : ℝ) ^ L' * (N : ℝ) ^ (k - (L' + 1))) := by ring
+                  _ ≤ (p N : ℝ) * (((lam + 1) * N) ^ L' * (N : ℝ) ^ (k - (L' + 1))) := by gcongr
+                  _ = (p N : ℝ) * ((lam + 1) ^ L' * ((N : ℝ) ^ L' * (N : ℝ) ^ (k - (L' + 1)))) := by
+                      rw [mul_pow]; ring
+                  _ ≤ (p N : ℝ) * ((lam + 1) ^ k * (N : ℝ) ^ (k - 1)) := by
+                      rw [h3]; gcongr
+              have hLk : (L : ℝ) ^ k ≤ (k : ℝ) ^ k := by
+                gcongr; exact_mod_cast (show L ≤ k by omega)
+              have hkL : ((k - L : ℕ) : ℝ) ^ k ≤ (k : ℝ) ^ k := by
+                gcongr; exact_mod_cast (show k - L ≤ k by omega)
+              calc (p N : ℝ) ^ L * (L : ℝ) ^ k * ((N : ℝ) ^ (k - L) * ((k - L : ℕ) : ℝ) ^ k)
+                  = ((p N : ℝ) ^ L * (N : ℝ) ^ (k - L)) * ((L : ℝ) ^ k * ((k - L : ℕ) : ℝ) ^ k) := by
+                    ring
+                _ ≤ ((p N : ℝ) * ((lam + 1) ^ k * (N : ℝ) ^ (k - 1))) * ((k : ℝ) ^ k * (k : ℝ) ^ k) := by
+                    gcongr
+                _ = (p N : ℝ) * (N : ℝ) ^ (k - 1) * B := by rw [hB]; ring
+        _ = (k + 1) * ((p N : ℝ) * (N : ℝ) ^ (k - 1) * B) := by
+            rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
+    have hpos : 0 ≤ ((p N : ℝ))⁻¹ * ((N : ℝ)⁻¹) ^ k := by positivity
+    calc Cw * (#{q : (Fin k → Fin (p N)) × (Fin k → Fin N) |
+          #(univ.image q.1) + #(univ.image q.2) ≤ k} : ℝ) * (((p N : ℝ))⁻¹ * ((N : ℝ)⁻¹) ^ k)
+        ≤ Cw * ((k + 1) * ((p N : ℝ) * (N : ℝ) ^ (k - 1) * B)) * (((p N : ℝ))⁻¹ * ((N : ℝ)⁻¹) ^ k) := by
+          gcongr
+      _ = Cw * ((k + 1) * B) / N := by
+          obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, by omega⟩
+          simp only [Nat.add_sub_cancel, inv_pow]
+          field_simp
+          ring
+  have := hdiff.add (tendsto_treeTerm hlam hp k)
+  simpa using this
+
 end Lightlike.RandomGeometry.Wishart
