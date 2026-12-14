@@ -361,9 +361,7 @@
   decls: [Lightlike.PR.weight_move14, Lightlike.PR.amplitude_move14]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: barrett-naish-guzman-2009, location: "§2.2.1", check: "Pachner moves"}
+  source: pending
   review: kernel-checked
   since: 0.1.0
 - id: LL-0027
@@ -715,7 +713,8 @@
   area: Regge
   file: Lightlike/Regge/CMS/Final.lean
   decls: [Lightlike.Geodesic.IsRiemMetric.cms_convergence]
-  status: proven
+  status: partial
+  gap: "the Cheeger–Müller–Schrader convergence cited (Christiansen Section 1) holds for any smooth metric and any triangulation with mesh width to 0, in the sense of measures; cms_convergence is one planar chart (a metric on U ⊂ R², compact K) with ρ-fat vertex stars of bounded valence, geodesic edge lengths and Lipschitz weights, and takes the vertex cells (area ½Σdet2, the 3-fold cover, the boundary layer of area ≤ b·h) as hypotheses rather than building them from a triangulation"
   tier: frontier
   source:
     refs:
@@ -728,7 +727,8 @@
   area: Regge
   file: Lightlike/Regge/CMS/Triangulation.lean
   decls: [Lightlike.Geodesic.IsRiemMetric.cms_convergence_triangulation]
-  status: proven
+  status: partial
+  gap: "the Cheeger–Müller–Schrader convergence cited (Christiansen Section 1) holds for any smooth metric and any triangulation with mesh width to 0, in the sense of measures; cms_convergence_triangulation is planar (a metric on U ⊂ R²) with Lipschitz weights, for a triangulation given by vertex positions under hypotheses (null overlaps, ρ-fat stars, valence ≤ N, winding once, edges ≤ h, at most m/h boundary triangles), integrating over interior triangles only"
   tier: frontier
   source:
     refs:
@@ -848,9 +848,7 @@
   decls: [Lightlike.Regge.Linear.linearized_regge_converges]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Proposition 3.1", check: "The derivative of the deficit angle"}
+  source: pending
   review: kernel-checked
   note: "For a symmetric, C³, compactly supported perturbation h of the flat metric of the plane and a C¹ compactly supported weight f, the weighted sum of the linearized vertex deficit angles of the diagonal grid of mesh 1/n differs from ∫ f · linCurv h by at most C/n, where linCurv h = ∂₀∂₁h₀₁ − ½(∂₁²h₀₀ + ∂₀²h₁₁) is the linearized Gauss curvature (linearized_regge_converges). The squared edge lengths are ∫₀¹ (δ + εh)(e, e) dt along the edge vector e, that is ℓ_e²(1 + ε ⨍_e h(t_e, t_e)), Christiansen's degrees of freedom of the Regge interpolant (eq. (5)); this is the first variation of the squared length, not the distance of the perturbed metric; tying them to that distance is open. For a quadratic perturbation the deficit is exactly s² linCurv (linDef_model), and the flat star has deficit 0. Christiansen works in dimension 3; this is the 2D analogue on one grid family, and the Regge action itself is not treated. A perturbation with a positive limit shows non-vacuity, and dropping the ∂₀∂₁h₀₁ term gives the limit 0, which the deficits do not approach. The nonlinear 2D statement, for geodesic edge lengths, is LL-0053 (after Cheeger, Müller and Schrader)."
   since: 0.2.0
@@ -1771,9 +1769,8 @@
   source:
     refs:
       - {ref: christiansen-2011, location: "eq. (5)", check: "The degrees of freedom (5) make sense"}
-      - {ref: christiansen-2011, location: "Proposition 3.2", check: "constant Euclidean metric"}
   review: kernel-checked
-  note: "For a C^3 symmetric Z^3-periodic matrix field h on R^3, Q_n(h) = sum over edges of (mu_e / (2 l_e)) delta_e'(0) for the periodic Kuhn complex of mesh 1/n with the squared lengths l_e^2 + eps mu_e(h), mu_e the degrees of freedom of the Regge interpolant (Christiansen 2011, eq. (5)), tends as n goes to infinity to the integral over the unit cube of -1/4 sum h_ij eps_ikl eps_jmn d_k d_m h_ln, the Saint-Venant form (Qn_converges). Proof: the lattice form of Q_n, the second-order expansion of the degrees of freedom, the vanishing of the zeroth and first order class sums, the pointwise identity of the 36 incidences, Riemann sums with cell sample points. Limits: convergence only, no rate; the interpolated lengths, not the geodesic lengths; one smooth periodic field on the standard cubical Kuhn complex; the sign of the deficit angle relative to 2 pi minus the angle sum is fixed by the numerical check, not by the paper. Trust checks: non-zero field, the numerical check scripts/regge/regge3d_linearized_check.py (sign and factor controls fail)."
+  note: "For a C^3 symmetric Z^3-periodic matrix field h on R^3, Q_n(h) = sum over edges of (mu_e / (2 l_e)) delta_e'(0) for the periodic Kuhn complex of mesh 1/n with the squared lengths l_e^2 + eps mu_e(h), mu_e the degrees of freedom of the Regge interpolant (Christiansen 2011, eq. (5)), tends as n goes to infinity (no published source states this limit: Christiansen proves the fixed-mesh expansion, Proposition 3.2, and eigenpair convergence, Theorem 4.7; source pending for the limit) to the integral over the unit cube of -1/4 sum h_ij eps_ikl eps_jmn d_k d_m h_ln, the Saint-Venant form (Qn_converges). Proof: the lattice form of Q_n, the second-order expansion of the degrees of freedom, the vanishing of the zeroth and first order class sums, the pointwise identity of the 36 incidences, Riemann sums with cell sample points. Limits: convergence only, no rate; the interpolated lengths, not the geodesic lengths; one smooth periodic field on the standard cubical Kuhn complex; the sign of the deficit angle relative to 2 pi minus the angle sum is fixed by the numerical check, not by the paper. Trust checks: non-zero field, the numerical check scripts/regge/regge3d_linearized_check.py (sign and factor controls fail)."
   since: 0.3.0
 - id: LL-0133
   title: Einstein's equations for an FLRW spacetime with a perfect fluid are equivalent to Friedmann's two equations
@@ -4026,11 +4023,9 @@
   decls: [Lightlike.Regge.Linearized.combStarDeficit_hasDerivAt_area, Lightlike.Regge.Linearized.combStarDeficit_gauge_independent, Lightlike.Regge.Linearized.combStarDeficit_scale_covariant, Lightlike.Regge.Linearized.combStarDeficit_zero_iff]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Abstract", check: "converge to their continuous counterparts"}
+  source: structural
   review: kernel-checked
-  note: "Vertex-level content of linearized Regge calculus in two dimensions (the flat background has zero deficit: flat_background_zero in Tests.lean). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
+  note: "Vertex-level content of linearized Regge calculus in two dimensions (the flat background has zero deficit: flat_background_zero in Tests.lean). Library route lemma (of LL-0063, the cited result it serves); no published source states it in this form: Christiansen (2011) treats three-dimensional Regge calculus only. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
   since: unreleased
 - id: LL-0302
   title: "Fatness is needed: thin triangles have unbounded angle sensitivity, so the angles are not uniformly Lipschitz in the edge lengths"
@@ -4065,11 +4060,9 @@
   decls: [Lightlike.Regge4.kuhn4_sum]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Section 1", check: "converges in the sense of measures"}
+  source: structural
   review: kernel-checked
-  note: "Dimension 4 analogue of the Cheeger-Müller-Schrader hinge sum; no symmetry or Bianchi identity of K is used. The comparison with Christiansen (2011), Section 1 (the statement of the Cheeger-Müller-Schrader theorem), is pending: not read at the cited location. RC6 is proven in dimension 2 and partial in dimension 4: the convergence theorem for general metrics in dimension 4 (the angle_sum, first_order and curvature fields of JetStarCore4 for a general jet) is NOT proved."
+  note: "Dimension 4 analogue of the Cheeger-Müller-Schrader hinge sum; no symmetry or Bianchi identity of K is used. Library check (of the dimension 4 hinge sum of RC6, the analogue of LL-0053); no published source states it: the cited Christiansen (2011), Section 1 only states the Cheeger-Müller-Schrader convergence. Independent re-derivation: for a random 6 × 6 matrix K, perturb the squared edge lengths of the 24 Kuhn 4-simplices of the unit cube by the quadratic variation of K (kds4), compute each dihedral angle at each of the 10 hinges from the Cayley-Menger formula, take the first variation by a finite difference, weight by the hinge area and sum the 240 terms; the result should be -(sum of the K_ii) = -scal4(K)/2, and a K with zero diagonal should give 0. RC6 is proven in dimension 2 and partial in dimension 4: the convergence theorem for general metrics in dimension 4 (the angle_sum, first_order and curvature fields of JetStarCore4 for a general jet) is NOT proved."
   since: unreleased
 - id: LL-0305
   title: "Trust checks of the dimension 4 Regge sum: a flat curvature operator gives zero, and the sum without the area weights does not vanish for a scalar-flat curvature operator"
@@ -4078,11 +4071,9 @@
   decls: [Lightlike.Regge4.kuhn4_sum_flat, Lightlike.Regge4.kuhn4_unweighted_fails]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Section 1", check: "converges in the sense of measures"}
+  source: structural
   review: kernel-checked
-  note: "Trust checks of RC6 (flat triangulations give zero; a curvature density without the volume weights fails to converge). The comparison with Christiansen (2011), Section 1 (the statement of the Cheeger-Müller-Schrader theorem), is pending: not read at the cited location. RC6 is proven in dimension 2 and partial in dimension 4: the convergence theorem for general metrics in dimension 4 (the angle_sum, first_order and curvature fields of JetStarCore4 for a general jet) is NOT proved."
+  note: "Trust checks of RC6 (flat triangulations give zero; a curvature density without the volume weights fails to converge). Library check (of LL-0304); no published source states it. RC6 is proven in dimension 2 and partial in dimension 4: the convergence theorem for general metrics in dimension 4 (the angle_sum, first_order and curvature fields of JetStarCore4 for a general jet) is NOT proved."
   since: unreleased
 - id: LL-0306
   title: The dominant energy condition implies the weak one, and the weak and the strong ones imply the null one
@@ -6303,11 +6294,9 @@
   decls: [Lightlike.PR.amplitudeGF_of_forcesAll]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: freidel-louapre-2004, location: "Section III", check: "gauge"}
+  source: structural
   review: kernel-checked
-  note: "Compared with Freidel and Louapre (2004), Section III (read): the paper gauge-fixes the Ponzano-Regge amplitude with a maximal tree T of the triangulation and a maximal tree T* of the dual complex (eq. (65)) and states the independence of the choice of trees (eq. (66), shown in a companion paper). Representation: the forcing criterion (two edges of a triangle in T force the third to spin 0) is the library's own generalisation of the tree gauge; the statement that the amplitude is 1 is not in the paper. ForcesAll K T: the edges of K are all in T, or a triangle {p, q, r} of K with two of its edges {p, r} and {q, r} in T and the third {p, q} not in T lets the induction continue with {p, q} added. By the triangle inequality with spins 0 on two edges the third edge is forced to spin 0, so only the colouring with all spins 0 contributes, with weight 1. Hypothesis T is a subset of the edges of K. This removes the cutoff for such gauge sets."
+  note: "Library route lemma (of LL-0479, the cited result it serves); no published source states it in this form. Compared with Freidel and Louapre (2004), Section III (read), which is not cited for it: the paper gauge-fixes the Ponzano-Regge amplitude with a maximal tree T of the triangulation and a maximal tree T* of the dual complex (eq. (65)) and states the independence of the choice of trees (eq. (66), shown in a companion paper). Representation: the forcing criterion (two edges of a triangle in T force the third to spin 0) is the library's own generalisation of the tree gauge; the statement that the amplitude is 1 is not in the paper. ForcesAll K T: the edges of K are all in T, or a triangle {p, q, r} of K with two of its edges {p, r} and {q, r} in T and the third {p, q} not in T lets the induction continue with {p, q} added. By the triangle inequality with spins 0 on two edges the third edge is forced to spin 0, so only the colouring with all spins 0 contributes, with weight 1. Hypothesis T is a subset of the edges of K. This removes the cutoff for such gauge sets."
   since: unreleased
 - id: LL-0479
   title: The gauge-fixed Ponzano-Regge amplitude of the boundary of the 4-simplex with the star tree at a vertex is 1 for every cutoff
