@@ -3803,7 +3803,8 @@
   area: SU2
   file: Lightlike/HarmonicAnalysis/PeterWeylAnyHaar.lean
   decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_anyHaar, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
-  status: proven
+  status: partial
+  gap: "source unread"
   tier: established
   source:
     refs:
