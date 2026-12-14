@@ -2369,7 +2369,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/EinsteinTwoDim.lean
   decls: [Lightlike.ricci_two_dim, Lightlike.isEHCritical_two_dim]
-  status: proven
+  status: partial
+  gap: "The source states that the Hilbert-Einstein action in two dimensions is a total divergence; isEHCritical_two_dim proves only its consequence, that the first variation vanishes for perturbations of compact support, and that √|g| R is a coordinate divergence is not proved."
   tier: established
   source:
     refs:
