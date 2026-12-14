@@ -4730,6 +4730,11 @@
     "verified": true,
     "snippet": "7.3.6 Action of the generators Similarly to equation (18), the action of the SL2 (C)-generators can be computed from the action of the group. The generators of the rotations ‘stay inside’ the same SU(2)-irreps: J3 |p,",
     "why": null
+   },
+   "eq. (49)": {
+    "verified": true,
+    "snippet": "(49) 2j12 + 1 2j4 + 1 Finally we can show, similarly to equation (41), that Z Djm1 1 n1 (u)Djm2 2 n2 (u)Djm3 3 n3 (u)Djm4 4 n4 (u)du SU(2) !(j) !(j) X j1 j2 j3 j4 j1 j2 j3 j4 = (2j + 1) . (50) j m 1 m2 m 3 m 4 n1 n2 n3 n",
+    "why": null
    }
   },
   "citations": 36,

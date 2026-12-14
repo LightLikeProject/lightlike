@@ -25,7 +25,7 @@ Exchanging two rows of a 9j symbol multiplies it by the sign (-1)^S, with S the 
 ## Lean References
 
 1. Lightlike/Recoupling/ThreeJ.lean - `Recoupling.sum_threeJ_mul_threeJ`
-2. Lightlike/Recoupling/Intertwiner.lean - `Recoupling.sum_fourJ_mul_fourJ`,
+2. Lightlike/Recoupling/Intertwiner.lean - `Recoupling.sum_fourJ_mul_fourJ_general`, `Recoupling.sum_fourJ_mul_fourJ`,
    `Recoupling.sixJSym_orth_all`, `Recoupling.sum_fourJ_mul_fourJ_swap`,
    `Recoupling.fourJ_eq_sum_fourRecoupling`
 3. Lightlike/Recoupling/FifteenJ.lean - `Recoupling.fifteenJSimplex`,

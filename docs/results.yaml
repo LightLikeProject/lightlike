@@ -265,15 +265,16 @@
   title: Orthonormal 4-valent intertwiners and orthogonality of the 6j recoupling matrix
   area: Recoupling
   file: Lightlike/Recoupling/Intertwiner.lean
-  decls: [Lightlike.Recoupling.sum_fourJ_mul_fourJ, Lightlike.Recoupling.sixJSym_orth_all]
+  decls: [Lightlike.Recoupling.sum_fourJ_mul_fourJ_general, Lightlike.Recoupling.sum_fourJ_mul_fourJ, Lightlike.Recoupling.sixJSym_orth_all]
   status: proven
   tier: established
   source:
     refs:
       - {ref: martin-dussaud-2019, location: "§5.4", check: "direct sum"}
+      - {ref: martin-dussaud-2019, location: "eq. (49)", check: "orthogonality relations"}
       - {ref: martin-dussaud-2019, location: "§5.5", check: "6j"}
   review: kernel-checked
-  note: "Physlib-ready rework (T-UP-4, G3-148): Lightlike/Upstream/SpinReps2/SixJOrth.lean proves PhyslibAlpha.Sl2.sixJSym_orth (positive spins), sixJSym_sq_orth and sixJSym_orth_all (all spins, zero-spin cases in SixJZero.lean); Intertwiner.lean has the orthonormality of the 4-valent intertwiners (sum_fourJ_mul_fourJ). Not a separate registry entry: the names have no Lightlike prefix. The pull request to Physlib has not been opened by this project."
+  note: "Physlib-ready rework (T-UP-4, G3-148): Lightlike/Upstream/SpinReps2/SixJOrth.lean proves PhyslibAlpha.Sl2.sixJSym_orth (positive spins), sixJSym_sq_orth and sixJSym_orth_all (all spins, zero-spin cases in SixJZero.lean); Intertwiner.lean has the orthogonality of the 4jm symbols in Martin-Dussaud's general form, eq. (49): summed over m1, m2, m3 only, with the fourth spins j4, l4 and projections m4, n4 free, the sum is delta_{k k'} delta_{j4 l4} delta_{m4 n4}/(j4 + 1) for admissible (j1 j2 k), (k j3 j4) and m4 (sum_fourJ_mul_fourJ_general; doubled spins, fourJ carries the normalisation sqrt(k + 1), so the source's 1/((2 j12 + 1)(2 j4 + 1)) becomes 1/(j4 + 1)), and the orthonormality of the 4-valent intertwiners of fixed spins with all four projections summed (sum_fourJ_mul_fourJ). Not a separate registry entry: the names have no Lightlike prefix. The pull request to Physlib has not been opened by this project."
   since: 0.1.0
 - id: LL-0020
   title: The contraction of ten 3j symbols over the 4-simplex is the 15j symbol
