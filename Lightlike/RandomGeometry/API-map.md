@@ -18,8 +18,10 @@ Plane trees and their Catalan count, with the square-root singularity of their g
 A Galton–Watson tree with offspring law p is built from an array of independent offspring numbers; its generation
 sizes have means m^k, so for mean offspring m < 1 it dies out, and is finite, almost surely [2].
 
-**Missing.** The n^{−3/2} asymptotics of Z_n for a critical offspring law of finite variance (γ = 1/2) are not yet
-formalized.
+For a critical offspring law of finite positive variance σ² and span d, the probability that the tree has n nodes is
+asymptotic to d/√(2πσ²) n^{−3/2} for n ≡ 1 (mod d), and for general weights Z_n ∼ d/√(2πσ²) Φ(τ)ⁿ τ^{1−n} n^{−3/2}
+(the exponent γ = 1/2 of branched polymers) [3]. The proof goes through a local limit theorem for the coefficients of
+powers of a probability generating function, from their Fourier integral by dominated convergence [4].
 
 ## Lean References
 
@@ -27,6 +29,10 @@ formalized.
    `RandomGeometry.partitionFunction_eq`, `RandomGeometry.mem_trees`
 2. Lightlike/RandomGeometry/GaltonWatson/Extinction.lean - `RandomGeometry.lintegral_gen`,
    `RandomGeometry.ae_extinct`, `RandomGeometry.ae_totalProgeny_lt_top`
+3. Lightlike/RandomGeometry/GaltonWatson/Asymptotics.lean - `RandomGeometry.partitionFunction_isEquivalent`,
+   `RandomGeometry.partitionFunction_isEquivalent_critical`
+4. Lightlike/RandomGeometry/GaltonWatson/LocalLimit.lean - `RandomGeometry.localLimit`,
+   `RandomGeometry.coeff_pow_eq_integral`, `RandomGeometry.norm_trig_lt_one`
 
 ## References
 
