@@ -9125,23 +9125,23 @@
   title: "The bc system of weight λ: on the fermionic Fock module of its modes, {b_m, cₙ} = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :bₙ c_{m−n}: + λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = −2(6λ² − 6λ + 1) for every λ, so c = −26 at λ = 2"
   area: CFT
   file: Lightlike/CFT/BcSystem.lean
-  decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
+  decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcLSh, Lightlike.CFT.bc_stress_mode_coeff, Lightlike.CFT.bcLSh_comm_bcB, Lightlike.CFT.bcLSh_comm_bcC, Lightlike.CFT.bcLSh_isVirasoroRel, Lightlike.CFT.bcLSh_neg_lam_zero_vac, Lightlike.CFT.bcLSh_neg_lam_neg_one_vac, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field of characteristic zero; λ is any element of the field. The modes are integer for every λ (for half-integer λ this is the Ramond-sector moding), with one fixed vacuum (bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0); the central charge does not depend on the sector or the vacuum, only the constant λ(1 − λ)/2 of L₀ does. The relation is an operator identity on the whole module. Comparison pending: no source location was read for this entry."
+  note: "Over a field of characteristic zero; λ and the shift s are any elements of the field. In the sector shifted by s (bcLSh) the integer-labelled Fock modes bₙ, cₙ (vacuum bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0) are b_{n+s}, c_{n−s}, and L_m = Σₙ (mλ − n − s) :bₙ c_{m−n}: + (λ(1 − λ) + s(1 + s))/2 · δ_{m,0}; its coefficient mλ − r is the mode coefficient of T = −λ b∂c + (1 − λ)(∂b)c (bc_stress_mode_coeff, an algebraic identity: the mode expansion of the fields is not formalised). At s = −λ the moding is b_r, r ∈ ℤ − λ, c_r, r ∈ ℤ + λ, and the vacuum is SL(2)-invariant (L₋₁|0⟩ = L₀|0⟩ = L₁|0⟩ = 0); at s = 0 the modes are integer (bcL, constant λ(1 − λ)/2; the Ramond-sector moding for half-integer λ). The central charge is the same in every sector. The relation is an operator identity on the whole module, not the T(z)T(w) operator product expansion of the field theory. Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0701
   title: "The βγ system of weight λ: on the bosonic Fock module of its modes, [γ_m, βₙ] = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :βₙ γ_{m−n}: − λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = 2(6λ² − 6λ + 1) for every λ, so c = 11 at λ = 3/2"
   area: CFT
   file: Lightlike/CFT/BetaGamma.lean
-  decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
+  decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgLSh, Lightlike.CFT.bgLSh_comm_bgB, Lightlike.CFT.bgLSh_comm_bgG, Lightlike.CFT.bgLSh_isVirasoroRel, Lightlike.CFT.bgLSh_neg_lam_zero_vac, Lightlike.CFT.bgLSh_neg_lam_neg_one_vac, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field of characteristic zero; λ is any element of the field. The sign of c is fixed by the bracket [γ_m, βₙ] = δ_{m+n,0}. Integer modes for every λ (for λ = 3/2 this is the Ramond-sector moding of the superconformal ghosts); the central charge does not depend on the sector or the vacuum. Comparison pending: no source location was read for this entry."
+  note: "Over a field of characteristic zero; λ and the shift s are any elements of the field. The sign of c is fixed by the bracket [γ_m, βₙ] = δ_{m+n,0}. In the sector shifted by s (bgLSh) the integer-labelled Fock modes βₙ, γₙ are β_{n+s}, γ_{n−s}, and L_m = Σₙ (mλ − n − s) :βₙ γ_{m−n}: − (λ(1 − λ) + s(1 + s))/2 · δ_{m,0}, the mode coefficient being that of T = −λ β∂γ + (1 − λ)(∂β)γ (bc_stress_mode_coeff). At s = −λ the moding is β_r, r ∈ ℤ − λ, γ_r, r ∈ ℤ + λ (for λ = 3/2 the Neveu–Schwarz moding of the superconformal ghosts), on the SL(2)-invariant vacuum; at s = 0 the modes are integer (bgL; for λ = 3/2 the Ramond-sector moding). The central charge is the same in every sector. Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0702
   title: "The Neveu–Schwarz Majorana fermion: on the fermionic Fock module of its modes ψ_r, r ∈ ℤ + ½, {ψ_r, ψ_s} = δ_{r+s,0}, and L_m = ½ Σ_r (r + m/2) :ψ_{m−r} ψ_r: satisfy the Virasoro relations with central charge c = 1/2"
