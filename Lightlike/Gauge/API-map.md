@@ -16,7 +16,7 @@ bracket is `{f, g} - Σ {f, φ_a} (C⁻¹)_ab {φ_b, g}` [1] {1}. `C` is antisym
 vanishes against a constraint, a second-class set has an even number of constraints, and the reduced tangent space
 has dimension `dim E - 2 dim(orbit)` for a linear action at a zero of the moment map [2]. For the particle on a circle the
 constraints `|q|² - 1` and `⟨p, q⟩` are second class with reduced dimension `2`, and treating them as first class gives the
-wrong count `0` [10].
+wrong count `0` [10]; these facts and the example are collected in one place [18].
 
 The Dirac algorithm builds a chain of constraint surfaces by adding the consistency conditions. Under linear
 independence of the gradients a regular stage has at most `dim E` constraint functions, and nested regular stages with
@@ -83,6 +83,8 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
     `Gauge.ChernSimons.integral_rsq_eq`
 17. Lightlike/Gauge/ChernSimons/LevelQuantization.lean - `Gauge.ChernSimons.exp_chernSimons_basicMap_iff`,
     `Gauge.ChernSimons.exp_chernSimons_basicMap_wrong`, `Gauge.ChernSimons.not_quantised_wrong`
+18. Lightlike/Gauge/ConstraintsSummary.lean - (module documentation only: the constraint facts with the particle on a
+    circle, `Gauge.circle_isSecondClass`)
 
 ## References
 

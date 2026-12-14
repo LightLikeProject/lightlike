@@ -3168,6 +3168,7 @@ import Lightlike.Gauge.LieConnection.LieGroupChart
 import Lightlike.Gauge.LieConnection.LieGroupGauge
 import Lightlike.Gauge.Constraints
 import Lightlike.Gauge.ConstraintsAPI
+import Lightlike.Gauge.ConstraintsSummary
 import Lightlike.Gauge.DiracAlgebra
 import Lightlike.Gauge.DiracJacobi
 import Lightlike.Gauge.GaugeFlow
