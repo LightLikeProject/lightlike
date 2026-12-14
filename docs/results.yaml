@@ -7189,7 +7189,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: the module docstring records Aharony-Gubser-Maldacena-Ooguri-Oz, arXiv:hep-th/9905111, section 2, and Harlow, arXiv:1409.1231, section 6.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read for this entry, and not registered as sources. A coordinate statement (the pullback of adsGlobal along tanChart, as 4x4 matrices), fixed d = 3 and L = 1; the same conformal map is the manifold statement of LL-0378 in Spacetime/AdSCompactification.lean."
+  note: "Comparison pending: the module docstring records Aharony-Gubser-Maldacena-Ooguri-Oz, arXiv:hep-th/9905111, section 2, and Harlow, arXiv:1409.1231, section 6.2.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read for this entry, and not registered as sources. A coordinate statement (the pullback of adsGlobal along tanChart, as 4x4 matrices), fixed d = 3 and L = 1; the same conformal map is the manifold statement of LL-0378 in Spacetime/AdSCompactification.lean."
   since: unreleased
 - id: LL-0540
   title: "The compactified anti-de Sitter metric restricted to the conformal boundary rho = pi/2 is -dt^2 + drho^2 + dtheta^2 + sin^2 theta dphi^2, whose (t, theta, phi) block is -dt^2 + dtheta^2 + sin^2 theta dphi^2, the metric of R x S^2"
@@ -7201,7 +7201,7 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: the module docstring records Harlow, arXiv:1409.1231, section 6.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read here, and not registered as a source. The conformal class of the boundary metric is canonical, the metric itself is not (the defining function cos rho is fixed only up to a positive factor); fixed d = 3, L = 1, in coordinates."
+  note: "Comparison pending: the module docstring records Harlow, arXiv:1409.1231, section 6.2.1, eqs. (6.4)-(6.6), as read when the file was written; not re-read here, and not registered as a source. The conformal class of the boundary metric is canonical, the metric itself is not (the defining function cos rho is fixed only up to a positive factor); fixed d = 3, L = 1, in coordinates."
   since: unreleased
 - id: LL-0541
   title: "A Lorentz matrix with positive time-time entry sends the future null vector (1, n), |n| = 1, to K (1, n') with K > 0 and |n'| = 1, where K is the time component of the image and n' its spatial part divided by K"

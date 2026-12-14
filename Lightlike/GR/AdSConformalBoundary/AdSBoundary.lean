@@ -20,7 +20,7 @@ is in `AdSConformal.lean` and `AdSInversion.lean` (`dilation_conformal_boundary`
 `specialConformal3_conformal`).
 
 Gap row GE7 (the conformal boundary of anti-de Sitter space). Sources read: D. Harlow, *Jerusalem Lectures on Black
-Holes and Quantum Information*, arXiv:1409.1231, section 6.1, eqs. (6.4)-(6.6); Aharony-Gubser-Maldacena-Ooguri-Oz,
+Holes and Quantum Information*, arXiv:1409.1231, section 6.2.1, eqs. (6.4)-(6.6); Aharony-Gubser-Maldacena-Ooguri-Oz,
 arXiv:hep-th/9905111, section 2 (global AdS, its conformal map to one half of the Einstein static universe).
 -/
 
