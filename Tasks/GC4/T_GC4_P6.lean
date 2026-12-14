@@ -1,5 +1,5 @@
 import Lightlike.Gauge.Reduction.Basic
-import Lightlike.Gauge.KernelSpan
+import Lightlike.Gauge.ConstraintCount
 import Lightlike.Tests.Constraints
 
 /-!
