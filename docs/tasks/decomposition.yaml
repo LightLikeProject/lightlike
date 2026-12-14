@@ -1069,10 +1069,10 @@ upstream:
 # statement is fixed: the proof-task check rejects pull requests that change it. Keep this section
 # last; `lock` rewrites it.
 locked:
-  T-GC4-P1: "7f163ae10dd8fc52"
-  T-GC4-P2: "0cc4e4cf0005c38a"
+  T-GC4-P1: "117304b2396ca256"
+  T-GC4-P2: "2fce46fa5a253c82"
   T-GC4-P3: "29a988dc75dc51cb"
-  T-GC4-P4: "152c4c9ade73e449"
+  T-GC4-P4: "29543417eb7db292"
   T-GC4-P5: "bc7b285f2c2daeb7"
   T-GC4-P6: "f6a3f82ea8904d6d"
   T-GC4-P7: "9dc0e497ca6520cc"

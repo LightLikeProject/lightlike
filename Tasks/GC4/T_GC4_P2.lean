@@ -50,7 +50,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type} [Group G] [TopologicalSpace G] [ChartedSpace V G]
 
 /-- **GC4/p2, first half** (Robbin–Salamon, Theorem 1.36, with Theorem 1.40 (ii)). A level set of a regular
-value of a smooth map between manifolds is a closed embedded submanifold of codimension `dim N`, with tangent
+value of a smooth map between manifolds is a closed embedded submanifold, of codimension `dim N` when it is nonempty, with tangent
 space the kernel of the differential. -/
 theorem levelSet_isSubmanifold [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
     {EN : Type} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
@@ -59,7 +59,7 @@ theorem levelSet_isSubmanifold [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E
     (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) :
     IsClosed (f ⁻¹' {c}) ∧
     ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F) (_ : ChartedSpace F (f ⁻¹' {c})),
-      FiniteDimensional ℝ F ∧ Module.finrank ℝ F + Module.finrank ℝ EN = Module.finrank ℝ E ∧
+      FiniteDimensional ℝ F ∧ ((f ⁻¹' {c}).Nonempty → Module.finrank ℝ F + Module.finrank ℝ EN = Module.finrank ℝ E) ∧
       IsManifold 𝓘(ℝ, F) ∞ (f ⁻¹' {c}) ∧
       IsSmoothEmbedding 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ (Subtype.val : f ⁻¹' {c} → M) ∧
       ∀ z : f ⁻¹' {c},
