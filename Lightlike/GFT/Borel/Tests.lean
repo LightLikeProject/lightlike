@@ -56,14 +56,19 @@ theorem not_sokalHyp_of_superfactorial {f : ℂ → ℂ} {a : ℕ → ℂ} {R K 
   have h2 : K + 1 < ρ ^ q * (q ! : ℝ) := (one_div_lt_one_div (mul_pos hp hf) (by positivity)).1 hq
   nlinarith
 
-/-- **Trust check, Borel sum against the series.** For every small real coupling `λ`, the Borel sum of the quartic
-model is within `3 √(2π) λ` of the zeroth-order term of the perturbative series. -/
+/-- **Trust check, Borel sum against the series.** The Borel transform `B` of the perturbative series of the quartic
+model (its power series at `0` is `Σ aₙ tⁿ / n!` for the series coefficients `aₙ = quarticCoeff n`) continues to a
+strip, its Laplace transform is the quartic integral `quarticZ λ` for every real coupling `λ > 0`, and this Borel sum
+is within `3 √(2π) λ` of the zeroth-order term of the series. -/
 theorem quartic_borelSum_vs_series :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ B : ℂ → ℂ, AnalyticOnNhd ℂ B (sokalStrip ρ) ∧
+      (∀ t : ℂ, ‖t‖ < ρ → HasSum (fun n => quarticCoeff n * t ^ n / (n ! : ℂ)) (B t)) ∧
+      (∀ l : ℝ, 0 < l → quarticZ l = (l : ℂ)⁻¹ * ∫ x in Ioi (0 : ℝ), cexp (-(x / (l : ℂ))) * B x) ∧
       ∀ l : ℝ, 0 < l → ‖((l : ℂ)⁻¹ * ∫ x in Ioi (0 : ℝ), cexp (-(x / (l : ℂ))) * B x) -
         (√(2 * Real.pi) : ℝ)‖ ≤ 3 * √(2 * Real.pi) * l := by
-  obtain ⟨ρ, hρ, B, hB, -, hL⟩ := quarticZ_borel_summable
-  refine ⟨ρ, hρ, B, hB, fun l hl => ?_⟩
+  obtain ⟨ρ, hρ, B, hB, hT, hL⟩ := quarticZ_borel_summable
+  refine ⟨ρ, hρ, B, hB, hT, fun l hl => hL (2 * l) (by positivity) _
+    (ofReal_mem_diskC hl (by linarith)), fun l hl => ?_⟩
   have hz : (l : ℂ) ∈ diskC (2 * l) := ofReal_mem_diskC hl (by linarith)
   have h := norm_quarticZ_sub_le 1 (z := (l : ℂ)) (by simpa using hl.le)
   have e : ((4 * 1 - 1)‼ : ℕ) = 3 := by decide

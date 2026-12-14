@@ -4227,7 +4227,7 @@
     refs:
       - {ref: rivasseau-wang-2010, location: "Theorem IV.1"}
   review: kernel-checked
-  note: "The two trust checks of the GF7 milestone, in the available form: the Borel sum against the series (quartic_borelSum_vs_series), and super-factorial growth preventing summability in the Nevanlinna–Sokal sense (not_sokalHyp_of_superfactorial). The latter is a generic stand-in: the growth (q!)² of the unmodified Boulatov model is not derived because that model is not in the library. It shows that the hypothesis fails, not that the function is not Borel summable by another definition."
+  note: "The two trust checks of the GF7 milestone, in the available form: the Borel sum against the series (quartic_borelSum_vs_series: the function B is the Borel transform of the quartic series, whose Taylor coefficients at 0 are quarticCoeff n / n!, continued to a strip, and its Laplace transform is the quartic integral quarticZ λ, so the bound is about the Borel sum of the model and not about an arbitrary function), and super-factorial growth preventing summability in the Nevanlinna–Sokal sense (not_sokalHyp_of_superfactorial). The latter is a generic stand-in: the growth (q!)² of the unmodified Boulatov model is not derived because that model is not in the library. It shows that the hypothesis fails, not that the function is not Borel summable by another definition."
   since: unreleased
 - id: LL-0317
   title: "The partition function of the zero-dimensional quartic model is analytic for Re λ > 0 and its Taylor remainders obey |R_N Z(λ)| ≤ 16 √(2π) 32^N N! |λ|^{N+1} uniformly in every disk Re λ⁻¹ > 1/R"
