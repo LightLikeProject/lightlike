@@ -1176,6 +1176,13 @@ references:
     fulltext: https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf
     edition: "the author's preliminary online version of GSM 140 (AMS 2012); its page numbers are not the printed ones"
     sha256: 362433156525216abf596c17ce843204510e96d57afa4284a37c7aa5a9ffc36e
+  hatcher-2002:
+    cite: "A. Hatcher, Algebraic Topology, Cambridge University Press (2002)"
+    title: "Algebraic Topology"
+    isbn: "9780521795401"
+    fulltext: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+    edition: "the author's online version, posted with the publisher's permission; its printed page numbers are those of the 2002 book"
+    sha256: bebb3032bf9021b956da3bd070eb6c67dc662cf849be9cdf6679f677560e5618
   berglund-2001:
     cite: "N. Berglund, Geometrical Theory of Dynamical Systems, lecture notes, ETH Zürich (2001), arXiv:math/0111177"
     title: "Geometrical Theory of Dynamical Systems"

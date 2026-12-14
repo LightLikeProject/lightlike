@@ -3513,6 +3513,38 @@
   "citations": 4019,
   "citations_via": "OpenAlex"
  },
+ "hatcher-2002": {
+  "checked": "2026-12-14",
+  "exists": true,
+  "via": "Open Library",
+  "fetched_title": "Algebraic Topology",
+  "locations": {
+   "Theorem 2.44, p. 146": {
+    "verified": true,
+    "snippet": "Theorem 2.44. χ (X) = n n (−1) rank Hn (X) . Here the rank of a finitely generated abelian group is the number of Z summands when the group is expressed as a direct",
+    "why": null,
+    "page": 146
+   },
+   "Theorem 2.44, pp. 146-147": {
+    "verified": true,
+    "snippet": "Theorem 2.44. χ (X) = n n (−1) rank Hn (X) . Here the rank of a finitely generated abelian group is the number of Z summands when the group is expressed as a direct",
+    "why": null,
+    "page": 146
+   }
+  },
+  "citations": null,
+  "citations_via": "unavailable",
+  "fulltext": {
+   "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+   "edition": "the author's online version, posted with the publisher's permission; its printed page numbers are those of the 2002 book",
+   "sha256": "bebb3032bf9021b956da3bd070eb6c67dc662cf849be9cdf6679f677560e5618",
+   "md5": "25780ffd3449e84a1ec7fa0e6ed79112",
+   "bytes": 8121741,
+   "page_offset": 9,
+   "pages_from": "printed page numbers (543 of 544 numbered pages)",
+   "why": null
+  }
+ },
  "hawking-ellis-1973": {
   "checked": "2026-11-18",
   "exists": true,
