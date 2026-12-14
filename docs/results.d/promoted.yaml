@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: "The kernel of the differential of a moment map is the symplectic orthogonal of the tangent space of the orbit"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/Basic.lean
+  decls: [Lightlike.Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: cannas-da-silva-2001, location: "Chapter: The Marsden-Weinstein-Meyer Theorem|10.1007/978-3-540-45330-7_23"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
