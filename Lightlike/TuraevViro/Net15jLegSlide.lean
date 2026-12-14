@@ -18,6 +18,9 @@ In the result the band is touched only by its two end vertices, plus one cap for
   slides through the second crossing (`twistSlide_Vop`).
 
 The other slot of each band and the other slots are arbitrary operators. Only the vertex that slides is fixed.
+The bounds on `g` are the arm bounds of the sliding vertex. In the 15j network `g = arms15 x y (I m)`, and for an
+admissible colouring (`Net15jAdmissible`) `g ≤ x` and `g ≤ y` are the `.arms` bounds of that vertex, the same ones that
+`net15j_eq_net15jD` uses.
 -/
 
 open Lightlike.TemperleyLieb
@@ -42,6 +45,11 @@ noncomputable def net15jWord (a : kˣ) (J : Finset (Fin 5) → ℕ) (D : Fin 5 �
   sh (2 * f024 + f012 + f014 + f123 + f134) (D 1) * sh (2 * f024 + f012 + f014) (D 0) * sh f024 (D 3) *
   nestCup q (f024 + f124) f014 * nestCup q (f024 + 2 * f124) f234 * nestCup q f024 f124 * nestCup q 0 f024
 
+/-- Three factors of a product replaced by a multiple of one. -/
+private lemma ra3 {M : Type*} [Monoid M] {R : Type*} [Monoid R] [MulAction R M] [IsScalarTower R M M]
+    {A B C T : M} {c : R} (h : A * (B * C) = c • T) (X : M) : A * (B * (C * X)) = c • (T * X) := by
+  rw [← mul_assoc B, ← mul_assoc A, h, smul_mul_assoc]
+
 variable (a : kˣ) (J : Finset (Fin 5) → ℕ) (D : Fin 5 → Module.End k (ModelSpace k))
 
 /-- **The band `c134` in standard position** (slots 0 and 2): the bottom vertex `W(c014, c134; g)` of slot 2 slides
@@ -65,7 +73,25 @@ theorem net15jWord_nf02 (V : Module.End k (ModelSpace k)) {g : ℕ} (hg4 : g ≤
       nestCap q 0 f024 *
       sh (2 * f024 + f012 + f014 + f123 + f134) (D 1) * sh (2 * f024 + f012 + f014) (D 0) * sh f024 (D 3) *
       nestCup q (f024 + f124) f014 * nestCup q (f024 + 2 * f124) f234 * nestCup q f024 f124 * nestCup q 0 f024 := by
-  sorry
+  unfold net15jWord
+  dsimp only
+  rw [hD, sh_mul]
+  generalize J {0, 1, 2} = f012 at *; generalize J {0, 1, 3} = f013 at *; generalize J {0, 1, 4} = f014 at *
+  generalize J {0, 2, 3} = f023 at *; generalize J {0, 2, 4} = f024 at *; generalize J {0, 3, 4} = f034 at *
+  generalize J {1, 2, 3} = f123 at *; generalize J {1, 2, 4} = f124 at *; generalize J {1, 3, 4} = f134 at *
+  generalize J {2, 3, 4} = f234 at *
+  simp only [bandCross, mul_assoc]
+  have h1 : sh f012 (Wop (a ^ 2) f014 f134 g) * nestCup (a ^ 2) (f012 + f014 + f134 + f034) f013 =
+      nestCup (a ^ 2) (f012 + (f014 + f134 - 2 * g) + f034) f013 * sh f012 (Wop (a ^ 2) f014 f134 g) := by
+    have := sh_Wop_comm_sh (a ^ 2) f012 hg4 hg3 (nestCup (a ^ 2) f034 f013 : Module.End k (ModelSpace k))
+    rwa [sh_nestCup, sh_nestCup, show f034 + (f012 + (f014 + f134)) = f012 + f014 + f134 + f034 by ring,
+      show f034 + (f012 + (f014 + f134 - 2 * g)) = f012 + (f014 + f134 - 2 * g) + f034 by ring] at this
+  have h2 : sh f012 (Wop (a ^ 2) f014 f134 g) * bundleX (a : k) (eA a) (f012 + f014 + f134) f123 f034 =
+      bundleX (a : k) (eA a) (f012 + (f014 + f134 - 2 * g)) f123 f034 * sh f012 (Wop (a ^ 2) f014 f134 g) := by
+    have := sh_Wop_comm_sh (a ^ 2) f012 hg4 hg3 (bundleX (a : k) (eA a) 0 f123 f034)
+    rwa [sh_bundleX, sh_bundleX, show f012 + (f014 + f134) = f012 + f014 + f134 by ring] at this
+  rw [ra h1, ra h2, ra (legSlide_Wop a f012 f123 hg4 hg3)]
+  simp only [mul_assoc]
 
 /-- **The band `c034` in standard position** (slots 1 and 2): the top vertex `V(c034, c023; g)` of slot 1 slides up
 through the crossing of `c034` with `c123`. Then `c123` crosses the channel of slot 1, and `c023` crosses `c123`
@@ -88,7 +114,20 @@ theorem net15jWord_nf12 (W : Module.End k (ModelSpace k)) {g : ℕ} (hg4 : g ≤
       nestCap q 0 f024 *
       sh (2 * f024 + f012 + f014 + f123 + f134) W * sh (2 * f024 + f012 + f014) (D 0) * sh f024 (D 3) *
       nestCup q (f024 + f124) f014 * nestCup q (f024 + 2 * f124) f234 * nestCup q f024 f124 * nestCup q 0 f024 := by
-  sorry
+  unfold net15jWord
+  dsimp only
+  rw [hD, sh_mul]
+  generalize J {0, 1, 2} = f012 at *; generalize J {0, 1, 3} = f013 at *; generalize J {0, 1, 4} = f014 at *
+  generalize J {0, 2, 3} = f023 at *; generalize J {0, 2, 4} = f024 at *; generalize J {0, 3, 4} = f034 at *
+  generalize J {1, 2, 3} = f123 at *; generalize J {1, 2, 4} = f124 at *; generalize J {1, 3, 4} = f134 at *
+  generalize J {2, 3, 4} = f234 at *
+  simp only [bandCross, mul_assoc]
+  rw [show 2 * f024 + f012 + f014 + f123 + f134 = f012 + f014 + f123 + f134 + 2 * f024 by ring,
+    ra (nestCap_comm_sh (a ^ 2) (s := f012 + f014 + f123 + f134) (Nat.zero_le _) (Vop (a ^ 2) f034 f023 g) f024),
+    ra (bundleX_comm_sh a (f012 + f014) f123 f134 (t := f012 + f014 + f123 + f134) le_rfl (Vop (a ^ 2) f034 f023 g)),
+    show f012 + f014 + f123 + f134 = f012 + f014 + f134 + f123 by ring,
+    ra (legSlide_Vop a (f012 + f014 + f134) f123 hg4 hg3)]
+  simp only [mul_assoc]
 
 /-- **The band `c123` in standard position** (slots 0 and 4): the crossing of the legs `c123, c134` of the top vertex
 of slot 0 is its twist eigenvalue. The vertex then slides through the crossing of `c123` with `c034`: `c034` crosses the
@@ -112,6 +151,19 @@ theorem net15jWord_nf04 (W : Module.End k (ModelSpace k)) {g : ℕ} (hg3 : g ≤
       nestCap q 0 f024 *
       sh (2 * f024 + f012 + f014 + e) (D 1) * sh (2 * f024 + f012 + f014) W * sh f024 (D 3) *
       nestCup q (f024 + f124) f014 * nestCup q (f024 + 2 * f124) f234 * nestCup q f024 f124 * nestCup q 0 f024) := by
-  sorry
+  unfold net15jWord
+  dsimp only
+  rw [hD, sh_mul]
+  generalize J {0, 1, 2} = f012 at *; generalize J {0, 1, 3} = f013 at *; generalize J {0, 1, 4} = f014 at *
+  generalize J {0, 2, 3} = f023 at *; generalize J {0, 2, 4} = f024 at *; generalize J {0, 3, 4} = f034 at *
+  generalize J {1, 2, 3} = f123 at *; generalize J {1, 2, 4} = f124 at *; generalize J {1, 3, 4} = f134 at *
+  generalize J {2, 3, 4} = f234 at *
+  simp only [bandCross, mul_assoc]
+  rw [show 2 * f024 + f012 + f014 + f123 + f134 = 2 * f024 + f012 + f014 + (f123 + f134) by ring,
+    ← ra (sh_Vop_comm_sh (a ^ 2) (2 * f024 + f012 + f014) hg3 hg4 (D 1)),
+    show 2 * f024 + f012 + f014 = f012 + f014 + 2 * f024 by ring,
+    ra (nestCap_comm_sh (a ^ 2) (s := f012 + f014) (Nat.zero_le _) (Vop (a ^ 2) f123 f134 g) f024),
+    ra3 (twistSlide_Vop a (f012 + f014) f034 hg3 hg4 hd hN)]
+  simp only [mul_smul_comm, mul_assoc]
 
 end Lightlike.TV
