@@ -2051,11 +2051,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/BasicRelations.lean
   decls: [Lightlike.Causal.chron_subset_causal, Lightlike.Causal.self_mem_causalFuture, Lightlike.Causal.causal_trans, Lightlike.Causal.chron_trans]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ and J+ by piecewise smooth causal curves (section 2.1); the library uses timelike curves with a margin and Lipschitz causal curves, and the equality of the two relations is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "§2.3", check: "transitive"}
   review: kernel-checked
   note: "On a Lorentzian manifold with a time orientation, I+(x) is the set of end points of future-directed timelike curves from x and J+(x) that of future-directed causal curves (IsFutureCausalCurve: locally Lipschitz, with velocity in the future causal cone almost everywhere). A timelike curve is causal (chron_subset_causal); the constant curve is causal, so x lies in J+(x) (self_mem_causalFuture); joining curves end to end makes J+ (causal_trans) and I+ (chron_trans) transitive. The comparison with the cited source is pending: the registry location is the chapter, and the statements were not read there. Differences to be approved by a maintainer: (a) the time orientation is a continuous timelike vector field, not a continuous choice of future cone; (b) the regularity class of curves is the library's."
   since: 0.3.0
@@ -2064,11 +2065,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/BasicRelations.lean
   decls: [Lightlike.Causal.chronological_of_causal, Lightlike.Causal.causal_of_stronglyCausal]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.5 uses piecewise smooth timelike loops; the library's chronology uses timelike curves with a margin, and the equivalence is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Section 3", check: "ladder"}
   review: kernel-checked
   note: "Chronological: no x lies in I+(x). Causal: y in J+(x) and x in J+(y) imply x = y. Strongly causal: every neighbourhood of a point contains a causally convex neighbourhood, one that contains every causal curve with both end points in it. A closed timelike curve through x passes through a point other than x, so a causal spacetime is chronological (chronological_of_causal); a strongly causal spacetime whose points are closed (T1) is causal (causal_of_stronglyCausal). These are two steps of the causal ladder. The comparison with the cited source is pending: the registry location is the chapter, and the statements were not read there. Differences to be approved by a maintainer: (a) the time orientation is a continuous timelike vector field; (b) the regularity class of curves is the library's; (c) the T1 hypothesis, which a Hausdorff space-time satisfies."
   since: 0.3.0
@@ -2077,11 +2079,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/StrongCausality.lean
   decls: [Lightlike.Causal.isStronglyCausal_of_isStablyCausal_aux]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.52 defines stable causality by widening the cones; the Lean takes a time function, and the implication from cone widening to a time function (Thm 3.56) is not formalised, so Prop. 3.57 is not covered as stated."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 3.57", check: "time function"}
   review: kernel-checked
   note: "If a Hausdorff time-oriented Lorentzian manifold has a time function (a continuous function strictly increasing along future causal curves between distinct points), it is strongly causal. The library defines stable causality (IsStablyCausal) as the existence of a time function. The proof uses the chart cone estimate (exists_cone_estimate_curve). The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. Differences to be approved by a maintainer: (a) stable causality originally means that causality survives small widenings of the light cones; its equivalence with the existence of a time function (Hawking, 1969) is not formalised, so the statement covers the source's theorem only through that equivalence; (b) the time orientation and curve class of the basic relations. The result is partial because of (a): the full version needs the equivalence, which is not yet a task."
   since: 0.3.0
@@ -2090,11 +2093,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/GlobHypSimple.lean
   decls: [Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.70 assumes only causality for global hyperbolicity; the Lean assumes strong causality, and the equivalence (Remark 3.72(1)) is not in the library."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 3.71", check: "causally simple"}
   review: kernel-checked
   note: "Globally hyperbolic: strongly causal, with compact causal diamonds J+(x) and J-(y) intersected. Causally simple: causal, with closed J+(x) and J-(x) for every x. On a Hausdorff manifold without boundary, global hyperbolicity implies causal simplicity. The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. The no-boundary hypothesis (BoundarylessManifold) is approved by the maintainers as a change that makes the statement match its source, which takes space-time without boundary (18 November 2026). Differences to be approved by a maintainer: the time orientation and curve class of the basic relations."
   since: 0.3.0
@@ -2103,11 +2107,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/Extension.lean
   decls: [Lightlike.Causal.IsCauchySurface.isAchronal_of_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez use piecewise smooth inextendible curves; the library's inextendible timelike curves and I+ carry a margin, and the equality is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Definition 3.74", check: "achronal"}
   review: kernel-checked
   note: "A Cauchy surface is a set that every inextendible future-directed timelike curve meets exactly once; achronal means that no two of its points are joined by a timelike curve. On a Hausdorff, second countable manifold without boundary every Cauchy surface is achronal: a timelike curve between two of its points extends to an inextendible timelike curve (exists_inextendible_of_timelike), which would meet the surface twice. The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. The no-boundary and second-countability hypotheses are approved by the maintainers as changes that make the statement match its source, which takes space-time connected, Hausdorff, paracompact and without boundary (18 November 2026). Differences to be approved by a maintainer: (a) the definition of a Cauchy surface through timelike curves met exactly once is one standard form, and its agreement with the source's definition is not checked; (b) the time orientation and curve class of the basic relations."
   since: 0.3.0
@@ -2116,11 +2121,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/MinkowskiFuture.lean
   decls: [Lightlike.Causal.minkowski_causalFuture_eq]
-  status: proven
+  status: partial
+  gap: "the Lean covers Minkowski space (R^{d+1}, eta) only, a special case of the Minguzzi-Sanchez statement; causal curves are Lipschitz, not piecewise smooth."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.10", check: "future pointing"}
   review: kernel-checked
   note: "On R^(d+1) with the Minkowski form eta = diag(-1, 1, ..., 1) and the time orientation of the first coordinate, J+(x) is the set of y with (y - x)_0 >= 0 and eta(y - x, y - x) <= 0. The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. Difference to be approved by a maintainer: the curve class of the basic relations; the signature is the library's (-, +, ..., +)."
   since: 0.3.0
@@ -2129,11 +2135,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/MinkowskiGH.lean
   decls: [Lightlike.Causal.minkowski_globallyHyperbolic]
-  status: proven
+  status: partial
+  gap: "the Lean covers Minkowski space only (R x R^d with beta = 1), and its global hyperbolicity adds strong causality to Minguzzi-Sanchez Def. 3.70."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 3.87", check: "standard static"}
   review: kernel-checked
   note: "Minkowski space R^(d+1) is strongly causal (minkowski_isStronglyCausal) and its causal diamonds are compact (minkowski_isCompact_diamond). The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. Differences to be approved by a maintainer: the definition of global hyperbolicity (strong causality and compact causal diamonds) and the curve class of the basic relations."
   since: 0.3.0
@@ -2155,11 +2162,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/Causal/SmoothOrientation.lean
   decls: [Lightlike.Causal.exists_smooth_field]
-  status: proven
+  status: partial
+  gap: "the Lean assumes a second countable manifold; Minguzzi-Sanchez Def. 2.1 assumes only Hausdorff and paracompact."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.3", check: "timelike vector field"}
   review: kernel-checked
   note: "On a Hausdorff, second countable, finite-dimensional Lorentzian manifold with a time orientation given by a continuous timelike field X, there is a smooth vector field X' with g(X', X') < 0 and g(X', X) < 0 everywhere: X' is timelike and future-directed. A smooth partition of unity glues local smooth fields; the future timelike cone is convex (IsLorentzianForm.convex_futureTimelike), so the glued field stays in it. The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. Differences to be approved by a maintainer: the time orientation as a continuous field, and the second-countability hypothesis, which a connected paracompact manifold satisfies."
   since: 0.3.0
@@ -7916,11 +7924,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/LimitCurveStep.lean
   decls: [Lightlike.Causal.exists_inextendible_limit_curve_of_step]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez state the limit curve theorem two-sided (curves inextendible in both directions); the Lean treats future-inextendible curves only, without control of the past end."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "§3.6.3", check: "accumulation"}
   review: kernel-checked
   note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
   since: unreleased
@@ -8051,11 +8060,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/PointReach.lean
   decls: [Lightlike.Causal.isOpen_chronFuture_aux]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ by piecewise smooth timelike curves; the library uses timelike curves with a margin, and the equality is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.16", check: "future set"}
   review: kernel-checked
   note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
   since: unreleased
@@ -8064,11 +8074,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/StablyCausalSimple.lean
   decls: [Lightlike.Causal.isStablyCausal_of_isCausallySimple_euclid]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez Def. 3.52 defines stable causality by cone widening; the Lean concludes the existence of a time function, and Thm 3.56 linking the two is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 3.61", check: "stably causal"}
   review: kernel-checked
   note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
   since: unreleased
@@ -8143,11 +8154,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/PointReach.lean
   decls: [Lightlike.Causal.chronFuture_causalFuture_trans_of_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ and J+ by piecewise smooth curves; the library uses timelike curves with a margin and Lipschitz causal curves, and the equality is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.31", check: "horismotically"}
   review: kernel-checked
   note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
   since: unreleased
@@ -8156,11 +8168,12 @@
   area: Spacetime
   file: Lightlike/Spacetime/CausalLadder/PointReach.lean
   decls: [Lightlike.Causal.causalFuture_chronFuture_trans_of_boundaryless]
-  status: proven
+  status: partial
+  gap: "Minguzzi-Sanchez define I+ and J+ by piecewise smooth curves; the library uses timelike curves with a margin and Lipschitz causal curves, and the equality is not formalised."
   tier: established
   source:
     refs:
-      - {ref: hawking-ellis-1973, location: "Chapter: Causal structure|10.1017/CBO9780511524646.007"}
+      - {ref: minguzzi-sanchez-2008, location: "Proposition 2.31", check: "horismotically"}
   review: kernel-checked
   note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
   since: unreleased

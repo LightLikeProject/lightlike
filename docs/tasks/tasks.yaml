@@ -84,6 +84,7 @@ tasks:
     decl: "Lightlike.Causal.chronFuture_subset_causalFuture"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.chron_subset_causal"
+    partial: "LL-0154"
     routes: ["Unfold both definitions; `IsFutureTimelike v` gives `IsFutureCausal v` (the vector is nonzero because `g(v, X) < 0`)."]
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
   - id: "T-GE2-P2"
@@ -104,6 +105,7 @@ tasks:
     decl: "Lightlike.Causal.mem_causalFuture_self"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.self_mem_causalFuture"
+    partial: "LL-0154"
     routes: ["The constant curve on `Icc 0 0`: locally Lipschitz on a point, and the velocity condition holds almost everywhere on a null set."]
     labels: ["proof-task", "area: geometry", "size: S", "intermediate"]
   - id: "T-GE2-P3"
@@ -124,6 +126,7 @@ tasks:
     decl: "Lightlike.Causal.causalFuture_trans"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.causal_trans"
+    partial: "LL-0154"
     routes: ["Glue the curves at the junction; the glued curve is locally Lipschitz in charts, and the velocity condition holds almost everywhere since a point is null."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P4"
@@ -144,6 +147,7 @@ tasks:
     decl: "Lightlike.Causal.chronFuture_trans"
     duplicate_of: "LL-0154"
     promoted_to: "Lightlike.Causal.chron_trans"
+    partial: "LL-0154"
     routes: ["As `causalFuture_trans`."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P5"
@@ -163,6 +167,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P5.lean"
     decl: "Lightlike.Causal.chronFuture_causalFuture_trans"
     promoted_to: "Lightlike.Causal.chronFuture_causalFuture_trans_of_boundaryless"
+    partial: "LL-0625"
     routes: ["Local result in a convex normal neighbourhood, then chain along the causal curve by compactness of its parameter interval."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P6"
@@ -182,6 +187,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P6.lean"
     decl: "Lightlike.Causal.causalFuture_chronFuture_trans"
     promoted_to: "Lightlike.Causal.causalFuture_chronFuture_trans_of_boundaryless"
+    partial: "LL-0626"
     routes: ["As `chronFuture_causalFuture_trans`, deforming the causal curve at its end."]
     labels: ["proof-task", "area: geometry", "size: M", "research-level"]
   - id: "T-GE2-P7"
@@ -201,6 +207,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P7.lean"
     decl: "Lightlike.Causal.isOpen_chronFuture"
     duplicate_of: "LL-0618"
+    partial: "LL-0618"
     routes: ["Perturb the end of a timelike curve inside a chart; the open future cone at the end point supplies the room."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P8"
@@ -221,6 +228,7 @@ tasks:
     decl: "Lightlike.Causal.isChronological_of_isCausal"
     duplicate_of: "LL-0155"
     promoted_to: "Lightlike.Causal.chronological_of_causal"
+    partial: "LL-0155"
     routes: ["A timelike curve from `x` to `x` has a point `y ≠ x` (the velocity is nonzero almost everywhere); `y ∈ J⁺(x)` and `x ∈ J⁺(y)`."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P9"
@@ -240,6 +248,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P9.lean"
     decl: "Lightlike.Causal.isCausal_of_isStronglyCausal"
     duplicate_of: "LL-0155"
+    partial: "LL-0155"
     routes: ["If `y ∈ J⁺(x)` and `x ∈ J⁺(y)` with `x ≠ y`, a causally convex neighbourhood of `x` missing `y` contains the whole loop, contradiction."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P10"
@@ -260,6 +269,7 @@ tasks:
     decl: "Lightlike.Causal.isStronglyCausal_of_isStablyCausal"
     duplicate_of: "LL-0156"
     promoted_to: "Lightlike.Causal.isStronglyCausal_of_isStablyCausal_aux"
+    partial: "LL-0156"
     routes: ["Preimages of small intervals of the time function intersected with a chart box are causally convex."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P11"
@@ -279,6 +289,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P11.lean"
     decl: "Lightlike.Causal.isStablyCausal_of_isCausallySimple"
     duplicate_of: "LL-0619"
+    partial: "LL-0619"
     routes: ["Construct a time function by Hawking's averaging of volumes of futures, using closedness of `J±`."]
     lock: "7f3818d52455ebb3"
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
@@ -299,6 +310,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P12.lean"
     decl: "Lightlike.Causal.isCausallySimple_of_isGloballyHyperbolic"
     duplicate_of: "LL-0157"
+    partial: "LL-0157"
     routes: ["The limit curve theorem for causal curves with endpoints converging, using compactness of the diamonds."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P13"
@@ -318,6 +330,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P13.lean"
     decl: "Lightlike.Causal.IsCauchySurface.isAchronal"
     duplicate_of: "LL-0158"
+    partial: "LL-0158"
     routes: ["Extend a timelike curve by Zorn's lemma to an inextendible one; it meets `S` at both points, contradicting uniqueness."]
     labels: ["proof-task", "area: geometry", "size: M", "intermediate"]
   - id: "T-GE2-P14"
@@ -338,6 +351,7 @@ tasks:
     decl: "Lightlike.Causal.minkowski_causalFuture"
     duplicate_of: "LL-0159"
     promoted_to: "Lightlike.Causal.minkowski_causalFuture_eq"
+    partial: "LL-0159"
     routes: ["`⊇` by a straight line (`isFutureCausalCurve_line`-type lemma); `⊆` by integrating the velocity of a Lipschitz curve (absolutely continuous) and the reverse triangle inequality of the cone."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P15"
@@ -358,6 +372,7 @@ tasks:
     decl: "Lightlike.Causal.minkowski_isGloballyHyperbolic"
     duplicate_of: "LL-0160"
     promoted_to: "Lightlike.Causal.minkowski_globallyHyperbolic"
+    partial: "LL-0160"
     routes: ["From `minkowski_causalFuture`: the diamonds are closed and bounded subsets of `ℝ^{d+1}`."]
     labels: ["proof-task", "area: geometry", "size: L", "intermediate"]
   - id: "T-GE2-P16"
@@ -397,6 +412,7 @@ tasks:
     file: "Tasks/GE2/T_GE2_P17.lean"
     decl: "Lightlike.Causal.exists_smooth_timeOrientation"
     duplicate_of: "LL-0162"
+    partial: "LL-0162"
     routes: ["Smooth partition of unity subordinate to charts where a constant timelike field is future-directed; convex combinations of future-directed timelike vectors stay in the cone."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE2-P18"
@@ -454,6 +470,7 @@ tasks:
     decl: "Lightlike.Causal.exists_inextendible_limit_curve"
     duplicate_of: "LL-0608"
     promoted_to: "Lightlike.Causal.exists_inextendible_limit_curve_of_step"
+    partial: "LL-0608"
     routes: ["The full limit-curve theorem (Hawking-Ellis, Lemma 6.2.1) for future-inextendible curves, across charts, with the limit curve of one subsequence. The endpoint form in one chart is `Lightlike.Causal.exists_limit_curve` (LL-0151, Lightlike/Spacetime/CausalLadder/LimitCurve.lean). Approach: reparametrise each curve by a complete Riemannian length (or cover by charts and diagonalise), apply the one-chart theorem on each chart, glue by the compact-chart cover, and extend by a maximality argument to an inextendible curve."]
     labels: ["proof-task", "area: geometry", "size: L", "research-level"]
   - id: "T-GE3"

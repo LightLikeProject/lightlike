@@ -186,6 +186,10 @@ references:
     cite: "E.-A. Kontou and K. Sanders, Energy conditions in general relativity and quantum field theory, Class. Quantum Grav. 37 (2020) 193001"
     title: "Energy conditions in general relativity and quantum field theory"
     arxiv: "2003.01815"
+  minguzzi-sanchez-2008:
+    cite: "E. Minguzzi and M. Sánchez, The causal hierarchy of spacetimes, in Recent developments in pseudo-Riemannian geometry, ESI Lect. Math. Phys., EMS (2008) 299-358"
+    title: "The causal hierarchy of spacetimes"
+    arxiv: gr-qc/0609119
   cky-1997:
     cite: "L. Crane, L. H. Kauffman and D. N. Yetter, State-sum invariants of 4-manifolds, J. Knot Theory Ramifications 6 (1997) 177-234"
     title: "State-Sum Invariants of 4-Manifolds I"
