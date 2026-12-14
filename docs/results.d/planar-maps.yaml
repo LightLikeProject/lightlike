@@ -1,0 +1,13 @@
+- id: LL-XXXX-a
+  title: "Pointing a rooted planar quadrangulation: a planar quadrangulation with n faces has n + 2 vertices, and there are n + 2 times as many rooted pointed planar quadrangulations with n faces as rooted ones"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Pointing.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.cardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.card_pointed_eq_mul, Lightlike.RandomGeometry.PlanarMap.PreMap.numCycles_σ_of_quadrangulation, Lightlike.RandomGeometry.PlanarMap.four_mul_numCycles]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Proves the hypothesis CardPointedQuadrangulation of tutteCount_of. All faces have degree 4, so the 4n darts form n face cycles (four_mul_numCycles), and Euler's formula gives n + 2 vertex cycles. A relabelling that fixes a rooted connected map is the identity, so the relabelling group acts freely on rooted maps and on rooted maps with a chosen vertex; counting orbits gives the factor n + 2 (card_pointed_eq_mul, for any relabelling-invariant class of connected maps with a fixed number of vertices). The Cori–Vauquelin–Schaeffer bijection and Tutte's map–quadrangulation bijection remain hypotheses."
+  since: unreleased

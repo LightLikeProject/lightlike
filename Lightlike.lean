@@ -1343,6 +1343,7 @@ import Lightlike.RandomGeometry.GaltonWatson.Extinction
 import Lightlike.RandomGeometry.GaltonWatson.Lagrange
 import Lightlike.RandomGeometry.GaltonWatson.LocalLimit
 import Lightlike.RandomGeometry.PlanarMaps.Statements
+import Lightlike.RandomGeometry.PlanarMaps.Pointing
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
