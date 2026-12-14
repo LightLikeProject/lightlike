@@ -3569,6 +3569,7 @@ import Lightlike.Gauge.BRST.ChevalleyEilenberg
 import Lightlike.Gauge.BRST.GhostOperators
 import Lightlike.Gauge.BRST.CEComplex
 import Lightlike.Gauge.BRST.BRSTComplex
+import Lightlike.Gauge.BRST.BRSTSquare
 import Lightlike.CFT.Virasoro
 import Lightlike.CFT.KacDeterminant
 import Lightlike.CFT.Verma
