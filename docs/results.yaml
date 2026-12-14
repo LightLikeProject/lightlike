@@ -215,7 +215,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/PrincipalSeries.lean
   decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_mul]
-  status: proven
+  status: partial
+  gap: "A unitary representation in the sense of Knapp (1986), Chapter II, and Martin-Dussaud (2019), §7.3, is also strongly continuous; the Lean proves only that each π(g) is unitary and that π(gh) = π(g)π(h), and strong continuity is not among the declarations (it is the separate entry LL-0420)."
   tier: established
   source:
     refs:
@@ -506,7 +507,8 @@
   area: Spin4
   file: Lightlike/Spin4/EPRL.lean
   decls: [Lightlike.Spin4.eprlMap_equivariant, Lightlike.Spin4.eprlMap_isometry, Lightlike.Spin4.eprl_weak_simplicity, Lightlike.Spin4.weak_simplicity_iff]
-  status: proven
+  status: partial
+  gap: "Engle, Pereira, Rovelli and Livine (2008), Section III, treat both 0 < γ < 1 (the highest irreducible component, k = j⁺ + j⁻, eq. (27)) and γ > 1 (the lowest); the Lean proves equivariance, isometry and the characterisation of EPRL labels for 0 < γ < 1 only."
   tier: frontier
   source:
     refs:
@@ -637,7 +639,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/EPRLFormula.lean
   decls: [Lightlike.Asymptotics.EPRL.eprlAsymptoticFormula]
-  status: proven
+  status: partial
+  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves only case 1 (Regge data, Regge state) for 0 < γ < 1."
   tier: frontier
   main: true
   source:
@@ -1222,7 +1225,8 @@
   area: PL
   file: Lightlike/PL/PolygonPLHomeo.lean
   decls: [Lightlike.PL.Polygon.polygon_plHomeo_triangle]
-  status: proven
+  status: partial
+  gap: "The PL Schoenflies theorem for polygons (Moise (1977); Radchenko (2010), Proposition 1) extends a PL homeomorphism of the boundary, so the polygon goes to the boundary of the triangle; the Lean gives a PL homeomorphism of the closed region onto the standard triangle without showing that the polygon goes to the triangle's boundary."
   tier: established
   source:
     refs:
@@ -1949,15 +1953,17 @@
 - id: LL-0145
   title: A stellar subdivision is a PL homeomorphism, and the Euler characteristic is an invariant of stellar equivalence
   area: PL
-  file: Lightlike/PL/Euler.lean
-  decls: [Lightlike.PL.SComplex.StellarEquiv.euler_eq, Lightlike.PL.SComplex.not_stellarEquiv_of_euler_ne]
-  status: proven
+  file: Lightlike/PL/StellarHomeo.lean
+  decls: [Lightlike.PL.SComplex.plHomeomorphic_starAt_and_euler_eq, Lightlike.PL.SComplex.PLHomeomorphic.starAt]
+  status: partial
+  gap: "Euler half is a special case of Hatcher Thm 2.44 (homotopy invariance): Hatcher proves that the Euler characteristic of a finite CW complex depends only on its homotopy type; the entry proves its invariance under stellar equivalence, a special case, and the homotopy invariance is not in the library"
   tier: established
   source:
     refs:
       - {ref: lickorish-1999, location: "Theorem 4.5", check: "stellar"}
+      - {ref: hatcher-2002, location: "Theorem 2.44, p. 146", check: "homotopy type"}
   review: kernel-checked
-  note: "The Euler characteristic of a simplicial complex is unchanged by stellar subdivisions and welds, so by stellar equivalence (StellarEquiv.euler_eq, from the signed count of faces being unchanged by a stellar subdivision), and complexes with different Euler characteristics are not stellar equivalent (not_stellarEquiv_of_euler_ne). Together with Newman's theorem (LL-0064) this gives that realisations of complexes with different Euler characteristics, both or neither containing the empty face, are not PL homeomorphic (not_plHomeomorphic_of_euler_ne, Lightlike/PL/Newman.lean). The converse direction of Newman's theorem, that a stellar subdivision of a complex is PL homeomorphic to it by an explicit map, and so any chain of subdivisions and welds, is PLHomeomorphic.starAt and PLHomeomorphic.of_stellarEquiv (Lightlike/PL/StellarHomeo.lean), the easy half of Lickorish, Theorem 4.5. Limits: the Euler characteristic is the alternating count of nonempty faces for a complex with the empty face; the invariance is under stellar equivalence inside an unlimited supply of new vertices (StellarEquiv), not Lickorish's equivalence up to isomorphism, and the invariance of the Euler characteristic is not a statement of Lickorish Theorem 4.5. Differences from the cited source: the location of Theorem 4.5 was read, but its statement was not compared with the statement here word for word. Comparison pending for the Euler-characteristic half: Lickorish (1999) does not state it, and no other source for it was read. Check: the boundary of a tetrahedron and two disjoint 2-spheres, with Euler characteristics 2 and 4, are not stellar equivalent (not_stellarEquiv_tetrahedron_twoSpheres), the boundary of a triangle and the triangle are not PL homeomorphic (not_plHomeomorphic_boundary_simplex), and an edge and its subdivision at a new vertex are PL homeomorphic through the explicit map starMap (stellarEquiv_edge_edgeSub). That a stellar subdivision is a PL homeomorphism is proved as `Lightlike.PL.SComplex.PLHomeomorphic.starAt` in Lightlike/PL/StellarHomeo.lean (see LL-0515)."
+  note: "The Euler characteristic of a simplicial complex is unchanged by stellar subdivisions and welds, so by stellar equivalence (StellarEquiv.euler_eq, from the signed count of faces being unchanged by a stellar subdivision), and complexes with different Euler characteristics are not stellar equivalent (not_stellarEquiv_of_euler_ne). Together with Newman's theorem (LL-0064) this gives that realisations of complexes with different Euler characteristics, both or neither containing the empty face, are not PL homeomorphic (not_plHomeomorphic_of_euler_ne, Lightlike/PL/Newman.lean). The converse direction of Newman's theorem, that a stellar subdivision of a complex is PL homeomorphic to it by an explicit map, and so any chain of subdivisions and welds, is PLHomeomorphic.starAt and PLHomeomorphic.of_stellarEquiv (Lightlike/PL/StellarHomeo.lean), the easy half of Lickorish, Theorem 4.5. Limits: the Euler characteristic is the alternating count of nonempty faces for a complex with the empty face; the invariance is under stellar equivalence inside an unlimited supply of new vertices (StellarEquiv), not Lickorish's equivalence up to isomorphism, and the invariance of the Euler characteristic is not a statement of Lickorish Theorem 4.5. Differences from the cited source: the location of Theorem 4.5 was read, but its statement was not compared with the statement here word for word. For the Euler-characteristic half, Lickorish (1999) does not state it; Hatcher (2002), Theorem 2.44 and the sentence before it (p. 146), states the more general fact that the Euler characteristic of a finite CW complex depends only on its homotopy type, hence not on the cell structure. The invariance under stellar equivalence here is the special case of complexes related by subdivisions and welds, proved combinatorially from the signed face count. Check: the boundary of a tetrahedron and two disjoint 2-spheres, with Euler characteristics 2 and 4, are not stellar equivalent (not_stellarEquiv_tetrahedron_twoSpheres), the boundary of a triangle and the triangle are not PL homeomorphic (not_plHomeomorphic_boundary_simplex), and an edge and its subdivision at a new vertex are PL homeomorphic through the explicit map starMap (stellarEquiv_edge_edgeSub). That a stellar subdivision is a PL homeomorphism is proved as `Lightlike.PL.SComplex.PLHomeomorphic.starAt` in Lightlike/PL/StellarHomeo.lean (see LL-0515). Lemmas it uses from other files: Lightlike.PL.SComplex.StellarEquiv.euler_eq, Lightlike.PL.SComplex.not_stellarEquiv_of_euler_ne (Lightlike/PL/Euler.lean)."
   since: 0.3.0
 - id: LL-0146
   title: The bracket of two smeared momentum constraints is the smeared constraint of the Lie bracket of the shifts
@@ -3247,7 +3253,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/FLRWSphereEinstein.lean
   decls: [Lightlike.flrwSphere_einsteinEq_leviCivita_iff_friedmann, Lightlike.closedDeSitter_einsteinEq, Lightlike.closedDeSitter_wrong_sign]
-  status: proven
+  status: partial
+  gap: "Carroll (1997), eq. (8.36), gives Friedmann's equations for spatial curvature k = +1, 0 and −1; the Lean proves the equivalence for k = 1 only (an open interval times the 3-sphere), with a comoving perfect fluid whose ρ and p depend on t only by assumption."
   tier: established
   source:
     refs:
@@ -6162,9 +6169,11 @@
   decls: [Lightlike.Surfaces.stdModel_eq_of_inv, Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: hatcher-2002, location: "Theorem 2.44, pp. 146-147", check: "2 − 2g"}
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis. The Euler characteristics of the standard models, euler2_stdModel_true and euler2_stdModel_false (Lightlike/Surfaces/Models.lean), are listed here for the formulas of the title and are also the declarations of LL-0645."
+  note: "Hatcher (2002), after the proof of Theorem 2.44 (p. 147), states that the closed orientable surface M_g and the connected sum N_g of g projective planes have Euler characteristics 2 − 2g and 2 − g, so that surfaces of the same orientability are distinguished by their Euler characteristic. The statements here are these classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis. The Euler characteristics of the standard models, euler2_stdModel_true and euler2_stdModel_false (Lightlike/Surfaces/Models.lean), are listed here for the formulas of the title and are also the declarations of LL-0645."
   since: unreleased
 - id: LL-0462
   title: The Lorentzian discrete Einstein equations - for non-degenerate squared edge lengths, the Lorentzian Regge action is stationary under every variation of the squared lengths that fixes the boundary lengths exactly when the sum over the interior triangles at each interior edge of the derivative of the triangle area with respect to the squared edge length times the Lorentzian deficit vanishes
@@ -7831,7 +7840,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RIrreducible/Principal.lean
   decls: [Lightlike.Lorentz.SL2R.principalSeries_isIrreducible, Lightlike.Lorentz.SL2R.exists_weightExp_sub_eq_zero_iff]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (10) and §3.2, item 1, state the irreducibility of the continuous series of the universal cover of SL(2,ℝ) for every μ ∈ ℝ/ℤ; the Lean proves only the cases μ ∈ {0, 1/2}, that is the representations of SL(2,ℝ)."
   tier: established
   source:
     refs:
@@ -7845,7 +7855,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RIrreducible/Discrete.lean
   decls: [Lightlike.Lorentz.SL2R.discreteSeries_isIrreducible]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (10) and §3.2, item 2, state the irreducibility of the discrete series D_λ^± for every λ > 0 of the universal cover of SL(2,ℝ); the Lean proves only D_n^+ of SL(2,ℝ) with n ≥ 2 (λ = n/2 ≥ 1)."
   tier: established
   source:
     refs:
@@ -7935,13 +7946,15 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/LinkSignEven.lean
   decls: [Lightlike.SpinFoam.EPRLStateSum.linkSign_of_tetPar, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum]
-  status: proven
+  status: partial
+  gap: "only the specialisation j⁻ = 0 (γ = 1) of Perez (2013) eq. (148), p. 51: the Riemannian EPRL amplitude for every Immirzi parameter, with j⁺ = (1 + γ)j/2 and j⁻ = |1 − γ|j/2; at γ = 1 it reduces to the SU(2) BF (Ooguri) amplitude of §6.1.3"
   tier: frontier
   source:
     refs:
       - {ref: eprl-2008, location: "Section III", check: "EUCLIDEAN"}
+      - {ref: perez-2013, location: "eq. (148)", check: "blue wires"}
   review: kernel-checked
-  note: "Comparison pending: the equality of the state sum with the Ooguri amplitude is the library's own statement, not a theorem of Engle, Pereira, Rovelli and Livine (2008), which fixes no order or sign convention. Modulo 2 the exponent of the sign of a 4-simplex is the sum of the leg colours of the tetrahedra omitting the positions 2 and 3 plus the sum over its five tetrahedra of their legs 0 and 1; the first two are even and the last counts every tetrahedron of a closed complex twice. Differences from the Ooguri amplitude of the milestone text: the complex is closed (IsClosed4), and the virtual spin of a tetrahedron ranges over its own box (the triangle constraints bound it) instead of a separate cutoff."
+  note: "Compared with Perez (2013), eq. (148), p. 51, read: the Riemannian EPRL amplitude is written for every Immirzi parameter with j⁺ = (1 + γ)j/2 and j⁻ = |1 − γ|j/2, so at γ = 1 (j⁻ = 0, d₀ = 1) it becomes the SU(2) BF (Ooguri) amplitude of §6.1.3; Perez prints the general form, not the γ = 1 case as a statement, and the order and sign conventions of the equality here are the library's own (Engle, Pereira, Rovelli and Livine (2008) fix none). Modulo 2 the exponent of the sign of a 4-simplex is the sum of the leg colours of the tetrahedra omitting the positions 2 and 3 plus the sum over its five tetrahedra of their legs 0 and 1; the first two are even and the last counts every tetrahedron of a closed complex twice. Differences from the Ooguri amplitude of the milestone text: the complex is closed (IsClosed4), and the virtual spin of a tetrahedron ranges over its own box (the triangle constraints bound it) instead of a separate cutoff."
   since: unreleased
 - id: LL-0604
   title: "On a closed 4-complex whose tetrahedra have an even leg sum, the number of the links of the 4-simplices that a relabelling of the vertices reverses, counted with the colours, is even"
@@ -8271,7 +8284,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelNormalized.lean
   decls: [Lightlike.Lorentz.SL2ROddPlancherel.plancherel_normalized, Lightlike.Lorentz.SL2ROddPlancherel.plancherel_normalized_L2, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_ae_normalized, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_ae_normalized, Lightlike.Lorentz.SL2ROddPlancherel.tieOutEven_unique_normalized, Lightlike.Lorentz.SL2ROddPlancherel.tieOutOdd_unique_normalized, Lightlike.Lorentz.SL2ROddPlancherel.norm_eHat, Lightlike.Lorentz.SL2ROddPlancherel.norm_oHat]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (79), gives the Plancherel measure on the irreducible representations of the universal cover of SL(2,ℝ), and eq. (80) its PSL(2,ℝ) form; the Lean gives only the SL(2,ℝ) case (μ ∈ {0, 1/2}), whose densities ρ tanh(πρ), ρ coth(πρ) and Haar normalisation haarR/(4π²) the source does not print."
   tier: established
   source:
     refs:
@@ -8529,7 +8543,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelTieOne.lean
   decls: [Lightlike.Lorentz.SL2ROddPlancherel.planT_tie, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie_kitaev]
-  status: proven
+  status: partial
+  gap: "Kitaev (2017), eq. (79), gives the Plancherel measure on the irreducible representations of the universal cover of SL(2,ℝ), and eq. (80) its PSL(2,ℝ) form; the Lean states the Plancherel tie, in the library's labelling and in Kitaev's, only for SL(2,ℝ) (μ ∈ {0, 1/2}), whose densities s tanh(πs), s coth(πs) and Haar normalisation the source does not print."
   tier: established
   source:
     refs:
@@ -8537,7 +8552,7 @@
       - {ref: kitaev-2017, location: "eq. (79)", check: "Plancherel"}
       - {ref: kitaev-2017, location: "eq. (80)", check: "Plancherel"}
   review: kernel-checked
-  note: "planT_tie (eight parts): (1)–(2) for f in L¹ ∩ L² and every K-type p, the even and odd principal components of planT are, almost everywhere in ρ > 0, √(ρ tanh πρ) ∫ f ⟨ê_a, π⁰_{-2ρ}(g) ê_b⟩ dμ and √(ρ coth πρ) ∫ f ⟨ê_a, π¹_{-2ρ}(g) ê_b⟩ dμ, with μ = haarN = haarR/(4π²); (3)–(4) for F in L² outside L¹ they are the unique continuous map agreeing with these coefficients on the smooth compactly supported functions (the integral itself need not converge there: L² ∖ L¹ is the continuous extension); (5)–(6) the discrete components are √(n/2 − 1/2) times ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dμ for every F in L²; (7) ‖planT F‖² = ∫ |F|² dμ; (8) planT is a bijection onto planH. No unimodular phase appears in any statement: every odd block is at the single parameter −2ρ; the phase of the ladder construction lives only inside the definition of the odd outputs. planT_tie_kitaev restates (1), (2), (5)–(7) in the labelling of Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80): the Haar measure haarR with the factor (2π)⁻² written out, the discrete series indexed by λ = kitaevLambda = n/2 ≥ 1 with weight √(λ − 1/2), the principal densities √(s tanh πs) and √(s coth πs) at s = ρ, and (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖²; every constant matches, with no adjustment. Kitaev's group is PSL(2,ℝ); every integrand of the formula is even under g ↦ −g, and for such integrands haarR equals his (sinh ξ) dξ dϕ dϑ over one PSL cell, so Eq. (80) is the even part and Eq. (79) at μ = 1/2 the odd part with the same (2π)⁻². HA3 m2. Numerical cross-check (not proof): ‖F‖² against the right-hand side for 20 K-finite test functions, worst relative error 4.2·10⁻¹³."
+  note: "planT_tie (eight parts): (1)–(2) for f in L¹ ∩ L² and every K-type p, the even and odd principal components of planT are, almost everywhere in ρ > 0, √(ρ tanh πρ) ∫ f ⟨ê_a, π⁰_{-2ρ}(g) ê_b⟩ dμ and √(ρ coth πρ) ∫ f ⟨ê_a, π¹_{-2ρ}(g) ê_b⟩ dμ, with μ = haarN = haarR/(4π²); (3)–(4) for F in L² outside L¹ they are the unique continuous map agreeing with these coefficients on the smooth compactly supported functions (the integral itself need not converge there: L² ∖ L¹ is the continuous extension); (5)–(6) the discrete components are √(n/2 − 1/2) times ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dμ for every F in L²; (7) ‖planT F‖² = ∫ |F|² dμ; (8) planT is a bijection onto planH. No unimodular phase appears in any statement: every odd block is at the single parameter −2ρ; the phase of the ladder construction lives only inside the definition of the odd outputs. planT_tie_kitaev restates all eight parts (1)–(8) in the labelling of Kitaev, arXiv:1711.08169v2, §4.4, Eqs. (79)–(80): the Haar measure haarR with the factor (2π)⁻² written out, the discrete series indexed by λ = kitaevLambda = n/2 ≥ 1 with weight √(λ − 1/2), the principal densities √(s tanh πs) and √(s coth πs) at s = ρ, the uniqueness of the continuous extension with the same coefficients, (2π)⁻² ∫ |F|² dhaarR = ‖planT F‖² and the bijectivity of planT; every constant matches, with no adjustment. Kitaev's group is PSL(2,ℝ); every integrand of the formula is even under g ↦ −g, and for such integrands haarR equals his (sinh ξ) dξ dϕ dϑ over one PSL cell, so Eq. (80) is the even part and Eq. (79) at μ = 1/2 the odd part with the same (2π)⁻². HA3 m2. Numerical cross-check (not proof): ‖F‖² against the right-hand side for 20 K-finite test functions, worst relative error 4.2·10⁻¹³."
   since: unreleased
 - id: LL-0648
   title: "The Plancherel transform of SL(2,ℝ) is onto, and a bijection from L²(SL(2,ℝ)) onto the direct sum of the even and odd principal blocks ℓ²(ℤ²; L²(0,∞)) and the discrete series D_n^± (ℓ²(ℕ³)), with no hypothesis"
