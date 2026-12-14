@@ -39,7 +39,7 @@ A2 = 0.9 * cmath.exp(-0.7j)
 TOL1, TOL2, CTRL = 1e-9, 1e-7, 1e-3
 SIGMA = {'0145': '0145', '0235': '0235', '01235': '01235'}
 KIDX = {'0145': 0, '0235': 1, '01235': 2}
-WORDS = os.environ.get('SOFTBLOCK_WORDS', os.path.join(GEN, 'pachner_words.json'))
+WORDS = os.environ.get('SOFTBLOCK_WORDS')  # optional words file (JSON); unset: the words are drawn by the generator
 
 # ------------------------------------------------------------------------------------------------- the hook
 _orig_remove = NM.remove_free_loop
@@ -142,7 +142,7 @@ def with_loops(col, loops, fs):
 # ------------------------------------------------------------------------------------------------- tests
 def load_words(sigma):
     """(before word, after word or None); from the words file if it exists, else drawn by the generator"""
-    if os.path.exists(WORDS):
+    if WORDS and os.path.exists(WORDS):
         d = json.load(open(WORDS))
         wb = [tuple(g) for g in d['%s_before' % sigma]['word']]
         ent = d.get('%s_after' % sigma, {})
