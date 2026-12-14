@@ -3151,14 +3151,29 @@
   "citations_via": "OpenAlex"
  },
  "ginsparg-1988": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Applied Conformal Field Theory",
   "locations": {
+   "Section 3.1": {
+    "verified": true,
+    "snippet": "3.1. The central charge . . . . . . . . . . . . . . . . . . . . . 26 9.5. Coset construction . . . . . . . . . . . . . . . . . . . . 152 3.2. The free fermion . . . . . . . . .",
+    "why": null
+   },
+   "Section 3.3": {
+    "verified": true,
+    "snippet": "3.3. Mode expansions and the Virasoro algebra . . . . . . . . . . 30 9.7. The A-D-E classification of SU (2) invariants . . . . . . . . 160 3.4. In- and out-states . . . . . .",
+    "why": null
+   },
    "Section 7.6": {
     "verified": true,
     "snippet": "7.6. Recreational mathematics and ϑ-function identities 1",
+    "why": null
+   },
+   "eq. (2.17)": {
+    "verified": true,
+    "snippet": "(2.17) 1 1 ≡ − lim ∂x(z)∂x(w) + . 2 z→w (z − w)2 2.3. Free boson, the example Using the Wick rules and Taylor expanding, we can compute the singular part We shall now illustrate the formalism developed thus far in the ca",
     "why": null
    },
    "eq. (3.8a)": {
@@ -3191,11 +3206,6 @@
     "snippet": "(8.7) Since under the modular transformation τ → −1/τ , we have τ2 → τ2 /|τ |2 , we ηη n,m=−∞ verify modular invariance of (8.5) from the modular transformation property (7.33) of η. Techniques identical to those used to",
     "why": null
    },
-   "§4.2": {
-    "verified": true,
-    "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
-    "why": null
-   },
    "eq. (9.48), p. 157": {
     "verified": true,
     "snippet": "(9.48) and similarly for M kH , implies that tr χ†G/H χG/H is modular invariant. More with (M kG )a b a unitary matrix (see e.g. [97][83]). But from (9.47) we also have generally given any two modular invariants for G an",
@@ -3206,19 +3216,9 @@
     "snippet": "(9.50a) k+2 k+2 It follows from (9.41) and (9.52) that modular invariants for SU (2) at levels with j, j ′ = 0, . . . , k2 (and we use the notation S ≡ M (γ : τ → −1/τ )). In 1, k, and k +1 can be used to construct modul",
     "why": null
    },
-   "Section 3.1": {
+   "§4.2": {
     "verified": true,
-    "snippet": "3.1. The central charge . . . . . . . . . . . . . . . . . . . . . 26 9.5. Coset construction . . . . . . . . . . . . . . . . . . . . 152 3.2. The free fermion . . . . . . . . .",
-    "why": null
-   },
-   "Section 3.3": {
-    "verified": true,
-    "snippet": "3.3. Mode expansions and the Virasoro algebra . . . . . . . . . . 30 9.7. The A-D-E classification of SU (2) invariants . . . . . . . . 160 3.4. In- and out-states . . . . . .",
-    "why": null
-   },
-   "eq. (2.17)": {
-    "verified": true,
-    "snippet": "(2.17) 1 1 ≡ − lim ∂x(z)∂x(w) + . 2 z→w (z − w)2 2.3. Free boson, the example Using the Wick rules and Taylor expanding, we can compute the singular part We shall now illustrate the formalism developed thus far in the ca",
+    "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
     "why": null
    },
    "eq. (5.15), pp. 67-68": {
