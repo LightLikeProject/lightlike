@@ -132,6 +132,7 @@ import Lightlike.Asymptotics.SaddleAssembly
 import Lightlike.Asymptotics.SaddleAssemblyTests
 import Lightlike.Asymptotics.RacahSaddles.OneSaddle
 import Lightlike.Asymptotics.RacahSaddles.Cancellation
+import Lightlike.Asymptotics.RacahSaddles.CancellationGrowth
 import Lightlike.Asymptotics.RacahSaddles.RacahZeroSpin
 import Lightlike.Asymptotics.RacahSaddles.KnownSum
 import Lightlike.Asymptotics.RacahSaddles.ZeroSpinOutside
