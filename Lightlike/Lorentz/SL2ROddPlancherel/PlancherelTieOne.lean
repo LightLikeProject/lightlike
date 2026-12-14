@@ -165,10 +165,13 @@ lemma integral_haarN_complex (f : SL2R → ℂ) :
 Eqs. (79), (80)): with the Haar measure `haarR` and the factor `(2π)⁻²` written out, for every `K`-type,
 * the even principal components are `√(s tanh(πs))` times `(2π)⁻² ∫ f(g) ⟨ê_a, π⁰_{-2s}(g) ê_b⟩ dg` and the odd ones
   `√(s coth(πs))` times `(2π)⁻² ∫ f(g) ⟨ê_a, π¹_{-2s}(g) ê_b⟩ dg`, at `s = ρ`, almost everywhere, for `f ∈ L¹ ∩ L²`;
+  on `L²` they are the unique continuous map agreeing with these coefficients on the smooth compactly supported
+  functions;
 * the discrete components of `D_n^±`, `n = 2λ`, `λ = kitaevLambda ν ≥ 1`, are `√(λ - 1/2)` times
   `(2π)⁻² ∫ ⟨u_j, D_n^±(g) u_l⟩ F(g) dg`, for every `F ∈ L²`;
 * `(2π)⁻² ∫ |F|² dg = ‖planT F‖²`, so that `∫ |F|² dg = (2π)⁻² (Σ_λ (λ - 1/2) Σ |·|² + ∫ s tanh(πs) Σ |·|² ds +
-  ∫ s coth(πs) Σ |·|² ds)` in the coefficients `∫ F(g) ⟨·, π(g) ·⟩ dg` of the Haar measure `dg`. -/
+  ∫ s coth(πs) Σ |·|² ds)` in the coefficients `∫ F(g) ⟨·, π(g) ·⟩ dg` of the Haar measure `dg`;
+* `planT` is a bijection onto `planH`. -/
 theorem planT_tie_kitaev :
     (∀ (p : ℤ × ℤ) {f : SL2R → ℂ} (_hf1 : Integrable f haarR) (hf : MemLp f 2 haarR),
       (((planT (hf.toLp f)).fst.fst : ∀ _ : ℤ × ℤ, L2Ioi) p : ℝ → ℂ)
@@ -181,6 +184,18 @@ theorem planT_tie_kitaev :
           ((Real.sqrt (s * (Real.cosh (π * s) / Real.sinh (π * s))) : ℝ) : ℂ) *
           (((2 * π) ^ 2 : ℂ)⁻¹ *
             ∫ g, f g * ⟪oHat (-(2 * s)) p.1, principalSeries 1 (-(2 * s)) g (oHat (-(2 * s)) p.2)⟫_ℂ ∂haarR)) ∧
+    (∀ (p : ℤ × ℤ) (T : Lp ℂ 2 (haarR : Measure SL2R) → L2Ioi), Continuous T →
+      (∀ (f : SL2R → ℂ) (hf : MemLp f 2 haarR), IsSmoothClass f →
+        (T (hf.toLp f) : ℝ → ℂ) =ᵐ[volume.restrict (Ioi (0 : ℝ))]
+          fun s => ((Real.sqrt (s * Real.tanh (π * s)) : ℝ) : ℂ) * (((2 * π) ^ 2 : ℂ)⁻¹ *
+            ∫ g, f g * ⟪eHat (-(2 * s)) p.1, principalSeries 0 (-(2 * s)) g (eHat (-(2 * s)) p.2)⟫_ℂ ∂haarR)) →
+      T = fun F => ((planT F).fst.fst : ∀ _ : ℤ × ℤ, L2Ioi) p) ∧
+    (∀ (p : ℤ × ℤ) (T : Lp ℂ 2 (haarR : Measure SL2R) → L2Ioi), Continuous T →
+      (∀ (f : SL2R → ℂ) (hf : MemLp f 2 haarR), IsSmoothClass f →
+        (T (hf.toLp f) : ℝ → ℂ) =ᵐ[volume.restrict (Ioi (0 : ℝ))]
+          fun s => ((Real.sqrt (s * (Real.cosh (π * s) / Real.sinh (π * s))) : ℝ) : ℂ) * (((2 * π) ^ 2 : ℂ)⁻¹ *
+            ∫ g, f g * ⟪oHat (-(2 * s)) p.1, principalSeries 1 (-(2 * s)) g (oHat (-(2 * s)) p.2)⟫_ℂ ∂haarR)) →
+      T = fun F => ((planT F).fst.snd : ∀ _ : ℤ × ℤ, L2Ioi) p) ∧
     (∀ (F : Lp ℂ 2 haarR) (q : ℕ × ℕ × ℕ), ((planT F).snd.fst : ∀ _ : ℕ × ℕ × ℕ, ℂ) q =
       ((Real.sqrt (kitaevLambda q.1 - 1 / 2) : ℝ) : ℂ) * (((2 * π) ^ 2 : ℂ)⁻¹ *
         ∫ g, ⟪kUnit (show 2 ≤ q.1 + 2 by omega) q.2.1, discreteSeries (q.1 + 2) g
@@ -189,11 +204,13 @@ theorem planT_tie_kitaev :
       ((Real.sqrt (kitaevLambda q.1 - 1 / 2) : ℝ) : ℂ) * (((2 * π) ^ 2 : ℂ)⁻¹ *
         ∫ g, ⟪kUnit (show 2 ≤ q.1 + 2 by omega) q.2.1, discreteSeriesMinus (q.1 + 2) g
           (kUnit (show 2 ≤ q.1 + 2 by omega) q.2.2)⟫_ℂ * F g ∂haarR)) ∧
-    (∀ F : Lp ℂ 2 haarR, ((2 * π) ^ 2)⁻¹ * ∫ g, ‖F g‖ ^ 2 ∂haarR = ‖planT F‖ ^ 2) := by
+    (∀ F : Lp ℂ 2 haarR, ((2 * π) ^ 2)⁻¹ * ∫ g, ‖F g‖ ^ 2 ∂haarR = ‖planT F‖ ^ 2) ∧
+    Function.Bijective planT := by
   have hlam : ∀ ν : ℕ, kitaevLambda ν - 1 / 2 = ((ν + 2 : ℕ) : ℝ) / 2 - 1 / 2 := fun ν => by
     unfold kitaevLambda; push_cast; ring
-  obtain ⟨t1, t2, -, -, t5, t6, t7, -⟩ := planT_tie
-  refine ⟨fun p f hf1 hf => ?_, fun p f hf1 hf => ?_, fun F q => ?_, fun F q => ?_, fun F => ?_⟩
+  obtain ⟨t1, t2, t3, t4, t5, t6, t7, t8⟩ := planT_tie
+  refine ⟨fun p f hf1 hf => ?_, fun p f hf1 hf => ?_, fun p T hT h => t3 p T hT fun f hf hs => ?_,
+    fun p T hT h => t4 p T hT fun f hf hs => ?_, fun F q => ?_, fun F q => ?_, fun F => ?_, t8⟩
   · have hfN : MemLp f 2 haarN := hf.smul_measure ENNReal.ofReal_ne_top
     have h := t1 p (hf1.smul_measure ENNReal.ofReal_ne_top) hfN
     filter_upwards [h] with s hs
@@ -202,6 +219,10 @@ theorem planT_tie_kitaev :
     have h := t2 p (hf1.smul_measure ENNReal.ofReal_ne_top) hfN
     filter_upwards [h] with s hs
     rw [hs, integral_haarN_complex]
+  · filter_upwards [h f hf hs] with s hs'
+    rw [hs', integral_haarN_complex]
+  · filter_upwards [h f hf hs] with s hs'
+    rw [hs', integral_haarN_complex]
   · rw [t5, integral_haarN_complex, hlam]
   · rw [t6, integral_haarN_complex, hlam]
   · rw [t7, integral_haarN]
