@@ -949,8 +949,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The classical inequality S(AB) >= S(A) fails for the Bell state"
-        decls: [Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
-        hint: "States S(AB) < S(B) via the conditional entropy, which equals the value for S(A) by symmetry."
+        decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
