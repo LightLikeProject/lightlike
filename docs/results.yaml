@@ -3982,7 +3982,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/SphereTrace.lean
   decls: [Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace]
-  status: proven
+  status: partial
+  gap: "the general coefficients (4.26)-(4.28) of the cited source, the heat-trace coefficients a₀, a₁, a₂ for a Laplace-type operator D = −(Δ + E) with a smearing function f on any compact Riemannian manifold; this entry is the unit 2-sphere with E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -3995,7 +3996,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/Torus.lean
   decls: [Lightlike.HeatKernel.hasHeatExpansion_torusTrace]
-  status: proven
+  status: partial
+  gap: "the general coefficients (4.26)-(4.28) of the cited source, the heat-trace coefficients a₀, a₁, a₂ for a Laplace-type operator D = −(Δ + E) with a smearing function f on any compact Riemannian manifold; this entry is the flat n-torus (R = 0, E = 0, f = 1)"
   tier: established
   source:
     refs:
@@ -4008,7 +4010,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/SphereCurvatureTie.lean
   decls: [Lightlike.HeatKernel.sphere2_a1_curv, Lightlike.HeatKernel.sphere3_a1_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphere3Trace_curv]
-  status: proven
+  status: partial
+  gap: "the general a₁ (4.27) for any compact manifold, E and f; this entry is the round S² and S³ with E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -4035,7 +4038,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/InducedGravity.lean
   decls: [Lightlike.HeatKernel.heatCoeffsE_conformal_four_one, Lightlike.HeatKernel.heatCoeffsE_conformal_one_ne_zero, Lightlike.HeatKernel.conformalCoupling_eq_sixth_iff, Lightlike.HeatKernel.inducedInvG_spec]
-  status: proven
+  status: partial
+  gap: "the general a₁ (4.27) for any compact manifold with E = −ξR as a theorem about the heat trace; this entry takes a₁ from its formula"
   tier: established
   source:
     refs:
@@ -5139,7 +5143,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FermionWick.lean
   decls: [Lightlike.OperatorAlgebras.wick, Lightlike.OperatorAlgebras.A_pass, Lightlike.OperatorAlgebras.expect_prod, Lightlike.OperatorAlgebras.wick_pair, Lightlike.OperatorAlgebras.wick_single]
-  status: proven
+  status: partial
+  gap: "the source's form (Molinari, Corollary IV.6, (28)): the expectation as the sum over all pairings with the sign of the pairing permutation, and the operator identity (22) and bosons; the Lean states the first-row (Pfaffian) recursion, whose equality with the pairing sum is not proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -5150,7 +5155,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARWick.lean
   decls: [Lightlike.OperatorAlgebras.carField, Lightlike.OperatorAlgebras.carField_anticomm, Lightlike.OperatorAlgebras.car_wick, Lightlike.OperatorAlgebras.car_wick_two]
-  status: proven
+  status: partial
+  gap: "the sum over pairings with the sign of the pairing permutation (Molinari (28)) and a reference state with infinitely many modes; the Lean has the first-row recursion for finitely many modes (Fin n)"
   tier: established
   source: pending
   review: kernel-checked
@@ -5347,7 +5353,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARWickFour.lean
   decls: [Lightlike.OperatorAlgebras.wick_four, Lightlike.OperatorAlgebras.pairOf_carField, Lightlike.OperatorAlgebras.car_wick_four]
-  status: proven
+  status: partial
+  gap: "the four-point formula as the case of the general pairing-sum theorem for any reference state (Molinari, Example IV.7, (30)); the Lean has the expansion of the first-row recursion for four fields and its finite-mode CAR instance"
   tier: established
   source: pending
   review: kernel-checked
@@ -8194,7 +8201,8 @@
   area: GR
   file: Lightlike/Geometry/Riemannian/HeatTrace.lean
   decls: [Lightlike.Riemannian.heatTrace_hasHeatExpansion]
-  status: proven
+  status: partial
+  gap: "a₀ and a₁ of (4.26)-(4.27) for a general endomorphism E and smearing function f; this entry has E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -8221,7 +8229,8 @@
   area: GR
   file: Lightlike/Geometry/Riemannian/HeatTraceGeneral.lean
   decls: [Lightlike.Riemannian.heatTrace_hasHeatExpansion_general]
-  status: proven
+  status: partial
+  gap: "a₀ and a₁ of (4.26)-(4.27) for a general endomorphism E and smearing function f; this entry has E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -8522,7 +8531,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/SphereIntegral.lean
   decls: [Lightlike.HeatKernel.sphere2_a1_integral, Lightlike.HeatKernel.sphere2Measure, Lightlike.HeatKernel.sphere2Measure_univ, Lightlike.HeatKernel.sphere2Measure_univ_eq_toSphere, Lightlike.HeatKernel.integral_scalarCurvature_sphere2]
-  status: proven
+  status: partial
+  gap: "the general a₁ (4.27) for any compact manifold, E and f; this entry is the round unit S² with E = 0, f = 1"
   tier: established
   source:
     refs:
@@ -9134,23 +9144,23 @@
   title: "The bc system of weight λ: on the fermionic Fock module of its modes, {b_m, cₙ} = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :bₙ c_{m−n}: + λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = −2(6λ² − 6λ + 1) for every λ, so c = −26 at λ = 2"
   area: CFT
   file: Lightlike/CFT/BcSystem.lean
-  decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
+  decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcLSh, Lightlike.CFT.bc_stress_mode_coeff, Lightlike.CFT.bcLSh_comm_bcB, Lightlike.CFT.bcLSh_comm_bcC, Lightlike.CFT.bcLSh_isVirasoroRel, Lightlike.CFT.bcLSh_neg_lam_zero_vac, Lightlike.CFT.bcLSh_neg_lam_neg_one_vac, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field of characteristic zero; λ is any element of the field. The modes are integer for every λ (for half-integer λ this is the Ramond-sector moding), with one fixed vacuum (bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0); the central charge does not depend on the sector or the vacuum, only the constant λ(1 − λ)/2 of L₀ does. The relation is an operator identity on the whole module. Comparison pending: no source location was read for this entry."
+  note: "Over a field of characteristic zero; λ and the shift s are any elements of the field. In the sector shifted by s (bcLSh) the integer-labelled Fock modes bₙ, cₙ (vacuum bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0) are b_{n+s}, c_{n−s}, and L_m = Σₙ (mλ − n − s) :bₙ c_{m−n}: + (λ(1 − λ) + s(1 + s))/2 · δ_{m,0}; its coefficient mλ − r is the mode coefficient of T = −λ b∂c + (1 − λ)(∂b)c (bc_stress_mode_coeff, an algebraic identity: the mode expansion of the fields is not formalised). At s = −λ the moding is b_r, r ∈ ℤ − λ, c_r, r ∈ ℤ + λ, and the vacuum is SL(2)-invariant (L₋₁|0⟩ = L₀|0⟩ = L₁|0⟩ = 0); at s = 0 the modes are integer (bcL, constant λ(1 − λ)/2; the Ramond-sector moding for half-integer λ). The central charge is the same in every sector. The relation is an operator identity on the whole module, not the T(z)T(w) operator product expansion of the field theory. Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0701
   title: "The βγ system of weight λ: on the bosonic Fock module of its modes, [γ_m, βₙ] = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :βₙ γ_{m−n}: − λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = 2(6λ² − 6λ + 1) for every λ, so c = 11 at λ = 3/2"
   area: CFT
   file: Lightlike/CFT/BetaGamma.lean
-  decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
+  decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgLSh, Lightlike.CFT.bgLSh_comm_bgB, Lightlike.CFT.bgLSh_comm_bgG, Lightlike.CFT.bgLSh_isVirasoroRel, Lightlike.CFT.bgLSh_neg_lam_zero_vac, Lightlike.CFT.bgLSh_neg_lam_neg_one_vac, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field of characteristic zero; λ is any element of the field. The sign of c is fixed by the bracket [γ_m, βₙ] = δ_{m+n,0}. Integer modes for every λ (for λ = 3/2 this is the Ramond-sector moding of the superconformal ghosts); the central charge does not depend on the sector or the vacuum. Comparison pending: no source location was read for this entry."
+  note: "Over a field of characteristic zero; λ and the shift s are any elements of the field. The sign of c is fixed by the bracket [γ_m, βₙ] = δ_{m+n,0}. In the sector shifted by s (bgLSh) the integer-labelled Fock modes βₙ, γₙ are β_{n+s}, γ_{n−s}, and L_m = Σₙ (mλ − n − s) :βₙ γ_{m−n}: − (λ(1 − λ) + s(1 + s))/2 · δ_{m,0}, the mode coefficient being that of T = −λ β∂γ + (1 − λ)(∂β)γ (bc_stress_mode_coeff). At s = −λ the moding is β_r, r ∈ ℤ − λ, γ_r, r ∈ ℤ + λ (for λ = 3/2 the Neveu–Schwarz moding of the superconformal ghosts), on the SL(2)-invariant vacuum; at s = 0 the modes are integer (bgL; for λ = 3/2 the Ramond-sector moding). The central charge is the same in every sector. Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0702
   title: "The Neveu–Schwarz Majorana fermion: on the fermionic Fock module of its modes ψ_r, r ∈ ℤ + ½, {ψ_r, ψ_s} = δ_{r+s,0}, and L_m = ½ Σ_r (r + m/2) :ψ_{m−r} ψ_r: satisfy the Virasoro relations with central charge c = 1/2"
@@ -9167,12 +9177,12 @@
   title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
   area: CFT
   file: Lightlike/CFT/FreeFieldCentralCharges.lean
-  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique]
+  decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique, Lightlike.CFT.bosonicStringSystem_isVirasoroRel, Lightlike.CFT.superStringSystem_isVirasoroRel, Lightlike.CFT.IsVirasoroRel.tensor, Lightlike.CFT.VirMod.tensorList_isVirasoroRel]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "The cancellations are sums of the central charges of separate modules; the central charge of a tensor product of modules is not constructed. The 10 free fermions are Majorana fermions (c = 1/2 each). Comparison pending: no source location was read for this entry."
+  note: "The total Virasoro operators on a tensor product are L_m ⊗ 1 + 1 ⊗ L'_m (virTensor); IsVirasoroRel.tensor shows the central charges add, and VirMod.tensorList_isVirasoroRel iterates it over a list of modules. The total systems are bosonicStringSystem (bc ghosts and 26 free bosons of any momenta) and superStringSystem (bc and βγ ghosts, 10 free bosons, 10 Majorana fermions); the ghosts are in the integer-moded sector, and the central charge is the same in every sector (LL-0700, LL-0701). The central charges are operator identities on the Fock modules, not the T(z)T(w) operator product expansion. In addition, the Lean proves that the central charge of a nontrivial module is unique (IsVirasoroRel.unique, bcL_centralCharge_unique, bgL_centralCharge_unique). Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0704
   title: A family of MHV amplitudes with the three-point seeds and the single-diagram BCFW recursions exists, so the BCFW characterisation of the Parke–Taylor amplitudes is not vacuous
