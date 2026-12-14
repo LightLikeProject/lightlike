@@ -226,6 +226,9 @@ references:
     cite: "J. McCleary, A First Course in Topology: Continuity and Dimension, Student Mathematical Library 31, American Mathematical Society (2006)"
     title: "A First Course in Topology"
     doi: 10.1090/stml/031
+    fulltext: https://pages.vassar.edu/mccleary/files/2011/04/FinalChapter9.pdf
+    edition: "the author's lecture-notes version of Chapter 9 only (Vassar College, 2011); its numbering and page numbers are not checked against the printed book"
+    sha256: a0c85a66099f70229963cce47e5ea08ed5f8e97bda71119361d3c17337beb956
   thomassen-1992:
     cite: "C. Thomassen, The Jordan-Schönflies theorem and the classification of surfaces, Amer. Math. Monthly 99 (1992) 116-130"
     title: "The Jordan-Schönflies Theorem and the Classification of Surfaces"
