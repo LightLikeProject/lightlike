@@ -53,14 +53,14 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type} [Group G] [TopologicalSpace G] [ChartedSpace V G]
 
 /-- **GC4/p1.** The quotient of a smooth manifold by a free proper smooth action of a Lie group is a smooth
-manifold of dimension `dim M - dim G`, and the projection is a smooth principal `G`-bundle. -/
+manifold, of dimension `dim M - dim G` when `M` is nonempty, and the projection is a smooth principal `G`-bundle. -/
 theorem quotient_isPrincipalBundle [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [T2Space M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [LieGroup 𝓘(ℝ, V) ∞ G] [MulAction G M] [ProperSMul G M]
     (hsmooth : ContMDiff (𝓘(ℝ, V).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun p : G × M => p.1 • p.2))
     (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) :
     ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F)
       (_ : ChartedSpace F (Quotient (MulAction.orbitRel G M))),
-      FiniteDimensional ℝ F ∧ Module.finrank ℝ F + Module.finrank ℝ V = Module.finrank ℝ E ∧
+      FiniteDimensional ℝ F ∧ (Nonempty M → Module.finrank ℝ F + Module.finrank ℝ V = Module.finrank ℝ E) ∧
       IsManifold 𝓘(ℝ, F) ∞ (Quotient (MulAction.orbitRel G M)) ∧
       IsPrincipalBundle (V := V) (G := G) (F₁ := E) (F₂ := F) (Quotient.mk (MulAction.orbitRel G M)) := by
   sorry

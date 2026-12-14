@@ -58,7 +58,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- **Marsden–Weinstein reduction at `0`** (Cannas da Silva, Theorem 23.1, with free and proper in place of
 compact and free; GC4/m1 at the value `0`, where the stabilizer is all of `G`). For a symplectic action of a Lie group `G` on a symplectic manifold
 `(M, ω)` with moment map `μ`, `0` a regular value, and `G` acting freely and properly on `μ⁻¹(0)`:
-`μ⁻¹(0)` is an embedded submanifold, `M_red = μ⁻¹(0)/G` is a manifold of dimension `dim M - 2 dim G`,
+`μ⁻¹(0)` is an embedded submanifold, `M_red = μ⁻¹(0)/G` is a manifold of dimension `dim M - 2 dim G` (both dimension counts when `μ⁻¹(0)` is nonempty),
 `π : μ⁻¹(0) → M_red` is a principal `G`-bundle, and there is a unique 2-form `ω_red` on `M_red` with
 `π^* ω_red = i^* ω`; it is symplectic. -/
 theorem marsden_weinstein_zero [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [T2Space M]
@@ -69,12 +69,12 @@ theorem marsden_weinstein_zero [FiniteDimensional ℝ E] [FiniteDimensional ℝ 
     (hproper : letI := levelAction hμ; ProperSMul G (levelSet μ)) :
     letI := levelAction hμ
     ∃ (FZ : Type) (_ : NormedAddCommGroup FZ) (_ : NormedSpace ℝ FZ) (_ : ChartedSpace FZ (levelSet μ)),
-      Module.finrank ℝ FZ + Module.finrank ℝ V = Module.finrank ℝ E ∧
+      ((levelSet μ).Nonempty → Module.finrank ℝ FZ + Module.finrank ℝ V = Module.finrank ℝ E) ∧
       IsManifold 𝓘(ℝ, FZ) ∞ (levelSet μ) ∧
       IsSmoothEmbedding 𝓘(ℝ, FZ) 𝓘(ℝ, E) ∞ (Subtype.val : levelSet μ → M) ∧
       ∃ (FQ : Type) (_ : NormedAddCommGroup FQ) (_ : NormedSpace ℝ FQ)
         (_ : ChartedSpace FQ (Quotient (MulAction.orbitRel G (levelSet μ)))),
-        Module.finrank ℝ FQ + 2 * Module.finrank ℝ V = Module.finrank ℝ E ∧
+        ((levelSet μ).Nonempty → Module.finrank ℝ FQ + 2 * Module.finrank ℝ V = Module.finrank ℝ E) ∧
         IsManifold 𝓘(ℝ, FQ) ∞ (Quotient (MulAction.orbitRel G (levelSet μ))) ∧
         IsPrincipalBundle (V := V) (G := G) (F₁ := FZ) (F₂ := FQ)
           (Quotient.mk (MulAction.orbitRel G (levelSet μ))) ∧
