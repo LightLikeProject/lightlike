@@ -551,7 +551,7 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 138. Lightlike/OperatorAlgebras/TraceClass/DualOfTraceClass.lean -
      `OperatorAlgebras.TraceClass.TraceClass.tracePairingLinearIsometryEquiv`,
      `OperatorAlgebras.TraceClass.TraceClass.traceClass_dual_eq_bounded`
-139. Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean - `OperatorAlgebras.isKMS_modular_one`,
+139. Lightlike/OperatorAlgebras/ModularKMS/ModularCapstone.lean - `OperatorAlgebras.isKMS_modular_one`, `OperatorAlgebras.modular_source_convention`,
      `OperatorAlgebras.modular_flow_eq_modGroup`
 140. Lightlike/OperatorAlgebras/MomentumSmoothDeficiency.lean - `OperatorAlgebras.submodule_adjoint_topologicalClosure`,
      `OperatorAlgebras.momentumSmooth`, `OperatorAlgebras.dense_momentumSmooth_domain`, `OperatorAlgebras.adjoint_momentumSmooth`,
