@@ -1320,7 +1320,7 @@ milestones:
       - id: p1
         kind: piece
         text: "The r = 3 state sum is the same along chains of 3D moves and under renaming of vertices"
-        decls: [Lightlike.TV.turaevViro3_move32, Lightlike.TV.turaevViro3_move41, Lightlike.TV.turaevViro3_moveEquiv3]
+        decls: [Lightlike.TV.turaevViro3_move32, Lightlike.TV.turaevViro3_move41, Lightlike.TV.turaevViro3_moveEquiv3, Lightlike.TV.turaevViro3_mapComplex3]
       - id: p2
         kind: piece
         text: "The inputs from PL2 and PL4: Pachner's theorem on Complex3 and Newman's theorem"
