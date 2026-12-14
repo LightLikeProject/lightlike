@@ -54,6 +54,10 @@ A moment map of a symplectic Lie group action on a connected manifold is equivar
 group whose linear part is the coadjoint action (Souriau), and the subgroup preserving a nonempty level set is the
 isotropy group of its value under that action [18].
 
+A level set of a regular value of a smooth map between finite-dimensional manifolds is a closed embedded
+submanifold, of codimension the dimension of the target when nonempty, whose tangent space is the kernel of the
+differential [19].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -93,6 +97,8 @@ isotropy group of its value under that action [18].
 18. Lightlike/Gauge/Reduction/Basic.lean - `Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal`,
     `Gauge.Reduction.affineEquivariance_levelStabilizer`,
     `Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero`, `Gauge.Reduction.mfderiv_smul_infAction`
+19. Lightlike/Gauge/Reduction/LevelSet.lean - `Gauge.Reduction.regularLevelSet_isSubmanifold`,
+    `Gauge.Reduction.regularLevelSet_isSubmanifold_vector`
 
 ## References
 
