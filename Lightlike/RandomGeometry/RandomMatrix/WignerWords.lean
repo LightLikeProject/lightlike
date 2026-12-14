@@ -16,7 +16,9 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 * `TreeWordWeight`: a tree word has expectation `1`;
 * `CardTreeWords`: there are `Cat(m) · N (N − 1) ⋯ (N − m)` tree words of length `2m` (`m ≥ 1`).
 
-Together they give `WignerMomentsConverge`; the assembly is a later piece. Numerical check (Python, outside the repository): the
+Together they give `WignerMomentsConverge`; the assembly is a later piece. Proven so far: (1),
+`expMomentWordExpansion`, through `matrix_trace_pow_succ` and the integrability of word products
+(`WignerEntries.integrable_word`, Hölder). Numerical check (Python, outside the repository): the
 count of `CardTreeWords` for `m = 1, 2, 3` and `N ≤ 5`, and the bound and equality case of
 `VertexBound` for `k ≤ 7`, by enumeration.
 -/
@@ -98,5 +100,105 @@ def CardTreeWords : Prop :=
   ∀ m N : ℕ, 1 ≤ m →
     Nat.card {w : Fin (2 * m) → Fin N // IsTreeWord (fun t => (w t : ℕ))} =
       catalan m * N.descFactorial (m + 1)
+
+/-! ## The word expansion (1) -/
+
+/-- A power of a matrix as a sum over paths with fixed ends: `(M^(n+1)) i j` is the sum over the
+interior vertices `p` of the products along `i, p 0, …, p (n-1), j`. -/
+theorem matrix_pow_succ_apply {R : Type*} [CommSemiring R] {N : ℕ} (M : Matrix (Fin N) (Fin N) R) :
+    ∀ (n : ℕ) (i j : Fin N), (M ^ (n + 1)) i j =
+      ∑ p : Fin n → Fin N, ∏ t : Fin (n + 1),
+        M ((Fin.cons i (Fin.snoc p j) : Fin (n + 2) → Fin N) t.castSucc)
+          ((Fin.cons i (Fin.snoc p j) : Fin (n + 2) → Fin N) t.succ)
+  | 0, i, j => by
+    show (M ^ 1) i j = _
+    rw [pow_one, Fintype.sum_unique, Fin.prod_univ_one]
+    rfl
+  | n + 1, i, j => by
+    rw [pow_succ', Matrix.mul_apply]
+    simp_rw [matrix_pow_succ_apply M n, Finset.mul_sum]
+    rw [← (Fin.consEquiv fun _ => Fin N).sum_comp, Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun p _ => ?_
+    simp only [Fin.consEquiv, Equiv.coe_fn_mk]
+    rw [← Fin.cons_snoc_eq_snoc_cons]
+    conv_rhs => rw [Fin.prod_univ_succ]
+    congr 1
+
+/-- **The trace of a power as a sum over closed words**: `tr M^(n+1) = Σ_w Π_t M (w t) (w (t + 1))`,
+indices read cyclically. -/
+theorem matrix_trace_pow_succ {R : Type*} [CommSemiring R] {N : ℕ} (M : Matrix (Fin N) (Fin N) R)
+    (n : ℕ) : (M ^ (n + 1)).trace =
+      ∑ w : Fin (n + 1) → Fin N, ∏ t : Fin (n + 1), M (w t) (w (finRotate (n + 1) t)) := by
+  simp only [Matrix.trace, Matrix.diag, matrix_pow_succ_apply]
+  rw [← (Fin.consEquiv fun _ => Fin N).sum_comp, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun p _ => ?_
+  simp only [Fin.consEquiv, Equiv.coe_fn_mk]
+  refine Finset.prod_congr rfl fun t _ => ?_
+  congr 1
+  · induction t using Fin.cases with
+    | zero => rfl
+    | succ s => simp
+  · induction t using Fin.lastCases with
+    | last => simp
+    | cast s =>
+      have hr : finRotate (n + 1) s.castSucc = s.succ := finRotate_of_lt s.isLt
+      rw [hr]
+      simp
+
+namespace WignerEntries
+
+variable (W : WignerEntries μ)
+
+lemma memLp_of_abs_pow {f : Ω → ℝ} (hf : AEStronglyMeasurable f μ)
+    (h : ∀ k : ℕ, Integrable (fun ω => |f ω| ^ k) μ) (k : ℕ) (hk : k ≠ 0) : MemLp f k μ := by
+  rw [← integrable_norm_rpow_iff hf (by exact_mod_cast hk) (ENNReal.natCast_ne_top k)]
+  simpa [Real.norm_eq_abs, Real.rpow_natCast] using h k
+
+lemma entry_eq (i j : ℕ) :
+    W.entry i j = if i < j then W.Z i j else if j < i then W.Z j i else W.Y i := by
+  funext ω; unfold entry; split_ifs <;> rfl
+
+lemma memLp_entry (i j k : ℕ) (hk : k ≠ 0) : MemLp (W.entry i j) k μ := by
+  have hZ : MemLp (W.Z 0 1) k μ :=
+    memLp_of_abs_pow ((W.identZ 0 1 Nat.zero_lt_one).aemeasurable_fst.aestronglyMeasurable)
+      W.momZ k hk
+  have hY : MemLp (W.Y 0) k μ :=
+    memLp_of_abs_pow ((W.identY 0).aemeasurable_fst.aestronglyMeasurable) W.momY k hk
+  rw [entry_eq]
+  split_ifs with h1 h2
+  · exact (W.identZ i j h1).memLp_iff.2 hZ
+  · exact (W.identZ j i h2).memLp_iff.2 hZ
+  · exact (W.identY i).memLp_iff.2 hY
+
+/-- The product along a closed word is integrable (Hölder, all moments finite). -/
+lemma integrable_word [IsProbabilityMeasure μ] {k : ℕ} (w : Fin k → ℕ) :
+    Integrable (fun ω => ∏ t : Fin k, W.entry (w t) (w (finRotate k t)) ω) μ := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp
+  · have h := MemLp.fun_prod (s := Finset.univ) (p := fun _ => (k : ENNReal))
+      (fun t _ => W.memLp_entry (w t) (w (finRotate k t)) k hk.ne')
+    have he : (∑ _t ∈ (Finset.univ : Finset (Fin k)), ((k : ENNReal))⁻¹)⁻¹ = 1 := by
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+        ENNReal.mul_inv_cancel (by exact_mod_cast hk.ne') (ENNReal.natCast_ne_top k), inv_one]
+    rw [he] at h
+    exact memLp_one_iff_integrable.1 h
+
+lemma wignerMatrix_eq_entry (N : ℕ) (ω : Ω) (i j : Fin N) :
+    wignerMatrix W N ω i j = W.entry i j ω / √(N : ℝ) := by
+  unfold wignerMatrix entry; split_ifs <;> rfl
+
+end WignerEntries
+
+/-- **(1) The word expansion.** -/
+theorem expMomentWordExpansion : ExpMomentWordExpansion := by
+  intro Ω _ μ _ W N k _ hk
+  obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, by omega⟩
+  unfold expMoment
+  simp_rw [matrix_trace_pow_succ, W.wignerMatrix_eq_entry, div_eq_mul_inv, Finset.prod_mul_distrib,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [integral_finsetSum _ fun w _ => (W.integrable_word (fun t => (w t : ℕ))).mul_const _]
+  simp_rw [integral_mul_const, WignerEntries.wordWeight]
+  rw [← Finset.sum_mul]
+  ring
 
 end Lightlike.RandomGeometry.Wigner
