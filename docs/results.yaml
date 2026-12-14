@@ -9911,7 +9911,7 @@
   file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
   decls: [Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two, Lightlike.RandomGeometry.PlanarMap.card_rootedEulerTwo_gt, Lightlike.RandomGeometry.PlanarMap.card_labelledTree, Lightlike.RandomGeometry.PlanarMap.tutteCount_of, Lightlike.RandomGeometry.PlanarMap.TutteCount, Lightlike.RandomGeometry.PlanarMap.CvsBijection, Lightlike.RandomGeometry.PlanarMap.CardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.MapsEquivQuadrangulations]
   status: partial
-  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) and Tutte's map–quadrangulation bijection are not proven: they are the hypotheses CvsBijection and MapsEquivQuadrangulations of tutteCount_of (its third hypothesis, CardPointedQuadrangulation, is proven as cardPointedQuadrangulation), so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from them. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
+  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) is not proven: it is the one hypothesis CvsBijection of tutteCount_of_cvs (the pointing count and Tutte's bijection are proven, as cardPointedQuadrangulation and mapsEquivQuadrangulations), so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from it. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
   tier: established
   source:
     refs:
@@ -10009,4 +10009,17 @@
       - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
   review: kernel-checked
   note: "The double cover has darts D × Bool, vertex permutation (x, s) ↦ (σx, s) and edge involution (x, s) ↦ (αx, ¬s). For a planar quadrangulation with n faces it has 2(n + 2) vertices (numCycles_liftσ), 4n edges and, the faces having even degree, 2n faces of degree 4, so by the Euler bound c(σ) + c(α) + c(σα) ≤ #darts + 2K it has K ≥ 2 components. A path in the base lifts from either sheet, so the two sheets over a dart are not connected (not_conn_sheets), and the component of the false sheet over a dart is its colour. This is the step of Tutte's map–quadrangulation bijection that recovers the vertices of the map."
+  since: unreleased
+- id: LL-0765
+  title: "Tutte's bijection: rooted planar maps with n edges correspond to rooted planar quadrangulations with n faces; hence Tutte's count #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) follows from the Cori–Vauquelin–Schaeffer bijection alone"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/TutteMap.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.mapsEquivQuadrangulations, Lightlike.RandomGeometry.PlanarMap.tutteCount_of_cvs, Lightlike.RandomGeometry.PlanarMap.PreMap.tutte, Lightlike.RandomGeometry.PlanarMap.PreMap.euler_tutte, Lightlike.RandomGeometry.PlanarMap.PreMap.isConnected_tutte_iff, Lightlike.RandomGeometry.PlanarMap.PreMap.isQuadrangulation_tutte, Lightlike.RandomGeometry.PlanarMap.tutteRooted_injective, Lightlike.RandomGeometry.PlanarMap.tutteRooted_surjective]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Proves the hypothesis MapsEquivQuadrangulations of tutteCount_of. The quadrangulation of a map m on darts D has darts D × Bool, one edge per corner (d, false)–(d, true), vertex permutation (d, false) ↦ (σd, false), (d, true) ↦ (φd, true): its faces are quadrangles (σα has order 4 without short cycles), its vertices are the vertices and faces of m, so it has the Euler characteristic of m (euler_tutte), and it is connected exactly when m is. Injectivity: an isomorphism of the rooted quadrangulations keeps the colour classes (the colouring of a connected map is fixed by the root) and restricts to an isomorphism of the rooted maps. Surjectivity: a planar quadrangulation is bipartite with the root black, and it is the quadrangulation of the map on its black darts with vertex rotation σ and edge involution σ⁻¹(σα)²σ, using (σα)⁴ = 1. Tutte's count now needs only CvsBijection (tutteCount_of_cvs)."
   since: unreleased

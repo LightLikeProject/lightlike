@@ -1347,6 +1347,7 @@ import Lightlike.RandomGeometry.PlanarMaps.Statements
 import Lightlike.RandomGeometry.PlanarMaps.Pointing
 import Lightlike.RandomGeometry.PlanarMaps.EulerBound
 import Lightlike.RandomGeometry.PlanarMaps.Bipartite
+import Lightlike.RandomGeometry.PlanarMaps.TutteMap
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
 import Lightlike.PlanarDynamics.Transversal
