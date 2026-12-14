@@ -1,6 +1,7 @@
 import Lightlike.Gauge.Reduction.Basic
 import Lightlike.Gauge.ConstraintCount
 import Lightlike.Tests.Constraints
+import Lightlike.Gauge.Reduction.Circle
 
 /-!
 # Task T-GC4-P9
@@ -59,7 +60,7 @@ theorem circle_constraintMap_regular :
       ∀ x : Plane × Plane, (fun a => circleConstraints a x.1 x.2) = 0 →
         Function.Surjective (mfderiv 𝓘(ℝ, Plane × Plane) 𝓘(ℝ, Fin 2 → ℝ)
           (fun x : Plane × Plane => fun a => circleConstraints a x.1 x.2) x) := by
-  sorry
+  exact circle_constraintMap_isRegular
 
 end
 

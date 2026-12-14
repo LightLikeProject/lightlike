@@ -5,10 +5,18 @@
   decls: [Lightlike.Gauge.Reduction.regularLevelSet_isSubmanifold, Lightlike.Gauge.Reduction.regularLevelSet_isSubmanifold_vector]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: robbin-salamon-2013, location: "Theorem 1.36, p. 18"}
-      - {ref: robbin-salamon-2013, location: "Theorem 1.40, p. 20"}
+  source: pending
   review: kernel-checked
-  note: "The locked statement of a proof task (T-GC4-P2), proven there and promoted into the library. Compared by a reviewer other than its author with Robbin and Salamon, Introduction to Differential Geometry (notes of 18 March 2013), Theorem 1.36 (the preimage of a regular value is a manifold of dimension m − n with tangent space ker df) and Theorem 1.40 (ii) (the inclusion of a submanifold is an embedding): a match, the dimension count being stated for a nonempty level set, where the source's statement is vacuous otherwise. The construction is in Lightlike/Geometry/Submanifold/RegularValue.lean: the submersion normal form from the C^∞ inverse function theorem, slice charts making the level set a smooth manifold, the inclusion reading b ↦ (b, 0) in them, and the tangent space by a dimension count."
+  note: "The locked statement of a proof task (T-GC4-P2), proven there and promoted into the library. Source: Robbin and Salamon, Introduction to Differential Geometry, notes of 18 March 2013, Theorem 1.36, p. 18 and Theorem 1.40, p. 20 (key robbin-salamon-2013, added with its verified locations on a separate branch); the statement was compared with them by a reviewer other than its author. The construction is in Lightlike/Geometry/Submanifold/RegularValue.lean: the submersion normal form from the C^∞ inverse function theorem, slice charts making the level set a smooth manifold, the inclusion reading b ↦ (b, 0) in them, and the tangent space by a dimension count. The dimension count is stated for a nonempty level set, the only case in which it holds."
+  since: unreleased
+- id: LL-XXXX-j
+  title: "The particle on a circle: the constraint map (p, q) ↦ (|q|² − 1, ⟨p, q⟩) is smooth, its zero set is the constraint surface, and 0 is a regular value"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/Circle.lean
+  decls: [Lightlike.Gauge.Reduction.circle_constraintMap_isRegular]
+  status: proven
+  tier: established
+  source: structural
+  review: kernel-checked
+  note: "The locked statement of a proof task (T-GC4-P9), proven there and promoted into the library: the hypotheses of the regular value theorem for the circle's constraint surface. On the surface, |q| = 1 and ⟨p, q⟩ = 0, the differential sends (s q, (t/2) q) to (t, s), so it is onto."
   since: unreleased
