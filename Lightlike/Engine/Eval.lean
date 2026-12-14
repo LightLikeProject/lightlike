@@ -2,6 +2,8 @@ import Lightlike.Engine.FreeRibbon
 import Lightlike.TemperleyLieb.CrossingCup
 import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.RainbowCross
+import Lightlike.TemperleyLieb.BandBoxSymm
+import Lightlike.TemperleyLieb.CrossingPushPlanar
 import Lightlike.TemperleyLieb.CrossingInverse
 import Lightlike.TemperleyLieb.Twist
 import Lightlike.TemperleyLieb.Slide
@@ -379,13 +381,89 @@ theorem eval_comp_word (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLoc
   simp only [Word.eval]
   rw [Word.evalFrom_append, applyAll_of_typed w hw, mul_assoc, mul_assoc, evalFrom_absorb D hD hlev w hw]
 
+/-- **Strands to the right pass a typed word**: on `A ++ R`, a word typed `A → B` evaluates as on `A`, with the
+projectors of `R` translated past `B`. -/
+theorem eval_split (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) {w : Word L S} {A B : List L}
+    (hw : Word.Typed w A B) (R : List L) :
+    Word.eval a ν D (A ++ R) w = sh (colSum ν B) (projOn a ν R) * Word.eval a ν D A w := by
+  simp only [Word.eval]
+  rw [Word.evalFrom_append_right a ν D A R w ⟨_, hw⟩, projOn_append, ← mul_assoc, evalFrom_local D hD w hw,
+    mul_assoc]
+
+omit [DecidableEq L] in
+/-- Soundness of `twEig`: a twist is its eigenvalue. -/
+theorem Rule.sound_twEig (D : S.C → Module.End k (ModelSpace k)) (ℓ : L) (s : Sense) (X : List L) :
+    Word.eval a ν D X (Rule.lhs (.twEig ℓ s : Rule L S)) =
+      (((Rule.twEig ℓ s : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  cases s <;> simp [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, colSum, sh_zero_left', Gen.op]
+
+/-- Soundness of `jwAbs`: a projector on a strand is absorbed by the strand's projector. -/
+theorem Rule.sound_jwAbs (D : S.C → Module.End k (ModelSpace k)) (ℓ : L) (hc : Level a (ν ℓ)) (X Y : List L)
+    (h : Word.Typed (Rule.lhs (.jwAbs ℓ : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.jwAbs ℓ : Rule L S)) =
+      (((Rule.jwAbs ℓ : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, -⟩ := h
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, colSum, List.take_zero, List.map_nil, List.sum_nil,
+    sh_zero_left', Gen.op, projOn, one_mul, List.map_cons, List.sum_cons, add_zero, one_smul]
+  rw [← mul_assoc, jwAt_comm_sh (a ^ 2) (u := 0) (n := ν x0) (s := ν x0) (by omega), mul_assoc,
+    jwAt_idem_of_level hc]
+
+/-- Soundness of `zig`: the zigzag with the cup on the right is the strand. -/
+theorem Rule.sound_zig (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (ℓ : L) (hc : Level a (ν ℓ))
+    (X Y : List L) (h : Word.Typed (Rule.lhs (.zig ℓ : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.zig ℓ : Rule L S)) =
+      (((Rule.zig ℓ : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, -⟩ := h
+  have hl : Word.Typed (Rule.lhs (.zig x0 : Rule L S)) [x0] [x0] := by
+    simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply]
+  simp only [Rule.rhs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul]
+  rw [show x0 :: R = [x0] ++ R from rfl, eval_split D hD hl, eval_split D hD (FreeRibbon.typed_nil [x0])]
+  congr 1
+  simp only [Rule.lhs, Word.eval, Word.evalFrom, sl, projOn]
+  simp [Word.evalFrom, Slice.apply, colSum, Gen.op, Gen.src, Gen.tgt, sh_one, sh_zero_left', sh_mul, sh_jwAt,
+    sh_nestCup]
+  have hb := nestCap_jwAt_nestCup_bend_right (k := k) (a ^ 2) 0 (ν x0) hc
+  simp only [zero_add] at hb
+  rw [← mul_assoc, hb, jwAt_idem_of_level hc]
+
+/-- Soundness of `zag`: the zigzag with the cup on the left is the strand. -/
+theorem Rule.sound_zag (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (ℓ : L) (hc : Level a (ν ℓ))
+    (X Y : List L) (h : Word.Typed (Rule.lhs (.zag ℓ : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.zag ℓ : Rule L S)) =
+      (((Rule.zag ℓ : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  rcases X with _ | ⟨x0, R⟩
+  · simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply] at h
+  obtain ⟨rfl, -⟩ := h
+  have hl : Word.Typed (Rule.lhs (.zag x0 : Rule L S)) [x0] [x0] := by
+    simp [Word.Typed, Word.cod, Rule.lhs, sl, Gen.src, Gen.tgt, Slice.apply]
+  simp only [Rule.rhs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul]
+  rw [show x0 :: R = [x0] ++ R from rfl, eval_split D hD hl, eval_split D hD (FreeRibbon.typed_nil [x0])]
+  congr 1
+  simp only [Rule.lhs, Word.eval, Word.evalFrom, sl, projOn]
+  simp [Word.evalFrom, Slice.apply, colSum, Gen.op, Gen.src, Gen.tgt, sh_one, sh_zero_left', sh_mul, sh_jwAt]
+  rw [← mul_assoc, ← jwAt_comm_sh (a ^ 2) (u := 0) (n := ν x0) (s := ν x0) (by omega), sh_nestCap]
+  simp only [mul_assoc]
+  rw [← mul_assoc (nestCap _ _ _), nestCap_shift_mul_nestCup, one_mul, jwAt_idem_of_level hc]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
     (r : Rule L S) (hc : r.Cond a ν) (X Y : List L) (h : Word.Typed r.lhs X Y)
     (h' : ∀ p ∈ r.rhs a ν, Word.Typed p.2 X Y) :
     Word.eval a ν D X r.lhs = ((r.rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
-  sorry
+  cases r with
+  | twEig ℓ s => exact Rule.sound_twEig D ℓ s X
+  | jwAbs ℓ => exact Rule.sound_jwAbs D ℓ hc X Y h
+  | zig ℓ => exact Rule.sound_zig D hD ℓ hc X Y h
+  | zag ℓ => exact Rule.sound_zag D hD ℓ hc X Y h
+  | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
 theorem mirror_sound (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ)) (w w' : Word L S)
