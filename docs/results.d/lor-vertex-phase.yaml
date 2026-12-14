@@ -1,0 +1,13 @@
+- id: LL-XXXX
+  title: "The coherent principal-series Lorentzian vertex with the edge constants of BDFHP: for positive spins it equals the Haar factor, times the inverse product of the ten phases √(k²+p²)/(k − i p), times the vertex integral with the edge constants d_k c_ab, d_k = 2k+1 and c_ab = (1/π)√(k²+p²)/(k − i p)"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/Lorentzian/CoherentVertexPhase.lean
+  decls: [Lightlike.Asymptotics.Lorentzian.eprlVertex_eq_lorVertex_bdfhp, Lightlike.Asymptotics.Lorentzian.lorVertex_const_change, Lightlike.Asymptotics.Lorentzian.bdfhpConst]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: bdfhp-2010, location: "Section 4, eq. (17)", check: "action"}
+  review: kernel-checked
+  note: "For every Immirzi parameter γ, spins J with every edge spin positive and SU(2) data G, eprlVertex γ J (iotaProd (uCoh J G)) = (haar factor)^4 · (∏_e √(k_e²+p_e²)/(k_e − i p_e))⁻¹ · lorVertex k p (d_k c_ab) (bdry G), with k_e = n_e/2 and p_e = eprlRho γ n_e. The edge constants d_k c_ab are those of BDFHP's f4 in eq. (17), with c_ab from their Appendix (eq. (57) at p = γk gives (1/π)√((1+iγ)/(1−iγ))). lorVertex is linear in the product of its edge constants (lorVertex_const_change), so this is the library's normalisation (CoherentVertex.lean: eprlVertex_eq_lorVertex) with the phases made explicit. The overall sign (−1)^χ of the source's f4 is a convention of its orientation and is not compared; the boundary arrays are product coherent states."
+  since: unreleased

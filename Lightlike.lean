@@ -66,6 +66,7 @@ import Lightlike.Asymptotics.Lorentzian.RadialBeta
 import Lightlike.Asymptotics.Lorentzian.LinkIntegral
 import Lightlike.Asymptotics.Lorentzian.NormLowest
 import Lightlike.Asymptotics.Lorentzian.CoherentVertex
+import Lightlike.Asymptotics.Lorentzian.CoherentVertexPhase
 import Lightlike.Asymptotics.Lorentzian.InnerIntegrable
 import Lightlike.Asymptotics.Lorentzian.AsymptoticFormula
 import Lightlike.Asymptotics.Lorentzian.ExpPhaseTwoPoints

@@ -114,7 +114,7 @@ finite critical set K, the integral of (ψ − χ) A e^{λS} decays faster than 
 no nonzero real vector lies in the common kernel of the real and imaginary parts of its negative; the
 real part is positive semidefinite and the matrix is symmetric [57]. Racah's sum with a zero spin has a single nonzero term, whose closed value agrees with the 6j symbol [59]. As a trust check of the method on a sum with independently known asymptotics, Kummer's sum Σ_t (−1)^t C(m,t)² is run through the same chain (contour identity, complex Stirling, Laplace's method at the complex saddle α₀ = (1+i)/2 of its own phase, ψ''(α₀) = −4): its leading term 2^{2n+1}(−1)^n √(π/(2(2n+1)))/π at m = 2n agrees with the asymptotics (−1)^n 4^n/√(πn) of the closed form (−1)^n C(2n,n) obtained from the real Stirling formula [61].
 
-The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64].
+The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64]. With the edge constants of Barrett, Dowdall, Fairbairn, Hellmann and Pereira, whose c_ab carries the unit-modulus phase √(k²+p²)/(k − i p), the coherent Lorentzian vertex differs from the library's normalisation by the product of the ten phases [67].
 
 ## Lean References
 
@@ -318,6 +318,7 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
    `PR.PonzanoReggeFormulaD` (half-integer base spins)
 66. Lightlike/Asymptotics/PonzanoReggeHalfTests.lean - `Asymptotics.ponzanoReggeFormulaD_half`,
    `Asymptotics.ponzanoReggeFormulaD_regular`
+67. Lightlike/Asymptotics/Lorentzian/CoherentVertexPhase.lean - `Asymptotics.Lorentzian.eprlVertex_eq_lorVertex_bdfhp`, `Asymptotics.Lorentzian.lorVertex_const_change`, `Asymptotics.Lorentzian.bdfhpConst`
 
 ## References
 
