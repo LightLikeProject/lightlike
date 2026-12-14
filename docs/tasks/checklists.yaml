@@ -774,8 +774,7 @@ milestones:
       - id: t3
         kind: trust
         text: "For the non-compact group R, no finite-dimensional unitary representation has all matrix coefficients square-integrable"
-        decls: [Lightlike.HarmonicAnalysis.real_not_forall_memLp_two]
-        hint: "Slightly weaker form on main: for every f.d. unitary rep and row i, not all entries of the row are in L2."
+        decls: [Lightlike.HarmonicAnalysis.real_not_forall_memLp_two, Lightlike.HarmonicAnalysis.real_matrixCoeff_not_memLp_two]
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
