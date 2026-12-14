@@ -13,6 +13,19 @@ admissible (`cyVertexLoc_eq_closedVal_rev`). Otherwise the vertex is `0` (`cyVer
 for every colouring within the level the vertex is the reversed network if the colouring is admissible and `0`
 otherwise (`cyVertexLoc_eq_ite`), and its conjugate is the network with all crossings inverted
 (`conj_cyVertexLoc_eq_ite`).
+
+**Convention.** Crane–Kauffman–Yetter take `q = e^{iπ/r}` and `A` its principal square root, `A = e^{iπ/(2r)}`; the
+crossing parameter `a = e^{-iπ/(2r)}` of `cyVertexLoc_eq_ite` is their `A⁻¹`. So `cyVertexLoc` is the mirror image of
+their Fig. 23 (on the reversed colouring), and Fig. 23 at their own `A` is the conjugate (`conj_cyVertexLoc_eq_ite`).
+Their per-simplex rule (p. 20) gives orientation `o = 1` the Fig. 23 network at `A` and the mirror otherwise;
+`cyVertexAt` gives `o = 1` the closed form, that is the network at `A⁻¹` on the reversed colouring. So the library's
+vertex of an `o`-simplex is theirs of a `(-o)`-simplex on the reversed colouring. Reversing the colouring of every
+simplex is the same complex with the global vertex order reversed: on a 4-simplex that is `(04)(13)`, an even
+permutation, so `o` is unchanged, the face weights are untouched and the tetrahedron weight keeps its pairs. By their
+Theorem 3.2 (independence of the ordered triangulation), `craneYetter K o` is their state sum for `-o`: the conventions
+differ by orientation reversal ↔ `A ↦ A⁻¹` (`q ↦ q⁻¹`). With this choice `craneYetter` reproduces their closed formula
+`κ^{σ}` for the oriented `ℂP²`. (Numerically the closed form is itself unchanged by the reversal `m ↦ 4 - m`, for every
+nonzero colouring at `r = 3, …, 6`.)
 -/
 
 open Lightlike.TemperleyLieb
