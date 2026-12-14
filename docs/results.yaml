@@ -2377,13 +2377,15 @@
   area: Spacetime
   file: Lightlike/Spacetime/EinsteinTwoDim.lean
   decls: [Lightlike.ricci_two_dim, Lightlike.isEHCritical_two_dim]
-  status: proven
+  status: partial
+  gap: "The source states that the Hilbert-Einstein action in two dimensions is a total divergence; isEHCritical_two_dim proves only its consequence, that the first variation vanishes for perturbations of compact support, and that √|g| R is a coordinate divergence is not proved."
   tier: established
   source:
     refs:
-      - {ref: grumiller-kummer-vassilevich-2002, location: "eq. (1.50)", check: "divergence"}
+      - {ref: grumiller-kummer-vassilevich-2002, location: "eq. (1.48)", check: "one independent component"}
+      - {ref: grumiller-kummer-vassilevich-2002, location: "eq. (1.49)", check: "total divergence"}
   review: kernel-checked
-  note: "For a smooth metric on R^2 with nonzero determinant, the coordinate Ricci tensor is one half of the scalar curvature times the metric, so R^{ab} - R g^{ab}/2 = 0 and the first variation of the Einstein-Hilbert action vanishes for every perturbation of compact support (trust check of the Gauss-Bonnet theorem). Compared with D. Grumiller, W. Kummer and D. V. Vassilevich, Dilaton gravity in two dimensions (hep-th/0204253), section 1.2.2 (Two dimensions), eqs. (1.48)-(1.50), pp. 16-17 of the pdf: in D = 2 the curvature has one independent component, the Ricci scalar, and the Hilbert-Einstein action in two dimensions is a total divergence (Gauss-Bonnet, (1.50)): match (a total divergence has zero variation for perturbations of compact support). Limits: coordinates on R^2; the integral (1.50) over a closed surface is not proved."
+  note: "For a smooth metric on R^2 with nonzero determinant, the coordinate Ricci tensor is one half of the scalar curvature times the metric, so R^{ab} - R g^{ab}/2 = 0, and the first variation of the Einstein-Hilbert action vanishes for every perturbation of compact support. Compared with D. Grumiller, W. Kummer and D. V. Vassilevich, Dilaton gravity in two dimensions (hep-th/0204253), section 1.2.2 (Two dimensions), eqs. (1.48) and (1.49), pp. 16-17: in D = 2 the curvature has only one independent component, the Ricci scalar, and the Hilbert-Einstein action in two dimensions is a total divergence. The vanishing of the Einstein tensor is not written there; it is the coordinate form of the single independent component (R_ab = R g_ab/2), and criticality is the statement that a total divergence has zero variation for perturbations of compact support. Differences: the source works with zweibeine and the spin connection, the Lean statement with a coordinate metric on R^2. The Gauss-Bonnet integral (1.50) over a closed surface is not proved."
   since: unreleased
 
 - id: LL-0179
@@ -6099,12 +6101,12 @@
   title: "The standard models of closed surfaces are fixed by orientability and Euler characteristic: the sphere with g handles has χ = 2 − 2g, the connected sum of k + 1 projective planes has χ = 1 − k, and two standard models of the same orientability and the same Euler characteristic are equal"
   area: Surfaces
   file: Lightlike/Surfaces/Classify.lean
-  decls: [Lightlike.Surfaces.stdModel_eq_of_inv]
+  decls: [Lightlike.Surfaces.stdModel_eq_of_inv, Lightlike.Surfaces.euler2_stdModel_true, Lightlike.Surfaces.euler2_stdModel_false]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis. euler2_stdModel_true and euler2_stdModel_false are declared in Lightlike/Surfaces/Models.lean and have their own entry. The Euler characteristics of the standard models are proved as `Lightlike.Surfaces.euler2_stdModel_true` and `Lightlike.Surfaces.euler2_stdModel_false` in Lightlike/Surfaces/Models.lean (see LL-0645). Limits: this entry's declaration is the uniqueness clause only; the Euler characteristics 2 − 2g and 1 − k of the title are declarations of LL-0645."
+  note: "Comparison pending: no source was read at a cited location for this entry. The statements are the classical Euler characteristics of the orientable surface of genus g (2 - 2g) and of the connected sum of k + 1 projective planes (1 - k), here for the library's combinatorial models stdModel true g and stdModel false k (a sphere with g handles from the 9-vertex torus piece T9, and k + 1 copies of the 6-vertex projective plane P6), with euler2 the Euler characteristic of the combinatorial complex. stdModel_eq_of_inv says that b = b' and n = n' follow from equal orientability and equal Euler characteristic; it is the injectivity half of LL-0144 (classify_unique). The two Euler-characteristic theorems are in Models.lean, stdModel_eq_of_inv in Classify.lean (the entry file is the one of the main statement). No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis. The Euler characteristics of the standard models, euler2_stdModel_true and euler2_stdModel_false (Lightlike/Surfaces/Models.lean), are listed here for the formulas of the title and are also the declarations of LL-0645."
   since: unreleased
 - id: LL-0462
   title: The Lorentzian discrete Einstein equations - for non-degenerate squared edge lengths, the Lorentzian Regge action is stationary under every variation of the squared lengths that fixes the boundary lengths exactly when the sum over the interior triangles at each interior edge of the derivative of the triangle area with respect to the squared edge length times the Lorentzian deficit vanishes
@@ -9793,4 +9795,31 @@
       - {ref: teschl-2012, location: "Theorem 9.5, p. 259", check: "hyperbolic"}
   review: kernel-checked
   note: "FT4 m1. Compared with Teschl, Ordinary Differential Equations and Dynamical Systems, Theorems 9.4 (eqs. (9.20)–(9.21)) and 9.5 (eq. (9.22)) (read). Partial against its title: \"the flow is governed by its linearization\" is proven as the local stable/unstable manifold theorem, not as a topological conjugacy of the flow to the linear flow (Hartman–Grobman is not stated). The manifolds are graphs of Lipschitz maps h with h(0) = 0 and Dh(0) = 0 over the unstable (stable) subspace, characterizing the points whose backward (forward) trajectory stays in a small ball; smoothness of h beyond this is not claimed. The ν formula needs a positive real eigenvalue to be meaningful (nuExponent is the junk value 0 otherwise, LL-0749). Hypotheses: β of class C¹, g₀ a fixed point, the linearization hyperbolic (no eigenvalue on the imaginary axis). Comparison with a read source pending. No unproved hypothesis."
+  since: unreleased
+- id: LL-0752
+  title: "The gauge average is the orthogonal projection onto the gauge-invariant functions: for a finite directed graph with edge set E and vertex set V, P f = ∫_{SU(2)^V} gauge(g) f dg (product Haar measure) is the orthogonal projection of L²(SU(2)^E) onto the gauge-invariant subspace"
+  area: Canonical
+  file: Lightlike/Canonical/SpinNetworkBasis/Span.lean
+  decls: [Lightlike.Canonical.SpinNetworkBasis.gaugeAvg, Lightlike.Canonical.SpinNetworkBasis.gaugeAvg_eq_starProjection]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Comparison pending: no source was read at a cited location for this entry. For finite types V and E, maps src, tgt : E → V (loops, multiple edges and isolated vertices allowed) and the gauge action of g : V → SU(2) on L²(SU(2)^E), gaugeAvg is the Bochner integral of gauge(g) f against the product Haar measure on SU(2)^V, and gaugeAvg_eq_starProjection says it equals the orthogonal projection (starProjection) onto gaugeInv, for every f. No hypotheses beyond those stated in the Lean theorems; no unproved hypothesis."
+  since: unreleased
+
+- id: LL-0753
+  title: "Spin networks span the gauge-invariant functions: for every finite directed graph, the closed linear span of the SU(2) spin-network functions (a spin on each edge, an invariant tensor at each vertex) is the subspace of gauge-invariant functions in L²(SU(2)^E)"
+  area: Canonical
+  file: Lightlike/Canonical/SpinNetworkBasis/Span.lean
+  decls: [Lightlike.Canonical.SpinNetworkBasis.spinNetwork, Lightlike.Canonical.SpinNetworkBasis.spinNetwork_mem_gaugeInv, Lightlike.Canonical.SpinNetworkBasis.gaugeInv_eq_closure_spinNetwork]
+  status: partial
+  gap: "Baez, Lemma 3, states the spanning for every compact connected gauge group and also gives an orthonormal basis of spin-network states (orthonormal bases of the Inv(v, ρ)); here only the spanning clause is proved, and only for G = SU(2)."
+  tier: established
+  source:
+    refs:
+      - {ref: baez-1996, location: "Lemma 3", check: "spin network"}
+      - {ref: ashtekar-lewandowski-2004, location: "Section IV", check: "gauge invariant"}
+  review: kernel-checked
+  note: "spinNetwork n ι is the contraction of the edge matrix coefficients D^{n_e/2}(h_e) with vertex tensors ι_v (spins doubled, n_e = 2j_e); spinNetwork_mem_gaugeInv: it is gauge invariant when every ι_v is invariant (IsVertexInt); gaugeInv_eq_closure_spinNetwork: the topological closure of the span of these functions is gaugeInv. Compared with J. Baez, Spin networks in gauge theory (gr-qc/9411007), Lemma 3, p. 5: L²(A/G) is spanned by the spin network states Ψ_{ρ,ι} = ⊗_v ι_v, with ρ a labelling of the edges by irreducible representations and ι_v ∈ Inv(v, ρ); for a graph, L²(A/G) is the gauge-invariant subspace of L²(G^E). Also A. Ashtekar and J. Lewandowski, Background independent quantum gravity: a status report (gr-qc/0404018), Section IV.B.3, eqs. (4.22), (4.23) and the SU(2) case (4.24)-(4.27): the gauge-invariant subspace of H_α is the part with the trivial representation at every vertex. Differences: Baez states the lemma for any compact connected gauge group, the Lean statement is the case G = SU(2) (the case Ashtekar and Lewandowski work out); only the spanning clause is formalized, not the orthonormal basis obtained from orthonormal bases of the Inv(v, ρ); intertwiners are invariant coefficient tensors on the magnetic indices rather than invariant vectors of abstract tensor products. No unproved hypothesis."
   since: unreleased
