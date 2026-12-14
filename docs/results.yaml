@@ -615,7 +615,7 @@
   title: "An untwisted EPRL-type Lorentzian vertex integral (the form of Engle–Pereira (30) without the ε twist) is finite for every Immirzi parameter, all spins and every coefficient array"
   area: Lorentz
   file: Lightlike/Lorentz/EPRL.lean
-  decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner]
+  decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner, Lightlike.Lorentz.epVertex_finite, Lightlike.Lorentz.integrable_twistIntegrand, Lightlike.Lorentz.twistVertex_eq_integral]
   status: proven
   tier: frontier
   main: true
@@ -624,7 +624,7 @@
       - {ref: eprl-2008, location: "Abstract", check: "Lorentzian"}
       - {ref: engle-pereira-2009, location: "Section 4", check: "finiteness"}
   review: kernel-checked
-  note: "Labels k = j and ρ = γ(j + 1), in Ding and Rovelli's form; Engle–Pereira's ρ = γj in this normalisation (ρ = 2γj in theirs). One of the five integrations is dropped (V₄ = 1), as in Engle–Pereira. The coefficients are arbitrary arrays, contracted without the ε twist on the bra legs, so invariant intertwiners are covered as special arrays, but equality with Engle–Pereira's amplitude on invariant intertwiners is not proven. For coherent product arrays (SU(2) boundary data at the lowest level, again without the ε twist) eprlVertex is a constant times the coherent vertex lorVertex (eprlVertex_eq_lorVertex, Lightlike/Asymptotics/Lorentzian/CoherentVertex.lean); this narrows the gap to Engle–Pereira's amplitude but does not close it. The proof uses only the decay of the vectors, so finiteness holds for every choice of labels. Non-vacuity is shown at spin 0 for γ in some neighbourhood of 0. The amplitude is defined up to the normalisation of the Haar measure."
+  note: "Two vertices are stated. eprlVertex: labels k = j and ρ = γ(j + 1), in Ding and Rovelli's form, the coefficients contracted without the ε twist on the bra legs. twistVertex: the ε twist e_m ↦ s J m • e_{J−m} on the bra legs, any label ρ on each link and any sign convention s; epVertex is twistVertex at Engle–Pereira's labels k = j, ρ = γj (ρ = 2γj in their normalisation), and epVertex_finite says its integrand is integrable and epVertex is its integral, for every γ, every sign convention of ε, all spins and every coefficient array (in particular every SU(2)-invariant intertwiner). One of the five integrations is dropped (V₄ = 1), as in Engle–Pereira. For coherent product arrays (SU(2) boundary data at the lowest level, without the ε twist) eprlVertex is a constant times the coherent vertex lorVertex (eprlVertex_eq_lorVertex, Lightlike/Asymptotics/Lorentzian/CoherentVertex.lean). The proof uses only the decay of the vectors. Non-vacuity: eprlVertex at spin 0 for γ in some neighbourhood of 0, and epVertex at spin 0 for every γ (epVertex_spinZero_ne_zero, EPRLTests.lean). The amplitude is defined up to the normalisation of the Haar measure."
   since: 0.1.0
 - id: LL-0047
   title: The large-spin asymptotic formula of the Euclidean EPRL vertex amplitude in coherent boundary states
