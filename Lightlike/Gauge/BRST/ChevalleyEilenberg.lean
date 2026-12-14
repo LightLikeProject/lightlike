@@ -15,7 +15,7 @@ The Chevalley–Eilenberg differential (`ceD`) is the derivation with `d m = Σ_
 On a cochain of degree `p` it is the usual `(dω)(x_0, …, x_p) = Σ_a (-1)^a x_a · ω(…x̂_a…)
 + Σ_{a<b} (-1)^{a+b} ω([x_a, x_b], …x̂_a…x̂_b…)`.
 `ceD` takes the action `ρ_i = e_i · (·)` as a family of maps, so that it applies to modules given by explicit formulas;
-`ceD_ceD` is `d² = 0` for every `L`-module.
+`ceD_ceD` (`Lightlike/Gauge/BRST/CEComplex.lean`) is `d² = 0` for every `L`-module.
 
 Source: J. M. Figueroa-O'Farrill and T. Kimura, *Homological approach to symplectic reduction* (1991), §3, (3.7), (3.8),
 p. 15, and footnote 1 there (in the group case the differential is the Lie algebra coboundary operator).
@@ -52,12 +52,6 @@ variable [Module R N]
 def ceD (b : Module.Basis (Fin n) R L) (ρ : Fin n → N → N) (ω : Finset (Fin n) → N) (T : Finset (Fin n)) : N :=
   ∑ i, ghostWedge i (fun S => ρ i (ω S)) T -
     ∑ i, ∑ j, ∑ k ∈ Finset.Ioi j, structConst b j k i • ghostWedge j (ghostWedge k (ghostIota i ω)) T
-
-/-- **`d² = 0`** for the Chevalley–Eilenberg complex `Λ𝔤* ⊗ N` of every `L`-module `N`. -/
-theorem ceD_ceD (b : Module.Basis (Fin n) R L) [LieRingModule L N] [LieModule R L N]
-    (ω : Finset (Fin n) → N) :
-    ceD b (fun i m => ⁅b i, m⁆) (ceD b (fun i m => ⁅b i, m⁆) ω) = 0 := by
-  sorry
 
 end Lightlike.Gauge.BRST
 
