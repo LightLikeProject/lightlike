@@ -25,8 +25,6 @@ namespace Lightlike.Engine
 
 variable {L : Type} {S : Sig L}
 
-/-- Admissibility of a triple of colours: even sum and the triangle inequalities. -/
-def Adm (x y e : ℕ) : Prop := (x + y + e) % 2 = 0 ∧ e ≤ x + y ∧ x ≤ y + e ∧ y ≤ x + e
 
 /-- **The rules** of the engine (card section (c)). The arguments are labels, crossing senses and generators. -/
 inductive Rule (L : Type) (S : Sig L)

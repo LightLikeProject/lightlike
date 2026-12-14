@@ -34,6 +34,20 @@ def IsLocal (n m : ℕ) (T : Module.End k (ModelSpace k)) : Prop :=
 def CouponLocal (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) : Prop :=
   ∀ c, IsLocal (colSum ν (S.src c)) (colSum ν (S.tgt c)) (D c)
 
+/-- **Why a non-admissible vertex evaluates to `0`.** Without the convention, the vertex `V x y e` with
+`ν x = ν y = 0` and `ν e = 2` would act as `Vop q 0 0 ((0 + 0 - 2) / 2) = Vop q 0 0 0`, which is not local to its
+two model strands: it is the identity, and a translate by two strands is not the operator itself. -/
+theorem not_isLocal_Vop_inadmissible (q : kˣ) : ¬ IsLocal 2 0 (Vop q 0 0 ((0 + 0 - 2) / 2)) := by
+  intro h
+  have hV : Vop q 0 0 ((0 + 0 - 2) / 2) = (1 : Module.End k (ModelSpace k)) := by
+    simp [Vop, Qab, nestCup, jwAt, jw_zero]
+  rw [hV] at h
+  let Y : Module.End k (ModelSpace k) := Finsupp.lmapDomain k k (fun σ : ℕ → Bool => Function.update σ 0 true)
+  have e := congrArg (fun T : Module.End k (ModelSpace k) => T (Finsupp.single (fun _ => false) 1)) (h Y)
+  simp only [one_mul, mul_one, sh_single, one_smul, Y, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single] at e
+  have := congrFun ((Finsupp.single_left_inj one_ne_zero).1 e) 0
+  simp [pre, tl] at this
+
 /-- **The built-in generators are local** to their strands. -/
 theorem Gen.op_local (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D)
     (g : Gen L S) : IsLocal (colSum ν g.src) (colSum ν g.tgt) (g.op a ν D) := by
@@ -107,20 +121,22 @@ theorem eval_gen (g : Gen L S) (h : Word.Typed (sl 0 g) g.src g.tgt) :
       g.op a ν D * projOn a ν g.src := by
   sorry
 
-/-- **The crossing** evaluates to the bundle crossing `bundleX` (after the projectors). -/
-theorem eval_X (ℓ m : L) :
+/-- **The crossing** evaluates to the bundle crossing `bundleX` (after the projectors); stated where the braiding
+exists (`FreeRibbon.Good`, no coupons). For any signature, `eval_gen` gives the same value for the generator
+`X ℓ m pos`. -/
+theorem eval_X [IsEmpty S.C] [FreeRibbon.Good a ν] (ℓ m : L) :
     evalM D hD hlev (β_ (FreeRibbon.strand ℓ) (FreeRibbon.strand m : FreeRibbon k a L ν S)).hom =
       bundleX (a : k) (eA a) 0 (ν ℓ) (ν m) * projOn a ν [ℓ, m] := by
   sorry
 
 /-- **The cup** (coevaluation of the self-duality of `[ℓ]`) evaluates to `jwAt · nestCup`. -/
-theorem eval_cup (ℓ : L) :
+theorem eval_cup [FreeRibbon.Rigid a ν] (ℓ : L) :
     evalM D hD hlev (η_ (FreeRibbon.strand ℓ) (FreeRibbon.strand ℓ : FreeRibbon k a L ν S)) =
       jwAt (a ^ 2) 0 (ν ℓ) * nestCup (a ^ 2) 0 (ν ℓ) := by
   sorry
 
 /-- **The cap** (evaluation of the self-duality of `[ℓ]`) evaluates to `nestCap` after the projectors. -/
-theorem eval_cap (ℓ : L) :
+theorem eval_cap [FreeRibbon.Rigid a ν] (ℓ : L) :
     evalM D hD hlev (ε_ (FreeRibbon.strand ℓ) (FreeRibbon.strand ℓ : FreeRibbon k a L ν S)) =
       nestCap (a ^ 2) 0 (ν ℓ) * projOn a ν [ℓ, ℓ] := by
   sorry

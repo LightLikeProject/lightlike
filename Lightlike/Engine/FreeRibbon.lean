@@ -18,6 +18,18 @@ target. The associator and unitors are identities (`eqToIso`). The braiding pass
 `Y` (`X x y pos`). Mathlib has no pivotal or ribbon class: the twist and `twist_tensor` are stated as theorems.
 
 Not yet a relation: the F-move (generic-`q` recoupling, to be added; see `Rules.lean`).
+
+**Differences from the statement card.**
+* *Self-duality and twist under the level of the strand* (`FreeRibbon.Rigid`): the card states them for every label,
+  but its zigzag and twist rules hold only at that level (their side conditions), and at a label below it the
+  zigzag identity fails in the quotient.
+* *Braided layer narrower* (`FreeRibbon.Good`, no coupons): the rules have no naturality rule for a coupon, and none
+  for a vertex with non-admissible colours; the stand-in `FreeRibbon.Good.adm` (every triple admissible) excludes
+  every odd colour. Both wait on new rules (`natCoupon`, `vanish`).
+* *A non-admissible vertex evaluates to `0`* (`Gen.op`, the Kauffman–Lins convention): without it the vertex is not
+  local to its strands (`not_isLocal_Vop_inadmissible`). The relation is unchanged, since every rule with a vertex in
+  its pattern, other than `swap`, requires admissibility.
+* *`braidTree` is a derived identity* (`FreeRibbon.braidTree`), not a rule.
 -/
 
 open CategoryTheory MonoidalCategory Lightlike.TemperleyLieb
@@ -819,8 +831,42 @@ noncomputable instance : MonoidalCategory (FreeRibbon k a L ν S) where
 /-- A single strand. -/
 def FreeRibbon.strand (ℓ : L) : FreeRibbon k a L ν S := ⟨[ℓ]⟩
 
-/-- **Self-duality**: every label is its own dual, with the cup as coevaluation and the cap as evaluation. -/
-noncomputable instance (ℓ : L) :
+/-- **The level condition of the rigid layer**: the projector of every strand exists. The zigzag rules and the
+twist eigenvalue rule hold under it (`Rule.Cond`), so the self-duality and the twist are stated under it: the
+statement card's "for every label" cannot hold without it, since its rules carry this side condition. -/
+class FreeRibbon.Rigid (a : kˣ) (ν : L → ℕ) : Prop where
+  /-- The projector of every strand exists. -/
+  level : ∀ ℓ : L, Level a (ν ℓ)
+
+/-- **The conditions of the braided layer**: the levels under which the naturality rules of the crossing hold
+(`natJw`, `natCup`, `natCap`; `natVl` … `natWr`; `curl`), and admissibility of every triple of colours.
+
+The field `adm` is a stand-in, and it makes the braided layer **narrower** than the card: it excludes every
+signature with an odd colour (`Adm 1 1 1` fails). The card's form needs a rule that a non-admissible vertex is `0`
+(`vanish`, sound under the convention of `Gen.op`), which is pending; with it, `adm` is dropped. The proofs use `adm`
+only through `Gen.NatOk` (`FreeRibbon.braid_nat_gen_left`, `FreeRibbon.braid_nat_gen_right`). -/
+class FreeRibbon.Good (a : kˣ) (ν : L → ℕ) : Prop extends FreeRibbon.Rigid a ν where
+  /-- The level of a strand passing a cup, a cap or a projector (`natJw`, `natCup`, `natCap`). -/
+  levelNat : ∀ ℓ m : L, Level a (ν ℓ + 2 * ν m + 2)
+  /-- The level of a strand passing a vertex (`natVl` … `natWr`). -/
+  levelVert : ∀ ℓ x y : L, Level a (ν ℓ + ν x + ν y + 2)
+  /-- Stand-in: every triple of colours is admissible (see the class docstring). -/
+  adm : ∀ x y e : L, Adm (ν x) (ν y) (ν e)
+
+/-- **Non-vacuity** of the conditions: colour `0` everywhere over `ℚ` at `a = 1` (loop value `-2`). -/
+example : FreeRibbon.Good (k := ℚ) (1 : ℚˣ) (fun _ : Unit => 0) := by
+  have h2 : Level (1 : ℚˣ) 2 := by
+    intro j hj
+    interval_cases j <;> norm_num [chebD, loopVal]
+  exact
+    { level := fun _ j hj => absurd hj (Nat.not_lt_zero j)
+      levelNat := fun _ _ => h2
+      levelVert := fun _ _ _ => h2
+      adm := fun _ _ _ => by decide }
+
+/-- **Self-duality**: every label is its own dual, with the cup as coevaluation and the cap as evaluation, at the
+level of its projector (`FreeRibbon.Rigid`). -/
+noncomputable instance [FreeRibbon.Rigid a ν] (ℓ : L) :
     ExactPairing (FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ) (FreeRibbon.strand ℓ) where
   coevaluation' := FreeRibbon.word (sl 0 (.cup ℓ)) (by sorry)
   evaluation' := FreeRibbon.word (sl 0 (.cap ℓ)) (by sorry)
@@ -842,7 +888,40 @@ def braidWord (s : Sense) : List L → List L → Word L S
 under them. -/
 def braidInvWord (X Y : List L) : Word L S := braidWord .neg Y X
 
-noncomputable instance : BraidedCategory (FreeRibbon k a L ν S) where
+/-- **A generator past which a strand can be moved** by the naturality rules: a vertex with admissible colours,
+a cup, a cap or a projector at the level of the rule, any crossing, a twist (a curl, `curl`, at its level). No
+coupon: the rules have no naturality rule for coupons. -/
+def Gen.NatOk (a : kˣ) (ν : L → ℕ) : Gen L S → Prop
+  | .V x y e | .W x y e => Adm (ν x) (ν y) (ν e) ∧ ∀ ℓ : L, Level a (ν ℓ + ν x + ν y + 2)
+  | .cup m | .cap m | .jw m => ∀ ℓ : L, Level a (ν ℓ + 2 * ν m + 2)
+  | .X _ _ _ => True
+  | .tw m _ => Level a (2 * ν m + 2) ∧ ∀ ℓ : L, Level a (ν ℓ + 2 * ν m + 2)
+  | .coupon _ => False
+
+/-- **A strand passes a generator on its right** (naturality of the braiding in its second argument, one generator):
+`ℓ` crossing over the source strands of `g`, then `g`, equals `g` on the right, then `ℓ` crossing over its target
+strands. -/
+theorem FreeRibbon.braid_nat_gen_right (ℓ : L) (g : Gen L S) (hg : g.NatOk a ν)
+    (h₁ : Word.Typed (Word.shiftR 1 (sl 0 g) ++ braidWord .pos [ℓ] g.tgt) (ℓ :: g.src) (g.tgt ++ [ℓ]))
+    (h₂ : Word.Typed (braidWord .pos [ℓ] g.src ++ sl 0 g) (ℓ :: g.src) (g.tgt ++ [ℓ])) :
+    (FreeRibbon.word _ h₁ : HomQ k a ν S _ _) = FreeRibbon.word _ h₂ := by
+  sorry
+
+/-- **A strand passes a generator on its left** (naturality of the braiding in its first argument, one generator). -/
+theorem FreeRibbon.braid_nat_gen_left (ℓ : L) (g : Gen L S) (hg : g.NatOk a ν)
+    (h₁ : Word.Typed (sl 0 g ++ braidWord .pos g.tgt [ℓ]) (g.src ++ [ℓ]) (ℓ :: g.tgt))
+    (h₂ : Word.Typed (braidWord .pos g.src [ℓ] ++ Word.shiftR 1 (sl 0 g)) (g.src ++ [ℓ]) (ℓ :: g.tgt)) :
+    (FreeRibbon.word _ h₁ : HomQ k a ν S _ _) = FreeRibbon.word _ h₂ := by
+  sorry
+
+/-- Under the conditions of the braided layer, every generator of a signature without coupons passes a strand. -/
+theorem FreeRibbon.Good.natOk [IsEmpty S.C] [FreeRibbon.Good a ν] (g : Gen L S) : g.NatOk a ν := by
+  sorry
+
+/-- **The braiding** of the free ribbon category, for a signature without coupons and under the conditions of the
+braided layer (`FreeRibbon.Good`). Narrower than the card in two ways: no coupons (the rules have no naturality rule
+for them; a rule `natCoupon` is pending) and the stand-in `FreeRibbon.Good.adm` (see there). -/
+noncomputable instance [IsEmpty S.C] [FreeRibbon.Good a ν] : BraidedCategory (FreeRibbon k a L ν S) where
   braiding X Y :=
     { hom := FreeRibbon.word (braidWord .pos X.as Y.as) (by sorry)
       inv := FreeRibbon.word (braidInvWord X.as Y.as) (by sorry)
@@ -854,7 +933,7 @@ noncomputable instance : BraidedCategory (FreeRibbon k a L ν S) where
   hexagon_reverse := sorry
 
 /-- The twist of a single strand: the generator `tw ℓ pos`. -/
-noncomputable def FreeRibbon.twistStrand (ℓ : L) : FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ ≅
+noncomputable def FreeRibbon.twistStrand [FreeRibbon.Rigid a ν] (ℓ : L) : FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ ≅
     FreeRibbon.strand ℓ where
   hom := FreeRibbon.word (sl 0 (.tw ℓ .pos)) (by sorry)
   inv := FreeRibbon.word (sl 0 (.tw ℓ .neg)) (by sorry)
@@ -862,18 +941,18 @@ noncomputable def FreeRibbon.twistStrand (ℓ : L) : FreeRibbon.strand (k := k) 
   inv_hom_id := sorry
 
 /-- **The twist** `θ_X : X ≅ X`, by recursion on the strands: `θ_{ℓ :: X} = (θ_ℓ ⊗ θ_X) ≫ β ≫ β`. -/
-noncomputable def FreeRibbon.twist : (X : List L) → (⟨X⟩ : FreeRibbon k a L ν S) ≅ ⟨X⟩
+noncomputable def FreeRibbon.twist [IsEmpty S.C] [FreeRibbon.Good a ν] : (X : List L) → (⟨X⟩ : FreeRibbon k a L ν S) ≅ ⟨X⟩
   | [] => Iso.refl _
   | ℓ :: X => (tensorIso (FreeRibbon.twistStrand ℓ) (FreeRibbon.twist X)) ≪≫
       (β_ (FreeRibbon.strand ℓ) (⟨X⟩ : FreeRibbon k a L ν S)) ≪≫ (β_ _ _)
 
 /-- **The twist is natural.** -/
-theorem FreeRibbon.twist_naturality {X Y : FreeRibbon k a L ν S} (f : X ⟶ Y) :
+theorem FreeRibbon.twist_naturality [IsEmpty S.C] [FreeRibbon.Good a ν] {X Y : FreeRibbon k a L ν S} (f : X ⟶ Y) :
     f ≫ (FreeRibbon.twist Y.as).hom = (FreeRibbon.twist X.as).hom ≫ f := by
   sorry
 
 /-- **The balancing axiom** `θ_{X ⊗ Y} = (θ_X ⊗ θ_Y) ≫ β_{X,Y} ≫ β_{Y,X}`. -/
-theorem FreeRibbon.twist_tensor (X Y : FreeRibbon k a L ν S) :
+theorem FreeRibbon.twist_tensor [IsEmpty S.C] [FreeRibbon.Good a ν] (X Y : FreeRibbon k a L ν S) :
     (FreeRibbon.twist (X ⊗ Y).as).hom =
       ((FreeRibbon.twist X.as).hom ⊗ₘ (FreeRibbon.twist Y.as).hom) ≫ (β_ X Y).hom ≫ (β_ Y X).hom := by
   sorry

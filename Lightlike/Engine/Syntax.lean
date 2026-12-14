@@ -25,7 +25,8 @@ Terms of the braided string-diagram engine (statement card `docs/cards/string-di
   evaluation reverses the order: `eval (f ++ g) = eval g * eval f` (`Word.evalFrom_append`), the operator product.
 * *Generators in the model* (`Gen.op`, `q = a²`): `cup ℓ ↦ jwAt q 0 (ν ℓ) * nestCup q 0 (ν ℓ)`,
   `cap ℓ ↦ nestCap q 0 (ν ℓ)`, `jw ℓ ↦ jwAt q 0 (ν ℓ)`, `V x y e ↦ Vop q (ν x) (ν y) f` and `W x y e ↦ Wop q (ν x) (ν y) f`
-  with `f = (ν x + ν y - ν e) / 2`, `X ℓ m pos ↦ bundleX a e 0 (ν ℓ) (ν m)` and `X ℓ m neg ↦ bundleX a⁻¹ e 0 (ν ℓ) (ν m)`
+  with `f = (ν x + ν y - ν e) / 2` when `(ν x, ν y, ν e)` is admissible (`Adm`) and `0` otherwise,
+  `X ℓ m pos ↦ bundleX a e 0 (ν ℓ) (ν m)` and `X ℓ m neg ↦ bundleX a⁻¹ e 0 (ν ℓ) (ν m)`
   (`e = modelE q`), `tw ℓ s ↦ θ_{ν ℓ}^{±1} · 1` with `θ_n = (-1)^n a^{n(n+2)}`, and a coupon `c` by its operator
   `D c` between the projectors of its strands, `P_{tgt c} · D c · P_{src c}` (so the signature stays arbitrary).
 * *Projected evaluation.* A strand labelled `ℓ` is a band of `ν ℓ` model strands carrying the projector `p_{ν ℓ}`.
@@ -153,15 +154,22 @@ noncomputable def projOn (a : kˣ) (ν : L → ℕ) : List L → Module.End k (M
   | [] => 1
   | ℓ :: X => sh (ν ℓ) (projOn a ν X) * jwAt (a ^ 2) 0 (ν ℓ)
 
+/-- Admissibility of a triple of colours: even sum and the triangle inequalities. -/
+def Adm (x y e : ℕ) : Prop := (x + y + e) % 2 = 0 ∧ e ≤ x + y ∧ x ≤ y + e ∧ y ≤ x + e
+
+instance (x y e : ℕ) : Decidable (Adm x y e) := by unfold Adm; infer_instance
+
 /-- **The operator of a generator** in the Temperley–Lieb model, at the left edge (`q = a²`; see the module
-docstring). `D` interprets the coupons; a coupon acts as `D c` between the projectors of its strands. -/
+docstring). `D` interprets the coupons; a coupon acts as `D c` between the projectors of its strands. A vertex whose
+colours are not admissible evaluates to `0` (the Kauffman–Lins convention; without it `Vop` and `Wop` are not local
+to their strands, `Lightlike.Engine.not_isLocal_Vop_inadmissible`). -/
 noncomputable def Gen.op (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) :
     Gen L S → Module.End k (ModelSpace k)
   | .cup ℓ => jwAt (a ^ 2) 0 (ν ℓ) * nestCup (a ^ 2) 0 (ν ℓ)
   | .cap ℓ => nestCap (a ^ 2) 0 (ν ℓ)
   | .jw ℓ => jwAt (a ^ 2) 0 (ν ℓ)
-  | .V x y e => Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2)
-  | .W x y e => Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2)
+  | .V x y e => if Adm (ν x) (ν y) (ν e) then Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) else 0
+  | .W x y e => if Adm (ν x) (ν y) (ν e) then Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2) else 0
   | .X ℓ m .pos => bundleX (a : k) (fun i => modelE (a ^ 2) i) 0 (ν ℓ) (ν m)
   | .X ℓ m .neg => bundleX ((a⁻¹ : kˣ) : k) (fun i => modelE (a ^ 2) i) 0 (ν ℓ) (ν m)
   | .tw ℓ .pos => twistScal a (ν ℓ) • 1
