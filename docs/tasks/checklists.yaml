@@ -2459,12 +2459,12 @@ milestones:
       - id: m1
         kind: main
         text: "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate"
-        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg]
+        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn]
         hint: "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"
       - id: m2
         kind: main
         text: "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable"
-        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos]
+        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn]
         hint: "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"
       - id: t1
         kind: trust

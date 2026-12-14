@@ -76,6 +76,22 @@ theorem id_not_isLyapunovStable : ¬ IsLyapunovStable (fun x : Fin 1 → ℝ => 
   rw [toMatrix'_fderiv_matCLM, isComplexEigenvalue_one_by_one]
   simp
 
+/-- **Non-vacuity of the open-set form.** The field equal to `−x` on the open unit ball and to `0` outside it is not
+continuous on the unit sphere, so the whole-space theorem does not apply to it; the open-set form
+`isExponentiallyStable_of_re_neg_of_contDiffOn`, with `U` the unit ball, gives exponential stability of `0`. -/
+theorem cutoffNeg_isExponentiallyStable :
+    IsExponentiallyStable (fun x : Fin 1 → ℝ => if ‖x‖ < 1 then -x else 0) 0 := by
+  have e : Set.EqOn (fun x : Fin 1 → ℝ => if ‖x‖ < 1 then -x else 0) (matCLM !![-1]) (Metric.ball 0 1) := by
+    intro x hx
+    rw [mem_ball_zero_iff] at hx
+    simp [hx, matCLM_one_by_one]
+  have hev : (fun x : Fin 1 → ℝ => if ‖x‖ < 1 then -x else 0) =ᶠ[nhds 0] matCLM !![-1] :=
+    Filter.eventuallyEq_of_mem (Metric.ball_mem_nhds 0 one_pos) e
+  refine (isExponentiallyStable_of_re_neg_of_contDiffOn Metric.isOpen_ball (Metric.mem_ball_self one_pos)
+    ((contDiff_matCLM _).contDiffOn.congr e) (by simp) fun μ hμ => ?_).1
+  rw [hev.fderiv_eq, toMatrix'_fderiv_matCLM, isComplexEigenvalue_one_by_one] at hμ
+  rw [hμ]; norm_num
+
 /-! ### The centre -/
 
 /-- The matrix of the centre `ẋ = (−y, x)`. -/
