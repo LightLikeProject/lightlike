@@ -2249,7 +2249,7 @@ milestones:
       - id: t1
         kind: trust
         text: "For U(1) acting on ℝ² by rotations with µ(x) = |x|²/2 − c, c > 0, the degree-0 BRST cohomology is the constant functions (the invariant functions on the circle µ⁻¹(0))"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.brst_u1_degree_zero]
         hint: "The milestone's trust check"
       - id: t2
         kind: trust

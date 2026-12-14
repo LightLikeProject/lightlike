@@ -63,6 +63,9 @@ the module `Λ𝔤 ⊗ A` (adjoint action on `Λ𝔤`, `{μ x, ·}` on `A`) [20]
 The ghost term `-Σ_i Σ_{j<k} f_{jk}^i c^j c^k ι_i` of `δ_1` cannot be dropped: for `su(2)` (`ℝ³` with the cross
 product) and any Poisson algebra, `D'²(e_1)` without it has the coefficient `1` at `c^1 c^2 ⊗ e_2`, while on the model
 `A = ℝ`, `{·,·} = 0`, `μ = 0` the full `D` squares to zero [21] {6}.
+For `U(1)` acting on `ℝ²` by rotations with `μ = (x² + y²)/2 - c`, `c > 0`, on the smooth functions with the standard
+Poisson bracket, `ω ↦ ω_{∅∅}|_{μ⁻¹(0)}` maps the degree-`0` cocycles of `D` onto the constants on the circle with kernel the
+coboundaries, so `H⁰_BRST ≅ ℝ`, the invariant functions on `μ⁻¹(0)` [22] {6}.
 
 ## Lean References
 
@@ -105,6 +108,7 @@ product) and any Poisson algebra, `D'²(e_1)` without it has the coefficient `1`
 20. Lightlike/Gauge/BRST/BRSTSquare.lean - `Gauge.BRST.brstD_brstD`
 21. Lightlike/Gauge/BRST/BRSTGhostTerm.lean - `Gauge.BRST.brst_ghost_term_needed`,
     `Gauge.BRST.brst_ghost_term_needed_model`
+22. Lightlike/Gauge/BRST/BRSTU1.lean - `Gauge.BRST.brst_u1_degree_zero`
 
 ## References
 

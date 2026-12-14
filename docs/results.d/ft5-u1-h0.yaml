@@ -1,0 +1,11 @@
+- id: LL-XXXX-t
+  title: "The degree-0 BRST cohomology of U(1) acting on the plane by rotations, with moment map |x|²/2 − c, is the constants"
+  area: Gauge
+  file: Lightlike/Gauge/BRST/BRSTU1.lean
+  decls: [Lightlike.Gauge.BRST.brst_u1_degree_zero]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT5 t1 (the milestone's trust check); no source states this example; it is the case of Figueroa-O'Farrill and Kimura, Homological approach to symplectic reduction, preprint (Leuven/Austin, 1991), https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Theorem 3.18, p. 17, where the reduced space is a point; the source is not in sources.yaml, so the source field is pending. A is the algebra of smooth functions on ℝ² with {f, g} = ∂_x f ∂_y g − ∂_y f ∂_x g, the Lie algebra of U(1) is ℝ with the zero bracket and basis {1}, and the moment map sends t to t μ with μ(x, y) = (x² + y²)/2 − c, c > 0, so μ⁻¹(0) is the circle x² + y² = 2c. D is the BRST differential of Lightlike/Gauge/BRST/BRSTComplex.lean for these data; a cochain ω has degree k if its components ω_{T,S} with #T − #S ≠ k vanish. The theorem: every degree-0 cocycle has ω_{∅∅} constant on the circle; every constant is the ω_{∅∅} of a degree-0 cocycle; a degree-0 cocycle with ω_{∅∅} = 0 on the circle is D η with η of degree −1; and (D η)_{∅∅} vanishes on the circle. So ω ↦ ω_{∅∅}|circle gives H⁰ ≅ ℝ. The proof uses that {μ, f} = x ∂_y f − y ∂_x f is the derivative along the rotations and the Koszul resolution (Lightlike/Gauge/BRST/KoszulResolution.lean, koszul_resolution) to write a function vanishing on the circle as μ h."
+  since: unreleased
