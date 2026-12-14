@@ -89,7 +89,8 @@
   area: QM
   file: Lightlike/QM/Basic.lean
   decls: [Lightlike.QM.norm_evolve, Lightlike.QM.schrodinger]
-  status: proven
+  status: partial
+  gap: "The Lean assumes a finite-dimensional Hilbert space, so the Hamiltonian is bounded; the title is unqualified, and the cited chapter of Hall (2013) on the spectral theorem treats unbounded self-adjoint Hamiltonians (evolution through Stone's theorem), which are not covered."
   tier: established
   source:
     refs:
@@ -1714,7 +1715,8 @@
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
   decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen]
-  status: proven
+  status: partial
+  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has only the leading term L_0 = q(x_s), for smooth data, with a non-uniform O(λ^{−n/2−1}) remainder."
   tier: established
   main: true
   source:
@@ -1968,7 +1970,8 @@
   area: Canonical
   file: Lightlike/Canonical/MomentumBracket.lean
   decls: [Lightlike.Canonical.bracket_momentum_momentum]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states the momentum–momentum bracket on a spatial manifold σ without boundary; the Lean proves it on one global chart ℝ^d with compactly supported smooth test fields."
   tier: established
   source:
     refs:
@@ -1981,7 +1984,8 @@
   area: Canonical
   file: Lightlike/Canonical/HamiltonianBracket.lean
   decls: [Lightlike.Canonical.admBracket_momentum_hamiltonian]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states the momentum–Hamiltonian bracket on a spatial manifold σ without boundary; the Lean proves it on one global chart ℝ^d with compactly supported smooth test fields."
   tier: established
   source:
     refs:
@@ -2059,7 +2063,8 @@
   area: Canonical
   file: Lightlike/Canonical/HamiltonianHHBracket.lean
   decls: [Lightlike.Canonical.bracket_hamiltonian_hamiltonian_of_smooth]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states the Hamiltonian–Hamiltonian bracket on a spatial manifold σ without boundary; the Lean proves it on one global chart ℝ^d, d ≥ 2, with compactly supported smooth test fields."
   tier: established
   source:
     refs:
@@ -2264,7 +2269,7 @@
   title: Every complex inner product space has a Fock representation of the Weyl relations
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FockExists.lean
-  decls: [Lightlike.OperatorAlgebras.fockRepOf, Lightlike.OperatorAlgebras.fockRepOf_regular, Lightlike.OperatorAlgebras.fockRepOf_strongContinuous]
+  decls: [Lightlike.OperatorAlgebras.fockRepOf, Lightlike.OperatorAlgebras.fockRepOf_regular, Lightlike.OperatorAlgebras.fockRepOf_strongContinuous, Lightlike.OperatorAlgebras.fockRepOf_irreducible]
   status: proven
   tier: established
   source:
@@ -2272,7 +2277,7 @@
       - {ref: bratteli-robinson-1997, location: "Chapter: Continuous Quantum Systems. I|10.1007/978-3-662-03444-6_2"}
       - {ref: derezinski-2006, location: "Theorem 21, p. 25", check: "Fock"}
   review: kernel-checked
-  note: "For a complex inner product space h, fockRepOf h is a Fock representation: Weyl unitaries W(f) satisfying the Weyl relations, with a unit vector Omega that is cyclic for them and has <Omega, W(f) Omega> = exp(-|f|^2 / 4). The Hilbert space is the reproducing kernel Hilbert space of the Fock kernel (Mathlib's RKHS.OfKernel). The representation difference is approved by the maintainers (18 November 2026): a Fock representation is characterised by its cyclic vacuum and vacuum expectation, not built on the symmetric Fock space; any two such representations are unitarily equivalent (uniqueness of the Fock representation). Compared with Dereziński, Theorem 21, p. 25 (read): Theorem 21 states that the Fock representation y ↦ W(y) = e^{iφ(y)} on Γs(Z) is a regular irreducible representation of the CCR; fockRepOf gives the existence part; fockRepOf_regular states that it is regular in Dereziński's sense (p. 11: t ↦ W(ty) strongly continuous for each y), and fockRepOf_strongContinuous the stronger continuity of f ↦ W(f)ψ on all of h; the irreducibility is LL-0611 (fockRep_cyclic and commutant_scalar in FockIrreducible.lean, which hold for every Fock representation on a complete space, fockRepOf among them); Bratteli–Robinson, cited at chapter level, was not read."
+  note: "For a complex inner product space h, fockRepOf h is a Fock representation: Weyl unitaries W(f) satisfying the Weyl relations, with a unit vector Omega that is cyclic for them and has <Omega, W(f) Omega> = exp(-|f|^2 / 4). The Hilbert space is the reproducing kernel Hilbert space of the Fock kernel (Mathlib's RKHS.OfKernel). The representation difference is approved by the maintainers (18 November 2026): a Fock representation is characterised by its cyclic vacuum and vacuum expectation, not built on the symmetric Fock space; any two such representations are unitarily equivalent (uniqueness of the Fock representation). Compared with Dereziński, Theorem 21, p. 25 (read): Theorem 21 states that the Fock representation y ↦ W(y) = e^{iφ(y)} on Γs(Z) is a regular irreducible representation of the CCR; fockRepOf gives the existence part; fockRepOf_regular states that it is regular in Dereziński's sense (p. 11: t ↦ W(ty) strongly continuous for each y), and fockRepOf_strongContinuous the stronger continuity of f ↦ W(f)ψ on all of h; fockRepOf_irreducible (FockExists.lean) states that fockRepOf is irreducible, a bounded operator commuting with every W(f) being a scalar, by commutant_scalar of LL-0611 (FockExists.lean), which holds for every Fock representation on a complete space; Bratteli–Robinson, cited at chapter level, was not read."
   since: 0.3.0
 - id: LL-0169
   title: Any two Fock representations of the Weyl relations are unitarily equivalent
@@ -2548,7 +2553,8 @@
   area: GR
   file: Lightlike/GR/KruskalMaximal.lean
   decls: [Lightlike.kruskal_isInextendible]
-  status: proven
+  status: partial
+  gap: "Sbierski (2016) proves that the maximal analytic Schwarzschild spacetime is C⁰-inextendible (its abstract also states inextendibility with a twice continuously differentiable metric); the Lean excludes only extensions with smooth (C^∞) metrics."
   tier: established
   source:
     refs:
@@ -2575,7 +2581,8 @@
   area: Cosmology
   file: Lightlike/Cosmology/Raychaudhuri.lean
   decls: [Lightlike.Cosmology.flrw_comoving_covDeriv, Lightlike.Cosmology.flrw_comoving_geodesic, Lightlike.Cosmology.flrw_comoving_expansion, Lightlike.Cosmology.flrw_raychaudhuri, Lightlike.Cosmology.minkowski_comoving_expansion, Lightlike.Cosmology.deSitter_no_focusing]
-  status: proven
+  status: partial
+  gap: "Kar and Sengupta (2007), eq. (12), state Raychaudhuri's equation for a general timelike geodesic congruence; the Lean proves it only for the comoving congruence of FLRW in coordinates (zero shear and rotation, expansion 3a′/a)."
   tier: established
   source:
     refs:
@@ -2776,7 +2783,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/GibbsKMS.lean
   decls: [Lightlike.OperatorAlgebras.GibbsKMS.hamiltonian, Lightlike.OperatorAlgebras.GibbsKMS.gibbs, Lightlike.OperatorAlgebras.GibbsKMS.gibbs_one, Lightlike.OperatorAlgebras.GibbsKMS.gibbs_star_mul_self_nonneg, Lightlike.OperatorAlgebras.GibbsKMS.gibbs_dyn, Lightlike.OperatorAlgebras.GibbsKMS.kmsFun, Lightlike.OperatorAlgebras.GibbsKMS.continuousOn_kmsFun, Lightlike.OperatorAlgebras.GibbsKMS.differentiableOn_kmsFun, Lightlike.OperatorAlgebras.GibbsKMS.norm_kmsFun_le, Lightlike.OperatorAlgebras.GibbsKMS.kmsFun_ofReal, Lightlike.OperatorAlgebras.GibbsKMS.kmsFun_add_I_mul]
-  status: proven
+  status: partial
+  gap: "Panangaden (2021), Propositions 5.4 and 5.9, take an abstract self-adjoint Hamiltonian H with e^{−βH} trace class; the Lean takes H as an explicit eigenbasis with eigenvalues ev and summable e^{−β ev}, and the reduction from the abstract H (by the spectral theorem) is not proved."
   tier: established
   source:
     refs:
@@ -3041,7 +3049,8 @@
   area: Cosmology
   file: Lightlike/Cosmology/BigBangSingularity.lean
   decls: [Lightlike.Cosmology.friedmann_834, Lightlike.Cosmology.bigBang_singularity, Lightlike.Cosmology.onePlusSqrt_friedmann, Lightlike.Cosmology.onePlusSqrt_not_dominant]
-  status: proven
+  status: partial
+  gap: "Carroll (1997), p. 224 with eqs. (8.35)-(8.36), claims the big bang singularity at a = 0 from ρ > 0 and p ≥ 0 alone; the Lean adds p ≤ ρ and shows that the claim as printed is false without it (an FLRW solution with ρ > 0, p > 0 whose singularity is not at a = 0), so the source's statement cannot be proved as printed."
   tier: established
   source:
     refs:
@@ -3355,7 +3364,8 @@
   area: GR
   file: Lightlike/GR/PenroseTransform.lean
   decls: [Lightlike.Spinor.hasFDerivAt_circleIntegral_twistorPt, Lightlike.Spinor.penroseNeg_isZrmNeg, Lightlike.Spinor.penroseScalar_isZrmScalar, Lightlike.Spinor.penrosePos_isZrmPos, Lightlike.Spinor.penroseNeg_rescale, Lightlike.Spinor.penroseScalar_rescale, Lightlike.Spinor.penrosePos_rescale, Lightlike.Spinor.penroseScalar_elementary]
-  status: proven
+  status: partial
+  gap: "Adamo (2018), eq. (3.39), states the Penrose transform as an isomorphism between helicity-h zero-rest-mass fields on complexified Minkowski space and H^{0,1}(PT, O(2h − 2)); the Lean gives only the forward contour-integral map (the integral formula solves the zero-rest-mass equations, with rescaling and an elementary example), with no injectivity, surjectivity or cohomological statement."
   tier: established
   source:
     refs:
@@ -3953,7 +3963,8 @@
   area: GR
   file: Lightlike/Dirac/StereoFriedrich.lean
   decls: [Lightlike.Dirac.eigen_sq_ge_friedrich_stereo]
-  status: proven
+  status: partial
+  gap: "Friedrich (as cited by Friedrich and Kirchberg (2001), Section 0) bounds every Dirac eigenvalue of a compact spin manifold with positive scalar curvature, n²/4 on the unit sphere; the Lean covers only C², compactly supported eigenspinors in the stereographic chart of the round sphere (so vanishing near the north pole), not all eigenspinors of a compact spin manifold."
   tier: established
   source:
     refs:
@@ -3966,7 +3977,8 @@
   area: GR
   file: Lightlike/Dirac/EigenGeneralK.lean
   decls: [Lightlike.Dirac.diracF_stereo_eigen_general]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, gives the full Dirac spectrum ±(n/2 + k) of Sⁿ with multiplicities 2^[n/2]·C(n+k−1, k); the Lean shows only that the displayed chart spinors on S² satisfy D f = ε(k+1) f (the zero spinor allowed), with no multiplicity, no completeness and no global regularity."
   tier: established
   source:
     refs:
@@ -3979,7 +3991,8 @@
   area: GR
   file: Lightlike/Dirac/ConnesDistance2.lean
   decls: [Lightlike.Dirac.connesDist_eq_norm]
-  status: proven
+  status: partial
+  gap: "Martinetti (2016), eqs. (2.7)-(2.10), defines the spectral distance as a supremum over the ball ‖[D, a]‖ ≤ 1 in the operator norm on L² spinors; the Lean distance is a supremum over C¹ functions with ‖cliff(grad f)‖ ≤ 1 pointwise, and the equality of the two (stated in the source, citing Rieffel) is not proved."
   tier: established
   source:
     refs:
@@ -3992,7 +4005,8 @@
   area: GR
   file: Lightlike/Dirac/ConnesDistance5.lean
   decls: [Lightlike.Dirac.circConnesDist_eq_iInf]
-  status: proven
+  status: partial
+  gap: "Martinetti (2016), eqs. (2.7) and (2.10), defines the spectral distance on the circle with the commutator norm ‖[D, f]‖ on a Hilbert space; the Lean distance is a supremum over periodic C¹ functions with |f′| ≤ 1, and neither the Hilbert space nor D is formalised for the circle."
   tier: established
   source:
     refs:
@@ -4256,7 +4270,8 @@
   area: FieldTheory
   file: Lightlike/GFT/Borel/Quartic.lean
   decls: [Lightlike.FieldTheory.quarticZ_sokalHyp, Lightlike.FieldTheory.quarticZ_borel_summable]
-  status: proven
+  status: partial
+  gap: "Rivasseau and Wang (2010), Theorem IV.1, state Borel summability of order k − 1 for the partition function with potential λφ^{2k}, for every k; the Lean proves only k = 2 (the quartic model, order 1)."
   tier: established
   source:
     refs:
@@ -4282,7 +4297,8 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/ZeroDim/QuarticComplex.lean
   decls: [Lightlike.FieldTheory.differentiableOn_quarticZ, Lightlike.FieldTheory.norm_quarticZ_sub_le, Lightlike.FieldTheory.quarticZ_nevanlinna]
-  status: proven
+  status: partial
+  gap: "Rivasseau and Wang (2010), Theorem IV.1, state Borel summability for every potential λφ^{2k}; the Lean proves only, for k = 2, the analyticity and Taylor-remainder hypotheses of that theorem, not the summability conclusion for every k."
   tier: established
   source:
     refs:
@@ -4624,7 +4640,7 @@
   file: Lightlike/TuraevViro/FusionRing.lean
   decls: [Lightlike.TV.fusionN, Lightlike.TV.fusionN_comm₁₂, Lightlike.TV.fusionN_comm₂₃, Lightlike.TV.fusionN_zero_left, Lightlike.TV.fusion_dim, Lightlike.TV.fusion_assoc_small]
   status: partial
-  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (fusion_assoc), pending its comparison with the source"
+  gap: "the general form is LL-0769 (fusion_assoc)"
   tier: established
   source:
     refs:
@@ -4639,7 +4655,7 @@
   file: Lightlike/TuraevViro/SMatrix.lean
   decls: [Lightlike.TV.sMat, Lightlike.TV.sMat_comm, Lightlike.TV.sMat_zero_left, Lightlike.TV.sMat_zero_zero_pos, Lightlike.TV.verlinde_zero]
   status: partial
-  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (verlinde), pending its comparison with the source"
+  gap: "the general form is LL-0769 (verlinde)"
   tier: established
   source:
     refs:
@@ -5118,7 +5134,8 @@
   area: GR
   file: Lightlike/Dirac/EigenAngular.lean
   decls: [Lightlike.Dirac.sphere_dirac_lower_bound, Lightlike.Dirac.modeMap_injective, Lightlike.Dirac.modeMap_eigen, Lightlike.Dirac.sphere_eigen_mode, Lightlike.Dirac.angG_flat_eigen, Lightlike.Dirac.dirac_angular]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, gives the eigenvalues of S² exactly as ±(k+1) with multiplicity exactly 2(k+1) and no other eigenvalues; the Lean gives only an injective linear map from k+1 copies of the spinor module into the ε(k+1)-eigenspinors in the chart, a lower bound on the multiplicity."
   tier: established
   source:
     refs:
@@ -5144,7 +5161,8 @@
   area: GR
   file: Lightlike/Dirac/EigenAngular.lean
   decls: [Lightlike.Dirac.angular_class_complete, Lightlike.Dirac.angG_flat_converse, Lightlike.Dirac.mode_complete, Lightlike.Dirac.odeOp_unique]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, describes all eigenspinors of S²; the Lean completeness holds only within the angular polynomial class, with G(−1) ≠ 0 and the decay condition n + 1 ≤ s assumed, so neither the exclusion of other eigenvalues nor the multiplicity 2(k+1) follows."
   tier: established
   source:
     refs:
@@ -5157,7 +5175,8 @@
   area: GR
   file: Lightlike/Dirac/EigenPole.lean
   decls: [Lightlike.Dirac.angular_class_complete_bounded, Lightlike.Dirac.decay_of_bounded, Lightlike.Dirac.degree_le_of_bounded, Lightlike.Dirac.level_of_degree]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, describes all eigenspinors of S²; the Lean removes the decay hypothesis by boundedness at the pole but only within the angular polynomial class, so completeness among all spinors of S² and the exact multiplicity remain open."
   tier: established
   source:
     refs:
@@ -5290,7 +5309,8 @@
   area: GR
   file: Lightlike/GR/BCFWFalloffSpinor.lean
   decls: [Lightlike.SpinorHelicity.tendsto_bgAmplitude_shift, Lightlike.SpinorHelicity.falloffData_spinor]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eq. (3.11), give the large-z falloff for every helicity configuration under the [−,+⟩, [−,−⟩ and [+,+⟩ shifts; the Lean covers only the [0,1⟩ shift in the MHV configuration (negative gluons at 0 and j ≥ 2), with one common reference spinor per helicity."
   tier: established
   source:
     refs:
@@ -5303,7 +5323,8 @@
   area: GR
   file: Lightlike/GR/MHVVanishing.lean
   decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom]
-  status: proven
+  status: partial
+  gap: "Dixon (1996), eq. (38), and Elvang and Huang (2013), eq. (2.108), state the vanishing for the gauge-invariant amplitude, for any reference spinors; the Lean proves it only in the common-reference gauges (one common angle spinor for the all-plus amplitude, one common reference for the positive gluons of the single-minus amplitude)."
   tier: established
   source:
     refs:
@@ -5332,7 +5353,8 @@
   area: GR
   file: Lightlike/GR/MHVRecursion.lean
   decls: [Lightlike.SpinorHelicity.true_recursion, Lightlike.SpinorHelicity.tendsto_goodGauge, Lightlike.SpinorHelicity.FalloffData.eventually_prop_ne, Lightlike.SpinorHelicity.shiftedPol_good_const]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eq. (3.7) with the falloff (3.11), give the on-shell recursion for every helicity configuration under any valid shift; the Lean proves it only for the MHV configuration with negative gluons at 0 and j ≥ 2, under the [0,1⟩ shift, in the good gauge and on the genericity class TrueKin."
   tier: established
   source:
     refs:
@@ -6247,7 +6269,8 @@
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
   decls: [Lightlike.Oscillatory.stationary_phase_pi]
-  status: proven
+  status: partial
+  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has only the leading term, for smooth data, with a non-uniform O(τ^{−n/2−1}) remainder."
   tier: established
   source:
     refs:
@@ -6823,7 +6846,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FiniteModular.lean
   decls: [Lightlike.OperatorAlgebras.modOpSqrt_modOpSqrt, Lightlike.OperatorAlgebras.modConj_modOp_sqrt, Lightlike.OperatorAlgebras.modOpPow_mul_modOpPow_neg]
-  status: proven
+  status: partial
+  gap: "Jakšić, Ogata, Pautrat and Pillet (2012), §2.12.1 and after eq. (2.34), characterise Δ^{1/2} and J by the polar decomposition S = J Δ^{1/2} on the Hilbert–Schmidt space; the Lean defines Δ^{1/2}, Δ^{it} and J by their closed forms ρ^{1/2} ξ ρ^{−1/2}, ρ^{it} ξ ρ^{−it} and ξ^†, proves the three printed identities, and does not state the positivity of Δ^{1/2}, the antiunitarity of J or the uniqueness of the polar decomposition."
   tier: established
   source:
     refs:
@@ -7034,7 +7058,8 @@
   area: GR
   file: Lightlike/Dirac/ModeSphere.lean
   decls: [Lightlike.Dirac.chart_eigenspinor_quantized, Lightlike.Dirac.fourier_modes_isModeSol]
-  status: proven
+  status: partial
+  gap: "Boldt (2015), Theorem 3.1, gives the spectrum of all eigenspinors of S² with multiplicity 2(k+1); the Lean assumes the decay |g_i(x)| ≤ C/|x| for |x| ≥ 1 and λ ≠ 0, and concludes only λ = ±k for the integer k, without the multiplicities."
   tier: established
   source:
     refs:
@@ -8027,7 +8052,7 @@
 - id: LL-0611
   title: "Every nonzero vector of a Fock representation is cyclic for the Weyl unitaries (the Fock representation is irreducible)"
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/FockIrreducible.lean
+  file: Lightlike/OperatorAlgebras/FockExists.lean
   decls: [Lightlike.OperatorAlgebras.fockRep_cyclic, Lightlike.OperatorAlgebras.commutant_scalar]
   status: proven
   tier: established
@@ -8176,7 +8201,8 @@
   area: GR
   file: Lightlike/GR/KerrHorizon.lean
   decls: [Lightlike.kerrMetric_zero_mass]
-  status: proven
+  status: partial
+  gap: "Carroll (1997) states that the Kerr metric at M = 0 is flat space, by the change to Cartesian coordinates (7.118); the Lean gives only the diagonal M = 0 form of the metric, for 0 < r, and states neither flatness (a vanishing Riemann tensor) nor the change of coordinates. (The Lean's ρ² coefficients of dr² and dθ² are the correct M = 0 reduction of (7.114); the printed (7.117) squares ρ².)"
   tier: established
   source:
     refs:
@@ -8368,7 +8394,7 @@
   file: Lightlike/TuraevViro/CraneYetterDims.lean
   decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq]
   status: partial
-  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (sum_hopf_mul_hopf), pending its comparison with the source"
+  gap: "the general form is LL-0769 (sum_hopf_mul_hopf)"
   tier: established
   source:
     refs:
@@ -9258,7 +9284,8 @@
   area: GR
   file: Lightlike/GR/MHVFiveAmplitude.lean
   decls: [Lightlike.SpinorHelicity.trueAmp_five, Lightlike.SpinorHelicity.trueAmp_five_point]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eq. (2.80), give the Parke–Taylor amplitude for all kinematics where it is defined; at five points the Lean proves it only on the closed class Gen5 (distinct BCFW poles, pole-spinor and propagator conditions)."
   tier: established
   source:
     refs:
