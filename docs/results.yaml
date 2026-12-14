@@ -1020,7 +1020,7 @@
   file: Lightlike/TuraevViro/Reflect/QDougallAll.lean
   decls: [Lightlike.TV.Refl.qOrthogonality_proved]
   status: partial
-  gap: "only the diagonal n = n′ of the orthogonality relations of Coquereaux (2007) §2.6.1, pp. 15–16; the off-diagonal relations (n ≠ n′, sum 0) are not stated"
+  gap: "only the diagonal n = n′ of the orthogonality relations of Coquereaux (2007) §2.6.1, pp. 15–16; the off-diagonal relations (n ≠ n′, sum 0) are not stated in this entry; the full relations are LL-0659 (qSixJ_orth_offdiag, qSixJ_orth_all)"
   tier: established
   source:
     refs:
