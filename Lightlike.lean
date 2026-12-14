@@ -352,6 +352,15 @@ import Lightlike.Dirac.SpinPrincipalEquiv
 import Lightlike.Dirac.SpinLiftSmooth
 import Lightlike.Dirac.SpinorBundle
 import Lightlike.Dirac.SpinorLichnerowicz
+import Lightlike.Engine.Bridge15j
+import Lightlike.Engine.Bridges
+import Lightlike.Engine.Eval
+import Lightlike.Engine.FreeRibbon
+import Lightlike.Engine.MapIso
+import Lightlike.Engine.Replay
+import Lightlike.Engine.Rules
+import Lightlike.Engine.Syntax
+import Lightlike.Engine.Trust
 import Lightlike.Errata.AdamoSpinors
 import Lightlike.Errata.DerezinskiZeroSpace
 import Lightlike.FourD.Boundary

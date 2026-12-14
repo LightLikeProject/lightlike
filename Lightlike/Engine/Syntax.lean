@@ -61,6 +61,10 @@ structure Sig (L : Type) where
   src : C → List L
   /-- The strands leaving a coupon. -/
   tgt : C → List L
+  /-- Coupon names have decidable equality (for the kernel check of certificates). -/
+  [decC : DecidableEq C]
+
+attribute [instance] Sig.decC
 
 variable {L : Type} {S : Sig L}
 
@@ -74,6 +78,7 @@ inductive Gen (L : Type) (S : Sig L)
   | X (ℓ m : L) (s : Sense)
   | tw (ℓ : L) (s : Sense)
   | coupon (c : S.C)
+  deriving DecidableEq
 
 /-- The source strands of a generator. -/
 def Gen.src : Gen L S → List L
@@ -103,6 +108,7 @@ structure Slice (L : Type) (S : Sig L) where
   k : ℕ
   /-- The generator. -/
   g : Gen L S
+  deriving DecidableEq
 
 /-- **A word**: a list of slices, the first applied first. -/
 abbrev Word (L : Type) (S : Sig L) := List (Slice L S)

@@ -13,7 +13,10 @@ is applied inside a larger word by placing it with strands to its left (`Word.sh
 Rules whose content is already implied by `jwAbs` (`jw ℓ ~ identity`, under the projected evaluation) are still
 listed, as in the card: `natJw` and `rotJw`.
 
-The two linear rules of Phase 2 (the F-move and the braiding of trees) are `Rule.fmove` and `Rule.braidTree`.
+The card's `mirror` acts on a whole closed word, not locally: `Word.mirror` and the relation `MirrorRel` in
+`FreeRibbon.lean`. The braiding of trees (`braid_UL`/`braid_UR` on main) follows from `natVl` and `legBraidV`, as
+its proof on main does. The F-move on main is a closed-value identity over `ℂ` at a root of unity
+(`closedVal_slot_fmove`), not an operator identity over `k`; it is not a rule here (see the card).
 -/
 
 open Lightlike.TemperleyLieb
@@ -167,6 +170,27 @@ def Rule.Cond (a : kˣ) (ν : L → ℕ) : Rule L S → Prop
   | .natVl ℓ x y e _ | .natVr ℓ x y e _ | .natWl ℓ x y e _ | .natWr ℓ x y e _ =>
       Adm (ν x) (ν y) (ν e) ∧ Level a (ν ℓ + ν x + ν y + 2)
   | .natJw ℓ m _ | .natCup ℓ m _ | .natCap ℓ m _ => Level a (ν ℓ + 2 * ν m + 2)
+
+/-- The mirror image of a generator in a vertical line: the legs exchanged and the crossing senses and twists
+switched; `none` for a coupon (a signature carries no mirror). -/
+def Gen.mirror : Gen L S → Option (Gen L S)
+  | .cup ℓ => some (.cup ℓ)
+  | .cap ℓ => some (.cap ℓ)
+  | .jw ℓ => some (.jw ℓ)
+  | .V x y e => some (.V y x e)
+  | .W x y e => some (.W y x e)
+  | .X ℓ m s => some (.X m ℓ s.neg')
+  | .tw ℓ s => some (.tw ℓ s.neg')
+  | .coupon _ => none
+
+/-- **The mirror image of a word** acting on the strands `X`: each slice reflected (`k ↦ |X| - k - |src g|`), with
+the strands reflected; `none` if a coupon occurs. -/
+def Word.mirrorFrom : List L → Word L S → Option (Word L S)
+  | _, [] => some []
+  | X, s :: w => do
+    let g ← s.g.mirror
+    let rest ← Word.mirrorFrom (s.apply X) w
+    pure (⟨X.length - s.k - s.g.src.length, g⟩ :: rest)
 
 end Words
 
