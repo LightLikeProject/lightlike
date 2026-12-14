@@ -3,12 +3,11 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean
   decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop_general, Lightlike.FieldTheory.DimReg.lintegral_oneLoop_general, Lightlike.FieldTheory.DimReg.integral_gaussian_moment]
-  status: partial
-  gap: "integer dimensions only: the continuation in D of eq. (2.63) is proven only for b = 0, U = 1 (LL-0720)"
+  status: proven
   tier: established
   source:
     refs:
       - {ref: weinzierl-2006, location: "eq. (2.63)", check: "Feynman"}
   review: kernel-checked
-  note: "Weinzierl (2.63) in its Euclidean form after the Wick rotation (2.40): ∫ dᴰK/π^{D/2} (K²)^a/(U K² + F)^ν = Γ(D/2 + a)/Γ(D/2) Γ(ν - a - D/2)/Γ(ν) U^{-D/2-a} F^{D/2+a-ν}, with Weinzierl's a as the real power b, in integer dimension; the case b = 0, U = 1 is LL-0719. Integrability is proved, where the source states the formula formally. The proof uses the radial moments of the Gaussian, ∫ (k²)^b e^{-t k²} dᵈk = π^{d/2} Γ(d/2 + b)/Γ(d/2) t^{-d/2-b} (integral_gaussian_moment), by integration in polar coordinates with the constant fixed by the Gaussian integral, then Schwinger's representation, Tonelli and the Gamma integral. The continuation in the dimension (LL-0720 for b = 0, U = 1) is not covered for b ≠ 0."
+  note: "Weinzierl (2.63) in its Euclidean form after the Wick rotation (2.40): ∫ dᴰK/π^{D/2} (K²)^a/(U K² + F)^ν = Γ(D/2 + a)/Γ(D/2) Γ(ν - a - D/2)/Γ(ν) U^{-D/2-a} F^{D/2+a-ν}, with Weinzierl's a as the real power b, in integer dimension; the case b = 0, U = 1 is LL-0719. Integrability is proved, where the source states the formula formally. The proof uses the radial moments of the Gaussian, ∫ (k²)^b e^{-t k²} dᵈk = π^{d/2} Γ(d/2 + b)/Γ(d/2) t^{-d/2-b} (integral_gaussian_moment), by integration in polar coordinates with the constant fixed by the Gaussian integral, then Schwinger's representation, Tonelli and the Gamma integral. The continuation in the dimension (LL-0720 for b = 0, U = 1) is not covered for b ≠ 0. The continuation in D of the right side, for every b and U, is ContinuationGeneral.lean (meromorphic_dimRegMasterGen, integral_oneLoop_general_eq_dimRegMasterGen)."
   since: unreleased

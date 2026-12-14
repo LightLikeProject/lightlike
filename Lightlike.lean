@@ -3117,6 +3117,7 @@ import Lightlike.FieldTheory.RootedTrees.Tests
 import Lightlike.FieldTheory.DimReg.OneLoop
 import Lightlike.FieldTheory.DimReg.OneLoopGeneral
 import Lightlike.FieldTheory.DimReg.Continuation
+import Lightlike.FieldTheory.DimReg.ContinuationGeneral
 import Lightlike.FieldTheory.DimReg.Tadpole
 import Lightlike.GFT.Borel.Deriv
 import Lightlike.GFT.Borel.NormBound

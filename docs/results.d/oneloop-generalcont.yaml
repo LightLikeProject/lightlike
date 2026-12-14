@@ -1,0 +1,13 @@
+- id: LL-XXXX-b
+  title: "The one-loop master formula with a numerator power continued in the dimension: G(D) = π^{D/2} Γ(D/2 + b) Γ(ν - b - D/2)/(Γ(D/2) Γ(ν)) · U^{-D/2-b} F^{D/2+b-ν} is meromorphic on ℂ, equals the integral ∫ dᵈk (k²)^b (U k² + F)^{-ν} at its integer dimensions d ≥ 1 with -d/2 < b < ν - d/2, and is analytic wherever neither D/2 + b nor ν - b - D/2 is a pole of Γ"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/ContinuationGeneral.lean
+  decls: [Lightlike.FieldTheory.DimReg.dimRegMasterGen, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMasterGen, Lightlike.FieldTheory.DimReg.integral_oneLoop_general_eq_dimRegMasterGen, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMasterGen, Lightlike.FieldTheory.DimReg.dimRegMasterGen_zero_one]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "Feynman"}
+  review: kernel-checked
+  note: "Weinzierl (2.63) is stated in D dimensions, the result of the integer-dimensional integral continued through the Gamma function (§2.4.5); here the right side as a function of D ∈ ℂ, with U, F > 0 and real b, ν (Weinzierl's a is b). meromorphic_dimRegMasterGen: G is meromorphic on ℂ (1/Γ(D/2) is entire). integral_oneLoop_general_eq_dimRegMasterGen: at d ∈ ℕ, d ≥ 1, -d/2 < b < ν - d/2, G(d) is the integral of integral_oneLoop_general (OneLoopGeneral.lean). analyticAt_dimRegMasterGen: G is analytic at every D with D/2 + b and ν - b - D/2 not in {0, -1, -2, …}. dimRegMasterGen_zero_one: for b = 0, U = 1, G = dimRegMaster with a = F (LL-0720) off the poles of Γ(D/2). Limits: the exact pole set is not determined: the zeros of 1/Γ(D/2) can cancel poles of Γ(D/2 + b) when b is an integer, so the poles lie in the two families D = -2b - 2j and D = 2(ν - b) + 2j, j ∈ ℕ, without a statement of which ones occur or their orders (for b = 0, U = 1 this is LL-0720)."
+  since: unreleased
