@@ -2177,7 +2177,7 @@ milestones:
       - id: t1
         kind: trust
         text: "At order g², 35/384 = 1/128 + 1/16 + 1/48 from the three vacuum graphs"
-        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two]
+        decls: [Lightlike.FieldTheory.formalIntegral_quartic_two, Lightlike.FieldTheory.vacuum_graphs_two, Lightlike.FieldTheory.sum_inv_aut_two, Lightlike.FieldTheory.card_stabilizer_figEights, Lightlike.FieldTheory.card_stabilizer_dumbbell, Lightlike.FieldTheory.card_stabilizer_melon]
       - id: t2
         kind: trust
         text: "A wrong symmetry factor is shown to fail"
@@ -2459,12 +2459,12 @@ milestones:
       - id: m1
         kind: main
         text: "If every eigenvalue of Df(x₀) has negative real part, the equilibrium x₀ is asymptotically stable, with an exponential rate"
-        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg]
+        decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn]
         hint: "Teschl, Ordinary Differential Equations and Dynamical Systems, Theorem 6.10 (read in the author's edition); Perko, chapter 'Linear Systems in ℝⁿ' (registered, not read)"
       - id: m2
         kind: main
         text: "If some eigenvalue of Df(x₀) has positive real part, the equilibrium x₀ is unstable"
-        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos]
+        decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn]
         hint: "Berglund, arXiv:math/0111177, Corollary 2.2.11 (read; no hyperbolicity needed, by Chetaev's theorem). Teschl's version (after Theorem 9.5) assumes x₀ hyperbolic and is narrower"
       - id: t1
         kind: trust
@@ -2899,7 +2899,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Gaussian fixed point gives ν = 1/2"
-        decls: [Lightlike.FieldTheory.RG.nu_gaussian]
+        decls: [Lightlike.FieldTheory.RG.nu_gaussian, Lightlike.FieldTheory.RG.nuExponent_gaussian]
       - id: r1
         kind: review
         text: "The flow, the fixed points and ν match the cited source"
@@ -2929,7 +2929,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The order-g one-particle-irreducible vertex of the quartic model is computed"
-        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices]
+        decls: [Lightlike.FieldTheory.legendre_quartic, Lightlike.FieldTheory.legendre_quartic_vertices, Lightlike.FieldTheory.quarticW_fst_eval, Lightlike.FieldTheory.quarticW_snd_eval, Lightlike.FieldTheory.quarticZ_first_order]
       - id: t3
         kind: trust
         text: "A non-convex function is shown to differ from its biconjugate"

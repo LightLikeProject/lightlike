@@ -1080,6 +1080,7 @@ import Lightlike.ODE.Gronwall
 import Lightlike.ODE.GlobalLipschitz
 import Lightlike.ODE.HigherVariational
 import Lightlike.ODE.Instability
+import Lightlike.ODE.OpenDomain
 import Lightlike.ODE.InvolutiveFrame
 import Lightlike.ODE.Linearization
 import Lightlike.ODE.LinearizedStability
@@ -3083,6 +3084,7 @@ import Lightlike.FieldTheory.Gaussian.Wick
 import Lightlike.FieldTheory.Gaussian.WickSemidef
 import Lightlike.FieldTheory.Legendre.FenchelMoreau
 import Lightlike.FieldTheory.Legendre.FormalLegendre
+import Lightlike.FieldTheory.Legendre.QuarticGaussian
 import Lightlike.FieldTheory.ZeroDim.Components
 import Lightlike.FieldTheory.ZeroDim.Connected
 import Lightlike.FieldTheory.ZeroDim.ConnectedGraphs

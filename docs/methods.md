@@ -1554,6 +1554,14 @@ declaration with `grep`. Do not copy a docstring into `Does`; say what a reader 
 - **Key declarations:** `ODE.flowComp`
 - **Used in:** no other file imports it and names it
 
+### Stability depends only on the field near the equilibrium
+
+- **Area:** ODE
+- **Does:** Transfers exponential and Lyapunov stability between two fields that agree on a ball around the equilibrium, and replaces a field of class C¹ on an open set by a field of class C¹ everywhere that agrees with it near a point (a bump-function cutoff), so whole-space stability theorems apply to fields on open sets.
+- **Files:** `ODE/OpenDomain.lean`
+- **Key declarations:** `ODE.IsExponentiallyStable.of_eqOn_ball`, `ODE.IsLyapunovStable.of_eqOn_ball`, `ODE.exists_contDiff_eventuallyEq`, `ODE.stays_in_ball`
+- **Used in:** no other file imports it and names it
+
 ### Comparison with the linear flow near an equilibrium, and bootstrap
 
 - **Area:** ODE

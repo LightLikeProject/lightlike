@@ -4227,7 +4227,7 @@
     refs:
       - {ref: rivasseau-wang-2010, location: "Theorem IV.1"}
   review: kernel-checked
-  note: "The two trust checks of the GF7 milestone, in the available form: the Borel sum against the series (quartic_borelSum_vs_series), and super-factorial growth preventing summability in the Nevanlinna–Sokal sense (not_sokalHyp_of_superfactorial). The latter is a generic stand-in: the growth (q!)² of the unmodified Boulatov model is not derived because that model is not in the library. It shows that the hypothesis fails, not that the function is not Borel summable by another definition."
+  note: "The two trust checks of the GF7 milestone, in the available form: the Borel sum against the series (quartic_borelSum_vs_series: the function B is the Borel transform of the quartic series, whose Taylor coefficients at 0 are quarticCoeff n / n!, continued to a strip, and its Laplace transform is the quartic integral quarticZ λ, so the bound is about the Borel sum of the model and not about an arbitrary function), and super-factorial growth preventing summability in the Nevanlinna–Sokal sense (not_sokalHyp_of_superfactorial). The latter is a generic stand-in: the growth (q!)² of the unmodified Boulatov model is not derived because that model is not in the library. It shows that the hypothesis fails, not that the function is not Borel summable by another definition."
   since: unreleased
 - id: LL-0317
   title: "The partition function of the zero-dimensional quartic model is analytic for Re λ > 0 and its Taylor remainders obey |R_N Z(λ)| ≤ 16 √(2π) 32^N N! |λ|^{N+1} uniformly in every disk Re λ⁻¹ > 1/R"
@@ -9192,27 +9192,27 @@
   title: Linearized stability, if every eigenvalue of Df(x₀) has negative real part then x₀ is exponentially, hence asymptotically, stable
   area: ODE
   file: Lightlike/ODE/Linearization.lean
-  decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.norm_sub_exp_le]
+  decls: [Lightlike.ODE.isExponentiallyStable_of_re_neg, Lightlike.ODE.norm_sub_exp_le, Lightlike.ODE.isExponentiallyStable_of_re_neg_of_contDiffOn]
   status: proven
   tier: established
   source:
     refs:
       - {ref: teschl-2012, location: "Theorem 6.10"}
   review: kernel-checked
-  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
+  note: "The same holds for f of class C¹ only on an open set U containing x₀, as in Teschl's Theorem 6.10 (isExponentiallyStable_of_re_neg_of_contDiffOn): stability depends only on the field near x₀, and a bump cutoff makes f of class C¹ everywhere without changing it near x₀. For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if every complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has negative real part, then x₀ is exponentially stable (IsExponentiallyStable: there are δ, C, α > 0 such that from every point within δ a solution exists on [0, ∞), and every solution on any [0, T] starting within δ satisfies ‖x(t) − x₀‖ ≤ C e^{−αt} ‖x(0) − x₀‖) and asymptotically stable (isExponentiallyStable_of_re_neg). No symmetry or diagonalisability of Df(x₀) is assumed. The comparison with the linear flow (norm_sub_exp_le) holds on any real Banach space: if ‖f x − D(x − x₀)‖ ≤ ε ‖x − x₀‖ on B(x₀, ρ), 0 ≤ ε ≤ 1, and ‖x(a) − x₀‖ e^{(‖D‖+1)(b − a)} < ρ, a solution on [a, b] ends within ε ‖x(a) − x₀‖ (b − a) e^{(2‖D‖+1)(b − a)} of x₀ + e^{(b−a)D}(x(a) − x₀). The comparison with Teschl, Theorem 6.10, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
 - id: LL-0712
   title: Linearized instability, if some eigenvalue of Df(x₀) has positive real part then x₀ is not Lyapunov stable, whatever the other eigenvalues
   area: ODE
   file: Lightlike/ODE/Instability.lean
-  decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.exists_spectral_split, Lightlike.ODE.exists_spectral_gap]
+  decls: [Lightlike.ODE.not_isLyapunovStable_of_re_pos, Lightlike.ODE.exists_spectral_split, Lightlike.ODE.exists_spectral_gap, Lightlike.ODE.not_isLyapunovStable_of_re_pos_of_contDiffOn]
   status: proven
   tier: established
   source:
     refs:
       - {ref: berglund-2001, location: "Corollary 2.2.11"}
   review: kernel-checked
-  note: "For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
+  note: "The same holds for f of class C¹ only on an open set U containing x₀, as in Berglund's Corollary 2.2.11 (not_isLyapunovStable_of_re_pos_of_contDiffOn), by the same locality argument. For f : ℝⁿ → ℝⁿ of class C¹ (ContDiff ℝ 1 f) with f x₀ = 0, if some complex eigenvalue of Df(x₀) (IsComplexEigenvalue of its matrix, LinearMap.toMatrix') has positive real part, then x₀ is not Lyapunov stable (not_isLyapunovStable_of_re_pos: for some ε > 0, every δ > 0 admits a solution on some [0, T] that starts within δ of x₀ and leaves the ε-ball). Nothing is assumed about the other eigenvalues: some may be purely imaginary or have positive real part, and x₀ need not be hyperbolic. The proof splits ℂⁿ at the gap between the largest real part σ₊ > 0 and the largest real part below it, floored at 0 (exists_spectral_gap; when every eigenvalue has real part σ₊ the lower part is 0), with projections commuting with e^{tB} and growth and decay bounds on the two parts (exists_spectral_split), and runs a cone argument on the time-T map. The comparison with Berglund, Corollary 2.2.11, is pending: the author of this entry has not read it (the location is verified)."
   since: unreleased
 - id: LL-0713
   title: "One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class"
@@ -9665,4 +9665,60 @@
       - {ref: rosellen-2006, location: "§2.1.5, Lemma and Proposition"}
   review: kernel-checked
   note: "Rosellen (math/0607270), §2.1.5, read (PDF pp. 9-11): the Lemma for any trivial Witt-module h, the Remark (at most one morphism over g between central extensions of a perfect g) and the Proposition (the universal central extension of Witt is given by the 2-cocycle n³ δ_{n+m}). The Lean extension uses the cocycle (n³ − n)/12 δ_{n+m,0}, cohomologous to n³ δ/12 by the coboundary n δ (shiftCochain_eq_d₁₂); the field K is any field of characteristic zero. A central extension is stated unbundled (Mathlib has no central extensions): a surjective Lie homomorphism p : E → witt K whose kernel is central."
+  since: unreleased
+- id: LL-0748
+  title: "The BPHZ counterterm as the antipode twisted by the renormalization scheme: for a Rota–Baxter projection T and a character φ of the Connes–Kreimer Hopf algebra of rooted forests, the counterterm character S_R^φ equals −T(R̄) on all of ker ε, R̄ the Bogoliubov preparation, and the renormalized character is the convolution S_R^φ ⋆ φ"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RootedTrees/BPHZ.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_X_mk, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul, Lightlike.FieldTheory.RootedTrees.renormalized_X_mk]
+  status: partial
+  gap: "Ebrahimi-Fard–Guo–Kreimer (25)–(26) give φ₋ = −R(φ̄) and φ₊ = (1 − R)(φ̄) on ker ε for any Rota–Baxter map R of weight 1 into a commutative algebra; the Lean takes T idempotent (a Rota–Baxter projection), and its proof of counterterm_eq_neg_T on all of ker ε uses the idempotence (T_of_mem_range)."
+  tier: established
+  source:
+    refs:
+      - {ref: ebrahimi-fard-guo-kreimer-2004, location: "eqs. (25)–(26)", check: "twisted antipode"}
+  review: kernel-checked
+  note: "FT2 m1. Compared with Ebrahimi-Fard–Guo–Kreimer arXiv:hep-th/0407082, §4, eqs. (25)–(26), pp. 12–13 (read), for the Hopf algebra of Feynman graphs or rooted trees (Example 3.3, p. 5): the twisted antipode S_R^φ := φ₋ = −R(φ̄) gives the counterterm, φ₊ = (1 − R)(φ̄) the renormalized character, φ = φ₋^{⋆−1} ⋆ φ₊. Here T is a Rota–Baxter projection (idempotent), narrower than their weight-1 Rota–Baxter map (the gap). The graph version is Connes–Kreimer arXiv:hep-th/9912092, (25)–(29), (44), (48). counterterm is the character with the recursion's values on trees (counterterm_X_mk: S_R^φ(t) = −T(φ(t) + Σ' S_R^φ(t') φ(t'')) over the reduced coproduct); counterterm_eq_neg_T gives S_R^φ = −T(R̄) on every forest of ker ε, which uses the Rota–Baxter property; renormalized_eq_convMul is renormalized = counterterm ⋆ φ, and renormalized_X_mk is R = R̄ − T(R̄) on trees. Differences from the graph version: (1) the Hopf algebra of rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042), not the Hopf algebra of Feynman graphs, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) φ an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U of (24); (3) T an arbitrary Rota–Baxter projection, the analytic statements on γ₋ (holomorphy on C₋, (50)) not claimed; (4) the plain coproduct with T acting in the target. At T = id the counterterm is φ ∘ S (counterterm_id). No unproved hypothesis."
+  since: unreleased
+- id: LL-0749
+  title: "The renormalization-group flow of finitely many couplings as the autonomous ODE dg/dl = β(g): the fixed points are the constant trajectories, the linearization at a fixed point is the derivative of β, the critical exponents are its complex eigenvalues (the roots of its characteristic polynomial), and ν is the inverse of the largest positive real eigenvalue; for the one-loop φ⁴ flow ν is 1/λ₊ at the Wilson–Fisher point and 1/2 at the Gaussian point"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RG/Flow.lean
+  decls: [Lightlike.FieldTheory.RG.IsRGTrajectory, Lightlike.FieldTheory.RG.IsFixedPoint, Lightlike.FieldTheory.RG.isFixedPoint_iff_const, Lightlike.FieldTheory.RG.linearization, Lightlike.FieldTheory.RG.hasFDerivAt_linearization, Lightlike.FieldTheory.RG.criticalExponents, Lightlike.FieldTheory.RG.mem_criticalExponents_iff, Lightlike.FieldTheory.RG.nuExponent, Lightlike.FieldTheory.RG.nuExponent_wilsonFisher, Lightlike.FieldTheory.RG.nuExponent_gaussian]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: delamotte-2007, location: "§2.5.3", check: "eigenvalue"}
+      - {ref: hohenberg-krekhov-2015, location: "eq. (5.56)", check: "fixed point"}
+  review: kernel-checked
+  note: "FT4 p1, and t2 (nuExponent_gaussian). Compared with Delamotte arXiv:cond-mat/0702365 §1.5.1–1.5.2, eqs. (1.55)–(1.62) and (1.72)–(1.74), pp. 16–18 (read): the flow s dK/ds = β(K) with l = ln s, its fixed points β(K*) = 0, the linearization M = ∂β/∂K at K* and ν = 1/λ₁ for the relevant eigenvalue; Delamotte assumes M diagonalizable with real eigenvalues and one relevant direction, while here the critical exponents are all complex eigenvalues and ν inverts the largest positive real one (more general, agreeing with (1.74) where it applies). The Gaussian and Wilson–Fisher values: Hohenberg–Krekhov arXiv:1410.7285, eqs. (5.56), (5.58) (read). hasFDerivAt_linearization needs β differentiable at the point. nuExponent is sSup of the positive real critical exponents, inverted; with no positive real eigenvalue it is the junk value 0 (sSup ∅ = 0, 0⁻¹ = 0), so statements about ν assume one exists. nuExponent_wilsonFisher holds for 0 < ε < 2(N+8)/(N+2), nuExponent_gaussian for 0 < ε < 2, both for the one-loop flow of OneLoop.lean transported to ℝ² (oneLoopFlowFin). No stability notion is defined here. No unproved hypothesis."
+  since: unreleased
+- id: LL-0750
+  title: "The one-loop φ⁴ flow of the O(N) model in 4 − ε dimensions, da/dl = 2a + (N+2)b(1 − a), db/dl = εb − (N+8)b², has exactly the Gaussian and the Wilson–Fisher zeros, and for 0 < ε < 2(N+8)/(N+2) the Wilson–Fisher point is hyperbolic: its linearization has a basis of eigenvectors with eigenvalues λ₊ > 0 and −ε, and no others"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RG/OneLoop.lean
+  decls: [Lightlike.FieldTheory.RG.oneLoopFlow, Lightlike.FieldTheory.RG.wilsonFisher, Lightlike.FieldTheory.RG.oneLoopFlow_eq_zero_iff, Lightlike.FieldTheory.RG.hasFDerivAt_oneLoopFlow, Lightlike.FieldTheory.RG.wilsonFisher_hyperbolic]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: hohenberg-krekhov-2015, location: "eq. (5.50)", check: "flow"}
+  review: kernel-checked
+  note: "FT4 m2. The flow is the one-loop truncation of the form of Hohenberg–Krekhov arXiv:1410.7285, §V.E, (5.50), with the O(b²) and O(b³) remainders dropped and the coefficients c_a = N + 2, c_b = N + 8 (read). The coefficients come from Kardar's one-loop recursion (MIT 8.334, lecture 11, eq. (IV.54), read) for the coefficients t, u, K of the quadratic, quartic and gradient terms, da/dl and db/dl here being that recursion in a = t/(KΛ²) and b = 4K_d Λ^{d−4} u/K², with the denominators t + KΛ² expanded to first order in a; no source prints the system in these variables. oneLoopFlow_eq_zero_iff assumes ε ≠ 0 and (N+2)ε ≠ 2(N+8) (otherwise the two zeros coincide or the Wilson–Fisher point is undefined); wilsonFisher_hyperbolic assumes 0 < ε < 2(N+8)/(N+2), with λ₊ = lamWF N ε = 2 − (N+2)ε/(N+8). Hyperbolic means here: real eigenvalues of both signs with an eigenbasis, stated in ℝ × ℝ coordinates. No unproved hypothesis."
+  since: unreleased
+- id: LL-0751
+  title: "The local stable and unstable manifolds of a hyperbolic fixed point of a C¹ renormalization-group flow: there is an exponential dichotomy of the linearization whose unstable subspace contains exactly the real eigenvectors with positive eigenvalues and whose stable subspace those with negative ones, the trajectories staying near the fixed point in the past (future) start exactly on a Lipschitz graph over the unstable (stable) subspace tangent to it, and ν is the inverse of the largest eigenvalue of an eigenvector in the unstable subspace"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/RG/Manifolds.lean
+  decls: [Lightlike.FieldTheory.RG.flow_near_hyperbolic_fixedPoint, Lightlike.FieldTheory.RG.nuExponent_eq_inv_sSup_unstable, Lightlike.ODE.hyperbolic_local_manifolds]
+  status: partial
+  gap: "Teschl Theorems 9.4 and 9.5 give C^k stable and unstable manifolds (k ≥ 1 the smoothness of the flow) with the exponential decay estimate (9.21) on them; the Lean gives Lipschitz graphs tangent at the fixed point that characterize the trajectories staying near it, without the C^k regularity or the decay estimate; the topological conjugacy of Hartman–Grobman is not stated."
+  tier: established
+  source:
+    refs:
+      - {ref: teschl-2012, location: "Theorem 9.4, p. 259", check: "stable manifold"}
+      - {ref: teschl-2012, location: "Theorem 9.5, p. 259", check: "hyperbolic"}
+  review: kernel-checked
+  note: "FT4 m1. Compared with Teschl, Ordinary Differential Equations and Dynamical Systems, Theorems 9.4 (eqs. (9.20)–(9.21)) and 9.5 (eq. (9.22)) (read). Partial against its title: \"the flow is governed by its linearization\" is proven as the local stable/unstable manifold theorem, not as a topological conjugacy of the flow to the linear flow (Hartman–Grobman is not stated). The manifolds are graphs of Lipschitz maps h with h(0) = 0 and Dh(0) = 0 over the unstable (stable) subspace, characterizing the points whose backward (forward) trajectory stays in a small ball; smoothness of h beyond this is not claimed. The ν formula needs a positive real eigenvalue to be meaningful (nuExponent is the junk value 0 otherwise, LL-0749). Hypotheses: β of class C¹, g₀ a fixed point, the linearization hyperbolic (no eigenvalue on the imaginary axis). Comparison with a read source pending. No unproved hypothesis."
   since: unreleased
