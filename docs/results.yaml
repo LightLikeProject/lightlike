@@ -10110,3 +10110,27 @@
   review: kernel-checked
   note: "For r ≥ 2 and colours a, b, c, d, j, l ≤ r - 2 (doubled spins). With χ_n(k) = sin(k(n+1)π/r)/sin((n+1)π/r), the truncated fusion count Σ_c N_ab^c χ_n(c+1) = χ_n(a+1) χ_n(b+1) holds for every n ≤ r - 2 (fusion_chi, sum_qAdm_chi; the case n = 0 is fusion_dim), since the proof at π/r uses only sin θ ≠ 0 and cos(2rθ - x) = cos x. With S_an = S_0n χ_n(a+1) and S² = 1 (sMat_mul_self) this gives the Verlinde formula N_ab^c = Σ_n S_an S_bn S_cn / S_0n (verlinde; Ginsparg (9.57) with S real symmetric, so S† = S), and associativity Σ_e N_ab^e N_ec^d = Σ_f N_bc^f N_af^d at every level (fusion_assoc), both sides being Σ_n S_an S_bn S_cn S_dn / S_0n². The signed Hopf-link matrix H_jk = (-1)^{j+k} [(j+1)(k+1)] is S up to signs and the constant √(2/r) sin(π/r), so Σ_k H_jk H_kl = N δ_jl with N = r/(2 sin²(π/r)) (sum_hopf_mul_hopf, Barrett–García-Islas–Martins §4.4; sum_tlDelta_hopf is the row j = 0). Lemmas it uses from other files: fusionN, fusion_dim (FusionRing.lean), sMat, sMat_comm (SMatrix.lean), sMat_mul_self (SOrthogonal.lean), qnum, qAdm (QNumber.lean), cyN, tlDelta (CraneYetterDims.lean, CraneYetter.lean). Compared with Ginsparg (ginsparg-1988, eq. (9.50a), p. 158, eq. (9.57), p. 165, and eq. (5.15), pp. 67-68, the fusion algebra is ‘commutative associative’) and with Barrett, García-Islas and Faria Martins (barrett-garcia-islas-martins-2007, §4.4, p. 18, Σ_k H_jk H_kl = N δ_jl); the comparison of the statements is pending a non-author audit."
   since: unreleased
+- id: LL-0770
+  title: "The kernel of the differential of a moment map is the symplectic orthogonal of the tangent space of the orbit"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/Basic.lean
+  decls: [Lightlike.Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: cannas-da-silva-2001, location: "Chapter: The Marsden-Weinstein-Meyer Theorem|10.1007/978-3-540-45330-7_23"}
+  review: kernel-checked
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  since: unreleased
+- id: LL-0771
+  title: "Souriau: a moment of a symplectic action on a connected manifold is equivariant for an affine action with linear part Ad*, and the stabilizer of a nonempty level set is the isotropy group of its value"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/Basic.lean
+  decls: [Lightlike.Gauge.Reduction.affineEquivariance_levelStabilizer, Lightlike.Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero, Lightlike.Gauge.Reduction.mfderiv_smul_infAction]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "The locked statement of a proof task (T-GC4-P8), proven there and promoted into the library with its proof. Marsden-Weinstein (1974), §2, p. 122 (read), attribute the affine equivariance to Souriau and define G_μ as the isotropy group of the affine action; a comparison of this statement with that page by a reviewer other than its author is pending, and the reference has no key in docs/tasks/sources.yaml yet. The proof: for fixed g and X, y ↦ ⟨μ(g • y), X⟩ − ⟨μ y, Ad_{g⁻¹} X⟩ has zero differential (the moment property, mfderiv_smul_infAction, and the invariance of Ω), hence is locally constant (isLocallyConstant_of_mfderiv_eq_zero) and constant on the connected manifold. Compared with Marsden–Weinstein, Rep. Math. Phys. 5 (1974) 121–130, §2, p. 122 (doi:10.1016/0034-4877(74)90021-4), read on the page image of the author-hosted scan; the copy has no text layer, so the location is not machine-verified, hence source: pending."
+  since: unreleased

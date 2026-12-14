@@ -3222,6 +3222,7 @@ import Lightlike.Gauge.DiracGlue
 import Lightlike.Gauge.DiracLocal
 import Lightlike.Gauge.DiracPoisson
 import Lightlike.Gauge.ReducedForm
+import Lightlike.Gauge.Reduction.Basic
 import Lightlike.Gauge.MatrixInverse
 import Lightlike.Gauge.Orbits.GaugeOrbits
 import Lightlike.Gauge.Orbits.Tests
@@ -3604,3 +3605,4 @@ import Lightlike.TuraevViro.CraneYetterReversal
 import Lightlike.Diagram.BandRelabel
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
+import Lightlike.Geometry.Submanifold.RegularValue
