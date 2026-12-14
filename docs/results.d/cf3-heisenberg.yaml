@@ -1,0 +1,12 @@
+- id: LL-XXXX-h
+  title: "The Heisenberg vertex operator algebra: the free boson at momentum 0 on its Fock module, with vacuum |0⟩, conformal vector ω = ½ a₋₁² |0⟩, central charge 1, Y(a₋₁|0⟩, z) = a(z), the modes of Y(ω, z) the free-boson Virasoro operators and the grading by degree, satisfies the vertex operator algebra axioms (vacuum, creation, translation, locality, Virasoro relations with L₋₁ = T, a grading with finite-dimensional pieces bounded below)"
+  area: CFT
+  file: Lightlike/CFT/VOAHeisenberg.lean
+  decls: [Lightlike.CFT.heisenberg_isVOA, Lightlike.CFT.heisenbergVOA, Lightlike.CFT.heisY_ω, Lightlike.CFT.vReconstruction]
+  status: partial
+  gap: "source unread: no open copy of Frenkel-Ben-Zvi or Lepowsky-Li has been read, so no location stating the Heisenberg vertex operator algebra with ω = ½ a₋₁² |0⟩ and c = 1 has been compared with the Lean statement"
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Built by the reconstruction theorem (vReconstruction, Lightlike/CFT/VOAReconstruction.lean, locality in place of the Borcherds identity) from the single generating field a(z), local of order 2 with itself; heisY_ω identifies Y(ω, z) with the free-boson Virasoro operators. The axioms are those of Lightlike.CFT.VertexOperatorAlgebra. The field K is any field of characteristic zero."
+  since: unreleased

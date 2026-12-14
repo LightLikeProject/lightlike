@@ -2550,7 +2550,8 @@ milestones:
       - id: m1
         kind: main
         text: "The Heisenberg (free boson) VOA satisfies the VOA axioms"
-        decls: []
+        decls: [Lightlike.CFT.heisenberg_isVOA, Lightlike.CFT.heisenbergVOA]
+        gap: "source unread: no location stating the Heisenberg vertex operator algebra (ω = ½ a₋₁² |0⟩, c = 1) has been read and compared"
         hint: "Tau Ceti TauCeti/Algebra/Lie/Heisenberg/VertexAlgebra.lean (formalVertexAxioms, isLocalOfOrder_bosonField; 289 lines) gives the vertex algebra without the conformal vector; LeanVOA VOA.heisenbergVOA"
       - id: m2
         kind: main
