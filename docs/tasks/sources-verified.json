@@ -2976,14 +2976,19 @@
   "citations_via": "OpenAlex"
  },
  "ginsparg-1988": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "Applied Conformal Field Theory",
   "locations": {
+   "Section 7.6": {
+    "verified": true,
+    "snippet": "7.6. Recreational mathematics and ϑ-function identities 1",
+    "why": null
+   },
    "eq. (3.8a)": {
     "verified": true,
-    "snippet": "(3.8a) this freedom is exhausted by the we employ a procedure for making contact between local operator products and requirement that the subalgebra L−1 , L0 , L1 satisfy commutators of operator modes that will repeatedl",
+    "snippet": "(3.8a), and the relations (3.13a) and (3.12): From (3.11) we have also that h0|L†m = 0, m ≥ −1. L0,±1 |0i = 0 is the c \u0002 \u0003 = h0| L2 , L−2 |0i = h0|L2 L†2 |0i ≥ 0 , statement that the vacuum is SL(2, R) invariant, and we",
     "why": null
    },
    "eq. (4.4a)": {
@@ -2999,6 +3004,11 @@
    "eq. (7.33)": {
     "verified": true,
     "snippet": "(7.33) • • • • • • • Similarly, from (7.29) we find that under τ → −1/τ , • • • • • • • • • • • • • • • • • • • • ϑ2 → (−iτ )1/2 ϑ4 ϑ4 → (−iτ )1/2 ϑ2 ϑ3 → (−iτ )1/2 ϑ3 . (7.34) Fig. 11. First three triagonal, square, and",
+    "why": null
+   },
+   "eq. (7.34)": {
+    "verified": true,
+    "snippet": "(7.34) Fig. 11. First three triagonal, square, and pentagonal numbers. We see that (7.12b) follows from (7.33) and (7.34). For completeness, we tabu- late here as well the transformation properties under τ → τ + 1, (One",
     "why": null
    },
    "eq. (8.7)": {
@@ -3022,7 +3032,7 @@
     "why": null
    }
   },
-  "citations": 872,
+  "citations": 873,
   "citations_via": "Semantic Scholar"
  },
  "givental-1996": {
@@ -5371,11 +5381,21 @@
   "citations_via": "OpenAlex"
  },
  "rosellen-2006": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-13",
   "exists": true,
-  "via": "arXiv abs page",
+  "via": "arXiv API",
   "fetched_title": "A Course in Vertex Algebra",
   "locations": {
+   "Section 2.1.4, p. 9": {
+    "verified": true,
+    "snippet": "2.1.4 Witt Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 2.1.5 Virasoro Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+    "why": null
+   },
+   "Section 2.1.5, p. 10": {
+    "verified": true,
+    "snippet": "2.1.5 Virasoro Algebra We show that the universal central extension of the Witt algebra is a graded local Lie algebra. It is well-known that a Lie algebra g has a universal central extension iff g is perfect: g =",
+    "why": null
+   },
    "§2.1.5, Lemma and Proposition": {
     "verified": true,
     "snippet": "2.1.5 Virasoro Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 2.1.6 Super Witt, Contact, and Special Lie Algebras . . . . . . .",
