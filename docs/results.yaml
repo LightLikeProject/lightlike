@@ -529,8 +529,7 @@
   tier: frontier
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
-      - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
+      - {ref: perez-2013, location: "eq. (172)", check: "maximum weight"}
   review: kernel-checked
   since: 0.1.0
 - id: LL-0040
@@ -6194,8 +6193,8 @@
   tier: established
   source:
     refs:
-      - {ref: perelomov-1986, location: "Chapter: Coherent States for the Rotation Group of Three-Dimensional Space|10.1007/978-3-642-61629-7_5"}
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (20)", check: "2j"}
+      - {ref: livine-speziale-2007, location: "eq. (44)", check: "scalar product"}
   review: kernel-checked
   note: "The coherent state of spin j = n/2 and group element g is cohState n g = spinMat n g applied to the highest weight vector. For 2×2 matrices (and so for SU(2) elements) g, h its overlap is ⟨j, g | j, h⟩ = ((gᴴ h)₀₀)^n (inner_cohState); for SU(2) elements the modulus squared is ((1 + ν(g)·ν(h))/2)^n with ν the Bloch normal vector, the point of the sphere to which g sends the highest weight (normSq_inner_cohState); for Spin(4) = SU(2) × SU(2) with the spins n and m the overlap is the product ((g₁ᴴ h₁)₀₀)^n ((g₂ᴴ h₂)₀₀)^m (inner_cohState4). Source locations: the chapter of Perelomov on the rotation group (the SU(2) coherent states) and the abstract of Livine–Speziale (coherent states for the vertex), chapter and abstract level only: no formula was compared at an equation number."
   since: unreleased
@@ -6209,7 +6208,7 @@
   tier: established
   source:
     refs:
-      - {ref: livine-speziale-2007, location: "Abstract", check: "coherent states"}
+      - {ref: livine-speziale-2007, location: "eq. (14)", check: "group averaging"}
   review: kernel-checked
   note: "For a node with N links of doubled spins J_a, ρ(g) = ⊗_a D^{J_a/2}(g) is a unitary representation of SU(2) on the functions on Π_a Fin(J_a + 1) and avgP J is the Haar integral of ρ over SU(2). The matrix avgP J fixes the invariant vectors, has invariant range, is Hermitian and idempotent (avgP_mul_avgP), hence the orthogonal projection onto the invariant subspace. The coherent intertwiner cohInt J g = avgP J (⊗_a cohState (J a) (g a)) is invariant (cohInt_isInvariantN). The definition of the coherent intertwiners as a group average of tensor products of coherent states is that of Livine–Speziale (abstract and the definition in the text); the comparison is at the level of the abstract only."
   since: unreleased
