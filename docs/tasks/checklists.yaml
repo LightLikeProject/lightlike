@@ -66,6 +66,7 @@ milestones:
         kind: main
         text: "The Riemann tensor, the Ricci tensor and the scalar curvature of the Levi-Civita connection agree in every chart with the coordinate curvature"
         decls: [Lightlike.riemann_coord_compW, Lightlike.ricciAt_coordW, Lightlike.scalarCurvatureAt_coordW]
+        gap: "agreement is stated in the charts extChartAt x₀ (with LocallySmoothConnectionW), not in every chart of the atlas"
       - id: p1
         kind: piece
         text: "The Levi-Civita connection of a metric exists and is unique"
@@ -83,6 +84,7 @@ milestones:
         kind: trust
         text: "Schwarzschild is Ricci-flat, for the Levi-Civita connection on the exterior manifold"
         decls: [Lightlike.schwarzschild_ricci_eq_zero]
+        gap: "the manifold is the chart domain r>2M, 0<θ<π with φ in ℝ (axis removed, a cover), not ℝ×(2M,∞)×S²"
       - id: t3
         kind: trust
         text: "A connection with torsion gives a different Ricci tensor from the Levi-Civita connection of the same metric"
@@ -106,6 +108,7 @@ milestones:
         kind: piece
         text: "Future causal, future timelike and inextendible future timelike curves are defined"
         decls: [Lightlike.Causal.IsFutureCausalCurve, Lightlike.Causal.IsFutureTimelikeCurve, Lightlike.Causal.IsInextendibleFutureTimelike]
+        gap: "IsFutureTimelikeCurve adds an ε-margin on every compact subinterval to the a.e. timelike velocity, and equality of the resulting I⁺ with the plain definition is open (T-GE2-P19)"
       - id: p3
         kind: piece
         text: "The chronological and causal futures are defined"
@@ -217,6 +220,7 @@ milestones:
         kind: main
         text: "The surface gravity κ = √(M²−a²)/(2Mr₊) and the horizon angular velocity Ω_H = a/(2Mr₊) of Kerr are computed"
         decls: [Lightlike.kerrKappa_eq, Lightlike.kerrKappa, Lightlike.kerrOmega, Lightlike.kerr_chi_isKilling, Lightlike.kerr_surfaceGravity_of_le]
+        gap: "kerrKappa and kerrOmega are formula definitions; the done-when wants κ from ∇_χχ = κχ, but kerr_surfaceGravity_of_le only gives a norm-expression limit to κ² as r → r₊⁺"
         hint: "kerrKappa and kerrOmega are defined by formula (Δ'(r₊)/(2(r₊²+a²)) and a/(2Mr₊)), not derived from the Killing field."
       - id: p1
         kind: piece
@@ -235,6 +239,7 @@ milestones:
         kind: trust
         text: "The Kerr metric with the coefficient of g_tφ halved is not Ricci-flat, while flipping its sign gives Kerr with −a, which is Ricci-flat"
         decls: [Lightlike.ctrl_not_ricci_flat, Lightlike.ctrl_ricci_22, Lightlike.ctrlMetric, Lightlike.kerrMetric_neg, Lightlike.kerr_isVacuumSolution]
+        gap: "the halved-g_tφ control is shown not Ricci-flat at one point only (M=1, a=1/2, r=3, θ=π/2), and the sign flip is two theorems (kerrMetric_neg, kerr_isVacuumSolution M (-a))"
         hint: "The halved-g_tφ control is at M = 1, a = 1/2, r = 3, θ = π/2 only; the sign flip is two theorems (kerrMetric_neg, kerr_isVacuumSolution M (-a)), not one."
       - id: c1
         kind: catalogue
@@ -247,26 +252,31 @@ milestones:
         kind: main
         text: "The Poincaré group acts conformally on null infinity of Minkowski space"
         decls: [Lightlike.poincare_act_scriPlus]
+        gap: "poincare_act_scriPlus is on future I⁺ only, in (u,n) coordinates via ray limits, and states conformality of the sphere directions only (retarded-time scaling and the group law are in other decls)"
         hint: "Missing beyond the time shift: boosts, rotations, dilation on scri+. Close: Lightlike.scriTimeShift_scriPoint, Lightlike.poincare_conformal (acts on the compactified bulk metric, not on scri)."
       - id: m2
         kind: main
         text: "The isometry group of anti-de Sitter space acts conformally on its conformal boundary"
         decls: [Lightlike.ads_isometry_conformal_boundary]
+        gap: "ads_isometry_conformal_boundary is O(2,3) on Fin 5 matrices acting on null-cone directions with fixed d = 3, L = 1, not a conformal boundary of a manifold"
         hint: "Missing: the full SO(2,3) action. Close (subgroup generators only): Lightlike.adsBdyMetric_timeShift, Lightlike.adsBdyMetric_rotate, Lightlike.dilation_conformal_boundary, Lightlike.inversion_conformal_boundary, Lightlike.specialConformal3_conformal (flat boundary of the Poincaré patch)."
       - id: p1
         kind: piece
         text: "Null infinity of Minkowski space is defined"
         decls: [Lightlike.scriPlus, Lightlike.scriPlus_eq_range, Lightlike.scriFactor_scriPlus, Lightlike.compactify_tendsto_scriPoint]
+        gap: "only future null infinity I⁺ is defined (scriPlus in compactified coordinates), no past null infinity I⁻"
         hint: "Future null infinity only, coordinate-level."
       - id: p2
         kind: piece
         text: "The conformal boundary of anti-de Sitter space is defined"
         decls: [Lightlike.adsBoundary, Lightlike.pullback_adsGlobal, Lightlike.adsCompact_boundary]
+        gap: "adsBoundary is fixed to d = 3, L = 1 and is chart-level (Fin 4 → ℝ, p 1 = π/2), not a manifold-level conformal boundary"
         hint: "Fixed d = 3, L = 1, coordinate-level (Fin 4 → ℝ), not a manifold embedding."
       - id: t1
         kind: trust
         text: "The compactified Minkowski space is a region of the Einstein static universe"
         decls: [Lightlike.pullback_compact, Lightlike.compactify_mem, Lightlike.pullback_esu_doubling, Lightlike.minkowski_eq_conformal_esu]
+        gap: "the cited decls are the polar form on r > 0 (compactify_mem needs 0 < y 1; the axis χ = 0, which Carroll includes on p. 196, is excluded) and do not state onto the region"
       - id: t2
         kind: trust
         text: "A non-conformal rescaling of Minkowski space is shown to fail"
@@ -308,11 +318,13 @@ milestones:
         kind: piece
         text: "The Seeley-DeWitt coefficients a₀, a₁, a₂ in terms of volume and curvature are defined"
         decls: [Lightlike.HeatKernel.heatCoeffs, Lightlike.HeatKernel.heatCoeffsE]
+        gap: "heatCoeffs and heatCoeffsE are formulas in constant R, |Ric|², |Riem|², E taken as inputs, not integrals over a manifold nor derived from an operator"
         hint: "A definition of formulas, not derived from an operator."
       - id: p3
         kind: piece
         text: "On the round 2-sphere a₁ equals (4π)^{-1}∫R/6"
         decls: [Lightlike.HeatKernel.sphere2_a1_curv, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_curv, Lightlike.HeatKernel.scalarCurvature_stereo, Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_geom, Lightlike.HeatKernel.sphere2_a1_integral]
+        gap: "S² (and S³) examples with the spectrum hard-coded and V = 4π, not derived from the Laplace–Beltrami operator of the manifold"
         hint: "Examples only (S², S³), V = 4π hard-coded."
       - id: t1
         kind: trust
@@ -322,6 +334,7 @@ milestones:
         kind: trust
         text: "The flat torus has no t⁰ term in its heat trace"
         decls: [Lightlike.HeatKernel.hasHeatExpansion_torusTrace, Lightlike.HeatKernel.hasHeatExpansion_torusTrace_geom]
+        gap: "the flat torus is the explicit lattice sum (hasHeatExpansion_torusTrace), not the heat trace of an operator on a manifold"
         hint: "The torus is the explicit lattice sum, not an operator on a manifold."
       - id: r1
         kind: review
@@ -396,32 +409,39 @@ milestones:
         kind: main
         text: "For any non-degenerate metric on any ModelWithCorners without a Hausdorff hypothesis, the Riemann tensor has the first Bianchi identity and the pair symmetry"
         decls: [Lightlike.bianchi_first_provedW, Lightlike.riemannLowerAt_pair_symmW]
+        gap: "both theorems assume a LocallySmoothConnectionW connection (torsion zero, plus metric compatibility for pair symmetry), not just a nondegenerate metric; smooth Levi-Civita is proved only for model Fin n -> R"
       - id: m2
         kind: main
         text: "In that generality the Ricci tensor is symmetric"
         decls: [Lightlike.ricciAt_symm_provedW]
+        gap: "ricciAt_symm_provedW assumes a LocallySmoothConnectionW connection that is torsion-free and metric compatible, not just a nondegenerate metric; smooth Levi-Civita is proved only for model Fin n -> R"
       - id: m3
         kind: main
         text: "In that generality the second Bianchi identity holds"
         decls: [Lightlike.bianchi_second_provedW]
+        gap: "bianchi_second_provedW assumes a LocallySmoothConnectionW torsion-free connection, not just a nondegenerate metric; smooth Levi-Civita is proved only for model Fin n -> R"
       - id: m4
         kind: main
         text: "In that generality the divergence of the Einstein tensor is zero"
         decls: [Lightlike.einstein_divergence_free_any, Lightlike.einstein_divergence_free_trans]
+        gap: "needs a LocallySmoothConnectionW connection with IsLeviCivita g on a C2 manifold, not just a metric; smooth Levi-Civita is proved only for model Fin n -> R"
         hint: "Close: Lightlike.einstein_divergence_free_provedW, but the model space is fixed to Fin n → ℝ (not any finite-dimensional space)."
       - id: m5
         kind: main
         text: "In that generality the intrinsic curvature agrees in every chart with the coordinate curvature"
         decls: [Lightlike.riemann_coord_trans, Lightlike.ricciAt_coord_trans, Lightlike.satisfiesEinstein_iff_chart_trans]
+        gap: "transported through E equivalent to Fin n -> R and needs a LocallySmoothConnectionW hypothesis; the coordinate layer itself is Fin n -> R only"
         hint: "Close: Lightlike.riemann_coord_compW, Lightlike.ricciAt_coordW, Lightlike.satisfiesEinstein_iff_chart_provedW (coordinate layer is Fin n → ℝ only)."
       - id: p1
         kind: piece
         text: "The curvature tensor of an arbitrary connection is computed by any extensions, on any finite-dimensional model space, without Hausdorff"
         decls: [Lightlike.curvatureAt_apply_eventuallyW]
+        gap: "needs LocallySmoothConnectionW and SmoothNearW fields, not an arbitrary connection with arbitrary extensions"
       - id: p2
         kind: piece
         text: "The Levi-Civita connection of a non-degenerate metric exists, is unique and is smooth"
         decls: [Lightlike.leviCivita_exists_unique_proved, Lightlike.contMDiffAt_leviCivitaW]
+        gap: "existence and uniqueness hold on any manifold, but smoothness (contMDiffAt_leviCivitaW) is proved only for model Fin n -> R"
       - id: t1
         kind: trust
         text: "The round 2-sphere (Riemannian) has the same identities"
@@ -431,11 +451,13 @@ milestones:
         kind: trust
         text: "A manifold with boundary has the same identities"
         decls: [Lightlike.segMetric, Lightlike.segment_identities, Lightlike.segment_exists_leviCivita]
+        gap: "the only boundary example is a 1D segment with curvature 0, so the identities hold trivially; no 2D example with boundary or corners"
         hint: "Missing: no concrete example with boundary or corners."
       - id: t3
         kind: trust
         text: "A non-Hausdorff example has the same identities"
         decls: [Lightlike.not_t2_twoOrigins, Lightlike.twoOriginsMetric, Lightlike.twoOrigins_identities, Lightlike.twoOrigins_exists_leviCivita]
+        gap: "the only non-Hausdorff example is the 1D line with two origins, where curvature is trivially 0, so the identities are nearly vacuous"
         hint: "Missing: no example such as the line with two origins."
       - id: c1
         kind: catalogue
@@ -463,6 +485,7 @@ milestones:
         kind: piece
         text: "The Lie derivative of tensor fields on a smooth manifold is defined"
         decls: [Lightlike.lieDerivCovector, Lightlike.lieDerivTensor2]
+        gap: "the Lie derivative is defined only for covector and (0,2) fields, not for tensors of general type (k,l) as in Carroll (5.30)-(5.32)"
         hint: "Only the metric: Lightlike.lieDerivMetric."
       - id: p2
         kind: piece
@@ -473,11 +496,13 @@ milestones:
         kind: trust
         text: "The n(n+1)/2 Killing fields of Minkowski space close into the Poincaré algebra"
         decls: [Lightlike.finrank_killingFields, Lightlike.killing_eq_affField, Lightlike.mlieBracket_affField, Lightlike.skew_comm_skew]
+        gap: "the brackets of the n(n+1)/2 Killing fields are computed by formula, with no named isomorphism to a Poincare Lie algebra"
         hint: "Brackets given by formula, not an explicit isomorphism with a named Poincaré Lie algebra."
       - id: t2
         kind: trust
         text: "The rotation field of the round 2-sphere is Killing and a dilation is not"
         decls: [Lightlike.Test.rotation_killing_S2, Lightlike.Test.dilation_not_killing_S2]
+        gap: "sphereOpen is the chart domain (0 < theta < pi, phi in R), not the full round S2, so the example is a patch of the sphere"
         hint: "Half done: Lightlike.not_isKillingAt_dilation (Minkowski). Missing: the S² rotation field."
       - id: c1
         kind: catalogue
@@ -494,10 +519,12 @@ milestones:
         kind: main
         text: "The Gauss relation holds for a non-null hypersurface"
         decls: [Lightlike.Hypersurface.gauss_relation]
+        gap: "the curvature of the tangential connection D is related to Riemann, but not shown to be the Levi-Civita curvature of the leaf, which has no manifold structure"
       - id: m3
         kind: main
         text: "The Codazzi relation holds for a non-null hypersurface"
         decls: [Lightlike.Hypersurface.codazzi_relation]
+        gap: "codazzi_relation is stated for the tangential D with covK = D_X K, not shown to be the Levi-Civita connection of a leaf, which has no manifold structure"
       - id: p1
         kind: piece
         text: "The unit normal of a non-null hypersurface is defined and exists"
@@ -506,6 +533,7 @@ milestones:
         kind: piece
         text: "The induced metric on a hypersurface is defined"
         decls: [Lightlike.Hypersurface.levelTangent, Lightlike.Hypersurface.inducedMetric, Lightlike.Hypersurface.inducedMetric_separating_of_isUnitNormal, Lightlike.Hypersurface.inducedMetric_separating_of_nonnull]
+        gap: "inducedMetric is a pointwise bilinear form on ker d(phi) (levelTangent), with no induced metric tensor on a hypersurface manifold"
         hint: "Defined pointwise, without a manifold structure on the leaf: g restricted to the kernel of the differential of the defining function (levelTangent); nondegenerate when the normal is non-null."
       - id: p3
         kind: piece
@@ -515,6 +543,7 @@ milestones:
         kind: trust
         text: "The sphere of radius r in ℝ³ has K = h/r and scalar curvature 2/r² from the Gauss relation"
         decls: [Lightlike.secondFF_sphere, Lightlike.gaussCurv_sphere, Lightlike.scalarCurv_sphere]
+        gap: "scalarCurv_sphere is the trace of the curvature of the tangential connection D, which is not shown to be the Levi-Civita connection of the sphere (the gap of m2)"
       - id: t2
         kind: trust
         text: "A constant-time slice of FLRW has K = (ȧ/a) h"
@@ -530,15 +559,18 @@ milestones:
         kind: main
         text: "Dominant implies weak implies null, and strong implies null, for the energy conditions"
         decls: [Lightlike.weakEC_of_dominantEC, Lightlike.nullEC_of_weakEC, Lightlike.nullEC_of_dominantEC, Lightlike.nullEC_of_strongEC]
+        gap: "the implications are proved for a Lorentzian form of dimension four (IsLorentzianForm 4), pointwise on a vector space; the null and weak conditions are dimension-free but the strong and dominant ones are defined in dimension four only"
       - id: m2
         kind: main
         text: "For a perfect fluid each of the four energy conditions is equivalent to its inequalities in ρ and p"
         decls: [Lightlike.fluid_nullEC_iff, Lightlike.fluid_weakEC_iff, Lightlike.fluid_strongEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.LorentzianMetric.fluidField_nullEC_iff, Lightlike.LorentzianMetric.fluidField_weakEC_iff, Lightlike.LorentzianMetric.fluidField_strongEC_iff, Lightlike.LorentzianMetric.fluidField_dominantEC_iff]
+        gap: "the perfect-fluid equivalences are proved in dimension four with a unit timelike u, pointwise and for fields on a four-dimensional Lorentzian manifold (LorentzianMetric I M 4), not in other dimensions"
         hint: "Dimension 4, unit timelike u."
       - id: p1
         kind: piece
         text: "The null, weak, strong and dominant energy conditions are defined for a (0,2)-tensor on a Lorentzian manifold"
         decls: [Lightlike.NullEC, Lightlike.WeakEC, Lightlike.StrongEC, Lightlike.DominantEC, Lightlike.LorentzianMetric.NullECField, Lightlike.LorentzianMetric.WeakECField, Lightlike.LorentzianMetric.StrongECField, Lightlike.LorentzianMetric.DominantECField]
+        gap: "StrongEC and DominantEC are defined in dimension four only (the ½ in T − ½ tr T g is the four-dimensional coefficient 1/(n−2)); NullEC and WeakEC are dimension-free"
         hint: "Dimension fixed at 4; symmetry of T not assumed."
       - id: t1
         kind: trust
@@ -564,11 +596,13 @@ milestones:
         kind: main
         text: "On a compact region the first variation of ∫√−g (R − 2Λ) in the metric is ∫√−g (G_μν + Λ g_μν) δg^μν plus a boundary term"
         decls: [Lightlike.eh_variation_region_manifold, Lightlike.eh_first_variation]
+        gap: "the boundary term appears only as the bulk divergence of V(h), not a surface integral over the boundary of D; D is a measurable set, not a smooth-boundary compact region"
         hint: "eh_first_variation: ℝⁿ, no boundary term; eh_variation_region_manifold: manifold region with the divergence (boundary) term."
       - id: m2
         kind: main
         text: "The critical points of the action with fixed boundary data are the vacuum Einstein equations with Λ"
         decls: [Lightlike.IsEHStationary, Lightlike.isEHStationary_iff]
+        gap: "stationarity is proved only for compactly supported variations on a boundaryless manifold, with no region and no fixed boundary data"
         hint: "Close: Lightlike.isEHCritical_iff (ℝⁿ, compactly supported variations), Lightlike.isEHCriticalOnBall_iff (ball), Lightlike.eh_ghy_variation_manifold (fixed boundary, Gibbons-Hawking-York corrected). Missing: critical points iff Einstein equations on a manifold region."
       - id: p1
         kind: piece
@@ -578,11 +612,13 @@ milestones:
         kind: piece
         text: "With fixed boundary data the boundary terms cancel and the derivative is −∫⟨G + Λg, h⟩"
         decls: [Lightlike.eh_ghy_variation_manifold]
+        gap: "eh_ghy_variation_manifold is for the GHY-corrected action and needs a C2 nowhere-null boundary and h = 0 on the boundary of D, not the plain action with fixed boundary data"
         hint: "Needs a C² nowhere-null boundary and h = 0 on ∂D."
       - id: t1
         kind: trust
         text: "The Palatini identity for δR_μν"
         decls: [Lightlike.palatini_coord, Lightlike.dRicci]
+        gap: "palatini_coord states only the g-contracted divergence form g^{mn} dR_mn in R^n coordinates, not the uncontracted identity (4.61)"
       - id: t2
         kind: trust
         text: "In two dimensions the variation of ∫√g R vanishes (Gauss-Bonnet)"
@@ -821,6 +857,7 @@ milestones:
         kind: review
         text: "The statement WignerClassification is compared with Wigner (1939) and Weinberg, QFT I, section 2.5: the list of positive-energy irreducible classes (massive spin s, massless helicity h, and the cases left out) matches the source"
         review_evidence: "Compared WignerClassification (ClassificationStatement.lean) with Wigner, Ann. Math. 40 (1939) 149-204, read from the JSTOR scan: Section 3, pp. 157-158 (the four classes by the orbit of the momentum), Section 6, pp. 186-187 (the subclasses P_+, P_-, 0_+, 0_-, 0_0), Section 7A, p. 197 (little-group representations D(0), D(1/2), D(1), ...) and Section 7B, p. 198, The final result. Result: the list matches. EquivMassive m>0, n in N is P_+^j with j = n/2; EquivMassless h in Z is 0_+^s with s = h/2 (both signs and half-integers); MasslessNotHelicity is the continuous-spin classes 0_+(Xi) and 0_+(Xi) double-valued, given only negatively; the translation-trivial case is Wigner 0_0, which Wigner leaves undetermined; negative-energy and space-like classes are excluded by positive energy. Differences, stated in the docstring and in LL-0313: continuous spin only negatively, only completeness (irreducibility is LL-0310 and LL-0311), no inequivalence of different parameters. Not compared: Weinberg, QFT I, Section 2.5 (no copy read), pending."
+        gap: "the comparison with Weinberg, QFT I, Section 2.5 is pending (no copy read)"
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -950,8 +987,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The classical inequality S(AB) >= S(A) fails for the Bell state"
-        decls: [Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
-        hint: "States S(AB) < S(B) via the conditional entropy, which equals the value for S(A) by symmetry."
+        decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg]
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
@@ -1032,6 +1068,7 @@ milestones:
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
         decls: []
+        gap: "LL-0491 (the dual of the compact operators is the trace class) has its source unread: Reed–Simon (1972), Theorem VI.26"
   SP1:
     issue: 21
     ranking: 35
