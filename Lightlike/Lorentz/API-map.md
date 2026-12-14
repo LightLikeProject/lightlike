@@ -36,7 +36,7 @@ to `g · o`, and the integral of a function of `t = cosh r` is `4π³ ∫_{t > 1
 
 The full Plancherel formula {3} {4} is proved. In the variables of Perez and Rovelli {10} its constant is
 `1/(32π⁴)`, which is four times smaller than the constant printed there; it agrees with Rühl {1} as
-quoted by Simão {11}. The formula is stated with the
+quoted by Simão {11}. With Hilbert–Schmidt norms: an integral operator on L²(ℂ) with a square-integrable kernel has Hilbert–Schmidt square sum ∫∫|K|² in every Hilbert basis, so Σ_n ∫ (n² + 4ρ²) ‖π_{n,ρ}(f)‖²_HS dρ = 16π⁴ ∫|f|² dg [123]. For F = f* ∗ f the trace sums Σᵢ ⟪bᵢ, π(F) bᵢ⟫ in any Hilbert basis equal ∫ K_F(z, z) d²z, so the trace form holds with operator traces for such F; the Hilbert–Schmidt form in the Perez–Rovelli variables has the constant 32π⁴, and in Rühl's the factor ½ [123]. The formula is stated with the
 principal series `π_{n,ρ}` labelled by `n ∈ ℤ` and `ρ ∈ ℝ` (`n = 2k`), for functions that are
 restrictions of smooth compactly supported functions on 2 × 2 complex arrays. Its ingredients are a
 second chart adapted to the action on a fixed point `z` [11], derivatives of parametric integrals
@@ -185,7 +185,7 @@ boosts along the first spatial axis [40]. Wigner's classification of irreducible
 unitary, positive-energy representations of the Poincaré group, stated as a precise proposition with a
 non-vacuity check (stated, not proven) [41].
 
-From the generators of the massive representation of spin n/2, the Pauli–Lubanski square is W_μW^μ = −m² s(s+1) at every momentum, in signature (+,−,−,−) [117].
+From the generators of the massive representation of spin n/2, the Pauli–Lubanski square is W_μW^μ = −m² s(s+1) at every momentum, in signature (+,−,−,−) [117]. The matrix by which the generator-built Pauli–Lubanski operator acts at a momentum P is i times the little-group Pauli–Lubanski vector at the standard lift L(P), plMat = i · pauliLubanski m n L(P), so its Minkowski square is the little-group square −m² s(s+1); this rests on the covariance A⁻¹ X^μ_P A = Σ_k Λ(A)^μ_{k+1} X^{k+1} at rest for P = m A A†, a polynomial identity in the entries of A [121]. Collected in one statement on L²(μ; ℂ^{n+1}) for an invariant measure finite on compacts: V(a, A) = T(a) U(A) preserves the L² norm and satisfies the group law of ℝ⁴ ⋊ SL(2,ℂ), every momentum has P² = m², the Pauli–Lubanski operator from the Stone generators acts on chart test functions by (1/i) plMat, and its square is −m² s(s+1) [122].
 
 On the massless helicity representation the Pauli–Lubanski combination of the Lorentz generators acts as W^μ = i (n/2) p^μ, that is W = h P with h = n/2, from the generators [118].
 
@@ -478,6 +478,9 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
 118. Lightlike/Poincare/PauliLubanskiMassless.lean - `Poincare.hasDerivAt_pauliLubanski_massless`, `Poincare.hasDerivAt_pauliLubanski_massless_lorCurve`
 119. Lightlike/Poincare/PauliLubanskiMasslessSq.lean - `Poincare.hasDerivAt_pauliLubanski_massless_twice`, `Poincare.pauliLubanski_sq_massless`
 120. Lightlike/Lorentz/EPRLTwisted.lean - `Lorentz.eprlAmplitude`, `Lorentz.eprlAmplitude_eq_integral`, `Lorentz.integrable_eprlAmplitude_integrand`, `Lorentz.lintegral_enorm_eprlAmplitude_integrand_lt_top`
+121. Lightlike/Poincare/PauliLubanskiBridge.lean - `Poincare.plMat_eq_pauliLubanski`, `Poincare.pauliLubanski_eq_plMat`, `Poincare.sq_plMat_eq_pauliLubanski_sq`, `Poincare.pauliLubanski_sq_stdLift`, `Poincare.adjugate_mul_plGen_mul`, `Poincare.dSpin_pauliM`
+122. Lightlike/Poincare/MassiveL2.lean - `Poincare.massive_oneParticle_L2`
+123. Lightlike/Lorentz/PlancherelHilbertSchmidt.lean - `Lorentz.hasSum_norm_sq_kernel`, `Lorentz.plancherel_hilbertSchmidt`, `Lorentz.aestronglyMeasurable_psKernel`, `Lorentz.integrable_selfConv_smul`, `Lorentz.inner_piOp_selfConv`, `Lorentz.plancherel_trace_operator`, `Lorentz.plancherel_hilbertSchmidt_perezRovelli`, `Lorentz.plancherel_hilbertSchmidt_ruhl`
 
 ## References
 

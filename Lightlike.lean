@@ -740,6 +740,7 @@ import Lightlike.Lorentz.Plancherel
 import Lightlike.Lorentz.PlancherelFourier
 import Lightlike.Lorentz.PlancherelKernel
 import Lightlike.Lorentz.PlancherelOperator
+import Lightlike.Lorentz.PlancherelHilbertSchmidt
 import Lightlike.Lorentz.PlancherelTests
 import Lightlike.Lorentz.PlancherelTrace
 import Lightlike.Lorentz.PoincareIrreps.Momentum
@@ -1628,6 +1629,7 @@ import Lightlike.Poincare.MasslessGenerators
 import Lightlike.Poincare.MulOperatorL2
 import Lightlike.Poincare.OneOrbit
 import Lightlike.Poincare.OneParticle
+import Lightlike.Poincare.MassiveL2
 import Lightlike.Poincare.OneParticleContinuity
 import Lightlike.Poincare.OneParticleRestricted
 import Lightlike.Poincare.OneParticleSpectrum
@@ -1635,6 +1637,7 @@ import Lightlike.Poincare.OrbitMeasureClass
 import Lightlike.Poincare.OrbitMeasureClassConverse
 import Lightlike.Poincare.Orbits
 import Lightlike.Poincare.PauliLubanskiAlgebra
+import Lightlike.Poincare.PauliLubanskiBridge
 import Lightlike.Poincare.PauliLubanskiCasimir
 import Lightlike.Poincare.PauliLubanskiGenerators
 import Lightlike.Poincare.PauliLubanskiL2
