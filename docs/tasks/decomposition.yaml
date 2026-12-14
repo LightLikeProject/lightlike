@@ -244,7 +244,7 @@ tasks:
     title: "On L²[0,1], -i d/dx without boundary conditions has deficiency indices (1,1)"
     file: Tasks/OP/T_OP1_P5.lean
     decl: Lightlike.OperatorAlgebras.momentumMin_deficiency
-    duplicate_of: Lightlike.OperatorAlgebras.deficiency_indices_momentumMin
+    duplicate_of: LL-0166
     size: M
     difficulty: intermediate
     routes:

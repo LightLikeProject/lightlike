@@ -2201,15 +2201,16 @@
 - id: LL-0166
   title: The momentum operator on smooth functions supported inside the unit interval has deficiency indices (1, 1)
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/MomentumDeficiency.lean
-  decls: [Lightlike.OperatorAlgebras.deficiency_indices_momentumMin]
-  status: proven
+  file: Lightlike/OperatorAlgebras/MomentumSmoothDeficiency.lean
+  decls: [Lightlike.OperatorAlgebras.deficiency_indices_momentumSmooth, Lightlike.OperatorAlgebras.dense_momentumSmooth_domain, Lightlike.OperatorAlgebras.adjoint_momentumSmooth, Lightlike.OperatorAlgebras.deficiency_indices_momentumMin]
+  status: partial
+  gap: "source unread: Hall, Quantum Theory for Mathematicians (2013), Chapter 9, has no open copy, and the statement was not read there"
   tier: established
   source:
     refs:
       - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
   review: kernel-checked
-  note: "The operator -i d/dx on the C^2 functions supported inside (0, 1) is densely defined in L^2(0, 1), and its deficiency spaces at i and -i are one-dimensional, so it has self-adjoint extensions and none is distinguished. The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. Difference to be approved by a maintainer: the domain is the C^2 functions supported inside (0, 1); the closure of the operator is the same from C_c^infinity (the closure of the momentum graph on the interval)."
+  note: "The operator -i d/dx on the smooth functions supported inside (0, 1) (deficiency_indices_momentumSmooth) is densely defined in L^2(0, 1), and its deficiency spaces at i and -i are one-dimensional, so it has self-adjoint extensions and none is distinguished. Its adjoint is that of the operator on the C^2 functions supported inside (0, 1) (adjoint_momentumSmooth), the two graphs having the same closure, and that operator has the same deficiency indices (deficiency_indices_momentumMin). The registry location in Hall is the chapter; the statement was not read there."
   since: 0.3.0
 - id: LL-0167
   title: The closure of the momentum operator on the unit interval does not depend on the class of test functions
