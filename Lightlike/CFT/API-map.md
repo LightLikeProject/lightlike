@@ -59,8 +59,10 @@ determinant at higher levels and tensor products of modules are not covered yet.
 4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,
    `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
    `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`,
-   `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`
+   `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`,
+   `Lightlike.CFT.deltaCochain_mem_twoCocycle_iff`, `Lightlike.CFT.deltaCochain_coboundary_iff`
 5. Lightlike/CFT/FreeBoson.lean - `Lightlike.CFT.bosonA`, `Lightlike.CFT.bosonA_comm`, `Lightlike.CFT.bosonNord`,
+   `Lightlike.CFT.bosonNordSrc`, `Lightlike.CFT.bosonNord_eq_src`,
    `Lightlike.CFT.bosonL`, `Lightlike.CFT.bosonL_comm_bosonA`, `Lightlike.CFT.bosonL_zero_vac`,
    `Lightlike.CFT.bosonL_comm`, `Lightlike.CFT.IsVirasoroRel`, `Lightlike.CFT.virasoroRep`, `Lightlike.CFT.bosonRep`,
    `Lightlike.CFT.bosonLShift_comm`, `Lightlike.CFT.bosonLShift_not_virasoro`
@@ -70,11 +72,13 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.bcL_comm_bcB`, `Lightlike.CFT.bcL_comm_bcC`, `Lightlike.CFT.bcL_isVirasoroRel`,
    `Lightlike.CFT.bcL_two_isVirasoroRel`
 7. Lightlike/CFT/Majorana.lean - `Lightlike.CFT.majPsi`, `Lightlike.CFT.majPsi_anticomm`, `Lightlike.CFT.majL`,
-   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`
+   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`, `Lightlike.CFT.majLSrc`,
+   `Lightlike.CFT.majL_eq_src`
 8. Lightlike/CFT/BetaGamma.lean - `Lightlike.CFT.ccrCre`, `Lightlike.CFT.ccrAnn`, `Lightlike.CFT.ccrAnn_cre`,
    `Lightlike.CFT.bgB`, `Lightlike.CFT.bgG`, `Lightlike.CFT.bgG_bgB`, `Lightlike.CFT.bgNord`, `Lightlike.CFT.bgL`,
    `Lightlike.CFT.bgL_isVirasoroRel`, `Lightlike.CFT.bgL_three_halves_isVirasoroRel`
-9. Lightlike/CFT/FreeFieldCentralCharges.lean - `Lightlike.CFT.IsVirasoroRel.unique`,
+9. Lightlike/CFT/FreeFieldCentralCharges.lean - `Lightlike.CFT.bosonicStringSystem_isVirasoroRel`,
+   `Lightlike.CFT.superStringSystem_isVirasoroRel`, `Lightlike.CFT.IsVirasoroRel.tensor`, `Lightlike.CFT.IsVirasoroRel.unique`,
    `Lightlike.CFT.free_field_ghost_cancellation`, `Lightlike.CFT.bcL_centralCharge_unique`,
    `Lightlike.CFT.bgL_centralCharge_unique`
 10. Lightlike/CFT/WittUniversal.lean - `Lightlike.CFT.virProj`, `Lightlike.CFT.witt_perfect`,

@@ -37,7 +37,7 @@ representations, δδ/dim for equal ones [8]. The characters e^{inθ} of U(1) fo
 L²(U(1)), and the irreducible unitary representations of the circle are the characters [9]. Schur
 orthogonality of the matrix coefficients and of the characters of the spin-n/2 representations of SU(2)
 [10]. The real line has no square-integrable matrix coefficients: its unitary characters are not in
-L²(R) [11]. The theta functions θ₂, θ₃, θ₄ transform among themselves under τ ↦ τ + 1 and τ ↦ −1/τ [15], and the
+L²(R) [11], nor is any nonzero matrix coefficient of a finite-dimensional unitary representation of R [19]. The theta functions θ₂, θ₃, θ₄ transform among themselves under τ ↦ τ + 1 and τ ↦ −1/τ [15], and the
 Dedekind η satisfies η(τ + 1) = e^{iπ/12} η(τ) and η(−1/τ) = √(−iτ) η(τ) [16]. The partition function of the compact
 boson, with its momentum and winding sum, is invariant under both modular generators and under T-duality, while the sum
 without windings is not [17]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ holds on the upper half-plane [18].
@@ -77,6 +77,8 @@ without windings is not [17]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ h
     `HarmonicAnalysis.bosonMomentumZ_not_S`, `HarmonicAnalysis.bosonLattice_eq`
 18. Lightlike/HarmonicAnalysis/JacobiIdentity.lean - `HarmonicAnalysis.jacobi_theta_identity`,
     `HarmonicAnalysis.theta3_sq`, `HarmonicAnalysis.theta4_sq`, `HarmonicAnalysis.theta2_sq`
+19. Lightlike/HarmonicAnalysis/PeterWeylRealCoeff.lean - `HarmonicAnalysis.real_matrixCoeff_not_memLp_two`,
+    `HarmonicAnalysis.real_unitaryChar_not_memLp_two`
 
 ## References
 

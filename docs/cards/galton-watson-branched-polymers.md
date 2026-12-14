@@ -9,8 +9,8 @@
 ## 1. The source, word for word
 
 Theorem 17.11: "Let w = (w_k), τ and σ² be as in Theorem 7.1, and let d := span(w). If ν ⩾ 1 and σ² < ∞, then, for
-n ≡ 1 (mod d), Z_n ∼ d · c(Φ, τ) · Φ(τ)ⁿ τ^{1−n} n^{−3/2}". The text extraction shows Φ(τ)ⁿ τ^{1−n} n^{−3/2} and a
-square-root prefactor; the prefactor c(Φ, τ) is to be read on the rendered page when the statement is written. The text before it: "in the critical case this probability
+n ≡ 1 (mod d), Z_n ∼ d · c(Φ, τ) · Φ(τ)ⁿ τ^{1−n} n^{−3/2}", with c(Φ, τ) = 1/√(2πσ²) (eq. (17.13), p. 77, read on
+the rendered page): Z_n ∼ d/√(2πσ²) · Φ(τ)ⁿ τ^{1−n} n^{−3/2}. The text before it: "in the critical case this probability
 decreases as n^{−3/2} provided σ² < ∞".
 
 ## 2. The intended Lean statements

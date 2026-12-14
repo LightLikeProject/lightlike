@@ -9,6 +9,9 @@ Changing the reference spinor of the polarization of one gluon shifts it by a mu
 (`bgAmplitude_update_add_mom`: multilinearity and the Ward identity). Doing this leg by leg shows that the amplitude
 with the polarizations `ε_±(p_t; q_t)` is independent of the references (`bgAmplitude_refs`), for conserved null
 momenta, nonvanishing channel propagators and nonvanishing reference brackets.
+
+The three-gluon amplitudes with general references are `bgAmplitude_three_mmp_gen` and `bgAmplitude_three_ppm_gen`
+(`MHVThreeGen.lean`).
 -/
 
 open Matrix

@@ -138,7 +138,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 20. Lightlike/PL/SubdivCells.lean - `PL.SComplex.exists_cutting`,
     `PL.SComplex.cell_le_iff_segments`, `PL.SComplex.stellarEquiv_of_cutting`,
     `PL.SComplex.subdivStellar`
-21. Lightlike/PL/Newman.lean - `PL.SComplex.StellarEquiv.of_plHomeomorphic`,
+21. Lightlike/PL/Newman.lean - `PL.SComplex.StellarEquiv.of_plHomeomorphic`, `PL.SComplex.plHomeomorphic_iff_stellarEquiv`,
     `PL.SComplex.not_plHomeomorphic_of_euler_ne`,
     `PL.SComplex.derivedBoundary_isSphere_of_infinite`, `PL.SComplex.cutSpheres_of_infinite`,
     `PL.SComplex.isSB_of_polytope_boundary_of_infinite`
@@ -201,7 +201,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 53. Lightlike/PL/JordanComponents.lean - `PL.jordan_components`
 54. Lightlike/PL/Cycle.lean - `PL.CycleGraph`, `PL.CycleGraph.isSphere1`,
     `PL.CycleGraph.isPLSphere`, `PL.isPLSphere_closure_of_isSphere1`
-55. Lightlike/PL/StellarHomeo.lean - `PL.SComplex.PLHomeomorphic.starAt`,
+55. Lightlike/PL/StellarHomeo.lean - `PL.SComplex.PLHomeomorphic.starAt`, `PL.SComplex.plHomeomorphic_starAt_and_euler_eq`,
     `PL.SComplex.PLHomeomorphic.of_stellarEquivIn`,
     `PL.SComplex.PLHomeomorphic.of_stellarEquiv`
 56. Lightlike/PL/Euler.lean - `PL.SComplex.StellarEquiv.euler_eq`,
@@ -223,7 +223,8 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
     `PL.joinedIn_compl_range`
 66. Lightlike/PL/IndexTriangle.lean - `PL.logInc_segPath`, `PL.triangle_log_sum`,
     `PL.loopIndex_triangle`, `PL.loopIndex_eq_zero_of_above`, `PL.loopIndex_eq_zero_of_below`,
-    `PL.loopIndex_eq_zero_of_far`
+    `PL.loopIndex_eq_zero_of_far`, `PL.loopIndex_triangle_neg`, `PL.triangle_log_sum_neg`,
+    `PL.loopIndex_eq_zero_of_joinedIn_far`
 67. Lightlike/PL/JordanCurve.lean - `PL.jordan_at_most_two`, `PL.jordan_at_most_two_prod`,
     `PL.jordan_curve_theorem`
 68. Lightlike/PL/PachnerMoves.lean - `PL.pachner3`, `PL.pachner4`

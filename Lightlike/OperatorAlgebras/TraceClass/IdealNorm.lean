@@ -25,6 +25,7 @@ two-sided ideal estimate `‖B T C‖₁ ≤ ‖B‖ ‖T‖₁ ‖C‖`.
 - `traceNorm_eq_tsum_norm_inner_polarFactor` : the bound is attained at the polar factor.
 - `traceNorm_add_le` : the trace norm is subadditive.
 - `traceNorm_mul_mul_le` : the two-sided ideal estimate.
+- `isTraceClass_mul_mul_and_traceNorm_le` : the same with the ideal property, no hypothesis on `A T B`.
 
 ## iii. Table of contents
 
@@ -398,6 +399,12 @@ lemma traceNorm_mul_mul_le {A B T : H →L[ℂ] H} (hT : IsTraceClass T)
             ‖A‖ * ‖B‖ * (Real.sqrt (traceNorm T hT) * Real.sqrt (traceNorm T hT)) by ring,
           Real.mul_self_sqrt (traceNorm_nonneg T hT)]
         ring
+
+/-- **The two-sided ideal estimate with the ideal property** (Teschl, Corollary 6.14, (6.25)): for trace-class `T` and
+bounded `A`, `B`, the product `A T B` is trace class and `‖A T B‖₁ ≤ ‖A‖ ‖T‖₁ ‖B‖`. No hypothesis on `A T B`. -/
+theorem isTraceClass_mul_mul_and_traceNorm_le {A B T : H →L[ℂ] H} (hT : IsTraceClass T) :
+    ∃ hABT : IsTraceClass (A * T * B), traceNorm (A * T * B) hABT ≤ ‖A‖ * traceNorm T hT * ‖B‖ :=
+  ⟨isTraceClass_mul_mul hT, traceNorm_mul_mul_le hT _⟩
 
 end Lightlike.OperatorAlgebras.TraceClass
 

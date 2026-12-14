@@ -16,6 +16,8 @@ inverse metric entries are `g^{rr} = Δ/Σ` and `g^{θθ} = 1/Σ` (`kerr_inv_rr`
 the metric). The proof writes `N = (r − r₊) Q` (`kerrChiNorm_eq`) and `Δ = (r − r₊)(r − r₋)`; the quotient is
 `−((r − r₋)(∂_r N)² + (r − r₊)(∂_θ Q)²)/(4ΣQ)`, continuous at `r₊` with value `−(r₊ − r₋) Q(r₊, θ)/(4Σ)`, and
 `Q(r₊, θ) = −(r₊ − r₋) Σ/(r₊² + a²)²` (`kerrChiQ_rplus`), which gives `(r₊ − M)²/(r₊² + a²)² = κ²`, independent of `θ`.
+
+The value is `κ = √(M² − a²)/(2M r₊)` (`kerrKappa_eq`, `KerrHorizon.lean`).
 -/
 
 open Filter Topology Real Matrix
@@ -54,7 +56,7 @@ lemma mem_kerrU_of_gt (hM : 0 < M) (hlt : a ^ 2 < M ^ 2) {r θ : ℝ} (hr : kerr
   have hD : kerrD M a ![0, r, θ, 0] = (r - kerrRplus M a) * (r - (2 * M - kerrRplus M a)) := by
     have := rplus_sq_add M a hlt.le
     simp [kerrD]; nlinarith [this]
-  refine ⟨by simp; linarith, ?_, by simpa using hθ0, by simpa using hθπ⟩
+  refine ⟨(kerrS_pos a (by simp; linarith)).ne', ?_, by simpa using hθ0, by simpa using hθπ⟩
   rw [hD]
   have h1 : 0 < r - kerrRplus M a := by linarith
   have h2 : 0 < r - (2 * M - kerrRplus M a) := by unfold kerrRplus at *; linarith
@@ -105,12 +107,12 @@ lemma contDiffAt_kerrChiQ (hM : 0 < M) (h : a ^ 2 ≤ M ^ 2) (θ : ℝ) :
   unfold kerrChiQ
   exact ContDiffAt.div (by fun_prop) (by fun_prop) hden
 
-/-- **The surface gravity of Kerr is the limit `(∇N·∇N)/(−4N) → κ²` at the horizon**, for `N = χ·χ`,
-`χ = ∂_t + Ω_H ∂_φ`, `a² < M²` and `0 < θ < π`. -/
-theorem kerr_surfaceGravity (hM : 0 < M) (hlt : a ^ 2 < M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
+/-- **The limit from both sides**: for non-extremal Kerr, `(∇N·∇N)/(−4N) → κ²` as `r → r₊`, `r ≠ r₊`, from
+outside (`r > r₊`) and from inside (`r₋ < r < r₊`), for `0 < θ < π`. -/
+theorem kerr_surfaceGravity_ne (hM : 0 < M) (hlt : a ^ 2 < M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
     Tendsto (fun r => ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
         (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ))
-      (𝓝[>] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) := by
+      (𝓝[≠] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) := by
   set p := kerrRplus M a with hpdef
   set m := 2 * M - p with hmdef
   have h1 := rplus_sq_add M a hlt.le
@@ -159,11 +161,17 @@ theorem kerr_surfaceGravity (hM : 0 < M) (hlt : a ^ 2 < M ^ 2) {θ : ℝ} (hθ0 
   have hQev : ∀ᶠ r in 𝓝 p, Q r ≠ 0 := hQc.eventually_ne hQp0
   have hdiff : ∀ᶠ r in 𝓝 p, DifferentiableAt ℝ F (r, θ) := eventually_differentiableAt_slice hFc
   have hpos : ∀ᶠ r in 𝓝 p, 0 < r := lt_mem_nhds hp
+  have hmev : ∀ᶠ r in 𝓝 p, m < r := lt_mem_nhds (by linarith)
   filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hQev, nhdsWithin_le_nhds hdiff,
-    nhdsWithin_le_nhds (hpos.eventually_nhds)] with r hr hQr0 hdr hposr
-  have hr' : p < r := hr
+    nhdsWithin_le_nhds (hpos.eventually_nhds), nhdsWithin_le_nhds hmev] with r hr hQr0 hdr hposr hmr
+  have hr' : r ≠ p := hr
   have hr0 : 0 < r := hposr.self_of_nhds
-  have hU := mem_kerrU_of_gt hM hlt hr' hθ0 hθπ
+  have hU : ![0, r, θ, 0] ∈ kerrU M a := by
+    refine ⟨(kerrS_pos a (by simpa using hr0)).ne', ?_, by simpa using hθ0, by simpa using hθπ⟩
+    have hD : kerrD M a ![0, r, θ, 0] = (r - p) * (r - m) := by
+      simp [kerrD]; rw [hmdef]; nlinarith [h1]
+    rw [hD]
+    exact mul_ne_zero (sub_ne_zero.2 hr') (by linarith)
   -- the derivatives of `N`
   have hNr : kerrChiNormDr M a r θ = Q r + (r - p) * Qr r := by
     have hev : (fun s => kerrChiNorm M a s θ) =ᶠ[𝓝 r] fun s => (s - p) * F (s, θ) := by
@@ -188,10 +196,18 @@ theorem kerr_surfaceGravity (hM : 0 < M) (hlt : a ^ 2 < M ^ 2) {θ : ℝ} (hθ0 
     simp [kerrD]; rw [hmdef]; nlinarith [h1]
   have hS : kerrS a ![0, r, θ, 0] = Sg r := by simp [kerrS, hSdef]
   have hSr : 0 < Sg r := by simp only [hSdef]; positivity
-  have hrp : r - p ≠ 0 := sub_ne_zero.2 hr'.ne'
+  have hrp : r - p ≠ 0 := sub_ne_zero.2 hr'
   rw [kerr_inv_rr hU, kerr_inv_θθ hU, hNr, hNθ, hN, hD, hS]
   simp only [hGdef]
   field_simp
+
+/-- **The surface gravity of Kerr is the limit `(∇N·∇N)/(−4N) → κ²` at the horizon**, for `N = χ·χ`,
+`χ = ∂_t + Ω_H ∂_φ`, `a² < M²` and `0 < θ < π`. -/
+theorem kerr_surfaceGravity (hM : 0 < M) (hlt : a ^ 2 < M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
+    Tendsto (fun r => ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
+        (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ))
+      (𝓝[>] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) :=
+  (kerr_surfaceGravity_ne hM hlt hθ0 hθπ).mono_left (nhdsWithin_mono _ fun _ hr => ne_of_gt hr)
 
 /-- **Trust check: at `a = 0` the limit is Schwarzschild's** `κ² = 1/(16 M²)`, `κ = 1/(4M)`. -/
 theorem schwarzschild_surfaceGravity_limit (hM : 0 < M) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
