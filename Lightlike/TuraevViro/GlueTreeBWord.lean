@@ -46,26 +46,162 @@ def flatParts (S : Fin 5 → BWord ℕ) : List NodePart → BWord ℕ
   | .inl w :: L => w ++ flatParts S L
   | .inr m :: L => (S m).shiftIdx (slotBand m) ++ flatParts S L
 
+section Helpers
+
+variable {L : Type*}
+
 /-- `l` nested cups from band `i` (Lean list order, head acting last): the first label outermost, so that the bands
 `l ++ l.reverse` appear at `i`. -/
-def cupsB (i : ℕ) : List ℕ → BWord ℕ
+def cupsB (i : ℕ) : List L → BWord L
   | [] => []
   | b :: l => cupsB (i + 1) l ++ [.cup i b]
 
 /-- `k` nested caps of the bands `i, …, i + 2k - 1` (innermost first). -/
-def capsB (i : ℕ) : ℕ → BWord ℕ
+def capsB (i : ℕ) : ℕ → BWord L
   | 0 => []
   | k + 1 => .cap i :: capsB (i + 1) k
 
 /-- The two bands at `0, 1` crossed over the next `k` bands, one band at a time. -/
-def crossOut (d : Bool) : ℕ → BWord ℕ
+def crossOut (d : Bool) : ℕ → BWord L
   | 0 => []
   | j + 1 => [.X j d, .X (j + 1) d] ++ crossOut d j
 
 /-- The `k` bands at `0, …, k - 1` crossed over the next two bands, the last band first. -/
-def crossIn (d : Bool) : ℕ → BWord ℕ
+def crossIn (d : Bool) : ℕ → BWord L
   | 0 => []
   | j + 1 => crossIn d j ++ [.X (j + 1) d, .X j d]
+
+end Helpers
+
+section HelperEval
+
+variable {k : Type*} [Field k] {L : Type*} [Inhabited L] (a : kˣ) (ν : L → ℕ)
+
+/-- **Nested cups on bands**: `cupsB i l` puts the bands `l ++ l.reverse` at the band `i`, and its operator is the
+rainbow of `Σ ν l` cups at the strand of the band `i`. -/
+theorem cupsB_spec : ∀ (l : List L) (i : ℕ) (bs : List L), i ≤ bs.length →
+    BWord.bandsFrom bs (cupsB i l) = some (bs.take i ++ l ++ l.reverse ++ bs.drop i) ∧
+      BWord.evalFrom a ν bs (cupsB i l) = nestCup (a ^ 2) (strandsBelow ν bs i) (l.map ν).sum
+  | [], i, bs, _ => by
+    simp [cupsB, BWord.bandsFrom, BWord.evalFrom, nestCup]
+  | b :: l, i, bs, hi => by
+    have hlen : (bs.take i).length = i := List.length_take_of_le hi
+    have h1 : BWord.bandsFrom bs [.cup i b] = some (bs.take i ++ ([b, b] ++ bs.drop i)) := by
+      simp [BWord.bandsFrom, BGenB.bands, hi]
+    have hle : i + 1 ≤ (bs.take i ++ ([b, b] ++ bs.drop i)).length := by simp [hlen]; omega
+    obtain ⟨ihb, ihe⟩ := cupsB_spec l (i + 1) _ hle
+    have htake : (bs.take i ++ ([b, b] ++ bs.drop i)).take (i + 1) = bs.take i ++ [b] := by
+      rw [List.take_append_eq_append_take, hlen, List.take_of_length_le (by omega)]; simp
+    have hdrop : (bs.take i ++ ([b, b] ++ bs.drop i)).drop (i + 1) = b :: bs.drop i := by
+      rw [List.drop_append_eq_append_drop, hlen, List.drop_eq_nil_of_le (by omega)]; simp
+    have hsb : strandsBelow ν (bs.take i ++ ([b, b] ++ bs.drop i)) (i + 1) = strandsBelow ν bs i + ν b := by
+      simp only [strandsBelow, htake, List.map_append, List.sum_append, List.map_cons, List.map_nil, List.sum_cons,
+        List.sum_nil, add_zero]
+    refine ⟨?_, ?_⟩
+    · rw [cupsB, BWord.bandsFrom_append, h1, Option.bind_some, ihb, htake, hdrop]
+      simp
+    · rw [cupsB, BWord.evalFrom_append a ν _ h1, ihe, hsb]
+      have e : BWord.evalFrom a ν bs [.cup i b] = nestCup (a ^ 2) (strandsBelow ν bs i) (ν b) := by
+        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.op]
+      rw [e, List.map_cons, List.sum_cons, nestCup_add]
+
+/-- **Nested caps on bands**: on the bands `A ++ l ++ l.reverse ++ C`, `|A| = i`, `capsB i |l|` closes the bands
+`l ++ l.reverse`, and its operator is the rainbow of `Σ ν l` caps at the strand `Σ ν A`. -/
+theorem capsB_spec : ∀ (l A C : List L) (i : ℕ), A.length = i →
+    BWord.bandsFrom (A ++ l ++ l.reverse ++ C) (capsB i l.length) = some (A ++ C) ∧
+      BWord.evalFrom a ν (A ++ l ++ l.reverse ++ C) (capsB i l.length) =
+        nestCap (a ^ 2) (A.map ν).sum (l.map ν).sum
+  | [], A, C, i, _ => by
+    simp [capsB, BWord.bandsFrom, BWord.evalFrom, nestCap]
+  | b :: l, A, C, i, hA => by
+    have hbs : A ++ b :: l ++ (b :: l).reverse ++ C = (A ++ [b]) ++ l ++ l.reverse ++ ([b] ++ C) := by simp
+    obtain ⟨ihb, ihe⟩ := capsB_spec l (A ++ [b]) ([b] ++ C) (i + 1) (by simp [hA])
+    have hi : i + 1 < (A ++ [b] ++ ([b] ++ C)).length := by simp [hA]; omega
+    have hget : (A ++ [b] ++ ([b] ++ C)).getD i default = b := by
+      rw [List.getD_eq_getElem _ _ (by simp [hA]; omega)]; simp [List.getElem_append, hA]
+    have htake : (A ++ [b] ++ ([b] ++ C)).take i = A := by
+      rw [List.append_assoc, List.take_append_eq_append_take, hA]; simp [List.take_of_length_le, hA]
+    have hdrop : (A ++ [b] ++ ([b] ++ C)).drop (i + 2) = C := by
+      rw [List.append_assoc, List.drop_append_eq_append_drop, hA]
+      simp [List.drop_eq_nil_of_le, hA, show i + 2 - i = 2 by omega]
+    rw [hbs]
+    refine ⟨?_, ?_⟩
+    · show (BWord.bandsFrom _ (capsB (i + 1) l.length)).bind (BGenB.bands (.cap i)) = _
+      rw [ihb]; simp [BGenB.bands, hi, htake, hdrop]
+    · show ((BWord.bandsFrom _ (capsB (i + 1) l.length)).map fun bs' => (BGenB.cap i).op a ν bs').getD 0 *
+          BWord.evalFrom a ν _ (capsB (i + 1) l.length) = _
+      rw [ihb, ihe]
+      simp only [Option.map_some, Option.getD_some, BGenB.op, hget, strandsBelow, htake]
+      rw [List.map_cons, List.sum_cons, nestCap_add, List.map_append, List.sum_append]
+      simp
+
+/-- **Two bands crossed over `l`**: on the bands `x :: y :: l ++ C`, `crossOut d |l|` gives `l ++ x :: y :: C`, and its
+operator is the bundle crossing of the two bands over `l`. -/
+theorem crossOut_spec (d : Bool) (x y : L) (C : List L) (l : List L) :
+    BWord.bandsFrom (x :: y :: (l ++ C)) (crossOut d l.length) = some (l ++ x :: y :: C) ∧
+      BWord.evalFrom a ν (x :: y :: (l ++ C)) (crossOut d l.length) =
+        bundleX (TemperleyLieb.crossCoef a d) (eA a) 0 (ν x + ν y) (l.map ν).sum := by
+  induction l using List.reverseRecOn generalizing C with
+  | nil => simp [crossOut, BWord.bandsFrom, BWord.evalFrom, bundleX]
+  | append_singleton l b ih =>
+    obtain ⟨ihb, ihe⟩ := ih (b :: C)
+    have hbs : x :: y :: (l ++ [b] ++ C) = x :: y :: (l ++ b :: C) := by simp
+    have hlen : (l ++ [b]).length = l.length + 1 := by simp
+    rw [hbs, hlen]
+    have hw : crossOut d (l.length + 1) = [.X l.length d, .X (l.length + 1) d] ++ (crossOut d l.length : BWord L) :=
+      rfl
+    have hX : BWord.bandsFrom (l ++ x :: y :: b :: C) [.X l.length d, .X (l.length + 1) d] =
+        some (l ++ [b] ++ x :: y :: C) := by
+      simp [BWord.bandsFrom, BGenB.bands, List.take_append_eq_append_take, List.drop_append_eq_append_drop,
+        List.getD_eq_getElem?_getD, List.getElem?_append_right]
+    refine ⟨?_, ?_⟩
+    · rw [hw, BWord.bandsFrom_append, ihb, Option.bind_some, hX]
+    · rw [hw, BWord.evalFrom_append a ν _ ihb, ihe]
+      have e : BWord.evalFrom a ν (l ++ x :: y :: b :: C) [.X l.length d, .X (l.length + 1) d] =
+          bundleX (TemperleyLieb.crossCoef a d) (eA a) (l.map ν).sum (ν x) (ν b) *
+            bundleX (TemperleyLieb.crossCoef a d) (eA a) ((l.map ν).sum + ν x) (ν y) (ν b) := by
+        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, TemperleyLieb.crossCoef,
+          List.take_append_eq_append_take, List.drop_append_eq_append_drop, List.getD_eq_getElem?_getD,
+          List.getElem?_append_right, mul_one, add_comm]
+      rw [e, ← bundleX_split_at_coef a (isTL_TemperleyLieb.crossCoef a d), List.map_append, List.sum_append, List.map_singleton,
+        List.sum_singleton]
+      have := bundleX_add_right' (TemperleyLieb.crossCoef a d) (eA (k := k) a) 0 (ν x + ν y) (l.map ν).sum (ν b)
+      rw [zero_add] at this
+      rw [this]
+
+/-- **`l` crossed over two bands**: on the bands `l ++ x :: y :: C`, `crossIn d |l|` gives `x :: y :: l ++ C`, and its
+operator is the bundle crossing of `l` over the two bands. -/
+theorem crossIn_spec (d : Bool) (x y : L) (C : List L) (l : List L) :
+    BWord.bandsFrom (l ++ x :: y :: C) (crossIn d l.length) = some (x :: y :: (l ++ C)) ∧
+      BWord.evalFrom a ν (l ++ x :: y :: C) (crossIn d l.length) =
+        bundleX (TemperleyLieb.crossCoef a d) (eA a) 0 (l.map ν).sum (ν x + ν y) := by
+  induction l using List.reverseRecOn generalizing C with
+  | nil => simp [crossIn, BWord.bandsFrom, BWord.evalFrom, bundleX_zero_block_gen]
+  | append_singleton l b ih =>
+    obtain ⟨ihb, ihe⟩ := ih (b :: C)
+    have hlen : (l ++ [b]).length = l.length + 1 := by simp
+    rw [hlen]
+    have hw : crossIn d (l.length + 1) = (crossIn d l.length : BWord L) ++ [.X (l.length + 1) d, .X l.length d] :=
+      rfl
+    have hX : BWord.bandsFrom (l ++ [b] ++ x :: y :: C) [.X (l.length + 1) d, .X l.length d] =
+        some (l ++ x :: y :: b :: C) := by
+      simp [BWord.bandsFrom, BGenB.bands, List.take_append_eq_append_take, List.drop_append_eq_append_drop,
+        List.getD_eq_getElem?_getD, List.getElem?_append_right]
+    refine ⟨?_, ?_⟩
+    · rw [hw, BWord.bandsFrom_append, hX, Option.bind_some, ihb]; simp
+    · rw [hw, BWord.evalFrom_append a ν _ hX, ihe]
+      have e : BWord.evalFrom a ν (l ++ [b] ++ x :: y :: C) [.X (l.length + 1) d, .X l.length d] =
+          bundleX (TemperleyLieb.crossCoef a d) (eA a) ((l.map ν).sum + ν x) (ν b) (ν y) *
+            bundleX (TemperleyLieb.crossCoef a d) (eA a) (l.map ν).sum (ν b) (ν x) := by
+        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, TemperleyLieb.crossCoef,
+          List.take_append_eq_append_take, List.drop_append_eq_append_drop, List.getD_eq_getElem?_getD,
+          List.getElem?_append_right, mul_one, add_comm]
+      rw [e, ← bundleX_add_right', List.map_append, List.sum_append, List.map_singleton, List.sum_singleton]
+      have := bundleX_split_at_coef a (isTL_TemperleyLieb.crossCoef a d) 0 (l.map ν).sum (ν x + ν y) (ν b)
+      rw [zero_add] at this
+      rw [this]
+
+end HelperEval
 
 /-- **The band word opened at a slot** (`midBandOpRect` on bands): `T` closes the bands `l₁ ++ [u₁, u₂] ++ l₂` at the
 top of the slot, `B` makes the bands `l₁ ++ [d₁, d₂] ++ l₂` at its bottom, `p = |l₁|`. From the bands `[u₁, u₂]` to
