@@ -49,6 +49,14 @@ words with an edge used once, a uniform bound, the vertex bound with its equalit
 Catalan count of the tree words [11]. The count runs a depth-first stack machine along the word: tree words
 are exactly its runs, and the runs of one Dyck word are counted by the choice of the new letters [12].
 
+A Wishart matrix X Xᵀ/N, from a p × N array of i.i.d. centred entries of variance 1, has expected moments
+(1/p) E tr (X Xᵀ/N)^k; they converge to the Marchenko–Pastur moments, the Narayana polynomials
+Σ_{j=1}^k N(k, j) λ^{j−1}, when p/N → λ > 0. At k = 1 and k = 2 these are 1 and 1 + λ, not the
+semicircle moments 0 and 1 [13]. The proof writes rows and columns as even and odd letters, so the Wishart entries
+become Wigner entries and the seven statements apply [14]. The tree words then alternate between the two
+alphabets and are counted by a two-alphabet stack machine [15]. The Dyck words are counted by their up-steps at
+even positions: the Narayana numbers, from a reflection formula for nonnegative prefixes [16].
+
 ## Lean References
 
 1. Lightlike/RandomGeometry/GaltonWatson/Lagrange.lean - `RandomGeometry.forestSum_eq`,
@@ -82,6 +90,15 @@ are exactly its runs, and the runs of one Dyck word are counted by the choice of
    `RandomGeometry.Wigner.wignerMomentsConverge`
 12. Lightlike/RandomGeometry/RandomMatrix/TreeWords.lean - `RandomGeometry.TreeWords.card_treeWords`,
    `RandomGeometry.TreeWords.treePath_iff_run`, `RandomGeometry.TreeWords.card_runs`
+13. Lightlike/RandomGeometry/RandomMatrix/WishartMoments.lean - `RandomGeometry.Wishart.WishartMomentsConverge`,
+   `RandomGeometry.Wishart.mpMoment`, `RandomGeometry.Wishart.wishartMomentOne`,
+   `RandomGeometry.Wishart.mpMoment_ne_semicircleMoment`
+14. Lightlike/RandomGeometry/RandomMatrix/WishartWords.lean - `RandomGeometry.Wishart.wishartMomentsConverge`,
+   `RandomGeometry.Wishart.WishartEntries.toWigner`, `RandomGeometry.Wishart.WishartEntries.wishartMoment_eq_sum`
+15. Lightlike/RandomGeometry/RandomMatrix/AltTreeWords.lean - `RandomGeometry.TreeWords.card_altTreeWords`,
+   `RandomGeometry.TreeWords.card_runsC`
+16. Lightlike/RandomGeometry/RandomMatrix/NarayanaDyck.lean - `RandomGeometry.NarayanaDyck.card_dyck_evenUps`,
+   `RandomGeometry.NarayanaDyck.card_prefixes`
 
 ## References
 

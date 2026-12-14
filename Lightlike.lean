@@ -1348,6 +1348,10 @@ import Lightlike.RandomGeometry.PlanarMaps.Statements
 import Lightlike.RandomGeometry.RandomMatrix.WignerMoments
 import Lightlike.RandomGeometry.RandomMatrix.TreeWords
 import Lightlike.RandomGeometry.RandomMatrix.WignerWords
+import Lightlike.RandomGeometry.RandomMatrix.NarayanaDyck
+import Lightlike.RandomGeometry.RandomMatrix.AltTreeWords
+import Lightlike.RandomGeometry.RandomMatrix.WishartMoments
+import Lightlike.RandomGeometry.RandomMatrix.WishartWords
 import Lightlike.RandomGeometry.PlanarMaps.Pointing
 import Lightlike.RandomGeometry.PlanarMaps.EulerBound
 import Lightlike.RandomGeometry.PlanarMaps.Bipartite
