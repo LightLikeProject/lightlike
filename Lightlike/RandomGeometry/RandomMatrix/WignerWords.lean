@@ -17,7 +17,7 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 * `TreeWordWeight`: a tree word has expectation `1`;
 * `CardTreeWords`: there are `Cat(m) · N (N − 1) ⋯ (N − m)` tree words of length `2m` (`m ≥ 1`).
 
-Together they give `WignerMomentsConverge`; the assembly is a later piece. All seven are proven:
+Together they give `WignerMomentsConverge`, proven as `wignerMomentsConverge` at the end of the file. All seven are proven:
 (1) `expMomentWordExpansion`, through `matrix_trace_pow_succ` and the integrability of word products
 (`WignerEntries.integrable_word`, Hölder); (2) `wordWeightVanishes`, by the independence of the
 single-use entry from the others; (3) `wordWeightBounded`, by the largest factor and identical
@@ -574,5 +574,202 @@ theorem cardTreeWords : CardTreeWords := by
       left_inv := fun w => rfl
       right_inv := fun w => rfl }
   rw [Nat.card_congr e, TreeWords.card_treeWords _ hm, Finset.card_range]
+
+/-! ## The assembly: Wigner's theorem by moments -/
+
+open Filter Topology
+
+/-- The words of length `k` on `N` letters with at most `L` distinct letters: at most `N^L L^k`, a
+choice of `L` letters and a pattern. -/
+lemma card_words_le {k N L : ℕ} (hN : 1 ≤ N) :
+    #{w : Fin k → Fin N | #(univ.image w) ≤ L} ≤ N ^ L * L ^ k := by
+  classical
+  have hsub : ({w : Fin k → Fin N | #(univ.image w) ≤ L} : Finset _) ⊆
+      (univ : Finset ((Fin L → Fin N) × (Fin k → Fin L))).image fun q => q.1 ∘ q.2 := by
+    intro w hw
+    rw [Finset.mem_filter] at hw
+    set I := univ.image w with hI
+    let e : I ↪ Fin L := I.equivFin.toEmbedding.trans (Fin.castLEEmb hw.2)
+    let g : Fin L → Fin N := fun j => if h : ∃ x : I, e x = j then (h.choose : I).1 else ⟨0, hN⟩
+    have hg : ∀ x : I, g (e x) = x := by
+      intro x
+      have h : ∃ y : I, e y = e x := ⟨x, rfl⟩
+      rw [show g (e x) = (h.choose : I).1 from dite_eq_left h]
+      exact congrArg Subtype.val (e.injective h.choose_spec)
+    refine Finset.mem_image.2 ⟨(g, fun t => e ⟨w t, Finset.mem_image_of_mem _ (Finset.mem_univ t)⟩),
+      Finset.mem_univ _, ?_⟩
+    funext t
+    exact hg _
+  calc _ ≤ #((univ : Finset ((Fin L → Fin N) × (Fin k → Fin L))).image fun q => q.1 ∘ q.2) :=
+        Finset.card_le_card hsub
+    _ ≤ #(univ : Finset ((Fin L → Fin N) × (Fin k → Fin L))) := Finset.card_image_le
+    _ = N ^ L * L ^ k := by simp [Finset.card_univ, Fintype.card_prod]
+
+lemma numLetters_val {k N : ℕ} (w : Fin k → Fin N) :
+    numLetters (fun t => (w t : ℕ)) = #(univ.image w) := by
+  unfold numLetters
+  rw [show (fun t => (w t : ℕ)) = Fin.val ∘ w from rfl, ← Finset.image_image,
+    Finset.card_image_of_injective _ Fin.val_injective]
+
+/-- `N (N − 1) ⋯ (N − m) / N^{m+1} → 1`. -/
+lemma tendsto_descFactorial_div (m : ℕ) :
+    Tendsto (fun N : ℕ => (N.descFactorial (m + 1) : ℝ) / (N : ℝ) ^ (m + 1)) atTop (𝓝 1) := by
+  have hlow : Tendsto (fun N : ℕ => (1 - (m : ℝ) / N) ^ (m + 1)) atTop (𝓝 1) := by
+    have := ((tendsto_const_nhds (x := (1 : ℝ))).sub
+      (tendsto_const_div_atTop_nhds_zero_nat (m : ℝ))).pow (m + 1)
+    simpa using this
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
+  · filter_upwards [eventually_ge_atTop (m + 1)] with N hN
+    have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+    rw [show (1 - (m : ℝ) / N) = ((N : ℝ) - m) / N by field_simp, div_pow]
+    have h1 := Nat.pow_sub_le_descFactorial N (m + 1)
+    rw [show N + 1 - (m + 1) = N - m by omega] at h1
+    have h2 : (((N - m : ℕ) : ℝ)) = (N : ℝ) - m := by
+      rw [Nat.cast_sub (by omega : m ≤ N)]
+    have h3 : ((N : ℝ) - m) ^ (m + 1) ≤ (N.descFactorial (m + 1) : ℝ) := by
+      rw [← h2]; exact_mod_cast h1
+    gcongr
+  · filter_upwards [eventually_ge_atTop 1] with N hN
+    have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+    rw [div_le_one (by positivity)]
+    exact_mod_cast Nat.descFactorial_le_pow N (m + 1)
+
+/-- **m1: Wigner's theorem by moments** (AGZ, Lemma 2.1.6): for every Wigner matrix and every `k`,
+`(1/N) E tr X_N^k → C_{k/2}` for even `k` and `→ 0` for odd `k`. -/
+theorem wignerMomentsConverge : WignerMomentsConverge := by
+  intro Ω _ μ _ W k
+  classical
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with N hN
+    have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+    simp [expMoment, semicircleMoment, Matrix.trace_one, hN0]
+  obtain ⟨C, hC⟩ := wordWeightBounded Ω μ W k
+  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC fun _ => 0)
+  have hfew : ∀ N (w : Fin k → Fin N), W.wordWeight (fun t => (w t : ℕ)) ≠ 0 →
+      numLetters (fun t => (w t : ℕ)) ≤ k / 2 + 1 ∧ ∀ e, edgeCount (fun t => (w t : ℕ)) e ≠ 1 := by
+    intro N w hw
+    have h1 : ∀ e, edgeCount (fun t => (w t : ℕ)) e ≠ 1 := fun e he =>
+      hw (wordWeightVanishes Ω μ W k _ ⟨e, he⟩)
+    exact ⟨vertexBound k _ h1, h1⟩
+  rcases Nat.even_or_odd k with ⟨m, hm⟩ | ⟨m, hm⟩
+  · -- even `k = 2m`: the tree words give `Cat(m)`, the others `O(1/N)`
+    obtain rfl : k = 2 * m := by omega
+    have hm1 : 1 ≤ m := by omega
+    have hsc : (semicircleMoment (2 * m) : ℝ) = catalan m := by simp [semicircleMoment]
+    rw [hsc]
+    have hdec : ∀ N : ℕ, 1 ≤ N → ∃ R : ℝ, |R| ≤ C * (N ^ m * m ^ (2 * m)) ∧
+        ∑ w : Fin (2 * m) → Fin N, W.wordWeight (fun t => (w t : ℕ)) =
+          ((catalan m * N.descFactorial (m + 1) : ℕ) : ℝ) + R := by
+      intro N hN
+      refine ⟨∑ w : Fin (2 * m) → Fin N,
+        if IsTreeWord (fun t => (w t : ℕ)) then 0 else W.wordWeight (fun t => (w t : ℕ)), ?_, ?_⟩
+      · calc _ ≤ ∑ w : Fin (2 * m) → Fin N,
+              |if IsTreeWord (fun t => (w t : ℕ)) then 0 else W.wordWeight (fun t => (w t : ℕ))| :=
+            Finset.abs_sum_le_sum_abs _ _
+          _ ≤ ∑ w : Fin (2 * m) → Fin N, if #(univ.image w) ≤ m then C else 0 := by
+            refine Finset.sum_le_sum fun w _ => ?_
+            split_ifs with hT hL hL
+            · simpa using hC0
+            · simp
+            · exact hC _
+            · by_contra hne
+              have hw0 : W.wordWeight (fun t => (w t : ℕ)) ≠ 0 := fun h => hne (by simp [h])
+              obtain ⟨hl, h1⟩ := hfew N w hw0
+              rw [numLetters_val] at hl
+              rw [show 2 * m / 2 = m by omega] at hl
+              rcases Nat.lt_or_ge (#(univ.image w)) (m + 1) with hlt | hge
+              · exact hL (by omega)
+              · exact hT (vertexBoundEq m _ hm1 h1 (by rw [numLetters_val]; omega))
+          _ = C * #{w : Fin (2 * m) → Fin N | #(univ.image w) ≤ m} := by
+            rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul,
+              mul_comm]
+          _ ≤ C * (N ^ m * m ^ (2 * m)) := by
+            gcongr
+            exact_mod_cast card_words_le hN
+      · have hsplit : ∀ w : Fin (2 * m) → Fin N, W.wordWeight (fun t => (w t : ℕ)) =
+            (if IsTreeWord (fun t => (w t : ℕ)) then 1 else 0) +
+              (if IsTreeWord (fun t => (w t : ℕ)) then 0 else W.wordWeight (fun t => (w t : ℕ))) := by
+          intro w
+          split_ifs with h
+          · simp [treeWordWeight Ω μ W m _ h]
+          · simp
+        rw [Finset.sum_congr rfl fun w _ => hsplit w, Finset.sum_add_distrib, Finset.sum_boole]
+        congr 1
+        have hc := cardTreeWords m N hm1
+        rw [Nat.card_eq_fintype_card, Fintype.card_subtype] at hc
+        exact_mod_cast hc
+    have hscale : ∀ N : ℕ, 1 ≤ N → (N : ℝ)⁻¹ * (√(N : ℝ))⁻¹ ^ (2 * m) = ((N : ℝ) ^ (m + 1))⁻¹ := by
+      intro N hN
+      rw [inv_pow, pow_mul, Real.sq_sqrt (Nat.cast_nonneg _), pow_succ, mul_inv, mul_comm]
+    set a : ℕ → ℝ := fun N => (catalan m : ℝ) * ((N.descFactorial (m + 1) : ℝ) / (N : ℝ) ^ (m + 1))
+      with ha
+    have hconv : Tendsto a atTop (𝓝 (catalan m : ℝ)) := by
+      rw [show (catalan m : ℝ) = catalan m * 1 by ring]
+      exact (tendsto_descFactorial_div m).const_mul _
+    have hdiff : Tendsto (fun N => expMoment W N (2 * m) - a N) atTop (𝓝 0) := by
+      refine squeeze_zero_norm' ?_ ((tendsto_const_div_atTop_nhds_zero_nat
+        (C * (m : ℝ) ^ (2 * m))))
+      filter_upwards [eventually_ge_atTop 1] with N hN
+      have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+      obtain ⟨R, hR, hS⟩ := hdec N hN
+      rw [expMomentWordExpansion Ω μ W N (2 * m) hN hk, hscale N hN, hS, Real.norm_eq_abs, ha]
+      have : ((N : ℝ) ^ (m + 1))⁻¹ * (((catalan m * N.descFactorial (m + 1) : ℕ) : ℝ) + R) -
+          (catalan m : ℝ) * ((N.descFactorial (m + 1) : ℝ) / (N : ℝ) ^ (m + 1)) =
+          R / (N : ℝ) ^ (m + 1) := by
+        push_cast; field_simp; ring
+      rw [this, abs_div, abs_of_pos (show (0 : ℝ) < (N : ℝ) ^ (m + 1) by positivity),
+        div_le_div_iff₀ (by positivity) hN0]
+      calc |R| * N ≤ C * (N ^ m * m ^ (2 * m)) * N := by gcongr
+        _ = C * m ^ (2 * m) * N ^ (m + 1) := by ring
+    have := hdiff.add hconv
+    simpa using this
+  · -- odd `k = 2m + 1`: every word is `O(N^{m+1})`, against `N^{m + 3/2}`
+    obtain rfl : k = 2 * m + 1 := hm
+    have hsc : (semicircleMoment (2 * m + 1) : ℝ) = 0 := by
+      simp [semicircleMoment]
+    rw [hsc]
+    have hb : Tendsto (fun N : ℕ => C * ((m : ℝ) + 1) ^ (2 * m + 1) * (√(N : ℝ))⁻¹) atTop (𝓝 0) := by
+      have h1 : Tendsto (fun N : ℕ => (√(N : ℝ))⁻¹) atTop (𝓝 0) :=
+        tendsto_inv_atTop_zero.comp (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
+      simpa using h1.const_mul (C * ((m : ℝ) + 1) ^ (2 * m + 1))
+    refine squeeze_zero_norm' ?_ hb
+    filter_upwards [eventually_ge_atTop 1] with N hN
+    have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+    have hs0 : (0 : ℝ) < √(N : ℝ) := Real.sqrt_pos.2 hN0
+    rw [expMomentWordExpansion Ω μ W N (2 * m + 1) hN hk, Real.norm_eq_abs]
+    have hS : |∑ w : Fin (2 * m + 1) → Fin N, W.wordWeight (fun t => (w t : ℕ))| ≤
+        C * (N ^ (m + 1) * (m + 1) ^ (2 * m + 1)) := by
+      calc _ ≤ ∑ w : Fin (2 * m + 1) → Fin N, |W.wordWeight (fun t => (w t : ℕ))| :=
+            Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ w : Fin (2 * m + 1) → Fin N, if #(univ.image w) ≤ m + 1 then C else 0 := by
+          refine Finset.sum_le_sum fun w _ => ?_
+          split_ifs with hL
+          · exact hC _
+          · by_contra hne
+            have hw0 : W.wordWeight (fun t => (w t : ℕ)) ≠ 0 := fun h => hne (by simp [h])
+            obtain ⟨hl, -⟩ := hfew N w hw0
+            rw [numLetters_val, show (2 * m + 1) / 2 = m by omega] at hl
+            exact hL hl
+        _ = C * #{w : Fin (2 * m + 1) → Fin N | #(univ.image w) ≤ m + 1} := by
+          rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul,
+            mul_comm]
+        _ ≤ C * (N ^ (m + 1) * (m + 1) ^ (2 * m + 1)) := by
+          gcongr
+          exact_mod_cast card_words_le hN
+    have hsq : (√(N : ℝ)) ^ 2 = N := Real.sq_sqrt (Nat.cast_nonneg _)
+    rw [abs_mul, abs_of_pos (by positivity)]
+    calc (N : ℝ)⁻¹ * (√(N : ℝ))⁻¹ ^ (2 * m + 1) * |∑ w : Fin (2 * m + 1) → Fin N,
+          W.wordWeight (fun t => (w t : ℕ))|
+        ≤ (N : ℝ)⁻¹ * (√(N : ℝ))⁻¹ ^ (2 * m + 1) * (C * (N ^ (m + 1) * (m + 1) ^ (2 * m + 1))) := by
+          gcongr
+      _ = C * ((m : ℝ) + 1) ^ (2 * m + 1) * (√(N : ℝ))⁻¹ := by
+          obtain ⟨s, hs⟩ : ∃ s, s = √(N : ℝ) := ⟨_, rfl⟩
+          rw [← hs] at hsq hs0 ⊢
+          rw [← hsq]
+          have hne : s ≠ 0 := hs0.ne'
+          simp only [inv_pow]
+          field_simp
+          ring
 
 end Lightlike.RandomGeometry.Wigner

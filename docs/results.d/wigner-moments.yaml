@@ -7,5 +7,16 @@
   tier: established
   source: pending
   review: kernel-checked
-  note: "Anderson–Guionnet–Zeitouni, An Introduction to Random Matrices, §2.1, (2.1.1)–(2.1.2) define the matrices; the Lean statement keeps their hypotheses (real symmetric, i.i.d. families, all absolute moments finite). The general moment convergence (their Lemma 2.1.6) is stated as WignerMomentsConverge and not proven here. semicircleMoment 2, 4, 6, 8 = 1, 2, 5, 14 are the Catalan values. The Hermitian case is defined as well (HermitianWignerEntries: complex entries with E Z = 0, E |Z|² = 1, real diagonal; the matrix is Hermitian), without moment results."
+  note: "Anderson–Guionnet–Zeitouni, An Introduction to Random Matrices, §2.1, (2.1.1)–(2.1.2) define the matrices; the Lean statement keeps their hypotheses (real symmetric, i.i.d. families, all absolute moments finite). The general moment convergence (their Lemma 2.1.6) is stated as WignerMomentsConverge and proven in WignerWords.lean (wignerMomentsConverge). semicircleMoment 2, 4, 6, 8 = 1, 2, 5, 14 are the Catalan values. The Hermitian case is defined as well (HermitianWignerEntries: complex entries with E Z = 0, E |Z|² = 1, real diagonal; the matrix is Hermitian), without moment results."
+  since: unreleased
+- id: LL-XXXX-q
+  title: "Wigner's theorem by moments: for a Wigner matrix in the sense of Anderson, Guionnet and Zeitouni (independent i.i.d. centred real entries Z_{ij}, i < j, of variance 1 and diagonal entries Y_i, all moments finite, X_N = (entries)/√N symmetric), the expected moments (1/N) E tr X_N^k converge to the Catalan number C_{k/2} for even k and to 0 for odd k"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/RandomMatrix/WignerWords.lean
+  decls: [Lightlike.RandomGeometry.Wigner.wignerMomentsConverge, Lightlike.RandomGeometry.Wigner.expMomentWordExpansion, Lightlike.RandomGeometry.Wigner.wordWeightVanishes, Lightlike.RandomGeometry.Wigner.wordWeightBounded, Lightlike.RandomGeometry.Wigner.vertexBound, Lightlike.RandomGeometry.Wigner.vertexBoundEq, Lightlike.RandomGeometry.Wigner.treeWordWeight, Lightlike.RandomGeometry.Wigner.cardTreeWords, Lightlike.RandomGeometry.TreeWords.card_treeWords]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Anderson–Guionnet–Zeitouni, An Introduction to Random Matrices, Lemma 2.1.6 (the expected moments m_k^N → m_k), with the hypotheses (2.1.1)–(2.1.2); the statement is WignerMomentsConverge of WignerMoments.lean. The proof follows their §2.1.3 in seven proven steps: the expansion of the expected moment into closed words; a word with an edge used once has expectation 0 (independence, centred entries); word expectations are bounded uniformly (Hölder and identical distribution); a word with every edge used at least twice has at most k/2 + 1 letters, with equality only for tree words; a tree word has expectation 1; and there are Cat(m) N (N − 1) ⋯ (N − m) tree words of length 2m (TreeWords.lean: a depth-first stack machine, whose runs on one Dyck word are counted by the choice of new letters). The remaining words have at most ⌈k/2⌉ − [k even] letters, hence O(N^{(k+1)/2}) of them, which is o(N^{1 + k/2}). Lemma 2.1.7 (convergence in probability) and Theorem 2.1.1 (weak convergence) are not part of this entry. Numerical check (Python, outside the repository): the tree-word count for m = 1, 2, 3 and N ≤ 5, and the vertex bound and its equality case for k ≤ 7, by enumeration."
   since: unreleased
