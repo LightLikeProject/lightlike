@@ -458,7 +458,9 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 111. Lightlike/OperatorAlgebras/SecondQuantFinite.lean - `OperatorAlgebras.SecondQuantFinite.IsModeAlgebra`, `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_car`,
     `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ccr`, `OperatorAlgebras.SecondQuantFinite.IsModeAlgebra.four`, `OperatorAlgebras.SecondQuantFinite.commutator_number`, `OperatorAlgebras.SecondQuantFinite.dGamma`,
     `OperatorAlgebras.SecondQuantFinite.dGamma_sub`, `OperatorAlgebras.SecondQuantFinite.dGamma_mul`, `OperatorAlgebras.SecondQuantFinite.commutator_dGamma`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creation`,
-    `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator`
+    `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator`,
+    `OperatorAlgebras.SecondQuantFinite.creVec`, `OperatorAlgebras.SecondQuantFinite.annVec`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creVec`,
+    `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annVec`
 112. Lightlike/OperatorAlgebras/TestsSecondQuantFinite.lean - `OperatorAlgebras.SecondQuantFinite.annOne`, `OperatorAlgebras.SecondQuantFinite.creOne`, `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_oneMode`,
     `OperatorAlgebras.SecondQuantFinite.dGamma_oneMode`, `OperatorAlgebras.SecondQuantFinite.not_isModeAlgebra_oneMode_boson`
 113. Lightlike/OperatorAlgebras/SecondQuantLadder.lean - `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ladderSystem`, `OperatorAlgebras.SecondQuantFinite.dGamma_ladderSystem`
