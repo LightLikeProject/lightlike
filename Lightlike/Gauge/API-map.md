@@ -60,6 +60,9 @@ algebra `A` (for example the smooth functions on a symplectic manifold) and a li
 `{μ x, μ y} = μ [x, y]` (an equivariant moment map), the BRST complex `Λ𝔤* ⊗ Λ𝔤 ⊗ A` with `D = (-1)^c δ_K + δ_1`
 squares to zero, where `δ_K e_i = μ(e_i)` is the Koszul differential and `δ_1` is the Chevalley–Eilenberg differential of
 the module `Λ𝔤 ⊗ A` (adjoint action on `Λ𝔤`, `{μ x, ·}` on `A`) [20] {6}.
+The ghost term `-Σ_i Σ_{j<k} f_{jk}^i c^j c^k ι_i` of `δ_1` cannot be dropped: for `su(2)` (`ℝ³` with the cross
+product) and any Poisson algebra, `D'²(e_1)` without it has the coefficient `1` at `c^1 c^2 ⊗ e_2`, while on the model
+`A = ℝ`, `{·,·} = 0`, `μ = 0` the full `D` squares to zero [21] {6}.
 
 ## Lean References
 
@@ -100,6 +103,8 @@ the module `Λ𝔤 ⊗ A` (adjoint action on `Λ𝔤`, `{μ x, ·}` on `A`) [20]
 18. Lightlike/Gauge/BRST/KoszulResolution.lean - `Gauge.BRST.koszul_resolution`
 19. Lightlike/Gauge/BRST/CEComplex.lean - `Gauge.BRST.ceD_ceD`
 20. Lightlike/Gauge/BRST/BRSTSquare.lean - `Gauge.BRST.brstD_brstD`
+21. Lightlike/Gauge/BRST/BRSTGhostTerm.lean - `Gauge.BRST.brst_ghost_term_needed`,
+    `Gauge.BRST.brst_ghost_term_needed_model`
 
 ## References
 
