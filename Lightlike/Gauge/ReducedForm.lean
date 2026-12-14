@@ -90,4 +90,12 @@ theorem reducedForm_isAlt (hσ : σ.IsAlt) (hr : σ.IsRefl) (hD : IsIsotropicSub
   induction m using Submodule.Quotient.induction_on with
   | H u => rw [reducedForm_mk]; exact hσ _
 
+/-- **The descended form is reflexive**: `Ω ([u], [v]) = 0` implies `Ω ([v], [u]) = 0`, as for `σ`. -/
+theorem reducedForm_isRefl (hr : σ.IsRefl) (hD : IsIsotropicSub σ D) : (reducedForm hr hD).IsRefl := by
+  intro m n
+  induction m using Submodule.Quotient.induction_on with
+  | H u =>
+    induction n using Submodule.Quotient.induction_on with
+    | H v => rw [reducedForm_mk, reducedForm_mk]; exact hr _ _
+
 end Lightlike.Gauge
