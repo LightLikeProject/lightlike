@@ -2,13 +2,13 @@
 # Do not edit by hand.
 # The plan only: who works on a task, and whether it is done, is on its GitHub issue.
 summary:
-  tasks: 317
-  by_kind: {"milestone": 221, "proof": 73, "upstream": 23}
-  by_size: {"S": 25, "M": 124, "L": 115, "R": 50}
-  by_difficulty: {"intermediate": 149, "advanced": 83, "research-level": 85}
-  by_area: {"geometry": 51, "cosmology": 29, "semiclassical": 9, "cft": 5, "dynamics": 3, "gauge-constrained": 13, "harmonic-analysis": 17, "operator-algebras": 22, "asymptotics": 5, "qft-rg": 6, "pl-topology": 15, "quantum-groups": 11, "random-geometry": 5, "asymptotic-safety": 4, "canonical-qg": 16, "causal-sets": 12, "dynamical-triangulations": 5, "gft-tensor": 8, "holography": 8, "low-dim-gravity": 7, "matrix-models": 5, "ncg": 6, "perturbative-qg": 8, "regge": 6, "spin-foams": 20, "string-theory": 11, "twistors": 6, "other": 4}
-  by_source_class: {"sourced": 289, "structural": 23, "exploratory": 1, "conjecture": 4}
-  by_priority_basis: {"canonical": 142, "highly cited": 83, "unlocks many": 5, "recent": 14, "other": 50}
+  tasks: 318
+  by_kind: {"milestone": 221, "proof": 74, "upstream": 23}
+  by_size: {"S": 26, "M": 124, "L": 115, "R": 50}
+  by_difficulty: {"intermediate": 150, "advanced": 83, "research-level": 85}
+  by_area: {"geometry": 51, "cosmology": 29, "semiclassical": 9, "cft": 5, "dynamics": 3, "gauge-constrained": 14, "harmonic-analysis": 17, "operator-algebras": 22, "asymptotics": 5, "qft-rg": 6, "pl-topology": 15, "quantum-groups": 11, "random-geometry": 5, "asymptotic-safety": 4, "canonical-qg": 16, "causal-sets": 12, "dynamical-triangulations": 5, "gft-tensor": 8, "holography": 8, "low-dim-gravity": 7, "matrix-models": 5, "ncg": 6, "perturbative-qg": 8, "regge": 6, "spin-foams": 20, "string-theory": 11, "twistors": 6, "other": 4}
+  by_source_class: {"sourced": 290, "structural": 23, "exploratory": 1, "conjecture": 4}
+  by_priority_basis: {"canonical": 143, "highly cited": 83, "unlocks many": 5, "recent": 14, "other": 50}
 tasks:
   - id: "T-GE1"
     kind: "milestone"
@@ -1940,11 +1940,11 @@ tasks:
     file: "Tasks/GC4/T_GC4_P1.lean"
     decl: "Lightlike.Gauge.Reduction.quotient_isPrincipalBundle"
     routes: ["Slice theorem: for each p, the orbit map g ↦ g • p is an injective immersion (freeness), proper (properness), hence an embedding; a transverse slice S through p gives the chart G × S → M; properness makes the quotient Hausdorff (Cannas da Silva, proof of Theorem 23.4, with properness in place of compactness)."]
-    lock: "7f163ae10dd8fc52"
+    lock: "117304b2396ca256"
     labels: ["proof-task", "area: gauge-constrained", "size: L", "research-level"]
   - id: "T-GC4-P2"
     kind: "proof"
-    title: "A level set of a regular value of a smooth map is a closed embedded submanifold whose tangent space is the kernel of the differential"
+    title: "A level set of a regular value of a smooth map between manifolds is a closed embedded submanifold whose tangent space is the kernel of the differential"
     milestone: "GC4"
     area: "gauge-constrained"
     tier: "established"
@@ -1958,8 +1958,9 @@ tasks:
     deps: []
     file: "Tasks/GC4/T_GC4_P2.lean"
     decl: "Lightlike.Gauge.Reduction.levelSet_isSubmanifold"
-    routes: ["In a chart, the implicit function theorem (Mathlib's `HasStrictFDerivAt.implicitFunction` / `ImplicitFunctionData`) straightens f near each point of the level set; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."]
-    lock: "aff8a0901582f032"
+    promoted_to: "Lightlike.Gauge.Reduction.regularLevelSet_isSubmanifold"
+    routes: ["Near a point of the level set, compose f with the chart of N at c: on the open preimage of the chart's source the level set is the level set of a map into the model space EN. The submersion normal form (`Lightlike.Geometry.Submanifold.exists_submersionChart`, from the C^∞ inverse function theorem) straightens that map near each point; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."]
+    lock: "2fce46fa5a253c82"
     labels: ["proof-task", "area: gauge-constrained", "size: L", "advanced"]
   - id: "T-GC4-P3"
     kind: "proof"
@@ -1998,7 +1999,7 @@ tasks:
     file: "Tasks/GC4/T_GC4_P4.lean"
     decl: "Lightlike.Gauge.Reduction.marsden_weinstein_zero"
     routes: ["T-GC4-P2 for μ⁻¹(0), T-GC4-P1 for the free proper action on it, T-GC4-P3 with the linear reduction `reducedForm` (Lightlike/Gauge/ReducedForm.lean) at each point for the form on T_[p] = T_p μ⁻¹(0) / T_p O_p; smoothness and closedness through local sections of the principal bundle (Cannas da Silva, §23.3)."]
-    lock: "152c4c9ade73e449"
+    lock: "29543417eb7db292"
     labels: ["proof-task", "area: gauge-constrained", "size: XL", "research-level"]
   - id: "T-GC4-P5"
     kind: "proof"
@@ -2016,6 +2017,7 @@ tasks:
     deps: []
     file: "Tasks/GC4/T_GC4_P5.lean"
     decl: "Lightlike.Gauge.Reduction.circle_reducedSpace"
+    promoted_to: "Lightlike.Gauge.Reduction.circle_reducedSpace_isSymplectic"
     routes: ["T-GC4-P2 for the constraint map (φ₀, φ₁) : ℝ² × ℝ² → ℝ², regular on the surface (`circle_bracketMatrix`: the gradients are independent); nondegeneracy from `circle_bracketMatrix` (the bracket {φ₀, φ₁} = 2|q|² ≠ 0) and `tangentSub_orthogonal`."]
     lock: "bc7b285f2c2daeb7"
     labels: ["proof-task", "area: gauge-constrained", "size: M", "intermediate"]
@@ -2077,6 +2079,26 @@ tasks:
     routes: ["For fixed g, x ↦ ⟨μ(g•x), X⟩ − ⟨μ(x), Ad_{g⁻¹}X⟩ has zero differential (the moment property, Ω-invariance of the action, and g_*(Ad_{g⁻¹}X)# = X#), so it is constant on the connected M; call the constant σ(g). For the isotropy, take x₀ ∈ μ⁻¹(ν): g•x₀ ∈ μ⁻¹(ν) gives one direction, and the relation at g⁻¹ the other."]
     lock: "b28d0b06be70412a"
     labels: ["proof-task", "area: gauge-constrained", "size: M", "intermediate"]
+  - id: "T-GC4-P9"
+    kind: "proof"
+    title: "The particle on a circle: the constraint map (φ₀, φ₁) : ℝ² × ℝ² → ℝ² is smooth, its zero set is the constraint surface, and 0 is a regular value"
+    milestone: "GC4"
+    area: "gauge-constrained"
+    tier: "established"
+    source_class: "sourced"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    priority: 1
+    priority_basis: "canonical"
+    size: "S"
+    difficulty: "intermediate"
+    mode: "non-exclusive"
+    deps: []
+    file: "Tasks/GC4/T_GC4_P9.lean"
+    decl: "Lightlike.Gauge.Reduction.circle_constraintMap_regular"
+    promoted_to: "Lightlike.Gauge.Reduction.circle_constraintMap_isRegular"
+    routes: ["Smoothness: each coordinate is a polynomial in (p, q) (inner products of continuous linear projections). Zero set: unfold constraintSet and funext over Fin 2. Regularity: the derivative at x is v ↦ (⟨grad φ₀, v⟩, ⟨grad φ₁, v⟩); on the surface the gradients are independent (circle_bracketMatrix, the bracket 2|q|² ≠ 0), so its range has dimension 2 = dim ℝ²."]
+    lock: "1b901db30f54e1be"
+    labels: ["proof-task", "area: gauge-constrained", "size: S", "intermediate"]
   - id: "T-GC5"
     kind: "milestone"
     title: "First-order gravity: Palatini and Holst actions, Ashtekar–Barbero variables"
