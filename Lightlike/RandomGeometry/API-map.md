@@ -40,6 +40,10 @@ face of the corner; it keeps the Euler characteristic and connectivity, and the 
 darts of the bipartition, so rooted planar maps with n edges and rooted planar quadrangulations with n faces
 correspond [9]. Tutte's count therefore depends only on the Cori–Vauquelin–Schaeffer bijection, which is stated,
 not yet proven.
+Toward it, the contour of a labelled plane forest is encoded as a non-crossing chord diagram with labels, and
+labelled forests with e edges correspond to valid labelled chord diagrams on 2e points [10]; a chord diagram
+read as a one-face map is planar exactly when its chords do not cross, so the contour map of a plane tree is a
+planar map with one face [11].
 
 ## Lean References
 
@@ -65,6 +69,12 @@ not yet proven.
 9. Lightlike/RandomGeometry/PlanarMaps/TutteMap.lean - `RandomGeometry.PlanarMap.mapsEquivQuadrangulations`,
    `RandomGeometry.PlanarMap.tutteCount_of_cvs`, `RandomGeometry.PlanarMap.PreMap.tutte`,
    `RandomGeometry.PlanarMap.PreMap.euler_tutte`, `RandomGeometry.PlanarMap.PreMap.isConnected_tutte_iff`
+10. Lightlike/RandomGeometry/PlanarMaps/ChordForests.lean - `RandomGeometry.PlanarMap.LTree.forestsEquivChords`,
+   `RandomGeometry.PlanarMap.LTree.forestChord_spec`, `RandomGeometry.PlanarMap.LTree.forestLabel_spec`,
+   `RandomGeometry.PlanarMap.LTree.exists_forest`, `RandomGeometry.PlanarMap.LTree.forest_injective`
+11. Lightlike/RandomGeometry/PlanarMaps/ChordTrees.lean - `RandomGeometry.PlanarMap.isPlanar_contourMap`,
+   `RandomGeometry.PlanarMap.numCycles_chordσ`, `RandomGeometry.PlanarMap.nonCrossing_of_numCycles`,
+   `RandomGeometry.PlanarMap.numCycles_chordσ_remove`, `RandomGeometry.PlanarMap.numCycles_of_intertwine`
 
 ## References
 
