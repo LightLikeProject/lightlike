@@ -9829,7 +9829,7 @@
   file: Lightlike/Canonical/SpinNetworkBasis/Span.lean
   decls: [Lightlike.Canonical.SpinNetworkBasis.spinNetwork, Lightlike.Canonical.SpinNetworkBasis.spinNetwork_mem_gaugeInv, Lightlike.Canonical.SpinNetworkBasis.gaugeInv_eq_closure_spinNetwork]
   status: partial
-  gap: "Baez, Lemma 3, states the spanning for every compact connected gauge group and also gives an orthonormal basis of spin-network states (orthonormal bases of the Inv(v, ρ)); here only the spanning clause is proved, and only for G = SU(2)."
+  gap: "Baez, Lemma 3, states the spanning for every compact Lie group G (the standing assumption of his Section 2) and also gives an orthonormal basis of spin-network states (orthonormal bases of the Inv(v, ρ)); here only the spanning clause is proved, and only for G = SU(2)."
   tier: established
   source:
     refs:
