@@ -8,6 +8,8 @@ killed by every `annV u`. By irreducibility some word `Ψ = creV(b_{j₁}) ⋯ c
 killed by `annV (b_j)` for `j ∉ {j₁, …, j_r}`. Pairing `annV (b_j) Ψ = 0` with `a*(x) Ω₀` gives
 `⟪a*(α b_j) a*(x) Ω₀, Ψ⟫ = -conj ⟪β b_j, x⟫ ⟪Ω₀, Ψ⟫`, and the two-particle components of `Ψ` bound the left side in the
 square sum over `j`, `x = b_i`.
+
+Conversely, a unit vacuum of the transformed modes gives an implementer (`exists_implementer`, `CARShale.lean`).
 -/
 
 open scoped InnerProductSpace ComplexConjugate
