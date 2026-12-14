@@ -38,7 +38,12 @@ for every `λ`, `-26` at `λ = 2` [6] {1}, and the Neveu–Schwarz Majorana ferm
 modules (multisets of modes) the βγ system with `[γ_m, βₙ] = δ_{m+n,0}` satisfies them with `c = 2(6λ² - 6λ + 1)`,
 `11` at `λ = 3/2` [8] {1}. The modes are integer for every `λ`; the central charge does not depend on the sector. The
 central charge of a nontrivial module is unique, and the ghost central charges cancel against free fields:
-`-26 + 26 · 1 = 0` and `-26 + 11 + 10 · 1 + 10 · ½ = 0`, as sums of central charges of separate modules [9]. The Kac
+`-26 + 26 · 1 = 0` and `-26 + 11 + 10 · 1 + 10 · ½ = 0`, as sums of central charges of separate modules [9]. Vertex
+algebras: fields in modes that are pairwise local and translation covariant, regular on a vacuum killed by the
+translation, and whose monomials span the space, extend to a state-field correspondence satisfying the vertex algebra
+axioms with locality (the reconstruction theorem) [11], and the free boson at momentum `0` with `ω = ½ a₋₁² |0⟩`,
+central charge `1` and the grading by degree is a vertex operator algebra (the Heisenberg vertex operator algebra)
+[12]; no source location has been compared with either yet. The Kac
 determinant at higher levels and tensor products of modules are not covered yet. [TODO]
 
 ## Lean References
@@ -85,6 +90,10 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.virasoro_perfect`, `Lightlike.CFT.virasoroCocycleVec`, `Lightlike.CFT.witt_twoCocycle_eq_vec`,
    `Lightlike.CFT.witt_twoCocycle_unique_vec`, `Lightlike.CFT.virasoro_isCentralExtension`,
    `Lightlike.CFT.virasoro_universal`
+11. Lightlike/CFT/VOAReconstruction.lean - `Lightlike.CFT.vfield_eq_zero`, `Lightlike.CFT.vRecY`,
+   `Lightlike.CFT.vReconstruction`, `Lightlike.CFT.vRecY_mode_mem`, `Lightlike.CFT.vToVO`
+12. Lightlike/CFT/VOAHeisenberg.lean - `Lightlike.CFT.heisω`, `Lightlike.CFT.heisY_ω`, `Lightlike.CFT.heisenbergVOA`,
+   `Lightlike.CFT.heisenberg_isVOA`
 
 ## References
 
