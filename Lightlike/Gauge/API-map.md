@@ -47,6 +47,12 @@ origin to `0` outside a ball, satisfies these hypotheses and has winding number 
 exactly `−8π²κ` [16]. Hence `exp(i S_CS)` is invariant under it for every such field exactly
 when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes sign [17] {5}.
 
+The Koszul complex of a smooth map `Φ : M → ℝᵏ` on a smooth manifold, with `0` a regular value, has the smooth chains
+`Σ_S c_S e_S` and the contraction `(dc)_S = Σ_{i ∉ S} ε(i, S) Φ_i c_{S ∪ {i}}` with `d² = 0`; it is an acyclic resolution
+of the smooth functions on `Φ⁻¹(0)`: exact in positive degrees, the smooth functions vanishing on `Φ⁻¹(0)` are the ideal
+`(Φ₁, …, Φ_k)`, and every function on `Φ⁻¹(0)` that is locally the restriction of a smooth function is globally one
+[18] {6}. For a Hamiltonian action, `Φ` is the moment map in a basis.
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -83,6 +89,7 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
     `Gauge.ChernSimons.integral_rsq_eq`
 17. Lightlike/Gauge/ChernSimons/LevelQuantization.lean - `Gauge.ChernSimons.exp_chernSimons_basicMap_iff`,
     `Gauge.ChernSimons.exp_chernSimons_basicMap_wrong`, `Gauge.ChernSimons.not_quantised_wrong`
+18. Lightlike/Gauge/BRST/KoszulResolution.lean - `Gauge.BRST.koszul_resolution`
 
 ## References
 
@@ -91,3 +98,5 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
 3. A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764, Springer (2001), Lemma 23.3.
 4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
 5. G. V. Dunne, *Aspects of Chern–Simons theory*, arXiv:hep-th/9902115, Section 2.6, eqs. (55)–(59).
+6. J. M. Figueroa-O'Farrill, T. Kimura, *Homological approach to symplectic reduction*, preprint (Leuven/Austin, 1991),
+   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7).
