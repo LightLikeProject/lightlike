@@ -1,5 +1,7 @@
 import Lightlike.Engine.FreeRibbon
 import Lightlike.TemperleyLieb.CrossingCup
+import Lightlike.TemperleyLieb.CapShift
+import Lightlike.TemperleyLieb.RainbowCross
 
 /-!
 # The evaluation of the free ribbon category into the Temperley–Lieb model
@@ -48,10 +50,93 @@ theorem not_isLocal_Vop_inadmissible (q : kˣ) : ¬ IsLocal 2 0 (Vop q 0 0 ((0 +
   have := congrFun ((Finsupp.single_left_inj one_ne_zero).1 e) 0
   simp [pre, tl] at this
 
+/-- A crossing with any scalar lies in the subalgebra of the strands it touches. -/
+theorem cross_mem_CSub (a : kˣ) (c : k) {m N : ℕ} (hm : m < N) : cross c (eA a) m ∈ CSub (a ^ 2) N := by
+  unfold cross eA
+  refine Subalgebra.add_mem _ (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _) (Subalgebra.smul_mem _ ?_ _)
+  exact Algebra.subset_adjoin ⟨m, hm, rfl⟩
+
+/-- A strand crossing with any scalar lies in the subalgebra of the strands it touches. -/
+theorem strandT_mem_CSub (a : kˣ) (c : k) (s : ℕ) {N : ℕ} :
+    ∀ n, s + n ≤ N → strandT c (eA a) s n ∈ CSub (a ^ 2) N
+  | 0, _ => by simp [strandT]
+  | n + 1, h => Subalgebra.mul_mem _ (strandT_mem_CSub a c s n (by omega)) (cross_mem_CSub a c (by omega))
+
+/-- A bundle crossing with any scalar lies in the subalgebra of the strands it touches. -/
+theorem bundleX_mem_CSub (a : kˣ) (c : k) (s m : ℕ) {N : ℕ} : ∀ n, s + m + n ≤ N + 1 → 0 < m →
+    bundleX c (eA a) s m n ∈ CSub (a ^ 2) N
+  | 0, _, _ => by simp [bundleX]
+  | n + 1, h, hm => Subalgebra.mul_mem _ (strandT_mem_CSub a c (s + n) m (by omega))
+      (bundleX_mem_CSub a c s m n (by omega) hm)
+
+/-- **A bundle crossing with any scalar commutes with the operators translated beyond its strands** (main's
+`bundleX_comm_sh` is the scalar `a`; the inverse crossing uses `a⁻¹` with the generators at `q = a²`). -/
+theorem bundleX_comm_sh_any (a : kˣ) (c : k) (s m n : ℕ) {t : ℕ} (ht : s + m + n ≤ t)
+    (Y : Module.End k (ModelSpace k)) :
+    bundleX c (eA a) s m n * sh t Y = sh t Y * bundleX c (eA a) s m n := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · induction n with
+    | zero => simp [bundleX]
+    | succ n ih => simp only [bundleX, strandT, one_mul]; exact ih (by omega)
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [bundleX]
+  exact CSub_comm_sh (a ^ 2) (N := s + m + n - 1) (by omega) (bundleX_mem_CSub a c s m n (by omega) hm) Y
+
+/-- The colour sum of a cons. -/
+lemma colSum_cons (ν : L → ℕ) (ℓ : L) (X : List L) : colSum ν (ℓ :: X) = ν ℓ + colSum ν X := by
+  simp [colSum]
+
+/-- **The projectors of the strands `X` are local** to their model strands. -/
+theorem projOn_local (a : kˣ) (ν : L → ℕ) :
+    ∀ X : List L, IsLocal (colSum ν X) (colSum ν X) (projOn (k := k) a ν X)
+  | [] => fun Y => by simp [projOn, colSum]
+  | ℓ :: X => fun Y => by
+    rw [colSum_cons, projOn, mul_assoc, jwAt_comm_sh (a ^ 2) (u := 0) (by omega) Y, ← mul_assoc,
+      ← sh_sh, ← sh_mul, projOn_local a ν X, sh_mul, sh_sh, mul_assoc]
+
 /-- **The built-in generators are local** to their strands. -/
 theorem Gen.op_local (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D)
     (g : Gen L S) : IsLocal (colSum ν g.src) (colSum ν g.tgt) (g.op a ν D) := by
-  sorry
+  intro Y
+  cases g with
+  | cup ℓ =>
+    simp only [Gen.src, Gen.tgt, Gen.op, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    rw [mul_assoc, nestCup_comm_sh (a ^ 2) (s := 0) (l := 0) le_rfl Y,
+      show 0 + 2 * ν ℓ = ν ℓ + ν ℓ by ring, ← mul_assoc, jwAt_comm_sh (a ^ 2) (u := 0) (by omega) Y, mul_assoc]
+  | cap ℓ =>
+    simp only [Gen.src, Gen.tgt, Gen.op, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    have := nestCap_comm_sh (a ^ 2) (s := 0) (l := 0) le_rfl Y (ν ℓ)
+    rwa [show 0 + 2 * ν ℓ = ν ℓ + ν ℓ by ring] at this
+  | jw ℓ =>
+    simp only [Gen.src, Gen.tgt, Gen.op, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    exact jwAt_comm_sh (a ^ 2) (u := 0) (by omega) Y
+  | V x y e =>
+    simp only [Gen.src, Gen.tgt, Gen.op, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    split_ifs with h
+    · obtain ⟨h1, h2, h3, h4⟩ := h
+      have := Vop_comm_sh (a ^ 2) (a := ν x) (b := ν y) (e := (ν x + ν y - ν e) / 2) (by omega) (by omega) Y
+      rwa [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega] at this
+    · simp
+  | W x y e =>
+    simp only [Gen.src, Gen.tgt, Gen.op, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    split_ifs with h
+    · obtain ⟨h1, h2, h3, h4⟩ := h
+      have := Wop_comm_sh (a ^ 2) (a := ν x) (b := ν y) (e := (ν x + ν y - ν e) / 2) (by omega) (by omega) Y
+      rwa [show ν x + ν y - 2 * ((ν x + ν y - ν e) / 2) = ν e by omega] at this
+    · simp
+  | X ℓ m s =>
+    simp only [Gen.src, Gen.tgt, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    rw [show ν m + ν ℓ = ν ℓ + ν m by ring]
+    cases s with
+    | pos => exact bundleX_comm_sh_any a (a : k) 0 (ν ℓ) (ν m) (by omega) Y
+    | neg => exact bundleX_comm_sh_any a ((a⁻¹ : kˣ) : k) 0 (ν ℓ) (ν m) (by omega) Y
+  | tw ℓ s =>
+    cases s <;> simp [Gen.op, Gen.src, Gen.tgt]
+  | coupon c =>
+    simp only [Gen.src, Gen.tgt, Gen.op]
+    rw [mul_assoc, mul_assoc, projOn_local a ν _ Y, ← mul_assoc (D c), hD c Y, mul_assoc, ← mul_assoc,
+      projOn_local a ν _ Y]
+    simp only [mul_assoc]
 
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/

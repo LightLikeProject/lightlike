@@ -853,6 +853,30 @@ class FreeRibbon.Good (a : kˣ) (ν : L → ℕ) : Prop extends FreeRibbon.Rigid
   /-- Stand-in: every triple of colours is admissible (see the class docstring). -/
   adm : ∀ x y e : L, Adm (ν x) (ν y) (ν e)
 
+/-- **Non-vacuity** of the conditions with a non-empty band: colour `2` everywhere over `ℚ` at `a = 1` (loop value
+`-2`, `Δ_j = (-1)^j (j + 1) ≠ 0`; `Adm 2 2 2`). -/
+example : FreeRibbon.Good (k := ℚ) (1 : ℚˣ) (fun _ : Unit => 2) := by
+  have h8 : Level (1 : ℚˣ) 8 := by
+    intro j hj
+    interval_cases j <;> norm_num [chebD, loopVal]
+  exact
+    { level := fun _ j hj => h8 j (by omega)
+      levelNat := fun _ _ => h8
+      levelVert := fun _ _ _ => h8
+      adm := fun _ _ _ => by decide }
+
+/-- **Non-vacuity** at a generic parameter: colour `2` everywhere over `ℚ` at `a = 2` (loop value `-17/4`), where
+`a ≠ a⁻¹`, so the crossing and the inverse crossing have different model operators. -/
+example : FreeRibbon.Good (k := ℚ) (Units.mk0 (2 : ℚ) two_ne_zero) (fun _ : Unit => 2) := by
+  have h8 : Level (Units.mk0 (2 : ℚ) two_ne_zero) 8 := by
+    intro j hj
+    interval_cases j <;> norm_num [chebD, loopVal]
+  exact
+    { level := fun _ j hj => h8 j (by omega)
+      levelNat := fun _ _ => h8
+      levelVert := fun _ _ _ => h8
+      adm := fun _ _ _ => by decide }
+
 /-- **Non-vacuity** of the conditions: colour `0` everywhere over `ℚ` at `a = 1` (loop value `-2`). -/
 example : FreeRibbon.Good (k := ℚ) (1 : ℚˣ) (fun _ : Unit => 0) := by
   have h2 : Level (1 : ℚˣ) 2 := by
