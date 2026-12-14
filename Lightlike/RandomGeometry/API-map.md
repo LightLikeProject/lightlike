@@ -43,10 +43,11 @@ not yet proven.
 
 A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
 Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
-odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [10]. The general k is stated, not yet proven; its proof by the
-expansion into closed words is split into statements: the expansion, the vanishing of words with an edge
-used once, a uniform bound, the vertex bound with its equality case, the weight and the Catalan count of
-the tree words [11].
+odd k; for k = 1 and k = 2 they are 0 and 1 + (E Y₁² − 1)/N [10]. The general k is proven by the
+expansion into closed words (wignerMomentsConverge), split into seven statements, all proven: the expansion, the vanishing of
+words with an edge used once, a uniform bound, the vertex bound with its equality case, the weight and the
+Catalan count of the tree words [11]. The count runs a depth-first stack machine along the word: tree words
+are exactly its runs, and the runs of one Dyck word are counted by the choice of the new letters [12].
 
 ## Lean References
 
@@ -76,7 +77,11 @@ the tree words [11].
    `RandomGeometry.Wigner.WignerEntries.expMoment_two`, `RandomGeometry.Wigner.WignerEntries.tendsto_expMoment_two`,
    `RandomGeometry.Wigner.WignerMomentsConverge`
 11. Lightlike/RandomGeometry/RandomMatrix/WignerWords.lean - `RandomGeometry.Wigner.ExpMomentWordExpansion`,
-   `RandomGeometry.Wigner.VertexBound`, `RandomGeometry.Wigner.CardTreeWords`
+   `RandomGeometry.Wigner.VertexBound`, `RandomGeometry.Wigner.CardTreeWords`,
+   `RandomGeometry.Wigner.cardTreeWords`, `RandomGeometry.Wigner.treeWordWeight`,
+   `RandomGeometry.Wigner.wignerMomentsConverge`
+12. Lightlike/RandomGeometry/RandomMatrix/TreeWords.lean - `RandomGeometry.TreeWords.card_treeWords`,
+   `RandomGeometry.TreeWords.treePath_iff_run`, `RandomGeometry.TreeWords.card_runs`
 
 ## References
 
