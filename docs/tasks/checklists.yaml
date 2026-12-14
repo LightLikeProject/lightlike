@@ -1730,7 +1730,7 @@ milestones:
       - id: p2
         kind: piece
         text: "2-4 recoupling identity (the 4D analogue of the 6j orthogonality)"
-        decls: [Lightlike.SpinFoam.Move24.lhs_eq_ev_NL24, Lightlike.SpinFoam.Move24.sumB_eq_ev_QB]
+        decls: [Lightlike.SpinFoam.Move24.lhs_eq_ev_NL24, Lightlike.SpinFoam.Move24.sumB_eq_ev_QB, Lightlike.SpinFoam.Move24.ev_NL_eq_QB]
       - id: p3
         kind: piece
         text: "1-5 recoupling identity"
@@ -1844,7 +1844,7 @@ milestones:
       - id: p4
         kind: piece
         text: "Action on 4-valent intertwiners: the image of an intertwiner is a Spin(4) intertwiner, with fusion coefficients given in closed form and their selection rule"
-        decls: [Lightlike.Spin4.eprlIntertwiner, Lightlike.Spin4.eprlIntertwiner_isSpin4Intertwiner, Lightlike.Spin4.eprlIntertwiner_injective_iff, Lightlike.Spin4.fusion, Lightlike.Spin4.fusion_eq, Lightlike.Spin4.fusion_eq_zero, Lightlike.Spin4.eprlRecoupling_singlet]
+        decls: [Lightlike.Spin4.eprlIntertwiner, Lightlike.Spin4.eprlIntertwiner_isSpin4Intertwiner, Lightlike.Spin4.eprlIntertwiner_injective_iff, Lightlike.Spin4.fusion, Lightlike.Spin4.fusion_eq, Lightlike.Spin4.fusion_eq_zero, Lightlike.Spin4.eprlRecoupling_singlet, Lightlike.Spin4.fusion_eq_nineJSym]
       - id: p5
         kind: piece
         text: "The weak linear simplicity constraint holds on the image of the EPRL map for 0 < γ < 1 and EPRL labels, and holds only for EPRL labels"
