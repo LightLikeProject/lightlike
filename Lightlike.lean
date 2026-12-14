@@ -2427,6 +2427,7 @@ import Lightlike.Canonical.SpinNetworkBasis.Maschke
 import Lightlike.Canonical.SpinNetworkBasis.Orthonormal
 import Lightlike.Spin4.Intertwiner4
 import Lightlike.Spin4.Ladder
+import Lightlike.Spin4.NodeProjector
 import Lightlike.Spin4.Rep
 import Lightlike.Spin4.SO4
 import Lightlike.Spin4.SelfDual
