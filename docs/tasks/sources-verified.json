@@ -3822,7 +3822,7 @@
   "citations_via": "Semantic Scholar"
  },
  "hinterbichler-2012": {
-  "checked": "2026-11-18",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Theoretical Aspects of Massive Gravity",
@@ -3836,9 +3836,14 @@
     "verified": true,
     "snippet": "(2.1) 2 2 2 This is known as the Fierz-Pauli action [28]. Our point of view will be to take this action as given and then show that it describes a massive spin 2. There are, however, some (less than thorough) ways of mot",
     "why": null
+   },
+   "eq. (6.5), p. 46": {
+    "verified": true,
+    "snippet": "(6.5) where indices on hµν are raised and traced with the flat background metric ηµν and we have ignored total derivatives. After canonical normalization, hµν = 2κĥµν , this linear action for GR is exactly that of the m",
+    "why": null
    }
   },
-  "citations": 1318,
+  "citations": 1338,
   "citations_via": "OpenAlex"
  },
  "hiscock-1985": {
