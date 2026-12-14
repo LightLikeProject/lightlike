@@ -2234,7 +2234,7 @@ milestones:
       - id: p1
         kind: piece
         text: "For a Hamiltonian action of a Lie group with moment map µ and 0 a regular value, the Koszul complex of the components of µ is a resolution of the smooth functions on µ⁻¹(0)"
-        decls: []
+        decls: [Lightlike.Gauge.BRST.koszul_resolution]
         hint: "Figueroa-O'Farrill–Kimura, Homological approach to symplectic reduction (the author's PDF), Corollary 2.14 (read). Tau Ceti RingTheory/KoszulComplex/Basic.lean and Regular.lean (acyclic for regular sequences; cite)"
       - id: p2
         kind: piece

@@ -10134,3 +10134,14 @@
   review: kernel-checked
   note: "The locked statement of a proof task (T-GC4-P8), proven there and promoted into the library with its proof. Marsden-Weinstein (1974), §2, p. 122 (read), attribute the affine equivariance to Souriau and define G_μ as the isotropy group of the affine action; a comparison of this statement with that page by a reviewer other than its author is pending, and the reference has no key in docs/tasks/sources.yaml yet. The proof: for fixed g and X, y ↦ ⟨μ(g • y), X⟩ − ⟨μ y, Ad_{g⁻¹} X⟩ has zero differential (the moment property, mfderiv_smul_infAction, and the invariance of Ω), hence is locally constant (isLocallyConstant_of_mfderiv_eq_zero) and constant on the connected manifold. Compared with Marsden–Weinstein, Rep. Math. Phys. 5 (1974) 121–130, §2, p. 122 (doi:10.1016/0034-4877(74)90021-4), read on the page image of the author-hosted scan; the copy has no text layer, so the location is not machine-verified, hence source: pending."
   since: unreleased
+- id: LL-0772
+  title: "Koszul resolution: if 0 is a regular value of a smooth map Φ : M → ℝᵏ on a smooth manifold, the Koszul complex of the components of Φ over the smooth functions on M is an acyclic resolution of the smooth functions on Φ⁻¹(0)"
+  area: Gauge
+  file: Lightlike/Gauge/BRST/KoszulResolution.lean
+  decls: [Lightlike.Gauge.BRST.koszul_resolution]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT5 p1. Figueroa-O'Farrill and Kimura, Homological approach to symplectic reduction, preprint (Leuven/Austin, 1991), https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign convention (2.7); the source is not in sources.yaml (no arXiv id, DOI or ISBN in this form), so the source field is pending. M is a smooth manifold without boundary, Hausdorff and second countable, modelled on a finite-dimensional real space; Φ is C^∞ with surjective differential at every zero. Conclusions: d² = 0; exact in every positive degree on smooth chains; in degree 0 the smooth functions vanishing on Φ⁻¹(0) are exactly the ideal (Φ₁, …, Φ_k); and every function on Φ⁻¹(0) that near each of its points agrees with a smooth function on M is the restriction of one smooth function (the smooth functions on the embedded submanifold Φ⁻¹(0)). No group action is needed, as in the source; for a Hamiltonian action Φ is the moment map in a basis of the dual of the Lie algebra. Proof: local primitives (the homotopy e_i ∧ (·)/Φ_i where Φ ≠ 0; at a zero, a submersion chart from the inverse function theorem, in which the Koszul complex of coordinate functions is exact by the homotopy ∫₀¹ t^{q-1}(D a)(tu, v) dt, D = Σ e_j ∧ ∂_{u_j}, and Hadamard's lemma in degree 0), glued with a smooth partition of unity."
+  since: unreleased

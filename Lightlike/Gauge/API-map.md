@@ -54,6 +54,12 @@ A moment map of a symplectic Lie group action on a connected manifold is equivar
 group whose linear part is the coadjoint action (Souriau), and the subgroup preserving a nonempty level set is the
 isotropy group of its value under that action [18].
 
+The Koszul complex of a smooth map `Φ : M → ℝᵏ` on a smooth manifold, with `0` a regular value, has the smooth chains
+`Σ_S c_S e_S` and the contraction `(dc)_S = Σ_{i ∉ S} ε(i, S) Φ_i c_{S ∪ {i}}` with `d² = 0`; it is an acyclic resolution
+of the smooth functions on `Φ⁻¹(0)`: exact in positive degrees, the smooth functions vanishing on `Φ⁻¹(0)` are the ideal
+`(Φ₁, …, Φ_k)`, and every function on `Φ⁻¹(0)` that is locally the restriction of a smooth function is globally one
+[19] {6}. For a Hamiltonian action, `Φ` is the moment map in a basis.
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -93,6 +99,7 @@ isotropy group of its value under that action [18].
 18. Lightlike/Gauge/Reduction/Basic.lean - `Gauge.Reduction.ker_mfderiv_moment_eq_orthogonal`,
     `Gauge.Reduction.affineEquivariance_levelStabilizer`,
     `Gauge.Reduction.isLocallyConstant_of_mfderiv_eq_zero`, `Gauge.Reduction.mfderiv_smul_infAction`
+19. Lightlike/Gauge/BRST/KoszulResolution.lean - `Gauge.BRST.koszul_resolution`
 
 ## References
 
@@ -101,3 +108,5 @@ isotropy group of its value under that action [18].
 3. A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764, Springer (2001), Lemma 23.3.
 4. J. C. Baez, *An introduction to spin foam models of BF theory and quantum gravity*, arXiv:gr-qc/9905087, Section 2.
 5. G. V. Dunne, *Aspects of Chern–Simons theory*, arXiv:hep-th/9902115, Section 2.6, eqs. (55)–(59).
+6. J. M. Figueroa-O'Farrill, T. Kimura, *Homological approach to symplectic reduction*, preprint (Leuven/Austin, 1991),
+   https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Corollary 2.14 and (2.15), p. 12, sign (2.7).
