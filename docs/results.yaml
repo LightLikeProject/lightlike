@@ -5495,10 +5495,7 @@
   decls: [Lightlike.SpinFoam.Move33.inner_eq, Lightlike.SpinFoam.Move33.lhs_eq_ev_NL, Lightlike.SpinFoam.Move33.ev_NL_rev]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
-      - {ref: perez-2013, location: "§6.1.3", check: "BF theory"}
+  source: structural
   review: kernel-checked
   note: "Compared with Ooguri (1992), the part on the Alexander moves, eqs. (10) and (11) (read): the paper lists the basic moves of a four-dimensional complex (1 to 5, 2 to 4 and 3 to 3, and the reverses of the first two), says that the 15j symbols of the model can be written as sums of products of 6j symbols so that the Biedenharn-Elliott identity and the orthonormality of the 6j symbols show that the partition function is invariant up to a multiplicative factor, and then gives a different proof, writing the model as an integral over group elements on the tetrahedra whose spin sums over triangles produce delta functions (flat bundle); the divergent factor delta(1,1) of the 1-5 move is regularised by a cutoff on the spins, referring to another paper, and is not treated in detail. It does not display the identity of this entry. Representation: the identity here is the finite-cutoff recoupling form of the Biedenharn-Elliott step, with explicit cutoff inequalities; that form is the library's own. For each of the 20 cases c, with the inner triangle colour weighted by its dimension jA + 1, lhs_eq_ev_NL expresses the left side as the evaluation (NL c).ev of the reduced network once the cutoffs exceed the triangle inequalities (hypotheses h1, h2, hA, h3); inner_eq is the same for colourings of the vertex set V, and ev_NL_rev says (NL c).ev = (NL c.rev).ev (a gauge transformation and a relabelling). The 3-3 invariance of the state sum, LL-0049, is built from these. The networks are the library's own encoding (Recoupling.fifteenJSimplex_eq identifies the vertex amplitude with the 15j symbol). Checked in the kernel on 4-spheres (amplitudeGF_move33_example)."
   since: unreleased
@@ -5509,10 +5506,7 @@
   decls: [Lightlike.SpinFoam.Move24.lhs_eq_ev_NL24, Lightlike.SpinFoam.Move24.sumB_eq_ev_QB]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
-      - {ref: perez-2013, location: "§6.1.3", check: "BF theory"}
+  source: structural
   review: kernel-checked
   note: "Compared with Ooguri (1992), the part on the Alexander moves, eqs. (10) and (11) (read): the paper lists the basic moves of a four-dimensional complex (1 to 5, 2 to 4 and 3 to 3, and the reverses of the first two), says that the 15j symbols of the model can be written as sums of products of 6j symbols so that the Biedenharn-Elliott identity and the orthonormality of the 6j symbols show that the partition function is invariant up to a multiplicative factor, and then gives a different proof, writing the model as an integral over group elements on the tetrahedra whose spin sums over triangles produce delta functions (flat bundle); the divergent factor delta(1,1) of the 1-5 move is regularised by a cutoff on the spins, referring to another paper, and is not treated in detail. It does not display the identity of this entry. Representation: the identity here is the finite-cutoff recoupling form of the Biedenharn-Elliott step, with explicit cutoff inequalities; that form is the library's own. For each of the 15 cases c, lhs_eq_ev_NL24 evaluates the union of the four vertex networks, summed over the colours of the inner triangles (weights x + 1) and the six inner tetrahedra, as the reduced network (NL c).ev, under nine cutoff inequalities; sumB_eq_ev_QB evaluates the union of the two vertex networks summed over the colour of the inner tetrahedron as (QB c).ev under one triangle inequality; the reduced networks NL and QB are related by ev_NL_eq_QB in the same file (not catalogued separately). The 2-4 invariance of the state sum, LL-0050, is built from these. Checked in the kernel on a 4-sphere (amplitudeGF_move24_example)."
   since: unreleased
@@ -5523,10 +5517,7 @@
   decls: [Lightlike.SpinFoam.Move15.lhs_eq_ev_NL15, Lightlike.SpinFoam.Move15.ev_NL_eq_QB]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: ooguri-1992, location: "Abstract", check: "Alexander moves"}
-      - {ref: perez-2013, location: "§6.1.3", check: "BF theory"}
+  source: structural
   review: kernel-checked
   note: "Compared with Ooguri (1992), the part on the Alexander moves, eqs. (10) and (11) (read): the paper lists the basic moves of a four-dimensional complex (1 to 5, 2 to 4 and 3 to 3, and the reverses of the first two), says that the 15j symbols of the model can be written as sums of products of 6j symbols so that the Biedenharn-Elliott identity and the orthonormality of the 6j symbols show that the partition function is invariant up to a multiplicative factor, and then gives a different proof, writing the model as an integral over group elements on the tetrahedra whose spin sums over triangles produce delta functions (flat bundle); the divergent factor delta(1,1) of the 1-5 move is regularised by a cutoff on the spins, referring to another paper, and is not treated in detail. It does not display the identity of this entry. Representation: the identity here is the finite-cutoff recoupling form of the Biedenharn-Elliott step, with explicit cutoff inequalities; that form is the library's own. For each of the 6 cases c, lhs_eq_ev_NL15 evaluates the union of the five vertex networks, summed over the colours of the six inner triangles (weights x + 1) and the ten inner tetrahedra, as the reduced network (NL c).ev under sixteen cutoff inequalities; ev_NL_eq_QB says (NL c).ev col = prod_{j=0..3} (col(trT c j) + 1) * (QB c).ev col, the dimensions of the four free triangles {b, a_0, a_j} times the one-simplex network. The 1-5 invariance of the state sum, LL-0051, is built from these. Checked in the kernel on the boundary of the 5-simplex (amplitudeGF_move15_example)."
   since: unreleased
@@ -6637,11 +6628,12 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/NoInvariantFormBoundary.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.eq_zero_of_casimir_zero, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary]
-  status: proven
+  status: partial
+  gap: "form taken on all smooth functions, which is degenerate for every τ; the source's statement is on the smooth vectors of the representation"
   tier: established
   source: pending
   review: kernel-checked
-  note: "INFINITESIMAL (E, F, H on smooth vectors), NOT GROUP-LEVEL. For the principal-series model of SL(2,R) with multiplier |t|^{-τ-1}, ν = iτ, τ real, on smooth functions on R with the derived operators E = (iν − 1) x − x² d/dx, F = d/dx, H = (1 − iν) + 2x d/dx: if a sesquilinear form B has E, F, H skew, then B is not positive definite when τ = 1 (no_invariant_form_smooth_boundary, here) and when |τ| > 1 (no_invariant_form and no_invariant_form_smooth in NoInvariantForm.lean; they are the same argument with Casimir eigenvalue (τ² − 1)/4 > 0 on the K-fixed vector (1 + x²)^{-(τ+1)/2}, where W = E − F kills the vector, so B(v, Ωv) = −B(Hv, Hv)/4 − B(Ev, Ev) ≤ 0). At τ = 1 the Casimir eigenvalue is 0, so a positive definite skew form would force H v = 0, but (H v)(0) = 2 (eq_zero_of_casimir_zero). The complementary series is |τ| < 1 (s = (1 + τ)/2 in (0, 1)); this is the range where the Casimir argument gives no obstruction. The negative parameter is not a separate non-unitary case: τ ↦ −τ with |τ| < 1 gives the equivalent unitary complementary series, so the milestone hint 'σ < 0' needs no statement. Open limitation: τ = −1 is not decided by this argument (the constant function is an invariant vector there, E v = F v = H v = 0, so the K-fixed vector gives no contradiction); it is not claimed. The passage from a unitary group representation to skewness of E, F, H needs continuity of the form in a topology on the smooth vectors, which an abstract sesquilinear form does not have, so the statement is infinitesimal (difference of kind weaker from 'the representation is non-unitary'). The comparison with a source is not made: this is the standard Casimir sign argument, and no source location was read. The case |τ| > 1 is proved as `Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth` in Lightlike/Lorentz/SL2RPlancherel/NoInvariantForm.lean."
+  note: "DEGENERATE FOR EVERY τ: on all smooth functions no positive definite form makes F = d/dx skew, whatever τ, since skewness with u = x, w = 1 gives B(1, 1) = −B(x, F 1) = 0 (F x = 1, F 1 = 0). So no_invariant_form_smooth_boundary, like no_invariant_form_smooth, holds also inside the complementary series and does not separate unitary from non-unitary parameters; the Casimir argument below is correct but not what decides the conclusion on this space. The meaningful statement is on the smooth vectors of the representation, which do not contain both 1 and x. INFINITESIMAL (E, F, H on smooth vectors), NOT GROUP-LEVEL. For the principal-series model of SL(2,R) with multiplier |t|^{-τ-1}, ν = iτ, τ real, on smooth functions on R with the derived operators E = (iν − 1) x − x² d/dx, F = d/dx, H = (1 − iν) + 2x d/dx: if a sesquilinear form B has E, F, H skew, then B is not positive definite when τ = 1 (no_invariant_form_smooth_boundary, here) and when |τ| > 1 (no_invariant_form and no_invariant_form_smooth in NoInvariantForm.lean; they are the same argument with Casimir eigenvalue (τ² − 1)/4 > 0 on the K-fixed vector (1 + x²)^{-(τ+1)/2}, where W = E − F kills the vector, so B(v, Ωv) = −B(Hv, Hv)/4 − B(Ev, Ev) ≤ 0). At τ = 1 the Casimir eigenvalue is 0, so a positive definite skew form would force H v = 0, but (H v)(0) = 2 (eq_zero_of_casimir_zero). The complementary series is |τ| < 1 (s = (1 + τ)/2 in (0, 1)); this is the range where the Casimir argument gives no obstruction. The negative parameter is not a separate non-unitary case: τ ↦ −τ with |τ| < 1 gives the equivalent unitary complementary series, so the milestone hint 'σ < 0' needs no statement. Open limitation: τ = −1 is not decided by this argument (the constant function is an invariant vector there, E v = F v = H v = 0, so the K-fixed vector gives no contradiction); it is not claimed. The passage from a unitary group representation to skewness of E, F, H needs continuity of the form in a topology on the smooth vectors, which an abstract sesquilinear form does not have, so the statement is infinitesimal (difference of kind weaker from 'the representation is non-unitary'). The comparison with a source is not made: this is the standard Casimir sign argument, and no source location was read. The case |τ| > 1 is proved as `Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth` in Lightlike/Lorentz/SL2RPlancherel/NoInvariantForm.lean."
   since: unreleased
 - id: LL-0507
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at six gluons: the maximal closed class Gmax (all the reductions of the induction satisfy their hypotheses) is closed under the reductions, and an explicit rational six-gluon point lies in Gmax 3 j for every position j = 1, ..., 5 of the second negative gluon, so that the theorem trueAmp_eq_ptN applies to it"
@@ -7056,11 +7048,14 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/NullDirection.lean
   decls: [Lightlike.nullDirFactor_pos, Lightlike.mulVec_nullVec_eq, Lightlike.sum_sq_nullDirMap]
-  status: proven
+  status: partial
+  gap: "four dimensions only: the source states the positive rescaling of null directions in any dimension"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: minguzzi-2016, location: "Section 2, p. 4", check: "conformal"}
   review: kernel-checked
-  note: "GE7 m1, first layer (the action of the Lorentz group on future null infinity); the milestone m1 stays open. Comparison pending (no source was read at a cited location): this is the standard action of the Lorentz group on the celestial sphere of null directions. For Λ with Λᵀ η Λ = η and Λ 0 0 > 0 the first row gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1 (lorentz_row_zero, from Λ η Λᵀ = η), and Cauchy-Schwarz gives |Σ_j Λ₀ⱼ nⱼ| < Λ₀₀, so the time component of Λ (1, n) is positive; the spatial part over K has unit length because Λ preserves the Minkowski square (minkSq_mulVec) and (1, n) is null. Non-vacuity: a boost along the first axis with cosh = 5/4, sinh = 3/4 is a Lorentz matrix and multiplies (1, e₁) by 2 and (1, -e₁) by 1/2 (nullDirFactor_boostX_pos, nullDirFactor_boostX_neg). Limits: no action on the retarded time, no conformal factor on the sphere and no relation to the compactified chart yet; the matrix is arbitrary with the stated hypotheses, not an element of a group type."
+  note: "GE7 m1, first layer (the action of the Lorentz group on future null infinity); the milestone m1 stays open. Compared with Minguzzi (2016), Section 2, p. 4 (read): for two observers u, u′ and a future null direction y normalised by g(y, u) = g(y′, u′) = −1 the paper states that there is some s > 0 with y′ = sy, in any dimension; with u′ = Λ⁻¹e₀ this is Λ (1, n) = K (1, n′) with K > 0 and |n′| = 1. Narrower than the source: four dimensions only. For Λ with Λᵀ η Λ = η and Λ 0 0 > 0 the first row gives Σ_j Λ₀ⱼ² = Λ₀₀² - 1 (lorentz_row_zero, from Λ η Λᵀ = η), and Cauchy-Schwarz gives |Σ_j Λ₀ⱼ nⱼ| < Λ₀₀, so the time component of Λ (1, n) is positive; the spatial part over K has unit length because Λ preserves the Minkowski square (minkSq_mulVec) and (1, n) is null. Non-vacuity: a boost along the first axis with cosh = 5/4, sinh = 3/4 is a Lorentz matrix and multiplies (1, e₁) by 2 and (1, -e₁) by 1/2 (nullDirFactor_boostX_pos, nullDirFactor_boostX_neg). Limits: no action on the retarded time, no conformal factor on the sphere and no relation to the compactified chart yet; the matrix is arbitrary with the stated hypotheses, not an element of a group type."
   since: unreleased
 - id: LL-0542
   title: "The Poincaré transformations x ↦ Λ x + a (Λ orthochronous Lorentz) act on the points (u, n) of future null infinity, u a retarded time and n a unit vector, by (u, n) ↦ (u / K + a₀ - n' · a⃗, n') with Λ (1, n) = K (1, n'); the factor and the direction satisfy the cocycle rule, and acting by (Λ₂, a₂) and then by (Λ₁, a₁) is acting by (Λ₁ Λ₂, Λ₁ a₂ + a₁)"
@@ -7195,11 +7190,14 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/NullConeSummary.lean
   decls: [Lightlike.ads_isometry_conformal_boundary]
-  status: proven
+  status: partial
+  gap: "d = 3 only: the source states the conformal action of SO(d, 2) on the boundary for every d"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: sleight-2017, location: "Section 1.2", check: "light cone"}
   review: kernel-checked
-  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Comparison pending (no source was read at a cited location): the embedding of anti-de Sitter space as the quadric in R^{2,3} and of its conformal boundary as the projectivised null cone is Blau, Lecture Notes on General Relativity, Section 39.1 and 39.3.2, to be read before the comparison is claimed. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean."
+  note: "GE7 m2 (main statement), assembled from the layers NullCone (factor, angle, unit direction), NullConeAction (group law) and NullConeConformal (the differential and the factor ρ⁻²). Compared with Sleight (2017), Section 1.2, eqs. (1.17)-(1.19), p. 5 (read): the boundary of AdS_{d+1} is the projective null cone P² = 0, P ∼ λP in R^{d,2}, and the SO(d, 2) isometry of AdS acts on it as a group of conformal symmetries, a rescaling of P rescaling the metric by an overall factor. Narrower than the source: d = 3 only. Blau, Lecture Notes on General Relativity, Sections 39.1 and 39.3.2, is not read. Limits: SO(2,3) is the set of matrices Λ with Λᵀ η' Λ = η' (all of O(2,3), not a group type); the boundary is the circle times the sphere (no universal cover); the differential is stated through explicit formulas for the velocities dτ' and dω' (with their derivative statements along the image curve t ↦ Λ (X + t T) in NullConeConformal), not as an equation of metrics on a manifold; the relation to the boundary metric adsBdyMetric is checked on the time translation (adsAngleShift) only. The derivative of the boundary action is proved as `Lightlike.hasDerivAt_adsDirCurve` in Lightlike/GR/AdSConformalBoundary/NullConeConformal.lean."
   since: unreleased
 - id: LL-0554
   title: The round 2-sphere of radius r has scalar curvature 2/r^2 at every point, for the intrinsic scalar curvature of every locally smooth Levi-Civita connection
@@ -7234,9 +7232,7 @@
   decls: [Lightlike.hyperbolicMetric, Lightlike.deSitterMetric, Lightlike.antiDeSitterMetric, Lightlike.isCoordMetric_hyperbolic, Lightlike.isCoordMetric_deSitter, Lightlike.isCoordMetric_antiDeSitter]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: carroll-1997, location: "eq. (3.106)", check: "maximally symmetric"}
+  source: structural
   review: kernel-checked
   note: "The metrics 4 delta / (1 - |x|^2)^2 on the open unit ball of R^n, (L^2 / x_0^2) eta on x_0 < 0 and (L^2 / x_last^2) eta on x_last > 0 (L nonzero) are coordinate metrics on their domains. This is the definitional piece of GE12: it states that the three formulas define metrics, not that they are maximally symmetric or of constant curvature (+1/L^2, -1/L^2, -1), which is not proved here. The formulas are the standard conformally flat forms; the comparison of the curvature values with the cited section (Carroll, chapter 8, maximally symmetric spaces) is pending, and no source was read at a location for these charts. Limits: one chart each, with no global statement."
   since: unreleased
@@ -7417,9 +7413,7 @@
   decls: [Lightlike.NondegMetric.pullback, Lightlike.NondegMetric.pullback_apply, Lightlike.pullback_nondeg_of_quadric, Lightlike.exists_pullback_euclidean, Lightlike.pullback_nondeg_of_quadric_circle]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+  source: structural
   review: kernel-checked
   note: "NondegMetric.pullback: for a smooth map into a normed space with a symmetric bilinear form L of any signature, the pullback L(d iota, d iota) is a NondegMetric when it is nondegenerate on every tangent space (smoothness and symmetry from pullbackForm). pullback_nondeg_of_quadric: if L is nondegenerate on V, L(x, x) is not zero and a linear map D is injective with image the L-orthogonal complement of x, the pullback L(D, D) is nondegenerate (V is the direct sum of x-perp and the line of x); this is the tangent space of the quadric L(x, x) = c, c nonzero, as used for de Sitter and anti-de Sitter space. Non-vacuity: the identity of a Euclidean space, and the unit circle at e_0. Comparison with the cited section (Carroll, chapter 8, the embedding of maximally symmetric spaces as quadrics) pending: no source was read at the location."
   since: unreleased
@@ -7430,9 +7424,7 @@
   decls: [Lightlike.dι_mlieBracket_of_related, Lightlike.lieDerivMetric_eq_zero_of_related, Lightlike.isKillingAt_of_related, Lightlike.isKillingAt_minkowski_boost]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: carroll-1997, location: "eq. (8.1)", check: "maximally symmetric"}
+  source: structural
   review: kernel-checked
   note: "On a manifold with corners modelled on a finite-dimensional space, let the metric be induced by a smooth map iota into a finite-dimensional space V with a symmetric bilinear form L, g(u, v) = L(d iota u, d iota v), and let A be L-skew, L(A u, v) + L(u, A v) = 0. A field X with d iota (X q) = A (iota q) at every point satisfies d iota [X, Y] = X(d iota Y) - A(d iota Y) (dι_mlieBracket_of_related, from the commutator formula mfderiv_mlieBracketW tested against every linear functional of V), hence L_X g = 0 at every point where X is differentiable (lieDerivMetric_eq_zero_of_related), and is a Killing field of every Levi-Civita connection of g (isKillingAt_of_related). For de Sitter and anti-de Sitter space as quadrics this gives the Killing fields as restrictions of the generators x_a d_b - x_b d_a of the ambient pseudo-orthogonal algebra. Non-vacuity: the boost field of 1+1 Minkowski space (iota the identity, L the Minkowski form) is a nonzero Killing field of the Levi-Civita connection at every point. Comparison with the cited section (Carroll, chapter 8, maximally symmetric spaces as quadrics) pending: no source was read at the location."
   since: unreleased
@@ -9246,22 +9238,31 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/OneLoop.lean
   decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop, Lightlike.FieldTheory.DimReg.lintegral_oneLoop, Lightlike.FieldTheory.DimReg.schwinger_rpow_neg]
-  status: proven
+  status: partial
+  gap: "the case a = 0, U = 1 of the source's master formula, in Euclidean form: no numerator power (-k^2)^a and no general U"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
+      - {ref: weinzierl-2006, location: "eq. (2.40)", check: "Euclidean"}
   review: kernel-checked
-  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Compared with Weinzierl (2006), eq. (2.63), p. 15, and eq. (2.40), p. 12 (read): the master formula ∫ d^Dk/(iπ^{D/2}) (−k²)^a/[−Uk² + F]^ν = Γ(D/2 + a)Γ(ν − D/2 − a)/(Γ(D/2)Γ(ν)) U^{−D/2−a}/F^{ν−D/2−a}, after the Wick rotation (2.40) and the shift of the loop momentum, gives at a = 0, U = 1, F = M − |q|² the formula here, constants included. Narrower than the source: a = 0 and U = 1 only. The source states the formula formally; here integrability is proved for integer 0 < d < 2ν."
   since: unreleased
 - id: LL-0720
   title: "The master formula continued in the dimension: F(D) = π^{D/2} Γ(ν − D/2)/Γ(ν) · a^{D/2 − ν} is meromorphic on ℂ, equals the master integral at its integer dimensions, and its poles are exactly the points D = 2ν + 2j, j ∈ ℕ, all simple"
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/Continuation.lean
   decls: [Lightlike.FieldTheory.DimReg.dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMaster, Lightlike.FieldTheory.DimReg.integral_oneLoop_eq_dimRegMaster, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_dimRegMaster, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMaster]
-  status: proven
+  status: partial
+  gap: "the case a = 0, U = 1 of the source's master formula, in Euclidean form: no numerator power (-k^2)^a and no general U"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
+      - {ref: weinzierl-2006, location: "eq. (2.40)", check: "Euclidean"}
+      - {ref: weinzierl-2006, location: "eq. (2.54)", check: "Laurent expansion"}
   review: kernel-checked
-  note: "For ν > 0 and a = M − |q|² > 0. Simple poles as meromorphicOrderAt = −1; analytic at every other point. The continuation is through the Gamma function, not an axiomatic D-dimensional integral. Source pending: Weinzierl, The art of computing loop integrals, arXiv:hep-ph/0604068, is to be registered, with the locations that its record confirms."
+  note: "For ν > 0 and a = M − |q|² > 0. Simple poles as meromorphicOrderAt = −1; analytic at every other point. The continuation is through the Gamma function, not an axiomatic D-dimensional integral. Compared with Weinzierl (2006), eq. (2.63), p. 15, Section 2.4.5 and eq. (2.54), p. 13 (read): the source continues the integer-D results through the Gamma function, whose poles are at 0, −1, −2, …, with Γ(ε) = 1/ε − γ_E + O(ε). Narrower than the source: the case a = 0, U = 1 of (2.63), as in LL-0719. That every pole is simple is proved here; the source shows it at ε = 0 only."
   since: unreleased
 - id: LL-0721
   title: "The massive tadpole π^{d/2} Γ(1 − d/2) m^{d−2}: the case ν = 1, q = 0, M = m² of the master integral, with simple poles at d = 2, 4, 6, …; at d = 4 its dimensionally regularised finite part π² m² (γ − 1 + log π + log m²) differs from the hard-cutoff finite part π² m² log m²"
@@ -9270,9 +9271,11 @@
   decls: [Lightlike.FieldTheory.DimReg.tadpole, Lightlike.FieldTheory.DimReg.integral_tadpole_eq, Lightlike.FieldTheory.DimReg.meromorphicOrderAt_tadpole, Lightlike.FieldTheory.DimReg.analyticAt_tadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole, Lightlike.FieldTheory.DimReg.cutoffTadpole_eq, Lightlike.FieldTheory.DimReg.tendsto_cutoffTadpole_finitePart, Lightlike.FieldTheory.DimReg.tendsto_tadpole_finitePart, Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
   review: kernel-checked
-  note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. Source pending: the tadpole value is to be registered with Weinzierl, arXiv:hep-ph/0604068, at a location its record confirms; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
+  note: "The finite parts are compared with the divergences removed at the same scale μ = 1: the quadratic divergence π²Λ², and the pole 1/ε matched with log Λ²; the difference π² m² (γ − 1 + log π) is positive. The integral form of the tadpole holds only at d = 1, where it converges. The tadpole value is the case ν = 1, a = 0, U = 1, F = m² of Weinzierl (2006), eq. (2.63), p. 15 (read), as the title says; the comparison of the cutoff and dimensionally regularised finite parts is this library's own statement."
   since: unreleased
 - id: LL-0722
   title: Trust checks of linearized stability, ẋ = −x stable and ẋ = x unstable, the centre outside both theorems, and a non-normal Jordan block stable
