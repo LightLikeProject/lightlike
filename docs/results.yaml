@@ -597,7 +597,8 @@
   area: Regge
   file: Lightlike/Regge/D4/ReggeEquations.lean
   decls: [Lightlike.Regge4.reggeAction4_stationary_iff]
-  status: proven
+  status: partial
+  gap: "No cited location states the 4D Regge equations as titled: Dittrich, Freidel and Speziale (2007), eq. (1), define the action, their eq. (7) is the derivative of one simplex's action in hinge-volume variables, and Barrett, Roček and Williams (1999), eq. (6), is Schläfli's identity; the comparison with a source stating the equations is pending."
   tier: established
   source:
     refs:
@@ -949,7 +950,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/RacahReal.lean
   decls: [Lightlike.TV.Refl.real_recurrence]
-  status: proven
+  status: partial
+  gap: "Koekoek and Swarttouw (1996), eqs. (3.2.1)-(3.2.2), give the recurrence without side conditions (for 0 < q < 1); at the root of unity the Lean assumes some a_i = L + 1, that r does not divide b₂ + b₃ − a₂ − a₃ + k for k = 0, 1, 2, and level bounds, so the case with all a_i zero and the cases divisible by r are not covered."
   tier: established
   source:
     refs:
@@ -963,7 +965,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/EndRowCoef.lean
   decls: [Lightlike.TV.Refl.row_at]
-  status: proven
+  status: partial
+  gap: "The title names the quantum 6j symbol; the Lean proves the three-term identity for the unnormalised q-Racah sum (the quantum 6j symbol without its four quantum triangle factors), for r ≥ 3, and the transfer to the 6j symbol itself, whose triangle factors depend on the third colour, is not stated."
   tier: established
   source:
     refs:
@@ -1008,7 +1011,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/SixJNormOneAll.lean
   decls: [Lightlike.TV.Refl.sixj_norm_one_proved]
-  status: proven
+  status: partial
+  gap: "only the diagonal n = n′ (norm one of the rows and columns of the q-6j matrix) of the orthogonality relations of Coquereaux (2007) §2.6.1; the off-diagonal relations (sum 0) are not among this entry's declarations; the full relations are LL-0659 (qSixJ_orth_offdiag, qSixJ_orth_all)"
   tier: established
   source:
     refs:
@@ -1021,7 +1025,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Reflect/QDougallAll.lean
   decls: [Lightlike.TV.Refl.qOrthogonality_proved]
-  status: proven
+  status: partial
+  gap: "only the diagonal n = n′ of the orthogonality relations of Coquereaux (2007) §2.6.1, pp. 15–16; the off-diagonal relations (n ≠ n′, sum 0) are not stated in this entry; the full relations are LL-0659 (qSixJ_orth_offdiag, qSixJ_orth_all)"
   tier: established
   source:
     refs:
@@ -1730,7 +1735,8 @@
   area: Regge
   file: Lightlike/Regge/Conv3/ReggeConvergence.lean
   decls: [Lightlike.Regge.Conv3.reggeAction3, Lightlike.Regge.Conv3.regge3d_tendsto]
-  status: proven
+  status: partial
+  gap: "The convergence theorem of Cheeger, Müller and Schrader, cited through Christiansen (2011), Section 1, holds for arbitrary fine triangulations; the Lean proves only the Kuhn triangulation of a grid of mesh 1/N in one chart, in Riemannian signature and dimension 3."
   tier: frontier
   source:
     refs:
@@ -1782,7 +1788,8 @@
   area: Regge
   file: Lightlike/Regge/Linear3/TorusConvergence.lean
   decls: [Lightlike.Regge.Linear3.torus_regge_converges]
-  status: proven
+  status: partial
+  gap: "The convergence theorem of Cheeger, Müller and Schrader, cited through Christiansen (2011), Section 1, holds for arbitrary fine triangulations; the Lean proves only convergence for one periodic Kuhn family of the 3-torus (N ≥ 3) with the geodesic lengths of one periodic metric."
   tier: frontier
   source:
     refs:
@@ -2050,11 +2057,12 @@
   area: Canonical
   file: Lightlike/Canonical/MomentumADM.lean
   decls: [Lightlike.Canonical.momentumConstraint_eq_adm_of_smooth]
-  status: proven
+  status: partial
+  gap: "Thiemann (2007) states it on any D-manifold σ without boundary; the Lean proves it on one chart ℝ^d with a compactly supported shift."
   tier: established
   source:
     refs:
-      - {ref: adm-1962, location: "Section 4", check: "constraint"}
+      - {ref: adm-1962, location: "eq. (3.14b)", check: "covariant derivative"}
   review: kernel-checked
   note: "For smooth data with positive definite h and symmetric pi and a smooth compactly supported shift xi, the integral of pi^ij (L_xi h)_ij equals the integral of -2 xi_i pi^ij_|j with xi_i = h_ik xi^k and the covariant divergence of Lightlike.christoffel; pointwise the difference is 2 d_j (pi^ij xi_i), and the integral of a derivative of a compactly supported function is zero. The representation difference (d) of the CA1 brackets: approved by the maintainers as representation (17 November 2026). Same setting as the source; one global chart (b) as in the other CA1 results."
   since: 0.3.0
@@ -2660,14 +2668,14 @@
   title: Two irreducible representations of the CAR over R^{2n} on nonzero Hilbert spaces are unitarily equivalent
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARUnique.lean
-  decls: [Lightlike.OperatorAlgebras.car_irreducible_unitarily_equivalent]
+  decls: [Lightlike.OperatorAlgebras.car_irreducible_unitarily_equivalent, Lightlike.OperatorAlgebras.isIrreducibleCAR_of_subsingleton]
   status: proven
   tier: established
   source:
     refs:
       - {ref: derezinski-2006, location: "Corollary 2, p. 17", check: "Corollary 2"}
   review: kernel-checked
-  note: "Compared with Derezinski, Corollary 2, p. 17 (read): a representation over a 2n-dimensional real Hilbert space Y is the family phi_i = phi(y_i) on an orthonormal basis y_1, ..., y_2n (the source's identification, p. 14), i.e. a representation over R^{2n}; stated for nonzero spaces, as in LL-0196."
+  note: "Compared with Derezinski, Corollary 2, p. 17 (read): a representation over a 2n-dimensional real Hilbert space Y is the family phi_i = phi(y_i) on an orthonormal basis y_1, ..., y_2n (the source's identification, p. 14), i.e. a representation over R^{2n}; stated for nonzero spaces, as in LL-0196. The nonzero-space hypotheses are necessary: on the zero space every family is irreducible (isIrreducibleCAR_of_subsingleton), since Dereziński's definition (p. 15) holds vacuously there, and the zero representation is not equivalent to a nonzero one, so with two spaces E, F (the Lean statement) the hypotheses cannot be dropped. Corollary 2 itself has both representations in the same B_h(H) and holds trivially for H = {0}; the source's degenerate case is Theorem 10 (1), 'irreducible iff K = C', which fails literally at H = {0} (LL-0196)."
   since: unreleased
 - id: LL-0198
   title: The Stone-von Neumann theorem - a regular representation of the Weyl relations of a finite-dimensional symplectic space is a Hilbert sum of copies of the Fock (Schrodinger) representation, and it is irreducible iff the multiplicity space is one-dimensional
@@ -5697,11 +5705,9 @@
   decls: [Lightlike.Regge.Tests.octahedron_deficit, Lightlike.Regge.Tests.cube_deficit]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
+  source: structural
   review: kernel-checked
-  note: "Non-vacuity examples of the flat case, computed from the lengths with the dihedral angle of Lightlike.PR.dihedral. Octahedron: the axis {0, 1} lies in four tetrahedra with link angles 0, pi/2, pi, 3 pi/2, 2 pi, deficit 0 (by deficit_eq_zero_of_cyl). Cube: the diagonal {0, 7} of the unit cube lies in the six Kuhn tetrahedra, each with dihedral angle pi/3 (dihedral_kuhn), so the deficit is 2 pi - 6 (pi/3) = 0 by direct computation. The deficit is the one of eq. (1) of Dittrich, Freidel and Speziale (read at that location); the numerical values are not from a source."
+  note: "A trust check (non-vacuity of the flat case) at explicit triangulations; no published source states these instances (Dittrich, Freidel and Speziale, (1), define the deficit angle). Non-vacuity examples of the flat case, computed from the lengths with the dihedral angle of Lightlike.PR.dihedral. Octahedron: the axis {0, 1} lies in four tetrahedra with link angles 0, pi/2, pi, 3 pi/2, 2 pi, deficit 0 (by deficit_eq_zero_of_cyl). Cube: the diagonal {0, 7} of the unit cube lies in the six Kuhn tetrahedra, each with dihedral angle pi/3 (dihedral_kuhn), so the deficit is 2 pi - 6 (pi/3) = 0 by direct computation. The deficit is the one of eq. (1) of Dittrich, Freidel and Speziale (read at that location); the numerical values are not from a source."
   since: unreleased
 
 - id: LL-0426
@@ -5711,11 +5717,9 @@
   decls: [Lightlike.Regge.Tests.simplexBoundary_deficit]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
+  source: structural
   review: kernel-checked
-  note: "Curved example: the boundary of the 4-simplex is a triangulated 3-sphere; each edge lies in three tetrahedra, each with dihedral angle arccos(1/3) for unit lengths (dihedral_one), so the deficit 2 pi - 3 arccos(1/3) is positive, the discrete positive curvature. Deficit as in eq. (1) of Dittrich, Freidel and Speziale (read at that location); the value is a computation, not a statement of the source."
+  note: "A trust check (a curved example) at an explicit triangulation; no published source states this instance (Dittrich, Freidel and Speziale, (1), define the deficit angle). Curved example: the boundary of the 4-simplex is a triangulated 3-sphere; each edge lies in three tetrahedra, each with dihedral angle arccos(1/3) for unit lengths (dihedral_one), so the deficit 2 pi - 3 arccos(1/3) is positive, the discrete positive curvature. Deficit as in eq. (1) of Dittrich, Freidel and Speziale (read at that location); the value is a computation, not a statement of the source."
   since: unreleased
 
 - id: LL-0427
@@ -5725,11 +5729,9 @@
   decls: [Lightlike.Regge.Tests.cube_exterior_fails, Lightlike.Regge.Tests.cube_faceAngle_fails]
   status: proven
   tier: established
-  source:
-    refs:
-      - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
+  source: structural
   review: kernel-checked
-  note: "Trust checks that the dihedral angle in the definition of the deficit is the right one. Using the exterior angle pi - dihedral on the six Kuhn tetrahedra around the cube diagonal gives -2 pi (cube_exterior_fails); using the law-of-cosines face angle at a vertex instead of the angle between faces gives 6 (pi/4) and deficit pi/2 (cube_faceAngle_fails); the correct deficit is 0 (LL-0425). The wrong formulas are the ones defined in the test file, not formulas of a source."
+  note: "A trust check (wrong angle formulas fail); no published source states it (Dittrich, Freidel and Speziale, (1), define the deficit angle with the dihedral angle). Trust checks that the dihedral angle in the definition of the deficit is the right one. Using the exterior angle pi - dihedral on the six Kuhn tetrahedra around the cube diagonal gives -2 pi (cube_exterior_fails); using the law-of-cosines face angle at a vertex instead of the angle between faces gives 6 (pi/4) and deficit pi/2 (cube_faceAngle_fails); the correct deficit is 0 (LL-0425). The wrong formulas are the ones defined in the test file, not formulas of a source."
   since: unreleased
 - id: LL-0428
   title: A gauge set of the 4D Ooguri model has E - V + 1 triangles - if the vertices, the edges and the triangles of T form a collapsible 2-complex, then the number of triangles of T is the number of edges minus the number of vertices plus one
@@ -6794,11 +6796,12 @@
   area: GR
   file: Lightlike/GR/MHVFour.lean
   decls: [Lightlike.SpinorHelicity.trueAmp_four, Lightlike.SpinorHelicity.Gen4_closed]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eqs. (2.79)-(2.80), p. 24, with the cyclic property, p. 25, give A₄ = ⟨0j⟩⁴/(⟨01⟩⟨12⟩⟨23⟩⟨30⟩) for the gauge-invariant amplitude wherever it is defined, in any gauge; the Lean proves it with one common square reference spinor for the positive gluons and one common angle reference spinor for the negative ones, and assumes all six angle and all six square brackets nonzero, [02] and [13] included."
   tier: established
   source:
     refs:
-      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "background field"}
+      - {ref: elvang-huang-2013, location: "eq. (2.80)", check: "Parke"}
       - {ref: elvang-huang-2013, location: "eq. (2.82)", check: "Cyclic"}
   review: kernel-checked
   note: "Compared with Elvang-Huang (2.80), (3.11) and the cyclic property p. 25 (read), as in the entry of the Parke-Taylor induction. For four gluons the genericity of that induction is the nonvanishing of the brackets: the class of kinematics with momentum conservation, all angle and square brackets nonzero and generic references is closed under the reductions of the induction (Gen4_closed, trueKin_four), so the Berends-Giele amplitude is the Parke-Taylor amplitude on this open set (trueAmp_four), with an explicit numeric point in TestsMHVInduction.lean (non-vacuity). Nothing is claimed for kinematics outside the class."
@@ -8377,7 +8380,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetter.lean
   decls: [Lightlike.TV.craneYetter, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetterWeight_zero, Lightlike.TV.cyVertexAt_neg]
-  status: proven
+  status: partial
+  gap: "Crane, Kauffman and Yetter (1997) define the vertex as the evaluation of the network of their Fig. 23; the Lean uses a closed form for the vertex that is checked against that network numerically only, and its tetrahedron factor Δ/(θθ) follows Fig. 19 and the text of p. 36, while the display on p. 34 puts the θ factors in the numerator."
   tier: established
   kind: elementary
   source:
@@ -8409,7 +8413,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterMoves.lean
   decls: [Lightlike.TV.craneYetter_eq_outer_sum, Lightlike.TV.craneYetter_move_of_local, Lightlike.TV.craneYetter_move33_of_local, Lightlike.TV.craneYetter_move24_of_local, Lightlike.TV.craneYetter_move15_of_local, Lightlike.TV.craneYetter_move_of_locals]
-  status: proven
+  status: partial
+  gap: "Crane, Kauffman and Yetter (1997), Definition 3.3 and Lemma 3.5, prove invariance under the Pachner moves; the Lean proves invariance only from the local identities of the star of each move, taken as a hypothesis, and does not prove those identities."
   tier: established
   source:
     refs:
