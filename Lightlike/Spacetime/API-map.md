@@ -21,8 +21,8 @@ Under a smooth change of coordinates the Riemann tensor, the Ricci tensor and th
 transform as tensors, and solutions of the vacuum Einstein equations pull back to solutions, for any cosmological constant [3].
 
 A Lorentzian metric on a smooth manifold modelled on `ℝⁿ` is a smooth symmetric bilinear form on
-each tangent space with signature (−,+,…,+), in the mostly-plus convention {2} [4]. In every chart
-of the atlas its components form a coordinate metric of Lorentzian signature [5].
+each tangent space with signature (−,+,…,+), in the mostly-plus convention {2} [4]. In the preferred chart
+at each point its components form a coordinate metric of Lorentzian signature [5].
 
 On a manifold modelled on a normed space the Lie bracket of vector fields is the commutator of derivations of smooth functions, `[X, Y] g = X (Y g) - Y (X g)` [9]; Mathlib has this for a vector space only, and the identity is the step for the tensoriality of the curvature below.
 

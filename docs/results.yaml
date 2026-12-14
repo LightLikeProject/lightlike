@@ -51,7 +51,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/Coordinates.lean
   decls: [Lightlike.LorentzianMetric.isLorentzianCoordMetric_coordMetric]
-  status: proven
+  status: partial
+  gap: "the chart components are shown Lorentzian for the preferred chart extChartAt x₀ at each point, not for every chart of the atlas"
   tier: established
   source:
     refs:
