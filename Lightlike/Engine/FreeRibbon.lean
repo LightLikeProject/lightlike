@@ -38,7 +38,7 @@ variable {a : kˣ} {ν : L → ℕ}
 namespace FreeRibbon
 
 /-- The words typed `X → Y`. -/
-def TW (L : Type) [DecidableEq L] (S : Sig L) (X Y : List L) : Type := {w : Word L S // Word.Typed w X Y}
+abbrev TW (L : Type) [DecidableEq L] (S : Sig L) (X Y : List L) : Type := {w : Word L S // Word.Typed w X Y}
 
 /-- **The rule instances** between `X` and `Y`: `u ++ shiftR n (lhs r) ++ v` minus the combination
 `Σ c • (u ++ shiftR n w ++ v)` of its right side, for every rule whose condition holds. -/
@@ -68,10 +68,64 @@ noncomputable abbrev HomQ (k : Type u) [Field k] (a : kˣ) (ν : L → ℕ) (S :
 noncomputable def word {X Y : List L} (w : Word L S) (h : Word.Typed w X Y) : HomQ k a ν S X Y :=
   Submodule.Quotient.mk (Finsupp.single ⟨w, h⟩ 1)
 
+/-- The codomain of a concatenation. -/
+lemma cod_append (w w' : Word L S) (X : List L) :
+    Word.cod (w ++ w') X = (Word.cod w X).bind (Word.cod w') := by
+  induction w generalizing X with
+  | nil => rfl
+  | cons s w ih =>
+    simp only [List.cons_append, Word.cod]
+    split_ifs <;> simp [ih]
+
+/-- A typed word acts on its strands with further strands to their right. -/
+lemma cod_append_right {w : Word L S} {X Y : List L} (h : Word.cod w X = some Y) (Z : List L) :
+    Word.cod w (X ++ Z) = some (Y ++ Z) := by
+  induction w generalizing X with
+  | nil => simp only [Word.cod, Option.some.injEq] at h ⊢; rw [h]
+  | cons s w ih =>
+    simp only [Word.cod] at h ⊢
+    split_ifs at h with hfit
+    have hle := hfit.1
+    have happ : s.apply (X ++ Z) = s.apply X ++ Z := by
+      simp only [Slice.apply, List.take_append, List.drop_append, List.append_assoc,
+        show s.k - X.length = 0 by omega, show s.k + s.g.src.length - X.length = 0 by omega,
+        List.take_zero, List.drop_zero, List.append_nil]
+    have hfit' : s.k + s.g.src.length ≤ (X ++ Z).length ∧
+        ((X ++ Z).drop s.k).take s.g.src.length = s.g.src := by
+      refine ⟨by simp; omega, ?_⟩
+      rw [List.drop_append, show s.k - X.length = 0 by omega, List.drop_zero, List.take_append,
+        List.length_drop, show s.g.src.length - (X.length - s.k) = 0 by omega, List.take_zero, List.append_nil]
+      exact hfit.2
+    rw [ite_eq_left hfit', happ, ih h]
+
+/-- A typed word placed to the right of the strands `Y`. -/
+lemma cod_shiftR {w : Word L S} {X Z : List L} (h : Word.cod w X = some Z) (Y : List L) :
+    Word.cod (Word.shiftR Y.length w) (Y ++ X) = some (Y ++ Z) := by
+  induction w generalizing X with
+  | nil => simp only [Word.cod, Word.shiftR, List.map_nil, Option.some.injEq] at h ⊢; rw [h]
+  | cons s w ih =>
+    simp only [Word.cod] at h
+    split_ifs at h with hfit
+    have happ : (⟨s.k + Y.length, s.g⟩ : Slice L S).apply (Y ++ X) = Y ++ s.apply X := by
+      simp only [Slice.apply, List.take_append, List.drop_append, List.append_assoc,
+        show s.k + Y.length - Y.length = s.k by omega,
+        show s.k + Y.length + s.g.src.length - Y.length = s.k + s.g.src.length by omega,
+        List.take_of_length_le (show Y.length ≤ s.k + Y.length by omega),
+        List.drop_eq_nil_of_le (show Y.length ≤ s.k + Y.length + s.g.src.length by omega), List.nil_append]
+    have hfit' : s.k + Y.length + s.g.src.length ≤ (Y ++ X).length ∧
+        ((Y ++ X).drop (s.k + Y.length)).take s.g.src.length = s.g.src := by
+      refine ⟨by simp; omega, ?_⟩
+      rw [List.drop_append, List.drop_eq_nil_of_le (show Y.length ≤ s.k + Y.length by omega),
+        show s.k + Y.length - Y.length = s.k by omega, List.nil_append]
+      exact hfit.2
+    simp only [Word.shiftR, List.map_cons, Word.cod] at ih ⊢
+    rw [ite_eq_left hfit', happ, ih h]
+
 /-- Typing of a concatenation. -/
 lemma typed_append {X Y Z : List L} {w w' : Word L S} (h : Word.Typed w X Y) (h' : Word.Typed w' Y Z) :
     Word.Typed (w ++ w') X Z := by
-  sorry
+  unfold Word.Typed at *
+  rw [cod_append, h]; exact h'
 
 /-- Typing of the empty word. -/
 lemma typed_nil (X : List L) : Word.Typed ([] : Word L S) X X := rfl
@@ -79,7 +133,75 @@ lemma typed_nil (X : List L) : Word.Typed ([] : Word L S) X X := rfl
 /-- Typing of a tensor product: `f` on `X ++ X'`, then `g` to the right of `Y`. -/
 lemma typed_tensor {X Y X' Y' : List L} {f g : Word L S} (hf : Word.Typed f X Y) (hg : Word.Typed g X' Y') :
     Word.Typed (f ++ Word.shiftR Y.length g) (X ++ X') (Y ++ Y') := by
-  sorry
+  unfold Word.Typed at *
+  rw [cod_append, cod_append_right hf, Option.bind_some, cod_shiftR hg]
+
+omit [DecidableEq L] in
+/-- Shifting distributes over concatenation. -/
+lemma shiftR_append (m : ℕ) (w w' : Word L S) : Word.shiftR m (w ++ w') = Word.shiftR m w ++ Word.shiftR m w' :=
+  List.map_append ..
+
+omit [DecidableEq L] in
+/-- Shifts add. -/
+lemma shiftR_shiftR (m n : ℕ) (w : Word L S) : Word.shiftR m (Word.shiftR n w) = Word.shiftR (n + m) w := by
+  simp only [Word.shiftR, List.map_map]
+  congr 1; funext s; simp [Nat.add_assoc]
+
+omit [DecidableEq L] in
+/-- The zero shift. -/
+lemma shiftR_zero (w : Word L S) : Word.shiftR 0 w = w := by
+  simp [Word.shiftR]
+
+/-- Equal words give equal basis vectors. -/
+lemma single_congr {X Y : List L} {w w' : Word L S} (e : w = w') (h : Word.Typed w X Y) (h' : Word.Typed w' X Y)
+    (c : k) : Finsupp.single (⟨w, h⟩ : TW L S X Y) c = Finsupp.single ⟨w', h'⟩ c := by
+  subst e; rfl
+
+/-- The word map of a context: `w ↦ pre ++ shiftR m w ++ post`. -/
+def ctxW {X Y X' Y' : List L} (pre post : Word L S) (m : ℕ)
+    (hf : ∀ w, Word.Typed w X Y → Word.Typed (pre ++ Word.shiftR m w ++ post) X' Y') (w : TW L S X Y) :
+    TW L S X' Y' :=
+  ⟨pre ++ Word.shiftR m w.1 ++ post, hf w.1 w.2⟩
+
+/-- **A context preserves the congruence**: placing combinations of words between `pre` and `post`, shifted by `m`
+strands, maps the congruence into the congruence. -/
+lemma ctx_mem {X Y X' Y' : List L} (pre post : Word L S) (m : ℕ)
+    (hf : ∀ w, Word.Typed w X Y → Word.Typed (pre ++ Word.shiftR m w ++ post) X' Y') {x : TW L S X Y →₀ k}
+    (hx : x ∈ relSub k a ν X Y) :
+    Finsupp.lmapDomain k k (ctxW pre post m hf) x ∈ relSub k a ν X' Y' := by
+  induction hx using Submodule.span_induction with
+  | zero => simp
+  | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
+  | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ c hx
+  | mem x hx =>
+    rcases hx with ⟨u, v, n, r, hc, h, h', rfl⟩ | ⟨u, v, w, w', n, hw, hm, h, h', rfl⟩
+    · have e : ∀ t : Word L S, pre ++ Word.shiftR m (u ++ Word.shiftR n t ++ v) ++ post =
+          (pre ++ Word.shiftR m u) ++ Word.shiftR (n + m) t ++ (Word.shiftR m v ++ post) := fun t => by
+        simp only [shiftR_append, shiftR_shiftR, List.append_assoc]
+      have H : Word.Typed ((pre ++ Word.shiftR m u) ++ Word.shiftR (n + m) r.lhs ++ (Word.shiftR m v ++ post))
+          X' Y' := e r.lhs ▸ hf _ h
+      have H' : ∀ p ∈ r.rhs a ν, Word.Typed ((pre ++ Word.shiftR m u) ++ Word.shiftR (n + m) p.2 ++
+          (Word.shiftR m v ++ post)) X' Y' := fun p hp => e p.2 ▸ hf _ (h' p hp)
+      refine Submodule.subset_span (Or.inl ⟨pre ++ Word.shiftR m u, Word.shiftR m v ++ post, n + m, r, hc, H, H',
+        ?_⟩)
+      rw [map_sub, map_list_sum, List.map_map]
+      simp only [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW]
+      congr 1
+      · exact single_congr (e r.lhs) _ _ (1 : k)
+      · congr 1
+        refine List.map_congr_left fun p _ => ?_
+        simp only [Function.comp_apply, Finsupp.lmapDomain_apply]
+        rw [Finsupp.mapDomain_single]; exact single_congr (e p.1.2) _ _ _
+    · have e : ∀ t : Word L S, pre ++ Word.shiftR m (u ++ Word.shiftR n t ++ v) ++ post =
+          (pre ++ Word.shiftR m u) ++ Word.shiftR (n + m) t ++ (Word.shiftR m v ++ post) := fun t => by
+        simp only [shiftR_append, shiftR_shiftR, List.append_assoc]
+      refine Submodule.subset_span (Or.inr ⟨pre ++ Word.shiftR m u, Word.shiftR m v ++ post, w, w', n + m, hw, hm,
+        e w ▸ hf _ h, e w' ▸ hf _ h', ?_⟩)
+      rw [map_sub]
+      simp only [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW]
+      congr 1
+      · exact single_congr (e w) _ _ (1 : k)
+      · exact single_congr (e w') _ _ (1 : k)
 
 /-- Composition of combinations of words (bilinear in both arguments). -/
 noncomputable def compF (X Y Z : List L) :
@@ -91,7 +213,48 @@ noncomputable def compF (X Y Z : List L) :
 lemma compF_rel (X Y Z : List L) (x x' : TW L S X Y →₀ k) (y y' : TW L S Y Z →₀ k)
     (hx : x - x' ∈ relSub k a ν X Y) (hy : y - y' ∈ relSub k a ν Y Z) :
     compF X Y Z x y - compF X Y Z x' y' ∈ relSub k a ν X Z := by
-  sorry
+  have hl : ∀ (r : TW L S X Y →₀ k), r ∈ relSub k a ν X Y → ∀ y, compF X Y Z r y ∈ relSub k a ν X Z := by
+    intro r hr y
+    induction y using Finsupp.induction_linear with
+    | zero => simp
+    | add y₁ y₂ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
+    | single b c =>
+      have hf : ∀ w, Word.Typed w X Y → Word.Typed ([] ++ Word.shiftR 0 w ++ b.1) X Z := fun w hw => by
+        rw [shiftR_zero, List.nil_append]; exact typed_append hw b.2
+      have key : ∀ r, compF X Y Z r (Finsupp.single b c) = c • Finsupp.lmapDomain k k (ctxW [] b.1 0 hf) r := by
+        intro r
+        induction r using Finsupp.induction_linear with
+        | zero => simp
+        | add r₁ r₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, smul_add]
+        | single w d =>
+          simp only [compF, Finsupp.linearCombination_single, LinearMap.smul_apply, Finsupp.smul_single,
+            Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW, smul_eq_mul, mul_one]
+          rw [single_congr (show w.1 ++ b.1 = [] ++ Word.shiftR 0 w.1 ++ b.1 by rw [shiftR_zero]; rfl) _
+            (hf w.1 w.2), mul_comm]
+      rw [key r]; exact Submodule.smul_mem _ c (ctx_mem [] b.1 0 hf hr)
+  have hr : ∀ x (r : TW L S Y Z →₀ k), r ∈ relSub k a ν Y Z → compF X Y Z x r ∈ relSub k a ν X Z := by
+    intro x r hr
+    induction x using Finsupp.induction_linear with
+    | zero => simp
+    | add x₁ x₂ h₁ h₂ => rw [map_add, LinearMap.add_apply]; exact add_mem h₁ h₂
+    | single b c =>
+      have hf : ∀ w, Word.Typed w Y Z → Word.Typed (b.1 ++ Word.shiftR 0 w ++ []) X Z := fun w hw => by
+        rw [shiftR_zero, List.append_nil]; exact typed_append b.2 hw
+      have key : ∀ r, compF X Y Z (Finsupp.single b c) r = c • Finsupp.lmapDomain k k (ctxW b.1 [] 0 hf) r := by
+        intro r
+        induction r using Finsupp.induction_linear with
+        | zero => simp
+        | add r₁ r₂ h₁ h₂ => simp only [map_add, h₁, h₂, smul_add]
+        | single w d =>
+          simp only [compF, Finsupp.linearCombination_single, LinearMap.smul_apply, Finsupp.smul_single,
+            Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW, smul_eq_mul, mul_one]
+          rw [single_congr (show b.1 ++ w.1 = b.1 ++ Word.shiftR 0 w.1 ++ [] by rw [shiftR_zero, List.append_nil])
+            _ (hf w.1 w.2)]
+      rw [key r]; exact Submodule.smul_mem _ c (ctx_mem b.1 [] 0 hf hr)
+  have : compF X Y Z x y - compF X Y Z x' y' = compF X Y Z (x - x') y + compF X Y Z x' (y - y') := by
+    simp only [map_sub, LinearMap.sub_apply]; abel
+  rw [this]
+  exact add_mem (hl _ hx y) (hr x' _ hy)
 
 /-- Composition of morphisms. -/
 noncomputable def comp {X Y Z : List L} (f : HomQ k a ν S X Y) (g : HomQ k a ν S Y Z) : HomQ k a ν S X Z :=
@@ -110,7 +273,55 @@ noncomputable def tensorF (X Y X' Y' : List L) :
 lemma tensorF_rel (X Y X' Y' : List L) (x x' : TW L S X Y →₀ k) (y y' : TW L S X' Y' →₀ k)
     (hx : x - x' ∈ relSub k a ν X Y) (hy : y - y' ∈ relSub k a ν X' Y') :
     tensorF X Y X' Y' x y - tensorF X Y X' Y' x' y' ∈ relSub k a ν (X ++ X') (Y ++ Y') := by
-  sorry
+  have hl : ∀ (r : TW L S X Y →₀ k), r ∈ relSub k a ν X Y → ∀ y,
+      tensorF X Y X' Y' r y ∈ relSub k a ν (X ++ X') (Y ++ Y') := by
+    intro r hr y
+    induction y using Finsupp.induction_linear with
+    | zero => simp
+    | add y₁ y₂ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
+    | single b c =>
+      have hf : ∀ w, Word.Typed w X Y →
+          Word.Typed ([] ++ Word.shiftR 0 w ++ Word.shiftR Y.length b.1) (X ++ X') (Y ++ Y') := fun w hw => by
+        rw [shiftR_zero, List.nil_append]; exact typed_tensor hw b.2
+      have key : ∀ r, tensorF X Y X' Y' r (Finsupp.single b c) =
+          c • Finsupp.lmapDomain k k (ctxW [] (Word.shiftR Y.length b.1) 0 hf) r := by
+        intro r
+        induction r using Finsupp.induction_linear with
+        | zero => simp
+        | add r₁ r₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, smul_add]
+        | single w d =>
+          simp only [tensorF, Finsupp.linearCombination_single, LinearMap.smul_apply, Finsupp.smul_single,
+            Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW, smul_eq_mul, mul_one]
+          rw [single_congr (show w.1 ++ Word.shiftR Y.length b.1 = [] ++ Word.shiftR 0 w.1 ++
+            Word.shiftR Y.length b.1 by rw [shiftR_zero]; rfl) _ (hf w.1 w.2), mul_comm]
+      rw [key r]; exact Submodule.smul_mem _ c (ctx_mem [] _ 0 hf hr)
+  have hr : ∀ x (r : TW L S X' Y' →₀ k), r ∈ relSub k a ν X' Y' →
+      tensorF X Y X' Y' x r ∈ relSub k a ν (X ++ X') (Y ++ Y') := by
+    intro x r hr
+    induction x using Finsupp.induction_linear with
+    | zero => simp
+    | add x₁ x₂ h₁ h₂ => rw [map_add, LinearMap.add_apply]; exact add_mem h₁ h₂
+    | single b c =>
+      have hf : ∀ w, Word.Typed w X' Y' →
+          Word.Typed (b.1 ++ Word.shiftR Y.length w ++ []) (X ++ X') (Y ++ Y') := fun w hw => by
+        rw [List.append_nil]; exact typed_tensor b.2 hw
+      have key : ∀ r, tensorF X Y X' Y' (Finsupp.single b c) r =
+          c • Finsupp.lmapDomain k k (ctxW b.1 [] Y.length hf) r := by
+        intro r
+        induction r using Finsupp.induction_linear with
+        | zero => simp
+        | add r₁ r₂ h₁ h₂ => simp only [map_add, h₁, h₂, smul_add]
+        | single w d =>
+          simp only [tensorF, Finsupp.linearCombination_single, LinearMap.smul_apply, Finsupp.smul_single,
+            Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ctxW, smul_eq_mul, mul_one]
+          rw [single_congr (show b.1 ++ Word.shiftR Y.length w.1 = b.1 ++ Word.shiftR Y.length w.1 ++ [] by
+            rw [List.append_nil]) _ (hf w.1 w.2)]
+      rw [key r]; exact Submodule.smul_mem _ c (ctx_mem b.1 [] _ hf hr)
+  have : tensorF X Y X' Y' x y - tensorF X Y X' Y' x' y' =
+      tensorF X Y X' Y' (x - x') y + tensorF X Y X' Y' x' (y - y') := by
+    simp only [map_sub, LinearMap.sub_apply]; abel
+  rw [this]
+  exact add_mem (hl _ hx y) (hr x' _ hy)
 
 /-- The tensor product of morphisms. -/
 noncomputable def tensor {X Y X' Y' : List L} (f : HomQ k a ν S X Y) (g : HomQ k a ν S X' Y') :

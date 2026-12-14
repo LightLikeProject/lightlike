@@ -3,6 +3,7 @@ import Lightlike.TemperleyLieb.Kappa
 import Lightlike.TemperleyLieb.ChannelFusion
 import Lightlike.TemperleyLieb.Closed
 import Lightlike.TemperleyLieb.Shift
+import Lightlike.TemperleyLieb.ShiftComm
 
 /-!
 # The string-diagram engine: words, typing and evaluation
@@ -181,21 +182,52 @@ def Word.applyAll (w : Word L S) (X : List L) : List L := w.foldl (fun X s => s.
 theorem Word.evalFrom_append (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (X : List L)
     (w₁ w₂ : Word L S) :
     Word.evalFrom a ν D X (w₁ ++ w₂) = Word.evalFrom a ν D (w₁.applyAll X) w₂ * Word.evalFrom a ν D X w₁ := by
-  sorry
+  induction w₁ generalizing X with
+  | nil => simp [Word.evalFrom, Word.applyAll]
+  | cons s w ih =>
+    simp only [List.cons_append, Word.evalFrom, ih, Word.applyAll, List.foldl_cons, mul_assoc]
 
 /-- **The evaluation of a word placed to the right of strands `X`** is the evaluation of the word, translated by
 the colour sum of `X`. -/
 theorem Word.evalFrom_shiftR (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (X Y : List L)
     (w : Word L S) [DecidableEq L] (hw : ∃ Z, w.Typed Y Z) :
     Word.evalFrom a ν D (X ++ Y) (w.shiftR X.length) = sh (colSum ν X) (Word.evalFrom a ν D Y w) := by
-  sorry
+  obtain ⟨_, h⟩ := hw
+  clear h
+  induction w generalizing Y with
+  | nil => simp [Word.evalFrom, Word.shiftR, sh_one]
+  | cons s w ih =>
+    have happ : (⟨s.k + X.length, s.g⟩ : Slice L S).apply (X ++ Y) = X ++ s.apply Y := by
+      simp only [Slice.apply, List.take_append, List.drop_append, Nat.add_sub_cancel, List.append_assoc]
+      simp [show s.k + X.length + s.g.src.length - X.length =
+        s.k + s.g.src.length by omega, List.take_of_length_le (show X.length ≤ s.k + X.length by omega),
+        List.drop_eq_nil_of_le (show X.length ≤ s.k + X.length + s.g.src.length by omega)]
+    have htake : (X ++ Y).take (s.k + X.length) = X ++ Y.take s.k := by
+      rw [List.take_append, List.take_of_length_le (by omega), Nat.add_sub_cancel]
+    have hcol : colSum ν (X ++ Y.take s.k) = colSum ν X + colSum ν (Y.take s.k) := by
+      simp [colSum]
+    simp only [Word.shiftR, List.map_cons] at ih ⊢
+    rw [Word.evalFrom, happ, ih, htake, hcol, Word.evalFrom, sh_mul, sh_sh]
 
 /-- **A word acting on the left of further strands** evaluates as on its own strands: the strands to its right
 pass through. -/
 theorem Word.evalFrom_append_right (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (X Y : List L)
     (w : Word L S) [DecidableEq L] (hw : ∃ Z, w.Typed X Z) :
     Word.evalFrom a ν D (X ++ Y) w = Word.evalFrom a ν D X w := by
-  sorry
+  obtain ⟨Z, hZ⟩ := hw
+  induction w generalizing X with
+  | nil => rfl
+  | cons s w ih =>
+    unfold Word.Typed Word.cod at hZ
+    split_ifs at hZ with hfit
+    have hle : s.k + s.g.src.length ≤ X.length := hfit.1
+    have happ : s.apply (X ++ Y) = s.apply X ++ Y := by
+      simp only [Slice.apply, List.take_append, List.drop_append, List.append_assoc,
+        show s.k - X.length = 0 by omega, show s.k + s.g.src.length - X.length = 0 by omega,
+        List.take_zero, List.drop_zero, List.append_nil]
+    have htake : (X ++ Y).take s.k = X.take s.k := by
+      rw [List.take_append, show s.k - X.length = 0 by omega]; simp
+    rw [Word.evalFrom, Word.evalFrom, happ, ih _ hZ, htake]
 
 /-- **The evaluation of a word** `w : X → Y` (projected): `evalFrom X w · P_X`. -/
 noncomputable def Word.eval (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (X : List L)
