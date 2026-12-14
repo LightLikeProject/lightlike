@@ -2941,6 +2941,7 @@ import Lightlike.Diagram.BandVertexTurn
 import Lightlike.Diagram.BandCert
 import Lightlike.Diagram.BandCertJb1
 import Lightlike.Diagram.BandCertJb2
+import Lightlike.Diagram.BandCertJbIso
 import Lightlike.Diagram.BandCertJbDefs
 import Lightlike.Diagram.BandFarComm
 import Lightlike.Diagram.BandCrossRotate
