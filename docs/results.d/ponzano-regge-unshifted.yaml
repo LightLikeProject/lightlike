@@ -1,0 +1,15 @@
+- id: LL-XXXX-a
+  title: "The Ponzano–Regge asymptotic formula in Roberts' unshifted form: for integer spins j forming a non-degenerate Euclidean tetrahedron with the four triangle inequalities, √(12π λ³ V) {6j}(λ j) − cos(Σ_e (λ j_e + ½) θ_e + π/4) → 0, with V and θ_e the volume and the exterior dihedral angles of the tetrahedron with edge lengths j"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/PonzanoReggeUnshifted.lean
+  decls: [Lightlike.Asymptotics.ponzanoReggeFormulaUnshifted, Lightlike.Asymptotics.PonzanoReggeFormulaUnshifted, Lightlike.Asymptotics.ponzanoReggeFormulaUnshifted_of, Lightlike.Asymptotics.tendsto_reggeAction_lengths_sub, Lightlike.Asymptotics.tetNondeg_of_triad]
+  status: partial
+  gap: "Roberts' Theorem 1 also covers half-integer spins and the Minkowskian case (vol2 < 0, exponential decay); here integer spins and the Euclidean case"
+  tier: established
+  source:
+    refs:
+      - {ref: roberts-1999, location: "Theorem 1", check: "Asymptotic formula"}
+      - {ref: roberts-1999, location: "Section 6.1", check: "Ponzano"}
+  review: kernel-checked
+  note: "Roberts' eq. (2) with the unshifted tetrahedron, derived from the Ponzano–Regge form (SaddleAssembly.lean: ponzanoReggeFormula) as in his Section 6.1: the Regge action S(ℓ) = Σ_e ℓ_e θ_e(ℓ) is homogeneous of degree one (the angles are scale invariant), and by Schläfli's identity its gradient is θ (Regge/Schlaefli.lean: hasDerivAt_reggeAction_tet), so S(λ j + ½) − Σ_e (λ j_e + ½) θ_e(j) → 0 (tendsto_reggeAction_lengths_sub); the volume of λ j + ½ is λ³ V (1 + o(1)). Positive edges and non-degenerate faces follow from the triangle inequalities and vol2 > 0 (tetNondeg_of_triad), so the hypotheses are those of the Ponzano–Regge form."
+  since: unreleased

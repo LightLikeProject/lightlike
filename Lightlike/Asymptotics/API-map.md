@@ -89,6 +89,9 @@ formula `√(12π √V²(ℓ)) {λj} − cos(S_R(ℓ) + π/4) → 0` without hyp
 The same formula holds at half-integer base spins: for base spins `k/2` given in doubled units with admissible
 faces, the 6j symbol at the doubled spins `λk` and the lengths `λk/2 + ½` [65]; its non-vacuity at a half-integer
 base and its agreement with the integer form are checked in [66].
+Roberts' unshifted form, with the volume `V` and exterior angles `θ` of the tetrahedron `j` itself,
+`√(12π λ³ V) {λj} − cos(Σ_e (λ j_e + ½) θ_e + π/4) → 0`, follows from the integer form by the homogeneity of the Regge action and
+Schläfli's identity [68].
 Trust checks are in [6], [7], [9], [11], [13], [15], [17], [19], [21], [23], [25], [27], [29],
 [31], [33], [35] and [37].
 
@@ -319,6 +322,7 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
 66. Lightlike/Asymptotics/PonzanoReggeHalfTests.lean - `Asymptotics.ponzanoReggeFormulaD_half`,
    `Asymptotics.ponzanoReggeFormulaD_regular`
 67. Lightlike/Asymptotics/Lorentzian/CoherentVertexPhase.lean - `Asymptotics.Lorentzian.eprlVertex_eq_lorVertex_bdfhp`, `Asymptotics.Lorentzian.lorVertex_const_change`, `Asymptotics.Lorentzian.bdfhpConst`
+68. Lightlike/Asymptotics/PonzanoReggeUnshifted.lean - `Asymptotics.ponzanoReggeFormulaUnshifted`, `Asymptotics.ponzanoReggeFormulaUnshifted_of`, `Asymptotics.PonzanoReggeFormulaUnshifted`, `Asymptotics.tendsto_reggeAction_lengths_sub`, `Asymptotics.tetNondeg_of_triad`
 
 ## References
 
