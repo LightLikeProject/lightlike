@@ -95,13 +95,14 @@ theorem ForwardMoves.reachGF {K K' : Complex3 V} (hKK' : ForwardMoves K K') {T :
 
 /-- **The gauge-fixed amplitude is unchanged along every chain of forward moves** (2-3 and 1-4), with the cutoffs of
 the new edges chosen: from any gauge set `T ⊆ K.edges` and cutoff `cut` there are a gauge set `T' ⊇ T` and a cutoff
-`cut'` agreeing with `cut` on every summed edge of `K` such that `amplitudeGF K' T' cut' = amplitudeGF K T cut`. -/
+`cut'` agreeing with `cut` on every edge of `K` (the cutoffs of the old edges are kept) such that
+`amplitudeGF K' T' cut' = amplitudeGF K T cut`. -/
 theorem amplitudeGF_forward_chain {K K' : Complex3 V} (hKK' : ForwardMoves K K')
     (T : Finset (Finset V)) (hT : T ⊆ K.edges) (cut : Finset V → ℕ) :
-    ∃ T' cut', T ⊆ T' ∧ (∀ e ∈ K.edges \ T, cut' e = cut e) ∧
+    ∃ T' cut', T ⊆ T' ∧ (∀ e ∈ K.edges, cut' e = cut e) ∧
       amplitudeGF K' T' cut' = amplitudeGF K T cut := by
   obtain ⟨T', cut', hTT', -, -, hc, hr⟩ := hKK'.reachGF hT cut
-  exact ⟨T', cut', hTT', fun e he => hc e (mem_sdiff.mp he).1,
+  exact ⟨T', cut', hTT', hc,
     (amplitudeGF_eqvGen (Relation.EqvGen.reflTransGen_le_eqvGen _ _ _ hr)).symm⟩
 
 end Lightlike.PR
