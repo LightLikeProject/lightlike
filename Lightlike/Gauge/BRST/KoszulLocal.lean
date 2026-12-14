@@ -55,6 +55,7 @@ theorem contMDiff_component {Φ : M → Fin k → ℝ} (hΦ : ContMDiff 𝓘(ℝ
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (fun x => Φ x i) :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin k => ℝ) i).contMDiff.comp hΦ
 
+omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [SecondCountableTopology M] in
 /-- **A local primitive where `Φ ≠ 0`.** -/
 theorem local_primitive_ne {Φ : M → Fin k → ℝ} (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Fin k → ℝ) ∞ Φ)
     {c : Finset (Fin k) → M → ℝ} (hc : ∀ S, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (c S)) {p : ℕ}
