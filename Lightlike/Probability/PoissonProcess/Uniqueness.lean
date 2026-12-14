@@ -131,7 +131,7 @@ lemma IsPoissonProcess.map_counts [IsProbabilityMeasure P] (h : IsPoissonProcess
     P.map (fun ω i => N ω (D i)) =
       Measure.pi fun i => (poissonMeasure (lam (D i)).toNNReal).map (fun n : ℕ => (n : ℝ≥0∞)) := by
   have hm : ∀ i, Measurable fun ω => N ω (D i) := fun i => (Measure.measurable_coe (hD i)).comp h.1
-  rw [(h.2.2.2 k D hD hd).map_fun_eq_pi_map fun i => (hm i).aemeasurable]
+  rw [(h.2.2.2.1 k D hD hd).map_fun_eq_pi_map fun i => (hm i).aemeasurable]
   congr 1
   funext i
   exact h.2.2.1 (D i) (hD i) (hfin i)

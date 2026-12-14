@@ -68,16 +68,15 @@ lemma contDiffAt_kerrChiRext (hM : 0 < M) (θ : ℝ) :
 /-- The point `(0, r, θ, 0)` lies in the Kerr domain for extremal Kerr, `r > M`, `0 < θ < π`. -/
 lemma mem_kerrU_ext (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {r θ : ℝ} (hr : M < r) (hθ0 : 0 < θ) (hθπ : θ < π) :
     ![0, r, θ, 0] ∈ kerrU M a := by
-  refine ⟨by simp; linarith, ?_, by simpa using hθ0, by simpa using hθπ⟩
+  refine ⟨(kerrS_pos a (by simp; linarith)).ne', ?_, by simpa using hθ0, by simpa using hθπ⟩
   have hD : kerrD M a ![0, r, θ, 0] = (r - M) ^ 2 := by simp [kerrD, ha]; ring
   rw [hD]; exact pow_ne_zero 2 (by linarith)
 
-/-- **The surface gravity of extremal Kerr is the limit `(∇N·∇N)/(−4N) → 0 = κ²`** at the horizon `r₊ = M`, for
-`0 < θ < π`. -/
-theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
+/-- **Extremal Kerr, from both sides**: `(∇N·∇N)/(−4N) → 0 = κ²` as `r → r₊ = M`, `r ≠ M`, for `0 < θ < π`. -/
+theorem kerr_surfaceGravity_extremal_ne (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
     Tendsto (fun r => ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
         (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ))
-      (𝓝[>] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) := by
+      (𝓝[≠] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) := by
   rw [kerrRplus_ext ha, kerrKappa_ext ha]
   set F : ℝ × ℝ → ℝ := fun q => kerrChiRext M q.1 q.2 with hF
   have hFc := contDiffAt_kerrChiRext hM θ
@@ -96,13 +95,16 @@ theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ
   -- on `r > M` near `M`, the quotient in terms of `R`
   have hdiff : ∀ᶠ r in 𝓝 M, DifferentiableAt ℝ F (r, θ) := eventually_differentiableAt_slice hFc
   have hpos : ∀ᶠ r in 𝓝 M, 0 < r := lt_mem_nhds hM
-  have hform : ∀ r, M < r → DifferentiableAt ℝ F (r, θ) → (∀ᶠ s in 𝓝 r, 0 < s) → R r ≠ 0 →
+  have hform : ∀ r, r ≠ M → DifferentiableAt ℝ F (r, θ) → (∀ᶠ s in 𝓝 r, 0 < s) → R r ≠ 0 →
       ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
         (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ) =
       -(r - M) ^ 2 * ((2 * R r + (r - M) * Rr r) ^ 2 + Rθ r ^ 2) / (4 * Sg r * R r) := by
     intro r hr hdr hposr hR0
     have hr0 : 0 < r := hposr.self_of_nhds
-    have hU := mem_kerrU_ext hM ha hr hθ0 hθπ
+    have hU : ![0, r, θ, 0] ∈ kerrU M a := by
+      refine ⟨(kerrS_pos a (by simpa using hr0)).ne', ?_, by simpa using hθ0, by simpa using hθπ⟩
+      have hD : kerrD M a ![0, r, θ, 0] = (r - M) ^ 2 := by simp [kerrD, ha]; ring
+      rw [hD]; exact pow_ne_zero 2 (sub_ne_zero.2 hr)
     have hNr : kerrChiNormDr M a r θ = 2 * (r - M) * R r + (r - M) ^ 2 * Rr r := by
       have hev : (fun s => kerrChiNorm M a s θ) =ᶠ[𝓝 r] fun s => (s - M) ^ 2 * F (s, θ) := by
         filter_upwards [hposr] with s hs' using kerrChiNorm_ext hM ha hs' θ
@@ -127,7 +129,7 @@ theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ
     have hD : kerrD M a ![0, r, θ, 0] = (r - M) ^ 2 := by simp [kerrD, ha]; ring
     have hS : kerrS a ![0, r, θ, 0] = Sg r := by simp [kerrS, hSdef, ha]
     have hSr : 0 < Sg r := by simp only [hSdef]; positivity
-    have hrM : r - M ≠ 0 := sub_ne_zero.2 hr.ne'
+    have hrM : r - M ≠ 0 := sub_ne_zero.2 hr
     rw [kerr_inv_rr hU, kerr_inv_θθ hU, hNr, hNθ, hN, hD, hS]
     field_simp
   by_cases hRM : R M = 0
@@ -171,13 +173,13 @@ theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ
     have hSev : ∀ᶠ r in 𝓝 M, 0 < S r := hScont.eventually (lt_mem_nhds hSMpos)
     filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hdiff, nhdsWithin_le_nhds hpos.eventually_nhds,
       nhdsWithin_le_nhds hSev] with r hr hdr hposr hSr
-    have hr' : M < r := hr
-    have hrM : r - M ≠ 0 := sub_ne_zero.2 hr'.ne'
+    have hr' : r ≠ M := hr
+    have hrM : r - M ≠ 0 := sub_ne_zero.2 hr'
     have hR0 : R r ≠ 0 := by rw [hRS r]; exact mul_ne_zero hrM hSr.ne'
     rw [hform r hr' hdr hposr hR0]
     simp only [hG]
     rw [hRS r]
-    have hr0 : 0 < r := by linarith
+    have hr0 : 0 < r := hposr.self_of_nhds
     have hSgr : 0 < Sg r := by simp only [hSdef]; positivity
     field_simp
   · -- the other angles: continuity
@@ -195,6 +197,24 @@ theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ
     filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hdiff, nhdsWithin_le_nhds hpos.eventually_nhds,
       nhdsWithin_le_nhds hRev] with r hr hdr hposr hR0
     exact (hform r hr hdr hposr hR0).symm
+
+/-- **The surface gravity of extremal Kerr is the limit `(∇N·∇N)/(−4N) → 0 = κ²`** at the horizon `r₊ = M`, for
+`0 < θ < π`. -/
+theorem kerr_surfaceGravity_extremal (hM : 0 < M) (ha : a ^ 2 = M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
+    Tendsto (fun r => ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
+        (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ))
+      (𝓝[>] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) :=
+  (kerr_surfaceGravity_extremal_ne hM ha hθ0 hθπ).mono_left (nhdsWithin_mono _ fun _ hr => ne_of_gt hr)
+
+/-- **The surface gravity of Kerr from both sides of the outer horizon, for all `a² ≤ M²`**: `(∇N·∇N)/(−4N) → κ²` as
+`r → r₊`, `r ≠ r₊`, `0 < θ < π`. -/
+theorem kerr_surfaceGravity_of_le_ne (hM : 0 < M) (h : a ^ 2 ≤ M ^ 2) {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < π) :
+    Tendsto (fun r => ((kerrMetric M a ![0, r, θ, 0])⁻¹ 1 1 * kerrChiNormDr M a r θ ^ 2 +
+        (kerrMetric M a ![0, r, θ, 0])⁻¹ 2 2 * kerrChiNormDθ M a r θ ^ 2) / (-4 * kerrChiNorm M a r θ))
+      (𝓝[≠] (kerrRplus M a)) (𝓝 (kerrKappa M a ^ 2)) := by
+  rcases h.lt_or_eq with hlt | heq
+  · exact kerr_surfaceGravity_ne hM hlt hθ0 hθπ
+  · exact kerr_surfaceGravity_extremal_ne hM heq hθ0 hθπ
 
 /-- **The surface gravity of Kerr from the horizon Killing field, for all `a² ≤ M²`**:
 `(∇N·∇N)/(−4N) → κ²` as `r ↓ r₊`, `0 < θ < π` (non-extremal: `kerr_surfaceGravity`; extremal, `κ = 0`:

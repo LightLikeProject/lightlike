@@ -58,10 +58,9 @@ spaces, the kernels of `A† - i` and `A† + i`, are one-dimensional. (The kern
 **Differences from the source** (not yet read at the cited location; the comparison is pending): the
 milestone's operator `-i d/dx` on `L²[0, 1]` without boundary conditions is stated here as the operator on
 `C²` functions with compact support inside `(0, 1)`, not on `C_c^∞(0, 1)`; both have the same closure, which
-is not proved here, so the adjoint and the deficiency indices agree only if that is shown. `L²[0, 1]` is
-`L²(0, 1)`, the endpoints being null sets. The difference is of kind representation, approved by the
-maintainers, 17 November 2026; the equality of the two closures becomes a separate task, and until it is proved
-this result counts as weaker. -/
+is `momentumGraph_closure_eq` (`T-OP1-P6`, proved), so the adjoint and the deficiency indices
+are those of the textbook operator. `L²[0, 1]` is `L²(0, 1)`, the endpoints being null sets. The
+difference is of kind representation. -/
 theorem momentumMin_deficiency :
     Dense (momentumMin.domain : Set L2I) ∧ deficiencyDim momentumMin Complex.I = 1 ∧
       deficiencyDim momentumMin (-Complex.I) = 1 := by

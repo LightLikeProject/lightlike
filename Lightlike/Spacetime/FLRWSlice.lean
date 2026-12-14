@@ -13,9 +13,11 @@ on tangent vectors `K = (ȧ/a) g` (`secondFF_flrwSlice_tangent`).
 * `christoffel_congr_nhds`: the Christoffel symbols at `x` depend only on the metric near `x`;
 * `flrw_coordField`: the coordinate fields of the open subset `flrwOpen` are the constant basis vectors.
 
-Comparison: Gourgoulhon, *3+1 Formalism and Bases of Numerical Relativity* (gr-qc/0703035), eq. (3.24), p. 45, `L_m γ = −2N K`
-(read): with lapse `N = 1` and `γ = a² γ^(k)` it gives `K = −(ȧ/a) γ`, ours with the opposite sign convention of the
-extrinsic curvature (the GE13 convention, `K(v, w) = g(∇_v n, w)`, Gourgoulhon's (2.43) `K(u, v) = −u · ∇_v n`).
+Comparison: Gourgoulhon, *3+1 Formalism and Bases of Numerical Relativity* (gr-qc/0703035), eq. (3.27), p. 45,
+`K = −½ L_n γ` (read; it follows from (3.24), `L_m γ = −2N K`): with `n = ∂_t` and `γ = a² γ^(k)` it gives
+`K = −(ȧ/a) γ`, ours with the opposite sign convention of the extrinsic curvature (the GE13 convention,
+`K(v, w) = g(∇_v n, w)`, Gourgoulhon's (2.43) `K(u, v) = −u · ∇_v n`). The source prints no FLRW example; the
+computation is a library check of (3.27).
 -/
 
 open Manifold Set Filter TopologicalSpace
