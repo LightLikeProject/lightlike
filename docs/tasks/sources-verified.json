@@ -3911,7 +3911,7 @@
   "citations_via": "OpenAlex"
  },
  "kitaev-2017": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv abs page",
   "fetched_title": "Notes on $\\widetilde{\\mathrm{SL}}(2,\\mathbb{R})$ representations",
@@ -3926,6 +3926,11 @@
     "snippet": "(15). The isomorphisms in 1 and 2 can be obtained in a unified fashion using the intertwiners Ξµ± µ µ λ : F1−λ → Fλ , Ξµ± ± λ f1−λ,m = bλ,m fλ,m for m ∈ µ + Z, (19) where Γ(λ + m) Γ(λ − m) b+ λ,m = if λ + m ∈ / Z, b− λ,m",
     "why": null
    },
+   "eq. (76)": {
+    "verified": true,
+    "snippet": "(76) 1 0 0 0 for λ, λ > , j, k, j , k ∈ {0, 1, 2, . . .}. 2 The overall factor is found by setting j, k, j 0 , k 0 to 0 so that the functions in questions are 0 0 e±iλ(ϕ−ϑ) (1 − u)λ and e±iλ (ϕ−ϑ) (1 − u)λ , where u = ta",
+    "why": null
+   },
    "eq. (79)": {
     "verified": true,
     "snippet": "(79) the irreps of G e (2π)−2  ds dµ, µ s > 0 for C1/4+s 2 cosh(2πs) + cos(2πµ) 14 These formulas can be specialized to the irreps of G ∼ = PSL(2, R), which are characterized by µ = 0. In particular, the discrete serie",
@@ -3937,8 +3942,8 @@
     "why": null
    }
   },
-  "citations": 125,
-  "citations_via": "OpenAlex"
+  "citations": 46,
+  "citations_via": "Semantic Scholar"
  },
  "klazar-2026": {
   "checked": "2026-11-16",
