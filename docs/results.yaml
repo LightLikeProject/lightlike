@@ -4063,11 +4063,9 @@
   decls: [Lightlike.Regge.Linearized.thin_triangle_sensitivity_unbounded, Lightlike.Regge.Linearized.thin_triangle_not_uniformly_lipschitz]
   status: proven
   tier: frontier
-  source:
-    refs:
-      - {ref: christiansen-2011, location: "Abstract", check: "converge to their continuous counterparts"}
+  source: structural
   review: kernel-checked
-  note: "Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
+  note: "A trust check of the angle estimates; no published source states it in this form (Christiansen, 2011, shows that the eigenpairs of the linearised Regge action converge to their continuous counterparts). Trust check of RC3 (a non-fat refinement fails), at the level of one triangle; the failure for a concrete sequence of triangulations of a torus is not proved (a sheared lattice stayed consistent). The comparison with Christiansen (2011) is pending: the paper was not read at the cited location. RC3 stays OPEN: Christiansen's convergence of solutions and eigenpairs on tori (Thm 4.7) needs Sobolev spaces, Regge finite-element spaces and Courant-Fischer, which are absent from Mathlib; Roček-Williams (1981) has no source key."
   since: unreleased
 - id: LL-0303
   title: "The flat hexagonal star (six equilateral triangles) has zero deficit"
@@ -8937,12 +8935,14 @@
   title: "The second cohomology of the Witt algebra with trivial coefficients is one-dimensional: in characteristic zero every 2-cocycle is a unique multiple of the Virasoro cocycle (m³ − m)/12 · δ_{m+n,0} plus a coboundary"
   area: CFT
   file: Lightlike/CFT/WittCohomology.lean
-  decls: [Lightlike.CFT.witt_twoCocycle_eq, Lightlike.CFT.witt_twoCocycle_unique, Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.cv_diag, Lightlike.CFT.normalize_L0, Lightlike.CFT.symmDelta_not_twoCochain, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section]
+  decls: [Lightlike.CFT.witt_twoCocycle_eq, Lightlike.CFT.witt_twoCocycle_unique, Lightlike.CFT.witt_twoCocycle_complex, Lightlike.CFT.virasoroCocycle_not_coboundary_complex, Lightlike.CFT.cv_diag, Lightlike.CFT.normalize_L0, Lightlike.CFT.symmDelta_not_twoCochain, Lightlike.CFT.shiftCocycle_split, Lightlike.CFT.shiftCocycle_section, Lightlike.CFT.deltaCochain_mem_twoCocycle_iff, Lightlike.CFT.deltaCochain_coboundary_iff]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "§2.1.5, Lemma and Proposition"}
   review: kernel-checked
-  note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. The comparison with Rosellen was made by another session (plan) at the cited location, not re-read for this entry; the source key and its verification are pending. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain."
+  note: "Rosellen (math/0607270), §2.1.5, the Lemma: there the universal cocycle is n³ δ_{n+m,0}, which differs from (n³ − n)/12 δ by the coboundary n δ (shiftCochain_eq_d₁₂) and the factor 12. Compared with Rosellen at the cited location. Stated as cocycle = A · Virasoro + coboundary with A unique, on Mathlib's 2-cochains and 2-cocycles (Mathlib has no H²); the universal central extension follows in the usual way but is not stated as a universal property here. Control: the symmetric form δ_{m+n,0} is not a 2-cochain. In Rosellen's own normalisation (§2.1.5, Lemma (ii)): the diagonal cochain ℓₘ ∧ ℓₙ ↦ c_m δ_{m+n,0} is a cocycle if and only if c_n = n³a + nb (deltaCochain_mem_twoCocycle_iff), and then a coboundary if and only if a = 0 (deltaCochain_coboundary_iff). The values here are in K; the Lemma for any trivial Witt-module h (H²(Witt, h) = h) is LL-0747 (witt_twoCocycle_eq_vec, witt_twoCocycle_unique_vec in WittUniversal.lean), proved from this K case by composing with every linear functional."
   since: unreleased
 - id: LL-0686
   title: "Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate"
@@ -8987,9 +8987,13 @@
   decls: [Lightlike.CFT.bosonL_comm, Lightlike.CFT.bosonL_zero_vac, Lightlike.CFT.IsVirasoroRel, Lightlike.CFT.virasoroRep, Lightlike.CFT.bosonRep, Lightlike.CFT.bosonRep_virL, Lightlike.CFT.bosonRep_virC, Lightlike.CFT.bosonLShift, Lightlike.CFT.bosonLShift_comm, Lightlike.CFT.bosonLShift_not_virasoro]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (2.17)", check: "free boson"}
+      - {ref: ginsparg-1988, location: "Section 3.1", check: "central charge"}
+      - {ref: ginsparg-1988, location: "Section 3.3", check: "Virasoro algebra"}
   review: kernel-checked
-  note: "Over a field of characteristic zero, every momentum p. The relation is an operator identity on the whole module, not a statement about matrix elements. The trust check shifts L₀ by a constant (another normal-ordering constant). Comparison pending: the normalisation c = 1 is Ginsparg's (hep-th/9108028, §3.1), but the equation was not read at its cited location for this entry."
+  note: "Over a field of characteristic zero, every momentum p. The relation is an operator identity on the whole module, not a statement about matrix elements. The trust check shifts L₀ by a constant (another normal-ordering constant). Compared with Ginsparg (hep-th/9108028), read: for the free boson stress tensor T(z) = −(1/2) :∂x(z)∂x(z): of (2.17), Section 3.1 computes the operator product T(z)T(w) and states that \"the leading term in (3.1) is normalized so that a single free boson has c = 1\"; Section 3.3 expands T(z) = Σ z^{−n−2} L_n and derives the Virasoro algebra (3.8a), [L_m, L_n] = (m − n)L_{m+n} + (c/12)(m³ − m)δ_{m+n,0}, with the normal-ordering constant of L₀ fixed by an anomaly-free L_{−1}, L₀, L₁. The Lean states the same relation directly on the Fock module of the modes, over any field of characteristic zero and for every momentum p, where the source works over ℂ with operator products. The bc and βγ systems are not in this source."
   since: unreleased
 - id: LL-0690
   title: Timelike-separated points of Minkowski space give skew twistor lines, and null-separated points give lines that meet
