@@ -7921,13 +7921,15 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/LinkSignEven.lean
   decls: [Lightlike.SpinFoam.EPRLStateSum.linkSign_of_tetPar, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum]
-  status: proven
+  status: partial
+  gap: "only the specialisation j⁻ = 0 (γ = 1) of Perez (2013) eq. (148), p. 51: the Riemannian EPRL amplitude for every Immirzi parameter, with j⁺ = (1 + γ)j/2 and j⁻ = |1 − γ|j/2; at γ = 1 it reduces to the SU(2) BF (Ooguri) amplitude of §6.1.3"
   tier: frontier
   source:
     refs:
       - {ref: eprl-2008, location: "Section III", check: "EUCLIDEAN"}
+      - {ref: perez-2013, location: "eq. (148)", check: "blue wires"}
   review: kernel-checked
-  note: "Comparison pending: the equality of the state sum with the Ooguri amplitude is the library's own statement, not a theorem of Engle, Pereira, Rovelli and Livine (2008), which fixes no order or sign convention. Modulo 2 the exponent of the sign of a 4-simplex is the sum of the leg colours of the tetrahedra omitting the positions 2 and 3 plus the sum over its five tetrahedra of their legs 0 and 1; the first two are even and the last counts every tetrahedron of a closed complex twice. Differences from the Ooguri amplitude of the milestone text: the complex is closed (IsClosed4), and the virtual spin of a tetrahedron ranges over its own box (the triangle constraints bound it) instead of a separate cutoff."
+  note: "Compared with Perez (2013), eq. (148), p. 51, read: the Riemannian EPRL amplitude is written for every Immirzi parameter with j⁺ = (1 + γ)j/2 and j⁻ = |1 − γ|j/2, so at γ = 1 (j⁻ = 0, d₀ = 1) it becomes the SU(2) BF (Ooguri) amplitude of §6.1.3; Perez prints the general form, not the γ = 1 case as a statement, and the order and sign conventions of the equality here are the library's own (Engle, Pereira, Rovelli and Livine (2008) fix none). Modulo 2 the exponent of the sign of a 4-simplex is the sum of the leg colours of the tetrahedra omitting the positions 2 and 3 plus the sum over its five tetrahedra of their legs 0 and 1; the first two are even and the last counts every tetrahedron of a closed complex twice. Differences from the Ooguri amplitude of the milestone text: the complex is closed (IsClosed4), and the virtual spin of a tetrahedron ranges over its own box (the triangle constraints bound it) instead of a separate cutoff."
   since: unreleased
 - id: LL-0604
   title: "On a closed 4-complex whose tetrahedra have an even leg sum, the number of the links of the 4-simplices that a relabelling of the vertices reverses, counted with the colours, is even"

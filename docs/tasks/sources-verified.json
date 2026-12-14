@@ -5454,7 +5454,7 @@
   "citations_via": "OpenAlex"
  },
  "perez-2013": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "The Spin Foam Approach to Quantum Gravity",
@@ -5472,6 +5472,11 @@
    "eq. (130)": {
     "verified": true,
     "snippet": "(130) 2 which amounts to choosing the maximum weight component j = j + + j − in the expansion (183). Simple algebra shows that condition (189) is met. There are indeed other solutions [134] of the Gupta–Bleuler criterion",
+    "why": null
+   },
+   "eq. (148)": {
+    "verified": true,
+    "snippet": "(148)), while red and blue wires are labelled by j + = (1 + γ)j/2 and j − = |1 − γ|j/2 respectively. With this (104) is modiﬁed to X Y Y E e Zeprl (∆) = d|1−γ| j d(1+γ) j Peprl (j1 , · · · , j4 ) = 2 2 ρf ∈K f ∈∆⋆ e X Y",
     "why": null
    },
    "eq. (172)": {
@@ -5495,8 +5500,8 @@
     "why": null
    }
   },
-  "citations": 665,
-  "citations_via": "Semantic Scholar"
+  "citations": 804,
+  "citations_via": "OpenAlex"
  },
  "perko-2001": {
   "checked": "2026-12-02",
