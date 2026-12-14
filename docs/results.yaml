@@ -1428,7 +1428,7 @@
   title: A path in the complement of a compact set gives a chain of a grating that avoids it
   area: PL
   file: Lightlike/PL/GratingPath.lean
-  decls: [Lightlike.PL.Grating.exists_grating, Lightlike.PL.Grating.exists_chain_box, Lightlike.PL.Grating.exists_chain_of_joinedIn]
+  decls: [Lightlike.PL.Grating.exists_grating, Lightlike.PL.Grating.exists_chain_box, Lightlike.PL.Grating.exists_chain_of_joinedIn, Lightlike.PL.Grating.joinedIn_of_bdy]
   status: proven
   tier: established
   kind: supporting
@@ -1444,16 +1444,16 @@
   area: PL
   file: Lightlike/PL/Alexander.lean
   decls: [Lightlike.PL.Grating.bdy₂, Lightlike.PL.Grating.bdy_bdy₂, Lightlike.PL.Grating.alexander, Lightlike.PL.Grating.exists_bdy₂]
-  status: proven
+  status: partial
+  gap: "McCleary, Theorem 9.10, states that a 1-cycle bounds exactly two 2-chains, w and its complement; the Lean gives existence (exists_bdy₂) only; and alexander assumes that no cell of w meets both K and L, where McCleary assumes |w| ∩ K ∩ L = ∅ and refines the grating"
   tier: established
   kind: supporting
   source:
     refs:
       - {ref: mccleary-2006, location: "Chapter: The Jordan Curve Theorem|10.1090/stml/031/09"}
       - {ref: mccleary-2006, location: "Theorem 9.10", check: "boundary of exactly two 2-chains"}
-      - {ref: mccleary-2006, location: "The Alexander Theorem", check: "Suppose K and L are compact subsets"}
   review: kernel-checked
-  note: "A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. A 2-chain is a finite set of cells of a grating; its boundary is the set of edges that are a side of an odd number of its cells, and the boundary of a boundary is empty. A chain without boundary is the boundary of a 2-chain. Alexander's theorem: if x and y are the boundary of a chain l1 avoiding K and of a chain l2 avoiding L, l1 + l2 is the boundary of a 2-chain w up to a set E of edges avoiding K union L (the outer edges of the grating: the notes' Theorem 9.10 gives a 2-chain and its complement, the complement using an outer cell), and no cell of w meets both K and L, then x is joined to y off K union L. This is the Alexander Theorem of chapter 9 of McCleary's book (numbering as in the lecture-notes version), for a grating that is already fine, with the outer-edge set E added; the statements and proofs are Lean's own. Limits: chains modulo 2, rectangular gratings. Check: TestsAlexander.lean."
+  note: "The Alexander Theorem is stated in McCleary's Chapter 9 notes on p. 7, unnumbered. A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. A 2-chain is a finite set of cells of a grating; its boundary is the set of edges that are a side of an odd number of its cells, and the boundary of a boundary is empty. A chain without boundary is the boundary of a 2-chain. Alexander's theorem: if x and y are the boundary of a chain l1 avoiding K and of a chain l2 avoiding L, l1 + l2 is the boundary of a 2-chain w up to a set E of edges avoiding K union L (the outer edges of the grating: the notes' Theorem 9.10 gives a 2-chain and its complement, the complement using an outer cell), and no cell of w meets both K and L, then x is joined to y off K union L. This is the Alexander Theorem of chapter 9 of McCleary's book (numbering as in the lecture-notes version), for a grating that is already fine, with the outer-edge set E added; the statements and proofs are Lean's own. Limits: chains modulo 2, rectangular gratings. Check: TestsAlexander.lean."
   since: 0.3.0
 - id: LL-0109
   title: Two compact sets meeting in one point do not separate two points that neither separates
@@ -1481,9 +1481,9 @@
   source:
     refs:
       - {ref: mccleary-2006, location: "Chapter: The Jordan Curve Theorem|10.1090/stml/031/09"}
-      - {ref: mccleary-2006, location: "Separation Theorem for Jordan arcs", check: "does not separate the plane"}
+      - {ref: mccleary-2006, location: "Corollary 9.11", check: "proof of the Separation Theorem"}
   review: kernel-checked
-  note: "A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. For an arc A, the image of an injective continuous map of [0, 1] into the plane, the complement of A is connected (preconnected). The proof bisects the parameter interval: if the image of an interval separates two points P, Q off it, one of the two halves does (the union lemma); the nested intervals shrink to a parameter t, and a small neighbourhood of gamma(t) does not separate the two points, a contradiction. This is the Separation Theorem for Jordan arcs of the lecture-notes version of chapter 9 of McCleary's book; the statement and proof are Lean's own. Proves: the complement of an arc is connected. Does not prove: that the complement of a Jordan curve has exactly two components, or that the curve is the frontier of each; those need further steps. Limits: arcs in the plane (IsArc). Check: TestsArcNotSeparating.lean."
+  note: "The Separation Theorem for Jordan arcs is stated in McCleary's Chapter 9 notes on p. 1 and deduced after Corollary 9.11 (p. 8). A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. For an arc A, the image of an injective continuous map of [0, 1] into the plane, the complement of A is connected (preconnected). The proof bisects the parameter interval: if the image of an interval separates two points P, Q off it, one of the two halves does (the union lemma); the nested intervals shrink to a parameter t, and a small neighbourhood of gamma(t) does not separate the two points, a contradiction. This is the Separation Theorem for Jordan arcs of the lecture-notes version of chapter 9 of McCleary's book; the statement and proof are Lean's own. Proves: the complement of an arc is connected. Does not prove: that the complement of a Jordan curve has exactly two components, or that the curve is the frontier of each; those need further steps. Limits: arcs in the plane (IsArc). Check: TestsArcNotSeparating.lean."
   since: 0.3.0
 - id: LL-0111
   title: Every component of the complement of a Jordan curve has the whole curve as its frontier
@@ -1496,7 +1496,7 @@
   source:
     refs:
       - {ref: mccleary-2006, location: "Chapter: The Jordan Curve Theorem|10.1090/stml/031/09"}
-      - {ref: mccleary-2006, location: "The Jordan Curve Theorem", check: "each sharing C as boundary"}
+      - {ref: mccleary-2006, location: "§9, p. 1", check: "each sharing C as boundary"}
   review: kernel-checked
   note: "A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. For a continuous injective map f of the circle into the plane, every connected component of the complement of the image has the image as its frontier. This is the clause 'each sharing C as boundary' of the statement of the Jordan Curve Theorem in the introduction of chapter 9 of McCleary's book; the statement carries no number in the lecture-notes version of the chapter. The proof is Lean's own, not the notes': if a point x of the curve were not in the frontier of a component U, the compact frontier of U would lie in an arc B of the curve missing x; the complement of B is connected (the arc theorem, LL-0110) and U is clopen in it, so U is the whole complement of B and contains x, a contradiction. Limits: continuous injective images of the circle in the plane. Check: TestsJordanFrontier.lean (the unit circle satisfies the hypotheses; a constant map does not)."
   since: 0.3.0
@@ -1511,9 +1511,8 @@
   source:
     refs:
       - {ref: mccleary-2006, location: "Chapter: The Jordan Curve Theorem|10.1090/stml/031/09"}
-      - {ref: mccleary-2006, location: "The Theta Lemma", check: "The next result relates these values"}
   review: kernel-checked
-  note: "A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. A path in the plane that avoids a point has a continuous logarithm about it (path lifting through the covering map exp from the complex numbers to the nonzero complex numbers), unique up to an integer multiple of 2 pi i. The increment of the logarithm along the path does not depend on the choice, is additive under concatenation of paths and changes sign under reversal, and along a loop it is 2 pi i times an integer, the index of the loop about the point. The Theta Lemma follows: for a curve in two parts alpha, gamma and an arc beta joining their ends, the index of alpha * gamma is the sum of those of alpha * beta and beta^-1 * gamma. This is the index of a point not on a Jordan curve and the Theta Lemma of the lecture-notes version of chapter 9 of McCleary's book (numbering not checked against the printed book); the notes read the index off the fundamental group of the punctured plane, here it is read off a lift, and the Theta Lemma is proved through path increments instead of the homotopy of beta * beta^-1 with a constant. The statements and proofs are Lean's own. Proves: the index and the Theta Lemma. Does not prove: Lemmas 9.12 to 9.14 of the notes, that the index is constant on components of the complement of a curve, or the Jordan curve theorem. Limits: loops in the plane identified with the complex numbers. Check: TestsIndex.lean (the unit circle has index 1 about the origin and 0 about the point -3)."
+  note: "The Theta Lemma is stated in McCleary's Chapter 9 notes on p. 10, unnumbered, with the index from the fundamental group. A supporting lemma of the Jordan curve theorem (LL-0125): under the catalogue rule (an entry only for a result that a paper or book would state as a theorem) it would get no entry today; it keeps its number. A path in the plane that avoids a point has a continuous logarithm about it (path lifting through the covering map exp from the complex numbers to the nonzero complex numbers), unique up to an integer multiple of 2 pi i. The increment of the logarithm along the path does not depend on the choice, is additive under concatenation of paths and changes sign under reversal, and along a loop it is 2 pi i times an integer, the index of the loop about the point. The Theta Lemma follows: for a curve in two parts alpha, gamma and an arc beta joining their ends, the index of alpha * gamma is the sum of those of alpha * beta and beta^-1 * gamma. This is the index of a point not on a Jordan curve and the Theta Lemma of the lecture-notes version of chapter 9 of McCleary's book (numbering not checked against the printed book); the notes read the index off the fundamental group of the punctured plane, here it is read off a lift, and the Theta Lemma is proved through path increments instead of the homotopy of beta * beta^-1 with a constant. The statements and proofs are Lean's own. Proves: the index and the Theta Lemma. Does not prove: Lemmas 9.12 to 9.14 of the notes, that the index is constant on components of the complement of a curve, or the Jordan curve theorem. Limits: loops in the plane identified with the complex numbers. Check: TestsIndex.lean (the unit circle has index 1 about the origin and 0 about the point -3)."
   since: 0.3.0
 - id: LL-0113
   title: The index of a loop is constant along a path avoiding it, and zero for a loop in a half plane
