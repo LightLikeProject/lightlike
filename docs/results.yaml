@@ -2809,14 +2809,14 @@
   title: Monge-Kantorovich duality with an optimal coupling for a continuous cost on a compact metric space
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/MongeKantorovich.lean
-  decls: [Lightlike.OperatorAlgebras.Transport.omega, Lightlike.OperatorAlgebras.Transport.integral_le_omega, Lightlike.OperatorAlgebras.Transport.exists_linear_le_omega, Lightlike.OperatorAlgebras.Transport.exists_coupling_eq_omega, Lightlike.OperatorAlgebras.Transport.dualValues, Lightlike.OperatorAlgebras.Transport.exists_optimal_coupling, Lightlike.OperatorAlgebras.Transport.integral_optimal_eq_sSup]
+  decls: [Lightlike.OperatorAlgebras.Transport.omega, Lightlike.OperatorAlgebras.Transport.integral_le_omega, Lightlike.OperatorAlgebras.Transport.exists_linear_le_omega, Lightlike.OperatorAlgebras.Transport.exists_coupling_eq_omega, Lightlike.OperatorAlgebras.Transport.dualValues, Lightlike.OperatorAlgebras.Transport.exists_optimal_coupling, Lightlike.OperatorAlgebras.Transport.integral_optimal_eq_sSup, Lightlike.OperatorAlgebras.Transport.exists_dual_max]
   status: proven
   tier: established
   source:
     refs:
       - {ref: huang-wang-wu-meng-2026, location: "Section 8.1", check: "strong duality"}
   review: kernel-checked
-  note: "Compared with Huang, Wang, Wu, Meng, arXiv:2610.21070, Section 8.1, (8.1), p. 46 (read): the finite transport problem, min over couplings of the cost equals max over a_i + b_j <= d(x_i, x_j) of the dual value, with a minimum attained. Here the duality is for every continuous cost on a compact metric space, with an optimal coupling; the proof goes through the Hahn-Banach theorem and the Riesz-Markov-Kakutani theorem."
+  note: "Compared with Huang, Wang, Wu, Meng, arXiv:2610.21070, Section 8.1, (8.1), p. 46 (read): the finite transport problem, min over couplings of the cost equals max over a_i + b_j <= d(x_i, x_j) of the dual value, with a minimum attained. Here the duality is for every continuous cost on a compact metric space, with an optimal coupling; the proof goes through the Hahn-Banach theorem and the Riesz-Markov-Kakutani theorem. The finite problem as printed in (8.1): for masses μ, ν ≥ 0 of equal total and any cost c, the maximum of Σ μᵢ aᵢ + Σ νⱼ bⱼ over aᵢ + bⱼ ≤ c i j is attained (exists_dual_max), by c-transforms into a compact box; non-vacuity on two points at distance 1 (dualObj_two_points)."
   since: unreleased
 - id: LL-0211
   title: Kantorovich-Rubinstein duality on a compact metric space, the 1-Wasserstein distance as the supremum over 1-Lipschitz tests, with an optimal coupling
@@ -3251,8 +3251,8 @@
 - id: LL-0243
   title: The twistor Hermitian form has signature (2,2); the twistor line of a point is null iff the point is real; the stabilizer of the infinity twistor in SU(2,2) is the Poincaré group SL(2,C) ⋉ {Hermitian translations}
   area: GR
-  file: Lightlike/GR/TwistorConformal.lean
-  decls: [Lightlike.twistorNorm_inc_eq_zero_iff, Lightlike.twistorLine_null_iff, Lightlike.isSU22_and_fixesInfinity_iff]
+  file: Lightlike/GR/TwistorSpace.lean
+  decls: [Lightlike.twistorNorm_inc_eq_zero_iff, Lightlike.twistorLine_null_iff, Lightlike.isSU22_and_fixesInfinity_iff, Lightlike.twistorHerm_signature]
   status: proven
   tier: established
   source:
@@ -4220,14 +4220,15 @@
   title: "Nevanlinna–Sokal theorem: if f is analytic in the disk Re z⁻¹ > 1/R and its Taylor remainders obey |f(z) − Σ_{k<q} a_k z^k| ≤ K q! ρ^{-q} |z|^q, then the Borel transform of the series continues analytically to a strip and f is its Laplace transform on the whole disk"
   area: FieldTheory
   file: Lightlike/GFT/Borel/Nevanlinna.lean
-  decls: [Lightlike.FieldTheory.Borel.SokalHyp.nevanlinna_sokal]
-  status: proven
+  decls: [Lightlike.FieldTheory.Borel.SokalHypβ.nevanlinna_sokal, Lightlike.FieldTheory.Borel.SokalHypβ.sokalHyp, Lightlike.FieldTheory.Borel.SokalHyp.nevanlinna_sokal]
+  status: partial
+  gap: "the exponential bound on the continued Borel transform is proved with a constant for each narrower strip dist(t, R₊) < ρ' < ρ; Theorem 1 states one constant K on the whole strip dist(t, R₊) < ρ"
   tier: established
   source:
     refs:
       - {ref: benedetti-gurau-keppler-lettera-2022, location: "Theorem 1"}
   review: kernel-checked
-  note: "GF7 (G3-172), task T-GF7-P6, case β = 0 of Theorem 1 (eqs. (2.4)-(2.6)): the statement is the one of the closed task, non-vacuous by sokalHyp_const. The proof follows Appendix B (contour integrals along vertical lines, Hankel's formula; Hankel.lean, Contour.lean, Transform.lean, Local.lean, Exists.lean, Laplace.lean in Lightlike/GFT/Borel and Lightlike/FieldTheory/Borel). Not claimed: Gevrey or resurgence statements, β ≠ 0. The comparison with the source is pending: the paper was not read at the cited theorem."
+  note: "GF7 (G3-172), task T-GF7-P6, case β = 0 of Theorem 1 (eqs. (2.4)-(2.6)): the statement is the one of the closed task, non-vacuous by sokalHyp_const. The proof follows Appendix B (contour integrals along vertical lines, Hankel's formula; Hankel.lean, Contour.lean, Transform.lean, Local.lean, Exists.lean, Laplace.lean in Lightlike/GFT/Borel and Lightlike/FieldTheory/Borel). The full Theorem 1, with the factor q^β of eq. (2.4) for any fixed β ≥ 0, is SokalHypβ.nevanlinna_sokal: the hypotheses with β and radius ρ give the β = 0 hypotheses for every radius ρ' < ρ (SokalHypβ.sokalHyp, since q^β (ρ'/ρ)^q is bounded), and the continuations for an increasing sequence of radii agree on their common strips by the identity theorem (the strip is open and preconnected), so they glue to one continuation on the full strip dist(t, R₊) < ρ. The exponential bound is stated as |B(t)| ≤ C e^{|t|/R} on every strip dist(t, R₊) < ρ' with ρ' < ρ, with C depending on ρ'. Not claimed: Gevrey or resurgence statements."
   since: unreleased
 - id: LL-0315
   title: "The partition function Z(λ) = ∫ e^{-λφ⁴ − φ²/2} dφ of the zero-dimensional quartic model is Borel summable: the Borel transform of its perturbative series continues to a strip and Z is its Laplace transform on every disk Re λ⁻¹ > 1/R"
@@ -5097,7 +5098,7 @@
   title: "Fermionic Shale theorem in infinitely many modes (Shale 1962 for the CAR): a surjective real-linear map R of a complex Hilbert space Z preserving the real part of the inner product is implemented by a unitary of the fermionic Fock space, U phi(w) = phi(R w) U, if and only if its antilinear part is Hilbert-Schmidt (sum of |beta b_j|^2 over the Fock basis converges). Sufficiency, in detail: a surjective real-linear map R of a complex Hilbert space Z preserving the real part of the inner product, whose antilinear part beta (R w + i R(i w))/2 is Hilbert-Schmidt, is implemented by a unitary of the fermionic Fock space, U phi(w) = phi(R w) U; and for any such R, a unit vector killed by the transformed annihilation operators gives such a unitary"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARShaleNec.lean
-  decls: [Lightlike.OperatorAlgebras.CARShale.fermionic_shale_iff, Lightlike.OperatorAlgebras.CARShale.summable_beta_of_implementer]
+  decls: [Lightlike.OperatorAlgebras.CARShale.fermionic_shale_iff, Lightlike.OperatorAlgebras.CARShale.summable_beta_of_implementer, Lightlike.OperatorAlgebras.CARShale.fermionic_shale_of_HS, Lightlike.OperatorAlgebras.CARShale.exists_implementer]
   status: proven
   tier: established
   source:
@@ -5283,7 +5284,7 @@
   title: "The colour-ordered Feynman amplitude does not depend on the reference spinors of the polarization vectors: for conserved null momenta, nonvanishing channel propagators and nonvanishing reference brackets, changing the references |q] of the negative-helicity and <q| of the positive-helicity polarizations leaves bgAmplitude unchanged; and the three-gluon amplitudes for any helicities on conserved kinematics are <12>[q3]^2/([q1][q2]) for (-,-,+) and [12]<q'3>^2/(<q'1><q'2>) for (+,+,-)"
   area: GR
   file: Lightlike/GR/MHVRefs.lean
-  decls: [Lightlike.SpinorHelicity.bgAmplitude_refs]
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_refs, Lightlike.SpinorHelicity.bgAmplitude_three_mmp_gen, Lightlike.SpinorHelicity.bgAmplitude_three_ppm_gen]
   status: proven
   tier: established
   source:
@@ -5292,7 +5293,7 @@
       - {ref: elvang-huang-2013, location: "eq. (2.76), p. 23", check: "Schouten"}
       - {ref: dixon-1996, location: "eq. (29), p. 14", check: "gauge transformation"}
   review: kernel-checked
-  note: "Compared with Elvang-Huang p. 17, below eq. (2.50), and eq. (2.76), p. 23, and with Dixon eq. (29), p. 14 (read): the reference independence matches Elvang-Huang's statement that the amplitude is independent of the choice of the reference spinor q_i of each gluon, as here leg by leg, but the three-gluon formulas are not among the declarations of this entry, and while the (-,-,+) formula with a common reference for the negative gluons is (2.76) with q1 = q2, the (+,+,-) formula with references appears in none of these sources ((2.78) is only the reference-free form). Proof: the reference change shifts a polarization by a multiple of the momentum (epsPlus_sub_epsPlus, the new epsMinus_sub_epsMinus from the Schouten identity for square spinors), the amplitude is invariant under such a shift (multilinearity in one polarization and the Ward identity ward_all), applied leg by leg. Also a complex null four-vector is nullMom of two spinors. WEAKER: needs conserved null momenta, nonvanishing channel propagators and reference brackets; part of the unfinished proof of the Parke-Taylor formula for the true amplitudes (LL-0267 stays conditional). The three-gluon amplitudes for any helicities are proved as `Lightlike.SpinorHelicity.bgAmplitude_three_mmp_gen` and `Lightlike.SpinorHelicity.bgAmplitude_three_ppm_gen` in Lightlike/GR/MHVThreeGen.lean."
+  note: "Compared with Elvang-Huang p. 17, below eq. (2.50), and eq. (2.76), p. 23, and with Dixon eq. (29), p. 14 (read): the reference independence matches Elvang-Huang's statement that the amplitude is independent of the choice of the reference spinor q_i of each gluon, as here leg by leg, but the three-gluon formulas are not among the declarations of this entry, and while the (-,-,+) formula with a common reference for the negative gluons is (2.76) with q1 = q2, the (+,+,-) formula with references appears in none of these sources ((2.78) is only the reference-free form). Proof: the reference change shifts a polarization by a multiple of the momentum (epsPlus_sub_epsPlus, the new epsMinus_sub_epsMinus from the Schouten identity for square spinors), the amplitude is invariant under such a shift (multilinearity in one polarization and the Ward identity ward_all), applied leg by leg. Also a complex null four-vector is nullMom of two spinors. WEAKER: needs conserved null momenta, nonvanishing channel propagators and reference brackets; part of the unfinished proof of the Parke-Taylor formula for the true amplitudes (LL-0267 stays conditional). The three-gluon amplitudes for any helicities are proved as `Lightlike.SpinorHelicity.bgAmplitude_three_mmp_gen` and `Lightlike.SpinorHelicity.bgAmplitude_three_ppm_gen` in Lightlike/GR/MHVThreeGen.lean; the (+,+,−) three-gluon formula with references is not compared with a source (Elvang–Huang (2.78) is reference-free)."
   since: unreleased
 - id: LL-0397
   title: "The on-shell BCFW recursion for the colour-ordered Feynman amplitudes of any number of gluons with negative gluons at 0 and j, in the good gauge: for generic spinor kinematics under the [0,1> shift the amplitude is the sum over the channels [1,d] of the factorized residues, the large-z falloff holding for the polarizations with references |1] and <0| (entire in z) by the reference independence"
@@ -5807,13 +5808,13 @@
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
       - {ref: moretti-2016, location: "Theorem 142, p. 83", check: "Stone"}
   review: kernel-checked
-  note: "Compared with Moretti (2016), Theorem 142 and the paragraph before it (read): for a self-adjoint A the paper says that U_t = e^{itA} is a strongly continuous one-parameter unitary group, 'as one easily proves using the functional calculus'; Theorem 142(a) gives the unique self-adjoint generator with U_t = e^{-itA}. The library's construction of the group as the strong limit of the groups of the Yosida approximants does not use the functional calculus and is not in the paper (Hall 2013, cited at chapter level, was not compared). For a self-adjoint A (IsSelfAdjoint A: dense domain and A equal to its adjoint) the group stoneGroup is built as the strong limit of exp(i t A_n) for the Yosida approximants A_n, and its generator is A (generator_stoneGroup); the other directions are LL-0163 (the generator of a group is self-adjoint) and LL-0164 (uniqueness). Difference to be approved by a maintainer (convention, as in LL-0163): the library's generator is -i d/dt U(t) at 0, with U(t) = exp(itA), the negative of Moretti's (U(t) = exp(-itA))."
+  note: "Compared with Moretti (2016), Theorem 142 and the paragraph before it (read): for a self-adjoint A the paper says that U_t = e^{itA} is a strongly continuous one-parameter unitary group, 'as one easily proves using the functional calculus'; Theorem 142(a) gives the unique self-adjoint generator with U_t = e^{-itA}. The library's construction of the group as the strong limit of the groups of the Yosida approximants does not use the functional calculus and is not in the paper (Hall 2013, cited at chapter level, was not compared). For a self-adjoint A (IsSelfAdjoint A: dense domain and A equal to its adjoint) the group stoneGroup is built as the strong limit of exp(i t A_n) for the Yosida approximants A_n, and its generator is A (generator_stoneGroup); the other directions are LL-0163 (the generator of a group is self-adjoint) and LL-0164 (uniqueness). Difference to be approved by a maintainer (convention, as in LL-0163): the library's generator is -i d/dt U(t) at 0, with U(t) = exp(itA), the negative of Moretti's (U(t) = exp(-itA)). This is the existence half of Stone's theorem; the theorem with both directions, uniqueness and Theorem 142 (a)-(c) is LL-0439."
   since: unreleased
 - id: LL-0439
   title: Stone's theorem on a complex Hilbert space, both directions - the generator of a strongly continuous one-parameter unitary group is self-adjoint, and every self-adjoint operator is the generator of exactly one such group
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/StoneMomentum/MomentumCapstone.lean
-  decls: [Lightlike.OperatorAlgebras.StoneMomentum.stone_theorem]
+  decls: [Lightlike.OperatorAlgebras.StoneMomentum.stone_theorem, Lightlike.OperatorAlgebras.UnitaryGroup.eq_expUnitary_generator, Lightlike.OperatorAlgebras.UnitaryGroup.generator_invariant, Lightlike.OperatorAlgebras.UnitaryGroup.neg_generator_apply]
   status: proven
   tier: established
   source:
@@ -5821,7 +5822,7 @@
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
       - {ref: moretti-2016, location: "Theorem 142 (a)-(b) and the paragraph before it, pp. 83-84", check: "Stone"}
   review: kernel-checked
-  note: "Compared with Moretti (2016), Theorem 142 (read): (a) a strongly continuous one-parameter unitary group has a unique self-adjoint generator A with U_t = e^{-itA}, (b) A psi = i lim (U_t - I) psi / t on the domain where the limit exists, (c) U_t preserves D(A); the converse (a self-adjoint A defines the group e^{itA}) is the paragraph before the theorem. The statement here is the conjunction of both directions, with the sign convention below (Hall 2013, cited at chapter level, was not compared). The statement is the conjunction of LL-0163 (generator_isSelfAdjoint) and, for every self-adjoint A, existence (generator_stoneGroup, the previous entry) and uniqueness (LL-0164, eq_of_generator_eq) of a UnitaryGroup with generator A, with the library's sign convention (generator -i d/dt U(t) at 0, U(t) = exp(itA), the negative of Moretti's). The Hilbert space is any complex Hilbert space, no separability is assumed. Non-vacuity: the phase group (exp(i lambda t)) is an instance (stoneGroup_phaseGroup), and the translation group on L2(R) has the momentum operator as its generator (momentumSmoothR_ofCS, in the same file)."
+  note: "Compared with Moretti (2016), Theorem 142 (read): (a) a strongly continuous one-parameter unitary group has a unique self-adjoint generator A with U_t = e^{-itA}, (b) A psi = i lim (U_t - I) psi / t on the domain where the limit exists, (c) U_t preserves D(A); the converse (a self-adjoint A defines the group e^{itA}) is the paragraph before the theorem. The statement here is the conjunction of both directions, with the sign convention below (Hall 2013, cited at chapter level, was not compared). The statement is the conjunction of LL-0163 (generator_isSelfAdjoint) and, for every self-adjoint A, existence (generator_stoneGroup, the previous entry) and uniqueness (LL-0164, eq_of_generator_eq) of a UnitaryGroup with generator A, with the library's sign convention (generator -i d/dt U(t) at 0, U(t) = exp(itA), the negative of Moretti's). The Hilbert space is any complex Hilbert space, no separability is assumed. Non-vacuity: the phase group (exp(i lambda t)) is an instance (stoneGroup_phaseGroup), and the translation group on L2(R) has the momentum operator as its generator (momentumSmoothR_ofCS, in the same file). Theorem 142 (a) through the functional calculus: U t = e^{itA}, the spectral integral ∫ e^{itλ} dP_A(λ) of the self-adjoint generator (eq_expUnitary_generator); in Moretti's sign U_t = e^{-itA_M} with A_M = -A, and A_M ψ = i d/dt U_t ψ at 0 is (b) (neg_generator_apply). (c): U s preserves the domain of A and A U s = U s A (generator_invariant)."
   since: unreleased
 - id: LL-0440
   title: Stellar equivalence and bistellar equivalence agree for closed combinatorial manifolds, in both directions, inside an infinite vertex type
@@ -6487,12 +6488,12 @@
   title: "The two-sided ideal estimate for the trace norm - the trace norm of A T B is at most the norm of A times the trace norm of T times the norm of B"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean
-  decls: [Lightlike.OperatorAlgebras.TraceClass.traceNorm_mul_mul_le]
+  decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_mul_and_traceNorm_le, Lightlike.OperatorAlgebras.TraceClass.traceNorm_mul_mul_le]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "For trace-class T and bounded A, B with A T B trace class (the hypothesis hABT is the ideal property of the first entry), traceNorm (A T B) <= ||A|| traceNorm T ||B||. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "For trace-class T and bounded A, B, the product A T B is trace class and traceNorm (A T B) <= ||A|| traceNorm T ||B|| (isTraceClass_mul_mul_and_traceNorm_le, no hypothesis on A T B); traceNorm_mul_mul_le is the same bound with the trace-class proof of A T B as an argument. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0489
   title: "The trace of a trace-class operator is the diagonal sum in every Hilbert basis"
@@ -6726,7 +6727,7 @@
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at six gluons: the maximal closed class Gmax (all the reductions of the induction satisfy their hypotheses) is closed under the reductions, and an explicit rational six-gluon point lies in Gmax 3 j for every position j = 1, ..., 5 of the second negative gluon, so that the theorem trueAmp_eq_ptN applies to it"
   area: GR
   file: Lightlike/GR/TestsMHVSix.lean
-  decls: [Lightlike.SpinorHelicity.Tests.gmax_six]
+  decls: [Lightlike.SpinorHelicity.Tests.gmax_six, Lightlike.SpinorHelicity.closedClass_Gmax]
   status: proven
   tier: established
   source: pending
@@ -6750,8 +6751,8 @@
 - id: LL-0509
   title: "Non-vacuity of the Parke-Taylor formula for the Feynman-rule amplitudes at five gluons: the class Gen5 of generic five-gluon kinematics (bracket conditions, three-particle propagators, distinct poles, pole spinors of the channel [1,3]) is closed under the reductions of the induction, and an explicit rational five-gluon point lies in it for every position of the second negative gluon"
   area: GR
-  file: Lightlike/GR/MHVFive.lean
-  decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five]
+  file: Lightlike/GR/TestsMHVFive.lean
+  decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five, Lightlike.SpinorHelicity.Tests.gen5_point]
   status: proven
   tier: established
   source: pending
@@ -8367,7 +8368,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterSphereSum.lean
   decls: [Lightlike.TV.craneYetter_sphere_three]
-  status: proven
+  status: partial
+  gap: "one level r = 3 and one triangulation (∂Δ⁵) of S⁴: a special case of the CKY closed form CY(W) = N^{χ(W)/2} κ^{σ(W)} (§5.2), which is not proved in general"
   tier: established
   source: pending
   review: kernel-checked
@@ -8710,14 +8712,15 @@
   title: The horizon generator χ = ∂_t + Ω_H ∂_φ of Kerr is a Killing field, and the surface gravity computed from it, as the limit (∇N·∇N)/(−4N) of N = χ·χ at the outer horizon, is κ = √(M² − a²)/(2 M r₊)
   area: GR
   file: Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean
-  decls: [Lightlike.kerr_surfaceGravity, Lightlike.kerr_inv_rr, Lightlike.kerr_inv_θθ, Lightlike.kerrChiQ_rplus, Lightlike.schwarzschild_surfaceGravity_limit]
-  status: proven
+  decls: [Lightlike.kerr_surfaceGravity, Lightlike.kerr_inv_rr, Lightlike.kerr_inv_θθ, Lightlike.kerrChiQ_rplus, Lightlike.schwarzschild_surfaceGravity_limit, Lightlike.kerrKappa_eq]
+  status: partial
+  gap: "the limit is proved one-sided (r ↓ r₊) and for 0 < θ < π only: the axis points of the horizon are excluded"
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (7.154)", check: "surface gravity"}
   review: kernel-checked
-  note: "For 0 < M, a² < M² and 0 < θ < π: with N(r, θ) = χ·χ (kerrChiNorm), (g^rr (∂_r N)² + g^θθ (∂_θ N)²)/(−4N) → kerrKappa² as r ↓ r₊ (kerr_surfaceGravity), with g^rr = Δ/Σ and g^θθ = 1/Σ (kerr_inv_rr, kerr_inv_θθ); N depends only on r and θ, so the numerator is ∇N·∇N, and the limit is θ-independent. With kerrKappa_eq (LL-0451) this makes κ = √(M² − a²)/(2 M r₊) the value of a limit computed from the Killing field, not a definition. The Killing property of χ is kerr_chi_isKilling in Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean (∂_t and ∂_φ are Killing for the Levi-Civita connection of the Kerr metric on the Boyer–Lindquist domain as a manifold, kerr_coordField_killing, because the components do not depend on t and φ). Compared with Carroll, arXiv:gr-qc/9712019, p. 216, eqs. (7.154)-(7.155) (read): κ = √(G²M² − a²)/(2GM(GM + √(G²M² − a²))), 'known as the surface gravity of the black hole', equal to kerrKappa at G = 1 since r₊ = M + √(M² − a²); the Killing field χ^μ = ζ^μ + Ω_H η^μ is Carroll's (7.142), p. 214 (read). Carroll introduces κ through the first law (7.154), not as a limit; the limit formula κ² = lim (∇N·∇N)/(−4N) follows from ∇_μ N = −2κ χ_μ on a Killing horizon (standard; Wald, General Relativity, §12.5, not read). Differences: (a) non-extremal only, a² < M² (at a² = M², κ = 0 and Q(r₊, θ) = 0, so the limit formula is not used); (b) the Boyer–Lindquist domain excludes the horizon, so the limit is one-sided, r ↓ r₊, and the Killing property is proved off the horizon; (c) 0 < θ < π (the coordinate axis is excluded; the value does not depend on θ). Check: at a = 0 the limit is Schwarzschild's (1/(4M))² (schwarzschild_surfaceGravity_limit)."
+  note: "For 0 < M, a² < M² and 0 < θ < π: with N(r, θ) = χ·χ (kerrChiNorm), (g^rr (∂_r N)² + g^θθ (∂_θ N)²)/(−4N) → kerrKappa² as r ↓ r₊ (kerr_surfaceGravity), with g^rr = Δ/Σ and g^θθ = 1/Σ (kerr_inv_rr, kerr_inv_θθ); N depends only on r and θ, so the numerator is ∇N·∇N, and the limit is θ-independent. With kerrKappa_eq (LL-0451) this makes κ = √(M² − a²)/(2 M r₊) the value of a limit computed from the Killing field, not a definition. The Killing property of χ is kerr_chi_isKilling in Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean (∂_t and ∂_φ are Killing for the Levi-Civita connection of the Kerr metric on the Boyer–Lindquist domain as a manifold, kerr_coordField_killing, because the components do not depend on t and φ). Compared with Carroll, arXiv:gr-qc/9712019, p. 216, eqs. (7.154)-(7.155) (read): κ = √(G²M² − a²)/(2GM(GM + √(G²M² − a²))), 'known as the surface gravity of the black hole', equal to kerrKappa at G = 1 since r₊ = M + √(M² − a²); the Killing field χ^μ = ζ^μ + Ω_H η^μ is Carroll's (7.142), p. 214 (read). Carroll introduces κ through the first law (7.154), not as a limit; the limit formula κ² = lim (∇N·∇N)/(−4N) follows from ∇_μ N = −2κ χ_μ on a Killing horizon (standard; Wald, General Relativity, §12.5, not read). Differences: (a) non-extremal only, a² < M² (at a² = M², κ = 0 and Q(r₊, θ) = 0, so the limit formula is not used); (b) the Boyer–Lindquist domain excludes the horizon, so the limit is one-sided, r ↓ r₊, and the Killing property is proved off the horizon; (c) 0 < θ < π (the coordinate axis is excluded; the value does not depend on θ). Check: at a = 0 the limit is Schwarzschild's (1/(4M))² (schwarzschild_surfaceGravity_limit). That χ is a Killing field is kerr_chi_isKilling (Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean, LL-0683), not importable here."
   since: unreleased
 - id: LL-0667
   title: The surface gravity of every Kerr black hole, a² ≤ M², is the limit (∇N·∇N)/(−4N) → κ² at the outer horizon of the norm N of the horizon Killing field; for extremal Kerr the limit is κ = 0
@@ -8990,12 +8993,12 @@
   title: "The Heisenberg algebra on its Fock module: the modes aₙ of momentum p on the basis of multisets of positive integers satisfy [aₘ, aₙ] = m δ_{m+n,0}, with the normal-ordered bilinears :aᵢ aⱼ: and Lₙ = ½ Σₖ :a_{n−k} aₖ: as finite sums on every state"
   area: CFT
   file: Lightlike/CFT/FreeBoson.lean
-  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA]
+  decls: [Lightlike.CFT.bosonA, Lightlike.CFT.bosonA_comm, Lightlike.CFT.bosonNord, Lightlike.CFT.bosonL, Lightlike.CFT.bosonL_eq_bosonLs, Lightlike.CFT.bosonL_comm_bosonA, Lightlike.CFT.bosonNordSrc, Lightlike.CFT.bosonNord_eq_src]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry."
+  note: "Over a field; the Fock module is Multiset ℕ+ →₀ K, the state a_{−s₁} ⋯ a_{−s_k}|p⟩ being the multiset {s₁, …, s_k}. Lₙ is defined on each state as the normal-ordered sum over a window that contains every non-zero term, and is independent of the window. Comparison pending: no source location was read for this entry. The normal ordering here (a_j a_i when i > 0) and Gaberdiel's (135) (a_j a_i when i ≥ 0) agree as operators, because a_0 = p is central (bosonNord_eq_src, through bosonNordSrc, the ordering of (135))."
   since: unreleased
 - id: LL-0689
   title: "The free boson has central charge c = 1: on the whole Fock module, [Lₘ, Lₙ] = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} for all m, n ∈ ℤ, so the Fock module is a Virasoro module with C acting as 1; with L₀ shifted by ε ≠ 0 the central term becomes (m³ − m)/12 − 2mε and no central charge fits"
@@ -9599,7 +9602,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterCP2Sum.lean
   decls: [Lightlike.TV.craneYetter_three_cp2, Lightlike.TV.craneYetter_three_cp2_neg]
-  status: proven
+  status: partial
+  gap: "r = 3 only, and σ(CP²) = ±1 is an input of ckyValue, not computed for the orientation oCP2"
   tier: established
   source: pending
   review: kernel-checked
@@ -9639,7 +9643,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterCKY.lean
   decls: [Lightlike.TV.craneYetter_three_bd7_cky, Lightlike.TV.craneYetter_three_sub7_cky, Lightlike.TV.ckyValue, Lightlike.TV.ckyKappa]
-  status: proven
+  status: partial
+  gap: "r = 3 only and two triangulations of S⁴, with σ = 0 supplied as an argument, not computed; the CKY closed form is not proved in general"
   tier: established
   source: pending
   review: kernel-checked
@@ -9661,7 +9666,8 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterBd7ThreeSum.lean
   decls: [Lightlike.TV.craneYetter_three_move15, Lightlike.TV.craneYetter_three_bd7]
-  status: proven
+  status: partial
+  gap: "r = 3, one complex (bd7) and one 1-5 move only: instances of CKY Theorem 3.2 (invariance under the moves) and of the §5.2 closed form, neither proved in general"
   tier: established
   source: pending
   review: kernel-checked

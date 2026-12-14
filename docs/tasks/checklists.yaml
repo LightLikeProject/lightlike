@@ -199,7 +199,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The formula D² = ∇*∇ + R/2 is shown to fail on the 2-sphere"
-        decls: [Lightlike.Dirac.sphere_half_formula_fails, Lightlike.Dirac.stereo_two_half_fails, Lightlike.Dirac.curvatureTerm_sphere]
+        decls: [Lightlike.Dirac.sphere_half_operator_fails, Lightlike.Dirac.sphere_half_formula_fails, Lightlike.Dirac.stereo_two_half_fails, Lightlike.Dirac.curvatureTerm_sphere]
         hint: "Weak: scalar inequality s/2 ≠ s/4 for s = 2, not a failure of an operator identity."
       - id: c1
         kind: catalogue
@@ -601,11 +601,11 @@ milestones:
       - id: m1
         kind: main
         text: "The principal-series representations of SL(2,C) (n in Z, rho real) are unitary, and decompose as a Hilbert sum of SU(2) representations of spin j = |k|, |k|+1, ... , each once"
-        decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_isHilbertSum]
+        decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_isHilbertSum, Lightlike.Lorentz.principalSeries_suV, Lightlike.Lorentz.intertwiner_eq_smul]
       - id: p1
         kind: piece
         text: "The principal series pi_{n,rho} is defined as a continuous representation of SL(2,C) on L2(C), a group homomorphism"
-        decls: [Lightlike.Lorentz.principalSeries, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.principalSeries_one]
+        decls: [Lightlike.Lorentz.principalSeries, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.principalSeries_one, Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
       - id: p2
         kind: piece
         text: "Each pi_{n,rho}(g) preserves the L2 inner product, and the representation is strongly continuous"
@@ -671,7 +671,7 @@ milestones:
       - id: m1
         kind: main
         text: "The unitary irreducible representations of SL(2,R) used by JT gravity and AdS3 (principal and discrete series) are defined and unitary"
-        decls: [Lightlike.Lorentz.SL2R.principalSeries, Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.discreteSeries, Lightlike.Lorentz.SL2R.discreteSeries_mem_unitary]
+        decls: [Lightlike.Lorentz.SL2R.principalSeries, Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.discreteSeries, Lightlike.Lorentz.SL2R.discreteSeries_mem_unitary, Lightlike.Lorentz.SL2R.discreteSeriesMinus, Lightlike.Lorentz.SL2R.discreteSeriesMinus_inner]
         hint: "Discrete series: only D_n^+ (holomorphic) on main; D_n^- not found. Irreducibility of either family is not stated (rg irreducible in SL2R*.lean, SL2RPlancherel/*.lean finds nothing)."
       - id: m2
         kind: main
@@ -702,7 +702,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Plancherel density of the principal series is proportional to rho tanh(pi rho)"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.density_pos]
+        decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.density_pos, Lightlike.Lorentz.SL2ROddPlancherel.planT_tie]
         hint: "Spherical part only: pi^2 * integral |F|^2 = 1/4 * integral rho tanh(pi rho) |f^(rho)|^2; no discrete-series weight, density not tied to an abstract decomposition of L2(SL(2,R))."
       - id: t3
         kind: trust
@@ -732,7 +732,7 @@ milestones:
       - id: p3
         kind: piece
         text: "The Lie-algebra action of the spin representation is linked to Physlib's sl2-modules (E, F, H intertwined; Lie-algebra completeness)"
-        decls: [Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H, Lightlike.SU2.exists_dSpin_equiv]
+        decls: [Lightlike.SU2.dSpin_E, Lightlike.SU2.dSpin_F, Lightlike.SU2.dSpin_H, Lightlike.SU2.exists_dSpin_equiv, Lightlike.SU2.hasDerivAt_spinMat]
       - id: p4
         kind: piece
         text: "The 6j symbols are linked to the SU(2) representations (recoupling coefficients of the tensor products of spinRep)"
@@ -2294,7 +2294,7 @@ milestones:
       - id: r1
         kind: review
         text: "The statements match Last–Penrose, Lectures on the Poisson Process, Definition 3.1, Theorem 3.6 and Proposition 3.8"
-        review_evidence: "Independent review (2 Dec 2026, a session that wrote none of the RN1 code) of IsPoissonProcess, exists_isPoissonProcess_of_sFinite, exists_isPoissonProcess, IsPoissonProcess.cond_restrict, integral_count and variance_count (Lightlike/Probability/PoissonProcess/) against Last–Penrose, Lectures on the Poisson Process (the authors' version of 21 August 2017), Definition 3.1, Theorem 3.6 and Proposition 3.8 (PDF pp. 31, 33, 35), read at those places. MATCH with named differences. IsPoissonProcess is Definition 3.1: an integer-valued random measure with Poisson counts and independent counts on pairwise disjoint sets; difference (scope, named in its docstring): the counts are required to be Poisson only when λ(B) < ∞, while the source's Po(λ(B)) includes λ(B) = ∞ with the convention P(η(B) = ∞) = 1 (Ch. 1). exists_isPoissonProcess_of_sFinite is Theorem 3.6 as stated, for s-finite λ; the RN1 main theorem exists_isPoissonProcess, for σ-finite λ, is its corollary, so the milestone's σ-finite form is weaker than the source's s-finite one and both are proved. IsPoissonProcess.cond_restrict is the second assertion of Proposition 3.8 applied to the restriction η|_B with 0 < λ(B) < ∞ (the source states it for the whole space with 0 < λ(X) < ∞): given N(B) = n, N|_B has the law of n independent points with law λ(· ∩ B)/λ(B); the first assertion (the mixed binomial form) is not stated as such. integral_count and variance_count (E N(B) = Var N(B) = λ(B) for λ(B) < ∞) are not among the three cited statements; they are the standard Poisson moments."
+        review_evidence: "Independent review (2 Dec 2026, a session that wrote none of the RN1 code) of IsPoissonProcess, exists_isPoissonProcess_of_sFinite, exists_isPoissonProcess, IsPoissonProcess.cond_restrict, integral_count and variance_count (Lightlike/Probability/PoissonProcess/) against Last–Penrose, Lectures on the Poisson Process (the authors' version of 21 August 2017), Definition 3.1, Theorem 3.6 and Proposition 3.8 (PDF pp. 31, 33, 35), read at those places. MATCH with named differences. IsPoissonProcess is Definition 3.1: an integer-valued random measure with Poisson counts and independent counts on pairwise disjoint sets; the case λ(B) = ∞ of Definition 3.1 (i), with Po(∞) the point mass at ∞ (Ch. 1, (1.4)), is a clause of IsPoissonProcess (N(B) = ∞ almost surely, IsPoissonProcess.eq_top_ae) and is proved for the constructed process (superN_eq_top_ae). Definition 3.1 asks for a point process, a random element of the space N of countable sums of finite N0-valued measures (Definition 2.1, p. 11); this is the clause IsCountingSum (N ω) for every ω, which is that space verbatim, proved for the constructed process (isCountingSum_superN), for restrictions and for the finite configurations. Without it the predicate would admit processes outside N, for instance the constant measure of the source's Exercise 6.10 (0 on Lebesgue-null sets of [0, 1], ∞ otherwise), which the clause excludes. exists_isPoissonProcess_of_sFinite is Theorem 3.6 as stated, for s-finite λ; the RN1 main theorem exists_isPoissonProcess, for σ-finite λ, is its corollary, so the milestone's σ-finite form is weaker than the source's s-finite one and both are proved. IsPoissonProcess.cond_restrict is the second assertion of Proposition 3.8 applied to the restriction η|_B with 0 < λ(B) < ∞ (the source states it for the whole space with 0 < λ(X) < ∞): given N(B) = n, N|_B has the law of n independent points with law λ(· ∩ B)/λ(B); the first assertion (the mixed binomial form) is not stated as such. integral_count and variance_count (E N(B) = Var N(B) = λ(B) for λ(B) < ∞) are not among the three cited statements; they are the standard Poisson moments."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
