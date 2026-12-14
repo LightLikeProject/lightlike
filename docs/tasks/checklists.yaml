@@ -794,7 +794,7 @@ milestones:
       - id: m3
         kind: main
         text: "L2(G) is the Hilbert direct sum of the isotypic components End(V_pi), indexed by the irreducible classes"
-        decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_haar]
+        decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_haar, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv]
       - id: p1
         kind: piece
         text: "The span of matrix coefficients, the irreducible classes and the isotypic component are defined"
@@ -2587,7 +2587,8 @@ milestones:
       - id: p1
         kind: piece
         text: "A vertex operator algebra is defined (vacuum, translation, locality or the Borcherds identity, conformal vector and grading), on Mathlib's VertexOperator"
-        decls: []
+        decls: [Lightlike.CFT.VertexOperatorAlgebra, Lightlike.CFT.trivialVOA]
+        gap: "source unread: no location stating the vertex operator algebra axioms has been read and compared"
         hint: "Mathlib Mathlib/Algebra/Vertex/ has VertexOperator and HVertexOperator only, no axioms; Tau Ceti TauCeti/Algebra/Vertex/ has the axioms (Axioms.lean 244, VertexOperator.lean 265, Reconstruction.lean 398; folder 6016 lines); LeanVOA has VOA.VertexOperatorAlgebra"
       - id: m1
         kind: main
