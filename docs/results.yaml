@@ -2541,7 +2541,8 @@
   area: GR
   file: Lightlike/GR/KruskalMaximal.lean
   decls: [Lightlike.kruskal_isInextendible]
-  status: proven
+  status: partial
+  gap: "Sbierski (2016) proves that the maximal analytic Schwarzschild spacetime is C⁰-inextendible (its abstract also states inextendibility with a twice continuously differentiable metric); the Lean excludes only extensions with smooth (C^∞) metrics."
   tier: established
   source:
     refs:
@@ -2568,7 +2569,8 @@
   area: Cosmology
   file: Lightlike/Cosmology/Raychaudhuri.lean
   decls: [Lightlike.Cosmology.flrw_comoving_covDeriv, Lightlike.Cosmology.flrw_comoving_geodesic, Lightlike.Cosmology.flrw_comoving_expansion, Lightlike.Cosmology.flrw_raychaudhuri, Lightlike.Cosmology.minkowski_comoving_expansion, Lightlike.Cosmology.deSitter_no_focusing]
-  status: proven
+  status: partial
+  gap: "Kar and Sengupta (2007), eq. (12), state Raychaudhuri's equation for a general timelike geodesic congruence; the Lean proves it only for the comoving congruence of FLRW in coordinates (zero shear and rotation, expansion 3a′/a)."
   tier: established
   source:
     refs:
@@ -3034,7 +3036,8 @@
   area: Cosmology
   file: Lightlike/Cosmology/BigBangSingularity.lean
   decls: [Lightlike.Cosmology.friedmann_834, Lightlike.Cosmology.bigBang_singularity, Lightlike.Cosmology.onePlusSqrt_friedmann, Lightlike.Cosmology.onePlusSqrt_not_dominant]
-  status: proven
+  status: partial
+  gap: "Carroll (1997), p. 224 with eqs. (8.35)-(8.36), claims the big bang singularity at a = 0 from ρ > 0 and p ≥ 0 alone; the Lean adds p ≤ ρ and shows that the claim as printed is false without it (an FLRW solution with ρ > 0, p > 0 whose singularity is not at a = 0), so the source's statement cannot be proved as printed."
   tier: established
   source:
     refs:
@@ -3347,7 +3350,8 @@
   area: GR
   file: Lightlike/GR/PenroseTransform.lean
   decls: [Lightlike.Spinor.hasFDerivAt_circleIntegral_twistorPt, Lightlike.Spinor.penroseNeg_isZrmNeg, Lightlike.Spinor.penroseScalar_isZrmScalar, Lightlike.Spinor.penrosePos_isZrmPos, Lightlike.Spinor.penroseNeg_rescale, Lightlike.Spinor.penroseScalar_rescale, Lightlike.Spinor.penrosePos_rescale, Lightlike.Spinor.penroseScalar_elementary]
-  status: proven
+  status: partial
+  gap: "Adamo (2018), eq. (3.39), states the Penrose transform as an isomorphism between helicity-h zero-rest-mass fields on complexified Minkowski space and H^{0,1}(PT, O(2h − 2)); the Lean gives only the forward contour-integral map (the integral formula solves the zero-rest-mass equations, with rescaling and an elementary example), with no injectivity, surjectivity or cohomological statement."
   tier: established
   source:
     refs:
@@ -5272,7 +5276,8 @@
   area: GR
   file: Lightlike/GR/BCFWFalloffSpinor.lean
   decls: [Lightlike.SpinorHelicity.tendsto_bgAmplitude_shift, Lightlike.SpinorHelicity.falloffData_spinor]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eq. (3.11), give the large-z falloff for every helicity configuration under the [−,+⟩, [−,−⟩ and [+,+⟩ shifts; the Lean covers only the [0,1⟩ shift in the MHV configuration (negative gluons at 0 and j ≥ 2), with one common reference spinor per helicity."
   tier: established
   source:
     refs:
@@ -5285,7 +5290,8 @@
   area: GR
   file: Lightlike/GR/MHVVanishing.lean
   decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom]
-  status: proven
+  status: partial
+  gap: "Dixon (1996), eq. (38), and Elvang and Huang (2013), eq. (2.108), state the vanishing for the gauge-invariant amplitude, for any reference spinors; the Lean proves it only in the common-reference gauges (one common angle spinor for the all-plus amplitude, one common reference for the positive gluons of the single-minus amplitude)."
   tier: established
   source:
     refs:
@@ -5314,7 +5320,8 @@
   area: GR
   file: Lightlike/GR/MHVRecursion.lean
   decls: [Lightlike.SpinorHelicity.true_recursion, Lightlike.SpinorHelicity.tendsto_goodGauge, Lightlike.SpinorHelicity.FalloffData.eventually_prop_ne, Lightlike.SpinorHelicity.shiftedPol_good_const]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eq. (3.7) with the falloff (3.11), give the on-shell recursion for every helicity configuration under any valid shift; the Lean proves it only for the MHV configuration with negative gluons at 0 and j ≥ 2, under the [0,1⟩ shift, in the good gauge and on the genericity class TrueKin."
   tier: established
   source:
     refs:
@@ -8155,7 +8162,8 @@
   area: GR
   file: Lightlike/GR/KerrHorizon.lean
   decls: [Lightlike.kerrMetric_zero_mass]
-  status: proven
+  status: partial
+  gap: "Carroll (1997) states that the Kerr metric at M = 0 is flat space, by the change to Cartesian coordinates (7.118); the Lean gives only the diagonal M = 0 form of the metric, for 0 < r, and states neither flatness (a vanishing Riemann tensor) nor the change of coordinates. (The Lean's ρ² coefficients of dr² and dθ² are the correct M = 0 reduction of (7.114); the printed (7.117) squares ρ².)"
   tier: established
   source:
     refs:
@@ -9227,7 +9235,8 @@
   area: GR
   file: Lightlike/GR/MHVFiveAmplitude.lean
   decls: [Lightlike.SpinorHelicity.trueAmp_five, Lightlike.SpinorHelicity.trueAmp_five_point]
-  status: proven
+  status: partial
+  gap: "Elvang and Huang (2013), eq. (2.80), give the Parke–Taylor amplitude for all kinematics where it is defined; at five points the Lean proves it only on the closed class Gen5 (distinct BCFW poles, pole-spinor and propagator conditions)."
   tier: established
   source:
     refs:
