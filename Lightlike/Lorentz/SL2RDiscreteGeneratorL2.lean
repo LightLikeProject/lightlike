@@ -9,7 +9,7 @@ import Lightlike.OperatorAlgebras.Spectral.Stone.Basic
 For `n ≥ 2` the holomorphic discrete series `D_n⁺` (`discreteSeries n`) of `SL(2,ℝ)` acts
 unitarily on the weighted Bergman space `A²_n = holoSubmodule n ⊆ L²(ℍ, yⁿ dμ_ℍ)`. Along the
 one-parameter subgroups `lower t = exp(tF)`, `upper t = exp(tE)`, `expH t = exp(tH)`
-(`DGen.curve`) it gives three strongly continuous one-parameter unitary groups `curveU n g` on
+(`DGen.curve`) it gives three strongly continuous one-parameter unitary groups `curveUD n g` on
 `A²_n`. With the Stone generators `A_X` of these groups (Stone's convention `U(t) = e^{itA}`) and
 `dπ(X) = i A_X` (`dpiD`), the Casimir element of `sl(2,ℝ)` is the operator on `A²_n`
 
@@ -723,17 +723,17 @@ lemma DGen.continuous_curve (g : DGen) : Continuous g.curve := by
   exacts [continuous_lower, continuous_upper, continuous_expH]
 
 /-- **The one-parameter unitary group** `t ↦ D_n⁺(γ_X(t))` of `A²_n`, for `X ∈ {F, E, H}`. -/
-def curveU (n : ℕ) (g : DGen) : ℝ → (holoSubmodule n ≃ₗᵢ[ℂ] holoSubmodule n) :=
+def curveUD (n : ℕ) (g : DGen) : ℝ → (holoSubmodule n ≃ₗᵢ[ℂ] holoSubmodule n) :=
   fun t => discreteEquiv n (g.curve t)
 
 /-- `t ↦ D_n⁺(γ_X(t))` is a one-parameter unitary group. -/
 theorem isOneParameterUnitaryGroup_curveU (n : ℕ) (g : DGen) :
-    IsOneParameterUnitaryGroup (curveU n g) :=
+    IsOneParameterUnitaryGroup (curveUD n g) :=
   isOneParameterUnitaryGroup_discreteEquiv g.curve_zero g.curve_add n
 
 /-- `t ↦ D_n⁺(γ_X(t))` is strongly continuous. -/
 theorem isStronglyContinuous_curveU (n : ℕ) (g : DGen) :
-    IsStronglyContinuous (curveU n g) :=
+    IsStronglyContinuous (curveUD n g) :=
   isStronglyContinuous_discreteEquiv g.continuous_curve n
 
 /-- The combination `a e_{k-1} + b e_k + c e_{k+1}` in `A²_n`. -/
@@ -749,7 +749,7 @@ def DGen.ladder (g : DGen) {n : ℕ} (hn : 2 ≤ n) (k : ℕ) : holoSubmodule n 
 `t → 0`, where `X e_k` is the three-term combination of `e_{k-1}, e_k, e_{k+1}` given by the
 pointwise derived action (`derivAlong_kFun`). -/
 theorem tendsto_generatorQuotient_ladder {n : ℕ} (hn : 2 ≤ n) (g : DGen) (k : ℕ) :
-    Tendsto (generatorQuotient (curveU n g) (kEl hn k)) (𝓝[≠] 0)
+    Tendsto (generatorQuotient (curveUD n g) (kEl hn k)) (𝓝[≠] 0)
       (𝓝 ((-Complex.I) • g.ladder hn k)) := by
   obtain ⟨δ, c₀, hδ, hc₀, henv⟩ := exists_envelope g
   exact tendsto_generatorQuotient_comb hn k g.curve (g.coeff n k).1 (g.coeff n k).2.1
@@ -759,8 +759,8 @@ theorem tendsto_generatorQuotient_ladder {n : ℕ} (hn : 2 ≤ n) (g : DGen) (k 
 /-- **The vector `e_k` lies in the domain of each Stone generator**, and
 `A_X e_k = -i (X e_k)`. -/
 theorem generator_kEl {n : ℕ} (hn : 2 ≤ n) (g : DGen) (k : ℕ) :
-    ∃ h : kEl hn k ∈ (generator (curveU n g)).domain,
-      generator (curveU n g) ⟨kEl hn k, h⟩ = (-Complex.I) • g.ladder hn k :=
+    ∃ h : kEl hn k ∈ (generator (curveUD n g)).domain,
+      generator (curveUD n g) ⟨kEl hn k, h⟩ = (-Complex.I) • g.ladder hn k :=
   (exists_generator_eq_iff _ _ _).2 (tendsto_generatorQuotient_ladder hn g k)
 
 /-- **The class of `X e_k`** is almost everywhere the pointwise derived action `derivAlong` of
@@ -826,10 +826,10 @@ end Dpi
 
 /-- **The derived action `dπ(X) = i A_X` on `A²_n`**, for `X ∈ {F, E, H}`, where `A_X` is the Stone
 generator of `t ↦ D_n⁺(γ_X(t))`. A total function; it is meaningful on `domD n X`. -/
-def dpiD (n : ℕ) (g : DGen) (ψ : holoSubmodule n) : holoSubmodule n := dpiOf (curveU n g) ψ
+def dpiD (n : ℕ) (g : DGen) (ψ : holoSubmodule n) : holoSubmodule n := dpiOf (curveUD n g) ψ
 
 /-- The domain of the Stone generator `A_X` of `D_n⁺`. -/
-def domD (n : ℕ) (g : DGen) : Submodule ℂ (holoSubmodule n) := (generator (curveU n g)).domain
+def domD (n : ℕ) (g : DGen) : Submodule ℂ (holoSubmodule n) := (generator (curveUD n g)).domain
 
 /-- `dπ(X)` is additive on `domD n X`. -/
 lemma dpiD_add {n : ℕ} {g : DGen} {ψ φ : holoSubmodule n} (hψ : ψ ∈ domD n g)
