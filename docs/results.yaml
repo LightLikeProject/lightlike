@@ -7977,17 +7977,16 @@
 - id: LL-0609
   title: "The Hille–Yosida generation theorem for contraction semigroups on a Banach space"
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/Semigroup/Generation.lean
-  decls: [Lightlike.OperatorAlgebras.hille_yosida_generation]
+  file: Lightlike/OperatorAlgebras/Semigroup/QuasiContraction.lean
+  decls: [Lightlike.OperatorAlgebras.hille_yosida_generation_quasi, Lightlike.OperatorAlgebras.hille_yosida_generation]
   status: proven
   tier: established
   source:
     refs:
       - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
       - {ref: hall-2013, location: "Chapter: The Spectral Theorem for Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_10"}
-      - {ref: moretti-2016, location: "Theorem 142", check: "Stone"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "Stating source read: 18th Internet Seminar on Evolution Equations, Form methods for evolution equations, and applications (W. Arendt, R. Chill, C. Seifert, H. Vogt, J. Voigt; TU Hamburg 2014/15), Lecture 2, https://www.mat.tuhh.de/veranstaltungen/isem18/pdf/Lecture02.pdf (read 14 December 2026), Theorem 2.9 (Hille–Yosida, quasi-contractive case); a lecture-notes source with no arXiv ID, DOI or ISBN, so not yet in source.refs. hille_yosida_generation_quasi is that theorem: the hypotheses (dense domain; for λ > ω, (λ − ω)‖x‖ ≤ ‖λx − Ax‖ and λ − A onto) are equivalent to the source's (closed, densely defined, (ω, ∞) ⊆ ρ(A), ‖R(λ, A)‖ ≤ 1/(λ − ω)), and the generator is stated through the convergence of t⁻¹(T(t)x − x) as t → 0⁺. Proof by the shift: A − ω satisfies hille_yosida_generation (the case ω = 0) and T(t) = e^{ωt} S(t). Non-vacuity: scalarOp_quasi_hyp (the operator ω · 1, any ω). hall-2013: unread (no open copy); stating source read: ISem18 L2 Thm 2.9. The statement of a proof task follows from hille_yosida_generation by one application (the task's proof)."
   since: unreleased
 - id: LL-0610
   title: "The spectral theorem for unbounded self-adjoint operators: a unique projection-valued measure with A equal to the spectral integral of the identity"
