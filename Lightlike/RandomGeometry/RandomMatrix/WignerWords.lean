@@ -17,7 +17,8 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 * `CardTreeWords`: there are `Cat(m) · N (N − 1) ⋯ (N − m)` tree words of length `2m` (`m ≥ 1`).
 
 Together they give `WignerMomentsConverge`; the assembly is a later piece. Proven so far: (1),
-`expMomentWordExpansion`, through `matrix_trace_pow_succ` and the integrability of word products
+`expMomentWordExpansion`, and (2), `wordWeightVanishes` (independence of the single-use entry from the
+others); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
 (`WignerEntries.integrable_word`, Hölder). Numerical check (Python, outside the repository): the
 count of `CardTreeWords` for `m = 1, 2, 3` and `N ≤ 5`, and the bound and equality case of
 `VertexBound` for `k ≤ 7`, by enumeration.
@@ -200,5 +201,81 @@ theorem expMomentWordExpansion : ExpMomentWordExpansion := by
   simp_rw [integral_mul_const, WignerEntries.wordWeight]
   rw [← Finset.sum_mul]
   ring
+
+/-! ## (2) A word with an edge used once has expectation `0` -/
+
+/-- The index of the independent variable behind the entry `ξ(a, b)`. -/
+def entryIdx (a b : ℕ) : EntryIndex :=
+  if h : a < b then Sum.inl ⟨(a, b), h⟩ else if h' : b < a then Sum.inl ⟨(b, a), h'⟩ else Sum.inr a
+
+lemma sym2_eq_of_entryIdx_eq {a b c d : ℕ} (h : entryIdx a b = entryIdx c d) : s(a, b) = s(c, d) := by
+  unfold entryIdx at h
+  rw [Sym2.eq_iff]
+  split_ifs at h <;> simp only [Sum.inl.injEq, Sum.inr.injEq, Subtype.mk.injEq, Prod.mk.injEq] at h <;> omega
+
+namespace WignerEntries
+
+variable (W : WignerEntries μ)
+
+/-- The independent variable with index `e`. -/
+def entryVar (e : EntryIndex) : Ω → ℝ := Sum.elim (fun p => W.Z p.1.1 p.1.2) W.Y e
+
+lemma entry_eq_entryVar (a b : ℕ) : W.entry a b = W.entryVar (entryIdx a b) := by
+  funext ω; unfold entry entryVar entryIdx; split_ifs <;> rfl
+
+lemma aemeasurable_entryVar (e : EntryIndex) : AEMeasurable (W.entryVar e) μ := by
+  rcases e with ⟨⟨i, j⟩, h⟩ | i
+  · exact (W.identZ i j h).aemeasurable_fst
+  · exact (W.identY i).aemeasurable_fst
+
+lemma integral_entryVar (e : EntryIndex) : ∫ ω, W.entryVar e ω ∂μ = 0 := by
+  rcases e with ⟨⟨i, j⟩, h⟩ | i
+  · exact (W.identZ i j h).integral_eq.trans W.meanZ
+  · exact W.integral_Y i
+
+end WignerEntries
+
+/-- **(2) A word with an edge used exactly once has expectation `0`.** -/
+theorem wordWeightVanishes : WordWeightVanishes := by
+  intro Ω _ μ _ W k w ⟨e, he⟩
+  have hc : #({t : Fin k | s(w t, w (finRotate k t)) = e} : Finset (Fin k)) = 1 := he
+  obtain ⟨t0, ht0⟩ := Finset.card_eq_one.1 hc
+  have huniq : ∀ t, s(w t, w (finRotate k t)) = e ↔ t = t0 := fun t => by
+    have := congrArg (t ∈ ·) ht0
+    simpa using this
+  set idx : Fin k → EntryIndex := fun t => entryIdx (w t) (w (finRotate k t)) with hidx
+  set S : Finset EntryIndex := (Finset.univ.erase t0).image idx with hS
+  have hi0 : idx t0 ∉ S := by
+    intro h
+    obtain ⟨t, ht, hti⟩ := Finset.mem_image.1 h
+    have h1 := sym2_eq_of_entryIdx_eq hti
+    have h2 : s(w t0, w (finRotate k t0)) = e := (huniq t0).2 rfl
+    exact (Finset.mem_erase.1 ht).1 ((huniq t).1 (h1.trans h2))
+  let X : Ω → (({idx t0} : Finset EntryIndex) → ℝ) := fun ω j => W.entryVar j ω
+  let Y : Ω → (S → ℝ) := fun ω j => W.entryVar j ω
+  let f : (({idx t0} : Finset EntryIndex) → ℝ) → ℝ := fun v => v ⟨idx t0, Finset.mem_singleton_self _⟩
+  let g : (S → ℝ) → ℝ := fun v =>
+    ∏ t ∈ Finset.univ.erase t0, if h : idx t ∈ S then v ⟨idx t, h⟩ else 0
+  have hprod : ∀ ω, ∏ t, W.entry (w t) (w (finRotate k t)) ω = f (X ω) * g (Y ω) := fun ω => by
+    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ t0)]
+    congr 1
+    · simp [f, X, W.entry_eq_entryVar, idx]
+    · refine Finset.prod_congr rfl fun t ht => ?_
+      rw [dite_eq_left_of_eq_true (eq_true (Finset.mem_image_of_mem idx ht))]
+      simp [Y, W.entry_eq_entryVar, idx]
+  have hind : ProbabilityTheory.IndepFun X Y μ :=
+    W.indep.indepFun_finset₀ {idx t0} S (Finset.disjoint_singleton_left.2 hi0)
+      W.aemeasurable_entryVar
+  have hX : AEMeasurable X μ := AEMeasurable.of_eval fun j => W.aemeasurable_entryVar j
+  have hY : AEMeasurable Y μ := AEMeasurable.of_eval fun j => W.aemeasurable_entryVar j
+  have hf : Measurable f := measurable_pi_apply _
+  have hg : Measurable g := Finset.measurable_prod _ fun t _ => by
+    by_cases h : idx t ∈ S
+    · simp only [h, dite_true]; exact measurable_pi_apply _
+    · simp only [h, dite_false]; exact measurable_const
+  unfold WignerEntries.wordWeight
+  simp_rw [hprod]
+  rw [hind.integral_fun_comp_mul_comp hX hY hf.aestronglyMeasurable hg.aestronglyMeasurable]
+  simp [f, X, W.integral_entryVar]
 
 end Lightlike.RandomGeometry.Wigner
