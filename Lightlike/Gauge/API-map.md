@@ -24,7 +24,7 @@ nonempty zero sets are constant from some stage on [3]; without regularity it ne
 The secondary constraints do not depend on the choice of the invertible block, for a first-order bracket and regular stages
 [4] {2}; Physlib's Poisson bracket is first order, so for it no bracket hypothesis is needed [19]. Constant rank of the consistency matrix gives local admissibility only, and the local charts are glued into a
 finite atlas, so that the surfaces are constant from stage `dim E + 1` and the consistency system is solvable on the
-final surface [5].
+final surface [5]; with constant rank at every stage they are constant at every stage from `dim E + 1` on [20].
 
 The form `σ` induced on `D^⊥/D` for an isotropic `D` is alternating and nondegenerate [6] {3}; this is the linear case of
 Marsden–Weinstein. If the matrix `{G_a, φ_b}` of gauge-fixing functions with the constraints is invertible, the gauge
@@ -89,6 +89,7 @@ when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes si
 19. Lightlike/Gauge/DiracPoissonChart.lean - `Gauge.physBr_eq_poissonForm`, `Gauge.zeroSet_stages_eq_physBr`,
     `Gauge.tangentCone_constraintSet_eq`, `Gauge.hamField_mem_tangentCone_of_firstClass`,
     `Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone`
+20. Lightlike/Gauge/DiracGlueAll.lean - `Gauge.final_consistent_of_constantRank_all`, `Gauge.DiracAtlas.lower`
 
 ## References
 
