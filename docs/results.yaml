@@ -1977,8 +1977,8 @@
 - id: LL-0149
   title: The link of a simplex of the dual of a colored graph is the dual of a bubble, as a colored graph
   area: GFT
-  file: Lightlike/GFT/DualLink.lean
-  decls: [Lightlike.GFT.ColoredGraph.linkIso, Lightlike.GFT.ColoredGraph.link_isDual_of_two_le]
+  file: Lightlike/GFT/LinkGraph.lean
+  decls: [Lightlike.GFT.ColoredGraph.link_isDual_linkGraph, Lightlike.GFT.ColoredGraph.exists_link_isDual_linkGraph, Lightlike.GFT.ColoredGraph.linkGraph, Lightlike.GFT.ColoredGraph.linkGraphIso, Lightlike.GFT.ColoredGraph.linkIso, Lightlike.GFT.ColoredGraph.link_isDual_of_two_le]
   status: proven
   tier: established
   source:
