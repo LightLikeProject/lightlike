@@ -755,7 +755,7 @@
 - id: LL-0056
   title: Expansion of the squared geodesic distance about the midpoint to sixth order, uniformly on compact sets, with the order sharp
   area: Regge
-  file: Lightlike/Regge/Geodesic/Sixth.lean
+  file: Lightlike/Regge/Geodesic/Tests.lean
   decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6, Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp]
   status: proven
   tier: established
