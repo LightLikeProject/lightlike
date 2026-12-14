@@ -10178,3 +10178,14 @@
   review: kernel-checked
   note: "FT5 t2 (the wrong model). Figueroa-O'Farrill and Kimura, Homological approach to symplectic reduction, preprint (Leuven/Austin, 1991), https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, p. 15 (D² = 0 'is possible only in the case of a group action'; δ_1² ≠ 0 in general) with (3.8) and (3.10); the source is not in sources.yaml, so the source field is pending. su(2) is ℝ³ with the cross product, basis e_1, e_2, e_3 with [e_i, e_j] = ε_ijk e_k. D' is the BRST differential D = (−1)^c δ_K + δ_1 (Lightlike/Gauge/BRST/BRSTComplex.lean) without the ghost term −Σ_i Σ_{j<k} f_jk^i c^j c^k ι_i of δ_1, the term that gives δ_1 c^i = −½ f_jk^i c^j c^k (FO-K (3.8)). For every commutative ℝ-algebra A with a bilinear bracket satisfying the Leibniz rule and every linear μ : su(2) → A, the coefficient of c^1 c^2 ⊗ e_2 in D'²(e_1) is 1 (e_1 the antighost in K^{0,1}); this includes the Lie–Poisson bracket on ℝ³ with μ(e_i) = x_i. On the model A = ℝ, bracket 0, μ = 0, which satisfies the hypotheses of brstD_brstD, D² = 0 for every cochain and D'² ≠ 0. Check: exact sympy computation gives the same coefficient 1 for the Lie–Poisson model and for the zero model."
   since: unreleased
+- id: LL-0776
+  title: "The degree-0 BRST cohomology of U(1) acting on the plane by rotations, with moment map |x|²/2 − c, is the constants"
+  area: Gauge
+  file: Lightlike/Gauge/BRST/BRSTU1.lean
+  decls: [Lightlike.Gauge.BRST.brst_u1_degree_zero]
+  status: proven
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "FT5 t1 (the milestone's trust check); no source states this example; it is the case of Figueroa-O'Farrill and Kimura, Homological approach to symplectic reduction, preprint (Leuven/Austin, 1991), https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Theorem 3.18, p. 17, where the reduced space is a point; the source is not in sources.yaml, so the source field is pending. A is the algebra of smooth functions on ℝ² with {f, g} = ∂_x f ∂_y g − ∂_y f ∂_x g, the Lie algebra of U(1) is ℝ with the zero bracket and basis {1}, and the moment map sends t to t μ with μ(x, y) = (x² + y²)/2 − c, c > 0, so μ⁻¹(0) is the circle x² + y² = 2c. D is the BRST differential of Lightlike/Gauge/BRST/BRSTComplex.lean for these data; a cochain ω has degree k if its components ω_{T,S} with #T − #S ≠ k vanish. The theorem: every degree-0 cocycle has ω_{∅∅} constant on the circle; every constant is the ω_{∅∅} of a degree-0 cocycle; a degree-0 cocycle with ω_{∅∅} = 0 on the circle is D η with η of degree −1; and (D η)_{∅∅} vanishes on the circle. So ω ↦ ω_{∅∅}|circle gives H⁰ ≅ ℝ. The proof uses that {μ, f} = x ∂_y f − y ∂_x f is the derivative along the rotations and the Koszul resolution (Lightlike/Gauge/BRST/KoszulResolution.lean, koszul_resolution) to write a function vanishing on the circle as μ h."
+  since: unreleased
