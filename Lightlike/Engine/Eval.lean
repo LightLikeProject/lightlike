@@ -50,6 +50,13 @@ theorem not_isLocal_Vop_inadmissible (q : kˣ) : ¬ IsLocal 2 0 (Vop q 0 0 ((0 +
   have := congrFun ((Finsupp.single_left_inj one_ne_zero).1 e) 0
   simp [pre, tl] at this
 
+/-- The translation by no strands is the identity. -/
+lemma sh_zero_left' (T : Module.End k (ModelSpace k)) : sh 0 T = T := by
+  refine model_ext fun σ => ?_
+  have h1 : pre 0 σ = id := by funext ρ j; simp [pre]
+  have h2 : tl 0 σ = σ := by funext j; simp [tl]
+  rw [sh_single, h1, h2, Finsupp.lmapDomain_id, one_smul]; rfl
+
 /-- A crossing with any scalar lies in the subalgebra of the strands it touches. -/
 theorem cross_mem_CSub (a : kˣ) (c : k) {m N : ℕ} (hm : m < N) : cross c (eA a) m ∈ CSub (a ^ 2) N := by
   unfold cross eA
@@ -138,6 +145,67 @@ theorem Gen.op_local (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (Model
       projOn_local a ν _ Y]
     simp only [mul_assoc]
 
+/-- The colour sum of a concatenation. -/
+lemma colSum_append (ν : L → ℕ) (X Y : List L) : colSum ν (X ++ Y) = colSum ν X + colSum ν Y := by
+  simp [colSum]
+
+/-- **The projectors of a concatenation**: those of the second part translated past the first. -/
+theorem projOn_append (a : kˣ) (ν : L → ℕ) :
+    ∀ X X' : List L, projOn (k := k) a ν (X ++ X') = sh (colSum ν X) (projOn a ν X') * projOn a ν X
+  | [], X' => by simp [projOn, colSum, sh_zero_left']
+  | ℓ :: X, X' => by
+    rw [List.cons_append, projOn, projOn_append a ν X X', projOn, sh_mul, sh_sh, colSum_cons, mul_assoc]
+
+/-- The strands after a typed word are its target. -/
+lemma applyAll_of_typed : ∀ (w : Word L S) {X Y : List L}, Word.Typed w X Y → w.applyAll X = Y
+  | [], X, Y, h => by unfold Word.Typed Word.cod at h; exact Option.some.inj h
+  | s :: w, X, Y, h => by
+    unfold Word.Typed Word.cod at h
+    split_ifs at h
+    exact applyAll_of_typed w h
+
+/-- **A typed word is local**: its evaluation carries the translates past its source strands to the translates past
+its target strands. -/
+theorem evalFrom_local (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) :
+    ∀ (w : Word L S) {X Y : List L}, Word.Typed w X Y →
+      IsLocal (colSum ν X) (colSum ν Y) (Word.evalFrom a ν D X w)
+  | [], X, Y, h => by
+    unfold Word.Typed Word.cod at h
+    cases Option.some.inj h
+    intro Z; simp [Word.evalFrom]
+  | s :: w, X, Y, h => by
+    unfold Word.Typed Word.cod at h
+    split_ifs at h with hfit
+    intro Z
+    have hX : X = X.take s.k ++ s.g.src ++ X.drop (s.k + s.g.src.length) := by
+      conv_lhs => rw [← List.take_append_drop s.k X, ← List.take_append_drop s.g.src.length (X.drop s.k)]
+      rw [hfit.2, List.drop_drop, List.append_assoc, Nat.add_comm]
+    have hcX : colSum ν X = colSum ν (X.take s.k) + colSum ν s.g.src +
+        colSum ν (X.drop (s.k + s.g.src.length)) := by
+      conv_lhs => rw [hX]
+      simp only [colSum_append]
+    have hcA : colSum ν (s.apply X) = colSum ν (X.take s.k) + colSum ν s.g.tgt +
+        colSum ν (X.drop (s.k + s.g.src.length)) := by
+      simp only [Slice.apply, colSum_append]
+    have hg : sh (colSum ν (X.take s.k)) (s.g.op a ν D) * sh (colSum ν X) Z =
+        sh (colSum ν (s.apply X)) Z * sh (colSum ν (X.take s.k)) (s.g.op a ν D) := by
+      rw [hcX, hcA, add_assoc, add_assoc, ← sh_sh _ (_ + _), ← sh_sh _ (colSum ν s.g.tgt + _), ← sh_sh (colSum ν s.g.src),
+        ← sh_sh (colSum ν s.g.tgt), ← sh_mul, ← sh_mul, Gen.op_local a ν D hD]
+    simp only [Word.evalFrom]
+    rw [mul_assoc, hg, ← mul_assoc, evalFrom_local D hD w h Z, mul_assoc]
+
+/-- **The evaluation of a tensor product of words**: the second word translated past the target of the first. -/
+theorem eval_tensor_word (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) {X Y X' Y' : List L}
+    {w w' : Word L S} (hw : Word.Typed w X Y) (hw' : Word.Typed w' X' Y') :
+    Word.eval a ν D (X ++ X') (w ++ Word.shiftR Y.length w') =
+      sh (colSum ν Y) (Word.eval a ν D X' w') * Word.eval a ν D X w := by
+  have hwr : Word.Typed w (X ++ X') (Y ++ X') := FreeRibbon.cod_append_right hw X'
+  simp only [Word.eval]
+  rw [Word.evalFrom_append, applyAll_of_typed w hwr, Word.evalFrom_shiftR a ν D Y X' w' ⟨_, hw'⟩,
+    Word.evalFrom_append_right a ν D X X' w ⟨_, hw⟩, projOn_append, sh_mul, ← mul_assoc, mul_assoc _ _ (sh _ _),
+    evalFrom_local D hD w hw]
+  simp only [mul_assoc]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -176,10 +244,23 @@ noncomputable def evalM (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLo
 
 variable (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
 
+
+/-- The evaluation of a class. -/
+lemma evalM_mk {X Y : FreeRibbon k a L ν S} (x : TW L S X.as Y.as →₀ k) :
+    evalM D hD hlev (show X ⟶ Y from Submodule.Quotient.mk x) = evalF (a := a) (ν := ν) D X.as Y.as x := rfl
+
+/-- The evaluation is additive. -/
+lemma evalM_add {X Y : FreeRibbon k a L ν S} (f g : X ⟶ Y) :
+    evalM D hD hlev (f + g) = evalM D hD hlev f + evalM D hD hlev g := by
+  induction f using Submodule.Quotient.induction_on with | H x =>
+  induction g using Submodule.Quotient.induction_on with | H y =>
+  exact map_add (evalF (a := a) (ν := ν) D X.as Y.as) x y
+
 /-- The evaluation of a word. -/
 theorem eval_ofWord {X Y : FreeRibbon k a L ν S} (w : Word L S) (h : Word.Typed w X.as Y.as) :
     evalM D hD hlev (FreeRibbon.ofWord w h : X ⟶ Y) = Word.eval a ν D X.as w := by
-  sorry
+  change evalF D X.as Y.as (Finsupp.single ⟨w, h⟩ 1) = _
+  simp [evalF]
 
 /-- **The identity** evaluates to the projectors of its strands, not to `1`: this is the projected convention of
 `Word.eval` (the zigzag rules make the identity word equal to a cup followed by a cap, whose value carries the
@@ -196,7 +277,21 @@ theorem eval_comp {X Y Z : FreeRibbon k a L ν S} (f : X ⟶ Y) (g : Y ⟶ Z) :
 first factor's target. -/
 theorem eval_tensor {X Y X' Y' : FreeRibbon k a L ν S} (f : X ⟶ Y) (g : X' ⟶ Y') :
     evalM D hD hlev (f ⊗ₘ g) = sh (colSum ν Y.as) (evalM D hD hlev g) * evalM D hD hlev f := by
-  sorry
+  induction f using Submodule.Quotient.induction_on with | H x =>
+  induction g using Submodule.Quotient.induction_on with | H y =>
+  change evalF (a := a) (ν := ν) D (X.as ++ X'.as) (Y.as ++ Y'.as) (FreeRibbon.tensorF _ _ _ _ x y) =
+    sh (colSum ν Y.as) (evalF (a := a) (ν := ν) D X'.as Y'.as y) * evalF (a := a) (ν := ν) D X.as Y.as x
+  induction x using Finsupp.induction_linear with
+  | zero => simp
+  | add x₁ x₂ h₁ h₂ => rw [map_add, LinearMap.add_apply, map_add, h₁, h₂, map_add, mul_add]
+  | single w c =>
+    induction y using Finsupp.induction_linear with
+    | zero => simp [sh_zero]
+    | add y₁ y₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, sh_add, add_mul]
+    | single w' c' =>
+      rw [FreeRibbon.tensorF_single]
+      simp only [evalF, Finsupp.linearCombination_single, sh_smul, smul_mul_smul_comm]
+      rw [eval_tensor_word D hD w.2 w'.2, mul_comm c c']
 
 /-- **A generator** evaluates to its model operator after the projectors of its source strands (`cup` to
 `jwAt · nestCup`, `cap` to `nestCap`, `V` to `Vop`, `W` to `Wop`, `jw` to `jwAt`, a coupon to its sandwiched
@@ -204,7 +299,9 @@ operator). -/
 theorem eval_gen (g : Gen L S) (h : Word.Typed (sl 0 g) g.src g.tgt) :
     evalM D hD hlev (FreeRibbon.ofWord (sl 0 g) h : (⟨g.src⟩ : FreeRibbon k a L ν S) ⟶ ⟨g.tgt⟩) =
       g.op a ν D * projOn a ν g.src := by
-  sorry
+  rw [eval_ofWord]
+  simp only [Word.eval, sl, Word.evalFrom, one_mul, List.take_zero, colSum, List.map_nil, List.sum_nil,
+    sh_zero_left']
 
 /-- **The crossing** evaluates to the bundle crossing `bundleX` (after the projectors); stated where the braiding
 exists (`FreeRibbon.Good`, no coupons). For any signature, `eval_gen` gives the same value for the generator
