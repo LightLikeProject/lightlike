@@ -4547,7 +4547,8 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARBogoliubov.lean
   decls: [Lightlike.OperatorAlgebras.bogAnn_bogCre_anticomm, Lightlike.OperatorAlgebras.bogAnn_anticomm, Lightlike.OperatorAlgebras.isCARPairs_bog, Lightlike.OperatorAlgebras.bog_inv, Lightlike.OperatorAlgebras.isCAROn_bogFam, Lightlike.OperatorAlgebras.isIrreducibleCAR_bogFam, Lightlike.OperatorAlgebras.bogoliubov_implementable]
-  status: proven
+  status: partial
+  gap: "Dereziński (2006), Theorem 11, p. 17, states that every orthogonal transformation is implemented by a unitary unique up to a phase; only the existence of the implementer is proved here, not its uniqueness up to a phase or the homomorphism property of r ↦ U_r. Section 7.3, p. 31, characterises orthogonality by four block conditions (iff); only the sufficiency of the Bogoliubov conditions is proved, not their necessity."
   tier: established
   source:
     refs:
@@ -4563,7 +4564,7 @@
   file: Lightlike/OperatorAlgebras/CARQuasiFree.lean
   decls: [Lightlike.OperatorAlgebras.bogVacuum_inner_a_a, Lightlike.OperatorAlgebras.bogVacuum_inner_c_c, Lightlike.OperatorAlgebras.bogVacuum_inner_a_c, Lightlike.OperatorAlgebras.bogVacuum_exists, Lightlike.OperatorAlgebras.bogVacuum_unique, Lightlike.OperatorAlgebras.exists_bogVacuum_jordanWigner]
   status: partial
-  gap: "The two-point functions of a Bogoliubov vacuum, the main content of the title, are stated in no source read: Dereziński (2006), Theorem 29, p. 30, gives only the existence and uniqueness of the vacuum Ωc, which the Lean matches. Wick's formula for the higher functions, mixed quasi-free states, the converse (every pure quasi-free state is a Bogoliubov vacuum) and infinitely many modes are not formalised."
+  gap: "The two-point functions of a Bogoliubov vacuum, the main content of the title, are stated in no source read. Dereziński (2006), Theorem 29, p. 30, defines the vacuum by the explicit Gaussian formula (55), Ωc = det(1 + cc*)^(-1/4) exp(a*(c)/2) Ω, and states that it is the unique such vector; the formula (55) is not formalised (existence here comes from the implementing unitary), only existence and uniqueness are. Wick's formula for the higher functions, mixed quasi-free states, the converse (every pure quasi-free state is a Bogoliubov vacuum) and infinitely many modes are not formalised."
   tier: established
   source:
     refs:
