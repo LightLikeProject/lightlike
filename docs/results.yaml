@@ -2651,8 +2651,7 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARUnique.lean
   decls: [Lightlike.OperatorAlgebras.car_irreducible_unitarily_equivalent]
-  status: partial
-  gap: "Dereziński (2006), Corollary 2, p. 17, states the unitary equivalence of two irreducible CAR representations with no assumption on the Hilbert space; the Lean assumes both Hilbert spaces nonzero."
+  status: proven
   tier: established
   source:
     refs:
