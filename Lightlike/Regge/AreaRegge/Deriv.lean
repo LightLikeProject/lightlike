@@ -66,10 +66,11 @@ theorem hasStrictFDerivAt_areaSqMap (s : Fin 10 → ℝ) : HasStrictFDerivAt are
   rwa [(hasFDerivAt_areaSqMap s).fderiv] at h
 
 /-- **The areas determine the squared lengths near the regular 4-simplex.** There is a
-neighbourhood `U` of the regular simplex on which the squared-area map is injective and whose image
-is a neighbourhood of the squared areas of the regular simplex. -/
+neighbourhood `U` of the regular simplex on which the squared-area map is injective; `U` is open,
+and its image is open and a neighbourhood of the squared areas of the regular simplex. -/
 theorem areaSqMap_local_inj :
-    ∃ U ∈ 𝓝 sReg, Set.InjOn areaSqMap U ∧ areaSqMap '' U ∈ 𝓝 (areaSqMap sReg) := by
+    ∃ U ∈ 𝓝 sReg, IsOpen U ∧ Set.InjOn areaSqMap U ∧ IsOpen (areaSqMap '' U) ∧
+      areaSqMap '' U ∈ 𝓝 (areaSqMap sReg) := by
   have hu : IsUnit (jac sReg).det := jac_regular_isUnit
   let _ : Invertible (jac sReg) := Matrix.invertibleOfIsUnitDet _ hu
   let e : (Fin 10 → ℝ) ≃L[ℝ] (Fin 10 → ℝ) :=
@@ -80,15 +81,15 @@ theorem areaSqMap_local_inj :
     rw [he]; exact hasStrictFDerivAt_areaSqMap sReg
   let p := hs.toOpenPartialHomeomorph areaSqMap
   have hp : (p : (Fin 10 → ℝ) → (Fin 10 → ℝ)) = areaSqMap := rfl
-  refine ⟨p.source, p.open_source.mem_nhds (hs.mem_toOpenPartialHomeomorph_source), ?_, ?_⟩
-  · simpa [hp] using p.injOn
-  · have : areaSqMap '' p.source = p.target := by rw [← hp]; exact p.image_source_eq_target
-    rw [this]
-    exact p.open_target.mem_nhds (by simpa [hp] using p.map_source hs.mem_toOpenPartialHomeomorph_source)
+  have him : areaSqMap '' p.source = p.target := by rw [← hp]; exact p.image_source_eq_target
+  refine ⟨p.source, p.open_source.mem_nhds (hs.mem_toOpenPartialHomeomorph_source), p.open_source,
+    by simpa [hp] using p.injOn, by rw [him]; exact p.open_target, ?_⟩
+  rw [him]
+  exact p.open_target.mem_nhds (by simpa [hp] using p.map_source hs.mem_toOpenPartialHomeomorph_source)
 
 /-- **The areas themselves determine the lengths near the regular simplex.** -/
 theorem area_local_inj : ∃ U ∈ 𝓝 sReg, Set.InjOn area U := by
-  obtain ⟨U, hU, hinj, -⟩ := areaSqMap_local_inj
+  obtain ⟨U, hU, -, hinj, -, -⟩ := areaSqMap_local_inj
   have hpos : ∀ᶠ s in 𝓝 sReg, ∀ t, 0 < areaSq s t := by
     rw [eventually_all]
     intro t
