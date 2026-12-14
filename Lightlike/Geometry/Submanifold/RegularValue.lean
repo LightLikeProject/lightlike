@@ -91,6 +91,44 @@ theorem exists_submersionChart {g : E → W} {U : Set E} (hU : IsOpen U) (hg : C
       exact ((hΦc.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
     · exact hΦc.contDiffAt (hU.mem_nhds hx)
 
+/-- **Inverse function theorem, injective form.** A map smooth on an open set whose derivative at `a` is
+injective, between spaces of the same dimension, restricts near `a` to a chart with smooth inverse. -/
+theorem exists_localDiffeo_of_injective {Φ : E → W} {U : Set E} (hU : IsOpen U)
+    (hΦ : ContDiffOn ℝ ∞ Φ U) {a : E} (ha : a ∈ U) (hinj : Function.Injective (fderiv ℝ Φ a))
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ W) :
+    ∃ φ : OpenPartialHomeomorph E W, a ∈ φ.source ∧ φ.source ⊆ U ∧ (∀ x ∈ φ.source, φ x = Φ x) ∧
+      ContDiffOn ℝ ∞ φ φ.source ∧ ContDiffOn ℝ ∞ φ.symm φ.target := by
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hΦd : ∀ x ∈ U, HasFDerivAt Φ (fderiv ℝ Φ x) x := fun x hx =>
+    ((hΦ.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+  let Le : E ≃L[ℝ] W :=
+    (LinearMap.linearEquivOfInjective ((fderiv ℝ Φ a : E →L[ℝ] W) : E →ₗ[ℝ] W) hinj
+      hdim).toContinuousLinearEquiv
+  have hLe : (Le : E →L[ℝ] W) = fderiv ℝ Φ a := by ext1 v; rfl
+  have hΦa : HasFDerivAt Φ (Le : E →L[ℝ] W) a := by rw [hLe]; exact hΦd a ha
+  set φ₀ := (hΦ.contDiffAt (hU.mem_nhds ha)).toOpenPartialHomeomorph Φ hΦa (by simp)
+  set S := U ∩ fderiv ℝ Φ ⁻¹' range ((↑) : (E ≃L[ℝ] W) → E →L[ℝ] W)
+  have hS : IsOpen S :=
+    (hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).isOpen_inter_preimage hU ContinuousLinearEquiv.isOpen
+  refine ⟨φ₀.restrOpen S hS, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [OpenPartialHomeomorph.restrOpen_source]
+    exact ⟨(hΦ.contDiffAt (hU.mem_nhds ha)).mem_toOpenPartialHomeomorph_source hΦa (by simp), ha, Le, hLe⟩
+  · rw [OpenPartialHomeomorph.restrOpen_source]
+    exact fun x hx => hx.2.1
+  · intro x _
+    simp [φ₀]
+  · rw [OpenPartialHomeomorph.restrOpen_source]
+    exact hΦ.mono fun x hx => hx.2.1
+  · intro b hb
+    have hs := (φ₀.restrOpen S hS).map_target hb
+    rw [OpenPartialHomeomorph.restrOpen_source] at hs
+    obtain ⟨e, he⟩ := hs.2.2
+    have hx : (φ₀.restrOpen S hS).symm b ∈ U := hs.2.1
+    refine ((φ₀.restrOpen S hS).contDiffAt_symm hb (f₀' := e) ?_ ?_).contDiffWithinAt
+    · rw [he]
+      exact ((hΦ.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+    · exact hΦ.contDiffAt (hU.mem_nhds hx)
+
 section Slice
 
 variable {X A B : Type} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B]
