@@ -1,4 +1,5 @@
 import Lightlike.RandomGeometry.RandomMatrix.WignerMoments
+import Lightlike.RandomGeometry.RandomMatrix.TreeWords
 
 /-!
 # Wigner's theorem by moments: the word expansion (statements)
@@ -16,13 +17,14 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 * `TreeWordWeight`: a tree word has expectation `1`;
 * `CardTreeWords`: there are `Cat(m) · N (N − 1) ⋯ (N − m)` tree words of length `2m` (`m ≥ 1`).
 
-Together they give `WignerMomentsConverge`; the assembly is a later piece. Proven so far: (1),
-`expMomentWordExpansion`, (2), `wordWeightVanishes` (independence of the single-use entry from the
-others), (3), `wordWeightBounded` (largest factor and identical distribution), (6), `treeWordWeight`
-(the product over a tree word is the product of the squares of distinct independent entries), and
-(4), (5), `vertexBound`, `vertexBoundEq` (a new letter arrives along a new edge,
-`card_letters_le_edges`); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
-(`WignerEntries.integrable_word`, Hölder). Numerical check (Python, outside the repository): the
+Together they give `WignerMomentsConverge`; the assembly is a later piece. All seven are proven:
+(1) `expMomentWordExpansion`, through `matrix_trace_pow_succ` and the integrability of word products
+(`WignerEntries.integrable_word`, Hölder); (2) `wordWeightVanishes`, by the independence of the
+single-use entry from the others; (3) `wordWeightBounded`, by the largest factor and identical
+distribution; (4), (5) `vertexBound`, `vertexBoundEq`, since a new letter arrives along a new edge
+(`card_letters_le_edges`); (6) `treeWordWeight`, since the product over a tree word is the product of
+the squares of distinct independent entries; (7) `cardTreeWords`, by the depth-first count of
+`TreeWords.card_treeWords`. Numerical check (Python, outside the repository): the
 count of `CardTreeWords` for `m = 1, 2, 3` and `N ≤ 5`, and the bound and equality case of
 `VertexBound` for `k ≤ 7`, by enumeration.
 -/
@@ -558,5 +560,19 @@ theorem vertexBoundEq : VertexBoundEq := by
     · left
       refine Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun t _ ht => he ?_)
       exact ht ▸ Finset.mem_image_of_mem _ (Finset.mem_univ t)
+
+/-! ## (7) The number of tree words -/
+
+/-- **(7) The number of tree words** (AGZ Lemma 2.1.6): `Cat(m) · N (N − 1) ⋯ (N − m)`, from the
+depth-first count `TreeWords.card_treeWords` with the letters `range N`. -/
+theorem cardTreeWords : CardTreeWords := by
+  intro m N hm
+  let e : {w : Fin (2 * m) → Fin N // IsTreeWord (fun t => (w t : ℕ))} ≃
+      {w : Fin (2 * m) → ℕ // (∀ t, w t ∈ Finset.range N) ∧ TreeWords.IsTree w} :=
+    { toFun := fun w => ⟨fun t => (w.1 t : ℕ), fun t => Finset.mem_range.2 (w.1 t).2, w.2⟩
+      invFun := fun w => ⟨fun t => ⟨w.1 t, Finset.mem_range.1 (w.2.1 t)⟩, w.2.2⟩
+      left_inv := fun w => rfl
+      right_inv := fun w => rfl }
+  rw [Nat.card_congr e, TreeWords.card_treeWords _ hm, Finset.card_range]
 
 end Lightlike.RandomGeometry.Wigner

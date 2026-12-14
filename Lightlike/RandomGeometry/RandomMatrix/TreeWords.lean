@@ -2,6 +2,7 @@ import Mathlib.Combinatorics.Enumerative.DyckWord
 import Mathlib.Data.Sym.Sym2
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.List.GetD
+import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Counting tree words
@@ -427,16 +428,16 @@ lemma run_counts {S : Finset α} {x : α} {st ys : List α} {ds : List DyckStep}
         rintro hm rfl
         exact hyst (mem_of_mem_edges hm (Sym2.mem_mk_right x y))
       refine ⟨fun hm => ?_, fun hm hS => ?_, fun ⟨a, ha, haS⟩ => ?_⟩
-      · rw [hb (by simp [hm]), if_neg (by simpa using hne hm)]
+      · rw [hb (by simp [hm]), ite_eq_right (by simpa using hne hm)]
       · have hne' : s(x, y) ≠ e := by
           rintro rfl; exact hyS (hS y (Sym2.mem_mk_right x y))
         have hm' : e ∉ edges (y :: x :: st) := by
           rw [edges_cons_cons, List.mem_cons, not_or]
           exact ⟨fun h' => hne' (h'.trans Sym2.eq_swap).symm, hm⟩
-        rw [hc hm' fun a ha => mem_insert_of_mem (hS a ha), if_neg (by simpa using hne')]
+        rw [hc hm' fun a ha => mem_insert_of_mem (hS a ha), ite_eq_right (by simpa using hne')]
       · by_cases hexy : s(x, y) = e
         · subst hexy; rw [hb hxy]; simp
-        rw [if_neg (by simpa using hexy)]
+        rw [ite_eq_right (by simpa using hexy)]
         by_cases hout : ∃ b ∈ e, b ∉ insert y S
         · simpa using he hout
         push Not at hout
@@ -467,15 +468,15 @@ lemma run_counts {S : Finset α} {x : α} {st ys : List α} {ds : List DyckStep}
           · exact hsub _ List.mem_cons_self
           · exact hsub _ (by simp)
         · have hne : s(x, y) ≠ e := by rintro rfl; exact hnot hm
-          rw [hb hm, if_neg (by simpa using hne)]
+          rw [hb hm, ite_eq_right (by simpa using hne)]
       · rw [edges_cons_cons, List.mem_cons, not_or] at hm
-        rw [hc hm.2 hS, if_neg (by simpa using Ne.symm hm.1)]
+        rw [hc hm.2 hS, ite_eq_right (by simpa using Ne.symm hm.1)]
       · have hne : s(x, y) ≠ e := by
           rintro rfl
           rcases Sym2.mem_iff.1 ha with rfl | rfl
           · exact haS (hsub _ List.mem_cons_self)
           · exact haS (hsub _ (by simp))
-        rw [if_neg (by simpa using hne)]
+        rw [ite_eq_right (by simpa using hne)]
         simpa using he ⟨a, ha, haS⟩
 
 lemma run_noLoop {S : Finset α} {x : α} {st ys : List α} {ds : List DyckStep}
@@ -711,14 +712,14 @@ lemma exists_run {p : List α} (hloop : ∀ e ∈ edges p, ¬ e.IsDiag)
         (List.nodup_cons.1 hnd).2 (fun a ha => hsub a (List.mem_cons_of_mem _ ha))
         (fun e hm => by
           have := hb e (by rw [edges_cons_cons]; exact List.mem_cons_of_mem _ hm)
-          rw [hcnt, if_neg (hne e hm)] at this; simpa using this)
+          rw [hcnt, ite_eq_right (hne e hm)] at this; simpa using this)
         (fun e hm hes => by
           by_cases hex : s(x, y) = e
           · subst hex
             have := hb _ hmem
             rw [hcnt] at this; simpa using this
           · have := hc e (by rw [edges_cons_cons, List.mem_cons, not_or]; exact ⟨Ne.symm hex, hm⟩) hes
-            rw [hcnt, if_neg hex] at this; simpa using this)
+            rw [hcnt, ite_eq_right hex] at this; simpa using this)
         (fun e hout => by
           have hex : s(x, y) ≠ e := by
             rintro rfl
@@ -727,7 +728,7 @@ lemma exists_run {p : List α} (hloop : ∀ e ∈ edges p, ¬ e.IsDiag)
             · exact haS hxS
             · exact haS hyS
           have := he e hout
-          rwa [hcnt, if_neg hex, add_zero] at this)
+          rwa [hcnt, ite_eq_right hex, add_zero] at this)
       exact ⟨D :: ds, rfl, hds⟩
     · -- a new letter: push
       have hyst : y ∉ x :: st := fun hy => hyS (hsub y hy)
@@ -735,7 +736,7 @@ lemma exists_run {p : List α} (hloop : ∀ e ∈ edges p, ¬ e.IsDiag)
       have hypre : y ∉ pre := fun h => hyS ((hS y).2 (Or.inl h))
       have h2 : (edges (y :: ys)).count s(x, y) = 1 := by
         have := he s(x, y) ⟨y, Sym2.mem_mk_right x y, hyS⟩
-        rw [hcnt, if_pos rfl] at this; omega
+        rw [hcnt, ite_eq_left rfl] at this; omega
       obtain ⟨ds, hds⟩ := ih (pre ++ [x]) y (x :: st) (insert y S) hp'
         (fun a => by
           rw [mem_insert, hS a]
@@ -761,7 +762,7 @@ lemma exists_run {p : List α} (hloop : ∀ e ∈ edges p, ¬ e.IsDiag)
           · have hex : s(x, y) ≠ e := by
               rintro rfl; exact hyst (mem_of_mem_edges hm (Sym2.mem_mk_right x y))
             have := hb e hm
-            rwa [hcnt, if_neg hex, add_zero] at this)
+            rwa [hcnt, ite_eq_right hex, add_zero] at this)
         (fun e hm hes => by
           by_cases hye : y ∈ e
           · obtain ⟨z, rfl⟩ := Sym2.mem_iff_exists.1 hye
@@ -788,7 +789,7 @@ lemma exists_run {p : List α} (hloop : ∀ e ∈ edges p, ¬ e.IsDiag)
             · exact haS.2 hxS
             · exact haS.1 rfl
           have := he e ⟨a, ha, haS.2⟩
-          rwa [hcnt, if_neg hex, add_zero] at this)
+          rwa [hcnt, ite_eq_right hex, add_zero] at this)
       exact ⟨U :: ds, hyS, hds⟩
 
 /-- **Tree paths are exactly the runs.** -/
@@ -832,5 +833,237 @@ theorem treePath_iff_run (r : α) (ys : List α) (m : ℕ) (hlen : ys.length = 2
       rw [this]
       simp only [card_singleton]
       omega
+
+/-! ## Closed words -/
+
+lemma count_ofFn {n : ℕ} (f : Fin n → α) (b : α) : (List.ofFn f).count b = #{i | f i = b} := by
+  rw [← Multiset.coe_count, ← Fin.univ_val_map, Multiset.count_map]
+  change _ = (Finset.univ.filter fun i => f i = b).val.card
+  rw [Finset.filter_val]
+  congr 1
+  exact Multiset.filter_congr fun x _ => eq_comm
+
+omit [DecidableEq α] in
+lemma ofFn_eq_cons {k : ℕ} (hk : 0 < k) (w : Fin k → α) :
+    List.ofFn w = w ⟨0, hk⟩ :: (List.ofFn w).tail := by
+  obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+  rw [List.ofFn_succ]; rfl
+
+omit [DecidableEq α] in
+lemma getElem_closed {k : ℕ} (hk : 0 < k) (w : Fin k → α) (j : ℕ)
+    (hj : j < (List.ofFn w ++ [w ⟨0, hk⟩]).length) :
+    (List.ofFn w ++ [w ⟨0, hk⟩])[j] = if h : j < k then w ⟨j, h⟩ else w ⟨0, hk⟩ := by
+  by_cases h : j < k
+  · rw [List.getElem_append_left (by simpa using h), List.getElem_ofFn, dite_eq_left h]
+  · rw [List.getElem_append_right (by simp; omega), dite_eq_right h]
+    simp
+
+omit [DecidableEq α] in
+lemma edges_closed {k : ℕ} (hk : 0 < k) (w : Fin k → α) :
+    edges (List.ofFn w ++ [w ⟨0, hk⟩]) = List.ofFn fun t => s(w t, w (finRotate k t)) := by
+  obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+  apply List.ext_getElem
+  · simp [length_edges]
+  · intro i h1 h2
+    rw [getElem_edges, List.getElem_ofFn, getElem_closed, getElem_closed]
+    simp only [List.length_ofFn] at h2
+    rw [dite_eq_left h2]
+    by_cases hi : i < k
+    · rw [finRotate_of_lt hi, dite_eq_left (by omega)]
+    · have hik : i = k := by omega
+      subst hik
+      rw [finRotate_last', dite_eq_right (by omega)]
+
+lemma toFinset_closed {k : ℕ} (hk : 0 < k) (w : Fin k → α) :
+    (List.ofFn w ++ [w ⟨0, hk⟩]).toFinset = univ.image w := by
+  ext a
+  simp only [List.mem_toFinset, List.mem_append, List.mem_ofFn, List.mem_singleton,
+    Finset.mem_image, Finset.mem_univ, true_and]
+  constructor
+  · rintro (h | rfl)
+    · exact h
+    · exact ⟨_, rfl⟩
+  · exact Or.inl
+
+/-- A **tree word** of length `2m`: no loop, every edge used zero or two times, and `m + 1` letters. -/
+def IsTree {m : ℕ} (w : Fin (2 * m) → α) : Prop :=
+  (∀ t, w t ≠ w (finRotate (2 * m) t)) ∧
+    (∀ e, #{t | s(w t, w (finRotate (2 * m) t)) = e} = 0 ∨
+      #{t | s(w t, w (finRotate (2 * m) t)) = e} = 2) ∧
+    #(univ.image w) = m + 1
+
+lemma isTree_iff {m : ℕ} (hm : 0 < 2 * m) (w : Fin (2 * m) → α) :
+    IsTree w ↔ TreePath (List.ofFn w ++ [w ⟨0, hm⟩]) m := by
+  unfold IsTree TreePath
+  rw [edges_closed, toFinset_closed]
+  simp only [List.forall_mem_ofFn_iff, Sym2.mk_isDiag_iff, count_ofFn]
+
+omit [DecidableEq α] in
+lemma closed_eq {m : ℕ} {r : α} {ys : List α} (hlen : ys.length = 2 * m) (hm : 0 < 2 * m)
+    (hlast : ys.getLast? = some r) :
+    List.ofFn (fun t : Fin (2 * m) => (r :: ys).getD t r) ++ [r] = r :: ys := by
+  apply List.ext_getElem
+  · simp [hlen]
+  · intro i h1 h2
+    simp only [List.length_append, List.length_ofFn, List.length_singleton] at h1
+    by_cases hi : i < 2 * m
+    · rw [List.getElem_append_left (by simpa using hi), List.getElem_ofFn,
+        List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h2, Option.getD_some]
+    · have hi' : i = 2 * m := by omega
+      subst hi'
+      rw [List.getElem_append_right (by simp)]
+      simp only [List.length_ofFn, Nat.sub_self, List.getElem_singleton]
+      rw [List.getLast?_eq_getElem?, hlen] at hlast
+      obtain ⟨k, hk⟩ : ∃ k, 2 * m = k + 1 := ⟨2 * m - 1, by omega⟩
+      rw [List.getElem_cons, dite_eq_right (by omega)]
+      rw [hk, Nat.add_sub_cancel, List.getElem?_eq_getElem (by omega)] at hlast
+      simp only [hk, Nat.add_sub_cancel]
+      exact (Option.some.inj hlast).symm
+
+/-! ## The count -/
+
+lemma dyck_of_run {r : α} {ys : List α} {ds : List DyckStep} {m : ℕ} (h : Run {r} [r] ys ds)
+    (hlen : ds.length = 2 * m) :
+    ∃ d : DyckWord, d.toList = ds ∧ d.semilength = m := by
+  have hb := run_bal h
+  simp only [List.length_singleton, Nat.sub_self, Bal, add_zero] at hb
+  have hc := count_U_add_count_D ds
+  exact ⟨⟨ds, hb.2, hb.1⟩, rfl, by simp only [DyckWord.semilength]; omega⟩
+
+/-- The closed paths `r :: ys` with letters in `A` that are runs of a Dyck word of semilength `m`. -/
+def runPairs (A : Finset α) (m : ℕ) : Finset (α × List α) :=
+  A.biUnion fun r => (univ : Finset {d : DyckWord // d.semilength = m}).biUnion fun d =>
+    (runs A {r} [r] d.1.toList).image (Prod.mk r)
+
+lemma mem_runPairs {A : Finset α} {m : ℕ} {q : α × List α} :
+    q ∈ runPairs A m ↔ q.1 ∈ A ∧ (∀ a ∈ q.2, a ∈ A) ∧
+      ∃ ds, Run {q.1} [q.1] q.2 ds ∧ ds.length = 2 * m := by
+  obtain ⟨r, ys⟩ := q
+  simp only [runPairs, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_image,
+    Prod.mk.injEq]
+  constructor
+  · rintro ⟨r', hr, d, ys', hys, rfl, rfl⟩
+    rw [mem_runs (by simpa using hr)] at hys
+    refine ⟨hr, hys.1, d.1.toList, hys.2, ?_⟩
+    have := count_U_add_count_D d.1.toList
+    have h1 := d.1.count_U_eq_count_D
+    have h2 : d.1.semilength = m := d.2
+    simp only [DyckWord.semilength] at h2
+    omega
+  · rintro ⟨hr, hA, ds, h, hlen⟩
+    obtain ⟨d, hd, hdm⟩ := dyck_of_run h hlen
+    refine ⟨r, hr, ⟨d, hdm⟩, ys, ?_, rfl, rfl⟩
+    rw [mem_runs (by simpa using hr), hd]
+    exact ⟨hA, h⟩
+
+lemma card_runPairs (A : Finset α) (m : ℕ) :
+    #(runPairs A m) = #A * (catalan m * (#A - 1).descFactorial m) := by
+  unfold runPairs
+  rw [card_biUnion]
+  · rw [Finset.sum_congr rfl (g := fun _ => catalan m * (#A - 1).descFactorial m), sum_const,
+      smul_eq_mul]
+    intro r hr
+    rw [card_biUnion]
+    · rw [Finset.sum_congr rfl (g := fun _ => (#A - 1).descFactorial m), sum_const, smul_eq_mul,
+        Finset.card_univ, DyckWord.card_dyckWord_semilength_eq_catalan]
+      intro d _
+      have hb : Bal ([r].length - 1) d.1.toList := by
+        simp only [List.length_singleton, Nat.sub_self, Bal, add_zero]
+        exact ⟨d.1.count_D_le_count_U, d.1.count_U_eq_count_D⟩
+      rw [card_image_of_injective _ (Prod.mk_right_injective r),
+        card_runs (by simpa using hr) (List.cons_ne_nil _ _) hb, card_singleton]
+      congr 1
+      exact d.2
+    · intro d _ d' _ hne
+      simp only [Function.onFun]
+      rw [Finset.disjoint_left]
+      intro q hq hq'
+      obtain ⟨ys, hys, rfl⟩ := Finset.mem_image.1 hq
+      obtain ⟨ys', hys', hq''⟩ := Finset.mem_image.1 hq'
+      obtain rfl : ys' = ys := (Prod.mk.inj hq'').2
+      rw [mem_runs (by simpa using hr)] at hys hys'
+      exact hne (Subtype.ext (DyckWord.ext (run_det hys.2 hys'.2 (by simp))))
+  · intro r _ r' _ hne
+    simp only [Function.onFun]
+    rw [Finset.disjoint_left]
+    intro q hq hq'
+    simp only [Finset.mem_biUnion, Finset.mem_image] at hq hq'
+    obtain ⟨_, -, _, -, rfl⟩ := hq
+    obtain ⟨_, -, _, -, h⟩ := hq'
+    exact hne (Prod.mk.inj h).1.symm
+
+/-- **The number of tree words** of length `2m` with letters in a finite set `A`:
+`Cat(m) · |A| (|A| − 1) ⋯ (|A| − m)`. -/
+theorem card_treeWords (A : Finset α) {m : ℕ} (hm : 1 ≤ m) :
+    Nat.card {w : Fin (2 * m) → α // (∀ t, w t ∈ A) ∧ IsTree w} =
+      catalan m * (#A).descFactorial (m + 1) := by
+  have hm2 : 0 < 2 * m := by omega
+  let z : Fin (2 * m) := ⟨0, hm2⟩
+  have key : ∀ (r : α) (ys : List α), ys.length = 2 * m → ys.getLast? = some r →
+      (IsTree (fun t : Fin (2 * m) => (r :: ys).getD t r) ↔ ∃ ds, Run {r} [r] ys ds) := by
+    intro r ys hlen hlast
+    rw [isTree_iff hm2]
+    have h0 : (r :: ys).getD (z : ℕ) r = r := rfl
+    simp only [z] at h0
+    rw [h0, closed_eq hlen hm2 hlast, treePath_iff_run r ys m hlen]
+  have hlenw : ∀ w : Fin (2 * m) → α, ((List.ofFn w).tail ++ [w z]).length = 2 * m := by
+    intro w; simp; omega
+  have hpath : ∀ w : Fin (2 * m) → α, w z :: ((List.ofFn w).tail ++ [w z]) = List.ofFn w ++ [w z] := by
+    intro w; rw [ofFn_eq_cons hm2 w]; rfl
+  have hgetD : ∀ (w : Fin (2 * m) → α) (t : Fin (2 * m)),
+      (w z :: ((List.ofFn w).tail ++ [w z])).getD t (w z) = w t := by
+    intro w t
+    rw [hpath, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by simp),
+      Option.getD_some, List.getElem_append_left (by simp), List.getElem_ofFn]
+  let e : {w : Fin (2 * m) → α // (∀ t, w t ∈ A) ∧ IsTree w} ≃ {q // q ∈ runPairs A m} :=
+    { toFun := fun w => ⟨(w.1 z, (List.ofFn w.1).tail ++ [w.1 z]), by
+        rw [mem_runPairs]
+        refine ⟨w.2.1 z, fun a ha => ?_, ?_⟩
+        · rcases List.mem_append.1 ha with ha | ha
+          · obtain ⟨t, rfl⟩ := List.mem_ofFn.1 (List.mem_of_mem_tail ha)
+            exact w.2.1 t
+          · rw [List.mem_singleton.1 ha]; exact w.2.1 z
+        · have hT := w.2.2
+          rw [isTree_iff hm2, ← hpath] at hT
+          obtain ⟨ds, h⟩ := (treePath_iff_run _ _ m (hlenw w.1)).1 hT
+          exact ⟨ds, h, (run_length h).symm.trans (hlenw w.1)⟩⟩
+      invFun := fun q => ⟨fun t => (q.1.1 :: q.1.2).getD t q.1.1, by
+        obtain ⟨hr, hA, ds, h, hlen⟩ := mem_runPairs.1 q.2
+        have hys : q.1.2.length = 2 * m := (run_length h).trans hlen
+        have hne : q.1.2 ≠ [] := by intro h'; rw [h'] at hys; simp at hys; omega
+        obtain ⟨_, hl⟩ := run_getLast h hne
+        have hlast : q.1.2.getLast? = some q.1.1 := by
+          rw [List.getLast?_eq_some_getLast hne, hl]; rfl
+        refine ⟨fun t => ?_, (key _ _ hys hlast).2 ⟨ds, h⟩⟩
+        beta_reduce
+        rw [List.getD_eq_getElem?_getD]
+        cases hget : (q.1.1 :: q.1.2)[(t : ℕ)]? with
+        | none => exact hr
+        | some a =>
+          have := List.mem_of_getElem? hget
+          rcases List.mem_cons.1 this with rfl | ha
+          · exact hr
+          · exact hA a ha⟩
+      left_inv := fun w => by
+        apply Subtype.ext
+        funext t
+        exact hgetD w.1 t
+      right_inv := fun q => by
+        obtain ⟨⟨r, ys⟩, hq⟩ := q
+        obtain ⟨hr, hA, ds, h, hlen⟩ := mem_runPairs.1 hq
+        have hys : ys.length = 2 * m := (run_length h).trans hlen
+        have hne : ys ≠ [] := by intro h'; rw [h'] at hys; simp at hys; omega
+        obtain ⟨_, hl⟩ := run_getLast h hne
+        have hlast : ys.getLast? = some r := by
+          rw [List.getLast?_eq_some_getLast hne, hl]; rfl
+        apply Subtype.ext
+        have hc := closed_eq hys hm2 hlast
+        rw [ofFn_eq_cons hm2] at hc
+        simp only [List.cons_append, List.cons.injEq] at hc
+        simp only [Prod.mk.injEq]
+        exact ⟨hc.1, hc.1 ▸ hc.2⟩ }
+  rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_coe, card_runPairs,
+    descFactorial_succ']
+  ring
 
 end Lightlike.RandomGeometry.TreeWords
