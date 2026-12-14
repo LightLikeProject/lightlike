@@ -3145,6 +3145,21 @@
     "verified": true,
     "snippet": "(9.50a) k+2 k+2 It follows from (9.41) and (9.52) that modular invariants for SU (2) at levels with j, j ′ = 0, . . . , k2 (and we use the notation S ≡ M (γ : τ → −1/τ )). In 1, k, and k +1 can be used to construct modul",
     "why": null
+   },
+   "Section 3.1": {
+    "verified": true,
+    "snippet": "3.1. The central charge . . . . . . . . . . . . . . . . . . . . . 26 9.5. Coset construction . . . . . . . . . . . . . . . . . . . . 152 3.2. The free fermion . . . . . . . . .",
+    "why": null
+   },
+   "Section 3.3": {
+    "verified": true,
+    "snippet": "3.3. Mode expansions and the Virasoro algebra . . . . . . . . . . 30 9.7. The A-D-E classification of SU (2) invariants . . . . . . . . 160 3.4. In- and out-states . . . . . .",
+    "why": null
+   },
+   "eq. (2.17)": {
+    "verified": true,
+    "snippet": "(2.17) 1 1 ≡ − lim ∂x(z)∂x(w) + . 2 z→w (z − w)2 2.3. Free boson, the example Using the Wick rules and Taylor expanding, we can compute the singular part We shall now illustrate the formalism developed thus far in the ca",
+    "why": null
    }
   },
   "citations": 873,
@@ -3270,18 +3285,23 @@
   "citations_via": "OpenAlex"
  },
  "grumiller-kummer-vassilevich-2002": {
-  "checked": "2026-11-19",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Dilaton Gravity in Two Dimensions",
   "locations": {
-   "eq. (1.50)": {
+   "eq. (1.48)": {
     "verified": true,
-    "snippet": "(1.50) Mγ Also the torsion simplifies to a volume form 1 T a = Tµν a dxµ ∧ dxν , Tµν a = (Dµ eν )a − (Dν eµ )a , (1.51) 2 with (Dµ )a b = ∂µ δ a b + ωµ ǫa b . (1.52) The Hodge dual of T a here is a diffeomorphism scalar:",
+    "snippet": "(1.48) From now on for simplicity we shall refer to the 1-form ω as the “spin connec- tion”. This shows that the curvature in D = 2 only possesses one independent component which we take to be the Ricci-scalar 14 : R = 2",
+    "why": null
+   },
+   "eq. (1.49)": {
+    "verified": true,
+    "snippet": "(1.49) 14 Our convention corresponds to the contraction R νµ = R aν bν µν µν ab e e where Rµν ab are the tensor components of Rab . Rµν ρσ then coincides with the usual textbook definition [428]. 16 1 INTRODUCTION It is",
     "why": null
    }
   },
-  "citations": 540,
+  "citations": 545,
   "citations_via": "Semantic Scholar"
  },
  "gurau-2008": {
