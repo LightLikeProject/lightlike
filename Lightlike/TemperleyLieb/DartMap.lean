@@ -12,6 +12,8 @@ into a bijection of darts with these properties.
 
 The test at the end checks a relabelled copy of the map of a 54-generator closed word of the Crane–Yetter 3-3 move
 (78 darts, 24 vertices), and that a wrong permutation is rejected.
+
+Beyond QU2: a kernel-checkable isomorphism test for any combinatorial map (planar networks, ribbon graphs, triangulations).
 -/
 
 namespace Lightlike.TemperleyLieb
