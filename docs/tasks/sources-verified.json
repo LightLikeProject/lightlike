@@ -3140,7 +3140,7 @@
   "citations_via": "Semantic Scholar"
  },
  "gurau-2008": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "The Ponzano-Regge asymptotic of the 6j symbol: an elementary proof",
@@ -3149,10 +3149,30 @@
     "verified": true,
     "snippet": "Theorem 1 Under a rescaling of all its arguments by a large k the 6j symbol behaves like \u001a \u001b kj1 kj2 kj3 kJ1 kJ2 kJ3 3 h 1 nπ X 1\u0001 1 \u0001 io =√ cos + kji + θji + kJi + θJi . (4) 12πk 3 V 4 i=1 2 2 In all sum and products in",
     "why": null
+   },
+   "eq. (32)": {
+    "verified": true,
+    "snippet": "(32) x+ (pj − x+ ) Substituting eq. (32) into (16) gives 1 H+ 21 ln[x+ (pj −x+ )]+F (x+ )+k[h+f (x+ )] Q q √ e . (33) 3 2πk (−ı) ∆ Putting together F (x+ ) and the contribution given by f ′′ (x+ ) we get 1 Y 1 x4 ln[x+ (",
+    "why": null
+   },
+   "eq. (36)": {
+    "verified": true,
+    "snippet": "(36) Using eq. (23) we write the four arguments in the above equation as \u0010 √∆ \u0011 Arg (t+ − v1 ) = Atan B − 2Av1 \u0010 √∆ \u0011 Arg (t+ − v4 ) = Atan B − 2Av4 \u0010 √∆ \u0011 Arg (p2 − t− ) = Atan 2Ap2 − B \u0010 √∆ \u0011 Arg (p3 − t− ) = Atan . (3",
+    "why": null
+   },
+   "eq. (40)": {
+    "verified": true,
+    "snippet": "(40) 4(j~1 ∧ j~3 ) · (J~2 ∧ j~1 ) (J~2 ∧ j~1 ) · (j~1 ∧ j~3 ) As the vectors J~2 ∧ j~1 and j~1 ∧ j~3 are normal (and outward pointing) to the planes j1 , J2 , J3 and j1 , j2 , j3 we identify θj1 as the (exterior) dihedra",
+    "why": null
+   },
+   "eq. (43)": {
+    "verified": true,
+    "snippet": "(43) Collecting eq. (35), (40) and (43) yields the following contribution of the x+ saddle point 1 \u0002 \u0001 \u0001 \u0003 ı π4 +ı 3i=1 kji + 12 θji + kJi + 21 θJi P √ e . (44) 48πk 3 V Summing the constributions of x+ and x− proves The",
+    "why": null
    }
   },
-  "citations": 39,
-  "citations_via": "Semantic Scholar"
+  "citations": 34,
+  "citations_via": "OpenAlex"
  },
  "gurau-2010": {
   "checked": "2026-11-16",
