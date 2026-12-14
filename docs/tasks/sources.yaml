@@ -1244,6 +1244,22 @@ references:
     cite: "N. G. Gracia, A. H. Hoang and V. Mateu, Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays, arXiv:2305.10288 (2023)"
     title: "Mathematical aspects of the asymptotic expansion in contour improved perturbation theory for hadronic tau decays"
     arxiv: "2305.10288"
+  banica-2022:
+    cite: "T. Banica, Principles of operator algebras (2022), arXiv:2208.03600"
+    title: "Principles of operator algebras"
+    arxiv: "2208.03600"
+  landsman-2026:
+    cite: "K. Landsman, The Okinawa lectures on entropy (2026), arXiv:2608.14523"
+    title: "The Okinawa Lectures on Entropy"
+    arxiv: "2608.14523"
+  wilde-2017:
+    cite: "M. M. Wilde, From classical to quantum Shannon theory, Cambridge University Press (2017), arXiv:1106.1445"
+    title: "From Classical to Quantum Shannon Theory"
+    arxiv: "1106.1445"
+  witten-mini-2018:
+    cite: "E. Witten, A mini-introduction to information theory (2018), arXiv:1805.11965"
+    title: "A Mini-Introduction To Information Theory"
+    arxiv: "1805.11965"
 canonical:
   pl-topology: [lickorish-1999, moise-1977]
   asymptotics: [hormander-1990]

@@ -4264,9 +4264,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "eq. (3.1.8)", check: "385"}
   review: kernel-checked
-  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by formalIntegral_quartic_two_ne_wrong_sunset in the same file: with the melon graph weighted 1/24 instead of 1/48 the sum of the three graphs is not the ħ² coefficient, for every λ ≠ 0. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1 trust check, Borinsky's formal integral at order ħ², the value 35/384 = 1/128 + 1/16 + 1/48. A wrong symmetry factor is shown to fail by formalIntegral_quartic_two_ne_wrong_sunset in the same file: with the melon graph weighted 1/24 instead of 1/48 the sum of the three graphs is not the ħ² coefficient, for every λ ≠ 0. Compared with Borinsky (2018), eq. (3.1.8) (read): the ħ² coefficient of the formal integral contains 35/384 λ₄² a⁴, which at a = 1 with only the quartic vertex is the value here."
   since: unreleased
 - id: LL-0320
   title: "The vacuum graphs of the quartic model with two vertices are exactly the figure-eights, the dumbbell and the melon graph, with automorphism groups of orders 128, 16 and 48, and the sum of the inverse orders is 35/384"
@@ -4277,9 +4277,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "eq. (3.1.8)", check: "385"}
   review: kernel-checked
-  note: "FT1. The graphs are the orbits of the pairings of the half-edges under S_4 ≀ S_2 (order 24² · 2), the symmetry factor is the inverse order of the stabilizer. The three orbits are pairwise distinct (vacuum_graphs_two) and their stabilizers have orders 128, 16, 48. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. The graphs are the orbits of the pairings of the half-edges under S_4 ≀ S_2 (order 24² · 2), the symmetry factor is the inverse order of the stabilizer. The three orbits are pairwise distinct (vacuum_graphs_two) and their stabilizers have orders 128, 16, 48. Compared with Borinsky (2018), eq. (3.1.8) (read): its λ₄² terms are the three two-vertex quartic vacuum diagrams with symmetry factors 1/128, 1/16 and 1/48, summing to 35/384."
   since: unreleased
 - id: LL-0321
   title: "The exponential formula for Feynman graphs: the sum of all graphs with their symmetry factors is the exponential of the sum of the connected graphs, coefficientwise on isomorphism classes"
@@ -4290,9 +4290,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "Theorem 2.4.1", check: "exponential formula"}
   review: kernel-checked
-  note: "FT1. Graphs of any vertex degrees with legs; X = e^{X_c} in the algebra of graph classes with the disjoint-union product. The proof cuts a graph at a component and glues it back. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. Graphs of any vertex degrees with legs; X = e^{X_c} in the algebra of graph classes with the disjoint-union product. The proof cuts a graph at a component and glues it back. Compared with Borinsky (2018), Theorem 2.4.1 (read): the exponential formula X = e^{X_c} in the algebra of graphs, X the sum of all graphs Γ/|Aut Γ| and X_c that of the connected ones."
   since: unreleased
 - id: LL-0322
   title: "The Feynman expansion of a Gaussian integral: for a homogeneous polynomial V of degree d and a positive semidefinite covariance S, E_S[V^m] is the sum over the labellings of the m vertices and the full Wick contractions of their md legs of ∏ c(i_v) ∏ S"
@@ -4330,9 +4330,9 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "Theorem 2.4.1", check: "exponential formula"}
   review: kernel-checked
-  note: "FT1. Coefficientwise in the algebra graded by half-edges and vertices. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. Coefficientwise in the algebra graded by half-edges and vertices. Compared with Borinsky (2018), Theorem 2.4.1 (read), applied through an algebra homomorphism φ as in §2.4 there: φ(X_c) = log φ(X); a weight multiplicative under disjoint union is such a homomorphism."
   since: unreleased
 - id: LL-0325
   title: "The weighted sum of the leg-free graphs with vertex weights μ is the formal partition function with a source, and it is the exponential of the connected one: Z = exp(W/ħ)"
@@ -4343,9 +4343,10 @@
   tier: established
   source:
     refs:
-      - {ref: borinsky-2018, location: "Abstract"}
+      - {ref: borinsky-2018, location: "Proposition 3.1.1", check: "diagrammatic"}
+      - {ref: borinsky-2018, location: "Section 7.1", check: "partition function"}
   review: kernel-checked
-  note: "FT1. With the vertex weights μ_1 = j and μ_d = λ_d. The comparison with the sources named in Lightlike/FieldTheory/API-map.md is pending in the registry: only the Abstract of Borinsky (2018) is recorded as verified, the other sources are not registered."
+  note: "FT1. With the vertex weights μ_1 = j and μ_d = λ_d. Compared with Borinsky (2018) (read): Proposition 3.1.1 writes the formal integral as the sum of leg-free graphs with their weights and symmetry factors, and Section 7.1 the partition function with a source Z(ħ, j) and W = ħ log Z; there the source is handled by a shift of the integration variable, here directly by one-valent source vertices."
   since: unreleased
 - id: LL-0326
   title: "The quartic expansion with remainder: for g ≥ 0 and every M, the integral of e^{-x²/2 - g x⁴/24} differs from √(2π) Σ_{m<M} (-g/24)^m (4m-1)!!/m! by at most √(2π) (g/24)^M (4M-1)!!/M!"
@@ -6051,9 +6052,11 @@
   status: proven
   tier: established
   kind: wrapper
-  source: pending
+  source:
+    refs:
+      - {ref: nielsen-petz-2005, location: "eq. (2)", check: "subadditivity"}
   review: kernel-checked
-  note: "Comparison pending: the original is E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, not read; it has no arXiv text, so the source registry cannot verify a location in it and the entry has no registered source. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
+  note: "Compared with Nielsen and Petz (2005), eqs. (1) and (2), p. 1 (read): (1) is S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC) for a density matrix of a three-component system and (2) is S(A|BC) ≤ S(A|B) with S(A|B) = S(ρ_AB) − S(ρ_B), the form here. The original, E. H. Lieb and M. B. Ruskai, J. Math. Phys. 14 (1973) 1938, doi 10.1063/1.1666274, is not read. The Lean statement is a wrapper of Physlib's qConditionalEnt_strong_subadditivity (QuantumInfo.Entropy.SSA): the proof is in Physlib, which is a dependency, not in this library. States are Physlib's MState on a product of three finite types (Fintype, DecidableEq); qConditionalEnt rho = S(AB) - S(B) in the convention of Physlib, so the inequality reads S(A|BC) <= S(A|B) with the second state the reduced state on A x B (assoc'.traceRight). The equivalent form S(AB) + S(BC) >= S(B) + S(ABC) is the unfolded inequality and is not stated separately here."
   since: unreleased
 - id: LL-0460
   title: "The Bell state has von Neumann entropy S(AB) = 0 and S(A) = log 2, and its conditional entropy S(A|B) is negative, so the classical inequality S(AB) >= S(A) fails"
@@ -6062,9 +6065,12 @@
   decls: [Lightlike.OperatorAlgebras.bell_entropies, Lightlike.OperatorAlgebras.bell_conditional_entropy_neg, Lightlike.OperatorAlgebras.bell_conditional_entropy]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: wilde-2017, location: "Section 11.4.2", check: "ebit"}
+      - {ref: witten-mini-2018, location: "eq. (3.33)", check: "pure"}
   review: kernel-checked
-  note: "Comparison pending (a textbook value, no location cited). The Bell state is Physlib's Ket.MES (Fin 2), the maximally entangled state (|00> + |11>)/sqrt 2: a pure state has zero entropy and its reduced state is maximally mixed, with entropy log 2. bell_conditional_entropy_neg is qConditionalEnt < 0, which is S(AB) - S(B) = -log 2; with S(B) = S(A) by symmetry this is S(AB) < S(A). These are the trust checks of strong subadditivity (the previous entry)."
+  note: "Compared with Wilde (2017), Section 11.4.2, p. 330, and Witten (2018), eqs. (3.28)-(3.33), p. 15, and p. 18 (read): for the ebit |Φ⁺⟩ the reduced state is maximally mixed and the joint entropy vanishes, so the conditional entropy is −1 in Wilde's base-2 logarithms, −log 2 in the natural logarithm used here; S(A) = S(B) for a pure bipartite state is Witten's (3.33). The Bell state is Physlib's Ket.MES (Fin 2), the maximally entangled state (|00> + |11>)/sqrt 2: a pure state has zero entropy and its reduced state is maximally mixed, with entropy log 2. bell_conditional_entropy_neg is qConditionalEnt < 0, which is S(AB) - S(B) = -log 2; with S(B) = S(A) by symmetry this is S(AB) < S(A). These are the trust checks of strong subadditivity (the previous entry)."
   since: unreleased
 - id: LL-0461
   title: "The standard models of closed surfaces are fixed by orientability and Euler characteristic: the sphere with g handles has χ = 2 − 2g, the connected sum of k + 1 projective planes has χ = 1 − k, and two standard models of the same orientability and the same Euler characteristic are equal"
@@ -6396,9 +6402,13 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_mul, Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_of_isHilbertSchmidt, Lightlike.OperatorAlgebras.TraceClass.isTraceClass_add]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Corollary 6.14, p. 143", check: "trace class"}
+      - {ref: teschl-2009, location: "Lemma 6.13, p. 142", check: "trace class"}
+      - {ref: banica-2022, location: "Theorem 4.24", check: "trace class"}
   review: kernel-checked
-  note: "A T B is trace class for trace-class T and bounded A, B; R S is trace class for Hilbert-Schmidt R, S; T + T' is trace class for trace-class T, T'. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "A T B is trace class for trace-class T and bounded A, B; R S is trace class for Hilbert-Schmidt R, S; T + T' is trace class for trace-class T, T'. Compared with Teschl (2009), Corollary 6.14, p. 143, Lemma 6.12, p. 141, and Lemma 6.13, pp. 142-143, and Banica (2022), Definition 4.21, Theorem 4.24 and Theorem 4.26 (read): the trace class is a *-ideal of the bounded operators with ‖KA‖₁, ‖AK‖₁ ≤ ‖A‖‖K‖₁, a vector space, and contains the product of two Hilbert-Schmidt operators. Teschl defines trace class through compactness and singular values on a separable space; Banica's Definitions 4.21 and 4.25 are this library's definitions. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0486
   title: "The Hilbert-Schmidt operators are closed under sums and scalar multiples and form a two-sided ideal of the bounded operators"
@@ -6407,9 +6417,12 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_add, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_smul, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_mul_left, Lightlike.OperatorAlgebras.TraceClass.HilbertSchmidt.isHilbertSchmidt_mul_right]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Corollary 6.11, p. 141", check: "Hilbert-Schmidt"}
+      - {ref: banica-2022, location: "Theorem 4.26", check: "Hilbert-Schmidt"}
   review: kernel-checked
-  note: "R + S, c S, U S and S U are Hilbert-Schmidt for Hilbert-Schmidt R, S, complex c and bounded U (the left and right ideal properties). The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "R + S, c S, U S and S U are Hilbert-Schmidt for Hilbert-Schmidt R, S, complex c and bounded U (the left and right ideal properties). Compared with Teschl (2009), Corollary 6.11 and Lemma 6.12, p. 141, and Banica (2022), Definition 4.25 and Theorem 4.26 (read): the Hilbert-Schmidt operators are a *-ideal of the bounded operators with ‖KA‖₂, ‖AK‖₂ ≤ ‖A‖‖K‖₂, and a vector space. Banica's Definition 4.25 (Tr(T*T) < ∞, no compactness assumed) is this library's definition. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0487
   title: "The trace-class operators are closed under scalar multiplication"
@@ -6418,9 +6431,12 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_smul]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Lemma 6.12, p. 141", check: "Banach"}
+      - {ref: banica-2022, location: "Theorem 4.24", check: "trace class"}
   review: kernel-checked
-  note: "c T is trace class for trace-class T and complex c. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "c T is trace class for trace-class T and complex c. Compared with Teschl (2009), Lemma 6.12, p. 141, and Banica (2022), Theorem 4.24 (read): the trace class is a vector space with the norm ‖·‖₁ = Tr|·|. The Lean statement is more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0488
   title: "The two-sided ideal estimate for the trace norm - the trace norm of A T B is at most the norm of A times the trace norm of T times the norm of B"
@@ -6451,9 +6467,11 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.trace_add, Lightlike.OperatorAlgebras.TraceClass.trace_smul, Lightlike.OperatorAlgebras.TraceClass.trace_mul_cycle]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: teschl-2009, location: "Lemma 6.16, p. 144", check: "trace"}
   review: kernel-checked
-  note: "The trace-class proofs for the sum, the scaled operator and the products A T, T A are the ones of the ideal entries. Cyclicity is stated across a bounded factor and a trace-class factor, which includes tr(AB) = tr(BA) for rank-one A, B. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "The trace-class proofs for the sum, the scaled operator and the products A T, T A are the ones of the ideal entries. Cyclicity is stated across a bounded factor and a trace-class factor, which includes tr(AB) = tr(BA) for rank-one A, B. Compared with Teschl (2009), Lemma 6.15, p. 143, and Lemma 6.16 (i), (iv), p. 144 (read): the trace is linear and tr(AK) = tr(KA) for K trace class and A bounded, with tr(K) = Σ⟨φₙ, Kφₙ⟩ in any orthonormal basis. The Lean statements are more general: no separability. Reed-Simon is not read. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0491
   title: "The dual of the compact operators is the trace class - every continuous functional on the compact operators is the trace pairing with a unique trace-class operator of trace norm equal to the norm of the functional"
@@ -6473,9 +6491,11 @@
   decls: [Lightlike.OperatorAlgebras.TraceClass.TraceClass.tracePairingLinearIsometryEquiv, Lightlike.OperatorAlgebras.TraceClass.TraceClass.traceClass_dual_eq_bounded]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: landsman-2026, location: "eq. (13.62)", check: "isometric"}
   review: kernel-checked
-  note: "(S1)* is isometrically B(H) (Reed-Simon I, Theorem VI.26, not read at the theorem), on every complex Hilbert space. The isometry is norm_tracePairing (TracePairingNorm.lean) and the surjectivity is tracePairing_surjective_concrete (TracePairingSurjectivity.lean, through the Riesz theorem and the density of the rank-one operators), combined here into a single statement. The source registry verifies no location for this statement, so the entry has no registered source and the comparison is pending."
+  note: "(S1)* is isometrically B(H) (Reed-Simon I, Theorem VI.26, not read at the theorem), on every complex Hilbert space. The isometry is norm_tracePairing (TracePairingNorm.lean) and the surjectivity is tracePairing_surjective_concrete (TracePairingSurjectivity.lean, through the Riesz theorem and the density of the rank-one operators), combined here into a single statement. Compared with Landsman (2026), eqs. (13.58)-(13.62), pp. 131-132 (read): B₁(H) = {T : Tr|T| < ∞} with ‖T‖₁ = Tr|T|, every bounded functional on B₁(H) is S ↦ Tr(ST) for some bounded T, and B(H) ≅ B₁(H)* isometrically (13.62). Landsman states this without proof as standard functional analysis; Reed-Simon Theorem VI.26, the primary source, is not read."
   since: unreleased
 - id: LL-0493
   title: Karamata's Tauberian theorem for the Laplace transform of a positive measure with a regularly varying power law, ρ[0, t] ~ t^α ℓ(t) / Γ(α + 1)
@@ -8465,9 +8485,12 @@
   decls: [Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (7.34)", check: "transformation"}
+      - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Comparison pending: these transformations are not compared with a printed source here (Ginsparg hep-th/9108028 §7.6 and Di Francesco–Mathieu–Sénéchal are the card's sources; DMS has no open copy). Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
+  note: "Compared with Ginsparg (1988), eqs. (7.34) and (7.35), p. 104 (read): (7.34) is θ₂ ↔ θ₄ and θ₃ ↦ (−iτ)^{1/2}θ₃ under τ ↦ −1/τ, (7.35) is θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂ under τ ↦ τ + 1, in the same convention q = e^{πiτ}; the S-moves need Im τ > 0 as in the source, the T-moves hold for every τ here. Di Francesco–Mathieu–Sénéchal has no open copy and is not read. Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
   since: unreleased
 - id: LL-0655
   title: "The Dedekind η under τ ↦ τ + 1 and τ ↦ −1/τ: η(τ + 1) = e^{iπ/12}η(τ) and η(−1/τ) = √(−iτ)η(τ)"
@@ -8476,9 +8499,12 @@
   decls: [Lightlike.HarmonicAnalysis.eta_add_one, Lightlike.HarmonicAnalysis.eta_S]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (7.33)", check: "eta"}
+      - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Comparison pending: Ginsparg (hep-th/9108028) eq. (7.33) was read for the statement card of CF4, not re-read for this entry. For Mathlib's ModularForm.eta; eta_S is derived from the transformation of E₂ (Mathlib's E2_slash_action): both sides have the logarithmic derivative (πi/12)E₂(τ) + 1/(2τ), so their ratio is constant on the upper half-plane and equals 1 at τ = i."
+  note: "Compared with Ginsparg (1988), eqs. (7.33) and (7.35), p. 104 (read): η(−1/τ) = (−iτ)^{1/2}η(τ) is (7.33) and η ↦ e^{iπ/12}η under τ ↦ τ + 1 is the η entry of (7.35), with η = q^{1/24}∏(1 − qⁿ), q = e^{2πiτ}, on Im τ > 0 as in the source. For Mathlib's ModularForm.eta; eta_S is derived from the transformation of E₂ (Mathlib's E2_slash_action): both sides have the logarithmic derivative (πi/12)E₂(τ) + 1/(2τ), so their ratio is constant on the upper half-plane and equals 1 at τ = i."
   since: unreleased
 - id: LL-0656
   title: "The partition function of the compact boson of radius r, |η(τ)|^{-2} Σ_{m,n} q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/(2r) ± n r, is invariant under τ ↦ τ + 1, under τ ↦ −1/τ and under r ↔ 1/(2r); without the winding sum it is not invariant under τ ↦ −1/τ"
@@ -8498,9 +8524,11 @@
   decls: [Lightlike.HarmonicAnalysis.jacobi_theta_identity, Lightlike.HarmonicAnalysis.theta3_sq, Lightlike.HarmonicAnalysis.theta4_sq, Lightlike.HarmonicAnalysis.theta2_sq]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Comparison pending: the statement card of CF4 cites Di Francesco–Mathieu–Sénéchal (no open copy) and Ginsparg §8.1 was not re-read for this identity."
+  note: "Proved from the duplication identities θ₃(τ)² = θ₃(2τ)² + θ₂(2τ)², θ₄(τ)² = θ₃(2τ)² - θ₂(2τ)², θ₂(τ)² = 2θ₂(2τ)θ₃(2τ), each by splitting the double series over ℤ² by the parity of m + n. Compared with Ginsparg (1988), eq. (7.37), p. 105 (read): θ₃⁴ − θ₄⁴ − θ₂⁴ = 0 in the theta conventions of LL-0654, the same identity on Im τ > 0; the three duplication identities are this library's route. Di Francesco–Mathieu–Sénéchal has no open copy and is not read."
   since: unreleased
 - id: LL-0658
   title: "The gauge-fixed Ponzano–Regge amplitude is unchanged along every chain of 2-3 and 1-4 moves, from any gauge set and cutoff, once the cutoffs of the new edges are chosen: the gauge set grows and the cutoffs of the old edges are kept"
@@ -8759,9 +8787,11 @@
   decls: [Lightlike.CFT.witt, Lightlike.CFT.lie_wittL]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "Section 2.1.4, p. 9", check: "Witt"}
   review: kernel-checked
-  note: "Defined on ℤ →₀ R by its structure constants (antisymmetry and the Jacobi identity checked on the basis), not as the derivations of the Laurent polynomials. Comparison pending: no source location was read for this entry."
+  note: "Defined on ℤ →₀ R by its structure constants (antisymmetry and the Jacobi identity checked on the basis), not as the derivations of the Laurent polynomials. Compared with Rosellen (2006), Section 2.1.4, p. 9 (read): the Witt algebra is Der K[z^{±1}] with lₙ = −z^{n+1}∂_z and [lₙ, lₘ] = (n − m)lₙ₊ₘ, the same bracket in the same order. The Lean statement is more general: the structure-constant algebra over any commutative ring, where the source works over a field of characteristic 0; the identification with derivations is not claimed."
   since: unreleased
 - id: LL-0679
   title: "The Virasoro algebra as the central extension of the Witt algebra by the 2-cocycle (m³ − m)/12 · δ_{m+n,0}: ⁅Lₘ, Lₙ⁆ = (m − n)Lₘ₊ₙ + (m³ − m)/12 · δ_{m+n,0} C with C central; the cocycle is not a coboundary, while m · δ_{m+n,0} is one"
@@ -8770,9 +8800,12 @@
   decls: [Lightlike.CFT.virasoroCocycle, Lightlike.CFT.virasoro, Lightlike.CFT.lie_virL, Lightlike.CFT.lie_virC, Lightlike.CFT.virasoroCocycle_not_coboundary, Lightlike.CFT.shiftCochain_eq_d₁₂, Lightlike.CFT.quintic_not_cocycle]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: rosellen-2006, location: "Section 2.1.5, p. 10", check: "cocycle"}
+      - {ref: ginsparg-1988, location: "eq. (3.8a)", check: "Virasoro"}
   review: kernel-checked
-  note: "Over a field; the factor 1/12 is Lean's junk value 0 in characteristic 2 or 3, and the two coboundary statements assume characteristic zero. The extension is Mathlib's LieAlgebra.ofTwoCocycle with the trivial module K. Universality (H² of the Witt algebra is one-dimensional) is not part of this entry. Comparison pending: the normalisation (m³ − m)/12 is Ginsparg's (hep-th/9108028), but the equation was not read at its cited location for this entry."
+  note: "Over a field; the factor 1/12 is Lean's junk value 0 in characteristic 2 or 3, and the two coboundary statements assume characteristic zero. The extension is Mathlib's LieAlgebra.ofTwoCocycle with the trivial module K. Universality (H² of the Witt algebra is one-dimensional) is not part of this entry. Compared with Ginsparg (1988), eq. (3.8a), p. 31, and Rosellen (2006), Section 2.1.5, Lemma (ii), p. 10, and the display on p. 11 (read): the bracket [Lₙ, Lₘ] = (n − m)Lₙ₊ₘ + (c/12)(n³ − n)δ is the same, constants included; Lemma (ii) says a cochain cₙδ_{n+m} is a cocycle iff cₙ = n³a + nb and a coboundary iff a = 0, which gives the two coboundary statements here. The Lean algebra is defined over any field; the source works in characteristic 0, where the coboundary statements are stated here too."
   since: unreleased
 - id: LL-0680
   title: "The Kac determinant at levels 1 and 2: for a highest-weight vector v of central charge c and weight h in a Virasoro module with a contravariant form B, B(L₋₁v, L₋₁v) = 2h B(v,v), and the level-2 Gram matrix in the basis L₋₂v, L₋₁²v is (4h + c/2, 6h; 6h, 4h(1 + 2h)) B(v,v), with determinant 2(16h³ − 10h² + 2h²c + hc) B(v,v)²"
@@ -9188,9 +9221,11 @@
   decls: [Lightlike.FieldTheory.GraphAlg.IsOnePI, Lightlike.FieldTheory.GraphAlg.cutEdge, Lightlike.FieldTheory.GraphAlg.cutEdge_smul, Lightlike.FieldTheory.GraphAlg.isOnePI_smul, Lightlike.FieldTheory.GraphAlg.melon_isOnePI, Lightlike.FieldTheory.GraphAlg.barbell_isConnected_not_isOnePI]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-2000, location: "§2, p. 9", check: "one particle irreducible"}
   review: kernel-checked
-  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs); it was not compared with a source text. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry. Comparison with the source at a cited location pending."
+  note: "On the labelled graphs of the zero-dimensional theory (half-edges, attachment map, involution; legs are its fixed points). The definition is the usual one (bridgeless connected graphs). Compared with Connes and Kreimer (2000), §2, p. 9 (read): 'A Feynman graph Γ is called one particle irreducible (1PI) if it is connected and cannot be disconnected by removing a single line'; removing an external line never disconnects a graph, so cutting only internal edges, as here, is the same condition. Cutting an edge turns its two half-edges into legs. Trust checks by kernel decide: the melon (two four-valent vertices joined by four edges) is 1PI; the barbell (two three-valent vertices with a self-loop each, joined by one edge) is connected but not 1PI. The relation with the source vertices of the Feynman rules (GraphRules) is not part of this entry."
   since: unreleased
 - id: LL-0714
   title: "The Connes–Kreimer Hopf algebra of rooted forests over ℚ: the coproduct Δ(t) = Σ_C P^C(t) ⊗ R^C(t) over the admissible cuts (the empty and the total cut included) is a coassociative algebra map, with the counit vanishing on trees a bialgebra, and with the antipode S(t) = −t − Σ_C S(P^C(t)) R^C(t) over the proper admissible cuts a Hopf algebra"
@@ -9199,9 +9234,13 @@
   decls: [Lightlike.FieldTheory.RootedTrees.antipode_X_mk_eq_cuts, Lightlike.FieldTheory.RootedTrees.instHopfAlgebraForests]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
+      - {ref: connes-kreimer-1998, location: "eqs. (52)–(55)", check: "antipode"}
+      - {ref: connes-kreimer-1998, location: "Lemma 1, Section 3", check: "coassociative"}
   review: kernel-checked
-  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes–Kreimer arXiv:hep-th/9808042v1 §2, eqs. (44)–(51), read from the arXiv PDF: (50) is the defining recursion and (51) the cut formula; that source is not yet in the registered source list, so the source field is pending. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
+  note: "FT2 p1. Rooted (non-planar) trees are planar trees up to reordering the children at every vertex (RTree), forests are monomials of MvPolynomial RTree ℚ, B₊ is graftB. The coproduct comul is defined by Connes–Kreimer's recursion Δ(t) = t ⊗ e + (id ⊗ B₊)Δ(B₋ t) and equals the sum over the admissible cuts (comul_X_mk_eq_sum_cuts, Cuts.lean); it is coassociative (comul_coassoc) and with the counit gives Mathlib's Bialgebra (instBialgebraForests, Bialgebra.lean). The antipode is an algebra map defined by a structural recursion; both antipode identities hold and give Mathlib's HopfAlgebra (instHopfAlgebraForests, via HopfAlgebra.ofAntipodeOfAdjoin). Compared with Connes and Kreimer (1998) (read): over Q, the counit vanishes on trees and Δ is defined by (48)–(50), (51) is the cut formula, coassociativity is Lemma 1 of Section 3, and the antipode is (52)–(53), S(t) = −t − Σ_C S[P^C(t)] R^C(t) over the proper admissible cuts, with (54)–(55) one of the antipode identities. Trust control: the recursion without the grafting is not coassociative (wrongComul_not_coassoc, RootedTrees/Tests.lean). No unproved hypothesis."
   since: unreleased
 - id: LL-0715
   title: "The Connes–Kreimer coproduct of rooted forests is coassociative, and with the counit that vanishes on every tree the algebra of rooted forests over ℚ is a bialgebra; the coproduct of a tree is the sum over its admissible cuts"
@@ -9210,9 +9249,12 @@
   decls: [Lightlike.FieldTheory.RootedTrees.comul_coassoc, Lightlike.FieldTheory.RootedTrees.instBialgebraForests]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
+      - {ref: connes-kreimer-1998, location: "Lemma 1, Section 3", check: "coassociative"}
   review: kernel-checked
-  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Source as in the Hopf algebra entry (Connes–Kreimer arXiv:hep-th/9808042 §2, pending registration). No unproved hypothesis."
+  note: "FT2 p1, the bialgebra half. Coassociativity is proved on the trees by induction from the cocycle identity Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ (comul_graftB, Coproduct.lean). The admissible-cut form of the coproduct is comul_X_mk_eq_sum_cuts (Cuts.lean). Compared with Connes and Kreimer (1998) (read): the bialgebra of §2 with the counit vanishing on trees ((48)–(50)), the cut formula (51), and coassociativity, Lemma 1 of Section 3. No unproved hypothesis."
   since: unreleased
 - id: LL-0716
   title: "The coproduct of a rooted tree is the sum over its admissible cuts: Δ(t) = Σ_C P^C(t) ⊗ R^C(t), the empty cut giving 1 ⊗ t and the total cut t ⊗ 1"
@@ -9221,7 +9263,9 @@
   decls: [Lightlike.FieldTheory.RootedTrees.comul_X_mk_eq_sum_cuts]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: connes-kreimer-1998, location: "eqs. (47)–(51)", check: "admissible cut"}
   review: kernel-checked
   note: "FT2 p1. The admissible cuts of node(t₁, …, tₙ) are defined recursively (cutsT, choices): the total cut, or for every child a cut of it, cutting the edge above a child being that child's total cut; this is Connes–Kreimer's 'at most one elementary cut on any path to the root' (arXiv:hep-th/9808042 §2, (47), (51)). empty_mem_cutsT and total_mem_cutsT give the two trivial terms. No unproved hypothesis."
   since: unreleased
@@ -9450,9 +9494,9 @@
   decls: [Lightlike.FieldTheory.GraphAlg.legSourceEquiv, Lightlike.FieldTheory.GraphAlg.attach, Lightlike.FieldTheory.GraphAlg.detach, Lightlike.FieldTheory.GraphAlg.detach_attach, Lightlike.FieldTheory.GraphAlg.attach_detach, Lightlike.FieldTheory.GraphAlg.attach_relabel]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. Comparison with the source at a cited location pending."
+  note: "For all n, k, l: a graph on n half-edges and k vertices with its l legs listed in order, and a graph on n + l half-edges and k + l vertices whose last l vertices are one-valent sources each joined to one of the first n half-edges, with no legs. Attaching commutes with relabelling the first n half-edges and k vertices, the sources fixed. The class-sum identity (factor exactly 1 between the two sums of weight/|Aut|, checked numerically in fifteen exact cases with k ≤ 3, l ≤ 2) is not proved here. The bijection is between two encodings of labelled graphs in this library, so no external source applies; Connes and Kreimer (2000), §2, describe external lines as lines attached to only one vertex, which is the source-vertex encoding."
   since: unreleased
 - id: LL-0734
   title: "The Crane–Yetter invariant of CP² at r = 3 is the closed form of Crane, Kauffman and Yetter: for the 9-vertex triangulation of Kühnel and Banchoff with the orientation of signature +1 the state sum is N^{3/2} κ = 2 − 2i, and 2 + 2i = N^{3/2} κ⁻¹ for the opposite orientation"
