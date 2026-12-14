@@ -17,8 +17,8 @@ its edges are the unordered pairs `{w t, w (t + 1)}`.
 * `CardTreeWords`: there are `Cat(m) · N (N − 1) ⋯ (N − m)` tree words of length `2m` (`m ≥ 1`).
 
 Together they give `WignerMomentsConverge`; the assembly is a later piece. Proven so far: (1),
-`expMomentWordExpansion`, and (2), `wordWeightVanishes` (independence of the single-use entry from the
-others); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
+`expMomentWordExpansion`, (2), `wordWeightVanishes` (independence of the single-use entry from the
+others), and (3), `wordWeightBounded` (largest factor and identical distribution); (1) goes through `matrix_trace_pow_succ` and the integrability of word products
 (`WignerEntries.integrable_word`, Hölder). Numerical check (Python, outside the repository): the
 count of `CardTreeWords` for `m = 1, 2, 3` and `N ≤ 5`, and the bound and equality case of
 `VertexBound` for `k ≤ 7`, by enumeration.
@@ -277,5 +277,85 @@ theorem wordWeightVanishes : WordWeightVanishes := by
   simp_rw [hprod]
   rw [hind.integral_fun_comp_mul_comp hX hY hf.aestronglyMeasurable hg.aestronglyMeasurable]
   simp [f, X, W.integral_entryVar]
+
+/-! ## (3) A uniform bound -/
+
+/-- `|Π_t a_t| ≤ 1 + Σ_t |a_t|^k` for `k` reals: the product is at most the largest factor to the
+power `k`. -/
+lemma abs_prod_le_one_add_sum_pow {k : ℕ} (a : Fin k → ℝ) :
+    |∏ t, a t| ≤ 1 + ∑ t, |a t| ^ k := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp
+  · have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
+    obtain ⟨s, -, hs⟩ := Finset.exists_max_image Finset.univ (fun t => |a t|) Finset.univ_nonempty
+    have h1 : |∏ t, a t| ≤ |a s| ^ k := by
+      rw [Finset.abs_prod]
+      have := Finset.prod_le_prod₀ (s := Finset.univ) (fun t _ => abs_nonneg (a t))
+        (fun t ht => hs t ht)
+      simpa using this
+    have h2 : |a s| ^ k ≤ ∑ t, |a t| ^ k :=
+      Finset.single_le_sum (f := fun t => |a t| ^ k) (fun t _ => pow_nonneg (abs_nonneg _) k)
+        (Finset.mem_univ s)
+    linarith
+
+namespace WignerEntries
+
+variable (W : WignerEntries μ)
+
+lemma identDistrib_entry (a b : ℕ) :
+    ProbabilityTheory.IdentDistrib (W.entry a b) (W.Z 0 1) μ μ ∨
+      ProbabilityTheory.IdentDistrib (W.entry a b) (W.Y 0) μ μ := by
+  rw [entry_eq]
+  split_ifs with h1 h2
+  · exact Or.inl (W.identZ a b h1)
+  · exact Or.inl (W.identZ b a h2)
+  · exact Or.inr (W.identY a)
+
+/-- `|ξ(a, b)|^k` is integrable, with expectation at most `E|Z₀₁|^k + E|Y₀|^k`. -/
+lemma integrable_abs_entry_pow (a b k : ℕ) :
+    MeasureTheory.Integrable (fun ω => |W.entry a b ω| ^ k) μ ∧
+      ∫ ω, |W.entry a b ω| ^ k ∂μ ≤
+        (∫ ω, |W.Z 0 1 ω| ^ k ∂μ) + ∫ ω, |W.Y 0 ω| ^ k ∂μ := by
+  have hm : Measurable fun x : ℝ => |x| ^ k := (continuous_abs.pow k).measurable
+  have hZ0 : 0 ≤ ∫ ω, |W.Z 0 1 ω| ^ k ∂μ :=
+    integral_nonneg fun ω => pow_nonneg (abs_nonneg _) k
+  have hY0 : 0 ≤ ∫ ω, |W.Y 0 ω| ^ k ∂μ :=
+    integral_nonneg fun ω => pow_nonneg (abs_nonneg _) k
+  rcases W.identDistrib_entry a b with h | h
+  · have h' := h.comp hm
+    exact ⟨h'.symm.integrable_snd (W.momZ k), by
+      rw [show (fun ω => |W.entry a b ω| ^ k) = (fun x : ℝ => |x| ^ k) ∘ W.entry a b from rfl,
+        h'.integral_eq]
+      simp only [Function.comp_def]; linarith⟩
+  · have h' := h.comp hm
+    exact ⟨h'.symm.integrable_snd (W.momY k), by
+      rw [show (fun ω => |W.entry a b ω| ^ k) = (fun x : ℝ => |x| ^ k) ∘ W.entry a b from rfl,
+        h'.integral_eq]
+      simp only [Function.comp_def]; linarith⟩
+
+end WignerEntries
+
+/-- **(3) The expectations of the words of length `k` are bounded uniformly in the word**, by
+`1 + k (E|Z₀₁|^k + E|Y₀|^k)`. -/
+theorem wordWeightBounded : WordWeightBounded := by
+  intro Ω _ μ _ W k
+  refine ⟨1 + k * ((∫ ω, |W.Z 0 1 ω| ^ k ∂μ) + ∫ ω, |W.Y 0 ω| ^ k ∂μ), fun w => ?_⟩
+  have hint : ∀ t : Fin k,
+      Integrable (fun ω => |W.entry (w t) (w (finRotate k t)) ω| ^ k) μ :=
+    fun t => (W.integrable_abs_entry_pow _ _ k).1
+  unfold WignerEntries.wordWeight
+  calc |∫ ω, ∏ t, W.entry (w t) (w (finRotate k t)) ω ∂μ|
+      ≤ ∫ ω, |∏ t, W.entry (w t) (w (finRotate k t)) ω| ∂μ := abs_integral_le_integral_abs
+    _ ≤ ∫ ω, (1 + ∑ t, |W.entry (w t) (w (finRotate k t)) ω| ^ k) ∂μ :=
+        integral_mono (W.integrable_word w).abs ((integrable_const 1).add
+          (integrable_finsetSum _ fun t _ => hint t)) fun ω => abs_prod_le_one_add_sum_pow _
+    _ = 1 + ∑ t, ∫ ω, |W.entry (w t) (w (finRotate k t)) ω| ^ k ∂μ := by
+        rw [integral_add (integrable_const 1) (integrable_finsetSum _ fun t _ => hint t),
+          integral_finsetSum _ fun t _ => hint t]
+        simp
+    _ ≤ 1 + ∑ _t : Fin k, ((∫ ω, |W.Z 0 1 ω| ^ k ∂μ) + ∫ ω, |W.Y 0 ω| ^ k ∂μ) := by
+        gcongr with t
+        exact (W.integrable_abs_entry_pow _ _ k).2
+    _ = 1 + k * ((∫ ω, |W.Z 0 1 ω| ^ k ∂μ) + ∫ ω, |W.Y 0 ω| ^ k ∂μ) := by simp; ring
 
 end Lightlike.RandomGeometry.Wigner
