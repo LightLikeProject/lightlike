@@ -3853,15 +3853,16 @@
 - id: LL-0288
   title: "The real line has no square-integrable matrix coefficients: its unitary characters are not in L²(R)"
   area: SU2
-  file: Lightlike/HarmonicAnalysis/PeterWeylReal.lean
-  decls: [Lightlike.HarmonicAnalysis.real_not_forall_memLp_two, Lightlike.HarmonicAnalysis.real_character_not_memLp_two]
-  status: proven
+  file: Lightlike/HarmonicAnalysis/PeterWeylRealCoeff.lean
+  decls: [Lightlike.HarmonicAnalysis.real_matrixCoeff_not_memLp_two, Lightlike.HarmonicAnalysis.real_unitaryChar_not_memLp_two, Lightlike.HarmonicAnalysis.real_not_forall_memLp_two, Lightlike.HarmonicAnalysis.real_character_not_memLp_two]
+  status: partial
+  gap: "source unread: Bröcker and tom Dieck (1985), Chapter III, has no open copy, and the statement was not read there"
   tier: established
   source:
     refs:
       - {ref: brocker-tom-dieck-1985, location: "Chapter: Representative Functions|10.1007/978-3-662-12918-0_3"}
   review: kernel-checked
-  note: "Trust check of the milestone (non-compact R); the general statement for infinite Haar measure is not_forall_memLp_two_of_measure_univ_eq_top in CharacterOrthogonality.lean. The comparison with Bröcker and tom Dieck (1985), Chapter III, is pending: the book was not read at the cited location."
+  note: "Trust check of the milestone (non-compact R). Every nonzero matrix coefficient x ↦ ρ(x)_ij of a finite-dimensional unitary representation of R is not in L²(R) (real_matrixCoeff_not_memLp_two; the zero coefficient is trivially in L²), and no continuous unitary character of R is (real_unitaryChar_not_memLp_two); the general statement for infinite Haar measure is not_forall_memLp_two_of_measure_univ_eq_top in CharacterOrthogonality.lean. The comparison with Bröcker and tom Dieck (1985), Chapter III, is pending: the book was not read at the cited location."
   since: unreleased
 - id: LL-0289
   title: The Turaev–Viro state sum at r = 3 is an invariant of closed combinatorial 3-manifolds up to PL homeomorphism
