@@ -1342,6 +1342,7 @@ import Lightlike.RandomGeometry.GaltonWatson.Lagrange
 import Lightlike.RandomGeometry.GaltonWatson.LocalLimit
 import Lightlike.RandomGeometry.PlanarMaps.Statements
 import Lightlike.RandomGeometry.RandomMatrix.WignerMoments
+import Lightlike.RandomGeometry.RandomMatrix.TreeWords
 import Lightlike.RandomGeometry.RandomMatrix.WignerWords
 import Lightlike.PlanarDynamics.OmegaPeriodic
 import Lightlike.PlanarDynamics.PoincareBendixson
