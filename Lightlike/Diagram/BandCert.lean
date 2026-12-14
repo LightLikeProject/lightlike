@@ -90,7 +90,9 @@ end Slide
 /-- The shared hypothesis of a certificate: the triangle conditions with parity at the triads `T` and the
 projectors defined on the labels `Ls`. -/
 structure CertHyp (a : kˣ) (ν : ℕ → ℕ) (T : List (ℕ × ℕ × ℕ)) (Ls : List ℕ) : Prop where
+  /-- the triangle conditions with parity at every triad of `T` -/
   tri : ∀ t ∈ T, BandTriangle (ν t.1) (ν t.2.1) (ν t.2.2)
+  /-- the projector on every label of `Ls` is defined -/
   jw : ∀ ℓ ∈ Ls, JWOk (a ^ 2) (ν ℓ)
 
 /-- A rewrite of a band word, with its parameters. -/
@@ -101,22 +103,39 @@ inductive CertKind
   | passUp (j : ℕ) (g : BGenB ℕ) (d : Bool) (nIn nOut : ℕ)
   /-- `g` on the `nIn` bands from position `j` passing the band above them crossing downward -/
   | passDown (j : ℕ) (g : BGenB ℕ) (d : Bool) (nIn nOut : ℕ)
+  /-- a projector slid round the cap at `i` (`BWord.eval_jwCapSlide`) -/
   | capSlide (i ℓ : ℕ)
+  /-- a projector slid round the cup at `i` (`BWord.eval_jwCupSlide`) -/
   | cupSlide (i ℓ : ℕ)
+  /-- a projector turned by a zigzag on its right (`BWord.eval_boxJ1`) -/
   | boxJ1 (i ℓ : ℕ)
+  /-- a projector turned by a zigzag on its left (`BWord.eval_boxJ2`) -/
   | boxJ2 (i ℓ : ℕ)
+  /-- a projector on leg `t` of a vertex absorbed (`BWord.eval_jwAbsorbVLeg`) -/
   | absVLeg (i t x y : ℕ)
+  /-- a projector on leg `t` of a dual vertex absorbed (`BWord.eval_jwAbsorbWLeg`) -/
   | absWLeg (i t x y e : ℕ)
+  /-- a vertex with a cap on its first leg is a dual vertex (`BWord.eval_boxV1`) -/
   | boxV1 (i x y e : ℕ)
+  /-- a vertex with a cap on its second leg is a dual vertex (`BWord.eval_boxV2`) -/
   | boxV2 (i x y e : ℕ)
+  /-- a dual vertex on a cup at its first leg is a vertex (`BWord.eval_boxW1`) -/
   | boxW1 (i x y e : ℕ)
+  /-- a dual vertex on a cup at its second leg is a vertex (`BWord.eval_boxW2`) -/
   | boxW2 (i x y e : ℕ)
+  /-- a dual vertex bent by a cap and two cups is a vertex (`BWord.eval_turnVW`) -/
   | turnVW (i x y e : ℕ)
+  /-- a vertex bent by a cup and two caps is a dual vertex (`BWord.eval_turnWV`) -/
   | turnWV (i x y e : ℕ)
+  /-- a crossing turned by a quarter (`BWord.eval_crossQuarter`) -/
   | quarter (i b e : ℕ) (d : Bool)
+  /-- a crossing cancelled against its inverse (`BWord.eval_crossCancel`) -/
   | cancel (i : ℕ) (d : Bool)
+  /-- a crossing rotated round a cap on its right (`BWord.eval_crossCapRot`) -/
   | capRot (i b e : ℕ) (d : Bool)
+  /-- a crossing rotated round a cap on its left (`BWord.eval_crossCapRot'`) -/
   | capRot' (i b e : ℕ) (d : Bool)
+  /-- a crossing rotated round a cup (`BWord.eval_crossCupRot`) -/
   | cupRot (i b ℓ : ℕ) (d : Bool)
 
 /-- The left side of a rewrite (the head acts last). -/
@@ -424,8 +443,11 @@ theorem CertKind.sound (h : CertHyp a ν T Ls) (κ : CertKind) (A : BWord ℕ) {
 /-- One step of a certificate: a rewrite, the number of generators above it, and its direction (`rev`: right side
 to left side). -/
 structure CertStep where
+  /-- the number of generators above the rewrite -/
   pos : ℕ
+  /-- the rewrite -/
   kind : CertKind
+  /-- `true`: the right side is replaced by the left side -/
   rev : Bool
 
 /-- The word after replacing `l` by `r` below the first `pos` generators, when `l` occurs there and the conditions
