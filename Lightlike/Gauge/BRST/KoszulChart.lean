@@ -102,7 +102,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(�
 theorem exists_regular_chart {Φ : M → Fin k → ℝ} (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Fin k → ℝ) ∞ Φ) {x₀ : M}
     (hreg : Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, Fin k → ℝ) Φ x₀)) :
     ∃ (m : ℕ) (κ : M → (Fin k → ℝ) × (Fin m → ℝ)) (lam : (Fin k → ℝ) × (Fin m → ℝ) → M) (W : Set M)
-      (y₀ : (Fin k → ℝ) × (Fin m → ℝ)) (r : ℝ), 0 < r ∧ y₀.1 = Φ x₀ ∧ IsOpen W ∧ x₀ ∈ W ∧
+      (y₀ : (Fin k → ℝ) × (Fin m → ℝ)) (r : ℝ), 0 < r ∧ y₀.1 = Φ x₀ ∧ κ x₀ = y₀ ∧ IsOpen W ∧ x₀ ∈ W ∧
       (∀ x ∈ W, κ x ∈ ball y₀ r ∧ lam (κ x) = x) ∧ (∀ y ∈ ball y₀ r, lam y ∈ W ∧ κ (lam y) = y) ∧
       ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, (Fin k → ℝ) × (Fin m → ℝ)) ∞ κ W ∧
       ContMDiffOn 𝓘(ℝ, (Fin k → ℝ) × (Fin m → ℝ)) 𝓘(ℝ, E) ∞ lam (ball y₀ r) ∧ ∀ x ∈ W, Φ x = (κ x).1 := by
@@ -126,7 +126,7 @@ theorem exists_regular_chart {Φ : M → Fin k → ℝ} (hΦ : ContMDiff 𝓘(�
   have hWo : IsOpen (e.source ∩ e ⁻¹' (N ∩ ψ ⁻¹' ball (ψ (e x₀)) r)) :=
     (continuousOn_extChartAt x₀).isOpen_inter_preimage (isOpen_extChartAt_source x₀)
       (hψc.isOpen_inter_preimage hNo isOpen_ball)
-  refine ⟨m, ψ ∘ e, e.symm ∘ θ, e.source ∩ e ⁻¹' (N ∩ ψ ⁻¹' ball (ψ (e x₀)) r), ψ (e x₀), r, hr, ?_, hWo,
+  refine ⟨m, ψ ∘ e, e.symm ∘ θ, e.source ∩ e ⁻¹' (N ∩ ψ ⁻¹' ball (ψ (e x₀)) r), ψ (e x₀), r, hr, ?_, rfl, hWo,
     ⟨mem_extChartAt_source x₀, hz₀N, mem_ball_self hr⟩, fun x hx => ⟨hx.2.2, ?_⟩, fun y hy => ?_, ?_, ?_,
     fun x hx => ?_⟩
   · rw [hψ1]; simp [he]
