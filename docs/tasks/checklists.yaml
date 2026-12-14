@@ -789,7 +789,7 @@ milestones:
       - id: m2
         kind: main
         text: "The massless one-particle representation of helicity h/2 is constructed by induction from ISO(2), preserves the L2 norm, has P^2 = 0 and W^2 = 0"
-        decls: [Lightlike.Lorentz.Poincare.wigner_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
+        decls: [Lightlike.Lorentz.Poincare.wigner_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless, Lightlike.Poincare.massless_oneParticle_L2, Lightlike.Poincare.ConeTest.pauliLubanski_sq_stone_massless, Lightlike.Poincare.ConeTest.span_toL2_dense]
       - id: m3
         kind: main
         text: "The classification of the positive-energy irreducible representations of the Poincare group is a lockable statement"
@@ -806,7 +806,7 @@ milestones:
       - id: t1
         kind: trust
         text: "Massless finite-helicity states satisfy W = h P"
-        decls: [Lightlike.Lorentz.Poincare.lightPL_eq, Lightlike.Lorentz.Poincare.lightPL_square]
+        decls: [Lightlike.Lorentz.Poincare.lightPL_eq, Lightlike.Lorentz.Poincare.lightPL_square, Lightlike.Poincare.ConeTest.pauliLubanski_stone_massless, Lightlike.Poincare.ConeTest.plStone_eq, Lightlike.Poincare.ConeTest.span_toL2_dense]
         hint: "Helicity convention h/2: W = (h/2) P."
       - id: t2
         kind: trust
