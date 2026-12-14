@@ -3091,7 +3091,7 @@
   "citations_via": "OpenAlex"
  },
  "ginsparg-1988": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Applied Conformal Field Theory",
@@ -3126,14 +3126,14 @@
     "snippet": "(7.34) Fig. 11. First three triagonal, square, and pentagonal numbers. We see that (7.12b) follows from (7.33) and (7.34). For completeness, we tabu- late here as well the transformation properties under τ → τ + 1, (One",
     "why": null
    },
+   "eq. (8.6)": {
+    "verified": true,
+    "snippet": "(8.6) is easily verified to be modular invariant. Under τ → τ +1, We close here by pointing out that the partition function (8.7) can also be each term in (8.6) acquires a phase exp 2πi 21 (p2L − p2R ), which is equal to",
+    "why": null
+   },
    "eq. (8.7)": {
     "verified": true,
     "snippet": "(8.7) Since under the modular transformation τ → −1/τ , we have τ2 → τ2 /|τ |2 , we ηη n,m=−∞ verify modular invariance of (8.5) from the modular transformation property (7.33) of η. Techniques identical to those used to",
-    "why": null
-   },
-   "§4.2": {
-    "verified": true,
-    "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
     "why": null
    },
    "eq. (9.48), p. 157": {
@@ -3144,6 +3144,11 @@
    "eq. (9.50a), p. 158": {
     "verified": true,
     "snippet": "(9.50a) k+2 k+2 It follows from (9.41) and (9.52) that modular invariants for SU (2) at levels with j, j ′ = 0, . . . , k2 (and we use the notation S ≡ M (γ : τ → −1/τ )). In 1, k, and k +1 can be used to construct modul",
+    "why": null
+   },
+   "§4.2": {
+    "verified": true,
+    "snippet": "4.2. Kac determinant . . . . . . . . . . . . . . . . . . . . . 50 4.3. Sketch of non-unitarity proof . . . . . . . . . . . . . . . . 52 string theory. They were given to a mi",
     "why": null
    }
   },
