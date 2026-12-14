@@ -52,7 +52,7 @@ theorem not_isPoissonProcess_binomialMeasure (ν : Measure α) [IsProbabilityMea
     (hA0 : 0 < ν A) (hB0 : 0 < ν B) (lam : Measure α) :
     ¬ IsPoissonProcess (sample ν) (binomialMeasure n) lam := by
   intro h
-  have hind := h.2.2.2 2 ![A, B] (fun i => by fin_cases i <;> assumption) (by
+  have hind := h.2.2.2.1 2 ![A, B] (fun i => by fin_cases i <;> assumption) (by
     intro i j hij
     fin_cases i <;> fin_cases j <;> simp_all [Function.onFun, disjoint_comm])
   exact not_indepFun_binomialMeasure ν hA hB hAB hn hA0 hB0 (hind.indepFun (show (0 : Fin 2) ≠ 1 by decide))

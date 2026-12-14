@@ -9300,7 +9300,7 @@
   title: "Poisson point processes with an arbitrary intensity measure"
   area: Probability
   file: Lightlike/Probability/PoissonProcess/Basic.lean
-  decls: [Lightlike.Probability.IsPoissonProcess]
+  decls: [Lightlike.Probability.IsPoissonProcess, Lightlike.Probability.IsPoissonProcess.eq_top_ae, Lightlike.Probability.IsCountingSum, Lightlike.Probability.IsPoissonProcess.isCountingSum]
   status: proven
   tier: established
   kind: supporting
@@ -9308,7 +9308,7 @@
     refs:
       - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
   review: kernel-checked
-  note: "IsPoissonProcess P N λ: N : Ω → Measure α is measurable, N ω B ∈ ℕ ∪ {∞} for measurable B, N(B) has the law Po(λ(B)) whenever λ(B) < ∞, and for every k and pairwise disjoint measurable B₁, …, B_k the counts N(B₁), …, N(B_k) are independent (Last–Penrose, Definition 3.1). The clause of the source that N(B) = ∞ almost surely when λ(B) = ∞ is not part of the definition. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  note: "IsPoissonProcess P N λ: N : Ω → Measure α is measurable, every N ω is a point configuration (IsCountingSum: a countable sum of finite measures with values in ℕ, the space N of Last–Penrose, Definition 2.1), N ω B ∈ ℕ ∪ {∞} for measurable B, N(B) has the law Po(λ(B)) whenever λ(B) < ∞, and for every k and pairwise disjoint measurable B₁, …, B_k the counts N(B₁), …, N(B_k) are independent (Last–Penrose, Definition 3.1). As in the source, N(B) = ∞ almost surely when λ(B) = ∞ (Definition 3.1 (i) with Po(∞) the point mass at ∞; IsPoissonProcess.eq_top_ae). The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
   since: unreleased
 - id: LL-0724
   title: "The counts of a Poisson number of independent points on finitely many disjoint sets are independent"
@@ -9328,14 +9328,14 @@
   title: "Poisson processes exist for every σ-finite intensity, and more generally for every s-finite intensity"
   area: Probability
   file: Lightlike/Probability/PoissonProcess/Existence.lean
-  decls: [Lightlike.Probability.exists_isPoissonProcess, Lightlike.Probability.exists_isPoissonProcess_of_sFinite, Lightlike.Probability.map_superN_apply, Lightlike.Probability.iIndepFun_superN]
+  decls: [Lightlike.Probability.exists_isPoissonProcess, Lightlike.Probability.exists_isPoissonProcess_of_sFinite, Lightlike.Probability.map_superN_apply, Lightlike.Probability.iIndepFun_superN, Lightlike.Probability.superN_eq_top_ae]
   status: proven
   tier: established
   source:
     refs:
       - {ref: last-penrose-2017, location: "Chapter: Poisson Processes|10.1017/9781316104477.004"}
   review: kernel-checked
-  note: "For every s-finite measure λ on a measurable space α there are a probability space and a Poisson process with intensity λ on it (exists_isPoissonProcess_of_sFinite, Last–Penrose, Theorem 3.6), hence for every σ-finite λ (exists_isPoissonProcess, the RN1 main statement). The process is the superposition of independent finite-intensity processes of the pieces λⱼ of λ = ∑ⱼ λⱼ (Mathlib sfiniteSeq): N(B) is the sum of independent Po(λⱼ(B)) counts, with law Po(λ(B)) when λ(B) < ∞ (map_superN_apply), and the counts on disjoint sets are independent (iIndepFun_superN). The empty space is included. As in IsPoissonProcess, N(B) = ∞ a.s. for λ(B) = ∞ is not shown. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
+  note: "For every s-finite measure λ on a measurable space α there are a probability space and a Poisson process with intensity λ on it (exists_isPoissonProcess_of_sFinite, Last–Penrose, Theorem 3.6), hence for every σ-finite λ (exists_isPoissonProcess, the RN1 main statement). The process is the superposition of independent finite-intensity processes of the pieces λⱼ of λ = ∑ⱼ λⱼ (Mathlib sfiniteSeq): N(B) is the sum of independent Po(λⱼ(B)) counts, with law Po(λ(B)) when λ(B) < ∞ (map_superN_apply), and the counts on disjoint sets are independent (iIndepFun_superN). The empty space is included. Each realisation is a countable sum of finite counting measures (isCountingSum_superN), so the process is a point process in the sense of Last–Penrose, Definition 2.1. If λ(B) = ∞ then N(B) = ∞ almost surely (superN_eq_top_ae): the partial counts are Poisson with means tending to infinity, so N(B) ≤ n has probability 0 for every n. The comparison with Last–Penrose is pending: the author of this entry has not read the source at the cited location."
   since: unreleased
 - id: LL-0726
   title: "The law of a random measure is determined by its disjoint counts, so a Poisson process of finite intensity has a unique law"
