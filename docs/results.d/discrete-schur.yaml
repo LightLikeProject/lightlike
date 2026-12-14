@@ -1,0 +1,39 @@
+- id: LL-XXXX-a
+  title: "Schur orthogonality of the holomorphic discrete series of SL(2,R) for all K-weight vectors: for n >= 2 and all j, l >= 0, the integral over SL(2,R) of |<e_j, D_n(g) e_l>|^2 equals (2 pi |c_0|^2/||e_0||^2) ||e_j||^2 ||e_l||^2, and 2 pi |c_0|^2/||e_0||^2 = 8 pi^2/(n-1)"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurKfinal.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_kvec, Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_coh_eq]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "Kitaev (76), the diagonal case j = j', k = k' at one λ = n/2: with the orthonormal K-weight vectors ê_j = e_j/||e_j||, the integral of |<ê_j, D_n(g) ê_l>|^2 is schurRatio = 8 π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean), Kitaev's 8π²/(2λ-1). Differences: integer n on SL(2,R) (Kitaev: real λ > 1/2 on the universal cover); the Haar measure is haarR with the radial formula ∫ Φ(cosh d(g)) dg = 4π² ∫_{t>1} Φ(t) dt (RadialHaar.lean), not compared with Kitaev's; the δ(λ - λ') across representations is not stated. The off-diagonal orthogonality is DiscreteSchurOrth.lean (integral_mcoef_orth), all vectors DiscreteSchurAll.lean (lintegral_norm_sq_mcoef_eq). Proof: the K×K-Plancherel identity of the coherent coefficient of D_n(diag(A, 1/A)) e_0 and a comparison of power-series coefficients with (1 - x)^(-n)."
+  since: unreleased
+- id: LL-XXXX-b
+  title: "Orthogonality of distinct matrix coefficients of the holomorphic discrete series of SL(2,R): for n >= 2 and (j, l) != (j', l'), the matrix coefficients <e_j, D_n(g) e_l> and <e_j', D_n(g) e_l'> are orthogonal in L^2(SL(2,R))"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurOrth.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.integral_mcoef_orth]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "Kitaev (76), the factor δ_jj' δ_kk' at one λ = n/2 (integer n on SL(2,R); the δ(λ - λ') across representations is not stated). Proof: the left and right rotation invariance of haarR multiplies the integral of the product by the phase e^{-2i(j-j')α} e^{-2i(l-l')θ}. The diagonal values are DiscreteSchurKfinal.lean (lintegral_norm_sq_mcoef_kvec)."
+  since: unreleased
+- id: LL-XXXX-c
+  title: "Schur orthogonality of the holomorphic discrete series of SL(2,R) for all vectors: for n >= 2 and v, w in the weighted Bergman space A^2_n, the integral over SL(2,R) of |<v, D_n(g) w>|^2 equals (2 pi |c_0|^2/||e_0||^2) ||v||^2 ||w||^2"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurAll.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_eq, Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_finite]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "The extension of Kitaev (76) from the basis to all vectors of one representation (λ = n/2, integer n on SL(2,R)), with the constant schurRatio = 8π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean); the Haar measure is haarR (RadialHaar.lean), not compared with Kitaev's. Proof: finite combinations of K-weight vectors from the diagonal values (DiscreteSchurKfinal.lean) and the orthogonality of distinct pairs (DiscreteSchurOrth.lean), then the K-weight truncations, which converge in A^2_n, with an ε-argument for the limit."
+  since: unreleased
