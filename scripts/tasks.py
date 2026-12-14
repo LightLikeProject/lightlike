@@ -452,20 +452,33 @@ def library_duplicates(tasks, root=ROOT):
 #              that theorem is catalogued in docs/results.yaml. Computed, nothing to record.
 #   duplicate  the library already had the result: the task's entry in decomposition.yaml carries
 #              `duplicate_of: <LL id, or a catalogued Lightlike declaration>`; tasks.yaml shows the LL id.
+# A mark or a promotion may rest on a `partial` entry (its result proven, narrower than its source): the
+# task counts as a duplicate (or promoted), and its status is `partial`, never done: a partial entry
+# closes no task and ticks no milestone item (tasks.yaml shows `partial: <LL id>`).
 LL_ID = re.compile(r"LL-(?:\d{4}|XXXX(?:-[a-z]+)?)")  # a number, or a draft ID before the batch numbers it
 
 
-def registry_index(root=ROOT):
-    """(the IDs of docs/results.yaml with its pending entries, {declaration: ID} of the proven ones)."""
+def registry_index(root=ROOT, partial=False):
+    """(the IDs of docs/results.yaml with its pending entries, {declaration: ID} of the proven ones).
+    With `partial`, also the declarations of the partial entries (a proven entry wins), and a third
+    element: the IDs of the partial entries."""
     import api_map
     reg = api_map.load(pathlib.Path(root))
-    ids, decls = set(), {}
+    ids, decls, part = set(), {}, set()
     for e in reg:
         ids.add(str(e.get("id")))
         if e.get("status") == "proven":
             for d in e.get("decls") or []:
                 decls.setdefault(d, str(e.get("id")))
-    return ids, decls
+        elif e.get("status") == "partial":
+            part.add(str(e.get("id")))
+    if not partial:
+        return ids, decls
+    for e in reg:
+        if e.get("status") == "partial":
+            for d in e.get("decls") or []:
+                decls.setdefault(d, str(e.get("id")))
+    return ids, decls, part
 
 
 def resolve_duplicate(mark, ids, decls):
@@ -480,8 +493,9 @@ def resolve_duplicate(mark, ids, decls):
 def add_promotion(tasks, root=ROOT):
     """On each proof task: `duplicate_of` resolved to its LL ID, and `promoted_to` (the library theorem
     with the task's statement, catalogued as proven) for a proven task. Returns the problems: a mark
-    that names nothing in the registry, or a mark on a task that is not a proof task."""
-    ids, decls = registry_index(root)
+    that names nothing in the registry, or a mark on a task that is not a proof task. A mark or a
+    promotion that rests on a partial entry sets `partial` (its LL ID) on the task."""
+    ids, decls, part = registry_index(root, partial=True)
     lib = {}
     for th in library_theorems(root):
         if th["proven"] and th["name"] in decls:
@@ -495,14 +509,19 @@ def add_promotion(tasks, root=ROOT):
             r = resolve_duplicate(mark, ids, decls)
             if r is None:
                 problems.append(f"{t['id']}: duplicate_of {mark}: neither an LL ID of docs/results.yaml "
-                                f"nor a declaration of a proven entry there (catalogue the library result first)")
+                                f"nor a declaration of a proven or partial entry there (catalogue the library "
+                                f"result first)")
             else:
                 t["duplicate_of"] = r
+                if r in part:
+                    t["partial"] = r
         if t["kind"] == "proof" and t.get("proven") and t.get("file") and (root / t["file"]).exists():
             parts = ptc.split_block((root / t["file"]).read_text(), t["decl"].split(".")[-1])
             hits = lib.get(block_key(parts[1] + parts[2])[0]) if parts else None
             if hits:
                 t["promoted_to"] = hits[0]
+                if decls[hits[0]] in part and not t.get("duplicate_of"):
+                    t["partial"] = decls[hits[0]]
     return problems
 
 
@@ -553,9 +572,12 @@ def progress(tasks, cfg, closed=()):
     stated = set(cfg.get("stated") or [])
 
     def done(t):
+        if t.get("partial"):
+            return False  # rests on a partial entry: never done
         if t["id"] in closed or t["proven"]:
             return True
-        return t["kind"] == "milestone" and t["milestone"] in stated and all(p["proven"] for p in proofs[t["milestone"]])
+        return (t["kind"] == "milestone" and t["milestone"] in stated
+                and all(p["proven"] and not p.get("partial") for p in proofs[t["milestone"]]))
 
     by = {t["id"]: t for t in tasks}
 
@@ -570,6 +592,9 @@ def progress(tasks, cfg, closed=()):
     for t in tasks:
         if done(t):
             out[t["id"]] = ("done", [])
+            continue
+        if t.get("partial"):
+            out[t["id"]] = ("partial", [f"rests on {t['partial']}, a partial entry"])
             continue
         b = [UNLOCKED] if t["kind"] == "proof" and t.get("file") and not t.get("lock") else []
         b += [f"needs {d}" for d in t["deps"] if not met(d)]
@@ -733,7 +758,7 @@ def add_checklists(tasks, ms, root=ROOT):
 
 FIELDS = ["id", "kind", "role", "target", "results", "rework", "title", "milestone", "area", "tier", "source_class", "source",
           "priority", "priority_basis", "size", "difficulty",
-          "mode", "deps", "checks", "file", "decl", "duplicate_of", "promoted_to", "routes", "lock", "release", "issue", "ranking", "labels",
+          "mode", "deps", "checks", "file", "decl", "duplicate_of", "promoted_to", "partial", "routes", "lock", "release", "issue", "ranking", "labels",
           "checklist"]
 
 
@@ -1558,7 +1583,7 @@ def claim_log(iss):
 
 def live_labels(t, state, live, open_prs):
     """The labels of LIVE that the issue of task `t` carries in state `state`."""
-    if state == "done":
+    if state in ("done", "partial"):
         return []
     out = []  # every task is exclusive: a claim blocks the others
     if state == "blocked":
@@ -1764,7 +1789,8 @@ def cmd_sync(fixture, apply, seed_file=None, with_packs=False, root=ROOT):
     for a in acts:
         print(describe(a))
     n = Counter(s for s, _ in states.values())
-    print(f"tasks sync: {len(acts)} changes; {n['done']} tasks done, {n['ready']} ready, {n['blocked']} blocked"
+    print(f"tasks sync: {len(acts)} changes; {n['done']} tasks done, {n['partial']} partial, {n['ready']} ready, "
+          f"{n['blocked']} blocked"
           + ("" if apply else " (dry run; --apply makes them)"))
     if not apply or not acts:
         return 0
