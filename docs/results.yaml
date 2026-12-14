@@ -6473,12 +6473,12 @@
   title: "The two-sided ideal estimate for the trace norm - the trace norm of A T B is at most the norm of A times the trace norm of T times the norm of B"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean
-  decls: [Lightlike.OperatorAlgebras.TraceClass.traceNorm_mul_mul_le]
+  decls: [Lightlike.OperatorAlgebras.TraceClass.isTraceClass_mul_mul_and_traceNorm_le, Lightlike.OperatorAlgebras.TraceClass.traceNorm_mul_mul_le]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "For trace-class T and bounded A, B with A T B trace class (the hypothesis hABT is the ideal property of the first entry), traceNorm (A T B) <= ||A|| traceNorm T ||B||. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
+  note: "For trace-class T and bounded A, B, the product A T B is trace class and traceNorm (A T B) <= ||A|| traceNorm T ||B|| (isTraceClass_mul_mul_and_traceNorm_le, no hypothesis on A T B); traceNorm_mul_mul_le is the same bound with the trace-class proof of A T B as an argument. The textbook statements are in Reed-Simon, Methods of Modern Mathematical Physics I, Section VI.6, and Teschl, Mathematical Methods in Quantum Mechanics, Section 6.3; they were not read at a theorem for this entry, and the source registry verifies no location in them for these statements, so the entry has no registered source and the comparison is pending. Every theorem holds on an arbitrary complex Hilbert space (no separability). IsTraceClass T: the diagonal sum of the positive part |T| converges in a Hilbert basis; IsHilbertSchmidt: the square sum of the norms of T on a Hilbert basis converges."
   since: unreleased
 - id: LL-0489
   title: "The trace of a trace-class operator is the diagonal sum in every Hilbert basis"

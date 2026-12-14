@@ -544,7 +544,8 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
      `OperatorAlgebras.bell_entropies`, `OperatorAlgebras.bell_conditional_entropy_neg`, `OperatorAlgebras.bell_conditional_entropy`
 133. Lightlike/OperatorAlgebras/CompactDualIso.lean - `OperatorAlgebras.compact_dual_eq_traceClass_proof`
 134. Lightlike/OperatorAlgebras/TraceClass/Banach.lean - `OperatorAlgebras.TraceClass.isTraceClass_smul`
-135. Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean - `OperatorAlgebras.TraceClass.traceNorm_mul_mul_le`
+135. Lightlike/OperatorAlgebras/TraceClass/IdealNorm.lean - `OperatorAlgebras.TraceClass.traceNorm_mul_mul_le`,
+     `OperatorAlgebras.TraceClass.isTraceClass_mul_mul_and_traceNorm_le`
 136. Lightlike/OperatorAlgebras/TraceClass/GeneralIdeal.lean -
      `OperatorAlgebras.TraceClass.trace_eq_of_hilbertBasis`
 137. Lightlike/OperatorAlgebras/TraceClass/TraceAlgebra.lean - `OperatorAlgebras.TraceClass.trace_add`,
