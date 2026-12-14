@@ -24,3 +24,16 @@
   review: kernel-checked
   note: "Multiplying a permutation by a transposition (a b) merges the cycles of a and b when they differ (one cycle fewer) and splits their common cycle otherwise (one cycle more). Splitting off one transposition (a τa) of the involution at a time, the components drop by one exactly when a and τa were in different components, and then the cycles of στ also drop by one; otherwise c(στ) grows by at most one. The bound is the step towards the bipartiteness of planar quadrangulations used by Tutte's map–quadrangulation bijection. The same route is taken in Tau Ceti (Equiv.Perm.orbitCount_add_orbitCount_add_orbitCount_mul_le); the proof here is independent and written for this permutation model."
   since: unreleased
+- id: LL-XXXX-c
+  title: "A planar quadrangulation is bipartite: its darts can be coloured, with any given dart coloured false, so that the colour is constant on each vertex (cycle of σ) and changes along each edge (α)"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/Bipartite.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.PreMap.exists_bipartition, Lightlike.RandomGeometry.PlanarMap.numCycles_liftσ, Lightlike.RandomGeometry.PlanarMap.not_conn_sheets]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "The double cover has darts D × Bool, vertex permutation (x, s) ↦ (σx, s) and edge involution (x, s) ↦ (αx, ¬s). For a planar quadrangulation with n faces it has 2(n + 2) vertices (numCycles_liftσ), 4n edges and, the faces having even degree, 2n faces of degree 4, so by the Euler bound c(σ) + c(α) + c(σα) ≤ #darts + 2K it has K ≥ 2 components. A path in the base lifts from either sheet, so the two sheets over a dart are not connected (not_conn_sheets), and the component of the false sheet over a dart is its colour. This is the step of Tutte's map–quadrangulation bijection that recovers the vertices of the map."
+  since: unreleased

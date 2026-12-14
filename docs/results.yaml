@@ -9895,7 +9895,7 @@
   file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
   decls: [Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two, Lightlike.RandomGeometry.PlanarMap.card_rootedEulerTwo_gt, Lightlike.RandomGeometry.PlanarMap.card_labelledTree, Lightlike.RandomGeometry.PlanarMap.tutteCount_of, Lightlike.RandomGeometry.PlanarMap.TutteCount, Lightlike.RandomGeometry.PlanarMap.CvsBijection, Lightlike.RandomGeometry.PlanarMap.CardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.MapsEquivQuadrangulations]
   status: partial
-  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) and Tutte's map–quadrangulation bijection are not proven: they and the pointing count are the hypotheses CvsBijection, CardPointedQuadrangulation and MapsEquivQuadrangulations of tutteCount_of, so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from them. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
+  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) and Tutte's map–quadrangulation bijection are not proven: they are the hypotheses CvsBijection and MapsEquivQuadrangulations of tutteCount_of (its third hypothesis, CardPointedQuadrangulation, is proven as cardPointedQuadrangulation), so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from them. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
   tier: established
   source:
     refs:
