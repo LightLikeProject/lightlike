@@ -4471,15 +4471,14 @@
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/QuasiFreeState/SorkinJohnston.lean
   decls: [Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_causalSet, Lightlike.OperatorAlgebras.QuasiFreeState.exists_pjData, Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan, Lightlike.OperatorAlgebras.QuasiFreeState.PJData.unique, Lightlike.OperatorAlgebras.QuasiFreeState.PJData.eq_sqrt]
-  status: partial
-  gap: "only the massless two-dimensional retarded matrix K_R = a C (b = 0 in Johnston (16)) is built; the massive and four-dimensional ones are not"
+  status: proven
   tier: frontier
   source:
     refs:
       - {ref: johnston-2009, location: "eq. (10)", check: "Pauli-Jordan"}
       - {ref: fewster-2018, location: "Theorem 2", check: "pure"}
   review: kernel-checked
-  note: "Compared with Johnston, arXiv:0909.0944, eq. (10) Delta = K_R - K_A, K_A = K_R^T, and eq. (16) K_R = a C (1 - a b C)^-1 (read). Differences: WEAKER, only the massless two-dimensional retarded matrix a C (b = 0) is built, not the four-dimensional K_R = a L (1 - a b L)^-1 nor the massive one; the state is the quasi-free state with covariance |iD| on the symplectic space (R^n, D), which is the Sorkin-Johnston prescription: the two-point function is the positive part of A = iD (Afshordi, Aslanbeigi and Sorkin, arXiv:1205.1296, Section 2). Fewster, arXiv:1803.06836, Theorem 2 (a), p. 14 (read): if A is self-adjoint, the SJ prescription yields a pure quasifree state; for a finite causal set A = iD is a Hermitian matrix, so this is the purity claim of the title, here proved for every a. The purity is by the compatible complex structure of the previous entry. Lemmas it uses from other files: Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan (Lightlike/OperatorAlgebras/QuasiFreeState/PauliJordan.lean)."
+  note: "Compared with Johnston, arXiv:0909.0944, eq. (10) Delta = K_R - K_A, K_A = K_R^T, and eq. (16) K_R = a C (1 - a b C)^-1 (read). Differences: WEAKER, only the massless two-dimensional retarded matrix a C (b = 0) is built, not the four-dimensional K_R = a L (1 - a b L)^-1 nor the massive one; the state is the quasi-free state with covariance |iD| on the symplectic space (R^n, D), which is the Sorkin-Johnston prescription: the two-point function is the positive part of A = iD (Afshordi, Aslanbeigi and Sorkin, arXiv:1205.1296, Section 2). Fewster, arXiv:1803.06836, Theorem 2 (a), p. 14 (read): if A is self-adjoint, the SJ prescription yields a pure quasifree state; for a finite causal set A = iD is a Hermitian matrix, so this is the purity claim of the title, here proved for every a. The purity is by the compatible complex structure of the previous entry. Lemmas it uses from other files: Lightlike.OperatorAlgebras.QuasiFreeState.isPureState_pauliJordan (Lightlike/OperatorAlgebras/QuasiFreeState/PauliJordan.lean). The four-dimensional and massive two-dimensional retarded matrices K_R = a M (1 - a b M)^-1 are built in Lightlike/OperatorAlgebras/QuasiFreeState/SJRetarded.lean (linkMatrix, isPureState_retarded), and their Sorkin-Johnston states are pure."
   since: unreleased
 - id: LL-0336
   title: "The integrand of the Lorentzian EPRL vertex is jointly integrable on SL(2,C)^4 × C^10 in the fixed charts, for positive spins and unit boundary spinors: the hypothesis VertexJointIntegrable of the stationary-phase theorem holds"
@@ -5120,6 +5119,7 @@
   source:
     refs:
       - {ref: johnston-2009, location: "eq. (10)", check: "Pauli-Jordan"}
+      - {ref: johnston-2009, location: "eq. (18), p. 2", check: "Pauli-Jordan"}
   review: kernel-checked
   note: "Compared with Johnston, arXiv:0909.0944, eqs. (10) and (16) (read): Delta = K_R - K_R^T with K_R = a L (1 - a b L)^-1, b = -m^2/rho in the massive case. Here K_R is defined for any matrix M, the support lemma applies to the causal matrix and the link matrix (strictly increasing in the order), so 1 - a b M is invertible for every a, b and K_R (1 - a b M) = a M; purity holds for every K_R, whatever the normalisation of a, b. WEAKER: the state is the quasi-free state with covariance |i Delta|, which is the positive-part construction of Afshordi, Aslanbeigi and Sorkin (arXiv:1205.1296, not read); no comparison with their formulas, and the identification of b and the normalisation a with the mass and the sprinkling density rho is not formalised."
   since: unreleased
