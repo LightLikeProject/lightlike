@@ -482,6 +482,28 @@ theorem Rule.sound_loop (D : S.C → Module.End k (ModelSpace k)) (ℓ : L) (hc 
     colSum, List.map_nil, List.sum_nil, sh_zero_left', Gen.op, List.map_cons, List.sum_cons, add_zero, one_mul]
   rw [← mul_assoc, closed_loop (a ^ 2) (ν ℓ) hc, smul_mul_assoc, one_mul]
 
+/-- Soundness of `swap`: generators on disjoint strands commute, by locality. -/
+theorem Rule.sound_swap (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (g₁ g₂ : Gen L S) (d : ℕ)
+    (X Y : List L) (h : Word.Typed (Rule.lhs (.swap g₁ g₂ d : Rule L S)) X Y) :
+    Word.eval a ν D X (Rule.lhs (.swap g₁ g₂ d : Rule L S)) =
+      (((Rule.swap g₁ g₂ d : Rule L S).rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
+  unfold Word.Typed Rule.lhs sl at h
+  simp only [List.cons_append, List.nil_append, Word.cod] at h
+  split_ifs at h with h1
+  have hX : X.take g₁.src.length = g₁.src := by simpa using h1.2
+  set M := (X.drop g₁.src.length).take d with hM
+  have c1 : colSum ν ((Slice.apply ⟨0, g₁⟩ X).take (g₁.tgt.length + d)) = colSum ν g₁.tgt + colSum ν M := by
+    simp only [Slice.apply, List.take_zero, List.nil_append, zero_add, List.take_length_add_append, colSum_append]
+    rfl
+  have c2 : colSum ν (X.take (g₁.src.length + d)) = colSum ν g₁.src + colSum ν M := by
+    rw [List.take_add, hX, colSum_append]
+  simp only [Rule.lhs, Rule.rhs, Word.eval, Word.evalFrom, sl, List.cons_append, List.nil_append, List.take_zero,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_smul]
+  rw [c1, c2, show colSum ν ([] : List L) = 0 from rfl, sh_zero_left', one_mul, one_mul]
+  have hl := Gen.op_local a ν D hD g₁ (sh (colSum ν M) (g₂.op a ν D))
+  rw [sh_sh, sh_sh] at hl
+  rw [hl]
+
 /-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
 `X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
 theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
@@ -494,6 +516,7 @@ theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal �
   | zig ℓ => exact Rule.sound_zig D hD ℓ hc X Y h
   | zag ℓ => exact Rule.sound_zag D hD ℓ hc X Y h
   | loop ℓ => exact Rule.sound_loop D ℓ hc X
+  | swap g₁ g₂ d => exact Rule.sound_swap D hD g₁ g₂ d X Y h
   | _ => sorry
 
 /-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
