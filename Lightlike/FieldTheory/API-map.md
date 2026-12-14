@@ -38,7 +38,7 @@ For complex coupling, the quartic partition function `Z(λ) = ∫ e^{-λφ⁴ - 
 
 Fenchel–Moreau: the Legendre–Fenchel transform of a function on ℝⁿ is convex and lower semicontinuous, and a proper convex lower-semicontinuous function equals its biconjugate [33]. The Connes–Kreimer Hopf algebra of rooted forests over `ℚ`: rooted trees are planar trees up to reordering the children, forests are the monomials of the polynomial algebra on them, and grafting onto a new root is `B₊` [36] {8}. The coproduct is the algebra map with `Δ(t) = t ⊗ 1 + (id ⊗ B₊)Δ(B₋ t)` and satisfies the cocycle identity `Δ ∘ B₊ = B₊ ⊗ 1 + (id ⊗ B₊) ∘ Δ` [37] {8}; on a tree it is the sum over the admissible cuts of `P^C(t) ⊗ R^C(t)`, the empty and the total cut included [38] {8}. It is coassociative, and with the counit that vanishes on every tree the forests form a bialgebra [39] {8}; the antipode, `S(t) = −t − Σ_C S(P^C(t)) R^C(t)` over the proper admissible cuts, makes them a Hopf algebra [40] {8}. The recursion without the grafting is not coassociative [41]. For a Rota–Baxter projection `T` (`T ∘ T = T`, `T(xy) + T(x)T(y) = T(T(x)y + xT(y))`) every character `φ` with values in a commutative `ℚ`-algebra has the algebraic Birkhoff decomposition `φ = φ₋^{*−1} ⋆ φ₊`, with the counterterm character `φ₋ = −T(φ̄)` on the augmentation ideal, `φ₋` in the image of `T` and `φ₊` in the image of `1 − T` [42] {9}. Minimal subtraction, the pole part of a formal Laurent series, is such a projection, neither zero nor the identity [43] {9}; a projection that is idempotent but not Rota–Baxter breaks the decomposition [44].
 
-The formal Legendre transform of a generating function W(J) with no one-point function and an invertible propagator: Γ(φ) = J(φ)φ − W(J(φ)) with Γ′ = J and Γ″(0) W″(0) = 1 [34].
+The formal Legendre transform of a generating function W(J) with no one-point function and an invertible propagator: Γ(φ) = J(φ)φ − W(J(φ)) with Γ′ = J and Γ″(0) W″(0) = 1 [34]. For the quartic model to first order in the coupling, the two parts of W = J²/2 − ε(J⁴ + 6J² + 3)/24 are Gaussian moments: its real part is log ∫ e^{Jx} dN(0, 1) = J²/2, and its ε-part is −∫ x⁴/4! e^{Jx} dN(0, 1) / ∫ e^{Jx} dN(0, 1), from the fourth derivative of the moment generating function e^{J²/2}; and for g ≥ 0 the quartic integral ∫ e^{Jx − g x⁴/4!} dN(0, 1) is e^{J²/2}(1 − g(J⁴ + 6J² + 3)/24) up to g² ∫ (x⁴/4!)² e^{Jx} dN(0, 1) [53].
 
 One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and stays connected after any one edge is cut, an invariant of the isomorphism class [35].
 
@@ -50,6 +50,10 @@ poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of
 `π² m² (γ - 1 + log π)` [47]. The Feynman parametrisation is not covered yet. [TODO]
 
 Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling [48].
+
+The BPHZ counterterm of a character `φ` for a Rota–Baxter projection `T` is the antipode twisted by `T`: the character with `S_R^φ(t) = −T(φ(t) + Σ' S_R^φ(t') φ(t''))` on trees, equal to `−T(R̄)` on the whole augmentation ideal for the Bogoliubov preparation `R̄`, and the renormalized character is the convolution `S_R^φ ⋆ φ`, with `R = R̄ − T(R̄)` on trees [49] {9}.
+
+The renormalization-group flow of finitely many couplings is the autonomous ODE `dg/dl = β(g)`; its fixed points are the constant trajectories, the linearization at a fixed point is the derivative of `β`, the critical exponents are the complex eigenvalues of the linearization, and `ν` is the inverse of the largest positive real one [50]. The one-loop φ⁴ flow of the `O(N)` model in `4 − ε` dimensions has exactly the Gaussian and the Wilson–Fisher zeros, and the Wilson–Fisher point is hyperbolic for `0 < ε < 2(N+8)/(N+2)`, with eigenvalues `λ₊ > 0` and `−ε` [51]; `ν` is `1/λ₊` there and `1/2` at the Gaussian point [50]. Near a hyperbolic fixed point of a `C¹` flow the real eigenvectors with positive eigenvalues span the unstable directions, the trajectories that stay near the fixed point in the past (future) start on a Lipschitz graph over the unstable (stable) subspace tangent to it, and `ν` is the inverse of the largest unstable eigenvalue [52]. A conjugacy of the flow to its linearization is not covered. [TODO]
 
 ## Lean References
 
@@ -111,7 +115,8 @@ Legs and source vertices: graphs with l listed legs correspond bijectively to gr
 28. Lightlike/FieldTheory/ZeroDim/QuarticComplex.lean - `FieldTheory.cexpNegRem`, `FieldTheory.norm_cexpNegRem_le`,
    `FieldTheory.quarticZ`, `FieldTheory.quarticCoeff`, `FieldTheory.differentiableOn_quarticZ`,
    `FieldTheory.norm_quarticZ_sub_le`, `FieldTheory.diskC`, `FieldTheory.quarticZ_nevanlinna`
-29. Lightlike/GFT/Borel/Nevanlinna.lean - `FieldTheory.Borel.SokalHyp.nevanlinna_sokal`
+29. Lightlike/GFT/Borel/Nevanlinna.lean - `FieldTheory.Borel.SokalHypβ.nevanlinna_sokal`, `FieldTheory.Borel.SokalHypβ.sokalHyp`,
+    `FieldTheory.Borel.SokalHyp.nevanlinna_sokal`
 30. Lightlike/GFT/Borel/Quartic.lean - `FieldTheory.quarticZ_sokalHyp`, `FieldTheory.quarticZ_borel_summable`
 31. Lightlike/GFT/Borel/Tests.lean - `FieldTheory.quartic_coeff_factorial_bound`,
     `FieldTheory.not_sokalHyp_of_superfactorial`, `FieldTheory.quartic_borelSum_vs_series`
@@ -146,6 +151,11 @@ Legs and source vertices: graphs with l listed legs correspond bijectively to gr
     `Lightlike.FieldTheory.DimReg.analyticAt_tadpole`, `Lightlike.FieldTheory.DimReg.cutoffTadpole_eq`,
     `Lightlike.FieldTheory.DimReg.tadpole_cutoff_finitePart_ne`
 48. Lightlike/FieldTheory/ZeroDim/LegSource.lean - `FieldTheory.GraphAlg.legSourceEquiv`, `FieldTheory.GraphAlg.attach`, `FieldTheory.GraphAlg.detach`, `FieldTheory.GraphAlg.detach_attach`, `FieldTheory.GraphAlg.attach_detach`, `FieldTheory.GraphAlg.attach_relabel`
+49. Lightlike/FieldTheory/RootedTrees/BPHZ.lean - `FieldTheory.RootedTrees.counterterm`, `FieldTheory.RootedTrees.counterterm_X_mk`, `FieldTheory.RootedTrees.counterterm_eq_neg_T`, `FieldTheory.RootedTrees.renormalized`, `FieldTheory.RootedTrees.renormalized_eq_convMul`, `FieldTheory.RootedTrees.renormalized_X_mk`
+50. Lightlike/FieldTheory/RG/Flow.lean - `FieldTheory.RG.IsRGTrajectory`, `FieldTheory.RG.IsFixedPoint`, `FieldTheory.RG.isFixedPoint_iff_const`, `FieldTheory.RG.linearization`, `FieldTheory.RG.hasFDerivAt_linearization`, `FieldTheory.RG.criticalExponents`, `FieldTheory.RG.mem_criticalExponents_iff`, `FieldTheory.RG.nuExponent`, `FieldTheory.RG.nuExponent_wilsonFisher`, `FieldTheory.RG.nuExponent_gaussian`
+51. Lightlike/FieldTheory/RG/OneLoop.lean - `FieldTheory.RG.oneLoopFlow`, `FieldTheory.RG.wilsonFisher`, `FieldTheory.RG.oneLoopFlow_eq_zero_iff`, `FieldTheory.RG.hasFDerivAt_oneLoopFlow`, `FieldTheory.RG.wilsonFisher_hyperbolic`
+52. Lightlike/FieldTheory/RG/Manifolds.lean - `FieldTheory.RG.flow_near_hyperbolic_fixedPoint`, `FieldTheory.RG.nuExponent_eq_inv_sSup_unstable`, `ODE.hyperbolic_local_manifolds`
+53. Lightlike/FieldTheory/Legendre/QuarticGaussian.lean - `FieldTheory.integral_exp_mul_gaussian`, `FieldTheory.integral_pow_four_mul_exp_gaussian`, `FieldTheory.quarticW_fst_eval`, `FieldTheory.quarticW_snd_eval`, `FieldTheory.coeff_quarticW_eq_zero`, `FieldTheory.quarticZ_first_order`
 
 ## References
 

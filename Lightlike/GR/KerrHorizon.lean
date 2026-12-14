@@ -92,6 +92,45 @@ theorem kerr_chi_null (hM : 0 < M) (h : a ^ 2 ≤ M ^ 2) (t : ℝ) :
   rw [hM2]
   ring
 
+/-- At any nonzero root `r` of `Δ = r² - 2Mr + a²`, the field `∂_t + (a/(2Mr)) ∂_φ` is null, for every `θ`. -/
+theorem kerr_chi_null_of_root {r : ℝ} (hM : M ≠ 0) (hr : r ≠ 0) (hroot : r ^ 2 + a ^ 2 = 2 * M * r) (t : ℝ) :
+    let y : Fin 4 → ℝ := ![0, r, t, 0]
+    kerrMetric M a y 0 0 + 2 * (a / (2 * M * r)) * kerrMetric M a y 0 3 +
+      (a / (2 * M * r)) ^ 2 * kerrMetric M a y 3 3 = 0 := by
+  intro y
+  have hS : r ^ 2 + a ^ 2 * cos t ^ 2 ≠ 0 := by positivity
+  have hc := sin_sq_add_cos_sq t
+  have hMr : 2 * M * r ≠ 0 := by positivity
+  simp only [kerrMetric, kerrS, y]
+  simp
+  field_simp
+  have hc2 : cos t ^ 2 = 1 - sin t ^ 2 := by linarith
+  rw [hc2]
+  rw [show (2 : ℝ) ^ 2 * M ^ 2 * r ^ 2 = (2 * M * r) ^ 2 by ring]
+  rw [← hroot]
+  ring
+
+/-- The inner horizon radius `r₋ = M - √(M² - a²)`. -/
+def kerrRminus : ℝ := M - √(M ^ 2 - a ^ 2)
+
+lemma rminus_sq_add (h : a ^ 2 ≤ M ^ 2) : kerrRminus M a ^ 2 + a ^ 2 = 2 * M * kerrRminus M a := by
+  have hs : √(M ^ 2 - a ^ 2) ^ 2 = M ^ 2 - a ^ 2 := Real.sq_sqrt (by linarith)
+  unfold kerrRminus
+  nlinarith [hs]
+
+/-- **The field `χ₋ = ∂_t + Ω₋ ∂_φ`, `Ω₋ = a/(2 M r₋)`, is null on the inner horizon `r = r₋`**, for every `θ`, when
+`0 < M`, `a² ≤ M²` and `a ≠ 0` (for `a = 0`, `r₋ = 0` is the Schwarzschild singularity). -/
+theorem kerr_chi_null_inner (hM : 0 < M) (h : a ^ 2 ≤ M ^ 2) (ha : a ≠ 0) (t : ℝ) :
+    let y : Fin 4 → ℝ := ![0, kerrRminus M a, t, 0]
+    kerrMetric M a y 0 0 + 2 * (a / (2 * M * kerrRminus M a)) * kerrMetric M a y 0 3 +
+      (a / (2 * M * kerrRminus M a)) ^ 2 * kerrMetric M a y 3 3 = 0 := by
+  have hroot := rminus_sq_add M a h
+  have hr : kerrRminus M a ≠ 0 := by
+    intro h0
+    rw [h0] at hroot
+    exact ha (by nlinarith [sq_nonneg a])
+  exact kerr_chi_null_of_root M a hM.ne' hr hroot t
+
 /-- **`a = 0`.** The horizon is `r₊ = 2M`, `Ω_H = 0` and `κ = 1/(4M)`. -/
 theorem kerr_schwarzschild_limit (hM : 0 < M) :
     kerrRplus M 0 = 2 * M ∧ kerrOmega M 0 = 0 ∧ kerrKappa M 0 = 1 / (4 * M) := by
@@ -119,9 +158,8 @@ open Matrix
 namespace Lightlike
 
 /-- **The Kerr metric component `g_tt = -(Δ - a² sin²θ)/ρ²` (Carroll, eq. (7.125)).** -/
-theorem kerrMetric_tt_eq (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
+theorem kerrMetric_tt_eq_of_ne (M a : ℝ) {y : Fin 4 → ℝ} (hS : kerrS a y ≠ 0) :
     kerrMetric M a y 0 0 = -(kerrD M a y - a ^ 2 * Real.sin (y 2) ^ 2) / kerrS a y := by
-  have hS : kerrS a y ≠ 0 := (kerrS_pos a hr).ne'
   have hS2 : kerrS a y = y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2 := rfl
   have hD2 : kerrD M a y = y 1 ^ 2 - 2 * M * y 1 + a ^ 2 := rfl
   have hc := Real.sin_sq_add_cos_sq (y 2)
@@ -129,6 +167,11 @@ theorem kerrMetric_tt_eq (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
   field_simp
   rw [hS2, hD2, show Real.cos (y 2) ^ 2 = 1 - Real.sin (y 2) ^ 2 by linarith]
   ring
+
+/-- `g_tt = -(Δ - a² sin²θ)/ρ²` for `r > 0`; the form off the ring singularity is `kerrMetric_tt_eq_of_ne`. -/
+theorem kerrMetric_tt_eq (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 < y 1) :
+    kerrMetric M a y 0 0 = -(kerrD M a y - a ^ 2 * Real.sin (y 2) ^ 2) / kerrS a y :=
+  kerrMetric_tt_eq_of_ne M a (kerrS_pos a hr).ne'
 
 end Lightlike
 
@@ -157,6 +200,17 @@ theorem kerrMetric_tt_of_kerrD_eq_zero (M a : ℝ) {y : Fin 4 → ℝ} (hr : 0 <
   exact ⟨hgtt, by
     rw [hgtt]
     exact div_nonneg (mul_nonneg (sq_nonneg a) (sq_nonneg (Real.sin (y 2)))) (kerrS_pos a hr).le⟩
+
+/-- **`g_tt = a² sin²θ/ρ² ≥ 0` at every zero of `Δ`** where the metric is defined (`ρ² ≠ 0`), `r` of any sign: the value of
+(7.125)/(7.126) at `Δ = 0` (Carroll). -/
+theorem kerrMetric_tt_of_kerrD_eq_zero_of_ne (M a : ℝ) {y : Fin 4 → ℝ} (hS : kerrS a y ≠ 0) (hD : kerrD M a y = 0) :
+    kerrMetric M a y 0 0 = a ^ 2 * Real.sin (y 2) ^ 2 / kerrS a y ∧ 0 ≤ kerrMetric M a y 0 0 := by
+  have hgtt : kerrMetric M a y 0 0 = a ^ 2 * Real.sin (y 2) ^ 2 / kerrS a y := by
+    rw [kerrMetric_tt_eq_of_ne M a hS, hD, zero_sub, neg_neg]
+  have hS0 : 0 ≤ kerrS a y := by
+    show 0 ≤ y 1 ^ 2 + a ^ 2 * Real.cos (y 2) ^ 2
+    positivity
+  exact ⟨hgtt, by rw [hgtt]; exact div_nonneg (by positivity) hS0⟩
 
 end Lightlike
 

@@ -9,7 +9,7 @@ For an antisymmetric field strength `F` on a Lorentzian vector space and its str
 * `exists_frame_of_timelike`: every unit timelike vector is the time vector of a Lorentz frame (a boost of a given frame);
   `lorentz_repr`, `exists_basis_of_orthonormal`;
 * `emA_frame`, `g_emA_emA`, `emF2_frame`: `A = g⁻¹F`, `g(Av, Aw)` and `F_ab F^ab` in a Lorentz frame;
-* `emT_frame_00`: the energy density `T(e₀, e₀) = ½ Σᵢ F₀ᵢ² + ¼ Σᵢⱼ Fᵢⱼ²`; **`em_weakEC`**: the weak condition (any dimension);
+* `emT_frame_00`: the energy density `T(e₀, e₀) = ½ Σᵢ F₀ᵢ² + ¼ Σᵢⱼ Fᵢⱼ²`; **`em_weakEC`**: the weak condition (any dimension); **`em_nullEC_dim`**: the null condition (any dimension);
 * `antisymm_op_bound`: `|A E|² ≤ ½ |A|² |E|²` for an antisymmetric matrix `A`; `em_poynting`: the Poynting bound
   `Σᵢ T(e₀, eᵢ)² ≤ T(e₀, e₀)²` (any dimension); **`em_dominantEC`**: the dominant condition (any dimension);
   `emT_traceless`: `T` is traceless in four dimensions; `emT_trace_frame`: `tr_g T = (1 − n/4) F_ab F^ab`;
@@ -199,6 +199,22 @@ theorem em_weakEC (hg : IsLorentzianForm (m + 1) g) (hF : ∀ v w, F v w = -F w 
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _
   have := mul_self_nonneg s
   positivity
+
+/-- **The electromagnetic field satisfies the null energy condition** (any dimension): `T(k, k) ≥ 0` for null `k`
+(Kontou and Sanders, arXiv 2003.01815, §2.3 and Table 2). On a null `k` the trace term drops and
+`T(k, k) = g(A k, A k)` with `A k ⟂ k`, a vector orthogonal to a nonzero null vector, which is not timelike
+(`null_orth_nonneg`); the four-dimensional case is `em_nullEC` of `EnergyConditions.lean`. -/
+theorem em_nullEC_dim (hg : IsLorentzianForm (m + 1) g) (hF : ∀ v w, F v w = -F w v) (k : V) (hk : g k k = 0) :
+    0 ≤ emT g hnd F k k := by
+  by_cases hk0 : k = 0
+  · subst hk0; simp [emT, emA]
+  · have hz : g (emA g hnd F k) k = 0 := by
+      rw [g_emA]
+      have := hF k k
+      linarith
+    have := null_orth_nonneg hg hk hk0 hz
+    simp only [emT, hk, mul_zero, sub_zero]
+    exact this
 
 end EMWeak
 end Lightlike

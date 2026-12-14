@@ -2,13 +2,13 @@ import Lightlike.Spacetime.Causal.MinkowskiFuture
 import Lightlike.Spacetime.Causal.Ladder
 
 /-!
-# The slice `t = 0` is a Cauchy surface of Minkowski space
+# Every slice `t = c` is a Cauchy surface of Minkowski space
 
 Along a future-directed causal curve of Minkowski space the time `γ⁰` does not decrease and the
 spatial displacement is bounded by the time elapsed (`timeMinus_mono` with `u = ±eᵢ`). On a
 timelike curve the time strictly increases, since a curve with constant time has constant space
-coordinates and a timelike curve is not constant. So an inextendible curve meets the slice at most
-once; it meets it at least once, since otherwise its time has a sign and is monotone and bounded,
+coordinates and a timelike curve is not constant. So an inextendible curve meets a slice `t = c` at most
+once (`minkowski_timeSlice_isCauchySurface`; `minkowski_slice_isCauchySurface` is `c = 0`); it meets it at least once, since otherwise its time has a sign and is monotone and bounded,
 the curve is Cauchy at one end, and a limit exists there, an endpoint.
 
 ## References
@@ -142,22 +142,22 @@ theorem time_lt_of_timelike {γ : ℝ → Fin (d + 1) → ℝ} {s : Set ℝ}
   exact hne (hconst r hr)
 
 set_option synthInstance.maxHeartbeats 200000 in
-/-- **The slice `t = 0` is a Cauchy surface of Minkowski space.** Every inextendible
+/-- **Every slice `t = c` is a Cauchy surface of Minkowski space.** Every inextendible
 future-directed timelike curve meets it exactly once. (Hawking–Ellis, Chapter 6; the comparison
 with the book at its location is pending.) -/
-theorem minkowski_slice_isCauchySurface :
-    IsCauchySurface (minkowskiOrientation d) {y : Fin (d + 1) → ℝ | y 0 = 0} := by
+theorem minkowski_timeSlice_isCauchySurface (c : ℝ) :
+    IsCauchySurface (minkowskiOrientation d) {y : Fin (d + 1) → ℝ | y 0 = c} := by
   intro γ s ⟨hT, hne, hnf, hnp⟩
   have hc := isFutureCausalCurve_of_isFutureTimelikeCurve _ hT
   have hcont : ContinuousOn (fun t => γ t 0) s :=
     (continuous_apply 0).comp_continuousOn (locallyLipschitzOn_of_curve hc.lipschitz).continuousOn
   have hlip : ∀ t ∈ s, ∀ t' ∈ s, t ≤ t' → dist (γ t) (γ t') ≤ (fun r => γ r 0) t' - (fun r => γ r 0) t :=
     fun t ht t' ht' htt' => (dist_le_time_sub hc ht ht' htt').2
-  have hex : ∃ t ∈ s, γ t 0 = 0 := by
+  have hex : ∃ t ∈ s, γ t 0 = c := by
     by_contra hno
     push Not at hno
-    by_cases hneg : ∃ t ∈ s, γ t 0 < 0
-    · by_cases hpos : ∃ t ∈ s, 0 < γ t 0
+    by_cases hneg : ∃ t ∈ s, γ t 0 < c
+    · by_cases hpos : ∃ t ∈ s, c < γ t 0
       · obtain ⟨t₁, ht₁, h₁⟩ := hneg
         obtain ⟨t₂, ht₂, h₂⟩ := hpos
         obtain ⟨t, ht, h0⟩ := (hT.1.ordConnected.isPreconnected.intermediate_value ht₁ ht₂ hcont)
@@ -165,11 +165,11 @@ theorem minkowski_slice_isCauchySurface :
         exact hno t ht h0
       · push Not at hpos
         obtain ⟨p, hp⟩ := exists_hasFutureEndpoint hne hlip
-          ⟨0, by rintro _ ⟨t, ht, rfl⟩; exact hpos t ht⟩
+          ⟨c, by rintro _ ⟨t, ht, rfl⟩; exact hpos t ht⟩
         exact hnf p hp
     · push Not at hneg
       obtain ⟨p, hp⟩ := exists_hasPastEndpoint hne hlip
-        ⟨0, by rintro _ ⟨t, ht, rfl⟩; exact hneg t ht⟩
+        ⟨c, by rintro _ ⟨t, ht, rfl⟩; exact hneg t ht⟩
       exact hnp p hp
   obtain ⟨t₀, ht₀, h₀⟩ := hex
   refine ⟨t₀, ⟨ht₀, h₀⟩, fun t' ⟨ht', h'⟩ => ?_⟩
@@ -181,6 +181,12 @@ theorem minkowski_slice_isCauchySurface :
   · have := time_lt_of_timelike hT ht₀ ht' hgt
     simp only [mem_ofPred_eq] at h'
     linarith
+
+/-- **The slice `t = 0` is a Cauchy surface of Minkowski space** (the case `c = 0` of
+`minkowski_timeSlice_isCauchySurface`). -/
+theorem minkowski_slice_isCauchySurface :
+    IsCauchySurface (minkowskiOrientation d) {y : Fin (d + 1) → ℝ | y 0 = 0} :=
+  minkowski_timeSlice_isCauchySurface 0
 
 end Minkowski
 

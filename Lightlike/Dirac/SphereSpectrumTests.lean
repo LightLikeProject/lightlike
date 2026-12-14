@@ -55,4 +55,12 @@ example (lam : ℝ) :
       Module.finrank ℝ (eigenSections quatRep (ε * ((k + 1 : ℕ) : ℝ))) = 4 * (k + 1) :=
   sphere_dirac_spectrum_sections Quaternion.finrank_eq_four lam
 
+/-- Non-vacuity of `sphere_half_operator_fails`: with the quaternions, `D² = ∇*∇ + R/2` fails at some section and
+point of the 2-sphere. -/
+example : ∃ (σ : SpinorSection sphereSpinStructure quatRep) (x : S2),
+    σ.dirac.dirac x ≠ σ.roughLaplacian x +
+      ((1 / 2 : ℝ) * (leviCivita (roundMetric2I 1 one_ne_zero)).scalarCurvatureAt
+        (roundMetric2I 1 one_ne_zero) x) • σ x :=
+  sphere_half_operator_fails Quaternion.finrank_eq_four
+
 end Lightlike.Dirac
