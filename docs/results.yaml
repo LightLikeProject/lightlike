@@ -8655,7 +8655,7 @@
       - {ref: ginsparg-1988, location: "eq. (7.34)", check: "transformation"}
       - {ref: ginsparg-1988, location: "Section 7.6", check: "Jacobi"}
   review: kernel-checked
-  note: "Compared with Ginsparg (1988), eqs. (7.34) and (7.35), p. 104 (read): (7.34) is θ₂ ↔ θ₄ and θ₃ ↦ (−iτ)^{1/2}θ₃ under τ ↦ −1/τ, (7.35) is θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂ under τ ↦ τ + 1, in the same convention q = e^{πiτ}; the S-moves need Im τ > 0 as in the source, the T-moves hold for every τ here. Di Francesco–Mathieu–Sénéchal has no open copy and is not read. Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
+  note: "Compared with Ginsparg (1988), eqs. (7.34) and (7.35), p. 104 (read): (7.34) is θ₂ ↔ θ₄ and θ₃ ↦ (−iτ)^{1/2}θ₃ under τ ↦ −1/τ, (7.35) is θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂ under τ ↦ τ + 1, in the same convention: Ginsparg (7.29) has ϑ₃ = Σ q^{n²/2} with q = e^{2πiτ}, which is Σ e^{πin²τ}, the definition here; the S-moves need Im τ > 0 as in the source, the T-moves hold for every τ here. Di Francesco–Mathieu–Sénéchal has no open copy and is not read. Convention: q = e^{πiτ}, θ₃ = Mathlib's jacobiTheta, θ₄ = jacobiTheta₂ (1/2), θ₂ = e^{πiτ/4} jacobiTheta₂ (τ/2); the square root is the principal one, -iτ in the right half-plane. From Mathlib's jacobiTheta₂_functional_equation."
   since: unreleased
 - id: LL-0655
   title: "The Dedekind η under τ ↦ τ + 1 and τ ↦ −1/τ: η(τ + 1) = e^{iπ/12}η(τ) and η(−1/τ) = √(−iτ)η(τ)"
