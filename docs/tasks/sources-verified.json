@@ -594,6 +594,26 @@
   "citations": 609,
   "citations_via": "Semantic Scholar"
  },
+ "barrett-garcia-islas-martins-2007": {
+  "checked": "2026-12-10",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Observables in the Turaev-Viro and Crane-Yetter models",
+  "locations": {
+   "Theorem 1, p. 3": {
+    "verified": true,
+    "snippet": "Theorem 1 (Fourier transform) For any triangulation of M, X Hj 1 k 1 Hj 2 k 2 Hj n k n Z(M, Γ(j1 , j2 , . . . , jn )) ... j1 j2 ...jn dimq j1 dimq j2 dimq jn = ZR (M, Γ(k1 , k2 , . . . , kn )). (1) In section 4.4 it is s",
+    "why": null
+   },
+   "§4.4, p. 18": {
+    "verified": true,
+    "snippet": "4.4 Definition for arbitrary graph It is now possible to determine the behaviour of the invariant Z(M, Γ) under a subdivision of the graph Γ. Using the analogue of relation (4) for ZR , one can use the inverse of the",
+    "why": null
+   }
+  },
+  "citations": 68,
+  "citations_via": "Semantic Scholar"
+ },
  "barrett-naish-guzman-2009": {
   "checked": "2026-11-15",
   "exists": true,
@@ -1908,6 +1928,11 @@
     "verified": true,
     "snippet": "Theorem 3.2 The state-sum X CYC (M ) = ≪λ≫ λ∈ΛCSB (T) is independent of the choice of ordered triangulation T, of representative simple objects S and of bases B. Thus for any semisimple tortile category C, CYC (−) is an",
     "why": null
+   },
+   "§5.2, p. 36": {
+    "verified": true,
+    "snippet": "5.2 Roberts’ Chain Mail Roberts considers a triangulated 4-manifold W and its dual handlebody decomposition D ∗ . The 0- handles of D ∗ correspond to the 4-simplices of W ; the 1-handles of D∗ correspond to the tet",
+    "why": null
    }
   },
   "citations": 172,
@@ -3189,6 +3214,21 @@
    "eq. (2.17)": {
     "verified": true,
     "snippet": "(2.17) 1 1 ≡ − lim ∂x(z)∂x(w) + . 2 z→w (z − w)2 2.3. Free boson, the example Using the Wick rules and Taylor expanding, we can compute the singular part We shall now illustrate the formalism developed thus far in the ca",
+    "why": null
+   },
+   "eq. (5.15), pp. 67-68": {
+    "verified": true,
+    "snippet": "(5.15) ential operator L−2 − 2(2h2,1 +1) L−1 . If we substitute the operator product k expansion for φ2,1 (z1 ) and φp,q (z2 ) into this differential equation and consider where the φi ’s denote a set of primary fields.",
+    "why": null
+   },
+   "eq. (9.57), p. 165": {
+    "verified": true,
+    "snippet": "(9.57) n S0 n We stress that it is not at all obvious a priori that there should be a relation such as (9.57) between the fusion rules and the modular transformation properties of the characters of the algebra. Applied t",
+    "why": null
+   },
+   "§9.8, p. 165": {
+    "verified": true,
+    "snippet": "9.8. Modular transformations and fusion rules rules (5.14) for the c < 1 theories. We are now in a position to see",
     "why": null
    }
   },

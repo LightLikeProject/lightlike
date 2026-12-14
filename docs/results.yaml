@@ -4616,22 +4616,30 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/FusionRing.lean
   decls: [Lightlike.TV.fusionN, Lightlike.TV.fusionN_comm₁₂, Lightlike.TV.fusionN_comm₂₃, Lightlike.TV.fusionN_zero_left, Lightlike.TV.fusion_dim, Lightlike.TV.fusion_assoc_small]
-  status: proven
+  status: partial
+  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (fusion_assoc), pending its comparison with the source"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (5.15), pp. 67-68", check: "associative"}
+      - {ref: ginsparg-1988, location: "§9.8, p. 165", check: "fusion rules"}
   review: kernel-checked
-  note: "Comparison pending (the SU(2)_k fusion rules source was not read). The coefficients are the admissibility qAdm already used by the Turaev-Viro code; the multiplicativity of the quantum dimension is sum_qAdm_qnum. WEAKER: associativity is proved only for the levels r = 3, 4, 5, 6 (all colour quadruples by decide); the statement for every r is not proved (a counting proof exceeded the build memory limit). Not built: the F-matrices as isomorphisms of a monoidal category, the pentagon (it is the q-Biedenharn-Elliott identity, a hypothesis of this library), the braiding, the modular tensor category."
+  note: "Compared with Ginsparg (ginsparg-1988, eq. (5.15), pp. 67-68, and §9.8 after eq. (9.57), p. 165), read: the SU(2)_k fusion rules (qAdm), the symmetries of N_ab^c, the unit N_0b^c = δ_bc and the one-dimensional representation [a+1] match, but the source's associativity holds at every level and fusion_assoc_small proves it only for r = 3, 4, 5, 6. The coefficients are the admissibility qAdm already used by the Turaev-Viro code; the multiplicativity of the quantum dimension is sum_qAdm_qnum. This entry checks associativity at the levels r = 3, 4, 5, 6 (all colour quadruples by decide); associativity at every level is fusion_assoc, in the entry of Lightlike/TuraevViro/Verlinde.lean. Not built: the F-matrices as isomorphisms of a monoidal category, the pentagon (it is the q-Biedenharn-Elliott identity, a hypothesis of this library), the braiding, the modular tensor category."
   since: unreleased
 - id: LL-0343
   title: "The S matrix of SU(2) at level r - 2, S_ab = sqrt(2/r) sin(pi (a+1)(b+1)/r): symmetric, its unit row is the quantum dimension, and the Verlinde formula holds for the unit-object row"
   area: TuraevViro
   file: Lightlike/TuraevViro/SMatrix.lean
   decls: [Lightlike.TV.sMat, Lightlike.TV.sMat_comm, Lightlike.TV.sMat_zero_left, Lightlike.TV.sMat_zero_zero_pos, Lightlike.TV.verlinde_zero]
-  status: proven
+  status: partial
+  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (verlinde), pending its comparison with the source"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (9.50a), p. 158", check: "SU(2)"}
+      - {ref: ginsparg-1988, location: "eq. (9.57), p. 165", check: "fusion rules"}
   review: kernel-checked
-  note: "Comparison pending (no source for the SU(2)_k S matrix was read). verlinde_zero is S_0a S_0b = S_00 sum_c N_ab^c S_0c, the multiplicativity of the quantum dimension fusion_dim. WEAKER: only the unit-object row of the Verlinde formula is proved; the formula for the other rows, the orthogonality S^2 = 1 (charge conjugation is trivial for SU(2)), unitarity, and the relation with the T matrix are not."
+  note: "Compared with Ginsparg (ginsparg-1988, eq. (9.50a), p. 158, and eq. (9.57), p. 165), read: sMat is (9.50a) with k = r - 2 and doubled spins, symmetric, with unit row S_00 [b+1], but verlinde_zero is only the unit-object row of the Verlinde formula (9.57), not the formula for all rows. verlinde_zero is S_0a S_0b = S_00 sum_c N_ab^c S_0c, the multiplicativity of the quantum dimension fusion_dim. The formula for every row is verlinde, in the entry of Lightlike/TuraevViro/Verlinde.lean, and S^2 = 1 is LL-0344; unitarity and the relation with the T matrix are not stated."
   since: unreleased
 - id: LL-0344
   title: "Discrete sine orthogonality, sum over x < r of sin(a pi x/r) sin(b pi x/r) = (r/2) delta_ab for 0 < a, b < r, and S^2 = 1 for the S matrix of SU(2) at level r - 2"
@@ -4645,7 +4653,7 @@
       - {ref: ginsparg-1988, location: "eq. (9.48), p. 157", check: "unitary"}
       - {ref: ginsparg-1988, location: "eq. (9.50a), p. 158", check: "SU(2)"}
   review: kernel-checked
-  note: "Compared with Ginsparg (ginsparg-1988, eq. (9.48), p. 157, and eq. (9.50a), p. 158), read: sMat_mul_self is S^2 = 1 for the real symmetric matrix (9.50a), which (9.48) states is unitary, and sum_sin_mul_sin_orth is the same identity with x = c + 1 for 0 < a, b < r: match (S^2 = 1 is deduced from unitarity and symmetry; the source does not display it for SU(2)_k). The proof telescopes 2 sin(phi/2) sum cos(x phi) (two_sin_mul_sum_cos), evaluates the full-period cosine sum (1 - (-1)^k)/2 for 0 < k < 2r, and uses that a - b and a + b have the same parity. S is real and symmetric (sMat_comm), so S^2 = 1 says it is an orthogonal involution; charge conjugation is trivial for SU(2). WEAKER than the full modular data: the Verlinde formula for the rows other than the unit row, the T matrix and the relation (ST)^3 = S^2 are not proved."
+  note: "Compared with Ginsparg (ginsparg-1988, eq. (9.48), p. 157, and eq. (9.50a), p. 158), read: sMat_mul_self is S^2 = 1 for the real symmetric matrix (9.50a), which (9.48) states is unitary, and sum_sin_mul_sin_orth is the same identity with x = c + 1 for 0 < a, b < r: match (S^2 = 1 is deduced from unitarity and symmetry; the source does not display it for SU(2)_k). The proof telescopes 2 sin(phi/2) sum cos(x phi) (two_sin_mul_sum_cos), evaluates the full-period cosine sum (1 - (-1)^k)/2 for 0 < k < 2r, and uses that a - b and a + b have the same parity. S is real and symmetric (sMat_comm), so S^2 = 1 says it is an orthogonal involution; charge conjugation is trivial for SU(2). The Verlinde formula for every row is verlinde, in the entry of Lightlike/TuraevViro/Verlinde.lean; the T matrix and the relation (ST)^3 = S^2 are not proved."
   since: unreleased
 - id: LL-0345
   title: "U_q(sl₂) as a Hopf algebra over a field, with its antipode"
@@ -8345,11 +8353,16 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/CraneYetterDims.lean
   decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq]
-  status: proven
+  status: partial
+  gap: "the general form is the entry of Lightlike/TuraevViro/Verlinde.lean (sum_hopf_mul_hopf), pending its comparison with the source"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: barrett-garcia-islas-martins-2007, location: "Theorem 1, p. 3", check: "Hopf link"}
+      - {ref: barrett-garcia-islas-martins-2007, location: "§4.4, p. 18", check: "orthogonality"}
+      - {ref: cky-1997, location: "§5.1, p. 34", check: "Roberts"}
   review: kernel-checked
-  note: "For r ≥ 2 and a colour j ≤ r - 2, the sum over i ≤ r - 2 of tlDelta r i times the Hopf-link value (-1)^{i+j} [(i+1)(j+1)] is cyN r if j = 0 and 0 otherwise (sum_tlDelta_hopf, the encircling lemma), and Σ_{i ≤ r-2} tlDelta r i ² = cyN r (sum_tlDelta_sq, the total quantum dimension). These are the identities behind the powers of N in the 2-4 and 1-5 moves. Comparison pending: no source was read at a cited location for this entry."
+  note: "For r ≥ 2 and a colour j ≤ r - 2, the sum over i ≤ r - 2 of tlDelta r i times the Hopf-link value (-1)^{i+j} [(i+1)(j+1)] is cyN r if j = 0 and 0 otherwise (sum_tlDelta_hopf, the encircling lemma), and Σ_{i ≤ r-2} tlDelta r i ² = cyN r (sum_tlDelta_sq, the total quantum dimension). These are the identities behind the powers of N in the 2-4 and 1-5 moves. Compared with Barrett, García-Islas and Faria Martins (barrett-garcia-islas-martins-2007, H_jk and dim_q j, p. 3, and the orthogonality Σ_k H_jk H_kl = N δ_jl, §4.4, p. 18) and with N in Crane–Kauffman–Yetter (cky-1997, §5.1, p. 34), read: the summand is H_0i H_ij in doubled spins and cyN r is N = Σ dim², but sum_tlDelta_hopf is only the row j = 0 of the orthogonality H² = N·1, and sum_tlDelta_sq its 00 entry. The orthogonality for all rows is sum_hopf_mul_hopf, in the entry of Lightlike/TuraevViro/Verlinde.lean."
   since: unreleased
 - id: LL-0637
   title: The Crane–Yetter state sum is invariant under each 4D Pachner move once the local sums of the star agree, with the powers of N the move changes
@@ -8385,9 +8398,12 @@
   status: partial
   gap: "one level r = 3 and one triangulation (∂Δ⁵) of S⁴: a special case of the CKY closed form CY(W) = N^{χ(W)/2} κ^{σ(W)} (§5.2), which is not proved in general"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: cky-1997, location: "§5.2, p. 36", check: "chain mail"}
+      - {ref: cky-1997, location: "Proposition 6.2, p. 38", check: "tortile"}
   review: kernel-checked
-  note: "craneYetter 3 sphere6 (relSign univ) = 2, for sphere6 the boundary of the 5-simplex on Fin 6 with the orientation relSign univ. The sum over the 2³⁵ colourings of triangles and tetrahedra by {0, 1} reduces to the 1024 cone colourings, each of weight 1, and N^{n₀ - n₁} = 2⁻⁹ with N = cyN 3 = 2. One level and one triangulation: this is not QU2's trust check t1, which asks for the known values on S⁴ and CP² (CP² is not triangulated in the library). Comparison pending: the value was not compared with the normalisation of Crane–Kauffman–Yetter (cky-1997) at a cited location."
+  note: "craneYetter 3 sphere6 (relSign univ) = 2, for sphere6 the boundary of the 5-simplex on Fin 6 with the orientation relSign univ. The sum over the 2³⁵ colourings of triangles and tetrahedra by {0, 1} reduces to the 1024 cone colourings, each of weight 1, and N^{n₀ - n₁} = 2⁻⁹ with N = cyN 3 = 2. One level and one triangulation: this is not QU2's trust check t1, which asks for the known values on S⁴ and CP² (CP² is not triangulated in the library). Compared with Crane–Kauffman–Yetter (cky-1997, §5.2, CY(W) = N^{χ(W)/2} κ^{σ(W)}, p. 36, and Proposition 6.2, p. 38), read: χ = 2 and σ = 0 for S⁴ give N, and N = 2 at r = 3, but this is one level and one triangulation, a special case of the source's closed form."
   since: unreleased
 - id: LL-0640
   title: "The Kauffman–Lins tetrahedral net is the quantum 6j symbol times the square roots of its four theta nets: Tet[A B E; C D F] = {A D E; C B F}_q √|θ(A,D,E) θ(B,C,E) θ(A,B,F) θ(C,D,F)| at q = e^{iπ/r}, for all colours"
@@ -9620,9 +9636,12 @@
   status: partial
   gap: "r = 3 only, and σ(CP²) = ±1 is an input of ckyValue, not computed for the orientation oCP2"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: cky-1997, location: "§5.2, p. 36", check: "chain mail"}
+      - {ref: cky-1997, location: "Proposition 6.2, p. 38", check: "tortile"}
   review: kernel-checked
-  note: "QU2 t1 at r = 3. craneYetter 3 cp2_9 oCP2 = ckyValue 3 cp2_9.euler4 1 and craneYetter 3 cp2_9 oCP2neg = ckyValue 3 cp2_9.euler4 (−1), with ckyValue r χ σ = (√N)^χ κ^σ, cyN 3 = 2, euler4 cp2_9 = 3. Proof: the colourings of nonzero weight are fixed by 29 free triangle colours (certificates of theta relations); the edge moves keep the weight (edge-gauge invariance at r = 3) and with one class span ℤ/2²⁹; the two remaining weights are 1 and −i (kernel decide). Scope: r = 3 only (CP²₉ in Lean at r = 3); S⁴ at r = 3 is LL-0639; the source's closed form holds for all r ≥ 3 (Roberts' chain-mail); all r would need chain-mail or Kirby calculus from a triangulation and is not attempted. Numerics: S⁴ at r = 4 and CP²₉ at r = 3 agree with the closed form to 1e-14 (docs/notes/qu2-t1). σ = +1 (the complex orientation, as in CKY Prop. 6.2) is supplied as input: ckyValue takes σ as an argument, and the signature of cp2_9 is not computed in Lean; the choice of oCP2 is checked outside Lean by the cup square of a 2-cocycle (docs/notes/qu2-t1/cp2_signature.py). Controls: the value differs from the closed form at σ = −1 and from N^χ. Checked against cky-1997 pp. 20, 34, 36, 38 (normalisation, κ, the values) by a reader other than the author: match. Source pending until the locations 'Proposition 6.2, p. 38' and '§5' of cky-1997 are registered."
+  note: "QU2 t1 at r = 3. craneYetter 3 cp2_9 oCP2 = ckyValue 3 cp2_9.euler4 1 and craneYetter 3 cp2_9 oCP2neg = ckyValue 3 cp2_9.euler4 (−1), with ckyValue r χ σ = (√N)^χ κ^σ, cyN 3 = 2, euler4 cp2_9 = 3. Proof: the colourings of nonzero weight are fixed by 29 free triangle colours (certificates of theta relations); the edge moves keep the weight (edge-gauge invariance at r = 3) and with one class span ℤ/2²⁹; the two remaining weights are 1 and −i (kernel decide). Scope: r = 3 only (CP²₉ in Lean at r = 3); S⁴ at r = 3 is LL-0639; the source's closed form holds for all r ≥ 3 (Roberts' chain-mail); all r would need chain-mail or Kirby calculus from a triangulation and is not attempted. Numerics: S⁴ at r = 4 and CP²₉ at r = 3 agree with the closed form to 1e-14 (docs/notes/qu2-t1). σ = +1 (the complex orientation, as in CKY Prop. 6.2) is supplied as input: ckyValue takes σ as an argument, and the signature of cp2_9 is not computed in Lean; the choice of oCP2 is checked outside Lean by the cup square of a 2-cocycle (docs/notes/qu2-t1/cp2_signature.py). Controls: the value differs from the closed form at σ = −1 and from N^χ. Checked against cky-1997 pp. 20, 34, 36, 38 (normalisation, κ, the values) by a reader other than the author: match. Compared with Crane–Kauffman–Yetter (cky-1997, §5.2, κ and CY(W) = N^{χ(W)/2} κ^{σ(W)}, p. 36, and Proposition 6.2, p. 38), read: ckyKappa is the source's κ and 2 ∓ 2i = 2^{3/2} κ^{±1} at r = 3 with χ(CP²) = 3, but only at r = 3, and σ(CP²) = ±1 is an input of ckyValue, not computed for the orientation oCP2."
   since: unreleased
 - id: LL-0735
   title: "Edge-gauge invariance of the Crane–Yetter weight at r = 3: on a complex with an orientation in which every tetrahedron lies in two 4-simplices, the edge move of an edge through which an even number of triangles and tetrahedra pass keeps the weight of every colouring by {0, 1} with the theta parities"
@@ -9661,9 +9680,11 @@
   status: partial
   gap: "r = 3 only and two triangulations of S⁴, with σ = 0 supplied as an argument, not computed; the CKY closed form is not proved in general"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: cky-1997, location: "§5.2, p. 36", check: "chain mail"}
   review: kernel-checked
-  note: "QU2 t1 on S⁴ at r = 3. ckyValue r χ σ = (√N)^χ κ^σ with N = cyN r and κ = ckyKappa r = exp(iπ(-3 - r²)/(2r) - iπ/4). craneYetter_three_bd7_cky: craneYetter 3 bd7 (relSign {0, …, 5}) = ckyValue 3 (euler4 bd7) 0, for bd7 the boundary of the 5-simplex; craneYetter_three_sub7_cky: the same for its 1-5 subdivision sub7 with the orientation o7. Both triangulate S⁴, with χ = 2 (euler4 computed in Lean) and σ = 0, so N^{χ/2} κ^σ = N = 2. The signature is supplied as the argument σ = 0: the signature of a 4-manifold is not formalized. Scope: r = 3 and these two triangulations; CP² at r = 3 is LL-0734. Comparison with the source at a cited location pending."
+  note: "QU2 t1 on S⁴ at r = 3. ckyValue r χ σ = (√N)^χ κ^σ with N = cyN r and κ = ckyKappa r = exp(iπ(-3 - r²)/(2r) - iπ/4). craneYetter_three_bd7_cky: craneYetter 3 bd7 (relSign {0, …, 5}) = ckyValue 3 (euler4 bd7) 0, for bd7 the boundary of the 5-simplex; craneYetter_three_sub7_cky: the same for its 1-5 subdivision sub7 with the orientation o7. Both triangulate S⁴, with χ = 2 (euler4 computed in Lean) and σ = 0, so N^{χ/2} κ^σ = N = 2. The signature is supplied as the argument σ = 0: the signature of a 4-manifold is not formalized. Scope: r = 3 and these two triangulations; CP² at r = 3 is LL-0734. Compared with Crane–Kauffman–Yetter (cky-1997, §5.2, CY(W) = N^{χ(W)/2} κ^{σ(W)}, p. 36), read: for S⁴ the closed form is N^{χ/2}, with χ = euler4 computed in Lean, but only at r = 3, for two triangulations, with σ = 0 supplied as an argument rather than computed."
   since: unreleased
 - id: LL-0738
   title: "A wrong q breaks the 1-5 move: the sum over the colours {0, 1} with every weight at q = e^{iπ/4} and N = 3 differs on the boundary of the 5-simplex and on its 1-5 subdivision"
@@ -9684,9 +9705,12 @@
   status: partial
   gap: "r = 3, one complex (bd7) and one 1-5 move only: instances of CKY Theorem 3.2 (invariance under the moves) and of the §5.2 closed form, neither proved in general"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: cky-1997, location: "Theorem 3.2, p. 20", check: "state-sum"}
+      - {ref: cky-1997, location: "§5.2, p. 36", check: "chain mail"}
   review: kernel-checked
-  note: "craneYetter_three_bd7: craneYetter 3 bd7 (relSign {0, …, 5}) = 2, the 2¹⁰ cone colourings of bd7 all having weight 1 at q = e^{iπ/3}. craneYetter_three_move15: craneYetter 3 bd7 (relSign {0, …, 5}) = craneYetter 3 (bd7.move isMove_bd7) o7, both sides 2. The control of QU2 t2: the same colour set with the weights at q = e^{iπ/4} is changed by the move (craneYetterFourLow_move15_ne). One move on one complex at r = 3: this is not the invariance under the 1-5 move. Comparison with the source at a cited location pending."
+  note: "craneYetter_three_bd7: craneYetter 3 bd7 (relSign {0, …, 5}) = 2, the 2¹⁰ cone colourings of bd7 all having weight 1 at q = e^{iπ/3}. craneYetter_three_move15: craneYetter 3 bd7 (relSign {0, …, 5}) = craneYetter 3 (bd7.move isMove_bd7) o7, both sides 2. The control of QU2 t2: the same colour set with the weights at q = e^{iπ/4} is changed by the move (craneYetterFourLow_move15_ne). One move on one complex at r = 3: this is not the invariance under the 1-5 move. Compared with Crane–Kauffman–Yetter (cky-1997, Theorem 3.2, p. 20, and §5.2, p. 36), read: the value 2 = N^{χ/2} and the invariance under the 1-5 move are instances of the source's closed form and of Theorem 3.2, but only at r = 3, for one complex (bd7) and one move."
   since: unreleased
 - id: LL-0740
   title: "The local sum of the Crane–Yetter state sum on the 3-3 star around 012 is the sum over the colours of 0123 and 012 of the gated glued host 01245; in the other orientation it is its complex conjugate"
@@ -10054,4 +10078,20 @@
   source: pending
   review: kernel-checked
   note: "The proof writes the row i as the letter 2i and the column a as 2a + 1. Completed by unused entries of the same array, the Wishart entries are Wigner entries (WishartEntries.toWigner, independence by reindexing), and the k-th moment is p⁻¹N⁻ᵏ times a sum over the closed alternating words of length 2k (wishartMoment_eq_sum). The Wigner lemmas then apply: a word with an edge used once has expectation 0; the expectations are bounded uniformly in the word and in p (1 + 2k·2E|X|^{2k}); words with every edge used at least twice have at most k + 1 letters, with equality only for tree words of expectation 1. The alternating tree words number Σ_o N(k, k+1−o) p(p−1)⋯ N(N−1)⋯, with k+1−o rows and o columns (card_altTreeWords: a stack machine with two alphabets). This uses the count of Dyck words of semilength k with o up-steps at even positions, the Narayana number N(k, k+1−o) (card_dyck_evenUps), from the reflection formula C(⌈n/2⌉, o) C(⌊n/2⌋, v) − C(⌈n/2⌉−1, o) C(⌊n/2⌋+1, v+1) for nonnegative prefixes (card_prefixes). The other words have at most k letters, O(p N^{k−1}) of them. Numerical checks (Python, outside the repository): the prefix formula for lengths up to 14 and its recurrence and boundary for lengths up to 30; the Narayana count for k ≤ 7; the exact second moment 1 + (p + E X⁴ − 2)/N by enumeration for (p, N) = (2,2), (2,3), (1,3). The source for the statement (a standard moment computation, for instance in Bai–Silverstein's book) is not read here."
+  since: unreleased
+- id: LL-0769
+  title: "The SU(2) level-(r - 2) fusion count at every angle (n + 1)π/r, the Verlinde formula N_ab^c = Σ_n S_an S_bn S_cn / S_0n for all colours, associativity of the fusion ring at every level, and H² = N·1 for the Hopf-link matrix H_jk = (-1)^{j+k} [(j+1)(k+1)]"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/Verlinde.lean
+  decls: [Lightlike.TV.verlinde, Lightlike.TV.fusion_assoc, Lightlike.TV.sum_hopf_mul_hopf, Lightlike.TV.fusion_chi, Lightlike.TV.sum_qAdm_chi]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (9.50a), p. 158", check: "SU(2)"}
+      - {ref: ginsparg-1988, location: "eq. (9.57), p. 165", check: "fusion rules"}
+      - {ref: ginsparg-1988, location: "eq. (5.15), pp. 67-68", check: "associative"}
+      - {ref: barrett-garcia-islas-martins-2007, location: "§4.4, p. 18", check: "orthogonality"}
+  review: kernel-checked
+  note: "For r ≥ 2 and colours a, b, c, d, j, l ≤ r - 2 (doubled spins). With χ_n(k) = sin(k(n+1)π/r)/sin((n+1)π/r), the truncated fusion count Σ_c N_ab^c χ_n(c+1) = χ_n(a+1) χ_n(b+1) holds for every n ≤ r - 2 (fusion_chi, sum_qAdm_chi; the case n = 0 is fusion_dim), since the proof at π/r uses only sin θ ≠ 0 and cos(2rθ - x) = cos x. With S_an = S_0n χ_n(a+1) and S² = 1 (sMat_mul_self) this gives the Verlinde formula N_ab^c = Σ_n S_an S_bn S_cn / S_0n (verlinde; Ginsparg (9.57) with S real symmetric, so S† = S), and associativity Σ_e N_ab^e N_ec^d = Σ_f N_bc^f N_af^d at every level (fusion_assoc), both sides being Σ_n S_an S_bn S_cn S_dn / S_0n². The signed Hopf-link matrix H_jk = (-1)^{j+k} [(j+1)(k+1)] is S up to signs and the constant √(2/r) sin(π/r), so Σ_k H_jk H_kl = N δ_jl with N = r/(2 sin²(π/r)) (sum_hopf_mul_hopf, Barrett–García-Islas–Martins §4.4; sum_tlDelta_hopf is the row j = 0). Lemmas it uses from other files: fusionN, fusion_dim (FusionRing.lean), sMat, sMat_comm (SMatrix.lean), sMat_mul_self (SOrthogonal.lean), qnum, qAdm (QNumber.lean), cyN, tlDelta (CraneYetterDims.lean, CraneYetter.lean). Compared with Ginsparg (ginsparg-1988, eq. (9.50a), p. 158, eq. (9.57), p. 165, and eq. (5.15), pp. 67-68, the fusion algebra is ‘commutative associative’) and with Barrett, García-Islas and Faria Martins (barrett-garcia-islas-martins-2007, §4.4, p. 18, Σ_k H_jk H_kl = N δ_jl); the comparison of the statements is pending a non-author audit."
   since: unreleased
