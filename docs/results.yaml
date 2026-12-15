@@ -644,7 +644,7 @@
   file: Lightlike/Asymptotics/EPRL/EPRLFormula.lean
   decls: [Lightlike.Asymptotics.EPRL.eprlAsymptoticFormula]
   status: partial
-  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves case 1 (Regge data, Regge state) for 0 < γ < 1; case 3 for 0 < γ < 1 is LL-0119 (eprlCoh_exp_decay_of_no_gluing with norm_cohAmp_eq_one_iff); missing are γ > 1 and case 2."
+  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves case 1 (Regge data, Regge state) for 0 < γ < 1; case 3 for 0 < γ < 1 is LL-0119 (eprlCoh_exp_decay_of_no_gluing with norm_cohAmp_eq_one_iff), and case 3 for γ > 1 is eprlVertexHigh_coh_decay_of_no_gluing in EprlHighDecay.lean (in the same reading); missing are case 1 for γ > 1 and case 2."
   tier: frontier
   main: true
   source:
@@ -5933,15 +5933,14 @@
   title: Stellar-equivalent closed combinatorial 3-manifolds (4-manifolds) given by their tetrahedra (4-simplices) are related by chains of the 2-3, 3-2, 1-4 and 4-1 moves (the 4D moves), and conversely
   area: PL
   file: Lightlike/PL/PachnerMoves.lean
-  decls: [Lightlike.PL.pachner3, Lightlike.PL.pachner4]
-  status: partial
+  decls: [Lightlike.PL.pachner3, Lightlike.PL.pachner4, Lightlike.PL.SComplex.pachner_plHomeomorphic]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
-  gap: "Lickorish Theorem 5.9 is stated for closed combinatorial n-manifolds of every dimension n; pachner3 and pachner4 are its cases n = 3 and n = 4 in the move language of the Ponzano-Regge and 4D files. The statement for every n is in the library as LL-0065 (pachner_plHomeomorphic)"
-  note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023. Limits: the cases n = 3 and n = 4 of a theorem stated for all n; the full statement is LL-0065."
+  note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023. Limits: the cases n = 3 and n = 4 of a theorem stated for all n; the full statement is LL-0065. The statement in every dimension n, with PL homeomorphism, is LL-0065 (pachner_plHomeomorphic, Lightlike/PL/PachnerPL.lean); pachner3 and pachner4 are its cases n = 3 and n = 4 in the move language of the Ponzano-Regge and 4D files."
   since: unreleased
 
 - id: LL-0442
@@ -7786,26 +7785,25 @@
   title: Stellar subdivisions of a closed combinatorial 3-manifold at a tetrahedron or a triangle are forward Pachner moves, and no edge subdivision is a forward descendant
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarForward.lean
-  decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.ForwardMoves.edges_subset, Lightlike.PR.not_forwardMoves_starAt_edge]
-  status: partial
-  gap: "Lickorish, Corollary 5.8, gives the bistellar equivalence of a combinatorial n-manifold with its stellar subdivision at any interior simplex with shellable link, in every dimension; the Lean covers dimension three with the simplex a tetrahedron or a triangle (forward moves), not vertices or edges and not other dimensions"
+  decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.ForwardMoves.edges_subset, Lightlike.PR.not_forwardMoves_starAt_edge, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: lickorish-1999, location: "Corollary 5.8", check: "suppose that lk (A, M ) is shellable"}
   review: kernel-checked
-  note: "Compared with Lickorish (1999), Corollary 5.8 (read): for a combinatorial n-manifold M and an interior simplex A with shellable link, M is bistellar equivalent to the stellar subdivision (A, a)M, in every dimension and for every such A; the Lean, in dimension three, gives the subdivisions at a tetrahedron or a triangle by forward moves only (1-4 and 2-3), and shows that an edge subdivision is not a forward descendant (a statement not in the source). For a complex of tetrahedra (Complex3): the stellar subdivision at a tetrahedron is exactly one 1-4 move (ofComplex3_move14_eq_starAt, in the starAt form of the library's stellar subdivisions); at a triangle shared by two tetrahedra it is a 1-4 move followed by one 2-3 move (ForwardMoves.exists_starAt_triangle); no edge subdivision is a forward descendant, because forward moves (2-3 and 1-4) only add edges (ForwardMoves.edges_subset) while the subdivision at an edge deletes it (not_forwardMoves_starAt_edge). Piece p4 of PL7a, with LL-0586 for edges. Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions."
+  note: "Compared with Lickorish (1999), Corollary 5.8 (read): for a combinatorial n-manifold M and an interior simplex A with shellable link, M is bistellar equivalent to the stellar subdivision (A, a)M, in every dimension and for every such A; the Lean, in dimension three, gives the subdivisions at a tetrahedron or a triangle by forward moves only (1-4 and 2-3), and shows that an edge subdivision is not a forward descendant (a statement not in the source). For a complex of tetrahedra (Complex3): the stellar subdivision at a tetrahedron is exactly one 1-4 move (ofComplex3_move14_eq_starAt, in the starAt form of the library's stellar subdivisions); at a triangle shared by two tetrahedra it is a 1-4 move followed by one 2-3 move (ForwardMoves.exists_starAt_triangle); no edge subdivision is a forward descendant, because forward moves (2-3 and 1-4) only add edges (ForwardMoves.edges_subset) while the subdivision at an edge deletes it (not_forwardMoves_starAt_edge). Piece p4 of PL7a, with LL-0586 for edges. Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions. Lickorish's Corollary 5.8 itself, in every dimension, for manifolds closed or with boundary and every interior face, with no shellability hypothesis, is bistellarEquivIn_starAt_of_notMem_bd (Lightlike/PL/PachnerBoundary.lean, the entry on that file); the forward moves here are a finer, three-dimensional statement."
   since: unreleased
 - id: LL-0586
   title: "The stellar subdivision of a combinatorial 3-complex at an edge AB whose link is a cycle of at least three tetrahedra and whose vertex A has a 2-sphere link has a common forward descendant with the complex"
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarEdge.lean
-  decls: [Lightlike.PR.commonForward_starAt_edge]
+  decls: [Lightlike.PR.commonForward_starAt_edge, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "At an edge of degree d >= 3 of a closed combinatorial 3-manifold, the complex and its stellar subdivision at the edge have a common forward descendant (commonForward_starAt_edge): the complex reaches it by one 1-4 move and d - 2 2-3 moves, the subdivision by one 2-3 move. With LL-0585 this is piece p4 of PL7a: an edge subdivision is not itself forward (LL-0585), so the forward route meets it at a common descendant."
+  note: "At an edge of degree d >= 3 of a closed combinatorial 3-manifold, the complex and its stellar subdivision at the edge have a common forward descendant (commonForward_starAt_edge): the complex reaches it by one 1-4 move and d - 2 2-3 moves, the subdivision by one 2-3 move. With LL-0585 this is piece p4 of PL7a: an edge subdivision is not itself forward (LL-0585), so the forward route meets it at a common descendant. Lickorish's Corollary 5.8 itself, in every dimension, for manifolds closed or with boundary and every interior face, with no shellability hypothesis, is bistellarEquivIn_starAt_of_notMem_bd (Lightlike/PL/PachnerBoundary.lean, the entry on that file); the forward moves here are a finer, three-dimensional statement."
   since: unreleased
 - id: LL-0587
   title: "The intrinsic EPRL vertex is the vertex of the 4-simplex with the virtual spins rewritten by the transition matrices between the positional and the sorted channel (the exact overlap of the two orthonormal bases, with the sign nodeEta), and at γ = 1 the EPRL state sum on a closed 4-complex is the sum over the triangle colourings and the virtual spins of the triangle constraints times the sign of the link orientations (a function of the colouring) times the Ooguri weight; the sign is 1 (LL-0603)"
@@ -8814,12 +8812,12 @@
   title: The stellar subdivision of a closed combinatorial 3-manifold at any triangle is reached by forward moves, and at any edge has a common forward descendant with the complex
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarManifold.lean
-  decls: [Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold, Lightlike.PR.edgeData_of_isCombManifold]
+  decls: [Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold, Lightlike.PR.edgeData_of_isCombManifold, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd]
   status: proven
   tier: established
   source: pending
   review: kernel-checked
-  note: "For every closed combinatorial 3-manifold K (IsCombManifold: every vertex link is a combinatorial 2-sphere) and a fresh vertex: at every triangle ABC of K, a 1-4 move and a 2-3 move give the stellar subdivision (ForwardMoves.exists_starAt_triangle_of_isCombManifold); at every edge AB of K, the edge star realises the stellar subdivision and has a common forward descendant with K (commonForward_starAt_edge_of_isCombManifold). These are ForwardMoves.exists_starAt_triangle (LL-0585) and commonForward_starAt_edge (LL-0586) with their hypotheses on the star derived from the manifold condition: the triangle lies in exactly two tetrahedra because every edge of the 2-sphere link of A lies in exactly two triangles (IsSphere2.closed), and the tetrahedra around AB form one cycle (edgeData_of_isCombManifold) because the link of B in the link of A is 2-regular and connected (IsSurfaceSphere.link), hence a cycle (PL.CycleGraph.exists_enum). Non-vacuity: the boundary of the 4-simplex (isCombManifold_bdry4), with both theorems applied to it. Piece p4 of PL7a."
+  note: "For every closed combinatorial 3-manifold K (IsCombManifold: every vertex link is a combinatorial 2-sphere) and a fresh vertex: at every triangle ABC of K, a 1-4 move and a 2-3 move give the stellar subdivision (ForwardMoves.exists_starAt_triangle_of_isCombManifold); at every edge AB of K, the edge star realises the stellar subdivision and has a common forward descendant with K (commonForward_starAt_edge_of_isCombManifold). These are ForwardMoves.exists_starAt_triangle (LL-0585) and commonForward_starAt_edge (LL-0586) with their hypotheses on the star derived from the manifold condition: the triangle lies in exactly two tetrahedra because every edge of the 2-sphere link of A lies in exactly two triangles (IsSphere2.closed), and the tetrahedra around AB form one cycle (edgeData_of_isCombManifold) because the link of B in the link of A is 2-regular and connected (IsSurfaceSphere.link), hence a cycle (PL.CycleGraph.exists_enum). Non-vacuity: the boundary of the 4-simplex (isCombManifold_bdry4), with both theorems applied to it. Piece p4 of PL7a. Lickorish's Corollary 5.8 itself, in every dimension, for manifolds closed or with boundary and every interior face, with no shellability hypothesis, is bistellarEquivIn_starAt_of_notMem_bd (Lightlike/PL/PachnerBoundary.lean, the entry on that file); the forward moves here are a finer, three-dimensional statement."
   since: unreleased
 - id: LL-0664
   title: A finite connected 2-regular graph is a cycle, its vertices listed in cyclic order
@@ -10547,4 +10545,30 @@
       - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
   review: kernel-checked
   note: "Le Gall–Miermont Corollary 5.6, unconditionally: for n ≥ 1 the rooted planar maps with n edges and the rooted quadrangulations with n faces are equinumerous (Tutte's bijection, mapsEquivQuadrangulations), with #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) and (n + 2)·#M_n = 2·3ⁿ·Cat_n (card_rootedPlanarMap). It follows from the Cori–Vauquelin–Schaeffer bijection (cvsBijection, in CvsSurj.lean), the count 3ⁿ Cat_n of labelled trees and the n + 2 choices of a pointed vertex (cardPointedQuadrangulation). At n = 3 the formula gives 2·27·720/(6·120) = 54 = #M_3 (card_rootedPlanarMap_three, by arithmetic, no enumeration); with the kernel counts #M_1 = 2 and #M_2 = 9 this is t1 (card_rootedPlanarMap_one_two_three). With connectivity dropped there are more than 54 rooted maps with 3 edges and Euler characteristic 2 (formula_lt_card_rootedEulerTwo, from card_rootedEulerTwo_gt)."
+  since: unreleased
+- id: LL-0797
+  title: A combinatorial manifold, closed or with boundary, is bistellar equivalent to its stellar subdivision at any interior face, in every dimension, with no shellability hypothesis on the link of the face
+  area: PL
+  file: Lightlike/PL/PachnerBoundary.lean
+  decls: [Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_link, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd_nonvacuous, Lightlike.PL.SComplex.bistellarEquivIn_starAt_simplex_top]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: lickorish-1999, location: "Corollary 5.8", check: "shellable"}
+  review: kernel-checked
+  note: "Compared with Lickorish (1999), Corollary 5.8 (read): for a combinatorial n-manifold M (Definition 2.2), a face A in M - ∂M with shellable link lk(A, M) and a vertex a not in M, M ≈ (A, a)M (Definition 5.6: bistellar moves and simplicial isomorphisms). bistellarEquivIn_starAt_of_notMem_bd: for every combinatorial n-manifold K, closed or with boundary (IsMfdIn true n K: every vertex link a PL sphere or ball), every face A of K outside its boundary K.bd (the faces lying in a nonempty face whose link is a PL ball, the boundary of Lickorish §3) and every vertex a not in K, inside an infinite vertex type, K and (A, a)K are related by bistellar moves alone. In the title, an interior face means exactly a face of K not in K.bd. More general than the source: no shellability hypothesis (the link of an interior face is a PL sphere, IsMfdIn.mem_bd_iff), and no simplicial isomorphisms. A is nonempty since the empty face lies in K.bd. bistellarEquivIn_starAt_of_link: the same for any complex and any nonempty face whose link is stellar equivalent to the boundary of a simplex. Extends bistellarEquivIn_starAt (closed manifolds, Lightlike/PL/PachnerMain.lean). Non-vacuity: two triangles glued along the edge {1,2}, at that interior edge, with the boundary edge {0,1} as a control (bistellarEquivIn_starAt_of_notMem_bd_nonvacuous), and a triangle at its top face (bistellarEquivIn_starAt_simplex_top)."
+  since: unreleased
+- id: LL-0798
+  title: "For γ > 1 the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^{-M}) for every M when the data admit no SU(2) gluing solution for the spins k = j⁺ − j⁻"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/EPRL/EprlHighDecay.lean
+  decls: [Lightlike.Asymptotics.EPRL.eprlVertexHigh_coh_decay_of_no_gluing, Lightlike.Asymptotics.EPRL.eprlCohHigh_exp_decay_of_no_gluing, Lightlike.Asymptotics.EPRL.eprlCohHigh, Lightlike.Asymptotics.EPRL.prod_edgePsi_lt_one, Lightlike.Asymptotics.EPRL.eprlCohHigh_oneData_decay]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: bdfgh-2009, location: "eq. (22)", check: "supressed"}
+  review: kernel-checked
+  note: "Case 3 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann for γ > 1, in the reading used for 0 < γ < 1 (LL-0119). eprlCohHigh n m g is the γ > 1 vertex contracted with the coherent intertwiners (the left side of eprlVertexHigh_coherent); n and m are the doubled j⁺ and j⁻ of the ten edges. If no X in SU(2)^5 has |F_k(X)| = 1 for k = n − m, then λ^M |eprlCohHigh(λn, λm) g| → 0 for every M (eprlVertexHigh_coh_decay_of_no_gluing). The stronger bound C (λ+1)^20 q^λ with q < 1 is eprlCohHigh_exp_decay_of_no_gluing. Route, following the source's integral form (19): the vertex is a Spin(4)^5 integral of ten edge forms (eprlVertexHigh_edgeForms). Each edge form is (n+1)(m+1) times a Spin(4) integral of two leg amplitudes (edgeForm_eq_integral). With |c₀| ≤ 1 (proved, norm_c0Low_le, since Y_low stays abstract), each leg amplitude is bounded by SU(2) overlaps raised to the spins (norm_edgeAmp_smul_le). A profile equal to 1 makes the self-dual frames glue on every edge with k > 0 (prod_edgePsi_lt_one), and compactness gives a maximum below 1 (exists_prod_edgePsi_le). Non-vacuity: the identity data with doubled spins 2 and 1 on every edge (eprlCohHigh_oneData_decay, from oneData_not_glued). Wrong input: for m = n the hypothesis fails for all data (gluing_of_eq). Differences from the source: (1) the hypothesis is no SU(2) gluing solution for the spins k, not 'neither a non-degenerate 4-geometry nor a vector geometry'. By the source's (39) the γ > 1 critical points are those of (37), as for γ < 1. For data that satisfy closure the readings agree through the source's section 5.2, which is not formalized. (2) The spins are any m ≤ n rather than j^± = |1 ± γ| k/2, which is more general. (3) The sign (−1)^χ' and the normalisation are not compared; they do not affect o(λ^{-M})."
   since: unreleased

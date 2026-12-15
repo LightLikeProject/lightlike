@@ -40,6 +40,7 @@ import Lightlike.Asymptotics.EPRL.EprlCoherentNodeIdentity
 import Lightlike.Asymptotics.EPRL.EprlCoherentPullback
 import Lightlike.Asymptotics.EPRL.EprlCoherentVertex
 import Lightlike.Asymptotics.EPRL.EprlHighEdge
+import Lightlike.Asymptotics.EPRL.EprlHighDecay
 import Lightlike.Asymptotics.EPRL.EprlHighEdgeForms
 import Lightlike.Asymptotics.EPRL.EprlHighLeg
 import Lightlike.Asymptotics.EPRL.EprlHighLegs
@@ -1459,6 +1460,7 @@ import Lightlike.PL.Manifold
 import Lightlike.PL.MathlibBridge
 import Lightlike.PL.Pachner
 import Lightlike.PL.PachnerMain
+import Lightlike.PL.PachnerBoundary
 import Lightlike.PL.PachnerMoves
 import Lightlike.PL.PachnerPL
 import Lightlike.PL.MoveDimension

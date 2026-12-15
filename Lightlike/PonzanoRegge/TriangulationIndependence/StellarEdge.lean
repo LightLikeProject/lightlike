@@ -14,6 +14,10 @@ moves keep every edge). It is reached as a common forward descendant instead
   `forwardMoves_grown`: one 1-4 move and `n - 2` 2-3 moves.
 * From the star: one 2-3 move on `{a, c (n - 1), c 0}` with apexes `A` and `B` brings the edge `AB`
   back and gives the same complex.
+In every dimension, and for manifolds with boundary, the bistellar equivalence of a combinatorial manifold with
+its stellar subdivision at any interior face (Lickorish 1999, Corollary 5.8, without the shellability hypothesis) is
+`Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd` in `Lightlike/PL/PachnerBoundary.lean`; the forward
+moves of this file are a finer, three-dimensional statement.
 -/
 
 open Finset Lightlike.PL Lightlike.PL.SComplex
