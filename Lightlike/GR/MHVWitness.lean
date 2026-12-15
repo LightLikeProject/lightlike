@@ -179,10 +179,10 @@ lemma l1_B {m d' : ℕ} (h3 : 3 ≤ d') (hd' : d' ≤ m + 1) :
   simp only [one_ne_zero, ite_false, ite_true]
   rw [sum_insert (by simp; omega), sum_pair (by omega)]
   simp only [vB, show (2 : ℕ) ≠ d' by omega, ite_false, ite_true, show m + 2 ≠ d' by omega]
-  ext i; fin_cases i <;> simp [e0, e1] <;> push_cast <;> ring
+  ext i; fin_cases i <;> simp [e0, e1]; ring
 
 lemma momRange_B {m d d' : ℕ} (hd : 2 ≤ d) (hdd : d < d') (hd' : d' ≤ m + 1) (b : ℕ) (hb : 2 ≤ b)
-    (hbd : b < d' → b = d) (hbd' : d' ≤ b → b = d') :
+    (_hbd : b < d' → b = d) (hbd' : d' ≤ b → b = d') :
     momRange (wMom m {2, d', m + 2} (vB d')) 1 b = nullMom ![-((m : ℂ) + 4), -(d' : ℂ)] (wLt 1) +
       (nullMom e0 (wLt 2) + if d' ≤ b then nullMom e1 (wLt d') else 0) := by
   have h3 : 3 ≤ d' := by omega
@@ -194,11 +194,11 @@ lemma momRange_B {m d d' : ℕ} (hd : 2 ≤ d) (hdd : d < d') (hd' : d' ≤ m + 
   by_cases hb' : d' ≤ b
   · have hf : ({2, d', m + 2} : Finset ℕ).filter (fun s => 2 ≤ s ∧ s ≤ b) = {2, d'} := by
       ext s; simp; omega
-    rw [hf, sum_pair (by omega), if_pos hb']
+    rw [hf, sum_pair (by omega), ite_eq_left hb']
     simp [vB, show (2 : ℕ) ≠ d' by omega]
   · have hf : ({2, d', m + 2} : Finset ℕ).filter (fun s => 2 ≤ s ∧ s ≤ b) = {2} := by
       ext s; simp; omega
-    rw [hf, sum_singleton, if_neg hb', add_zero]
+    rw [hf, sum_singleton, ite_eq_right hb', add_zero]
     simp [vB, show (2 : ℕ) ≠ d' by omega]
 
 /-- **Witness for distinct poles**: for `2 ≤ d < d' ≤ m + 1`, the cross-multiplied difference of the poles
@@ -213,7 +213,7 @@ theorem wit_inj {m d d' : ℕ} (hd : 2 ≤ d) (hdd : d < d') (hd' : d' ≤ m + 1
   have e1' : momRange p 1 d = _ := momRange_B hd hdd hd' d hd (fun _ => rfl) (fun h => absurd h (by omega))
   have e2' : momRange p 1 d' = _ := momRange_B hd hdd hd' d' (by omega) (fun h => absurd h (by omega)) (fun _ => rfl)
   have er : r = nullMom ![-((m : ℂ) + 4), -(d' : ℂ)] (wLt 0) := by simp only [r, l1_B h3 hd']
-  rw [e1', e2', er, if_neg (by omega), if_pos le_rfl, add_zero]
+  rw [e1', e2', er, ite_eq_right (by omega), ite_eq_left le_rfl, add_zero]
   simp only [mdot_add_left, mdot_add_right, mdot_nullMom_two, angleBr_wLt, squareBr_eq]
   simp [e0, e1]
   ring_nf
@@ -245,7 +245,7 @@ lemma l0_C {m j k : ℕ} (hj : 2 ≤ j) (hk : 2 ≤ k) (hjk : j ≠ k) (hjm : j 
   simp only [vC, ite_true, hjk.symm, ite_false]
   ext i; fin_cases i <;> simp [e0, e1]
 
-lemma lj_C {m j k : ℕ} (hj : 2 ≤ j) (hk : 2 ≤ k) (hjk : j ≠ k) (hjm : j ≤ m + 2) (hkm : k ≤ m + 2) :
+lemma lj_C {m j k : ℕ} (hj : 2 ≤ j) (hk : 2 ≤ k) (_hjk : j ≠ k) (hjm : j ≤ m + 2) (hkm : k ≤ m + 2) :
     solveL m (wL {j, k} (vC j)) wLt j = e0 := by
   rw [solveL_w m (by intro s hs; simp at hs ⊢; omega)]
   simp [show j ≠ 0 by omega, show j ≠ 1 by omega, wL, vC]
@@ -254,14 +254,14 @@ lemma lj_C {m j k : ℕ} (hj : 2 ≤ j) (hk : 2 ≤ k) (hjk : j ≠ k) (hjm : j 
 theorem wit_sq_one {m j k : ℕ} (hj : 2 ≤ j) (hk : 2 ≤ k) (hjk : j ≠ k) (hjm : j ≤ m + 2) (hkm : k ≤ m + 2) :
     squareBr (solveL m (wL {j, k} (vC j)) wLt 1) (solveL m (wL {j, k} (vC j)) wLt j) ≠ 0 := by
   rw [l1_C hj hk hjk hjm hkm, lj_C hj hk hjk hjm hkm, squareBr_eq]
-  simp [e0, e1]; omega
+  simp [e0]; omega
 
 /-- **Witness for `[1 0] ≠ 0`** (`2 ≤ j, k ≤ m + 2`, `j ≠ k`): `[1 0] = k − j`. -/
 theorem wit_sq_one_zero {m j k : ℕ} (hj : 2 ≤ j) (hk : 2 ≤ k) (hjk : j ≠ k) (hjm : j ≤ m + 2)
     (hkm : k ≤ m + 2) :
     squareBr (solveL m (wL {j, k} (vC j)) wLt 1) (solveL m (wL {j, k} (vC j)) wLt 0) ≠ 0 := by
   rw [l1_C hj hk hjk hjm hkm, l0_C hj hk hjk hjm hkm, squareBr_eq]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   ring_nf
   rw [sub_ne_zero]; exact_mod_cast hjk.symm
 
@@ -324,7 +324,7 @@ lemma l1_D {M : ℕ} (hM : 2 ≤ M) : solveL M (wL {2, 3, M + 2} vD) wLt 1 = ![-
   simp only [one_ne_zero, ite_false, ite_true]
   rw [sum_insert (by simp; omega), sum_pair (by omega)]
   simp only [vD, show (2 : ℕ) ≠ 3 by omega, ite_false, ite_true, show M + 2 ≠ 3 by omega]
-  ext i; fin_cases i <;> simp [e0, e1] <;> ring
+  ext i; fin_cases i <;> simp [e0, e1]; ring
 
 lemma chanP_D {M d : ℕ} (hM : 2 ≤ M) (hd : 3 ≤ d) (hdM : d ≤ M + 1) :
     chanP (solveL M (wL {2, 3, M + 2} vD) wLt) wLt d =
@@ -400,7 +400,7 @@ theorem wit_pole_hat {M d : ℕ} (hM : 2 ≤ M) (hd : 3 ≤ d) (hdM : d ≤ M + 
       ![1, ((3 : ℕ) : ℂ)] 1 * ![(M : ℂ) + 2, 3 * ((M : ℂ) + 2)] 0) -
       3 * (![1, ((2 : ℕ) : ℂ)] 0 * ![(M : ℂ) + 2, 3 * ((M : ℂ) + 2)] 1 -
         ![1, ((2 : ℕ) : ℂ)] 1 * ![(M : ℂ) + 2, 3 * ((M : ℂ) + 2)] 0)) = 9 * ((M : ℂ) + 2) ^ 2 := by
-    simp; push_cast; ring
+    simp; ring
   rw [this]; exact mul_ne_zero (by norm_num) (pow_ne_zero 2 h)
 
 lemma hatOneC_A {M d : ℕ} (hd : 2 ≤ d) (hdM : d ≤ M + 1) :
@@ -414,7 +414,7 @@ lemma hatOneC_A {M d : ℕ} (hd : 2 ≤ d) (hdM : d ≤ M + 1) :
     simp only [one_ne_zero, ite_false, ite_true]
     rw [sum_pair (by omega)]
     simp only [vA, ite_true, show M + 2 ≠ 2 by omega, ite_false]
-    ext i; fin_cases i <;> simp [e0, e1] <;> ring
+    ext i; fin_cases i <;> simp [e0, e1]
   rw [hl1]
   simp only [mdot_add_left, mdot_add_right, mdot_nullMom_two, angleBr_wLt, squareBr_eq]
   ext i; fin_cases i <;> simp [e0, e1, wLt] <;> ring

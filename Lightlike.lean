@@ -598,6 +598,11 @@ import Lightlike.GR.MHVFour
 import Lightlike.GR.MHVMax
 import Lightlike.GR.MHVChart
 import Lightlike.GR.MHVDense
+import Lightlike.GR.MHVWitness
+import Lightlike.GR.MHVGeneric
+import Lightlike.GR.MHVGenericCond
+import Lightlike.GR.MHVGenericDense
+import Lightlike.GR.MHVGenericAmp
 import Lightlike.GR.TestsMHVFive
 import Lightlike.GR.TestsMHVInduction
 import Lightlike.GR.TestsMHVSeven

@@ -299,4 +299,135 @@ theorem trueAmp_eq_ptN_generic (m j : ℕ) (hj : 1 ≤ j) (hjm : j ≤ m + 2) (l
   · have := hx.2.2 (g ⟨t, by omega⟩) ⟨_, rfl⟩
     simpa [g, hn] using this
 
+/-! ### Non-vacuity, and a control with the wrong negative gluon -/
+
+lemma witX_of_K {M : ℕ} {g : Kin → ℂ} (S : Finset ℕ) (v : ℕ → Fin 2 → ℂ)
+    (hloc : ∀ K K', Agree M K K' → g K = g K') (h : g (wK M S v) ≠ 0) : WitX M g := by
+  have hK := kinOK_wK M S v
+  refine ⟨restrictK (M + 3) (wK M S v), fun x y hxy => hK.2 x y (by omega) (by omega) (fun e => hxy (Fin.ext e)), ?_⟩
+  rw [hloc _ _ (agree_kin_restrictK hK)]
+  exact h
+
+/-- **A good point for countably many analytic, somewhere nonzero conditions.** -/
+theorem exists_good {m : ℕ} (G : Set (Kin → ℂ)) (hG : G.Countable) (hA : ∀ g ∈ G, AnaCond m g)
+    (hW : ∀ g ∈ G, WitX m g) : ∃ x ∈ Ugen (m + 3), ∀ g ∈ G, g (kin m x) ≠ 0 := by
+  have h := subset_closure_countable (isOpen_Ugen (m + 3)) (isPreconnected_Ugen (m + 3))
+    ((fun g => fun x => g (kin m x)) '' G) (hG.image _)
+    (by rintro _ ⟨g, hg, rfl⟩; exact hA g hg _ _ (anaKin_kin m))
+    (by rintro _ ⟨g, hg, rfl⟩; exact hW g hg)
+  have hx : ((0, fun a => wLt a) : Free (m + 3)) ∈ Ugen (m + 3) := fun a b hab =>
+    angleBr_wLt_ne fun e => hab (Fin.ext e)
+  obtain ⟨y, hy⟩ := closure_nonempty_iff.1 ⟨_, h hx⟩
+  exact ⟨y, hy.1, fun g hg => hy.2 _ ⟨g, hg, rfl⟩⟩
+
+lemma squareBr_e1_smul_e0 (c : ℂ) : squareBr e1 (c • e0) = c := by simp [squareBr_eq, e0, e1]
+
+/-- **Non-vacuity.** For every `m` and `j`, the hypotheses of `trueAmp_eq_ptN_generic` hold (with the references
+`|q] = ⟨q| = e₁`) at some kinematics, where moreover the Parke-Taylor amplitudes with the negative gluons `0, j` and
+`0, j'` differ for any other `j' ≤ m + 2`. -/
+theorem trueAmp_eq_ptN_generic_nonvacuous (m j : ℕ) (hj : 1 ≤ j) (hjm : j ≤ m + 2) (j' : ℕ) (hj' : j' ≤ m + 2) :
+    ∃ l lt : ℕ → Fin 2 → ℂ,
+      momRange (fun t => nullMom (l t) (lt t)) 0 (m + 2) = 0 ∧
+      (∀ c d, c < d → d ≤ m + 1 → ¬ (c = 0 ∧ d = m + 1) →
+        mdot (momRange (fun t => nullMom (l t) (lt t)) c d) (momRange (fun t => nullMom (l t) (lt t)) c d) ≠ 0) ∧
+      (∀ t ≤ m + 2, angleBr (lt t) (lt (cycSucc m t)) ≠ 0) ∧
+      (∀ t ≤ m + 2, (t = 0 ∨ t = j) → squareBr e1 (l t) ≠ 0) ∧
+      (∀ t ≤ m + 2, ¬ (t = 0 ∨ t = j) → angleBr e1 (lt t) ≠ 0) ∧
+      (j' ≠ j → ptN m j lt ≠ ptN m j' lt) := by
+  let s0 : Kin → ℂ := fun K => squareBr e1 (K.1 0)
+  let sj : Kin → ℂ := fun K => squareBr e1 (K.1 j)
+  let w : Kin → ℂ := fun K =>
+    if j' = j then 1 else angleBr (K.2 0) (K.2 j) ^ 4 - angleBr (K.2 0) (K.2 j') ^ 4
+  let G : Set (Kin → ℂ) := (Set.range fun q : ℕ × ℕ => lcond m j 6 q.1 q.2) ∪
+    (Set.range fun t : ℕ => lcond m j 13 t 0) ∪ {s0, sj, w}
+  have hS2 : ({2} : Finset ℕ) ⊆ Ico 2 (m + 3) := by intro s hs; simp at hs ⊢; omega
+  obtain ⟨x, hx, hgood⟩ := exists_good (m := m) G
+    (((Set.countable_range _).union (Set.countable_range _)).union (Set.toFinite _).countable)
+    (by
+      rintro g ((⟨q, rfl⟩ | ⟨t, rfl⟩) | hg)
+      · exact anaCond_lcond _ _ _ _ _
+      · exact anaCond_lcond _ _ _ _ _
+      · rcases hg with rfl | rfl | rfl
+        · exact fun N Φ h => anaS_squareBr (anaV_const e1) (h.l 0)
+        · exact fun N Φ h => anaS_squareBr (anaV_const e1) (h.l j)
+        · intro N Φ h
+          by_cases hjj : j' = j
+          · simp only [w, hjj, ite_true]; exact anaS_const 1
+          · simp only [w, hjj, ite_false]
+            exact anaS_sub (AnalyticOnNhd.pow (h.angleBr 0 j) 4) (AnalyticOnNhd.pow (h.angleBr 0 j') 4))
+    (by
+      rintro g ((⟨q, rfl⟩ | ⟨t, rfl⟩) | hg)
+      · rcases Nat.eq_zero_or_pos m with rfl | hm
+        · refine witX_of_wK hjm (lcond_wK_one ?_)
+          simp only [lcond]
+          rw [ite_eq_right (by unfold ChanOK; omega)]
+        · exact witX_lcond hm hjm 6 q.1 q.2
+      · refine witX_of_wK hjm (S := ∅) (v := 0) ?_
+        by_cases ht : t ≤ m + 2
+        · simp only [lcond, ite_eq_left ht]
+          show angleBr e1 (wLt t) ≠ 0
+          rw [angleBr_e1_wLt]; exact neg_ne_zero.2 one_ne_zero
+        · simp only [lcond, ite_eq_right ht, Pi.one_apply]; exact one_ne_zero
+      · rcases hg with rfl | rfl | rfl
+        · refine witX_of_K {2} (fun _ => e0) (fun K K' h => by simp only [s0, (h 0 (by omega)).1]) ?_
+          simp only [s0, wK, solveL_w m hS2, ite_true, Finset.sum_singleton, squareBr_e1_smul_e0]
+          norm_num
+        · rcases Nat.lt_or_ge j 2 with hj2 | hj2
+          · have hj1 : j = 1 := by omega
+            refine witX_of_K {2} (fun _ => e0) (fun K K' h => by simp only [sj, (h j hjm).1]) ?_
+            simp only [sj, wK, hj1, solveL_w m hS2, one_ne_zero, ite_false, ite_true, Finset.sum_singleton,
+              ← neg_smul, squareBr_e1_smul_e0]
+            norm_num
+          · have hSj : ({j} : Finset ℕ) ⊆ Ico 2 (m + 3) := by intro s hs; simp at hs ⊢; omega
+            refine witX_of_K {j} (fun _ => e0) (fun K K' h => by simp only [sj, (h j hjm).1]) ?_
+            simp only [sj, wK, solveL_w m hSj, show j ≠ 0 by omega, show j ≠ 1 by omega, ite_false, wL,
+              Finset.mem_singleton, ite_true]
+            rw [show e0 = (1 : ℂ) • e0 from (one_smul _ _).symm, squareBr_e1_smul_e0]; exact one_ne_zero
+        · refine witX_of_K ∅ 0 (fun K K' h => by
+            simp only [w]; rw [(h 0 (by omega)).2, (h j hjm).2, (h j' hj').2]) ?_
+          by_cases hjj : j' = j
+          · simp only [w, hjj, ite_true]; exact one_ne_zero
+          · simp only [w, hjj, ite_false, wK]
+            rw [angleBr_wLt, angleBr_wLt, sub_ne_zero]
+            intro h
+            apply hjj
+            have h' : ((j : ℕ) : ℂ) ^ 4 = ((j' : ℕ) : ℂ) ^ 4 := by simpa using h
+            exact_mod_cast (Nat.pow_left_injective (by norm_num : 4 ≠ 0) (by exact_mod_cast h')).symm)
+  set K := kin m x
+  have hK := kinOK_kin hx
+  have h6 : ∀ c d, lcond m j 6 c d K ≠ 0 := fun c d => hgood _ (Or.inl (Or.inl ⟨(c, d), rfl⟩))
+  have h13 : ∀ t, lcond m j 13 t 0 K ≠ 0 := fun t => hgood _ (Or.inl (Or.inr ⟨t, rfl⟩))
+  have h0 : s0 K ≠ 0 := hgood _ (Or.inr (by simp))
+  have hjj : sj K ≠ 0 := hgood _ (Or.inr (by simp))
+  have hw : w K ≠ 0 := hgood _ (Or.inr (by simp))
+  have hPT : ∀ t ≤ m + 2, angleBr (K.2 t) (K.2 (cycSucc m t)) ≠ 0 := fun t ht =>
+    hK.2 t _ ht (by unfold cycSucc; split_ifs <;> omega) (by unfold cycSucc; split_ifs <;> omega)
+  refine ⟨K.1, K.2, hK.1, fun c d hcd hd hn => ?_, hPT, fun t ht htj => ?_, fun t ht htj => ?_, fun hne => ?_⟩
+  · exact ite_apply_ne (h6 c d) (by unfold ChanOK; omega)
+  · rcases htj with rfl | rfl
+    · exact h0
+    · exact hjj
+  · exact ite_apply_ne (h13 t) ht
+  · simp only [w, hne, ite_false, sub_ne_zero] at hw
+    simp only [ptN, parkeTaylor]
+    intro h
+    exact hw ((div_left_inj' (cycDen_ne_zero hPT)).1 h)
+
+/-- **Control: the wrong negative gluon.** For `j' ≠ j`, the amplitude with the negative gluons `0, j` differs from
+the Parke-Taylor amplitude with the negative gluons `0, j'` at a kinematics satisfying all the hypotheses of
+`trueAmp_eq_ptN_generic`. -/
+theorem trueAmp_ne_ptN_wrong_neg (m j j' : ℕ) (hj : 1 ≤ j) (hjm : j ≤ m + 2) (hj' : j' ≤ m + 2) (hne : j' ≠ j) :
+    ∃ l lt : ℕ → Fin 2 → ℂ,
+      momRange (fun t => nullMom (l t) (lt t)) 0 (m + 2) = 0 ∧
+      (∀ c d, c < d → d ≤ m + 1 → ¬ (c = 0 ∧ d = m + 1) →
+        mdot (momRange (fun t => nullMom (l t) (lt t)) c d) (momRange (fun t => nullMom (l t) (lt t)) c d) ≠ 0) ∧
+      (∀ t ≤ m + 2, angleBr (lt t) (lt (cycSucc m t)) ≠ 0) ∧
+      (∀ t ≤ m + 2, (t = 0 ∨ t = j) → squareBr e1 (l t) ≠ 0) ∧
+      (∀ t ≤ m + 2, ¬ (t = 0 ∨ t = j) → angleBr e1 (lt t) ≠ 0) ∧
+      trueAmp m j l lt e1 e1 ≠ ptN m j' lt := by
+  obtain ⟨l, lt, hc, hp, hPT, hS, hA, hw⟩ := trueAmp_eq_ptN_generic_nonvacuous m j hj hjm j' hj'
+  refine ⟨l, lt, hc, hp, hPT, hS, hA, ?_⟩
+  rw [trueAmp_eq_ptN_generic m j hj hjm l lt e1 e1 hc hp hPT hS hA]
+  exact hw hne
+
 end Lightlike.SpinorHelicity

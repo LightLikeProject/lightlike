@@ -111,7 +111,7 @@ lemma poleMomC_eq (l lt : ℕ → Fin 2 → ℂ) {d : ℕ} (hd : 1 ≤ d) (hD : 
 /-- `2 (P·r) ⟨1̂| = hatOneC`. -/
 lemma hatOneC_eq (l lt : ℕ → Fin 2 → ℂ) (d : ℕ) (hD : mdot (chanP l lt d) (rvec l lt) ≠ 0) :
     hatOneC l lt d = (2 * mdot (chanP l lt d) (rvec l lt)) • ltHat lt (zpole l lt d) 1 := by
-  rw [ltHat, ite_cond_eq_true _ _ (eq_self 1), zpole_eq, hatOneC, smul_sub, smul_smul]
+  rw [ltHat, ite_eq_left (rfl : 1 = 1), zpole_eq, hatOneC, smul_sub, smul_smul]
   congr 2
   field_simp
 
@@ -243,18 +243,18 @@ theorem gmax_of_Fset : ∀ m j, 1 ≤ j → j ≤ m + 2 → ∀ K : Kin, KinOK m
     unfold Gmax
     refine ⟨⟨hj, hjm⟩, ?_⟩
     by_cases h2 : 2 ≤ j
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       have hF' : ∀ g ∈ LocalF (m + 1) j ∪ (fun g => g ∘ red) '' Fset m (j - 1), g K ≠ 0 := by
-        intro g hg; apply hF; unfold Fset; rw [if_pos h2]; exact hg
+        intro g hg; apply hF; unfold Fset; rw [ite_eq_left h2]; exact hg
       refine ⟨farData_of_lcond h2 hjm hK fun τ a b => hF' _ (Or.inl (lcond_mem _ _ τ a b)), ?_⟩
       exact gmax_of_Fset m (j - 1) (by omega) (by omega) (red K) hK.red
         fun g hg => hF' (g ∘ red) (Or.inr ⟨g, hg, rfl⟩)
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       have hj1 : j = 1 := by omega
       subst hj1
       have hF' : ∀ g ∈ LocalF (m + 1) 1 ∪ (fun g => g ∘ rot (m + 1)) ''
           (LocalF (m + 1) (m + 3) ∪ (fun g => g ∘ red) '' Fset m (m + 2)), g K ≠ 0 := by
-        intro g hg; apply hF; unfold Fset; rw [if_neg h2]; exact hg
+        intro g hg; apply hF; unfold Fset; rw [ite_eq_right h2]; exact hg
       refine ⟨⟨hK.1, fun d hd hdm => ?_⟩, fun a b hab => hK.2 a b (by omega) (by omega) (fun h => hab (Fin.ext h)),
         ?_, ?_⟩
       · exact ite_apply_ne (hF' _ (Or.inl (lcond_mem (m + 1) 1 12 d 0))) ⟨hd, hdm⟩
