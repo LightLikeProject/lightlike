@@ -151,7 +151,9 @@ the ten links of `K₅` [43], [44], and on a closed complex the sum over the lab
 projectors [46]. Relabelling the vertices by a permutation `σ` reverses the orientation of the links of the pairs of
 vertices that `σ` inverts [45], [47], [48], and the sign `(-1)` to the number of reversed links is even on a closed complex
 because the sum of the colours of the link of an edge is even [49], [50]; so the state sum is the same for every order of the
-vertices, also with the tetrahedra glued through `ε` [52]. Since every tetrahedron of a closed complex has two incidences,
+vertices, also with the tetrahedra glued through `ε` [52]. The contraction of any node tensors in the span of the sorted
+intertwiners is the same combination of the sorted vertex, so the vertex is one contraction in every basis of the
+tetrahedra [53]. Since every tetrahedron of a closed complex has two incidences,
 its label sum is a Gram kernel of the sorted intertwiners, and the state sum is the same with the tetrahedra labelled in
 any family spanning their invariants [53]. Exchanging the two factors of Spin(4), the opposite orientation of
 ℝ⁴ (γ ↦ -γ), leaves the vertex and the state sum unchanged [38]. On the boundary of the 5-simplex with the cutoff of the bone
@@ -305,8 +307,8 @@ contraction of the definition in the source.
 51. Lightlike/SpinFoam/EPRLStateSum/LinkSignEven.lean - `SpinFoam.EPRLStateSum.linkSign_of_tetPar`, `SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum`
 52. Lightlike/SpinFoam/EPRLStateSum/RelabelAmplitude.lean - `SpinFoam.EPRLStateSum.Znet_relabel_eq`, `SpinFoam.EPRLStateSum.amplitudeI_one_relabel`,
     `SpinFoam.EPRLStateSum.amplitudeIeps_relabel`
-53. Lightlike/SpinFoam/EPRLStateSum/BasisFree.lean - `SpinFoam.EPRLStateSum.amplitudeIB_eq_amplitudeI`,
-    `SpinFoam.EPRLStateSum.sum_prod_vertex_eq`
+53. Lightlike/SpinFoam/EPRLStateSum/BasisFree.lean - `SpinFoam.EPRLStateSum.contract5_eq_sum_simpEIAux`,
+    `SpinFoam.EPRLStateSum.amplitudeIB_eq_amplitudeI`, `SpinFoam.EPRLStateSum.Trust.amplitudeIB_drop_tet`
 
 ## References
 

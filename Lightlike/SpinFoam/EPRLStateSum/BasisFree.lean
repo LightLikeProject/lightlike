@@ -1,6 +1,7 @@
 import Lightlike.SpinFoam.EPRLStateSum.NetworkCovariance
 import Lightlike.Recoupling.Span
 import Lightlike.SpinFoam.EPRLStateSum.NodeCoefOrth
+import Lightlike.SpinFoam.EPRLStateSum.BoneAmplitude
 
 /-!
 # The EPRL state sum does not depend on a basis of the tetrahedra
@@ -26,7 +27,7 @@ namespace Lightlike.SpinFoam.EPRLStateSum
 
 section Abstract
 
-variable {S T : Type*} [Fintype S] [DecidableEq T]
+variable {S T : Type*} [Fintype S] [DecidableEq S] [Fintype T] [DecidableEq T]
 
 /-- **A sum of products of vertices depends only on the kernels of the labels**: if the labelled factors `N` and `N'` give the
 same kernel `Σ_k Π_{p ∈ fibre t} N p k (y p)` at every tetrahedron `t` and every family of positional labels `y`, the label
@@ -70,6 +71,20 @@ theorem sum_prod_vertex_eq (τ : S × Fin 5 → T) (P : S → Fin 5 → Finset �
 
 end Abstract
 
+/-- **The vertex does not depend on a basis of the tetrahedra**: for symmetric triangle spins `J`, the contraction along the
+ten links of `K₅` of any node tensors `T a = Σ_{z ∈ B a} c a z ι_z` in the span of the sorted-leg intertwiners is the
+combination `Σ_z (Π_a c a (z a)) simpEIAux J z` of the intrinsic vertex in the sorted basis. With `c a z = ⟨ι_z, ψ_k⟩` this is
+the vertex in the basis `ψ`: one contraction, read in any basis. -/
+theorem contract5_eq_sum_simpEIAux (J : Fin 5 → Fin 5 → ℕ) (hJ : ∀ p q, J p q = J q p) (B : Fin 5 → Finset ℕ)
+    (c : Fin 5 → ℕ → ℝ) (T : Fin 5 → (Fin 5 → ℤ) → ℝ)
+    (hT : ∀ a μ, T a μ = ∑ z ∈ B a, c a z * sortT J (fun _ => z) a μ) :
+    contract5 J T = ∑ z ∈ Fintype.piFinset B, (∏ a, c a (z a)) * simpEIAux J z := by
+  have h : T = fun a μ => ∑ z ∈ B a, c a z * sortT J (fun _ => z) a μ := funext fun a => funext fun μ => hT a μ
+  rw [h, contract5_sum]
+  refine sum_congr rfl fun z _ => ?_
+  rw [simpEIAux_eq_contract5 J hJ z]
+  rfl
+
 section Complex
 
 variable {V : Type*} [LinearOrder V]
@@ -82,8 +97,9 @@ def tetBox4 (K : Complex4 V) (col : Finset V → ℕ) (t : K.tets) : Finset (Fin
 noncomputable def tetIota (K : Complex4 V) (col : Finset V → ℕ) (t : K.tets) (z : ℕ) : (Fin 4 → ℤ) → ℝ :=
   fourJT (tetLeg K col t 0) (tetLeg K col t 1) (tetLeg K col t 2) (tetLeg K col t 3) z
 
-/-- **A spanning family of the tetrahedron invariants**: every invariant tensor on the legs of each tetrahedron is the sum of
-its components along `ψ t`, `u = Σ_{k ∈ B t} ⟨ψ_k, u⟩ ψ_k`. Any orthonormal basis of the invariants is one. -/
+/-- **A spanning family for the tetrahedron invariants**: every invariant tensor on the legs of each tetrahedron is the sum of
+its components along `ψ t`, `u = Σ_{k ∈ B t} ⟨ψ_k, u⟩ ψ_k`. Any orthonormal basis of the invariants is one, and so is any
+orthonormal basis of all tensors on the legs: the `ψ_k` need not be invariant. -/
 def SpansInv (K : Complex4 V) (col : Finset V → ℕ) (B : K.tets → Finset ℕ) (ψ : K.tets → ℕ → (Fin 4 → ℤ) → ℝ) : Prop :=
   ∀ t u, IsInv ![tetLeg K col t 0, tetLeg K col t 1, tetLeg K col t 2, tetLeg K col t 3] ![false, false, false, false] u →
     ∀ μ ∈ tetBox4 K col t, u μ = ∑ k ∈ B t, (∑ ν ∈ tetBox4 K col t, ψ t k ν * u ν) * ψ t k μ
@@ -201,6 +217,35 @@ theorem amplitudeIB_eq_amplitudeI (γ : ℝ) (K : Complex4 V) (hK : K.IsClosed4)
   simp only [hf, prod_pair hne]
   exact_mod_cast sum_nodeTB_mul K col (B col) (ψ col) (hψ col) hp₁ hp₂ (y p₁) (y p₂)
 
+/-- **Non-vacuity**: the family `ψ = -ι` spans the tetrahedron invariants. -/
+lemma spansInv_neg_iota (K : Complex4 V) (col : Finset V → ℕ) :
+    SpansInv K col (tetBoxI K col) (fun t k μ => -tetIota K col t k μ) := by
+  intro t u hu μ _
+  rw [eq_sum_fourJ hu μ]
+  refine sum_congr rfl fun k _ => ?_
+  simp only [tetIota, tetBox4, neg_mul, sum_neg_distrib, mul_neg, neg_neg]
+
+/-- The state sum with the tetrahedra labelled by `-ι` is `amplitudeI`. -/
+theorem amplitudeIB_neg_iota (γ : ℝ) (K : Complex4 V) (hK : K.IsClosed4) (cut : Finset V → ℕ) :
+    amplitudeIB γ K cut (fun col => tetBoxI K col) (fun col t k μ => -tetIota K col t k μ) = amplitudeI γ K cut :=
+  amplitudeIB_eq_amplitudeI γ K hK cut _ _ fun col => spansInv_neg_iota K col
+
 end Complex
+
+namespace Trust
+
+/-- **Control**: the spanning hypothesis is not free. On the boundary of the 5-simplex at the low-spin cutoff, removing the
+labels of one tetrahedron gives the state sum `0`, while `amplitudeI` is `5`. -/
+theorem amplitudeIB_drop_tet (t₀ : Lightlike.FourD.Tests.sphere6.tets) :
+    amplitudeIB 1 Lightlike.FourD.Tests.sphere6 col0
+        (fun col t => if t = t₀ then ∅ else tetBoxI Lightlike.FourD.Tests.sphere6 col t)
+        (fun col => tetIota Lightlike.FourD.Tests.sphere6 col) = 0 ∧
+      amplitudeI 1 Lightlike.FourD.Tests.sphere6 col0 = 5 := by
+  refine ⟨?_, amplitudeI_sphere6_low_spin⟩
+  unfold amplitudeIB
+  refine sum_eq_zero fun c _ => ?_
+  rw [Fintype.piFinset_eq_empty.2 ⟨t₀, if_pos rfl⟩, sum_empty, mul_zero]
+
+end Trust
 
 end Lightlike.SpinFoam.EPRLStateSum
