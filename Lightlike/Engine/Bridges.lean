@@ -2,6 +2,7 @@ import Lightlike.Engine.Eval
 import Lightlike.TemperleyLieb.ReflectionQ
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.CrossingRotate
+import Lightlike.Diagram.BlockPass
 
 /-!
 # Bridges from engine words to the library's words
@@ -183,11 +184,121 @@ theorem evalRaw_eq_evalWordQ (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End 
     | tw ℓ s' => simp [Word.toGen] at h
     | coupon c => simp [Word.toGen] at h
 
+/-- A strand inside the source of a fitting slice is the corresponding source label. -/
+lemma getD_of_fit {X l : List L} {j n i : ℕ} (h : (X.drop j).take n = l) (hi : i < n) (d : L) :
+    X.getD (j + i) d = l.getD i d := by
+  subst h
+  simp [List.getD_eq_getElem?_getD, List.getElem?_take, hi, List.getElem?_drop]
+
+/-- A fitting one-strand source can be cut out and put back. -/
+lemma take_one_drop_of_fit {X : List L} {j : ℕ} {ℓ : L} (h : (X.drop j).take 1 = [ℓ]) :
+    X.take j ++ [ℓ] ++ X.drop (j + 1) = X := by
+  rw [← h, List.append_assoc, ← List.drop_drop, List.take_append_drop, List.take_append_drop]
+
+/-- **One slice as a band generator**: if a slice fits the strands `X` and translates to the band generator `g'`,
+then `g'` runs from `X` to the strands after the slice, with the raw operator of the slice placed at the colour
+sum of the strands to its left. -/
+lemma slice_toBand [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) {X : List L}
+    {s : Slice L S} (hfit : s.k + s.g.src.length ≤ X.length ∧ (X.drop s.k).take s.g.src.length = s.g.src)
+    {g' : BGenB L}
+    (hg : (match s.g with
+      | .cup ℓ => some (BGenB.cup s.k ℓ)
+      | .cap _ => some (BGenB.cap s.k)
+      | .jw _ => some (BGenB.jw s.k)
+      | .V x y _ => some (BGenB.V s.k x y)
+      | .W _ _ e => some (BGenB.W s.k e)
+      | .X _ _ .pos => some (BGenB.X s.k true)
+      | .X _ _ .neg => some (BGenB.X s.k false)
+      | _ => none) = some g') :
+    g'.bands X = some (s.apply X) ∧
+      g'.op a ν X = sh (colSum ν (X.take s.k)) (s.g.opRaw a ν D) := by
+  obtain ⟨j, g⟩ := s
+  obtain ⟨hk, hsrc⟩ := hfit
+  have hp : strandsBelow ν X j = colSum ν (X.take j) := rfl
+  cases g with
+  | cup ℓ =>
+    simp only [Option.some.injEq] at hg; subst hg
+    simp only [Gen.src, List.length_nil, add_zero] at hk
+    refine ⟨by simp [BGenB.bands, hk, Slice.apply, Gen.tgt, Gen.src], ?_⟩
+    simp only [BGenB.op, Gen.opRaw, hp]; rw [sh_nestCup, zero_add]
+  | cap ℓ =>
+    simp only [Option.some.injEq] at hg; subst hg
+    simp only [Gen.src, List.length_cons, List.length_nil] at hk hsrc
+    have h0 := getD_of_fit (i := 0) hsrc (by omega) default
+    simp only [add_zero, List.getD_cons_zero] at h0
+    refine ⟨by simp [BGenB.bands, show j + 1 < X.length by omega, Slice.apply, Gen.tgt, Gen.src], ?_⟩
+    simp only [BGenB.op, Gen.opRaw, Gen.op, hp, h0]; rw [sh_nestCap, zero_add]
+  | jw ℓ =>
+    simp only [Option.some.injEq] at hg; subst hg
+    simp only [Gen.src, List.length_cons, List.length_nil] at hk hsrc
+    have h0 := getD_of_fit (i := 0) hsrc (by omega) default
+    simp only [add_zero, List.getD_cons_zero] at h0
+    refine ⟨?_, ?_⟩
+    · simp only [BGenB.bands, show j < X.length by omega, if_true, Slice.apply, Gen.tgt, Gen.src,
+        List.length_cons, List.length_nil]
+      exact congrArg some (take_one_drop_of_fit hsrc).symm
+    · simp only [BGenB.op, Gen.opRaw, Gen.op, hp, h0]; rw [sh_jwAt, zero_add]
+  | V x y e =>
+    simp only [Option.some.injEq] at hg; subst hg
+    simp only [Gen.src, List.length_cons, List.length_nil] at hk hsrc
+    have h0 := getD_of_fit (i := 0) hsrc (by omega) default
+    simp only [add_zero, List.getD_cons_zero] at h0
+    refine ⟨by simp [BGenB.bands, show j < X.length by omega, Slice.apply, Gen.tgt, Gen.src], ?_⟩
+    simp only [BGenB.op, Gen.opRaw, hp, h0]
+  | W x y e =>
+    simp only [Option.some.injEq] at hg; subst hg
+    simp only [Gen.src, List.length_cons, List.length_nil] at hk hsrc
+    have h0 := getD_of_fit (i := 0) hsrc (by omega) default
+    have h1 := getD_of_fit (i := 1) hsrc (by omega) default
+    simp only [add_zero, List.getD_cons_zero, List.getD_cons_succ] at h0 h1
+    refine ⟨by simp [BGenB.bands, show j + 1 < X.length by omega, Slice.apply, Gen.tgt, Gen.src], ?_⟩
+    simp only [BGenB.op, Gen.opRaw, hp, h0, h1]
+  | X ℓ m σ =>
+    simp only [Gen.src, List.length_cons, List.length_nil] at hk hsrc
+    have h0 := getD_of_fit (i := 0) hsrc (by omega) default
+    have h1 := getD_of_fit (i := 1) hsrc (by omega) (X.getD j default)
+    have h1' := getD_of_fit (i := 1) hsrc (by omega) default
+    simp only [add_zero, List.getD_cons_zero, List.getD_cons_succ] at h0 h1 h1'
+    cases σ <;> simp only [Option.some.injEq] at hg <;> subst hg <;>
+      refine ⟨by simp [BGenB.bands, show j + 1 < X.length by omega, Slice.apply, Gen.tgt, Gen.src, h0, h1], ?_⟩ <;>
+      simp only [BGenB.op, Gen.opRaw, Gen.op, hp, h0, h1', if_true, Bool.false_eq_true, if_false]
+    · exact (sh_bundleX_gen a _ _ _ _).symm
+    · rw [sh_bundleX_gen a _ _ _ _, Units.val_inv_eq_inv_val]
+  | tw ℓ σ => cases σ <;> simp at hg
+  | coupon c => simp at hg
+
+/-- Bridge (i) for band words from any strands: a word typed `X → Y` translates to a band word running from `X` to
+`Y`, with the same operator. -/
+theorem evalRaw_eq_bandEvalFrom [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) :
+    ∀ (w : Word L S) {X Y : List L} {b : BWord L}, Word.Typed w X Y → Word.toBand w = some b →
+      BWord.bandsFrom X b = some Y ∧ Word.evalRawFrom a ν D X w = BWord.evalFrom a ν X b
+  | [], X, Y, b, hw, h => by
+    simp only [Word.toBand, Option.some.injEq] at h
+    simp only [Word.Typed, Word.cod, Option.some.injEq] at hw
+    subst h hw
+    exact ⟨rfl, rfl⟩
+  | s :: w, X, Y, b, hw, h => by
+    simp only [Word.Typed, Word.cod] at hw
+    split_ifs at hw with hfit
+    simp only [Word.toBand, Option.bind_eq_bind, Option.bind_eq_some_iff] at h
+    obtain ⟨g', hg', rest, hrest, hb⟩ := h
+    simp only [Option.pure_def, Option.some.injEq] at hb
+    subst hb
+    obtain ⟨hbands, hop⟩ := slice_toBand a ν D hfit hg'
+    obtain ⟨ih1, ih2⟩ := evalRaw_eq_bandEvalFrom a ν D w hw hrest
+    have h1 : BWord.bandsFrom X [g'] = some (s.apply X) := by simpa [BWord.bandsFrom] using hbands
+    refine ⟨?_, ?_⟩
+    · rw [BWord.bandsFrom_append, h1, Option.bind_some, ih1]
+    · rw [BWord.evalFrom_append a ν rest h1, Word.evalRawFrom, ih2]
+      congr 1
+      simp [BWord.evalFrom, BWord.bandsFrom, hop]
+
 /-- **Bridge (i), band words**: the projector-free evaluation of a closed word is `BWord.eval` of its translation. -/
 theorem evalRaw_eq_bandEval [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k))
     {w : Word L S} {b : BWord L} (hw : Word.Typed w [] []) (h : Word.toBand w = some b) :
     Word.evalRawFrom a ν D [] w = BWord.eval a ν b := by
-  sorry
+  rw [BWord.eval_eq_evalFrom]
+  exact (evalRaw_eq_bandEvalFrom a ν D w hw h).2
 
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
 projectors of their legs, the engine's evaluation is the projector-free one between the projectors of `Y` and `X`. -/
