@@ -239,4 +239,47 @@ theorem eq_parkeTaylor_of_bcfw_mhv' {A : ∀ m : ℕ, Fin (m + 3) → (Fin (m + 
   rw [eq_parkeTaylor_of_bcfw_mhv hA m (j - i) _ (sub_ne_zero.2 (Ne.symm hij)) hg', parkeTaylor,
     parkeTaylor, cycDen_add_right, zero_add, sub_add_cancel]
 
+/-! ### The large-z falloff alone does not give the recursions -/
+
+/-- **The counter-family**: the three-point amplitudes (2.77) at three gluons (`j = 1`, and `j = 2` otherwise) and
+zero from four gluons on. From four gluons on every BCFW-shifted function of it is identically zero, so every large-z
+falloff (3.11) holds there, and at three gluons it is the three-point amplitude itself. -/
+def ptCounterFamily : ∀ m : ℕ, Fin (m + 3) → (Fin (m + 3) → Fin 2 → ℂ) → ℂ
+  | 0, j, lt => if (j : ℕ) = 1 then angleBr (lt 0) (lt 1) ^ 3 / (angleBr (lt 1) (lt 2) * angleBr (lt 2) (lt 0))
+      else angleBr (lt 2) (lt 0) ^ 3 / (angleBr (lt 0) (lt 1) * angleBr (lt 1) (lt 2))
+  | _ + 1, _, _ => 0
+
+lemma ptCounterFamily_three_one (lt : Fin 3 → Fin 2 → ℂ) :
+    ptCounterFamily 0 1 lt = angleBr (lt 0) (lt 1) ^ 3 / (angleBr (lt 1) (lt 2) * angleBr (lt 2) (lt 0)) := by
+  simp [ptCounterFamily]
+
+lemma ptCounterFamily_three_two (lt : Fin 3 → Fin 2 → ℂ) :
+    ptCounterFamily 0 2 lt = angleBr (lt 2) (lt 0) ^ 3 / (angleBr (lt 0) (lt 1) * angleBr (lt 1) (lt 2)) := by
+  simp [ptCounterFamily]
+
+/-- From four gluons on the counter-family vanishes identically (so does every shift of it). -/
+lemma ptCounterFamily_succ (m : ℕ) (j : Fin (m + 4)) (lt : Fin (m + 4) → Fin 2 → ℂ) :
+    ptCounterFamily (m + 1) j lt = 0 := rfl
+
+/-- **The three-point amplitudes and the large-z falloff do not give the BCFW recursions**: the counter-family has
+the three-point amplitudes (2.77) and vanishes identically from four gluons on, yet it is not a family satisfying the
+single-diagram BCFW recursions (at four gluons the recursions would force the Parke-Taylor amplitude, which is
+nonzero at generic kinematics). -/
+theorem not_isBCFWFamilyMHV_ptCounterFamily : ¬ IsBCFWFamilyMHV ptCounterFamily := by
+  intro hA
+  let lt : Fin 4 → Fin 2 → ℂ := fun k => ![1, ((k : ℕ) : ℂ)]
+  have hg : GenericAngles lt := fun a b hab => by
+    simp only [lt, angleBr_eq, Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, mul_one]
+    intro h
+    apply hab
+    apply Fin.ext
+    have : ((b : ℕ) : ℂ) = ((a : ℕ) : ℂ) := by linear_combination h
+    exact_mod_cast this.symm
+  have h := eq_parkeTaylor_of_bcfw_mhv hA 1 1 lt (by decide) hg
+  rw [ptCounterFamily_succ] at h
+  have hrot : ∀ k : Fin 4, finRotate 4 k ≠ k := by decide
+  have hden : cycDen lt ≠ 0 :=
+    Finset.prod_ne_zero_iff.2 fun k _ => hg _ _ (hrot k).symm
+  exact div_ne_zero (pow_ne_zero 4 (hg 0 1 (by decide))) hden h.symm
+
 end Lightlike.SpinorHelicity
