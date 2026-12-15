@@ -1,4 +1,14 @@
-import Lightlike.TuraevViro.Star24AfterJoins
+import Lightlike.TuraevViro.Star24AfterGlue
+import Lightlike.TuraevViro.Star24BeforeOut
+import Lightlike.TuraevViro.Star24AfterWords
+import Lightlike.TuraevViro.Star24AfterRelabel
+import Lightlike.TuraevViro.Star24AfterPhase
+import Lightlike.Diagram.LongCompleteness
+import Lightlike.Diagram.LongCompletenessTwisted
+import Lightlike.TemperleyLieb.TwistDual
+import Lightlike.TuraevViro.Hexagon
+import Lightlike.TuraevViro.FreeLoop
+import Lightlike.TuraevViro.Star24AfterChan
 
 /-!
 # The glued word of the star of `45` is admissible and within the level at an admissible colouring
@@ -284,24 +294,30 @@ lemma word45c_names_ok : ((wordNames word45c).all fun ℓ => srcTris.any fun s =
 
 /-! ### The theorem -/
 
-/-- **Admissibility of the vertices gives `ChanOK`**: the colouring `ν` makes each of the four 4-simplices of the star of `45`
-admissible within the level `r`; then the glued word `word45c` is admissible and within the level at `ν`. -/
-private theorem chanOK_word45c_of_qAdm_aux {r : ℕ} (ν : Lab → ℕ)
+/-- **The ten triads of each vertex of the star of `45` are admissible within the level**: if the four 4-simplices of the star
+of `45` are admissible within the level `r` at `ν`, every triad in `srcTris` is `qAdm r` at `ν`. -/
+theorem srcTris_qAdm_of_net {r : ℕ} (ν : Lab → ℕ)
     (hq : ∀ s (hs : s ∈ star45), Net15jQAdm r (vertJ ν s (star45_card s hs)) (vertI ν s (star45_card s hs))) :
-    ChanOK r ν word45c := by
+    ∀ t ∈ srcTris, qAdm r (ν t.1) (ν t.2.1) (ν t.2.2) := by
   have hp : ∀ p : Fin 6, univ.erase p ∈ star45 → ∀ t ∈ vtl p, qAdm r (ν t.1) (ν t.2.1) (ν t.2.2) := by
     intro p hpm
     have h := hq _ hpm
     rw [vertJ_univ_erase ν p rfl, vertI_univ_erase ν p rfl] at h
     exact vtl_of_net h
-  have hsrc : ∀ t ∈ srcTris, qAdm r (ν t.1) (ν t.2.1) (ν t.2.2) := by
-    intro t ht
-    simp only [srcTris, List.mem_append] at ht
-    rcases ht with ((ht | ht) | ht) | ht
-    · exact hp 0 (by decide) t ht
-    · exact hp 1 (by decide) t ht
-    · exact hp 2 (by decide) t ht
-    · exact hp 3 (by decide) t ht
+  intro t ht
+  simp only [srcTris, List.mem_append] at ht
+  rcases ht with ((ht | ht) | ht) | ht
+  · exact hp 0 (by decide) t ht
+  · exact hp 1 (by decide) t ht
+  · exact hp 2 (by decide) t ht
+  · exact hp 3 (by decide) t ht
+
+/-- **Admissibility of the vertices gives `ChanOK`**: the colouring `ν` makes each of the four 4-simplices of the star of `45`
+admissible within the level `r`; then the glued word `word45c` is admissible and within the level at `ν`. -/
+private theorem chanOK_word45c_of_qAdm_aux {r : ℕ} (ν : Lab → ℕ)
+    (hq : ∀ s (hs : s ∈ star45), Net15jQAdm r (vertJ ν s (star45_card s hs)) (vertI ν s (star45_card s hs))) :
+    ChanOK r ν word45c := by
+  have hsrc := srcTris_qAdm_of_net ν hq
   refine ⟨admFrom_of_scan ν [] word45c (fun p hp => ?_) (fun t ht => ?_),
     boundFrom_of_names ν (r - 2) [] (fun ℓ hℓ => absurd hℓ (by simp)) word45c fun ℓ hℓ => ?_⟩
   · rw [of_decide_eq_true (List.all_eq_true.mp word45c_caps_ok p hp)]

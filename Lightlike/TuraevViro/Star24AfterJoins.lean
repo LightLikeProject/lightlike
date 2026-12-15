@@ -8,6 +8,7 @@ import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.FreeLoop
+import Lightlike.TuraevViro.Star24AfterChan
 
 /-!
 # The 2-4 move at `0123`: the three joins, the free loop and the case identity (statements; QU2 case 0123, steps 3 to 6)
@@ -72,11 +73,6 @@ orientation is not `1`): `-1, 1, -1, 1` for the simplices omitting `0, 1, 2, 3`.
 theorem o33_star45 : (o33 (-1) {1, 2, 3, 4, 5}, o33 (-1) {0, 2, 3, 4, 5}, o33 (-1) {0, 1, 3, 4, 5}, o33 (-1) {0, 1, 2, 4, 5}) =
     (-1, 1, -1, 1) := by
   decide +kernel
-
-/-- The colouring of the star of `45` with the tree tetrahedra at `0`: the boundary `c`, the inner triangles
-`045, 145, 245, 345` at `a, b, d, e` and the cotree tetrahedra `0145, 0245, 0345` at `t₁, t₂, t₃`. -/
-def sc45 (c : Finset (Fin 6) → ℕ) (a b d e t₁ t₂ t₃ : ℕ) : Finset (Fin 6) → ℕ :=
-  star24Col c a b d e t₁ t₂ t₃ 0 0 0
 
 /-- **The summand of the after side**, as in `star24Sum_after_eq_glueBand`: the weights of the inner triangles and of the
 cotree tetrahedra, the inverse phase of the crossed slot, and the closed value of the glued word at `θ₀ = -π/r`. -/
@@ -242,21 +238,12 @@ theorem star24Sum_after_eq_zero_of_not_outAdm {r : ℕ} (c : Finset (Fin 6) → 
 
 /-! ### (a) A step of a join -/
 
-/-- The channels of two legs of colours `x, y` at level `r`: the numbers `i` of arcs with `x + y - i ≤ r - 2`; the channel
-colour is `x + y - 2 i`. -/
-def joinChans (r x y : ℕ) : Finset ℕ := (range (min x y + 1)).filter (fun i => x + y - i ≤ r - 2)
-
 /-- The weight of the twisted channel sum: none for the matched stop, the twist eigenvalue (`some true`) or its inverse
 (`some false`) for the reversed stop. -/
 noncomputable def stepWt (θ₀ : ℝ) (x y i : ℕ) : Option Bool → ℂ
   | none => 1
   | some true => twistEig (aHalf θ₀) x y i
   | some false => (twistEig (aHalf θ₀) x y i)⁻¹
-
-/-- **A word is admissible and within the level at the colouring `ν`** (the hypothesis of the walk
-`BWord.closedVal_longCompleteness_walk` on its input word). -/
-def ChanOK (r : ℕ) (ν : Lab → ℕ) (w : BWord Lab) : Prop :=
-  BWord.AdmFrom ν [] w ∧ BWord.BoundFrom ν (r - 2) [] w
 
 /-- **The colouring side conditions of a stop** (`T`, `B` admissible and within the level, from the bands the stop
 delivers); the static ones (the run is fresh, `B` delivers the legs, the joined word is closed) are `StepData.Static`. -/
