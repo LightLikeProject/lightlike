@@ -866,6 +866,10 @@ references:
     cite: "Paul Ginsparg, Applied Conformal Field Theory, Fields, Strings and Critical Phenomena, (Les Houches, Session XLIX, 1988) ed. by E. Brézin and J. Zinn Justin, 1989"
     title: "Applied Conformal Field Theory"
     arxiv: "hep-th/9108028"
+  cadena-2015:
+    cite: "M. Cadena, A note on Tauberian Theorems of Exponential Type, arXiv:1503.08793 (2015)"
+    title: "A note on Tauberian Theorems of Exponential Type"
+    arxiv: "1503.08793"
   mukhametzhanov-zhiboedov-2019:
     cite: "Baur Mukhametzhanov and Alexander Zhiboedov, Modular Invariance, Tauberian Theorems, and Microcanonical Entropy, arXiv:1904.06359 (2019)"
     title: "Modular Invariance, Tauberian Theorems, and Microcanonical Entropy"

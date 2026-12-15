@@ -8128,13 +8128,14 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Tauberian/Ingham.lean
   decls: [Lightlike.Tauberian.ingham_log]
-  status: proven
+  status: partial
+  gap: "Cadena (2015), Corollary 1 (Kohlbecker's Tauberian theorem) holds for every α > 1 and as an equivalence; the Lean proves only α = 2 (log L(β) ∼ a/β) and only the Tauberian direction, not the converse (Abelian) one."
   tier: established
   source:
     refs:
-      - {ref: mukhametzhanov-zhiboedov-2019, location: "eq. (1.8)", check: "Ingham"}
+      - {ref: cadena-2015, location: "Corollary 1", check: "Kohlbecker"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof). Comparison with the source at the cited location pending."
+  note: "The statement of a proof task follows from this theorem by one application (the task's proof)."
   since: unreleased
 - id: LL-0614
   title: "On a single global chart the constraints on a hypersurface are the constraints of the chart"
