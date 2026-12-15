@@ -150,36 +150,4 @@ theorem exists_nullMom_of_null (P : Fin 4 → ℂ) (hP : mdot P P = 0) : ∃ l l
     ext i j
     fin_cases i <;> fin_cases j <;> simp [vecMulVec_apply] <;> field_simp <;> linear_combination hdet
 
-/-- The Schouten identity for square spinors as vectors: `[q l] q' − [q' l] q = [q q'] l`. -/
-lemma schouten_vec_square (l lq lq' : Fin 2 → ℂ) :
-    squareBr lq l • lq' - squareBr lq' l • lq = squareBr lq lq' • l := by
-  funext a
-  fin_cases a <;> simp [squareBr_eq] <;> ring
-
-/-- **The reference spinor of `ε₋` is a gauge choice**: `ε₋(p; q') − ε₋(p; q) = −√2 [q q']/([q p][q' p]) p`. -/
-theorem epsMinus_sub_epsMinus (l lt lq lq' : Fin 2 → ℂ) (h1 : squareBr lq l ≠ 0) (h2 : squareBr lq' l ≠ 0) :
-    epsMinus l lt lq' - epsMinus l lt lq =
-      (-((Real.sqrt 2 : ℝ) : ℂ) * squareBr lq lq' / (squareBr lq l * squareBr lq' l)) • nullMom l lt := by
-  have hv : (1 / squareBr lq' l) • lq' - (1 / squareBr lq l) • lq =
-      (squareBr lq lq' / (squareBr lq l * squareBr lq' l)) • l := by
-    have key := schouten_vec_square l lq lq'
-    funext a
-    have ha := congrFun key a
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at ha ⊢
-    field_simp
-    linear_combination ha
-  have hvm : ∀ (c : ℂ) (x : Fin 2 → ℂ), vecMulVec (c • x) lt = c • vecMulVec x lt := by
-    intro c x; ext i j; simp [vecMulVec_apply]; ring
-  have hvs : ∀ (x y : Fin 2 → ℂ), vecMulVec (x - y) lt = vecMulVec x lt - vecMulVec y lt := by
-    intro x y; ext i j; simp [vecMulVec_apply]; ring
-  rw [epsMinus, epsMinus, ← momOf_sub, nullMom_eq_momOf, smul_smul, ← momOf_smul]
-  congr 1
-  rw [show (((Real.sqrt 2 : ℝ) : ℂ) / squareBr lq' l) • vecMulVec lq' lt -
-      (((Real.sqrt 2 : ℝ) : ℂ) / squareBr lq l) • vecMulVec lq lt =
-      ((Real.sqrt 2 : ℝ) : ℂ) • vecMulVec ((1 / squareBr lq' l) • lq' - (1 / squareBr lq l) • lq) lt by
-    rw [hvs, hvm, hvm, smul_sub, smul_smul, smul_smul]; congr 1 <;> congr 1 <;> ring]
-  rw [hv, hvm, smul_smul]
-  congr 1
-  ring
-
 end Lightlike.SpinorHelicity
