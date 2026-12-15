@@ -738,7 +738,7 @@ milestones:
         hint: "Spherical part only: pi^2 * integral |F|^2 = 1/4 * integral rho tanh(pi rho) |f^(rho)|^2; no discrete-series weight, density not tied to an abstract decomposition of L2(SL(2,R))."
       - id: t3
         kind: trust
-        text: "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation"
+        text: "A real parameter outside the complementary series, up to the equivalence σ ↔ 1 − σ (Casimir q ≤ 0, i.e. |τ| ≥ 1), gives a non-unitary representation"
         decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one, Lightlike.Lorentz.SL2RPlancherel.no_unitaryRealization, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_upper_opE, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_lower_opF, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_expH_opH]
         hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation."
       - id: c1
