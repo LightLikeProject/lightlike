@@ -7818,15 +7818,14 @@
   title: "Trust check on the boundary of the 5-simplex: with the bone cutoff the EPRL state sum at γ = 1 is 1 + 4 = 5, and with the face amplitude (J + 1)^2 instead of J + 1 the same sum is 65"
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/BoneAmplitude.lean
-  decls: [Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_sphere6_low_spin, Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_wrong_face]
-  status: partial
-  gap: "the value 65 is stated for signedSum with weightWrong, the signed Ooguri sum with the face weight (J+1)² over some incidence bijection, not for the EPRL state sum amplitudeI with a modified face amplitude as the title says"
+  decls: [Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_sphere6_low_spin, Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeIFaceSq_sphere6, Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeIFaceSq_eq_signedSum, Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_wrong_face]
+  status: proven
   tier: frontier
   source:
     refs:
       - {ref: eprl-2008, location: "Section III", check: "EUCLIDEAN"}
   review: kernel-checked
-  note: "Comparison pending: a trust check of the library's own statement. The cutoff gives doubled spin at most 1 to the four triangles through the edge {0, 1}; only the zero colouring (weight 1) and the bone colouring (weight 4, weight_col0) survive the triangle constraints, both with the sign +1, so the sum is 5. The other fourteen edges and the relabellings of the vertices are LL-0605."
+  note: "Comparison pending: a trust check of the library's own statement. The cutoff gives doubled spin at most 1 to the four triangles through the edge {0, 1}; only the zero colouring (weight 1) and the bone colouring (weight 4, weight_col0) survive the triangle constraints, both with the sign +1, so the sum is 5. With the face amplitude squared (amplitudeIFaceSq, the EPRL state sum at γ = 1 with (J + 1)² in place of faceAmp 1 J = J + 1) the same sum is the signed Ooguri sum with the weight (J + 1)² (amplitudeIFaceSq_eq_signedSum), so 1 + 64 = 65 (amplitudeIFaceSq_sphere6). The other fourteen edges and the relabellings of the vertices are LL-0605."
   since: unreleased
 - id: LL-0590
   title: "On the boundary of the 5-simplex the bone colouring of the edge {u, w} is admitted by the triangle constraints and carries the sign (-1)^(w - u - 1) in the signed Ooguri sum of the EPRL state sum at γ = 1: the state sum depends on the order of the vertices through the sign twist"
