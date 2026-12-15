@@ -2300,7 +2300,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/MorseLemma.lean
   decls: [Lightlike.Morse.morse_lemma_with_parameters, Lightlike.Morse.morse_coordinates, Lightlike.Morse.morse_diagonal, Lightlike.Morse.not_hasDiagonalMorseChart_cube]
-  status: proven
+  status: partial
+  gap: "Benedetti (2019), Theorem 1.13, takes f smooth on an open set U containing the critical point; the declarations assume f smooth (ContDiff ℝ ∞) on the whole of E × F, a stronger hypothesis."
   tier: established
   source:
     refs:
