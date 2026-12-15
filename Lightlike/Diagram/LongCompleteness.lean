@@ -1,5 +1,6 @@
 import Mathlib
 import Lightlike.Diagram.BandBoxRewrite
+import Lightlike.Diagram.BandFarComm
 import Lightlike.TuraevViro.MidBandRoot
 import Lightlike.TuraevViro.WordContinuity
 
@@ -439,15 +440,108 @@ inductive WalkKind
   /-- past a crossing of the stem; only at a crossing marked passable -/
   | cross
 
-/-- **One step of the walk**: the word `w` with the walking vertex at list position `k` and the passable crossings at
-the positions `allowed` becomes `w'`, `k'`, `allowed'`, by a step of kind `κ`; the value is kept for every colouring
-under which both words are admissible. A `cross` step needs the crossing it passes to be in `allowed`; the two
-crossings it leaves are in `allowed'` (their provenance is the crossing passed). -/
-def BWord.WalkStep (a : ℂˣ) (κ : WalkKind) (w : BWord L) (k : ℕ) (allowed : Finset ℕ) (w' : BWord L) (k' : ℕ)
-    (allowed' : Finset ℕ) : Prop :=
-  (κ = .cross → ∃ j ∈ allowed, j = k - 1 ∨ j = k + 1) ∧
-    ∀ ν : L → ℕ, BWord.bands w = some [] →
-      closedVal (BWord.eval a ν w) = closedVal (BWord.eval a ν w')
+/-! ### The walk as window rewrites of a tagged word
+
+A walk word is a band word whose generators carry a tag; the tag `true` marks a crossing descended from the leg
+crossings of the one crossed glued slot (the seeds). Every step rewrites one window `u` of the word into `u'`, both at
+the band position `p` of the window: an interchange of two generators on disjoint bands (I), a turn of the walking
+vertex around a cup or a cap (T), a box move (E), or the passage of the walking vertex through a crossing of its stem
+(N), allowed only at a tagged crossing, whose two crossings it creates are tagged. -/
+
+/-- A walk word: a band word whose generators carry a tag (`true`: a crossing descended from the seeds). -/
+abbrev TWord (L : Type*) := List (BGenB L × Bool)
+
+/-- The band word of a walk word. -/
+def TWord.erase (w : TWord L) : BWord L := w.map Prod.fst
+
+/-- The walk word moved up by `n` band positions, tags kept. -/
+def TWord.shiftPos (n : ℕ) (w : TWord L) : TWord L := w.map fun g => (g.1.shiftPos n, g.2)
+
+/-- Only crossings are tagged. -/
+def TWord.TagsOnX (w : TWord L) : Prop := ∀ g ∈ w, g.2 = true → ∃ i d, g.1 = .X i d
+
+/-- The bands after a generator, failing also when a cap closes two bands of different labels. -/
+def BGenB.bandsStrict : BGenB L → List L → Option (List L)
+  | .cap i, bs => if bs.getD i default = bs.getD (i + 1) default then BGenB.bands (.cap i) bs else none
+  | g, bs => g.bands bs
+
+/-- The bands after a band word with the label check of `BGenB.bandsStrict` at every cap. -/
+def BWord.bandsStrictFrom (bs : List L) : BWord L → Option (List L)
+  | [] => some bs
+  | g :: w => (BWord.bandsStrictFrom bs w).bind g.bandsStrict
+
+/-- **The windows of the walk**, at band position `0`, with the bands entering them from below. Untagged
+generators carry `false`; an N window consumes a tagged crossing and creates two. -/
+inductive WalkRule : WalkKind → List L → TWord L → TWord L → Prop
+  | t1 (x y e : L) : WalkRule .turn [] [(.V 1 x y, false), (.cup 0 e, false)]
+      [(.W 0 e, false), (.cup 1 x, false), (.cup 0 y, false)]
+  | t2 (x y e : L) : WalkRule .turn [] [(.V 0 x y, false), (.cup 0 e, false)]
+      [(.W 2 e, false), (.cup 1 y, false), (.cup 0 x, false)]
+  | t3 (x y e : L) : WalkRule .turn [x, y, e] [(.cap 0, false), (.W 0 e, false)]
+      [(.cap 0, false), (.cap 1, false), (.V 2 y x, false)]
+  | t4 (x y e : L) : WalkRule .turn [e, x, y] [(.cap 0, false), (.W 1 e, false)]
+      [(.cap 0, false), (.cap 1, false), (.V 0 y x, false)]
+  | n1 (x y e c : L) (d : Bool) : WalkRule .cross [e, c] [(.V 1 x y, false), (.X 0 d, true)]
+      [(.X 0 d, true), (.X 1 d, true), (.V 0 x y, false)]
+  | n2 (x y e c : L) (d : Bool) : WalkRule .cross [c, e] [(.V 0 x y, false), (.X 0 d, true)]
+      [(.X 1 d, true), (.X 0 d, true), (.V 1 x y, false)]
+  | n3 (x y e c : L) (d : Bool) : WalkRule .cross [x, y, c] [(.X 0 d, true), (.W 0 e, false)]
+      [(.W 1 e, false), (.X 0 d, true), (.X 1 d, true)]
+  | n4 (x y e c : L) (d : Bool) : WalkRule .cross [c, x, y] [(.X 0 d, true), (.W 1 e, false)]
+      [(.W 0 e, false), (.X 1 d, true), (.X 0 d, true)]
+  | j1 (ℓ : L) : WalkRule .endBox [ℓ] [(.cap 0, false), (.jw 1, false), (.cup 1 ℓ, false)] [(.jw 0, false)]
+  | j2 (ℓ : L) : WalkRule .endBox [ℓ] [(.cap 1, false), (.jw 1, false), (.cup 0 ℓ, false)] [(.jw 0, false)]
+  | v1 (x y e : L) : WalkRule .endBox [x, e] [(.cap 0, false), (.V 1 x y, false)] [(.W 0 y, false)]
+  | interchange {l l' r r' : List L} (u v : TWord L) (hu : BWord.bandsFrom l u.erase = some l')
+      (hv : BWord.bandsFrom r v.erase = some r') :
+      WalkRule .interchange (l ++ r) (v.shiftPos l'.length ++ u) (u ++ v.shiftPos l.length)
+
+/-- **One step of the walk**: a window of `w` at band position `p`, on the bands `l ++ bs ++ r` with `|l| = p`, is
+rewritten by a walk rule, in either direction. -/
+def WalkStep (κ : WalkKind) (w w' : TWord L) : Prop :=
+  ∃ (A B u u' : TWord L) (l bs r : List L), (WalkRule κ bs u u' ∨ WalkRule κ bs u' u) ∧
+    BWord.bands B.erase = some (l ++ bs ++ r) ∧
+    w = A ++ u.shiftPos l.length ++ B ∧ w' = A ++ u'.shiftPos l.length ++ B
+
+/-- A walk: finitely many steps. -/
+def Walk : TWord L → TWord L → Prop := Relation.ReflTransGen fun w w' => ∃ κ, WalkStep κ w w'
+
+/-- **A walk rule keeps the bands.** -/
+theorem WalkRule.bandsFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u')
+    (l r : List L) :
+    BWord.bandsFrom (l ++ bs ++ r) (u.shiftPos l.length).erase =
+      BWord.bandsFrom (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
+  sorry
+
+/-- **A walk rule keeps the value** at a root angle, for every colouring under which the window is admissible with
+colours at most `r - 2`. -/
+theorem WalkRule.evalFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') {r : ℕ}
+    {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (ν : L → ℕ) (l rr : List L)
+    (hadm : BWord.AdmFrom ν (l ++ bs ++ rr) (u.shiftPos l.length).erase)
+    (hbnd : BWord.BoundFrom ν (r - 2) (l ++ bs ++ rr) (u.shiftPos l.length).erase) :
+    BWord.evalFrom (aHalf θ₀) ν (l ++ bs ++ rr) (u.shiftPos l.length).erase =
+      BWord.evalFrom (aHalf θ₀) ν (l ++ bs ++ rr) (u'.shiftPos l.length).erase := by
+  sorry
+
+/-- **A walk rule keeps the label check.** -/
+theorem WalkRule.bandsStrictFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u')
+    (l r : List L) :
+    BWord.bandsStrictFrom (l ++ bs ++ r) (u.shiftPos l.length).erase =
+      BWord.bandsStrictFrom (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
+  sorry
+
+/-- **A walk rule creates tagged crossings only from a tagged one**: the tagged generators of `u'` are crossings,
+and `u'` has a tagged generator only if `u` has one. -/
+theorem WalkRule.tags {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') (hu : u.TagsOnX) :
+    u'.TagsOnX ∧ ((∃ g ∈ u', g.2 = true) → ∃ g ∈ u, g.2 = true) := by
+  sorry
+
+/-- **A walk keeps the closed value** at a root angle, for every colouring under which every word of the walk is
+admissible with colours at most `r - 2`. -/
+theorem Walk.closedVal_eq {w w' : TWord L} (h : Walk w w') {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (ν : L → ℕ) (hadm : ∀ v, Walk w v → BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase) :
+    closedVal (BWord.eval (aHalf θ₀) ν w.erase) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
+  sorry
 
 /-- **Long completeness, the core**: if the walk takes the word `w` to a word `w'` (each colour of the run kept), and
 `w'` is the matched stop `T ++ [V p x y, W p e₀] ++ B`, then the channel sum of `w` is the joined word.
