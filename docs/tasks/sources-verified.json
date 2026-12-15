@@ -550,7 +550,7 @@
   "citations_via": "Semantic Scholar"
  },
  "barnich-troessaert-2016": {
-  "checked": "2026-12-10",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Finite BMS transformations",
@@ -560,14 +560,19 @@
     "snippet": "(6.72) E c pu2 , ζ 2, ζ q “ E s pu2 , ζ 2 , ζ q ` Epu1 , ζ 1, ζ q. F INITE BMS TRANSFORMATIONS 33 Alternatively, one can define 1 1 Upu, ζ, ζq “ pP P q´ 2 u r, αpu, ζ, ζq “ pP P q´ 2 β, (6.73) and parametrize the extende",
     "why": null
    },
+   "eqs. (6.77), (6.81)-(6.83), §6.4, p. 33": {
+    "verified": true,
+    "snippet": "(6.77) 1 1 When the conformal factor is fixed, P pζ, ζq “ PF pζ, ζq and P 1 pζ 1, ζ q “ PF pζ 1, ζ q for some fixed function PF of its arguments, it follows from (6.62) that complex rescalings are frozen to P F pζ, ζq Bζ",
+    "why": null
+   },
    "eqs. (6.78), (6.81)-(6.82), §6.4, p. 33": {
     "verified": true,
     "snippet": "(6.78) P F pζ 1 , ζ q Bζ In this case, a pure supertranslation is characterized by ζ 1 “ ζ, eE “ 1, u1 pu, ζ, ζq “ u ` α, e´ER ðu1 “ ðα, (6.79) while a pure superrotation is characterized by P F pζ, ζq Bζ 1 ζ 1 “ ζ 1 pζq",
     "why": null
    }
   },
-  "citations": 94,
-  "citations_via": "Semantic Scholar"
+  "citations": 131,
+  "citations_via": "OpenAlex"
  },
  "barrett-2007": {
   "checked": "2026-11-08",
@@ -1592,6 +1597,11 @@
    "Chapter 5": {
     "verified": true,
     "snippet": "5. More Geometry pullbacks and pushforwards — diffeomorphisms — integral curves — Lie derivatives — the energy-momentum tensor one more time — isometries and Killing vectors",
+    "why": null
+   },
+   "Chapter 7": {
+    "verified": true,
+    "snippet": "7 The Schwarzschild Solution and Black Holes We now move from the domain of the weak-field limit to solutions of the full nonlinear Einstein’s equations. With the possible exception of Minkowski space, by far the m",
     "why": null
    },
    "Section 8": {
@@ -5387,7 +5397,7 @@
   "citations_via": "OpenAlex"
  },
  "oblak-2015": {
-  "checked": "2026-12-10",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "From the Lorentz Group to the Celestial Sphere",
@@ -5396,10 +5406,15 @@
     "verified": true,
     "snippet": "(4.8) for certain specific examples of Lorentz transformations. Namely, recall that the homomorphism (2.30) allowed us to represent rotations and boosts by the SL(2, C) matrices (2.31) and (2.32), respectively. We can th",
     "why": null
+   },
+   "eqs. (4.5), (4.7), (4.8), §4.2, pp. 43-46": {
+    "verified": true,
+    "snippet": "(4.5) 1 + z z̄ This result shows that, as expected, Lorentz transformations do not spoil the limit r → +∞: the leading effect of Lorentz transformations on r is just an angle-dependent rescaling by some function F (z, z̄",
+    "why": null
    }
   },
-  "citations": 33,
-  "citations_via": "Semantic Scholar"
+  "citations": 41,
+  "citations_via": "OpenAlex"
  },
  "ooguri-1992": {
   "checked": "2026-11-08",
