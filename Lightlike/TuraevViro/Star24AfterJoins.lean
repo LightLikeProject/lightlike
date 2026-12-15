@@ -292,16 +292,204 @@ lemma stepJ2b_tw : stepJ2b.tw = none := rfl
 lemma stepJ3a_tw : stepJ3a.tw = some true := rfl
 lemma stepJ3b_tw : stepJ3b.tw = some true := rfl
 
+/-! ### The colour conditions of a band word, as a list -/
+
+/-- **A colour condition of a generator**: two bands of equal colour (a cap), or a triad `a; x, y` with
+`ν a + 2 f = ν x + ν y`, `f ≤ ν x, ν y` (a vertex). -/
+inductive Cond where
+  /-- the colours of two labels are equal -/
+  | eq (a b : Lab)
+  /-- a triad: `ν a + 2 f = ν x + ν y` for some `f ≤ ν x, ν y` -/
+  | tri (a x y : Lab)
+  deriving DecidableEq
+
+/-- The condition holds at the colouring `ν`. -/
+def Cond.OK (ν : Lab → ℕ) : Cond → Prop
+  | .eq a b => ν a = ν b
+  | .tri a x y => ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν a + 2 * f = ν x + ν y
+
+/-- The labels a condition names. -/
+def Cond.labels : Cond → List Lab
+  | .eq a b => [a, b]
+  | .tri a x y => [a, x, y]
+
+/-- A condition that holds at every colouring: a cap of two bands with the same label. -/
+def Cond.Triv : Cond → Prop
+  | .eq a b => a = b
+  | .tri _ _ _ => False
+
+instance (c : Cond) : Decidable (Cond.Triv c) := by
+  cases c <;> simp only [Cond.Triv] <;> infer_instance
+
+/-- A trivial condition holds at every colouring. -/
+lemma Cond.OK_of_triv {ν : Lab → ℕ} {c : Cond} (h : Cond.Triv c) : Cond.OK ν c := by
+  cases c with
+  | eq a b => simp only [Cond.Triv] at h; subst h; rfl
+  | tri a x y => exact h.elim
+
+/-- **Two conditions are the same condition up to the order of the labels** (a triad is symmetric in its three labels). -/
+def Cond.Equiv : Cond → Cond → Prop
+  | .eq a b, .eq a' b' => (a = a' ∧ b = b') ∨ (a = b' ∧ b = a')
+  | .tri a x y, .tri a' x' y' =>
+    (a = a' ∧ x = x' ∧ y = y') ∨ (a = a' ∧ x = y' ∧ y = x') ∨ (a = x' ∧ x = a' ∧ y = y') ∨
+      (a = x' ∧ x = y' ∧ y = a') ∨ (a = y' ∧ x = a' ∧ y = x') ∨ (a = y' ∧ x = x' ∧ y = a')
+  | _, _ => False
+
+instance (c c' : Cond) : Decidable (Cond.Equiv c c') := by
+  cases c <;> cases c' <;> simp only [Cond.Equiv] <;> infer_instance
+
+/-- A triad is symmetric: `ν a + 2 f = ν x + ν y` with `f ≤ ν x, ν y` says that `ν a, ν x, ν y` have even sum and obey the
+triangle inequalities. -/
+lemma tri_ok_iff (ν : Lab → ℕ) (a x y : Lab) :
+    Cond.OK ν (.tri a x y) ↔ ((ν a + ν x + ν y) % 2 = 0 ∧ ν a ≤ ν x + ν y ∧ ν x ≤ ν a + ν y ∧ ν y ≤ ν a + ν x) := by
+  unfold Cond.OK
+  constructor
+  · rintro ⟨f, h1, h2, h3⟩
+    omega
+  · rintro ⟨h0, h1, h2, h3⟩
+    exact ⟨(ν x + ν y - ν a) / 2, by omega, by omega, by omega⟩
+
+/-- A condition holds when an equivalent condition does. -/
+lemma Cond.OK_of_equiv {ν : Lab → ℕ} {c c' : Cond} (h : Cond.Equiv c c') (hc : Cond.OK ν c') : Cond.OK ν c := by
+  cases c <;> cases c' <;> simp only [Cond.Equiv] at h
+  · rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hc
+    · exact hc.symm
+  · rw [tri_ok_iff] at hc ⊢
+    rcases h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
+      omega
+
+/-- The colouring of a label a condition does not name does not matter. -/
+lemma Cond.OK_update {ν : Lab → ℕ} {e : Lab} (n : ℕ) {c : Cond} (h : e ∉ c.labels) :
+    Cond.OK (Function.update ν e n) c ↔ Cond.OK ν c := by
+  cases c with
+  | eq a b =>
+    simp only [Cond.labels, List.mem_cons, List.not_mem_nil, or_false, not_or] at h
+    simp only [Cond.OK, Function.update_of_ne (Ne.symm h.1), Function.update_of_ne (Ne.symm h.2)]
+  | tri a x y =>
+    simp only [Cond.labels, List.mem_cons, List.not_mem_nil, or_false, not_or] at h
+    simp only [Cond.OK, Function.update_of_ne (Ne.symm h.1), Function.update_of_ne (Ne.symm h.2.1),
+      Function.update_of_ne (Ne.symm h.2.2)]
+
+/-- **The condition of a generator** at the bands it acts on. -/
+def genCond (g : BGenB Lab) (bs : List Lab) : Option Cond :=
+  match g with
+  | .cap i => some (.eq (bs.getD i default) (bs.getD (i + 1) default))
+  | .V i x y => some (.tri (bs.getD i default) x y)
+  | .W i e => some (.tri e (bs.getD i default) (bs.getD (i + 1) default))
+  | _ => none
+
+/-- A generator is admissible exactly when its condition holds. -/
+lemma genCond_adm (ν : Lab → ℕ) (g : BGenB Lab) (bs : List Lab) :
+    g.Adm ν bs ↔ ∀ c, genCond g bs = some c → Cond.OK ν c := by
+  cases g <;> simp [genCond, BGenB.Adm, Cond.OK]
+
+/-- **The conditions of the generators of a word** run from the bands `bs`. -/
+def admConds (bs : List Lab) : BWord Lab → List Cond
+  | [] => []
+  | g :: w => (match BWord.bandsFrom bs w with
+      | some bs' => (genCond g bs').toList
+      | none => []) ++ admConds bs w
+
+/-- **A word is admissible exactly when all its conditions hold.** -/
+lemma admFrom_iff (ν : Lab → ℕ) (bs : List Lab) (w : BWord Lab) :
+    BWord.AdmFrom ν bs w ↔ ∀ c ∈ admConds bs w, Cond.OK ν c := by
+  induction w with
+  | nil => simp [BWord.AdmFrom, admConds]
+  | cons g w ih =>
+    simp only [BWord.AdmFrom, admConds, ih, List.mem_append]
+    constructor
+    · rintro ⟨h1, h2⟩ c hc
+      rcases hc with hc | hc
+      · cases hb : BWord.bandsFrom bs w with
+        | none => simp [hb] at hc
+        | some bs' =>
+          rw [hb] at hc
+          exact (genCond_adm ν g bs').1 (h2 bs' hb) c (by simpa using hc)
+      · exact h1 c hc
+    · intro h
+      refine ⟨fun c hc => h c (Or.inr hc), fun bs' hb => ?_⟩
+      rw [genCond_adm]
+      intro c hc
+      exact h c (Or.inl (by rw [hb]; simpa using hc))
+
+/-- Every band of a word is within the level when every label is. -/
+lemma boundFrom_of_le {ν : Lab → ℕ} {N : ℕ} (h : ∀ F, ν F ≤ N) (bs : List Lab) :
+    ∀ w : BWord Lab, BWord.BoundFrom ν N bs w
+  | [] => fun ℓ _ => h ℓ
+  | _ :: w => ⟨boundFrom_of_le h bs w, fun _ _ _ _ ℓ _ => h ℓ⟩
+
+/-- **The check of a stop**: every condition of the cut `T`, `B` is trivial (a cap of two bands of one label) or, up to the
+order of its labels, a condition of the input word, and names no label of the run. -/
+def StopCheck (s : StepData) (inp : BWord Lab) : Prop :=
+  ∀ c ∈ admConds s.bsT s.T ++ admConds [] s.B,
+    (Cond.Triv c ∨ ∃ c' ∈ admConds [] inp, Cond.Equiv c c') ∧ s.e₀ ∉ c.labels
+
+/-- **The colouring side conditions of a stop follow from the admissibility of the input word at one colour of the run**
+when the stop passes the check: the conditions of `T` and `B` are among those of the input and do not name the run, and
+the level bound holds for every label. -/
+lemma stopCol_of_check {r : ℕ} {ν : Lab → ℕ} (hlev : ∀ F, ν F ≤ r - 2) {s : StepData} {inp : BWord Lab}
+    (hchk : StopCheck s inp) {n : ℕ} (hok : BWord.AdmFrom (Function.update ν s.e₀ n) [] inp) : StopCol r ν s := by
+  have key : ∀ c ∈ admConds s.bsT s.T ++ admConds [] s.B, Cond.OK ν c := by
+    intro c hc
+    obtain ⟨hcc, he⟩ := hchk c hc
+    rcases hcc with htr | ⟨c', hc', heq⟩
+    · exact Cond.OK_of_triv htr
+    · have h1 := Cond.OK_of_equiv heq ((admFrom_iff _ _ _).1 hok c' hc')
+      exact (Cond.OK_update n he).1 h1
+  exact ⟨(admFrom_iff _ _ _).2 fun c hc => key c (List.mem_append_left _ hc),
+    (admFrom_iff _ _ _).2 fun c hc => key c (List.mem_append_right _ hc),
+    boundFrom_of_le hlev _ _, boundFrom_of_le hlev _ _⟩
+
+/-- **The check of the stop of `J1.1`** (decided: the kernel runs the walk of the words). -/
+lemma stepJ1a_check : StopCheck stepJ1a word45c := by
+  unfold StopCheck; decide +kernel
+
+/-- **The check of the stop of `J1.2`** (decided). -/
+lemma stepJ1b_check : StopCheck stepJ1b stepJ1a.out := by
+  unfold StopCheck; decide +kernel
+
+/-- **The check of the stop of `J2.1`** (decided). -/
+lemma stepJ2a_check : StopCheck stepJ2a stepJ1b.out := by
+  unfold StopCheck; decide +kernel
+
+/-- **The check of the stop of `J2.2`** (decided). -/
+lemma stepJ2b_check : StopCheck stepJ2b stepJ2a.out := by
+  unfold StopCheck; decide +kernel
+
+/-- **The check of the stop of `J3.1`** (decided). -/
+lemma stepJ3a_check : StopCheck stepJ3a stepJ2b.out := by
+  unfold StopCheck; decide +kernel
+
+/-- **The check of the stop of `J3.2`** (decided). -/
+lemma stepJ3b_check : StopCheck stepJ3b stepJ3a.out := by
+  unfold StopCheck; decide +kernel
+
+/-- **The check of the six stops**: each stop passes `StopCheck` against the input word of its step. -/
+lemma chain_check (k : Fin 6) : StopCheck (chainData k) (chainIn k) := by
+  fin_cases k
+  · exact stepJ1a_check
+  · exact stepJ1b_check
+  · exact stepJ2a_check
+  · exact stepJ2b_check
+  · exact stepJ3a_check
+  · exact stepJ3b_check
+
 /-- **The colouring side conditions of the stops**: at a colouring within the level, with legs
 of colour at least `1` and the input word admissible at some channel, `T`, `B` are admissible and within the level (the
-walk keeps admissibility, and `T`, `B` are the two sides of the stop). **PROXY**: not derivable from `hwalk`; it is a fact
-about the six concrete walks (an admissibility invariant of the walk rules). -/
+walk keeps admissibility, and `T`, `B` are the two sides of the stop). Not derivable from `hwalk`; it is a fact about the
+six concrete walks, decided in `chain_check`: every admissibility condition of `T`, `B` is trivial or, up to the order of
+its labels, a condition of the input word, and none names the run. -/
 theorem chain_stopCol (r : ℕ) (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, ν F ≤ r - 2) (hx : 1 ≤ ν (chainData k).x)
     (hy : 1 ≤ ν (chainData k).y)
     (hch : ∃ n ∈ joinChans r (ν (chainData k).x) (ν (chainData k).y),
       ChanOK r (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainIn k)) :
     StopCol r ν (chainData k) := by
-  sorry
+  -- the check does not read the colours of the legs
+  have _ := hx
+  have _ := hy
+  obtain ⟨n, -, hn⟩ := hch
+  exact stopCol_of_check hlev (chain_check k) hn.1
 
 /-- **Term vanishing at the channels where the input word is not admissible**: at a channel colour `c` of the run `e₀` for which the input word is not admissible (or leaves the level), both the closed
 value of the input word and that of the stop word vanish (a vertex of the word has an inadmissible triad). The sums are
