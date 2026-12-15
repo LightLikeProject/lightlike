@@ -527,6 +527,170 @@ lemma step_eval (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace
   rw [← mul_assoc, ← absorb_split D hloc hlev A C g, out_split a ν hlev A C g.src g.tgt (Gen.op_local a ν D hloc g),
     Gen.op_mul_projOn a ν D hlev g hV, absorbT a ν hlev, mul_assoc]
 
+/-- **The walk invariant** of an operator `B` below strands of colours `c` in the run state `st` (component, and
+whether it meets the source, a vertex, a projector or a coupon) with fresh components from `n`: the projector on a
+marked strand is absorbed, the projector on an unmarked strand equals the projector on any strand of its component
+and the component has another strand. -/
+structure Walk (a : kˣ) (c : List ℕ) (st : List (ℕ × Bool)) (n : ℕ) (B : Module.End k (ModelSpace k)) : Prop where
+  len : st.length = c.length
+  tru : ∀ j < c.length, (st.getD j (0, true)).2 = true → jAt a c j * B = B
+  fal : ∀ j < c.length, ∀ i < c.length, (st.getD j (0, true)).2 = false →
+    (st.getD i (0, true)).1 = (st.getD j (0, true)).1 → jAt a c j * B = jAt a c i * B
+  pair : ∀ j < c.length, (st.getD j (0, true)).2 = false →
+    ∃ i < c.length, i ≠ j ∧ (st.getD i (0, true)).1 = (st.getD j (0, true)).1
+  cons : ∀ x ∈ st, ∀ y ∈ st, x.1 = y.1 → x.2 = y.2
+  fresh : ∀ x ∈ st, x.1 < n
+
+lemma phi_out {p m t len j : ℕ} (hj : j < p ∨ p + t ≤ j) (hl : j < p + t + len) :
+    phi p m t j < p + m + len ∧ (phi p m t j < p ∨ p + m ≤ phi p m t j) := by
+  unfold phi; split_ifs <;> omega
+
+lemma phi_inv {p m t len i : ℕ} (hi : i < p ∨ p + m ≤ i) (hl : i < p + m + len) :
+    ∃ j < p + t + len, (j < p ∨ p + t ≤ j) ∧ phi p m t j = i :=
+  ⟨if i < p then i else i - m + t, by split_ifs <;> omega, by split_ifs <;> omega, by unfold phi; split_ifs <;> omega⟩
+
+lemma phi_inj {p m t j₁ j₂ : ℕ} (h₁ : j₁ < p ∨ p + t ≤ j₁) (h₂ : j₂ < p ∨ p + t ≤ j₂)
+    (h : phi p m t j₁ = phi p m t j₂) : j₁ = j₂ := by
+  unfold phi at h; split_ifs at h <;> omega
+
+/-- The marking of the components `ids` (the map of `markComp`). -/
+def markOne (ids : List ℕ) (x : ℕ × Bool) : ℕ × Bool := if x.1 ∈ ids then (x.1, true) else x
+
+lemma markOne_fst (ids : List ℕ) (x : ℕ × Bool) : (markOne ids x).1 = x.1 := by
+  unfold markOne; split_ifs <;> rfl
+
+lemma markOne_snd (ids : List ℕ) (x : ℕ × Bool) : (markOne ids x).2 = (x.2 || decide (x.1 ∈ ids)) := by
+  unfold markOne; split_ifs with h <;> simp [h]
+
+lemma mem_out {α : Type*} {f : α → α} {sA sT sC : List α} {x : α} (h : x ∈ sA.map f ++ (sT ++ sC.map f)) :
+    x ∈ sT ∨ ∃ y ∈ sA ++ sC, x = f y := by
+  simp only [List.mem_append, List.mem_map] at h
+  rcases h with ⟨y, hy, rfl⟩ | h | ⟨y, hy, rfl⟩
+  · exact Or.inr ⟨y, List.mem_append_left _ hy, rfl⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨y, List.mem_append_right _ hy, rfl⟩
+
+lemma mem_of_sub {α : Type*} {sA sM sC : List α} {x : α} (h : x ∈ sA ++ sC) : x ∈ sA ++ (sM ++ sC) := by
+  simp only [List.mem_append] at h ⊢; tauto
+
+/-- Reading a run state outside a slice and on its legs. -/
+lemma read_out {α : Type*} (f : α → α) {A M T C : List ℕ} {sA sM sT sC : List α} (d : α)
+    (hA : sA.length = A.length) (hM : sM.length = M.length) (hT : sT.length = T.length) {j : ℕ}
+    (hj : j < (A ++ (T ++ C)).length) (hC : sC.length = C.length) (hout : j < A.length ∨ A.length + T.length ≤ j) :
+    (sA.map f ++ (sT ++ sC.map f)).getD j d = f ((sA ++ (sM ++ sC)).getD (phi A.length M.length T.length j) d) := by
+  rw [← hA, ← hM, ← hT]
+  exact getD_out f sA sM sT sC d (by rwa [hA, hT]) (by simp at hj; omega)
+
+lemma read_leg {α : Type*} (f : α → α) (sA sT sC : List α) (d : α) {u : ℕ} (hu : u < sT.length) :
+    (sA.map f ++ (sT ++ sC.map f)).getD (sA.length + u) d = sT.getD u d := by
+  have := getD_mid (sA.map f) sT (sC.map f) d hu
+  rwa [List.length_map] at this
+
+/-- **A slice that absorbs projectors** (a projector, a vertex or a coupon): its source components get marked, its
+target strands form a fresh marked component. -/
+theorem Walk.absorb (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Bool)} {n : ℕ}
+    {O B : Module.End k (ModelSpace k)} (hW : Walk a (A ++ (M ++ C)) (sA ++ (sM ++ sC)) n B)
+    (hA : sA.length = A.length) (hM : sM.length = M.length) (hT : sT.length = T.length)
+    (hsT : ∀ x ∈ sT, x = (n, true)) (hO : IsLocal M.sum T.sum O)
+    (hR : ∀ u < M.length, O * jAt a M u = O) (hL : ∀ u < T.length, jAt a T u * O = O) :
+    Walk a (A ++ (T ++ C)) (sA.map (markOne (sM.map Prod.fst)) ++ (sT ++ sC.map (markOne (sM.map Prod.fst))))
+      (n + 1) (sh A.sum O * B) := by
+  obtain ⟨hlen, htru, hfal, hpair, hcons, hfresh⟩ := hW
+  have hC : sC.length = C.length := by simp at hlen; omega
+  set ids := sM.map Prod.fst
+  -- a marked old strand: its projector is absorbed by the slice
+  have hmark : ∀ i < (A ++ (M ++ C)).length, ((sA ++ (sM ++ sC)).getD i (0, true)).1 ∈ ids →
+      sh A.sum O * (jAt a (A ++ (M ++ C)) i * B) = sh A.sum O * B := by
+    intro i hi hid
+    obtain ⟨y, hy, hy1⟩ := List.mem_map.mp hid
+    obtain ⟨u, hu, rfl⟩ := exists_getD_of_mem hy (0, true)
+    have hu' : (sA ++ (sM ++ sC)).getD (A.length + u) (0, true) = sM.getD u (0, true) := by
+      rw [← hA]; exact getD_mid sA sM sC _ hu
+    by_cases hx : ((sA ++ (sM ++ sC)).getD i (0, true)).2 = true
+    · rw [htru i hi hx]
+    · rw [hfal i hi (A.length + u) (by simp; omega) (by simpa using hx) (by rw [hu', hy1]),
+        jAt_mid a A M C (by omega), ← mul_assoc, ← sh_mul, hR u (by omega)]
+  refine ⟨by simp [hA, hT, hC], ?_, ?_, ?_, ?_, ?_⟩
+  · intro j hj hfj
+    by_cases hleg : A.length ≤ j ∧ j < A.length + T.length
+    · obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      rw [jAt_mid a A T C (by omega), ← mul_assoc, ← sh_mul, hL u (by omega)]
+    · have hout : j < A.length ∨ A.length + T.length ≤ j := by omega
+      have hi := phi_out (m := M.length) (len := C.length) hout (by simp at hj; omega)
+      rw [read_out _ (0, true) hA hM hT hj hC hout, markOne_snd] at hfj
+      rw [jAt_out a A M T C hO hout B]
+      by_cases hx : ((sA ++ (sM ++ sC)).getD (phi A.length M.length T.length j) (0, true)).2 = true
+      · rw [htru _ (by simp; omega) hx]
+      · simp only [hx, Bool.false_or, decide_eq_true_eq] at hfj
+        exact hmark _ (by simp; omega) hfj
+  · intro j hj i hi hfj hid
+    have hout : ∀ j < (A ++ (T ++ C)).length, ((sA.map (markOne ids) ++ (sT ++ sC.map (markOne ids))).getD j
+        (0, true)).1 < n → j < A.length ∨ A.length + T.length ≤ j := by
+      intro j hj hlt
+      by_contra hleg
+      obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      rw [← hA, read_leg _ sA sT sC _ (by omega), hsT _ (getD_mem (by omega) _)] at hlt
+      exact lt_irrefl _ hlt
+    have hfresh' : ∀ j < (A ++ (T ++ C)).length, (j < A.length ∨ A.length + T.length ≤ j) →
+        ((sA.map (markOne ids) ++ (sT ++ sC.map (markOne ids))).getD j (0, true)).1 < n := by
+      intro j hj ho
+      have hp := phi_out (m := M.length) (len := C.length) ho (by simp at hj; omega)
+      rw [read_out _ (0, true) hA hM hT hj hC ho, markOne_fst]
+      exact hfresh _ (getD_mem (by simp; omega) _)
+    have hlegf : ∀ j < (A ++ (T ++ C)).length, ¬ (j < A.length ∨ A.length + T.length ≤ j) →
+        ((sA.map (markOne ids) ++ (sT ++ sC.map (markOne ids))).getD j (0, true)) = (n, true) := by
+      intro j hj ho
+      obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      rw [← hA, read_leg _ sA sT sC _ (by omega)]
+      exact hsT _ (getD_mem (by omega) _)
+    have hoj : j < A.length ∨ A.length + T.length ≤ j := by
+      by_contra ho; rw [hlegf j hj ho] at hfj; exact Bool.noConfusion hfj
+    have hoi : i < A.length ∨ A.length + T.length ≤ i := by
+      by_contra ho
+      have := hfresh' j hj hoj
+      rw [← hid, hlegf i hi ho] at this; exact lt_irrefl _ this
+    rw [read_out _ (0, true) hA hM hT hj hC hoj, markOne_snd] at hfj
+    rw [read_out _ (0, true) hA hM hT hi hC hoi, read_out _ (0, true) hA hM hT hj hC hoj, markOne_fst,
+      markOne_fst] at hid
+    have hpj := phi_out (m := M.length) (len := C.length) hoj (by simp at hj; omega)
+    have hpi := phi_out (m := M.length) (len := C.length) hoi (by simp at hi; omega)
+    simp only [Bool.or_eq_false_iff] at hfj
+    rw [jAt_out a A M T C hO hoj B, jAt_out a A M T C hO hoi B,
+      hfal _ (by simp; omega) _ (by simp; omega) hfj.1 hid]
+  · intro j hj hfj
+    have hoj : j < A.length ∨ A.length + T.length ≤ j := by
+      by_contra ho
+      obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      rw [← hA, read_leg _ sA sT sC _ (by omega), hsT _ (getD_mem (by omega) _)] at hfj
+      exact Bool.noConfusion hfj
+    have hpj := phi_out (m := M.length) (len := C.length) hoj (by simp at hj; omega)
+    rw [read_out _ (0, true) hA hM hT hj hC hoj, markOne_snd, Bool.or_eq_false_iff] at hfj
+    obtain ⟨i₀, hi₀, hne, hid⟩ := hpair _ (by simp; omega) hfj.1
+    have hoi₀ : i₀ < A.length ∨ A.length + M.length ≤ i₀ := by
+      by_contra ho
+      obtain ⟨u, rfl⟩ : ∃ u, i₀ = A.length + u := ⟨i₀ - A.length, by omega⟩
+      rw [← hA, getD_mid sA sM sC _ (by omega)] at hid
+      have : ((sA ++ (sM ++ sC)).getD (phi A.length M.length T.length j) (0, true)).1 ∈ ids :=
+        hid ▸ List.mem_map_of_mem (getD_mem (by omega) _)
+      simp [this] at hfj
+    obtain ⟨j₀, hj₀, hoj₀, hφ⟩ := phi_inv (t := T.length) hoi₀ (by simp at hi₀; omega)
+    refine ⟨j₀, by simp; omega, fun h => hne (by rw [← hφ, h]), ?_⟩
+    rw [read_out _ (0, true) hA hM hT (by simp; omega) hC hoj₀, read_out _ (0, true) hA hM hT hj hC hoj, markOne_fst,
+      markOne_fst, hφ, hid]
+  · intro x hx y hy hxy
+    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩ <;> rcases mem_out hy with hy | ⟨y₀, hy₀, rfl⟩
+    · rw [hsT x hx, hsT y hy]
+    · rw [hsT x hx, markOne_fst] at hxy
+      exact absurd (hxy ▸ hfresh y₀ (mem_of_sub hy₀)) (lt_irrefl _)
+    · rw [hsT y hy, markOne_fst] at hxy
+      exact absurd (hxy ▸ hfresh x₀ (mem_of_sub hx₀)) (lt_irrefl _)
+    · rw [markOne_fst, markOne_fst] at hxy
+      rw [markOne_snd, markOne_snd, hxy, hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy]
+  · intro x hx
+    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩
+    · rw [hsT x hx]; exact Nat.lt_succ_self n
+    · rw [markOne_fst]; exact Nat.lt_succ_of_lt (hfresh x₀ (mem_of_sub hx₀))
+
 end walk
 
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
