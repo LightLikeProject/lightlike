@@ -1905,7 +1905,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "L"
@@ -1931,7 +1931,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "L"
@@ -1950,7 +1950,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "L"
@@ -1959,6 +1959,7 @@ tasks:
     deps: []
     file: "Tasks/GC4/T_GC4_P2.lean"
     decl: "Lightlike.Gauge.Reduction.levelSet_isSubmanifold"
+    promoted_to: "Lightlike.Gauge.Reduction.regularLevelSet_isSubmanifold"
     routes: ["Near a point of the level set, compose f with the chart of N at c: on the open preimage of the chart's source the level set is the level set of a map into the model space EN. The submersion normal form (`Lightlike.Geometry.Submanifold.exists_submersionChart`, from the C^∞ inverse function theorem) straightens that map near each point; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."]
     lock: "2fce46fa5a253c82"
     labels: ["proof-task", "area: gauge-constrained", "size: L", "advanced"]
@@ -1969,7 +1970,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "S"
@@ -1989,7 +1990,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "XL"
@@ -2008,7 +2009,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "M"
@@ -2017,6 +2018,7 @@ tasks:
     deps: []
     file: "Tasks/GC4/T_GC4_P5.lean"
     decl: "Lightlike.Gauge.Reduction.circle_reducedSpace"
+    promoted_to: "Lightlike.Gauge.Reduction.circle_reducedSpace_isSymplectic"
     routes: ["T-GC4-P2 for the constraint map (φ₀, φ₁) : ℝ² × ℝ² → ℝ², regular on the surface (`circle_bracketMatrix`: the gradients are independent); nondegeneracy from `circle_bracketMatrix` (the bracket {φ₀, φ₁} = 2|q|² ≠ 0) and `tangentSub_orthogonal`."]
     lock: "bc7b285f2c2daeb7"
     labels: ["proof-task", "area: gauge-constrained", "size: M", "intermediate"]
@@ -2027,7 +2029,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "S"
@@ -2046,7 +2048,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "XL"
@@ -2065,7 +2067,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "M"
@@ -2085,7 +2087,7 @@ tasks:
     area: "gauge-constrained"
     tier: "established"
     source_class: "sourced"
-    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem"
+    source: "henneaux-teitelboim-1992, Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS; cannas-da-silva-2001, Chapter: The Marsden-Weinstein-Meyer Theorem; robbin-salamon-2013, Theorem 1.36, p. 18; robbin-salamon-2013, Theorem 1.40, p. 20"
     priority: 1
     priority_basis: "canonical"
     size: "S"
@@ -2094,6 +2096,7 @@ tasks:
     deps: []
     file: "Tasks/GC4/T_GC4_P9.lean"
     decl: "Lightlike.Gauge.Reduction.circle_constraintMap_regular"
+    promoted_to: "Lightlike.Gauge.Reduction.circle_constraintMap_isRegular"
     routes: ["Smoothness: each coordinate is a polynomial in (p, q) (inner products of continuous linear projections). Zero set: unfold constraintSet and funext over Fin 2. Regularity: the derivative at x is v ↦ (⟨grad φ₀, v⟩, ⟨grad φ₁, v⟩); on the surface the gradients are independent (circle_bracketMatrix, the bracket 2|q|² ≠ 0), so its range has dimension 2 = dim ℝ²."]
     lock: "1b901db30f54e1be"
     labels: ["proof-task", "area: gauge-constrained", "size: S", "intermediate"]
