@@ -106,7 +106,8 @@ Hilbert space of square integrable spinors. Here the Hilbert space is `L²(ℝ�
 Dirac operator `dirac ρ` on its dense domain of smooth compactly supported spinors (`SpinDom`), and
 `‖[D, f]‖ ≤ 1` is the operator bound `‖[D, f] ψ‖ ≤ ‖ψ‖` on that domain (`CommLe1`), which is the bound for the
 closure. It holds exactly when `‖∇f‖ ≤ 1` everywhere (`commLe1_iff`), and the spectral distance is the Euclidean
-distance (`specDist_eq_norm`). The functions are real (the self-adjoint elements).
+distance (`specDist_eq_norm`). The functions are real: by Martinetti's Lemma 2.2 the supremum in (2.7) can be
+searched on the selfadjoint elements of the algebra.
 -/
 
 open scoped ContDiff
