@@ -1722,7 +1722,7 @@
   file: Lightlike/Oscillatory/StationaryPhase.lean
   decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen]
   status: partial
-  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has only the leading term L_0 = q(x_s), for smooth data, with a non-uniform O(λ^{−n/2−1}) remainder."
+  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has the leading term L_0 = q(x_s) here, and the expansion to every order with Hörmander's L_j in stationary_phase_expansion (Lightlike/Oscillatory/StationaryPhaseExpansion.lean), both only for smooth φ and a and with an O(λ^{−n/2−k−1}) remainder whose constant is not uniform in a."
   tier: established
   main: true
   source:
@@ -6310,7 +6310,7 @@
   file: Lightlike/Oscillatory/StationaryPhase.lean
   decls: [Lightlike.Oscillatory.stationary_phase_pi]
   status: partial
-  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has only the leading term, for smooth data, with a non-uniform O(τ^{−n/2−1}) remainder."
+  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has the leading term here, and the expansion to every order with Hörmander's L_j in stationary_phase_pi_expansion (Lightlike/Oscillatory/StationaryPhaseExpansion.lean), both only for smooth φ and a and with an O(τ^{−n/2−k−1}) remainder whose constant is not uniform in a."
   tier: established
   source:
     refs:
