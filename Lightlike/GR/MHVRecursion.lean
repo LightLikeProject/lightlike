@@ -328,7 +328,17 @@ theorem true_recursion_refs (m j : ℕ) (l lt : ℕ → Fin 2 → ℂ) (qs0 qa0 
       shiftedPol l lt (l 1) (lt 0) j := by
     funext z t
     simp only [bcfwPol, shiftedPol, bcfwL, bcfwLt]
-    split_ifs <;> subst_vars <;> first | rfl | omega
+    rcases Nat.lt_or_ge t 2 with ht | ht
+    · interval_cases t
+      · simp
+      · have h1j : (1 : ℕ) ≠ j := by omega
+        simp [h1j, Ne.symm h1j]
+    · have h0 : t ≠ 0 := by omega
+      have h1 : t ≠ 1 := by omega
+      by_cases htj : t = j
+      · subst htj
+        simp [h0, h1]
+      · simp [h0, h1, htj]
   have hF := falloffData_spinor m j K.hj l lt qs0 qa0 K.hq1 K.hq0 K.hone K.hother
   set r := nullMom (l 1) (lt 0) with hr
   set C : Finset (ℕ × ℕ) := (Finset.Icc 2 (m + 1)).image (fun d => (1, d)) with hC
