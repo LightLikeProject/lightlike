@@ -1039,6 +1039,7 @@ import Lightlike.Lorentz.SU2Decomposition
 import Lightlike.Lorentz.Schur
 import Lightlike.Lorentz.Signature
 import Lightlike.Lorentz.SmoothVectors
+import Lightlike.Lorentz.PrincipalSeriesGeneratorL2
 import Lightlike.Lorentz.Spherical
 import Lightlike.Lorentz.SphericalPlancherel
 import Lightlike.Lorentz.SphericalPlancherelTests
