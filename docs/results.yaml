@@ -7772,8 +7772,7 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarForward.lean
   decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.ForwardMoves.edges_subset, Lightlike.PR.not_forwardMoves_starAt_edge, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd]
-  status: partial
-  gap: "Lickorish, Corollary 5.8, gives the bistellar equivalence of a combinatorial n-manifold with its stellar subdivision at any interior simplex with shellable link, in every dimension; the Lean covers dimension three with the simplex a tetrahedron or a triangle (forward moves), not vertices or edges and not other dimensions"
+  status: proven
   tier: established
   source:
     refs:

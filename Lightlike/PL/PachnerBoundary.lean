@@ -35,9 +35,9 @@ variable {V : Type*} [DecidableEq V]
 infinite vertex type): no manifold hypothesis on `K`, only that `lk(A, K)` is stellar equivalent to
 the boundary of a simplex. -/
 theorem bistellarEquivIn_starAt_of_link [Infinite V] {K : SComplex V} {A : Finset V} (hA : A ∈ K)
-    (hne : A.Nonempty) (hsph : ∃ D₁ : Finset V, D₁.Nonempty ∧ StellarEquivIn (K.link A) (boundary D₁))
+    (hne : A.Nonempty) (hsph : ∃ D₁ : Finset V, StellarEquivIn (K.link A) (boundary D₁))
     {a : V} (ha : a ∉ K.verts) : BistellarEquivIn K (K.starAt A a) := by
-  obtain ⟨D₁, -, hsph⟩ := hsph
+  obtain ⟨D₁, hsph⟩ := hsph
   have h := isExch_starAt hA hne ha
   have he : (stdJoin ([] : List (Finset V))).join (K.link A) = K.link A := simplex_empty_join _
   have h' : IsExch K A {a} ((stdJoin ([] : List (Finset V))).join (K.link A)) := by
@@ -64,8 +64,8 @@ theorem bistellarEquivIn_starAt_of_notMem_bd [Infinite V] {n : ℕ} {K : SComple
     · exact h
   obtain ⟨m, hm, hSB⟩ := (isMfdIn_main true n).1 K hK A hA hne
   have hn : ¬ IsBallIn (K.link A) := fun h => hint ((hK.mem_bd_iff hA hne).2 h)
-  rcases hSB.isSB_false_of_not_isBallIn hn with ⟨D₁, hD₁, hsph⟩ | ⟨hb, -⟩
-  · exact bistellarEquivIn_starAt_of_link hA hne ⟨D₁, card_pos.1 (by omega), hsph⟩ ha
+  rcases hSB.isSB_false_of_not_isBallIn hn with ⟨D₁, -, hsph⟩ | ⟨hb, -⟩
+  · exact bistellarEquivIn_starAt_of_link hA hne ⟨D₁, hsph⟩ ha
   · exact absurd hb (by decide)
 
 /-! ### Non-vacuity -/
