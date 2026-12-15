@@ -5,8 +5,8 @@ import Lightlike.Asymptotics.EPRL.EPRLFormula
 /-!
 # Vector geometries: the coherent EPRL integral with one solution class
 
-Case 2 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann (arXiv:0902.1170, eq. (21) and
-(69)) for `0 < γ < 1`, under a named hypothesis.
+Case 2 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann (arXiv:0902.1170, eq. (21)) for `0 < γ < 1`,
+under a named hypothesis, with `N` in the form of their eq. (69).
 
 * `IsVectorGeometry`: the source's definition (section 4). `IsVectorGeometry.exists_solution`: a
   vector geometry solves the orientation equations (45), through the lift of `SO(3)` to `SU(2)`
@@ -19,7 +19,7 @@ Case 2 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann (arXiv:09
   simplices with congruent faces; none of these is formalized here, so it enters as a hypothesis.
 * `coh15j_oneClass`: stationary phase for one class (the sixteen sign points of `asymptotics_finite_max`).
 * `eprlCoh_vectorGeometry`, `eprlCoh_vectorGeometry_det`: `|f4| = (2π/λ)^12 N + O(λ^{−13})`, the
-  second with `N = 2^8 / ((4π)^16 √|det H|)` as in (69). The uniqueness hypothesis makes these
+  second with `N = 2^8 / ((4π)^16 √|det H|)`, the form of (69) with `H` in the chart of `hessAmp`. The uniqueness hypothesis makes these
   narrower than the source's case 2.
 * `isVectorGeometry_vg`, `vg_nondegenerate`, `vg_hyps`: a concrete vector geometry with integer edge
   vectors; its uniqueness and `det H ≠ 0` are checked numerically
@@ -409,10 +409,11 @@ lemma leading_isBigO (F I : ℂ) (hF : ‖F‖ = 1) :
   ring
 
 /-- **The coherent EPRL integral for a vector geometry with one solution class** (Barrett, Dowdall,
-Fairbairn, Gomes and Hellmann, Theorem 1, case 2, eq. (21), with `N` of eq. (69), `0 < γ < 1`): with
+Fairbairn, Gomes and Hellmann, Theorem 1, case 2, eq. (21), `0 < γ < 1`): with
 `n`, `m` positive multiples of the vector-geometry spins `k`,
 `|f4| = (2π/λ)^12 N + O(λ^{−13})`, `N = 2^8 (4π)^{−16} |G(−H_n)| |G(−H_m)|`, where
-`G = invSqrtDet` and `|G(M)| = |det M|^{−1/2}` (`eprlCoh_vectorGeometry_det` gives the form of (69)).
+`G = invSqrtDet` and `|G(M)| = |det M|^{−1/2}` (`eprlCoh_vectorGeometry_det` gives the form of their eq. (69); its equality with the source's `N`, which
+depends on the normalisation of the source's `H({X,X})`, is not compared).
 
 Differences from the source:
 * **narrower**: the uniqueness of the solution class, `OneSolutionClass` (the conclusion of the
@@ -518,9 +519,9 @@ lemma norm_invSqrtDet {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (hM : M.det ≠
   linarith
 
 /-- **Case 2 in the form of eq. (69)**: under the hypotheses of `eprlCoh_vectorGeometry`,
-`|f4| = (2π/λ)^12 · 2^8 / ((4π)^16 √|det(−H_n) det(−H_m)|) + O(λ^{−13})`. The source's
-`det H({X,X})` is the determinant of the block-diagonal Hessian of the two `SU(2)` factors; here its
-blocks are `−hessAmp n` and `−hessAmp m`, in the chart of `hessAmp`. -/
+`|f4| = (2π/λ)^12 · 2^8 / ((4π)^16 √|det(−H_n) det(−H_m)|) + O(λ^{−13})`, with `H_n = hessAmp n`,
+`H_m = hessAmp m` in the chart of `hessAmp`. This has the form of the source's eq. (69); its equality
+with the source's `N` (the normalisation of the source's `H({X,X})`) is not compared. -/
 theorem eprlCoh_vectorGeometry_det (k n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2)
     (hv : IsVectorGeometry k g) (hk : ∀ e, k e ≠ 0) {rn rm : ℝ} (hrn : 0 < rn) (hrm : 0 < rm)
     (hnk : ∀ e, (n e : ℝ) = rn * k e) (hmk : ∀ e, (m e : ℝ) = rm * k e)
