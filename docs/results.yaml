@@ -4735,9 +4735,10 @@
 - id: LL-0348
   title: "Constraint counting: a second-class set has an even number of constraints, the Dirac bracket of a function with a constraint vanishes where the constraint matrix is invertible, for a linear symplectic action at a zero of its moment map the reduced tangent space has dimension dim E − 2 dim(orbit), and for the particle on a circle the constraints |q|² − 1 and ⟨p,q⟩ are second class"
   area: Gauge
-  file: Lightlike/Gauge/ConstraintsAPI.lean
-  decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent]
-  status: proven
+  file: Lightlike/Gauge/ConstraintsSummary.lean
+  decls: [Lightlike.Gauge.even_of_isSecondClass, Lightlike.Gauge.diracBracket_constraint, Lightlike.Gauge.finrank_reducedTangent, Lightlike.Gauge.circle_isSecondClass]
+  status: partial
+  gap: "source unread: Henneaux–Teitelboim, Quantization of Gauge Systems (1992), Chapter 1, has no open copy; the statement is not yet checked against it"
   tier: established
   source:
     refs:
@@ -4761,28 +4762,30 @@
 - id: LL-0350
   title: "The secondary constraints of the Dirac algorithm do not depend on the choice of the invertible block: two admissible selection rules give the same constraint surface at every stage"
   area: Gauge
-  file: Lightlike/Gauge/DiracChart.lean
-  decls: [Lightlike.Gauge.zeroSet_stages_eq]
-  status: proven
+  file: Lightlike/Gauge/DiracPoissonChart.lean
+  decls: [Lightlike.Gauge.zeroSet_stages_eq, Lightlike.Gauge.zeroSet_stages_eq_of_differentiable, Lightlike.Gauge.zeroSet_stages_eq_physBr, Lightlike.Gauge.physBr_eq_poissonForm]
+  status: partial
+  gap: "source unread: Henneaux and Teitelboim (1992), Chapter 1, has no open copy, and no open source states the independence of the choice of block; the Lean assumes Dirac's regularity conditions (the stages regular and strictly differentiable on their surfaces, the selection rules admissible there)"
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
   review: kernel-checked
-  note: "GC4 (G3-132). Hypotheses: the bracket is first order (br f g x = B x (df) (dg)) and the stages are regular. Equivalent to the left-null-vector form of the consistency condition (chiFun_zero_iff_leftNull; Wipf hep-th/9312078, Sec. 3.3, pp. 16-17). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "For Physlib's Poisson bracket the first-order hypothesis holds (physBr_eq_poissonForm), and zeroSet_stages_eq_physBr needs no bracket hypothesis, only differentiable H and φ. GC4 (G3-132). Hypotheses: the bracket is first order (br f g x = B x (df) (dg)) and the stages are regular. Equivalent to the left-null-vector form of the consistency condition (chiFun_zero_iff_leftNull; Wipf hep-th/9312078, Sec. 3.3, pp. 16-17). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0351
   title: "The Dirac consistency algorithm with local charts glued into a finite atlas: the constraint surfaces are constant from stage dim E + 1 on, and the consistency system is solvable at every point of the final surface; this follows from constant rank of the consistency matrix near every point of the primary surface"
   area: Gauge
-  file: Lightlike/Gauge/DiracGlue.lean
-  decls: [Lightlike.Gauge.DiracAtlas.final_consistent, Lightlike.Gauge.final_consistent_of_constantRank]
+  file: Lightlike/Gauge/DiracGlueAll.lean
+  decls: [Lightlike.Gauge.DiracAtlas.final_consistent, Lightlike.Gauge.final_consistent_of_constantRank, Lightlike.Gauge.final_consistent_of_constantRank_all]
   status: proven
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
+      - {ref: gotay-nester-1980, location: "Section V, pp. 86-88", check: "constraint algorithm"}
   review: kernel-checked
-  note: "GC4 (G3-132). Removes the hypothesis of one globally admissible selection of DiracAlgo.final_consistent_of_cover: constant rank gives local admissibility only, and the charts are glued with overlap compatibility (zeroSet_stages_inter_eq). Hypotheses: first-order bracket and ConstantRankAt (constant rank near each point, independent stage derivatives, strict differentiability). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "Compared with Gotay and Nester (1980), Section V, pp. 86-88 (read): in finite dimension the constraint algorithm stops, M_K = M_{K+1}, with consistent equations on M_K; here with the explicit bound dim E + 1, under the regularity setting of the constant-rank hypothesis (independent stage derivatives, strict differentiability). Henneaux and Teitelboim Chapter 1 is unread. With the constant-rank hypothesis at every stage, the glued surfaces are equal at every stage k ≥ dim E + 1 (final_consistent_of_constantRank_all), each from the atlas built up to stage k; the glued surfaces do not depend on the atlas. GC4 (G3-132). Removes the hypothesis of one globally admissible selection of DiracAlgo.final_consistent_of_cover: constant rank gives local admissibility only, and the charts are glued with overlap compatibility (zeroSet_stages_inter_eq). Hypotheses: first-order bracket and ConstantRankAt (constant rank near each point, independent stage derivatives, strict differentiability). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0352
   title: "The induced form on the reduced space D^⊥/D of a linear coisotropic reduction is alternating and nondegenerate, for a nondegenerate reflexive form σ and an isotropic subspace D of a finite-dimensional space"
@@ -4814,15 +4817,16 @@
 - id: LL-0354
   title: "The Hamiltonian vector fields of first-class constraints are tangent to the constraint surface and Ω-orthogonal to its tangent directions"
   area: Gauge
-  file: Lightlike/Gauge/GaugeFlow.lean
-  decls: [Lightlike.Gauge.pairing_hamField_eq_zero_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero]
+  file: Lightlike/Gauge/DiracPoissonChart.lean
+  decls: [Lightlike.Gauge.pairing_hamField_eq_zero_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero, Lightlike.Gauge.tangentCone_constraintSet_eq, Lightlike.Gauge.hamField_mem_tangentCone_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone]
   status: proven
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
+      - {ref: gotay-nester-1980, location: "Section III, pp. 82-83", check: "Classification"}
   review: kernel-checked
-  note: "GC4 (G3-132). Infinitesimal gauge directions: df(X_g) = {f,g}, Ω(X_g, v) = dg(v). The flows themselves are not covered here; see the gauge orbit theorem for the integral manifolds. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "Compared with Gotay and Nester (1980), Section III, p. 83 (read): a submanifold N is first class when TN^⊥ ⊂ TN, and for a regular constraint surface TN^⊥ is spanned by the X_{φ_a}; Henneaux and Teitelboim Chapter 1 is unread. For regular constraints the tangent cone of the constraint surface is the common kernel of the dφ_b (tangentCone_constraintSet_eq); the Hamiltonian field of a first-class constraint lies in it (hamField_mem_tangentCone_of_firstClass) and is Ω-orthogonal to it (gradForm_hamField_eq_zero_of_mem_tangentCone). GC4 (G3-132). Infinitesimal gauge directions: df(X_g) = {f,g}, Ω(X_g, v) = dg(v). The flows themselves are not covered here; see the gauge orbit theorem for the integral manifolds. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0355
   title: "Gauge orbits (Wipf, Theorem 5): for C² first-class constraints with C¹ structure functions and independent gradients at x₀, through every point of the constraint surface near x₀ there is a map t ↦ f(t, x) of ℝ^m near 0 into the surface whose range is the span of the constraint Hamiltonian fields"
@@ -8687,13 +8691,15 @@
 - id: LL-0656
   title: "The partition function of the compact boson of radius r, |η(τ)|^{-2} Σ_{m,n} q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/(2r) ± n r, is invariant under τ ↦ τ + 1, under τ ↦ −1/τ and under r ↔ 1/(2r); without the winding sum it is not invariant under τ ↦ −1/τ"
   area: SU2
-  file: Lightlike/HarmonicAnalysis/CompactBoson.lean
-  decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S, Lightlike.HarmonicAnalysis.compactBosonZ_dual, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S]
+  file: Lightlike/HarmonicAnalysis/CompactBosonMomentum.lean
+  decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S, Lightlike.HarmonicAnalysis.compactBosonZ_dual, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S_of_pos, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S_I_mul]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (8.6)", check: "modular invariant"}
   review: kernel-checked
-  note: "Units of Ginsparg (hep-th/9108028), §8.1, eq. (8.7): p_{L,R} = m/2r ± nr, duality Z_circ(r) = Z_circ(1/2r); in the radius R = √2 r (α′ = 2) the duality is R ↔ 1/R. The S-invariance goes through Poisson summation in the momentum (the functional equation of jacobiTheta₂) to the Lagrangian form √(2r²/Im τ) Σ_{n,k} e^{-2πr²|k - nτ|²/Im τ}, invariant under (n, k) ↦ (-k, n). The non-invariance without windings is exact: at r = 1/√2, τ = 4i, Z_mom(-1/τ) = Z_mom(τ)/2. Comparison pending: Ginsparg eq. (8.7) was read for the statement card of CF4, not re-read for this entry; the comparison with Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance' (the source of CF4 r1), is pending: no open copy."
+  note: "Library check (of Ginsparg (8.6)): without the winding sum the partition function is not S-invariant, at every radius r > 0 (bosonMomentumZ_not_S_of_pos); no published source states it in this form. Units of Ginsparg (hep-th/9108028), §8.1, eq. (8.7): p_{L,R} = m/2r ± nr, duality Z_circ(r) = Z_circ(1/2r); in the radius R = √2 r (α′ = 2) the duality is R ↔ 1/R. The S-invariance goes through Poisson summation in the momentum (the functional equation of jacobiTheta₂) to the Lagrangian form √(2r²/Im τ) Σ_{n,k} e^{-2πr²|k - nτ|²/Im τ}, invariant under (n, k) ↦ (-k, n). The non-invariance without windings is exact: at r = 1/√2, τ = 4i, Z_mom(-1/τ) = Z_mom(τ)/2. Comparison pending: Ginsparg eq. (8.7) was read for the statement card of CF4, not re-read for this entry; the comparison with Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance' (the source of CF4 r1), is pending: no open copy."
   since: unreleased
 - id: LL-0657
   title: "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ on the upper half-plane"
@@ -9682,15 +9688,15 @@
   title: "A subcritical Galton–Watson tree dies out, and is finite, almost surely"
   area: RandomGeometry
   file: Lightlike/RandomGeometry/GaltonWatson/Extinction.lean
-  decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen]
+  decls: [Lightlike.RandomGeometry.ae_extinct, Lightlike.RandomGeometry.ae_totalProgeny_lt_top, Lightlike.RandomGeometry.lintegral_gen, Lightlike.RandomGeometry.ae_extinct_of_le_one, Lightlike.RandomGeometry.ae_totalProgeny_lt_top_of_le_one, Lightlike.RandomGeometry.measure_gen_eq_zero, Lightlike.RandomGeometry.lt_pgf, Lightlike.RandomGeometry.gen_dirac_one]
   status: partial
-  gap: "Janson (2011), Section 2, states that the Galton–Watson tree is finite almost surely when E ξ ⩽ 1; the critical case E ξ = 1 is not proved here, only the subcritical case E ξ < 1."
+  gap: "The critical case E ξ = 1 is proved (ae_extinct_of_le_one, ae_totalProgeny_lt_top_of_le_one) under the hypothesis p ≠ δ₁, which Janson (2011), Section 2.2, leaves implicit (for ξ = 1 almost surely the tree is infinite, gen_dirac_one); open: the non-author comparison of these statements with the source."
   tier: established
   source:
     refs:
       - {ref: janson-2011, location: "Section 2", check: "simply generated"}
   review: kernel-checked
-  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. Compared with Janson (2011), Section 2 (read): 'T is finite a.s. if E ξ ⩽ 1 (i.e., in the subcritical and critical cases)', a standard fact quoted there from Athreya and Ney. Limits: the subcritical case only; the critical case E ξ = 1 is not proved."
+  note: "For an offspring law p (a probability measure on ℕ) with mean m = ∑ n p{n} < 1, the Galton–Watson tree built from an i.i.d. array of offspring numbers (Harris' construction: Z₀ = 1, Z_{k+1} = ∑_{i<Z_k} ξ_{k,i}, gen, on offspringLaw p) has E Z_k = m^k (lintegral_gen), so almost surely some generation is empty (ae_extinct) and the total progeny ∑ₖ Z_k, its number of nodes, is finite (ae_totalProgeny_lt_top). The RN3 trust check t2. The tree is represented by its generation sizes on the array, the standard construction; the Tau Ceti extinction criterion extinctionProb_eq_one_iff is cited, not used. Critical case: for mean m ≤ 1 and p not the point mass at 1, the tree dies out and is finite almost surely (ae_extinct_of_le_one, ae_totalProgeny_lt_top_of_le_one), by the generating function: P(Z_k = 0) = f^[k](0) (measure_gen_eq_zero) increases to a fixed point of f, and f(s) > s for s < 1 (lt_pgf); control: for p = δ₁ every generation has one individual (gen_dirac_one). Compared with Janson (2011), Section 2.2 (read; arXiv:1112.0510, p. 5): \"It is a standard basic fact of branching process theory that T is finite a.s. if E ξ ⩽ 1 (i.e., in the subcritical and critical cases)\"; the Lean adds the hypothesis p ≠ δ₁, which the source leaves implicit (for ξ = 1 a.s. the tree is infinite)."
   since: unreleased
 - id: LL-0733
   title: "Legs and source vertices: graphs with l listed legs correspond bijectively to graphs with l one-valent source vertices in source form, compatibly with relabelling"
