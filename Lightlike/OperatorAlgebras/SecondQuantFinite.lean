@@ -4,6 +4,7 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NoncommRing
+import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 /-!
 # `dΓ` for finitely many modes: the commutators of second quantization
@@ -19,7 +20,9 @@ elements satisfy the CAR (`ε = -1`) or the CCR (`ε = 1`):
 * `commutator_number`: `[aᵢ* aⱼ, aₖ* aₗ] = δⱼₖ aᵢ* aₗ - δᵢₗ aₖ* aⱼ`;
 * `dGamma_commutator`: `[dΓ(h₁), dΓ(h₂)] = dΓ([h₁, h₂])`;
 * `dGamma_commutator_creation`, `dGamma_commutator_annihilation`: `[dΓ(h), aₖ*] = ∑ᵢ hᵢₖ aᵢ*`,
-  `[dΓ(h), aₖ] = -∑ⱼ hₖⱼ aⱼ`.
+  `[dΓ(h), aₖ] = -∑ⱼ hₖⱼ aⱼ`;
+* `creVec`, `annVec`, `dGamma_commutator_creVec`, `dGamma_commutator_annVec`: for every vector `w`,
+  `a*(w) = Σₖ wₖ aₖ*`, `a(w) = Σₖ w̄ₖ aₖ`, `[dΓ(h), a*(w)] = a*(h w)` and `[dΓ(h), a(w)] = -a(h* w)`.
 -/
 
 open scoped BigOperators
@@ -162,5 +165,39 @@ theorem dGamma_commutator (hm : IsModeAlgebra ε a ad) (h₁ h₂ : Matrix ι ι
             rw [Finset.sum_comm]
             exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => by rw [mul_comm]
   · exact Finset.sum_congr rfl fun k _ => Finset.sum_comm
+
+/-- **The creation operator of a vector** `w = Σₖ wₖ eₖ`: `a*(w) = Σₖ wₖ aₖ*`. -/
+noncomputable def creVec (ad : ι → R) (w : ι → ℂ) : R := ∑ k, w k • ad k
+
+/-- **The annihilation operator of a vector** `w = Σₖ wₖ eₖ`, antilinear in `w`: `a(w) = Σₖ w̄ₖ aₖ`. -/
+noncomputable def annVec (a : ι → R) (w : ι → ℂ) : R := ∑ k, star (w k) • a k
+
+/-- **Dereziński, Theorem 18 (4), for every vector `w`**: `[dΓ(h), a*(w)] = a*(h w)`. -/
+theorem dGamma_commutator_creVec (hm : IsModeAlgebra ε a ad) (h : Matrix ι ι ℂ) (w : ι → ℂ) :
+    dGamma a ad h * creVec ad w - creVec ad w * dGamma a ad h = creVec ad (h.mulVec w) := by
+  calc dGamma a ad h * creVec ad w - creVec ad w * dGamma a ad h
+      = ∑ k, w k • (dGamma a ad h * ad k - ad k * dGamma a ad h) := by
+        simp only [creVec, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, smul_sub,
+          Finset.sum_sub_distrib]
+    _ = ∑ k, ∑ i, (h i k * w k) • ad i := by
+        simp only [dGamma_commutator_creation hm, Finset.smul_sum, smul_smul, mul_comm (w _)]
+    _ = creVec ad (h.mulVec w) := by
+        rw [Finset.sum_comm]
+        simp only [creVec, Matrix.mulVec, dotProduct, Finset.sum_smul]
+
+/-- **Dereziński, Theorem 18 (2), for every vector `w`**: `[dΓ(h), a(w)] = -a(h* w)`. -/
+theorem dGamma_commutator_annVec (hm : IsModeAlgebra ε a ad) (h : Matrix ι ι ℂ) (w : ι → ℂ) :
+    dGamma a ad h * annVec a w - annVec a w * dGamma a ad h = -annVec a (h.conjTranspose.mulVec w) := by
+  calc dGamma a ad h * annVec a w - annVec a w * dGamma a ad h
+      = ∑ k, star (w k) • (dGamma a ad h * a k - a k * dGamma a ad h) := by
+        simp only [annVec, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, smul_sub,
+          Finset.sum_sub_distrib]
+    _ = -∑ k, ∑ j, (h k j * star (w k)) • a j := by
+        simp only [dGamma_commutator_annihilation hm, smul_neg, Finset.sum_neg_distrib, Finset.smul_sum,
+          smul_smul, mul_comm (star (w _))]
+    _ = -annVec a (h.conjTranspose.mulVec w) := by
+        rw [Finset.sum_comm]
+        simp only [annVec, Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply, star_sum, star_mul',
+          star_star, Finset.sum_smul, mul_comm]
 
 end Lightlike.OperatorAlgebras.SecondQuantFinite
