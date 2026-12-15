@@ -16,20 +16,21 @@ bracket is `{f, g} - Σ {f, φ_a} (C⁻¹)_ab {φ_b, g}` [1] {1}. `C` is antisym
 vanishes against a constraint, a second-class set has an even number of constraints, and the reduced tangent space
 has dimension `dim E - 2 dim(orbit)` for a linear action at a zero of the moment map [2]. For the particle on a circle the
 constraints `|q|² - 1` and `⟨p, q⟩` are second class with reduced dimension `2`, and treating them as first class gives the
-wrong count `0` [10].
+wrong count `0` [10]; these facts and the example are collected in one place [25].
 
 The Dirac algorithm builds a chain of constraint surfaces by adding the consistency conditions. Under linear
 independence of the gradients a regular stage has at most `dim E` constraint functions, and nested regular stages with
 nonempty zero sets are constant from some stage on [3]; without regularity it need not terminate (`{x ≤ 1/(k+1)}` in `ℝ`).
 The secondary constraints do not depend on the choice of the invertible block, for a first-order bracket and regular stages
-[4] {2}. Constant rank of the consistency matrix gives local admissibility only, and the local charts are glued into a
+[4] {2}; Physlib's Poisson bracket is first order, so for it no bracket hypothesis is needed [26]. Constant rank of the consistency matrix gives local admissibility only, and the local charts are glued into a
 finite atlas, so that the surfaces are constant from stage `dim E + 1` and the consistency system is solvable on the
-final surface [5].
+final surface [5]; with constant rank at every stage they are constant at every stage from `dim E + 1` on [27].
 
 The form `σ` induced on `D^⊥/D` for an isotropic `D` is alternating and nondegenerate [6] {3}; this is the linear case of
 Marsden–Weinstein. If the matrix `{G_a, φ_b}` of gauge-fixing functions with the constraints is invertible, the gauge
 directions `X_{φ_b}` are independent and meet the slice tangent only in `0` [7]; the Hamiltonian fields of first-class
-constraints are tangent to the constraint surface and `Ω`-orthogonal to its tangent directions [8]; and through every point of
+constraints are tangent to the constraint surface and `Ω`-orthogonal to its tangent directions [8], the tangent cone of a regular
+constraint surface being the common kernel of the `dφ_b` [26]; and through every point of
 the surface near `x₀` there is a gauge orbit, by Frobenius for a family involutive only on an invariant set [9] {2}.
 
 Constraint counting at a point: with m independent constraints whose bracket matrix has rank r, the tangent space of the reduced phase space has dimension 2n − 2m + r [11].
@@ -125,6 +126,12 @@ an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, 
     `Gauge.BRST.brst_ghost_term_needed_model`
 23. Lightlike/Gauge/BRST/BRSTU1.lean - `Gauge.BRST.brst_u1_degree_zero`
 24. Lightlike/Gauge/BRST/BRSTDegreeZero.lean - `Gauge.BRST.brst_degree_zero`, `Gauge.BRST.brstD_brstMul`
+25. Lightlike/Gauge/ConstraintsSummary.lean - (module documentation only: the constraint facts with the particle on a
+    circle, `Gauge.circle_isSecondClass`)
+26. Lightlike/Gauge/DiracPoissonChart.lean - `Gauge.physBr_eq_poissonForm`, `Gauge.zeroSet_stages_eq_physBr`,
+    `Gauge.tangentCone_constraintSet_eq`, `Gauge.hamField_mem_tangentCone_of_firstClass`,
+    `Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone`
+27. Lightlike/Gauge/DiracGlueAll.lean - `Gauge.final_consistent_of_constantRank_all`, `Gauge.DiracAtlas.lower`
 
 ## References
 

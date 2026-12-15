@@ -40,7 +40,7 @@ orthogonality of the matrix coefficients and of the characters of the spin-n/2 r
 L²(R) [11], nor is any nonzero matrix coefficient of a finite-dimensional unitary representation of R [19]. The theta functions θ₂, θ₃, θ₄ transform among themselves under τ ↦ τ + 1 and τ ↦ −1/τ [15], and the
 Dedekind η satisfies η(τ + 1) = e^{iπ/12} η(τ) and η(−1/τ) = √(−iτ) η(τ) [16]. The partition function of the compact
 boson, with its momentum and winding sum, is invariant under both modular generators and under T-duality, while the sum
-without windings is not [17]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ holds on the upper half-plane [18].
+without windings is not [17], at every radius [20]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ holds on the upper half-plane [18].
 
 ## Lean References
 
@@ -79,6 +79,8 @@ without windings is not [17]. Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ h
     `HarmonicAnalysis.theta3_sq`, `HarmonicAnalysis.theta4_sq`, `HarmonicAnalysis.theta2_sq`
 19. Lightlike/HarmonicAnalysis/PeterWeylRealCoeff.lean - `HarmonicAnalysis.real_matrixCoeff_not_memLp_two`,
     `HarmonicAnalysis.real_unitaryChar_not_memLp_two`
+20. Lightlike/HarmonicAnalysis/CompactBosonMomentum.lean - `HarmonicAnalysis.bosonMomentumZ_not_S_of_pos`,
+    `HarmonicAnalysis.bosonMomentumZ_not_S_I_mul`, `HarmonicAnalysis.norm_jacobiTheta_I_mul_inv`
 
 ## References
 
