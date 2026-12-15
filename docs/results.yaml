@@ -4759,15 +4759,16 @@
 - id: LL-0350
   title: "The secondary constraints of the Dirac algorithm do not depend on the choice of the invertible block: two admissible selection rules give the same constraint surface at every stage"
   area: Gauge
-  file: Lightlike/Gauge/DiracChart.lean
-  decls: [Lightlike.Gauge.zeroSet_stages_eq]
-  status: proven
+  file: Lightlike/Gauge/DiracPoissonChart.lean
+  decls: [Lightlike.Gauge.zeroSet_stages_eq, Lightlike.Gauge.zeroSet_stages_eq_of_differentiable, Lightlike.Gauge.zeroSet_stages_eq_physBr, Lightlike.Gauge.physBr_eq_poissonForm]
+  status: partial
+  gap: "source unread: Henneaux and Teitelboim (1992), Chapter 1, has no open copy, and no open source states the independence of the choice of block; the Lean assumes Dirac's regularity conditions (the stages regular and strictly differentiable on their surfaces, the selection rules admissible there)"
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
   review: kernel-checked
-  note: "GC4 (G3-132). Hypotheses: the bracket is first order (br f g x = B x (df) (dg)) and the stages are regular. Equivalent to the left-null-vector form of the consistency condition (chiFun_zero_iff_leftNull; Wipf hep-th/9312078, Sec. 3.3, pp. 16-17). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "For Physlib's Poisson bracket the first-order hypothesis holds (physBr_eq_poissonForm), and zeroSet_stages_eq_physBr needs no bracket hypothesis, only differentiable H and φ. GC4 (G3-132). Hypotheses: the bracket is first order (br f g x = B x (df) (dg)) and the stages are regular. Equivalent to the left-null-vector form of the consistency condition (chiFun_zero_iff_leftNull; Wipf hep-th/9312078, Sec. 3.3, pp. 16-17). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0351
   title: "The Dirac consistency algorithm with local charts glued into a finite atlas: the constraint surfaces are constant from stage dim E + 1 on, and the consistency system is solvable at every point of the final surface; this follows from constant rank of the consistency matrix near every point of the primary surface"
@@ -4812,15 +4813,16 @@
 - id: LL-0354
   title: "The Hamiltonian vector fields of first-class constraints are tangent to the constraint surface and Ω-orthogonal to its tangent directions"
   area: Gauge
-  file: Lightlike/Gauge/GaugeFlow.lean
-  decls: [Lightlike.Gauge.pairing_hamField_eq_zero_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero]
+  file: Lightlike/Gauge/DiracPoissonChart.lean
+  decls: [Lightlike.Gauge.pairing_hamField_eq_zero_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero, Lightlike.Gauge.tangentCone_constraintSet_eq, Lightlike.Gauge.hamField_mem_tangentCone_of_firstClass, Lightlike.Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone]
   status: proven
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
+      - {ref: gotay-nester-1980, location: "Section III, pp. 82-83", check: "Classification"}
   review: kernel-checked
-  note: "GC4 (G3-132). Infinitesimal gauge directions: df(X_g) = {f,g}, Ω(X_g, v) = dg(v). The flows themselves are not covered here; see the gauge orbit theorem for the integral manifolds. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "Compared with Gotay and Nester (1980), Section III, p. 83 (read): a submanifold N is first class when TN^⊥ ⊂ TN, and for a regular constraint surface TN^⊥ is spanned by the X_{φ_a}; Henneaux and Teitelboim Chapter 1 is unread. For regular constraints the tangent cone of the constraint surface is the common kernel of the dφ_b (tangentCone_constraintSet_eq); the Hamiltonian field of a first-class constraint lies in it (hamField_mem_tangentCone_of_firstClass) and is Ω-orthogonal to it (gradForm_hamField_eq_zero_of_mem_tangentCone). GC4 (G3-132). Infinitesimal gauge directions: df(X_g) = {f,g}, Ω(X_g, v) = dg(v). The flows themselves are not covered here; see the gauge orbit theorem for the integral manifolds. The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0355
   title: "Gauge orbits (Wipf, Theorem 5): for C² first-class constraints with C¹ structure functions and independent gradients at x₀, through every point of the constraint surface near x₀ there is a map t ↦ f(t, x) of ℝ^m near 0 into the surface whose range is the span of the constraint Hamiltonian fields"
