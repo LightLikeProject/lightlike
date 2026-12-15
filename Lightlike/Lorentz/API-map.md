@@ -95,7 +95,7 @@ the derived actions; the Casimir combination of these generators is `(1 + ν²)/
 and none when `τ = 1`, by the sign of the Casimir on the `K`-fixed vector [42] [43]; on all smooth functions
 this holds for every `τ`, since `d/dx` skew already forces `B(1, 1) = 0` [42]. On the `K`-finite vectors, the
 span of the `K`-types `w_k`, the generators act by three-term ladder relations, and no positive definite skew
-form exists for `|τ| > 1`, for `τ = 1` and for `τ = -1` [131].
+form exists for `|τ| > 1`, for `τ = 1` and for `τ = -1` [131]. Hence for `|τ| ≥ 1` no unitary representation realizes these vectors: there is no injective map of them into the domains of the Stone generators of unitary one-parameter groups that turns `E, F, H` into `i` times the generators; `E, F, H` are the derivatives at `0` of the model action along `upper`, `lower`, `expH` [134].
 
 The Taylor coefficients at 0 of a holomorphic function on the unit disc are the Fourier modes of its restriction
 to a circle [62], and the disc integral of k(w) conj(w)^m ρ(|w|) is 2π a_m ∫ s^{2m+1} ρ [63]. For n ≥ 2 the vectors
@@ -510,6 +510,9 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
 133. Lightlike/Lorentz/PrincipalSeriesGeneratorL2.lean - `Lorentz.principalSeries_casimir_L2`, `Lorentz.casimir_L2_dense_domain`,
     `Lorentz.PSTest.casimir1L2_toL2`, `Lorentz.PSTest.casimir2L2_toL2`, `Lorentz.topologicalClosure_span_toL2`,
     `Lorentz.PSTest.tendsto_generatorQuotient_toL2`, `Lorentz.isOneParameterUnitaryGroup_boostU`, `Lorentz.isOneParameterUnitaryGroup_rotU`
+134. Lightlike/Lorentz/SL2RPlancherel/NoUnitaryKType.lean - `Lorentz.SL2RPlancherel.no_unitaryRealization`,
+    `Lorentz.SL2RPlancherel.hasDerivAt_act_upper_opE`, `Lorentz.SL2RPlancherel.hasDerivAt_act_lower_opF`,
+    `Lorentz.SL2RPlancherel.hasDerivAt_act_expH_opH`
 
 ## References
 
