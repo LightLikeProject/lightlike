@@ -5500,7 +5500,7 @@
   title: "The boundary of a 5-simplex is coherently oriented: the incidence numbers relSign S of the 4-simplices form an orientation whose fundamental chain is the boundary chain of the 5-simplex"
   area: FourD
   file: Lightlike/FourD/Orientation.lean
-  decls: [Lightlike.FourD.Complex4.isOrientation_sphere]
+  decls: [Lightlike.FourD.Complex4.isOrientation_sphere, Lightlike.FourD.Complex4.fundChain_sphere]
   status: proven
   tier: established
   source: pending
@@ -7499,7 +7499,7 @@
   title: "K-type Plancherel identity for every test function of a block: for natural l, r and every smooth H with compact support in (0, infinity) there is a smooth compactly supported radial generator G with H the (l, r) ladder image of G, and pi^2 times the integral over (0, infinity) of |H|^2 sinh(xi) equals 1/4 times the integral over (0, infinity) of rho tanh(pi rho) w_l(rho) w_r(rho) |G^(rho)|^2, with w_n(rho) the product over k < n of (k + 1/2)^2 + rho^2"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/LadderSurjective.lean
-  decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_of_isTest, Lightlike.Lorentz.SL2RPlancherel.exists_hLR_eq]
+  decls: [Lightlike.Lorentz.SL2RPlancherel.exists_hLR_eq_and_norm_sq_eq, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_of_isTest, Lightlike.Lorentz.SL2RPlancherel.exists_hLR_eq]
   status: proven
   tier: established
   source: pending
@@ -7532,7 +7532,7 @@
   title: "The ladder images of an opposite-sign block of SL(2,R): for natural l, s, a smooth function H with compact support in (0, infinity) is the image of a smooth compactly supported radial generator under the l-fold chain of raising operators of type (k, -s) if and only if H is orthogonal in L2((0, infinity), sinh xi d xi) to the min(l, s) functions (cosh xi - 1)^(i+s) / sinh^(l+s) xi, l - s <= i < l"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/LadderOppositeSurjective.lean
-  decls: [Lightlike.Lorentz.SL2RPlancherel.exists_hLRN_eq]
+  decls: [Lightlike.Lorentz.SL2RPlancherel.exists_hLRN_eq_iff, Lightlike.Lorentz.SL2RPlancherel.exists_hLRN_eq]
   status: proven
   tier: established
   source: pending
@@ -7769,7 +7769,7 @@
   title: Stellar subdivisions of a closed combinatorial 3-manifold at a tetrahedron or a triangle are forward Pachner moves, and no edge subdivision is a forward descendant
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarForward.lean
-  decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.ForwardMoves.edges_subset, Lightlike.PR.not_forwardMoves_starAt_edge]
+  decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.ForwardMoves.edges_subset, Lightlike.PR.not_forwardMoves_starAt_edge]
   status: proven
   tier: established
   source: pending
