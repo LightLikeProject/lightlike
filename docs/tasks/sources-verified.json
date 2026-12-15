@@ -2029,7 +2029,7 @@
   "citations_via": "Semantic Scholar"
  },
  "connes-kreimer-2000": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem",
@@ -2042,6 +2042,11 @@
    "§2, p. 9": {
     "verified": true,
     "snippet": "2 Our results extend in a straightforward manner to any theory renormalizable by local counterterms. 3 In the case of a massless theory, there will be only two kinds, as the two-line vertex corresponding",
+    "why": null
+   },
+   "§3, Theorem 4": {
+    "verified": true,
+    "snippet": "3 Renormalization and the Birkhoff decomposi- tion We shall show that given a renormalizable quantum field theory in D space- time dimensions, the bare theory gives rise, using dimensional regularization, to",
     "why": null
    }
   },
@@ -4716,11 +4721,16 @@
   "citations_via": "Semantic Scholar"
  },
  "lickorish-1999": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Simplicial moves on complexes and manifolds",
   "locations": {
+   "Corollary 5.8": {
+    "verified": true,
+    "snippet": "Corollary 5.8 Let M be a combinatorial n–manifold, let A ∈ (M − ∂M ) and suppose that lk (A, M ) is shellable. Then M ≈ (A, a)M for a a vertex not in M . Proof Iteration of Lemma 5.4 shows that A ⋆ lk (A, M ) is shellabl",
+    "why": null
+   },
    "Definition 2.2": {
     "verified": true,
     "snippet": "Definition 2.2 A combinatorial n–ball is a simplicial complex B n piece- wise linearly homeomorphic to ∆n . A combinatorial n–sphere is a simplicial complex S n piecewise linearly homeomorphic to ∂∆n+1 . A combinatorial",
@@ -4746,16 +4756,6 @@
     "snippet": "Lemma 3.2 Suppose M is a stellar n–manifold. (1) If A is an s–simplex of M then lk (A, M ) is a stellar (n − s − 1)–ball or (n − s − 1)–sphere. (2) If M ∼ M ′ then M ′ is a stellar n–manifold. Proof Assume inductively th",
     "why": null
    },
-   "Theorem 4.5": {
-    "verified": true,
-    "snippet": "Theorem 4.5 is to prove the fact that any simplicial subdivision of a simplicial complex K is stellar equivalent to K . The next lemma is a weak form of this. Lemma 4.4 Let K be an n dimensional simplicial complex and le",
-    "why": null
-   },
-   "Theorem 5.9": {
-    "verified": true,
-    "snippet": "Theorem 5.9 ([9], [12]) Closed combinatorial n–manifolds are piecewise lin- early homeomorphic if and only if they are bistellar equivalent. There is also a version of this result for manifolds with boundary that will be",
-    "why": null
-   },
    "Section 2": {
     "verified": true,
     "snippet": "2 Notation and other preliminaries Some standard notational conventions that will be used will now be outlined, but it is hoped that basic ideas of simplicial complexes will be familiar. Simpli- cial complexes ar",
@@ -4764,6 +4764,16 @@
    "Section 3": {
     "verified": true,
     "snippet": "3 Stellar subdivision theory Theorem 5.9 is entirely combinatorial in nature. It can be seen as an extension of the long known ([1], [9]) combinatorial theory of stellar subdivision. This stellar theory will now be",
+    "why": null
+   },
+   "Theorem 4.5": {
+    "verified": true,
+    "snippet": "Theorem 4.5 is to prove the fact that any simplicial subdivision of a simplicial complex K is stellar equivalent to K . The next lemma is a weak form of this. Lemma 4.4 Let K be an n dimensional simplicial complex and le",
+    "why": null
+   },
+   "Theorem 5.9": {
+    "verified": true,
+    "snippet": "Theorem 5.9 ([9], [12]) Closed combinatorial n–manifolds are piecewise lin- early homeomorphic if and only if they are bistellar equivalent. There is also a version of this result for manifolds with boundary that will be",
     "why": null
    }
   },
