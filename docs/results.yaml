@@ -623,7 +623,7 @@
   review: kernel-checked
   since: 0.1.0
 - id: LL-0046
-  title: "An untwisted EPRL-type Lorentzian vertex integral (the form of Engle–Pereira (30) without the ε twist) is finite for every Immirzi parameter, all spins and every coefficient array"
+  title: "Engle–Pereira's twisted Lorentzian EPRL vertex (their (30) with the ε twist) is an absolutely convergent integral for every Immirzi parameter, every sign function s, all spins and all intertwiners, and its untwisted form (without the ε twist) is finite for every Immirzi parameter, all spins and every coefficient array"
   area: Lorentz
   file: Lightlike/Lorentz/EPRL.lean
   decls: [Lightlike.Lorentz.integrable_eprlIntegrand, Lightlike.Lorentz.lintegral_enorm_eprlIntegrand_lt_top, Lightlike.Lorentz.eprlVertex_eq_integral, Lightlike.Lorentz.integrable_linkProd_inner, Lightlike.Lorentz.epVertex_finite, Lightlike.Lorentz.integrable_twistIntegrand, Lightlike.Lorentz.twistVertex_eq_integral]
@@ -1175,7 +1175,7 @@
   note: "For a doubled spin n = 2k and the lowest SU(2) level, with the source spinor the first column of the complex conjugate of g1 and the target spinor the first column of w g2, conj F_{g1}(Z) F_{g2}(Z') = e^S / (|Z|^2 |Z'|^2), where F = hvec n 0 rho of the coherent state, e^S is the power-form action (exp_triAction_nat) and Z, Z' are the transported chart spinors; no sign and no constant appear. This entry is the single link only: the integral form with the explicit constant (n+1)/pi is LL-0086, and the assembly over the ten links, the Haar-invariant substitution X = conj(a) and the identity eprlVertex = lorVertex are LL-0087 (finiteness of the integral is LL-0088). The limits stand: the lowest SU(2) level, SU(2) boundary data, product coherent arrays and nonvanishing overlaps (a null set is excluded)."
   since: 0.3.0
 - id: LL-0086
-  title: One link of the principal-series Lorentzian vertex is an integral over the chart with the explicit constant (n+1)/pi (the identity eprlVertex = lorVertex is not proved)
+  title: One link of the principal-series Lorentzian vertex is an integral over the chart with the explicit constant (n+1)/pi
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/NormLowest.lean
   decls: [Lightlike.Asymptotics.Lorentzian.link_integral_explicit, Lightlike.Asymptotics.Lorentzian.nrmA_sq_lowest]
@@ -1186,7 +1186,7 @@
       - {ref: bdfhp-2010, location: "Section 4, eq. (17)", check: "action"}
       - {ref: engle-pereira-2009, location: "eq. (22)", check: "independent"}
   review: kernel-checked
-  note: "For n a natural number (the lowest SU(2) level of the principal series (n/2, rho)), SU(2) data g1, g2 and a, b in SL(2,C), the sum over m, m' of conj(coherent_m(g1)) coherent_m'(g2) D_{m m'}(a^-1 b) equals ((n+1)/pi) times the integral over C of e^S / (|Z|^2 |Z'|^2), with Z = a^T (w,1), Z' = b^T (w,1), source spinor the first column of conj(g1), target spinor the first column of w g2 and S the power-form action with 2k = n, p = rho; the constant is pi/(n+1) = the squared norm of the lowest-level vector, from the integral of u^n (1+u)^(-n-2) over (0, infinity) equal to 1/(n+1). NOT PROVED: eprlVertex = lorVertex (the sum over the ten links, the integral over SL(2,C)^4, and the substitution X = conj(a) are open); finiteness of lorVertex is not claimed. Only the lowest K-type and product coherent boundary data. Checked numerically in scripts/asymptotics/link_integral_check.py (not a proof)."
+  note: "For n a natural number (the lowest SU(2) level of the principal series (n/2, rho)), SU(2) data g1, g2 and a, b in SL(2,C), the sum over m, m' of conj(coherent_m(g1)) coherent_m'(g2) D_{m m'}(a^-1 b) equals ((n+1)/pi) times the integral over C of e^S / (|Z|^2 |Z'|^2), with Z = a^T (w,1), Z' = b^T (w,1), source spinor the first column of conj(g1), target spinor the first column of w g2 and S the power-form action with 2k = n, p = rho; the constant is pi/(n+1) = the squared norm of the lowest-level vector, from the integral of u^n (1+u)^(-n-2) over (0, infinity) equal to 1/(n+1). Only the lowest K-type and product coherent boundary data. Checked numerically in scripts/asymptotics/link_integral_check.py (not a proof)."
   since: 0.3.0
 - id: LL-0087
   title: The coherent principal-series Lorentzian vertex equals the coherent vertex of BDFHP up to an explicit Haar normalisation factor, for the lowest level and product coherent boundary arrays
@@ -3702,7 +3702,7 @@
   note: "Compared with Rivasseau and Wang, arXiv:1003.1037, Theorem II.1, eq. (II-1), p. 2, and the convex combination (II-4) of block matrices of ones, pp. 2-3 (read): the symmetric n x n matrix X^F with X_ii = 1 and X_ij the infimum of the parameters w on the path of the forest F from i to j (0 if there is none) is positive. posSemidef_forestMatrix: for any finite set of links F and parameters with w_l <= 1 on F, forestMatrix F w (1 on the diagonal, the ultrametric of F off it, equal to the path infimum for w >= 0 by forestPoint_eq_path_inf and forestMatrix_eq_forestPoint) is Matrix.PosSemidef. Difference, representation, with the meaning unchanged: positive is Matrix.PosSemidef (symmetric with x^T X x >= 0); the matrix can be singular (one link with parameter 1 gives the 2 x 2 matrix of ones), so the source's positive is positive semidefinite. Not a difference: the statement holds for any finite set of links and needs only w_l <= 1 on F, which contains the source's case of a forest with parameters in the unit interval. Proof: the integral form of (II-4): for t in (0, 1], t <= X_ij exactly when i and j are joined by the links with w >= t (le_ultra_iff), so X is the integral over t of the block matrices of ones of those clusters, each positive (sum_block_nonneg)."
   since: unreleased
 - id: LL-0270
-  title: "First law of Kerr black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H dJ, with kappa the closed form sqrt(M^2 - a^2)/(2 M r_plus), along any differentiable family of non-extremal Kerr black holes"
+  title: "First law of Kerr–Newman black-hole mechanics, dM = kappa/(8 pi) dA + Omega_H dJ + Phi_H dQ, with the closed forms of kappa, Omega_H and Phi_H, along any differentiable family of non-extremal black holes, and along families reaching extremality where sqrt(M^2 - a^2 - Q^2) is differentiable; Kerr is Q = 0"
   area: GR
   file: Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean
   decls: [Lightlike.GR.KerrFirstLaw.kerr_first_law, Lightlike.GR.KerrFirstLaw.kn_first_law, Lightlike.GR.KerrFirstLaw.kn_first_law_of_le]
@@ -3715,7 +3715,7 @@
   note: "Geometric units G = c = 1, 0 < M and a^2 < M^2 along the family (M t, a t). A = 4 pi (r_+^2 + a^2) is the exact Kerr horizon area (kerrArea), J = M a, with kappa and Omega_H as in Lightlike/GR/KerrHorizon.lean. Curve form: A and J are differentiable and the identity holds for their derivatives. Row G1-066, milestone GE6. Here kappa is the surface gravity of the Killing horizon: kerr_surfaceGravity (Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean) shows that kerrKappa^2 is the limit (grad N . grad N)/(-4N) of N = chi.chi at r = r_+ for the Killing field chi = d_t + Omega_H d_phi (kerr_chi_isKilling), for a^2 < M^2. The charged case (2.1), δM = κ/(8π) δA + Ω_H δJ + Φ_H δQ, is kn_first_law: along every differentiable family (M t, a t, Q t) with 0 < M and a² + Q² < M², with the Kerr–Newman closed forms r₊ = M + √(M² − a² − Q²), A = 4π(r₊² + a²), J = Ma, Ω_H = a/(r₊² + a²), κ = (r₊ − M)/(r₊² + a²), Φ_H = Q r₊/(r₊² + a²) (knArea, knOmega, knKappa, knPhi in KerrArea.lean); at Q = 0 these are the Kerr forms (knRplus_zero, knKappa_zero, knOmega_zero), so kerr_first_law is its uncharged case. Extremal families are included by kn_first_law_of_le: for a family with a² + Q² ≤ M² near t along which √(M² − a² − Q²) is differentiable at t, the same identity holds (κ = 0 at an extremal point)."
   since: unreleased
 - id: LL-0271
-  title: "Smarr formula for Kerr, M = 2 Omega_H J + kappa A/(4 pi), with kappa the closed form sqrt(M^2 - a^2)/(2 M r_plus), for 0 < M and a^2 <= M^2"
+  title: "Smarr formula for Kerr–Newman, M = 2 Omega_H J + kappa A/(4 pi) + Phi_H Q, with the closed forms of kappa, Omega_H and Phi_H, for 0 < M and a^2 + Q^2 <= M^2; Kerr is Q = 0"
   area: GR
   file: Lightlike/GR/KerrFirstLaw/KerrArea.lean
   decls: [Lightlike.GR.KerrFirstLaw.kerr_smarr, Lightlike.GR.KerrFirstLaw.kn_smarr]
@@ -6035,7 +6035,7 @@
   note: "Comparison pending for this entry: the null and strong conditions and the effective forms for a perfect fluid were compared, in the entry LL-0180 (which catalogues the weak and dominant forms of the same family), with Curiel, A Primer on Energy Conditions (arXiv 1405.0403), section 2.1, pp. 5-6, which is not a registered source, so no registered location is cited here. Hypotheses, stated in the Lean theorems: g is a Lorentzian form of dimension 4 (IsLorentzianForm 4 g) and u is a unit timelike vector (g u u = -1); the energy conditions are the pointwise ones on a vector space, not a field on a manifold (the field versions are LorentzianMetric.fluidField_nullEC_iff and fluidField_strongEC_iff, not catalogued here). The strong condition is the one for the trace-reversed tensor T - (1/2) tr_g(T) g, as defined by StrongEC. No unproved hypothesis."
   since: unreleased
 - id: LL-0449
-  title: The Kerr metric in Boyer-Lindquist coordinates is a coordinate metric on the domain r > 0, Delta different from 0, 0 < theta < pi
+  title: "The Kerr metric in Boyer-Lindquist coordinates is a coordinate metric on the domain Sigma = r^2 + a^2 cos^2 theta different from 0, Delta different from 0, 0 < theta < pi"
   area: GR
   file: Lightlike/GR/Kerr.lean
   decls: [Lightlike.isCoordMetric_kerr]
@@ -6048,7 +6048,7 @@
   note: "The cited location is the one the source registry verifies (Section 9, Horizons, which uses the Boyer-Lindquist components); the comparison was made with Visser, arXiv:0706.0622v3, section 5, eq. (57) for the line element (g_tt, g_t phi, g_rr, g_theta theta, g_phi phi as in kerrMetric) and eq. (106) for the determinant -Sigma^2 sin^2 theta (read; see docs/notes/ge6-kerr-source-and-controls.md). The domain kerrU is rho^2 = r^2 + a^2 cos^2 theta different from 0 (r > 0, and r <= 0 off the ring r = 0, theta = pi/2), Delta = r^2 - 2Mr + a^2 different from 0, 0 < theta < pi, so the horizons and the axis are excluded; the metric is smooth there with determinant -Sigma^2 sin^2 theta different from 0 and symmetric. Holds for all real M and a (no condition M > 0 or a^2 <= M^2). Boyer and Lindquist (1967) and Carroll, ch. 6, were not read."
   since: unreleased
 - id: LL-0450
-  title: The Kerr metric is a vacuum solution of the Einstein equations with vanishing cosmological constant, for all real M and a, on r > 0, Delta different from 0, 0 < theta < pi
+  title: "The Kerr metric is a vacuum solution of the Einstein equations with vanishing cosmological constant, for all real M and a, on the domain Sigma = r^2 + a^2 cos^2 theta different from 0, Delta different from 0, 0 < theta < pi"
   area: GR
   file: Lightlike/GR/KerrRicci.lean
   decls: [Lightlike.kerr_isVacuumSolution]
@@ -9283,7 +9283,7 @@
   note: "For a, b, c in a convex set D on which the curvature of a C² connection vanishes, the transport along a → b followed by b → c is the transport along a → c (transport_triangle_convex); transport_triangle_flat asks flatness only on the triangle x + sξ + tη, 0 ≤ t ≤ s ≤ 1. The two sides are compared through the diagonal staircase of the grid (staircase_exchange) and the staircase against the diagonal at O(ε²) per step (two_steps_diag). A step toward GC1 t2 (LL-0697). Comparison pending: Hamilton, chapter 5, was not read at a cited location for this entry, and Svetlichny is not in the source registry."
   since: unreleased
 - id: LL-0700
-  title: "The bc system of weight λ: on the fermionic Fock module of its modes, {b_m, cₙ} = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :bₙ c_{m−n}: + λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = −2(6λ² − 6λ + 1) for every λ, so c = −26 at λ = 2"
+  title: "The bc system of weight λ: on the fermionic Fock module of its modes b_r, c_r, {b_r, c_{r'}} = δ_{r+r',0}, the normal-ordered modes L_m = Σ_r (mλ − r) :b_r c_{m−r}: + (λ(1 − λ) + s(1 + s))/2 · δ_{m,0} of T = −λ b∂c + (1 − λ)(∂b)c satisfy the Virasoro relations with central charge c = −2(6λ² − 6λ + 1) for every λ and every moding r ∈ ℤ + s (in particular r ∈ ℤ − λ for b on the SL(2)-invariant vacuum), so c = −26 at λ = 2"
   area: CFT
   file: Lightlike/CFT/BcSystem.lean
   decls: [Lightlike.CFT.carCre, Lightlike.CFT.carAnn, Lightlike.CFT.carAnn_cre_self, Lightlike.CFT.carAnn_cre_ne, Lightlike.CFT.carCre_cre, Lightlike.CFT.carAnn_ann, Lightlike.CFT.bcB, Lightlike.CFT.bcC, Lightlike.CFT.bcB_bcC, Lightlike.CFT.bcNord, Lightlike.CFT.bcLSh, Lightlike.CFT.bc_stress_mode_coeff, Lightlike.CFT.bcLSh_comm_bcB, Lightlike.CFT.bcLSh_comm_bcC, Lightlike.CFT.bcLSh_isVirasoroRel, Lightlike.CFT.bcLSh_neg_lam_zero_vac, Lightlike.CFT.bcLSh_neg_lam_neg_one_vac, Lightlike.CFT.bcL, Lightlike.CFT.bcL_comm_bcB, Lightlike.CFT.bcL_comm_bcC, Lightlike.CFT.bcL_isVirasoroRel, Lightlike.CFT.bcL_two_isVirasoroRel]
@@ -9294,7 +9294,7 @@
   note: "Over a field of characteristic zero; λ and the shift s are any elements of the field. In the sector shifted by s (bcLSh) the integer-labelled Fock modes bₙ, cₙ (vacuum bₙ|0⟩ = 0 for n ≥ 1, cₙ|0⟩ = 0 for n ≥ 0) are b_{n+s}, c_{n−s}, and L_m = Σₙ (mλ − n − s) :bₙ c_{m−n}: + (λ(1 − λ) + s(1 + s))/2 · δ_{m,0}; its coefficient mλ − r is the mode coefficient of T = −λ b∂c + (1 − λ)(∂b)c (bc_stress_mode_coeff, an algebraic identity: the mode expansion of the fields is not formalised). At s = −λ the moding is b_r, r ∈ ℤ − λ, c_r, r ∈ ℤ + λ, and the vacuum is SL(2)-invariant (L₋₁|0⟩ = L₀|0⟩ = L₁|0⟩ = 0); at s = 0 the modes are integer (bcL, constant λ(1 − λ)/2; the Ramond-sector moding for half-integer λ). The central charge is the same in every sector. The relation is an operator identity on the whole module, not the T(z)T(w) operator product expansion of the field theory. Comparison pending: no source location was read for this entry."
   since: unreleased
 - id: LL-0701
-  title: "The βγ system of weight λ: on the bosonic Fock module of its modes, [γ_m, βₙ] = δ_{m+n,0}, and the normal-ordered L_m = Σₙ (mλ − n) :βₙ γ_{m−n}: − λ(1 − λ)/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = 2(6λ² − 6λ + 1) for every λ, so c = 11 at λ = 3/2"
+  title: "The βγ system of weight λ: on the bosonic Fock module of its modes β_r, γ_r, [γ_r, β_{r'}] = δ_{r+r',0}, the normal-ordered modes L_m = Σ_r (mλ − r) :β_r γ_{m−r}: − (λ(1 − λ) + s(1 + s))/2 · δ_{m,0} satisfy the Virasoro relations with central charge c = 2(6λ² − 6λ + 1) for every λ and every moding r ∈ ℤ + s (in particular r ∈ ℤ − λ for β on the SL(2)-invariant vacuum), so c = 11 at λ = 3/2"
   area: CFT
   file: Lightlike/CFT/BetaGamma.lean
   decls: [Lightlike.CFT.ccrCre, Lightlike.CFT.ccrAnn, Lightlike.CFT.ccrAnn_cre, Lightlike.CFT.bgB, Lightlike.CFT.bgG, Lightlike.CFT.bgG_bgB, Lightlike.CFT.bgNord, Lightlike.CFT.bgLSh, Lightlike.CFT.bgLSh_comm_bgB, Lightlike.CFT.bgLSh_comm_bgG, Lightlike.CFT.bgLSh_isVirasoroRel, Lightlike.CFT.bgLSh_neg_lam_zero_vac, Lightlike.CFT.bgLSh_neg_lam_neg_one_vac, Lightlike.CFT.bgL, Lightlike.CFT.bgL_comm_bgB, Lightlike.CFT.bgL_comm_bgG, Lightlike.CFT.bgL_isVirasoroRel, Lightlike.CFT.bgL_three_halves_isVirasoroRel]
@@ -9316,7 +9316,7 @@
   note: "Over a field of characteristic zero; the relation is an operator identity on the whole module, and the module is a Virasoro module with C acting as 1/2. Comparison pending: no source location was read for this entry. Gaberdiel (2000), eq. (162), prints the coefficient as (r − ½) where majL has (r + m/2); the two give the same operators (majL_eq_src, with majLSrc the printed form), because the coefficients differ by a constant and the normal-ordered terms :ψ_{m−r} ψ_r: sum to zero (majNord_antisymm, sum_majNord_single_eq_zero)."
   since: unreleased
 - id: LL-0703
-  title: "The ghost central charges cancel against free fields: with the central charges proved from the Fock modules (bc at λ = 2: −26; βγ at λ = 3/2: 11; free boson: 1; Majorana fermion: 1/2), −26 + 26 · 1 = 0 and −26 + 11 + 10 · 1 + 10 · ½ = 0; the central charge of a nontrivial module is unique"
+  title: "The ghost central charges cancel against free fields in the total system: on the tensor product of the bc ghost module (λ = 2, c = −26) with 26 free boson modules the total Virasoro operators have central charge 0, and on the tensor product of the bc ghosts, the βγ ghosts (λ = 3/2, c = 11), 10 free bosons (c = 1) and 10 Majorana fermions (c = 1/2) they have central charge 0; central charges add under tensor products, and the central charge of a nontrivial module is unique"
   area: CFT
   file: Lightlike/CFT/FreeFieldCentralCharges.lean
   decls: [Lightlike.CFT.IsVirasoroRel.unique, Lightlike.CFT.free_field_ghost_cancellation, Lightlike.CFT.bcL_centralCharge_unique, Lightlike.CFT.bgL_centralCharge_unique, Lightlike.CFT.bosonicStringSystem_isVirasoroRel, Lightlike.CFT.superStringSystem_isVirasoroRel, Lightlike.CFT.IsVirasoroRel.tensor, Lightlike.CFT.VirMod.tensorList_isVirasoroRel]
