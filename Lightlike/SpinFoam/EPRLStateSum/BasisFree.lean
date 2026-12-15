@@ -90,7 +90,7 @@ section Complex
 variable {V : Type*} [LinearOrder V]
 
 /-- The box of the projections of the four sorted legs of the tetrahedron `t`. -/
-def tetBox4 (K : Complex4 V) (col : Finset V → ℕ) (t : K.tets) : Finset (Fin 4 → ℤ) :=
+noncomputable def tetBox4 (K : Complex4 V) (col : Finset V → ℕ) (t : K.tets) : Finset (Fin 4 → ℤ) :=
   box4 (tetLeg K col t 0) (tetLeg K col t 1) (tetLeg K col t 2) (tetLeg K col t 3)
 
 /-- The sorted-leg intertwiner `ι_z` of the tetrahedron `t`. -/
@@ -195,6 +195,30 @@ theorem sum_nodeTB_mul (K : Complex4 V) (col : Finset V → ℕ) (B : K.tets →
         · rw [if_neg (fun h => ha h.2), zero_mul]
           simp only [N₁, nodeT_incTet_eq_zero K col p₁ ha x₁, zero_mul]
 
+/-- **The label sum of the vertices does not depend on the basis**, for one colouring of a closed complex. -/
+theorem sum_prod_vertexIB_eq (γ : ℝ) (K : Complex4 V) (hK : K.IsClosed4) (col : Finset V → ℕ) (B : K.tets → Finset ℕ)
+    (ψ : K.tets → ℕ → (Fin 4 → ℤ) → ℝ) (hψ : SpansInv K col B ψ) :
+    ∑ i ∈ Fintype.piFinset B, ∏ s : K.simps, vertexIB γ K col ψ i s =
+      ∑ i ∈ Fintype.piFinset (tetBoxI K col), ∏ s : K.simps, vertexI γ K col i s := by
+  unfold vertexIB vertexI
+  refine sum_prod_vertex_eq (S := K.simps) (T := K.tets) (incTet K) (fun s => posBox (complexJ K col s))
+    (fun s x => simpEL γ (edgeSpins (complexJ K col s)) x) B (tetBoxI K col)
+    (nodeTB K col ψ) (fun p z x => nodeT (complexJ K col p.1) p.2 z x) ?_
+  intro t y
+  have h2 : (univ.filter (fun p : K.simps × Fin 5 => incTet K p = t)).card = 2 := by
+    have h := fiberOf_card K hK t
+    unfold fiberOf at h
+    convert h
+  obtain ⟨p₁, p₂, hne, hf⟩ := Finset.card_eq_two.1 h2
+  have hm₁ : p₁ ∈ univ.filter (fun p : K.simps × Fin 5 => incTet K p = t) := by
+    rw [hf]; exact mem_insert_self _ _
+  have hm₂ : p₂ ∈ univ.filter (fun p : K.simps × Fin 5 => incTet K p = t) := by
+    rw [hf]; exact mem_insert_of_mem (mem_singleton_self _)
+  have hp₁ : incTet K p₁ = t := (mem_filter.1 hm₁).2
+  have hp₂ : incTet K p₂ = t := (mem_filter.1 hm₂).2
+  simp only [hf, prod_pair hne]
+  exact_mod_cast sum_nodeTB_mul K col B ψ hψ hp₁ hp₂ (y p₁) (y p₂)
+
 /-- **Basis independence of the EPRL state sum**: for a closed complex and any families `ψ` spanning the invariants of the
 tetrahedra, the state sum with the tetrahedra labelled in `ψ` is `amplitudeI`. -/
 theorem amplitudeIB_eq_amplitudeI (γ : ℝ) (K : Complex4 V) (hK : K.IsClosed4) (cut : Finset V → ℕ)
@@ -203,19 +227,7 @@ theorem amplitudeIB_eq_amplitudeI (γ : ℝ) (K : Complex4 V) (hK : K.IsClosed4)
     amplitudeIB γ K cut B ψ = amplitudeI γ K cut := by
   unfold amplitudeIB amplitudeI
   refine sum_congr rfl fun c _ => ?_
-  congr 1
-  set col := Lightlike.PR.extS K.tris c
-  unfold vertexIB vertexI
-  refine sum_prod_vertex_eq (incTet K) (fun s => posBox (complexJ K col s))
-    (fun s x => simpEL γ (edgeSpins (complexJ K col s)) x) (B col) (tetBoxI K col)
-    (nodeTB K col (ψ col)) (fun p z x => nodeT (complexJ K col p.1) p.2 z x) ?_
-  intro t y
-  obtain ⟨p₁, p₂, hne, hfib⟩ := Finset.card_eq_two.1 (fiberOf_card K hK t)
-  have hf : univ.filter (fun p => incTet K p = t) = {p₁, p₂} := hfib
-  have hp₁ : incTet K p₁ = t := (mem_filter.1 (hf ▸ mem_insert_self p₁ {p₂})).2
-  have hp₂ : incTet K p₂ = t := (mem_filter.1 (hf ▸ mem_insert_of_mem (mem_singleton_self p₂))).2
-  simp only [hf, prod_pair hne]
-  exact_mod_cast sum_nodeTB_mul K col (B col) (ψ col) (hψ col) hp₁ hp₂ (y p₁) (y p₂)
+  rw [sum_prod_vertexIB_eq γ K hK _ (B _) (ψ _) (hψ _)]
 
 /-- **Non-vacuity**: the family `ψ = -ι` spans the tetrahedron invariants. -/
 lemma spansInv_neg_iota (K : Complex4 V) (col : Finset V → ℕ) :
