@@ -84,6 +84,9 @@ A level set of a regular value of a smooth map between finite-dimensional manifo
 submanifold, of codimension the dimension of the target when nonempty, whose tangent space is the kernel of the
 differential [28].
 
+For the particle on a circle, the constraint map (|q|² − 1, ⟨p, q⟩) on ℝ² × ℝ² is smooth with zero set the
+constraint surface, and 0 is a regular value of it [29].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -138,6 +141,7 @@ differential [28].
 27. Lightlike/Gauge/DiracGlueAll.lean - `Gauge.final_consistent_of_constantRank_all`, `Gauge.DiracAtlas.lower`
 28. Lightlike/Gauge/Reduction/LevelSet.lean - `Gauge.Reduction.regularLevelSet_isSubmanifold`,
     `Gauge.Reduction.regularLevelSet_isSubmanifold_vector`
+29. Lightlike/Gauge/Reduction/Circle.lean - `Gauge.Reduction.circle_constraintMap_isRegular`
 
 ## References
 
