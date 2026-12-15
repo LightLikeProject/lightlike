@@ -243,7 +243,7 @@
   title: The principal series (k, ρ) restricted to SU(2) is the direct sum of the spins |k| + ℓ, each once
   area: Lorentz
   file: Lightlike/Lorentz/SU2Decomposition.lean
-  decls: [Lightlike.Lorentz.principalSeries_isHilbertSum, Lightlike.Lorentz.intertwiner_eq_smul]
+  decls: [Lightlike.Lorentz.principalSeries_isHilbertSum, Lightlike.Lorentz.intertwiner_eq_smul, Lightlike.Lorentz.principalSeries_suV]
   status: proven
   tier: established
   source:
@@ -378,7 +378,8 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/GaugeFixed.lean
   decls: [Lightlike.PR.amplitudeGF_eqvGen, Lightlike.PR.amplitudeGF_eqvGen_tree]
-  status: proven
+  status: partial
+  gap: "Freidel–Louapre (eq. (67)) state that the doubly gauge-fixed partition function, with no cutoff, is the same for every triangulation with the given boundary; the Lean gives equality at a finite cutoff, along chains of 2-3, 1-4 and recut steps whose cutoff conditions hold, with a single gauge tree and no dual tree"
   tier: frontier
   source:
     refs:
@@ -659,7 +660,7 @@
   title: "Lorentzian Regge calculus with Sorkin's complex angles: flat Minkowski regions have zero deficit angles and solve the Regge equations"
   area: Regge
   file: Lightlike/Regge/Lorentzian/FlatSolution.lean
-  decls: [Lightlike.ReggeLor.IsGeometric4.lorReggeAction_stationary]
+  decls: [Lightlike.ReggeLor.IsGeometric4.lorReggeAction_stationary, Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero]
   status: proven
   tier: frontier
   source:
@@ -784,7 +785,8 @@
   area: Regge
   file: Lightlike/Regge/Geodesic/Riemannian.lean
   decls: [Lightlike.Geodesic.IsRiemMetric.riemannianEDist_eq, Lightlike.Geodesic.IsRiemMetric.riemannianEDist_eq_iInf, Lightlike.Geodesic.IsRiemMetric.riemannianEDist_eq_of_isPreconnected]
-  status: proven
+  status: partial
+  gap: "the title states the equality with no hypothesis; the Lean needs an admissible curve joining the two points, or U preconnected (without them riemannianEDist is ⊤ while the chart distance is the junk value 0); the hypothesis is to be named in the title"
   tier: established
   source: structural
   review: kernel-checked
@@ -1615,7 +1617,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/Suppression.lean
   decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max]
-  status: proven
+  status: partial
+  gap: "suppression_finite_max is stated for an abstract F on SU(2)^4 with finitely many maxima and is not instantiated to the coherent 15j integrand; Barrett et al. (2009) eq. (22), case 3, cover all non-geometric boundary data"
   tier: frontier
   source:
     refs:
@@ -1827,7 +1830,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/Plancherel.lean
   decls: [Lightlike.Lorentz.plancherel, Lightlike.Lorentz.plancherel_trace, Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl]
-  status: proven
+  status: partial
+  gap: "the title's Hilbert–Schmidt norm ‖π_{n,ρ}(f)‖_HS is in the Lean the L² norm of the kernel psKernel; that π_{n,ρ}(f) is the kernel operator is LL-0474, but the Hilbert–Schmidt norm of a kernel operator on L²(ℂ) equal to the L² norm of its kernel is not proven"
   tier: established
   source:
     refs:
@@ -8739,7 +8743,7 @@
   tier: frontier
   source: pending
   review: kernel-checked
-  note: "QU5, the forward half of the move invariance. For a chain of forward moves K to K' (ForwardMoves) and any gauge set T ⊆ K.edges and cutoff cut there are T' ⊇ T and cut' with cut' = cut on every summed edge of K and amplitudeGF K' T' cut' = amplitudeGF K T cut. Each move is preceded by a change of the cutoffs of the edges it creates (DE for a 2-3 move, the edges through the new vertex for a 1-4 move), so the cutoff inequalities of GFStep hold and amplitudeGF_eqvGen applies. The inverse moves (3-2, 4-1) are not covered: they need the cutoff inequalities on edges that already exist. Comparison pending: a statement about this library's regularised amplitude. No unproved hypothesis."
+  note: "QU5, the forward half of the move invariance. For a chain of forward moves K to K' (ForwardMoves) and any gauge set T ⊆ K.edges and cutoff cut there are T' ⊇ T and cut' with cut' = cut on every edge of K (the old cutoffs are kept) and amplitudeGF K' T' cut' = amplitudeGF K T cut. Each move is preceded by a change of the cutoffs of the edges it creates (DE for a 2-3 move, the edges through the new vertex for a 1-4 move), so the cutoff inequalities of GFStep hold and amplitudeGF_eqvGen applies. The inverse moves (3-2, 4-1) are not covered: they need the cutoff inequalities on edges that already exist. Comparison pending: a statement about this library's regularised amplitude. No unproved hypothesis."
   since: unreleased
 - id: LL-0659
   title: "The full q-orthogonality of the 6j symbol at every level r ≥ 2: Σ_x [x+1][q+1]{B A x; E F q}{B A x; E F q'} = δ_{qq'} for q admissible with A, E and with B, F, and 0 otherwise"
