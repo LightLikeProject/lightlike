@@ -4914,7 +4914,7 @@
   "citations_via": "OpenAlex"
  },
  "martinetti-2016": {
-  "checked": "2026-11-24",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "From Monge to Higgs: a survey of distance computations in noncommutative geometry",
@@ -4923,9 +4923,14 @@
     "verified": true,
     "snippet": "(2.10) d(δx , δy ) = dgeo (x, y). A similar result is obtained, in case M is a spin manifold, with H = L2 (M, S) the Hilbert space of square integrable spinors and (2.11) D = ∂/ := −iγ µ (∂µ + ωµ ) the usual Dirac operat",
     "why": null
+   },
+   "eq. (2.7)": {
+    "verified": true,
+    "snippet": "(2.7) d(ϕ, ϕ0 ) := sup |ϕ(a) − ϕ0 (a)| a∈LipD (A) where the D-Lipschitz ball of A is the subset of A defined as (2.8) LD (A) := {a ∈ A, ||[D, a]|| ≤ 1} , where the norm ia the operator norm on H. In (2.8) as well as most",
+    "why": null
    }
   },
-  "citations": 18,
+  "citations": 19,
   "citations_via": "Semantic Scholar"
  },
  "mccleary-2006": {
