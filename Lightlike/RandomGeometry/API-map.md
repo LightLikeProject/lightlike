@@ -42,6 +42,24 @@ face of the corner; it keeps the Euler characteristic and connectivity, and the 
 darts of the bipartition, so rooted planar maps with n edges and rooted planar quadrangulations with n faces
 correspond [9]. Tutte's count therefore depends only on the Cori–Vauquelin–Schaeffer bijection, which is stated,
 not yet proven.
+Toward it, the contour of a labelled plane forest is encoded as a non-crossing chord diagram with labels, and
+labelled forests with e edges correspond to valid labelled chord diagrams on 2e points [17]; a chord diagram
+read as a one-face map is planar exactly when its chords do not cross, so the contour map of a plane tree is a
+planar map with one face [18].
+The closure of a labelled tree, read from a corner of least label, joins every corner to the next corner with
+label one less (or to an extra vertex); each tree edge lies in one face of four arcs, given by the label steps
+at its two ends, and the closure is a planar quadrangulation [19].
+The Cori–Vauquelin–Schaeffer map sends a labelled tree and a sign to its closure, pointed at the extra vertex
+and rooted at the arc of the root corner. The labels of the closure are its distances from the extra vertex,
+so an isomorphism of rooted pointed closures is a rotation of the contour that keeps the root corner, and the
+map is injective [20].
+Conversely, in a pointed planar quadrangulation labelled by distances, every face has two arcs going down; joined
+in pairs within faces and ordered around their starts, they form a map with at least n + 1 vertices that is
+connected, so by the Euler bound it has one face: the contour of a tree whose closure is the quadrangulation.
+So the map is a bijection, and Tutte's count of rooted planar maps follows [21].
+With the pointing count and Tutte's bijection this gives Le Gall–Miermont's Corollary 5.6, that is
+the count #M_n = #Q_n = 2·3ⁿ(2n)!/(n!(n+2)!) for n ≥ 1; at n = 3 it gives 54, which the rooted maps with Euler
+characteristic 2 and connectivity dropped exceed [22].
 
 A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
 Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
@@ -104,6 +122,26 @@ even positions: the Narayana numbers, from a reflection formula for nonnegative 
    `RandomGeometry.TreeWords.card_runsC`
 16. Lightlike/RandomGeometry/RandomMatrix/NarayanaDyck.lean - `RandomGeometry.NarayanaDyck.card_dyck_evenUps`,
    `RandomGeometry.NarayanaDyck.card_prefixes`
+17. Lightlike/RandomGeometry/PlanarMaps/ChordForests.lean - `RandomGeometry.PlanarMap.LTree.forestsEquivChords`,
+   `RandomGeometry.PlanarMap.LTree.forestChord_spec`, `RandomGeometry.PlanarMap.LTree.forestLabel_spec`,
+   `RandomGeometry.PlanarMap.LTree.exists_forest`, `RandomGeometry.PlanarMap.LTree.forest_injective`
+18. Lightlike/RandomGeometry/PlanarMaps/ChordTrees.lean - `RandomGeometry.PlanarMap.isPlanar_contourMap`,
+   `RandomGeometry.PlanarMap.numCycles_chordσ`, `RandomGeometry.PlanarMap.nonCrossing_of_numCycles`,
+   `RandomGeometry.PlanarMap.numCycles_chordσ_remove`, `RandomGeometry.PlanarMap.numCycles_of_intertwine`
+19. Lightlike/RandomGeometry/PlanarMaps/CvsClosure.lean - `RandomGeometry.PlanarMap.Closure.Data.isPlanar_closure`,
+   `RandomGeometry.PlanarMap.Closure.Data.isQuadrangulation_closure`, `RandomGeometry.PlanarMap.Closure.Data.faceFun_four`,
+   `RandomGeometry.PlanarMap.Closure.Data.key_up`, `RandomGeometry.PlanarMap.Closure.Data.key_down`,
+   `RandomGeometry.PlanarMap.Closure.Data.isConnected_closure`, `RandomGeometry.PlanarMap.Closure.Data.numCycles_σc`
+20. Lightlike/RandomGeometry/PlanarMaps/CvsInj.lean - `RandomGeometry.PlanarMap.cvsMap_injective`,
+   `RandomGeometry.PlanarMap.cvsMap`, `RandomGeometry.PlanarMap.Closure.Data.iso_rotation`,
+   `RandomGeometry.PlanarMap.Closure.Data.isDistLabel`, `RandomGeometry.PlanarMap.IsDistLabel.unique`
+21. Lightlike/RandomGeometry/PlanarMaps/CvsSurj.lean - `RandomGeometry.PlanarMap.cvsMap_bijective`,
+   `RandomGeometry.PlanarMap.cvsMap_surjective`, `RandomGeometry.PlanarMap.cvsBijection`,
+   `RandomGeometry.PlanarMap.tutteCount`, `RandomGeometry.PlanarMap.Opening.Lab.numCycles_succ`,
+   `RandomGeometry.PlanarMap.Opening.Lab.firstRet_walk`, `RandomGeometry.PlanarMap.Opening.Lab.rmap_face`
+22. Lightlike/RandomGeometry/PlanarMaps/CvsCount.lean - `RandomGeometry.PlanarMap.card_rootedPlanarMap`,
+   `RandomGeometry.PlanarMap.card_rootedPlanarMap_three`, `RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two_three`,
+   `RandomGeometry.PlanarMap.formula_lt_card_rootedEulerTwo`
 
 ## References
 

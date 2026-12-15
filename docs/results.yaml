@@ -10039,14 +10039,13 @@
   area: RandomGeometry
   file: Lightlike/RandomGeometry/PlanarMaps/Statements.lean
   decls: [Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two, Lightlike.RandomGeometry.PlanarMap.card_rootedEulerTwo_gt, Lightlike.RandomGeometry.PlanarMap.card_labelledTree, Lightlike.RandomGeometry.PlanarMap.tutteCount_of, Lightlike.RandomGeometry.PlanarMap.TutteCount, Lightlike.RandomGeometry.PlanarMap.CvsBijection, Lightlike.RandomGeometry.PlanarMap.CardPointedQuadrangulation, Lightlike.RandomGeometry.PlanarMap.MapsEquivQuadrangulations]
-  status: partial
-  gap: "Le Gall–Miermont Theorem 5.5 (the Cori–Vauquelin–Schaeffer bijection) is not proven: it is the one hypothesis CvsBijection of tutteCount_of_cvs (the pointing count and Tutte's bijection are proven, as cardPointedQuadrangulation and mapsEquivQuadrangulations), so Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) is proven only from it. The count 54 for n = 3 is not proven, and the overcount at n = 3 is shown against the true count #M_3, not against the formula's value 54."
+  status: proven
   tier: established
   source:
     refs:
       - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
   review: kernel-checked
-  note: "The counts 2 and 9 are kernel computations (decide, no native_decide): with the edge involution fixed to (0 1) resp. (0 1)(2 3), 2 resp. 18 vertex permutations give planar maps, every edge involution is conjugate to it (cycle type), and cycles are counted by their least darts. The overcount: a torus with one vertex and two edges beside a planar map with one edge has Euler characteristic 2 and is not connected. Labelled trees: plane trees with integer labels, root label 0, adjacent labels differing by at most 1 (Le Gall–Miermont §5.4); card_labelledTree counts them by the Catalan recursion."
+  note: "The counts 2 and 9 are kernel computations (decide, no native_decide): with the edge involution fixed to (0 1) resp. (0 1)(2 3), 2 resp. 18 vertex permutations give planar maps, every edge involution is conjugate to it (cycle type), and cycles are counted by their least darts. The overcount: a torus with one vertex and two edges beside a planar map with one edge has Euler characteristic 2 and is not connected. Labelled trees: plane trees with integer labels, root label 0, adjacent labels differing by at most 1 (Le Gall–Miermont §5.4); card_labelledTree counts them by the Catalan recursion. The three hypotheses of tutteCount_of are proven: CvsBijection as cvsBijection (in CvsSurj.lean), CardPointedQuadrangulation as cardPointedQuadrangulation, MapsEquivQuadrangulations as mapsEquivQuadrangulations. Corollary 5.6 (#M_n = 2·3ⁿ(2n)!/(n!(n+2)!)) without hypotheses is card_rootedPlanarMap, #M_3 = 54 is card_rootedPlanarMap_three, and the overcount against the formula's value 54 is formula_lt_card_rootedEulerTwo (all in CvsCount.lean)."
   since: unreleased
 - id: LL-0758
   title: "In every dimension d + 1 ≥ 2, a Lorentz matrix Λ of ℝ^{1,d} with Λ₀₀ > 0 sends the future null vector (1, n), n a unit vector of ℝ^d, to K (1, n') with K > 0 the time component of Λ (1, n) and n' a unit vector"
@@ -10467,4 +10466,69 @@
   source: structural
   review: kernel-checked
   note: "The locked statement of a proof task (T-GC4-P5, the GC4/t1 trust check), proven there and promoted into the library. The regular value theorem (regularLevelSet_isSubmanifold_vector) applied to the constraint map gives the submanifold, of dimension 4 − 2 = 2; the tangent space is the kernel of the differential, which is the common kernel T of the constraint gradients (ker_circleDiff), and a tangent vector Ω-orthogonal to T lies in T ∩ T^Ω = T ∩ K, which is zero because the bracket matrix is invertible on the surface."
+  since: unreleased
+- id: LL-0792
+  title: "Labelled plane forests with e edges correspond to labelled non-crossing chord diagrams on 2e points, and a one-face map is planar exactly when its chords do not cross"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/ChordTrees.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.LTree.forestsEquivChords, Lightlike.RandomGeometry.PlanarMap.LTree.forestChord_spec, Lightlike.RandomGeometry.PlanarMap.LTree.forestLabel_spec, Lightlike.RandomGeometry.PlanarMap.LTree.exists_forest, Lightlike.RandomGeometry.PlanarMap.LTree.forest_injective, Lightlike.RandomGeometry.PlanarMap.isPlanar_contourMap, Lightlike.RandomGeometry.PlanarMap.numCycles_chordσ, Lightlike.RandomGeometry.PlanarMap.nonCrossing_of_numCycles]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here). The contour of a forest matches each step with the step that traverses the same edge back (forestChord), a non-crossing fixed-point-free involution of [0, 2e); the labels along the contour (forestLabel) start at the label l of the vertex above, change by at most 1 on each step down, and the matching step up returns to the label before it. Every such labelled chord diagram is the contour of exactly one labelled forest (exists_forest, forest_injective), so forestsEquivChords is an equivalence (in Lightlike/RandomGeometry/PlanarMaps/ChordForests.lean). Read as a map with darts the contour steps, edges the chords and the single face the contour, a chord diagram with m + 1 chords has m + 2 vertices if its chords do not cross (numCycles_chordσ, by removing a chord between neighbours, which deletes one vertex) and only then (nonCrossing_of_numCycles); so the contour map of a plane tree with e ≥ 1 edges is a planar map with one face (isPlanar_contourMap)."
+  since: unreleased
+- id: LL-0793
+  title: "The Cori–Vauquelin–Schaeffer closure of a labelled plane tree with n edges is a planar quadrangulation with n faces"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/CvsClosure.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.Closure.Data.isPlanar_closure, Lightlike.RandomGeometry.PlanarMap.Closure.Data.isQuadrangulation_closure, Lightlike.RandomGeometry.PlanarMap.Closure.Data.isConnected_closure, Lightlike.RandomGeometry.PlanarMap.Closure.Data.numCycles_σc, Lightlike.RandomGeometry.PlanarMap.Closure.Data.faceFun_four, Lightlike.RandomGeometry.PlanarMap.Closure.Data.key_up, Lightlike.RandomGeometry.PlanarMap.Closure.Data.key_down]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here). The tree is given by its contour read from a corner of least label (Closure.Data: chord function, labels with steps of at most 1, the label after a chord's return equal to the label before it). The closure joins each corner x to its successor, the first later corner with label L x − 1, or to an extra vertex when L x is least; its darts are the corners with a direction. The face permutation is defined from the tree edges: the edge {x, f x} lies in one face of four arcs determined by the label steps at x and f x (−1, 0 or +1). key_up and key_down are the two facts about successors that close these faces, so the face permutation has order 4 with no shorter cycles (faceFun_four, isQuadrangulation_closure). The closure is connected, by induction along the contour (isConnected_closure). The end vertex of a dart is constant along the vertex permutation, and it takes the n + 1 tree vertices and the extra vertex as values, so there are at least n + 2 vertices (numCycles_σc). With the Euler bound this gives Euler characteristic 2 (isPlanar_closure)."
+  since: unreleased
+- id: LL-0794
+  title: "The Cori–Vauquelin–Schaeffer map from labelled trees with a sign to rooted pointed planar quadrangulations is injective"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/CvsInj.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.cvsMap_injective, Lightlike.RandomGeometry.PlanarMap.cvsMap, Lightlike.RandomGeometry.PlanarMap.Closure.Data.iso_rotation, Lightlike.RandomGeometry.PlanarMap.Closure.Data.isDistLabel, Lightlike.RandomGeometry.PlanarMap.IsDistLabel.unique]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here; this is the injective half). cvsMap n sends a labelled tree with n ≥ 1 edges (root label 0) and a sign to the class in RootedPointedQuadrangulation n of its closure (Closure.Data.closure in CvsClosure.lean), read from a corner of least label, pointed at the extra vertex and rooted at the arc leaving the root corner (sign false) or arriving at it (sign true). The label of a dart of the closure, the label of its end vertex minus the least label plus 1, is a distance labelling from the extra vertex (isDistLabel: constant around vertices, changing by at most 1 along edges, zero exactly at the extra vertex, decreasing along some edge at every other vertex); such a labelling is unique (IsDistLabel.unique), so a relabelling of darts between two closures that keeps the root and the extra vertex keeps the labels and the direction of every arc. Reading the faces and the turns around vertices after a step down, it is then a rotation of the contour carrying chords to chords and labels to labels (iso_rotation). It keeps the root corner, so the two tree contours agree and the trees and signs are equal (cvsMap_injective)."
+  since: unreleased
+- id: LL-0795
+  title: "The Cori–Vauquelin–Schaeffer map is a bijection, and Tutte's count of rooted planar maps"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/CvsSurj.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.cvsMap_bijective, Lightlike.RandomGeometry.PlanarMap.cvsMap_surjective, Lightlike.RandomGeometry.PlanarMap.cvsBijection, Lightlike.RandomGeometry.PlanarMap.tutteCount, Lightlike.RandomGeometry.PlanarMap.Opening.Lab.numCycles_succ, Lightlike.RandomGeometry.PlanarMap.Opening.Lab.firstRet_walk, Lightlike.RandomGeometry.PlanarMap.Opening.Lab.rmap_face]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Proves CvsBijection, the remaining hypothesis of tutteCount_of_cvs, so Tutte's count #M_n · n!(n + 2)! = 2 · 3ⁿ (2n)! holds for n ≥ 1 (tutteCount). cvsMap (in CvsMap.lean) is injective by cvsMap_injective (in CvsInj.lean); this proves it surjective. A pointed planar quadrangulation Q with n faces is labelled by the distances from the pointed vertex (Opening.exists_lab, by breadth-first layers, in CvsDist.lean); an arc is downward when it ends at the lower vertex, and every face has exactly two downward arcs, in one of three patterns (face_cases). The tree map has the downward arcs as darts, the two downward arcs of a face as edges, and the order of downward arcs around their starts (a first-return permutation, firstRetPerm) as vertex rotation. It has at least n + 1 vertices, since every vertex but the pointed one starts a downward arc, and it is connected, by induction on labels, so by the Euler bound it has one face and n + 1 vertices (numCycles_succ, in CvsOpen.lean; no Jordan curve argument). Walking along that face from any downward arc gives a closed labelled contour whose chords do not cross (contour, in CvsWalk.lean, from nonCrossing_of_numCycles). The darts of the closure of that contour map to the darts of Q compatibly with faces and edges (rmap_face); the one global fact used is that the first arc going down from the end of the j-th arc of the walk is reversed at the next later position with the label of that end (firstRet_walk). Starting the walk at the root arc gives the tree (exists_tree, from exists_forest), and restarting it at the corner of least label used by the tree's contour data makes the two contours equal, so the class of Q is the image of that tree and the root's direction (cvsMap_surjective). No cardinality is used."
+  since: unreleased
+- id: LL-0796
+  title: "Tutte's count of rooted planar maps: #M_n = #Q_n = 2·3ⁿ(2n)!/(n!(n+2)!) for n ≥ 1, so #M_3 = 54, and dropping connectivity overcounts the formula at n = 3"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/CvsCount.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap, Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_three, Lightlike.RandomGeometry.PlanarMap.card_rootedPlanarMap_one_two_three, Lightlike.RandomGeometry.PlanarMap.formula_lt_card_rootedEulerTwo]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Le Gall–Miermont Corollary 5.6, unconditionally: for n ≥ 1 the rooted planar maps with n edges and the rooted quadrangulations with n faces are equinumerous (Tutte's bijection, mapsEquivQuadrangulations), with #M_n = 2·3ⁿ(2n)!/(n!(n+2)!) and (n + 2)·#M_n = 2·3ⁿ·Cat_n (card_rootedPlanarMap). It follows from the Cori–Vauquelin–Schaeffer bijection (cvsBijection, in CvsSurj.lean), the count 3ⁿ Cat_n of labelled trees and the n + 2 choices of a pointed vertex (cardPointedQuadrangulation). At n = 3 the formula gives 2·27·720/(6·120) = 54 = #M_3 (card_rootedPlanarMap_three, by arithmetic, no enumeration); with the kernel counts #M_1 = 2 and #M_2 = 9 this is t1 (card_rootedPlanarMap_one_two_three). With connectivity dropped there are more than 54 rooted maps with 3 edges and Euler characteristic 2 (formula_lt_card_rootedEulerTwo, from card_rootedEulerTwo_gt)."
   since: unreleased
