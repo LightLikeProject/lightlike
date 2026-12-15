@@ -54,10 +54,101 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     {bs bs' : List L} (g : BGenB L) (h : g.bands bs = some bs') (hadm : g.Adm ν bs) (hb : ∀ ℓ ∈ bs, ν ℓ ≤ N)
     (hb' : ∀ ℓ ∈ bs', ν ℓ ≤ N) :
     EntryCont (bandStrands ν bs) (bandStrands ν bs') (fun θ => g.op (aHalf θ) ν bs) θ₀ := by
-  -- case by case as `BGenB.isTLWord_op` (BlockPass.lean), with `entryCont_nestCup`, `entryCont_nestCap'`,
-  -- `entryCont_jwAt`, `entryCont_sh_Vop`, `entryCont_sh_Wop`, `entryCont_bundleX` and `entryCont_bundleX_eA_inv`,
-  -- after `aHalf_sq`
-  sorry
+  -- case by case as `BGenB.isTLWord_op` (BlockPass.lean)
+  have mem : ∀ i, i < bs.length → bs.getD i default ∈ bs := fun i hi => by
+    rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem hi
+  cases g with
+  | cup i ℓ =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    cases h
+    have hT := bandStrands_eq ν bs i
+    refine ((entryCont_nestCup (l := strandsBelow ν bs i) (c := bandStrands ν bs) (by omega) θ₀ (ν ℓ)).congr
+      (fun θ => by simp only [BGenB.op, aHalf_sq])).cast_counts rfl ?_
+    rw [strands_take_append]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+    omega
+  | cap i =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    cases h
+    simp only [BGenB.Adm] at hadm
+    have hT := bandStrands_eq ν bs i
+    have h1 := sum_drop_eq ν bs (i := i) (by omega)
+    have h2 := sum_drop_eq ν bs (i := i + 1) (by omega)
+    rw [show i + 1 + 1 = i + 2 by omega] at h2
+    refine ((entryCont_nestCap' (l := strandsBelow ν bs i)
+      (m := strandsBelow ν bs i + ((bs.drop (i + 2)).map ν).sum) (by omega) θ₀ (ν (bs.getD i default))).congr
+      (fun θ => by simp only [BGenB.op, aHalf_sq])).cast_counts (by omega) ?_
+    rw [← List.append_nil (bs.take i), strands_take_append]
+    simp
+  | jw i =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    cases h
+    have hT := bandStrands_eq ν bs i
+    have h1 := sum_drop_eq ν bs hi
+    have hc := hb _ (mem i hi)
+    exact (entryCont_jwAt (n := bandStrands ν bs) (s := strandsBelow ν bs i) θ₀ (ν (bs.getD i default)) (by omega)
+      (fun j hj => hd j (by omega))).congr (fun θ => by simp only [BGenB.op, aHalf_sq])
+  | V i x y =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    cases h
+    obtain ⟨f, hfx, hfy, hf⟩ := hadm
+    have hT := bandStrands_eq ν bs i
+    have h1 := sum_drop_eq ν bs hi
+    have hc := hb _ (mem i hi)
+    have hxN := hb' x (by simp)
+    have hyN := hb' y (by simp)
+    have hf' : (ν x + ν y - ν (bs.getD i default)) / 2 = f := by omega
+    refine ((entryCont_sh_Vop (p := strandsBelow ν bs i) (m := bandStrands ν bs) (N := N) θ₀ hfx hfy (by omega)
+      hxN hyN (by omega) hd).congr (fun θ => by simp only [BGenB.op, aHalf_sq, hf'])).cast_counts rfl ?_
+    rw [strands_take_append]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+    omega
+  | W i e =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    cases h
+    obtain ⟨f, hfx, hfy, hf⟩ := hadm
+    have hT := bandStrands_eq ν bs i
+    have h1 := sum_drop_eq ν bs (i := i) (by omega)
+    have h2 := sum_drop_eq ν bs (i := i + 1) (by omega)
+    rw [show i + 1 + 1 = i + 2 by omega] at h2
+    have hxN := hb _ (mem i (by omega))
+    have hyN := hb _ (mem (i + 1) (by omega))
+    have heN := hb' e (by simp)
+    have hf' : (ν (bs.getD i default) + ν (bs.getD (i + 1) default) - ν e) / 2 = f := by omega
+    refine ((entryCont_sh_Wop (p := strandsBelow ν bs i)
+      (m := strandsBelow ν bs i + ν e + ((bs.drop (i + 2)).map ν).sum) (N := N) θ₀ hfx hfy (by omega) hxN hyN
+      (by omega) hd).congr (fun θ => by simp only [BGenB.op, aHalf_sq, hf'])).cast_counts (by omega) ?_
+    rw [strands_take_append]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+    omega
+  | X i d =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    cases h
+    have hT := bandStrands_eq ν bs i
+    have h1 := sum_drop_eq ν bs (i := i) (by omega)
+    have h2 := sum_drop_eq ν bs (i := i + 1) (by omega)
+    rw [show i + 1 + 1 = i + 2 by omega] at h2
+    have e : bandStrands ν (bs.take i ++ [bs.getD (i + 1) (bs.getD i default), bs.getD i default] ++
+        bs.drop (i + 2)) = bandStrands ν bs := by
+      have g1 : bs.getD (i + 1) (bs.getD i default) = bs.getD (i + 1) default := by
+        rw [List.getD_eq_getElem _ _ hi, List.getD_eq_getElem _ _ hi]
+      rw [strands_take_append, g1]
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+      omega
+    rw [e]
+    cases d with
+    | true =>
+      exact (entryCont_bundleX (N := bandStrands ν bs) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
+        (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, if_true])
+    | false =>
+      exact (entryCont_bundleX_eA_inv (N := bandStrands ν bs) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
+        (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, Bool.false_eq_true, if_false])
 
 /-- **A band word at `a = e^{iθ/2}` has continuous entries in `θ`**, from the strands of the bands it starts on to
 the strands of the bands it ends on. -/
