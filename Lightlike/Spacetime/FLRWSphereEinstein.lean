@@ -1,4 +1,5 @@
 import Lightlike.Spacetime.FLRWCoord
+import Lightlike.Spacetime.FLRWManifold
 import Lightlike.Spacetime.Corners.EinsteinChart
 import Lightlike.Spacetime.SchwarzschildManifold
 import Lightlike.Spacetime.Corners.ChartConnection
@@ -24,6 +25,11 @@ sphere have target all of `ℝ³` (so `k = 1` is covered with no missing point, 
 **Comparison with the source** (Carroll, *Lecture Notes on General Relativity* (1997), ch. 8, read at (8.3), (8.7), (8.17), (8.29)-(8.31), (8.33)-(8.36), pp. 218-224; see
 `docs/notes/co30-carroll-comparison.md`): the equations match; the metric is `-dt² + a² h` with `h` of unit radius (`k = 1`), on the whole of `S³`; the fluid is
 comoving with `ρ, p` depending on `t` only; units `c = 1`; `J` is an open subset of `ℝ` (an interval for the physical case).
+
+**Every spatial curvature** (`Lightlike.Cosmology.flrwManifold_einstein_iff_friedmann`,
+`Lightlike/Spacetime/FLRWManifold.lean`, imported by this file): for every `k ∈ ℝ` the same
+equivalence holds on the chart domain of the isotropic coordinates (`1 + k |x|²/4 > 0`), which for `k > 0` misses one point of the
+3-sphere; the statement above is the `k = 1` case on the whole of `S³`.
 
 **Limits.** Manifold `J × S³` modelled on `Fin 4 → ℝ` by transporting the product model; `C²` structure and a locally smooth connection (the Levi-Civita connection).
 -/
