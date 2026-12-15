@@ -3187,6 +3187,7 @@ import Lightlike.FieldTheory.Gaussian.Wick
 import Lightlike.FieldTheory.Gaussian.WickSemidef
 import Lightlike.FieldTheory.Legendre.FenchelMoreau
 import Lightlike.FieldTheory.Legendre.FormalLegendre
+import Lightlike.FieldTheory.Legendre.MvLegendre
 import Lightlike.FieldTheory.Legendre.QuarticGaussian
 import Lightlike.FieldTheory.ZeroDim.Components
 import Lightlike.FieldTheory.ZeroDim.Connected
