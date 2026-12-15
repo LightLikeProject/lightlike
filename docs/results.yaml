@@ -8126,8 +8126,8 @@
 - id: LL-0613
   title: "A logarithmic Tauberian theorem of Ingham type: if β log L(β) → a > 0 then log ρ[0, X] / (2 √(a X)) → 1"
   area: Asymptotics
-  file: Lightlike/Asymptotics/Tauberian/Ingham.lean
-  decls: [Lightlike.Tauberian.ingham_log]
+  file: Lightlike/Asymptotics/Tauberian/Kohlbecker.lean
+  decls: [Lightlike.Tauberian.ingham_log_of_kohlbecker, Lightlike.Tauberian.kohlbecker_iff]
   status: partial
   gap: "Cadena (2015), Corollary 1 (Kohlbecker's Tauberian theorem) holds for every α > 1 and as an equivalence; the Lean proves only α = 2 (log L(β) ∼ a/β) and only the Tauberian direction, not the converse (Abelian) one."
   tier: established
@@ -8135,7 +8135,7 @@
     refs:
       - {ref: cadena-2015, location: "Corollary 1", check: "Kohlbecker"}
   review: kernel-checked
-  note: "The statement of a proof task follows from this theorem by one application (the task's proof)."
+  note: "The theorem is the case α = 2 of Kohlbecker's theorem kohlbecker_iff (both directions, every α > 1), derived in ingham_log_of_kohlbecker; the earlier direct proof is Lightlike.Tauberian.ingham_log (Ingham.lean), which carries the integrability hypothesis that kohlbecker_iff derives. The statement of a proof task follows from this theorem by one application (the task's proof)."
   since: unreleased
 - id: LL-0614
   title: "On a single global chart the constraints on a hypersurface are the constraints of the chart"
