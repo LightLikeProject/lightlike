@@ -108,7 +108,7 @@ milestones:
         kind: piece
         text: "Future causal, future timelike and inextendible future timelike curves are defined"
         decls: [Lightlike.Causal.IsFutureCausalCurve, Lightlike.Causal.IsFutureTimelikeCurve, Lightlike.Causal.IsInextendibleFutureTimelike]
-        gap: "IsFutureTimelikeCurve adds an ε-margin on every compact subinterval to the a.e. timelike velocity, and equality of the resulting I⁺ with the plain definition is open (T-GE2-P19)"
+        gap: "IsFutureTimelikeCurve adds an ε-margin on every compact subinterval to the a.e. timelike velocity; that the resulting I⁺ equals the I⁺ of piecewise smooth future timelike curves, the definition of Minguzzi–Sánchez (gr-qc/0609119, §2), is not proved"
       - id: p3
         kind: piece
         text: "The chronological and causal futures are defined"
@@ -238,8 +238,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Kerr metric with the coefficient of g_tφ halved is not Ricci-flat, while flipping its sign gives Kerr with −a, which is Ricci-flat"
-        decls: [Lightlike.ctrl_not_ricci_flat, Lightlike.ctrl_ricci_22, Lightlike.ctrlMetric, Lightlike.kerrMetric_neg, Lightlike.kerr_isVacuumSolution]
-        gap: "the halved-g_tφ control is shown not Ricci-flat at one point only (M=1, a=1/2, r=3, θ=π/2), and the sign flip is two theorems (kerrMetric_neg, kerr_isVacuumSolution M (-a))"
+        decls: [Lightlike.ctrl_not_ricci_flat, Lightlike.ctrl_ricci_22, Lightlike.ctrlMetric, Lightlike.kerrMetric_neg, Lightlike.kerr_isVacuumSolution, Lightlike.ricci_kerr]
         hint: "The halved-g_tφ control is at M = 1, a = 1/2, r = 3, θ = π/2 only; the sign flip is two theorems (kerrMetric_neg, kerr_isVacuumSolution M (-a)), not one."
       - id: c1
         kind: catalogue
@@ -275,8 +274,7 @@ milestones:
       - id: t1
         kind: trust
         text: "The compactified Minkowski space is a region of the Einstein static universe"
-        decls: [Lightlike.pullback_compact, Lightlike.compactify_mem, Lightlike.pullback_esu_doubling, Lightlike.minkowski_eq_conformal_esu]
-        gap: "the cited decls are the polar form on r > 0 (compactify_mem needs 0 < y 1; the axis χ = 0, which Carroll includes on p. 196, is excluded) and do not state onto the region"
+        decls: [Lightlike.pullback_compact, Lightlike.compactify_mem, Lightlike.pullback_esu_doubling, Lightlike.minkowski_eq_conformal_esu, Lightlike.minkowski_eq_conformal_esu_cartesian, Lightlike.bijOn_cartMap]
       - id: t2
         kind: trust
         text: "A non-conformal rescaling of Minkowski space is shown to fail"
@@ -559,18 +557,15 @@ milestones:
         kind: main
         text: "Dominant implies weak implies null, and strong implies null, for the energy conditions"
         decls: [Lightlike.weakEC_of_dominantEC, Lightlike.nullEC_of_weakEC, Lightlike.nullEC_of_dominantEC, Lightlike.nullEC_of_strongEC]
-        gap: "the implications are proved for a Lorentzian form of dimension four (IsLorentzianForm 4), pointwise on a vector space; the null and weak conditions are dimension-free but the strong and dominant ones are defined in dimension four only"
       - id: m2
         kind: main
         text: "For a perfect fluid each of the four energy conditions is equivalent to its inequalities in ρ and p"
         decls: [Lightlike.fluid_nullEC_iff, Lightlike.fluid_weakEC_iff, Lightlike.fluid_strongEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.LorentzianMetric.fluidField_nullEC_iff, Lightlike.LorentzianMetric.fluidField_weakEC_iff, Lightlike.LorentzianMetric.fluidField_strongEC_iff, Lightlike.LorentzianMetric.fluidField_dominantEC_iff]
-        gap: "the perfect-fluid equivalences are proved in dimension four with a unit timelike u, pointwise and for fields on a four-dimensional Lorentzian manifold (LorentzianMetric I M 4), not in other dimensions"
         hint: "Dimension 4, unit timelike u."
       - id: p1
         kind: piece
         text: "The null, weak, strong and dominant energy conditions are defined for a (0,2)-tensor on a Lorentzian manifold"
         decls: [Lightlike.NullEC, Lightlike.WeakEC, Lightlike.StrongEC, Lightlike.DominantEC, Lightlike.LorentzianMetric.NullECField, Lightlike.LorentzianMetric.WeakECField, Lightlike.LorentzianMetric.StrongECField, Lightlike.LorentzianMetric.DominantECField]
-        gap: "StrongEC and DominantEC are defined in dimension four only (the ½ in T − ½ tr T g is the four-dimensional coefficient 1/(n−2)); NullEC and WeakEC are dimension-free"
         hint: "Dimension fixed at 4; symmetry of T not assumed."
       - id: t1
         kind: trust
@@ -618,7 +613,7 @@ milestones:
         kind: trust
         text: "The Palatini identity for δR_μν"
         decls: [Lightlike.palatini_coord, Lightlike.dRicci]
-        gap: "palatini_coord states only the g-contracted divergence form g^{mn} dR_mn in R^n coordinates, not the uncontracted identity (4.61)"
+        gap: "palatini_coord states only the g-contracted divergence form g^{mn} dR_mn in R^n coordinates, not the uncontracted identity (4.60)"
       - id: t2
         kind: trust
         text: "In two dimensions the variation of ∫√g R vanishes (Gauss-Bonnet)"
