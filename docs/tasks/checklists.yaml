@@ -618,7 +618,7 @@ milestones:
         kind: trust
         text: "The Palatini identity for δR_μν"
         decls: [Lightlike.palatini_coord, Lightlike.dRicci]
-        gap: "palatini_coord states only the g-contracted divergence form g^{mn} dR_mn in R^n coordinates, not the uncontracted identity (4.61)"
+        gap: "palatini_coord states only the g-contracted divergence form g^{mn} dR_mn in R^n coordinates, not the uncontracted identity (4.60)"
       - id: t2
         kind: trust
         text: "In two dimensions the variation of ∫√g R vanishes (Gauss-Bonnet)"
