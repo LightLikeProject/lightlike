@@ -16,7 +16,7 @@ bracket is `{f, g} - Σ {f, φ_a} (C⁻¹)_ab {φ_b, g}` [1] {1}. `C` is antisym
 vanishes against a constraint, a second-class set has an even number of constraints, and the reduced tangent space
 has dimension `dim E - 2 dim(orbit)` for a linear action at a zero of the moment map [2]. For the particle on a circle the
 constraints `|q|² - 1` and `⟨p, q⟩` are second class with reduced dimension `2`, and treating them as first class gives the
-wrong count `0` [10].
+wrong count `0` [10]; these facts and the example are collected in one place [25].
 
 The Dirac algorithm builds a chain of constraint surfaces by adding the consistency conditions. Under linear
 independence of the gradients a regular stage has at most `dim E` constraint functions, and nested regular stages with
@@ -125,6 +125,8 @@ an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, 
     `Gauge.BRST.brst_ghost_term_needed_model`
 23. Lightlike/Gauge/BRST/BRSTU1.lean - `Gauge.BRST.brst_u1_degree_zero`
 24. Lightlike/Gauge/BRST/BRSTDegreeZero.lean - `Gauge.BRST.brst_degree_zero`, `Gauge.BRST.brstD_brstMul`
+25. Lightlike/Gauge/ConstraintsSummary.lean - (module documentation only: the constraint facts with the particle on a
+    circle, `Gauge.circle_isSecondClass`)
 
 ## References
 
