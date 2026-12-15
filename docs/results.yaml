@@ -4022,15 +4022,15 @@
   title: "The Connes distance on the circle R/LZ for the Dirac operator -i d/dx is the geodesic distance, the infimum over integers m of |p - q - m L|"
   area: GR
   file: Lightlike/Dirac/ConnesDistance5.lean
-  decls: [Lightlike.Dirac.circConnesDist_eq_iInf]
-  status: partial
-  gap: "Martinetti (2016), eqs. (2.7) and (2.10), defines the spectral distance on the circle with the commutator norm ‖[D, f]‖ on a Hilbert space; the Lean distance is a supremum over periodic C¹ functions with |f′| ≤ 1, and neither the Hilbert space nor D is formalised for the circle."
+  decls: [Lightlike.Dirac.circConnesDist_eq_iInf, Lightlike.Dirac.circCommNorm_eq, Lightlike.Dirac.circSpecDist_eq_iInf]
+  status: proven
   tier: established
   source:
     refs:
+      - {ref: martinetti-2016, location: "eq. (2.7)", check: "sup"}
       - {ref: martinetti-2016, location: "eq. (2.10)", check: "geodesic"}
   review: kernel-checked
-  note: "Compared with Martinetti, arXiv:1604.00499, Section 2, eq. (2.10), p. 6 (read): the spectral distance between pure states is the geodesic distance on a complete Riemannian manifold, here the circle of length L. Differences: REPRESENTATION, the distance is the supremum over periodic C^1 functions of the circle with |f'| at most 1 (LipCirc), computed through the periodic lift to R and an explicit smooth approximant of the triangle wave (circFn); the Hilbert space and operator are not formalised for the circle, the commutator norm is replaced by the Lipschitz bound (bridge lip1_liftFn_iff to the flat case)."
+  note: "Compared with Martinetti, arXiv:1604.00499, Section 2, eqs. (2.7) and (2.10) (read): the spectral distance, the supremum of |f(p) - f(q)| over the algebra elements with operator norm of [D, f] at most 1 on the Hilbert space, between pure states is the geodesic distance, here on the circle of length L. circSpecDist_eq_iInf is (2.7) literally: the algebra is the smooth L-periodic complex functions, the Hilbert space L^2 of one period (circL2), D = -i d/dx on the dense domain of smooth periodic functions, and the operator norm of [D, f] is the supremum over the unit ball of that domain (circCommNorm), which is the norm of the bounded closure since [D, f] is multiplication by -i f'. circCommNorm_eq: that norm is sup |f'|. circConnesDist_eq_iInf is the earlier form, a supremum over real periodic C^1 functions with |f'| at most 1."
   since: unreleased
 - id: LL-0296
   title: "The heat trace of the unit 2-sphere, Σ(2l+1)e^{-t l(l+1)}, has the expansion 1/t + 1/3 + t/15 + O(t²) as t → 0⁺"
