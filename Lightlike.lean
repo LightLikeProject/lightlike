@@ -725,6 +725,7 @@ import Lightlike.HarmonicAnalysis.PeterWeylAxioms.AxiomCheck
 import Lightlike.HarmonicAnalysis.ThetaFunctions
 import Lightlike.HarmonicAnalysis.EtaModular
 import Lightlike.HarmonicAnalysis.CompactBoson
+import Lightlike.HarmonicAnalysis.CompactBosonMomentum
 import Lightlike.HarmonicAnalysis.JacobiIdentity
 import Lightlike.GR.SAdSVacuum
 import Lightlike.GR.StaticSphericalJet
@@ -3228,6 +3229,7 @@ import Lightlike.Gauge.LieConnection.LieGroupChart
 import Lightlike.Gauge.LieConnection.LieGroupGauge
 import Lightlike.Gauge.Constraints
 import Lightlike.Gauge.ConstraintsAPI
+import Lightlike.Gauge.ConstraintsSummary
 import Lightlike.Gauge.DiracAlgebra
 import Lightlike.Gauge.DiracJacobi
 import Lightlike.Gauge.GaugeFlow
@@ -3247,8 +3249,10 @@ import Lightlike.Gauge.DiracAlgo
 import Lightlike.Gauge.MinorExists
 import Lightlike.Gauge.DiracChart
 import Lightlike.Gauge.DiracGlue
+import Lightlike.Gauge.DiracGlueAll
 import Lightlike.Gauge.DiracLocal
 import Lightlike.Gauge.DiracPoisson
+import Lightlike.Gauge.DiracPoissonChart
 import Lightlike.Gauge.ReducedForm
 import Lightlike.Gauge.Reduction.Basic
 import Lightlike.Gauge.MatrixInverse
