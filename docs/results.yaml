@@ -416,7 +416,8 @@
   area: PonzanoRegge
   file: Lightlike/Asymptotics/SaddleAssembly.lean
   decls: [Lightlike.Asymptotics.ponzanoReggeFormula]
-  status: proven
+  status: partial
+  gap: "Roberts' Theorem 1 in the form (2), with the unshifted lengths and the phase (ka+1)θ_a/2, and its Minkowskian case, the exponential decay of the 6j symbol when the squared volume is negative; the library proves the shifted Euclidean form, for integer and half-integer base spins"
   tier: established
   main: true
   source:
@@ -424,7 +425,7 @@
       - {ref: roberts-1999, location: "Theorem 1", check: "Asymptotic formula"}
       - {ref: roberts-1999, location: "Section 6.1", check: "Ponzano"}
   review: kernel-checked
-  note: "The statement `PR.PonzanoReggeFormula` (PonzanoRegge/Asymptotics.lean) is proved without hypotheses by `ponzanoReggeFormula`, through the large-spin asymptotics of the Racah sum (`racahSumAsymptotics`), and checked numerically. It is the Ponzano–Regge form, with edge lengths j + 1/2 in the volume and the angles. Roberts' Theorem 1 uses the unshifted tetrahedron; the two forms agree by his Section 6.1 (the Schläfli identity), but that equivalence is not proven here, so Roberts' unshifted form is not stated. Limits: only the Euclidean case (positive squared volume) is stated, not Roberts' Minkowskian case; and the base spins are integers (sixJScaled scales doubled spins as 2λj), so half-integer base spins are not covered."
+  note: "The statement `PR.PonzanoReggeFormula` (PonzanoRegge/Asymptotics.lean) is proved without hypotheses by `ponzanoReggeFormula`, through the large-spin asymptotics of the Racah sum (`racahSumAsymptotics`), and checked numerically. It is the Ponzano–Regge form, with edge lengths j + 1/2 in the volume and the angles. Roberts' Theorem 1 uses the unshifted tetrahedron; the two forms agree by his Section 6.1 (the Schläfli identity), but that equivalence is not proven here, so Roberts' unshifted form is not stated. Limits: only the Euclidean case (positive squared volume) is stated, not Roberts' Minkowskian case. Half-integer base spins: `PR.PonzanoReggeFormulaD` (Asymptotics/PonzanoReggeHalf.lean) states the formula for base spins k/2 given in doubled units k with admissible faces (Adm6: triangle inequalities and even perimeters), the 6j symbol at the doubled spins λk and the lengths λk/2 + 1/2, and is proved by `ponzanoReggeFormulaD`; with Roberts' labels a = k and his scale k = λ this covers every admissible labelling along every scale. Its non-vacuity test at the base (1, 1, 1, 3/2, 3/2, 3/2) is `ponzanoReggeFormulaD_half` (PonzanoReggeHalfTests.lean), and `ponzanoReggeFormulaD_regular` checks it against the integer form at k = (2, …, 2)."
   since: 0.1.0
 - id: LL-0031
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at level r
@@ -2805,27 +2806,27 @@
   title: The pure states of C(X) for a compact Hausdorff space X are exactly the evaluations at points, and exactly the multiplicative states
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/PureStates.lean
-  decls: [Lightlike.OperatorAlgebras.PureStates.states, Lightlike.OperatorAlgebras.PureStates.IsPure, Lightlike.OperatorAlgebras.PureStates.mul_of_isPure, Lightlike.OperatorAlgebras.PureStates.exists_eq_eval_of_mul, Lightlike.OperatorAlgebras.PureStates.isPure_evalAt, Lightlike.OperatorAlgebras.PureStates.isPure_iff_exists_eval, Lightlike.OperatorAlgebras.PureStates.isPure_iff_mul]
+  decls: [Lightlike.OperatorAlgebras.PureStates.states, Lightlike.OperatorAlgebras.PureStates.IsPure, Lightlike.OperatorAlgebras.PureStates.mul_of_isPure, Lightlike.OperatorAlgebras.PureStates.exists_eq_eval_of_mul, Lightlike.OperatorAlgebras.PureStates.isPure_evalAt, Lightlike.OperatorAlgebras.PureStates.isPure_iff_exists_eval, Lightlike.OperatorAlgebras.PureStates.isPure_iff_mul, Lightlike.OperatorAlgebras.PureStates.exists_homeomorph_pureState]
   status: proven
   tier: established
   source:
     refs:
       - {ref: landsman-1998, location: "Theorem 2.12.9", check: "pure state"}
   review: kernel-checked
-  note: "Compared with Landsman, arXiv:math-ph/9807030, Definition 2.8.1 (p. 35, states), Definition 2.12.1 (p. 44), Proposition 2.12.8 and Theorem 2.12.9 with its proof (p. 46) (read). Stated for compact X (the source reduces C_0(X) to this case); a state is a linear functional on C(X, C) that is nonnegative on pointwise nonnegative functions with value 1 at 1 (in C(X) the positive elements are the pointwise nonnegative functions); the homeomorphism of Theorem 2.12.9 is Mathlib's WeakDual.CharacterSpace.homeoEval once pure states are the characters."
+  note: "Compared with Landsman, arXiv:math-ph/9807030, Definition 2.8.1 (p. 35, states), Definition 2.12.1 (p. 44), Proposition 2.12.8 and Theorem 2.12.9 with its proof (p. 46) (read). Stated for compact X (the source reduces C_0(X) to this case); a state is a linear functional on C(X, C) that is nonnegative on pointwise nonnegative functions with value 1 at 1 (in C(X) the positive elements are the pointwise nonnegative functions); the homeomorphism of Theorem 2.12.9 is exists_homeomorph_pureState (the pure states with the weak-* topology induced by ω ↦ ω f, homeomorphic to X by x ↦ ω_x: continuous, injective by Urysohn's lemma, onto by isPure_iff_exists_eval, a continuous bijection from a compact onto a Hausdorff space); before it, Mathlib's WeakDual.CharacterSpace.homeoEval once pure states are the characters."
   since: unreleased
 - id: LL-0208
   title: The pure states of C_0(X) for a locally compact Hausdorff space X are exactly the evaluations at points
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/PureStatesC0.lean
-  decls: [Lightlike.OperatorAlgebras.PureStates.states₀, Lightlike.OperatorAlgebras.PureStates.IsPure₀, Lightlike.OperatorAlgebras.PureStates.ext_mem_states, Lightlike.OperatorAlgebras.PureStates.isPure_ext, Lightlike.OperatorAlgebras.PureStates.isPure₀_evalAt₀, Lightlike.OperatorAlgebras.PureStates.isPure₀_iff_exists_eval]
+  decls: [Lightlike.OperatorAlgebras.PureStates.states₀, Lightlike.OperatorAlgebras.PureStates.IsPure₀, Lightlike.OperatorAlgebras.PureStates.ext_mem_states, Lightlike.OperatorAlgebras.PureStates.isPure_ext, Lightlike.OperatorAlgebras.PureStates.isPure₀_evalAt₀, Lightlike.OperatorAlgebras.PureStates.isPure₀_iff_exists_eval, Lightlike.OperatorAlgebras.PureStates.exists_homeomorph_pureState₀]
   status: proven
   tier: established
   source:
     refs:
       - {ref: landsman-1998, location: "Theorem 2.12.9", check: "pure state"}
   review: kernel-checked
-  note: "Compared with Landsman, arXiv:math-ph/9807030, Theorem 2.12.9 and its proof (p. 46, read): the reduction of C_0(X) to C of the one-point compactification. A state of C_0(X) is a positive linear functional with supremum 1 over the [0, 1]-valued functions (Definition 2.8.6, p. 36: positive with norm 1; for a positive functional the norm is this supremum); the extension is Proposition 2.8.7, p. 37; it extends to the state F -> omega(F - F(infinity)) + F(infinity), a pure state to a pure one, and the point at infinity is excluded since a state is nonzero."
+  note: "Compared with Landsman, arXiv:math-ph/9807030, Theorem 2.12.9 and its proof (p. 46, read): the reduction of C_0(X) to C of the one-point compactification. A state of C_0(X) is a positive linear functional with supremum 1 over the [0, 1]-valued functions (Definition 2.8.6, p. 36: positive with norm 1; for a positive functional the norm is this supremum); the extension is Proposition 2.8.7, p. 37; it extends to the state F -> omega(F - F(infinity)) + F(infinity), a pure state to a pure one, and the point at infinity is excluded since a state is nonzero. The homeomorphism of Theorem 2.12.9: exists_homeomorph_pureState₀ (the pure states with the weak-* topology induced by ω ↦ ω f, homeomorphic to X by x ↦ ω_x; the inverse is continuous because it is, in the one-point compactification, the extension ω ↦ ω̃ followed by the inverse of the compact case exists_homeomorph_pureState, and X → X̃ is an embedding)."
   since: unreleased
 - id: LL-0209
   title: Couplings and the 1-Wasserstein distance of Borel probability measures on a compact metric space, with the easy half of Kantorovich-Rubinstein duality
@@ -5904,12 +5905,13 @@
   area: PL
   file: Lightlike/PL/PachnerMoves.lean
   decls: [Lightlike.PL.pachner3, Lightlike.PL.pachner4]
-  status: proven
+  status: partial
   tier: established
   source:
     refs:
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
+  gap: "Lickorish Theorem 5.9 is stated for closed combinatorial n-manifolds of every dimension n; pachner3 and pachner4 are its cases n = 3 and n = 4 in the move language of the Ponzano-Regge and 4D files. The statement for every n is in the library as LL-0065 (pachner_plHomeomorphic)"
   note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023. Limits: the cases n = 3 and n = 4 of a theorem stated for all n; the full statement is LL-0065."
   since: unreleased
 
@@ -8505,9 +8507,9 @@
   kind: elementary
   source:
     refs:
-      - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
+      - {ref: lickorish-1999, location: "Definition 5.1", check: "stellar exchange"}
   review: kernel-checked
-  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean. Limits: one direction of an iff (Theorem 5.9 with Theorem 4.5); the iff is LL-0065 and LL-0440."
+  note: "BistellarEquiv.stellarEquiv: BistellarEquiv K L implies StellarEquiv K L, for all complexes K and L. Lickorish (1999) notes after Definition 5.1 that any stellar exchange kappa(A, B), a bistellar move when its link factor L is empty, is the composition of a stellar subdivision and a weld, (B, a)^-1 (A, a); a chain of bistellar moves is therefore a chain of stellar moves. Lickorish states this for combinatorial manifolds; the Lean statement holds for all complexes (lean-more-general). It is the easy direction of Pachner's theorem and was listed in LL-0440 (PachnerMain.lean). It has its own entry because it is declared in Pachner.lean. Limits: one direction of an iff (Theorem 5.9 with Theorem 4.5); the iff is LL-0065 and LL-0440."
   since: unreleased
 - id: LL-0644
   title: "Shale's criterion, necessity: a Bogoliubov transformation implemented in a Fock representation of the CCR has a Hilbert–Schmidt antilinear part"
@@ -9731,7 +9733,7 @@
       - {ref: cky-1997, location: "Figure 19, p. 12", check: "theta"}
       - {ref: cky-1997, location: "§5.1, p. 34", check: "Roberts"}
   review: kernel-checked
-  note: "The definitions of QU2's piece p1, in doubled spins at q = e^{iπ/r}: tlDelta r n = (-1)^n [n + 1]; tlTheta r a b c the theta graph of Kauffman–Lins for an admissible triad (qAdm) and 0 otherwise; tlTet r A B E C D F the tetrahedral graph, 0 unless its four triads are admissible; cyVertexLoc r J I the closed form (-1)^s A^P Σ_x Δ_x λ^{a₀ b₀}_x Π_t Tet/θ of the vertex of an ordered 4-simplex, with the braiding eigenvalue Rbr and A = q^{1/2}; cyVertexAt the vertex of a 4-simplex of a complex, complex conjugated when its orientation is not 1; cyTetWeight the tetrahedron factor Δ_i / (θ₁ θ₂); cyN r = r / (2 sin²(π/r)). The theorems are the values at the zero colouring for r ≥ 2 (Δ₀ = 1, θ(0, 0, 0) = 1, Tet[0 0 0; 0 0 0] = 1 and the vertex 1), hence kind elementary. The state sum built from these is LL-0635. The closed form of the vertex is checked against the diagram of Fig. 23 of Crane–Kauffman–Yetter (cky-1997) numerically only. Compared with Coquereaux (coquereaux-2007, §2.1-2.2, pp. 5-9), Taylor–Woodward (taylor-woodward-2005, θ(abc) in §2.2, p. 8) and Crane–Kauffman–Yetter (cky-1997, Fig. 19, p. 12, and §5.1, p. 34), read: tlTheta is the Taylor–Woodward θ(abc), tlTet the Coquereaux TET (adapted from Kauffman–Lins) and cyN the CKY N, but cyVertexLoc is not proved equal to the network of Fig. 23 of cky-1997, and the tetrahedron weight Δ/(θθ) agrees with Fig. 19 and disagrees with the display on p. 34, which puts the θ's in the numerator."
+  note: "The definitions of QU2's piece p1, in doubled spins at q = e^{iπ/r}: tlDelta r n = (-1)^n [n + 1]; tlTheta r a b c the theta graph of Kauffman–Lins for an admissible triad (qAdm) and 0 otherwise; tlTet r A B E C D F the tetrahedral graph, 0 unless its four triads are admissible; cyVertexLoc r J I the closed form (-1)^s A^P Σ_x Δ_x λ^{a₀ b₀}_x Π_t Tet/θ of the vertex of an ordered 4-simplex, with the braiding eigenvalue Rbr and A = q^{1/2}; cyVertexAt the vertex of a 4-simplex of a complex, complex conjugated when its orientation is not 1; cyTetWeight the tetrahedron factor Δ_i / (θ₁ θ₂); cyN r = r / (2 sin²(π/r)). The theorems are the values at the zero colouring for r ≥ 2 (Δ₀ = 1, θ(0, 0, 0) = 1, Tet[0 0 0; 0 0 0] = 1 and the vertex 1), hence kind elementary. The state sum built from these is LL-0635. The closed form of the vertex equals the evaluation of the Temperley–Lieb transcription net15j of the diagram of Fig. 23 of Crane–Kauffman–Yetter (cky-1997) for the reversed vertex order at q = e^{-iπ/r} (cyVertexLoc_eq_ite, Star33AfterCYVertex.lean, a separate entry). Compared with Coquereaux (coquereaux-2007, §2.1-2.2, pp. 5-9), Taylor–Woodward (taylor-woodward-2005, θ(abc) in §2.2, p. 8) and Crane–Kauffman–Yetter (cky-1997, Fig. 19, p. 12, and §5.1, p. 34), read: tlTheta is the Taylor–Woodward θ(abc), tlTet the Coquereaux TET (adapted from Kauffman–Lins) and cyN the CKY N, and the tetrahedron weight Δ/(θθ) agrees with Fig. 19 and disagrees with the display on p. 34, which puts the θ's in the numerator."
   since: unreleased
 - id: LL-0737
   title: "The Crane–Yetter state sum of S⁴ at r = 3 is the closed form N^{χ/2} κ^σ of Crane, Kauffman and Yetter, for the boundary of the 5-simplex and for its 1-5 subdivision"
@@ -10245,4 +10247,17 @@
   source: pending
   review: kernel-checked
   note: "FT5 m1, in the form of Figueroa-O'Farrill and Kimura, Homological approach to symplectic reduction, preprint (Leuven/Austin, 1991), https://webhomes.maths.ed.ac.uk/~jmf/Research/PVBLICATIONS/clbrst.pdf, Theorem 3.18, p. 17 (H⁰_D ≅ H⁰_V(M₀)), with the product of §4; the source is not in sources.yaml, so the source field is pending. M is a finite-dimensional, Hausdorff, second-countable smooth manifold, A = C^∞(M) with a bilinear bracket satisfying the Leibniz rule and the Jacobi identity, 𝔤 a Lie algebra with basis b_1, …, b_n, μ : 𝔤 → A linear with {μ x, μ y} = μ [x, y], and Φ = (μ b_i)_i with surjective derivative at every point of M₀ = Φ⁻¹(0). D is the BRST differential of Lightlike/Gauge/BRST/BRSTComplex.lean, a cochain has degree k if its components ω_{T,S} with #T − #S ≠ k vanish, and brstMul is the product of K = Λ𝔤* ⊗ Λ𝔤 ⊗ A in which ghosts and antighosts anticommute. The theorem: ω ↦ ω_{∅∅}|M₀ sends the degree-0 cocycles onto the functions f with {μ b_i, f} = 0 on M₀ for every i (FO-K's H⁰_V(M₀); for a connected group G, the G-invariant functions on M₀), its kernel is the D-image of degree −1 cochains, it vanishes on that image, it is multiplicative for brstMul, and brstOne is a degree-0 cocycle sent to 1. brstD_brstMul: D is an odd derivation of brstMul, D(xy) = (Dx)y + (−1)^{|x|} x (Dy). The proof uses the Koszul resolution (Lightlike/Gauge/BRST/KoszulResolution.lean, koszul_resolution) for exactness level by level in the ghost number, and the Leibniz rules of the ghost and antighost wedge and contraction operators for the derivation property. The milestone's compactness and freeness are not hypotheses: Theorem 3.18 does not need them for H⁰."
+  since: unreleased
+- id: LL-0778
+  title: "The closed-form Crane–Yetter vertex of an ordered 4-simplex is the evaluation of the braided 15j network of Crane–Kauffman–Yetter (Fig. 23) in the Temperley–Lieb model, for every colouring within the level: the network of the reversed vertex order at q = e^{-iπ/r} when the ten triads are admissible, and 0 otherwise; its complex conjugate is the network with all crossings inverted"
+  area: TuraevViro
+  file: Lightlike/TuraevViro/Star33AfterCYVertex.lean
+  decls: [Lightlike.TV.cyVertexLoc_eq_ite, Lightlike.TV.conj_cyVertexLoc_eq_ite]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: cky-1997, location: "Figure 23, p. 21", check: "generalized 15-j symbol"}
+  review: kernel-checked
+  note: "For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex with all colours ≤ r - 2: cyVertexLoc r J I = closedVal (net15j a (revJ J) (revI I)) with a = e^{-iπ/(2r)} if the ten vertex triads are admissible within the level (Net15jQAdm), and 0 otherwise (cyVertexLoc_eq_ite); the conjugate of cyVertexLoc is the same network at a⁻¹, every crossing inverted (conj_cyVertexLoc_eq_ite). net15j (CraneYetterNet15j.lean) is the word of the Temperley–Lieb model read from Fig. 23 of cky-1997: five dumbbells (one per tetrahedron), ten face arcs, the arc of 123 crossing those of 134 and 034, crossings crossA a = a + a⁻¹ e. revJ, revI reverse the vertex order (m ↦ 4 - m). This closes the gap that the closed form was checked against the diagram only numerically. The transcription was compared with Fig. 23 (p. 21): the five dumbbells and their leg fusions (Def. 3.1), the ten arcs, 123 as the unbroken over-strand with 134 and then 034 under it, each crossing A·1 + A⁻¹·e, and the loop value d. Convention: cky-1997 take q = e^{iπ/r} and A = e^{iπ/(2r)}, so a = e^{-iπ/(2r)} here is their A⁻¹: cyVertexLoc is the mirror of Fig. 23 (on the reversed colouring), and Fig. 23 at their own A is conj_cyVertexLoc_eq_ite. Convention map (orientation reversal ↔ A ↦ A⁻¹, i.e. q ↦ q⁻¹, i.e. complex conjugation of each vertex): cky-1997 p. 20 assigns to a 4-simplex of orientation o the Fig. 23 network (p. 21) at A if o = 1 and its mirror (A⁻¹) otherwise; the library's cyVertexAt (CraneYetter.lean) assigns cyVertexLoc if o = 1 and its conjugate otherwise. By cyVertexLoc_eq_ite and conj_cyVertexLoc_eq_ite, the library's vertex of an o-simplex on (J, I) is cky-1997's vertex of a (−o)-simplex on the reversed colouring. cyVertexAt and cyTetWeight read the local order off the global order of the vertices, so reversing the colouring of every simplex is the same complex with the global order reversed; on each 4-simplex that is the permutation (04)(13), which is even, so o is unchanged; the face weights are untouched, and the tetrahedron weight θ(τ, τ₀, τ₂) θ(τ, τ₁, τ₃) keeps its pairs under τ_k ↦ τ_{3−k}. By their Theorem 3.2 (independence of the ordered triangulation, p. 20), craneYetter K o is their state sum for −o, equivalently at A⁻¹. (Remark: numerically the closed form is itself unchanged by the reversal, for all nonzero colourings at r = 3–6.) With this choice craneYetter reproduces their closed formula κ^{σ} for the oriented CP² (craneYetter_three_cp2)."
   since: unreleased

@@ -1420,8 +1420,8 @@ milestones:
       - id: p1
         kind: piece
         text: "The Crane–Yetter state sum (colourings of a 4-complex, face and tetrahedron weights, product of the braided vertices of the 4-simplices of Crane–Kauffman–Yetter, Fig. 23) is defined"
-        decls: [Lightlike.TV.tlDelta, Lightlike.TV.tlTheta, Lightlike.TV.tlTet, Lightlike.TV.cyVertexLoc, Lightlike.TV.cyVertexAt, Lightlike.TV.cyTetWeight, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetter]
-        hint: "Missing. Only the vertex weight exists: Lightlike.TV.qFifteenJ."
+        decls: [Lightlike.TV.tlDelta, Lightlike.TV.tlTheta, Lightlike.TV.tlTet, Lightlike.TV.cyVertexLoc, Lightlike.TV.cyVertexAt, Lightlike.TV.cyTetWeight, Lightlike.TV.craneYetterWeight, Lightlike.TV.craneYetter, Lightlike.TV.cyVertexLoc_eq_ite, Lightlike.TV.conj_cyVertexLoc_eq_ite]
+        hint: "The closed form cyVertexLoc is the evaluation of net15j, the Temperley–Lieb word of Fig. 23, for the reversed vertex order at q = e^{-iπ/r} (cyVertexLoc_eq_ite); that net15j transcribes Fig. 23 faithfully is for a non-author to compare. qFifteenJ (p2) is the unbraided symbol, not this vertex."
       - id: p2
         kind: piece
         text: "The quantum 15j symbol at q = e^{iπ/r} is defined, as the sum over one spin of five quantum 6j symbols weighted by a quantum dimension"

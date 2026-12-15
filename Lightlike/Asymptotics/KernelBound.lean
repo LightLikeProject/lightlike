@@ -615,6 +615,39 @@ lemma quadSum_add_half (J : Fin 6 → ℕ) (k : Fin 3) :
     quadSum (fun e => (J e : ℝ) + 1 / 2) k = quadN J k + 2 := by
   fin_cases k <;> simp [quadSum, quadN] <;> ring
 
+/-- **The kernel bound along the contour, for any lengths.** For every `c > 0` there is `C` such
+that, for all face sums `a` and quadrilateral sums `b` and all lengths `m` whose face sums are
+`aᵢ + 3/2` and whose quadrilateral sums are `bₖ + 2`,
+`|f(z)| ≤ C exp(Re phaseC(Am, Bm, z + 3/2))` for `Im z > 0` where `Im z ≥ c`, or
+`−3/2 ≤ Re z ≤ aᵢ − ½` for some `i`, or `Re z ≥ bₖ + ½` for some `k`. -/
+theorem exists_norm_racahKernel_le_of_sums {c : ℝ} (hc : 0 < c) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (a : Fin 4 → ℕ) (b : Fin 3 → ℕ) (m : Fin 6 → ℝ),
+      (∀ i, faceSum m i = a i + 3 / 2) → (∀ k, quadSum m k = b k + 2) →
+      ∀ z : ℂ, 0 < z.im →
+      (c ≤ z.im ∨ (-3 / 2 ≤ z.re ∧ ∃ i, z.re ≤ (a i : ℝ) - 1 / 2) ∨
+        ∃ k, (b k : ℝ) + 1 / 2 ≤ z.re) →
+      ‖racahKernel a b z‖ ≤ C * Real.exp (phaseC (faceSum m) (quadSum m) (z + 3 / 2)).re := by
+  obtain ⟨C, hC, hK⟩ := exists_norm_racahKernel_le_kernelExp hc
+  refine ⟨C * Real.exp (2 + 4 * Real.log 2), by positivity,
+    fun a b m hAm hBm z hz hreg => ?_⟩
+  have hA : faceSum m = fun i => (a i : ℝ) + 3 / 2 := funext hAm
+  have hB : quadSum m = fun k => (b k : ℝ) + 2 := funext hBm
+  have him : 0 < (z + 3 / 2).im := by simpa using hz
+  have hle := kernelExp_le_re_phase m (z + 3 / 2)
+  rw [phase_eq_phaseC _ him, hA, hB] at hle
+  rw [hA, hB]
+  calc ‖racahKernel a b z‖
+      ≤ C * Real.exp (kernelExp (fun i => (a i : ℝ) + 3 / 2)
+          (fun k => (b k : ℝ) + 2) (z + 3 / 2)) := hK a b z hz hreg
+    _ ≤ C * Real.exp (2 + 4 * Real.log 2 + (phaseC (fun i => (a i : ℝ) + 3 / 2)
+          (fun k => (b k : ℝ) + 2) (z + 3 / 2)).re) := by
+        gcongr
+        linarith
+    _ = C * Real.exp (2 + 4 * Real.log 2) * Real.exp (phaseC (fun i => (a i : ℝ) + 3 / 2)
+          (fun k => (b k : ℝ) + 2) (z + 3 / 2)).re := by
+        rw [Real.exp_add]
+        ring
+
 /-- **The kernel bound along the contour.** For every `c > 0` there is `C` such that, for all
 integer spins `J` and lengths `ℓ = J + ½`,
 `|f(z)| ≤ C exp(Re phaseC(Aℓ, Bℓ, z + 3/2))` for `Im z > 0` where `Im z ≥ c`, or
@@ -628,26 +661,8 @@ theorem exists_norm_racahKernel_le {c : ℝ} (hc : 0 < c) :
       ‖racahKernel (faceN J) (quadN J) z‖ ≤
         C * Real.exp (phaseC (faceSum fun e => (J e : ℝ) + 1 / 2)
           (quadSum fun e => (J e : ℝ) + 1 / 2) (z + 3 / 2)).re := by
-  obtain ⟨C, hC, hK⟩ := exists_norm_racahKernel_le_kernelExp hc
-  refine ⟨C * Real.exp (2 + 4 * Real.log 2), by positivity, fun J z hz hreg => ?_⟩
-  have hA : faceSum (fun e => (J e : ℝ) + 1 / 2) = fun i => (faceN J i : ℝ) + 3 / 2 :=
-    funext (faceSum_add_half J)
-  have hB : quadSum (fun e => (J e : ℝ) + 1 / 2) = fun k => (quadN J k : ℝ) + 2 :=
-    funext (quadSum_add_half J)
-  have him : 0 < (z + 3 / 2).im := by simpa using hz
-  have hle := kernelExp_le_re_phase (fun e => (J e : ℝ) + 1 / 2) (z + 3 / 2)
-  rw [phase_eq_phaseC _ him, hA, hB] at hle
-  rw [hA, hB]
-  calc ‖racahKernel (faceN J) (quadN J) z‖
-      ≤ C * Real.exp (kernelExp (fun i => (faceN J i : ℝ) + 3 / 2)
-          (fun k => (quadN J k : ℝ) + 2) (z + 3 / 2)) := hK (faceN J) (quadN J) z hz hreg
-    _ ≤ C * Real.exp (2 + 4 * Real.log 2 + (phaseC (fun i => (faceN J i : ℝ) + 3 / 2)
-          (fun k => (quadN J k : ℝ) + 2) (z + 3 / 2)).re) := by
-        gcongr
-        linarith
-    _ = C * Real.exp (2 + 4 * Real.log 2) * Real.exp (phaseC (fun i => (faceN J i : ℝ) + 3 / 2)
-          (fun k => (quadN J k : ℝ) + 2) (z + 3 / 2)).re := by
-        rw [Real.exp_add]
-        ring
+  obtain ⟨C, hC, hK⟩ := exists_norm_racahKernel_le_of_sums hc
+  exact ⟨C, hC, fun J z hz hreg => hK (faceN J) (quadN J) (fun e => (J e : ℝ) + 1 / 2)
+    (faceSum_add_half J) (quadSum_add_half J) z hz hreg⟩
 
 end Lightlike.Asymptotics

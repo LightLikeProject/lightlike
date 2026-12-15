@@ -201,6 +201,14 @@ theorem eventually_norm_phaseC_sub_lt {K : Set ℂ} (hK : IsCompact K)
   filter_upwards [hv] with m hm z hz
   simpa [dist_eq_norm] using hvK m hm z hz
 
+/-- Uniform convergence on compacts along `m_λ = l + 1/(2λ)`, for real lengths `l`. -/
+theorem eventually_norm_phaseC_lengthsDirR_sub_lt (l : Fin 6 → ℝ) {K : Set ℂ} (hK : IsCompact K)
+    (hKH : K ⊆ {z : ℂ | 0 ≤ z.im}) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ lam : ℕ in atTop, ∀ z ∈ K,
+      ‖phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam)) z -
+        phaseC (faceSum l) (quadSum l) z‖ < ε :=
+  tendsto_lengthsDirR l (eventually_norm_phaseC_sub_lt hK hKH _ hε)
+
 /-- Uniform convergence on compacts along `m_λ = j + 1/(2λ)`, for integer spins `j`. -/
 theorem eventually_norm_phaseC_lengthsDir_sub_lt (j : Fin 6 → ℕ) {K : Set ℂ} (hK : IsCompact K)
     (hKH : K ⊆ {z : ℂ | 0 ≤ z.im}) {ε : ℝ} (hε : 0 < ε) :
@@ -256,12 +264,26 @@ theorem continuousOn_phaseC_saddle :
     mem_prod.2 ⟨mem_univ _, le_of_lt (IsEuclid.saddle_im_pos hm)⟩
   exact (continuousOn_phaseC_lengths.comp hg hmap).congr fun m _ => rfl
 
+/-- For Euclidean real lengths `l`, the saddle of `m_λ = l + 1/(2λ)` tends to the saddle of `l`. -/
+theorem tendsto_saddle_lengthsDirR {l : Fin 6 → ℝ} (h : IsEuclid l) :
+    Tendsto (fun lam => saddle (lengthsDirR l lam)) atTop (𝓝 (saddle l)) :=
+  ((continuousOn_saddle.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
+    (tendsto_lengthsDirR l)
+
+/-- For Euclidean real lengths `l`, the phase of `m_λ = l + 1/(2λ)` at its saddle tends to the
+phase of `l` at its saddle. -/
+theorem tendsto_phaseC_saddle_lengthsDirR {l : Fin 6 → ℝ} (h : IsEuclid l) :
+    Tendsto (fun lam => phaseC (faceSum (lengthsDirR l lam)) (quadSum (lengthsDirR l lam))
+        (saddle (lengthsDirR l lam))) atTop
+      (𝓝 (phaseC (faceSum l) (quadSum l) (saddle l))) :=
+  ((continuousOn_phaseC_saddle.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
+    (tendsto_lengthsDirR l)
+
 /-- For Euclidean integer spins `j`, the saddle of `m_λ = j + 1/(2λ)` tends to the saddle
 of `j`. -/
 theorem tendsto_saddle_lengthsDir {j : Fin 6 → ℕ} (h : IsEuclid fun e => (j e : ℝ)) :
     Tendsto (fun lam => saddle (lengthsDir j lam)) atTop (𝓝 (saddle fun e => (j e : ℝ))) :=
-  ((continuousOn_saddle.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
-    (tendsto_lengthsDir j)
+  tendsto_saddle_lengthsDirR h
 
 /-- For Euclidean integer spins `j`, the phase of `m_λ = j + 1/(2λ)` at its saddle tends to
 the phase of `j` at its saddle. -/
@@ -270,7 +292,6 @@ theorem tendsto_phaseC_saddle_lengthsDir {j : Fin 6 → ℕ} (h : IsEuclid fun e
         (saddle (lengthsDir j lam))) atTop
       (𝓝 (phaseC (faceSum fun e => (j e : ℝ)) (quadSum fun e => (j e : ℝ))
         (saddle fun e => (j e : ℝ)))) :=
-  ((continuousOn_phaseC_saddle.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
-    (tendsto_lengthsDir j)
+  tendsto_phaseC_saddle_lengthsDirR h
 
 end Lightlike.Asymptotics

@@ -86,6 +86,9 @@ landing points, are `O(λ e^{λ(D_λ − δ)})`, exponentially below the saddle 
 of Racah's sum, `V^{1/4} e^{−λ c} R(λj) − cos(S_R(ℓ) + π/4)/(√(12π) (2π)²) → 0` for every
 Euclidean tetrahedron with integer edges `j` and `ℓ = λj + ½`, and with it the Ponzano–Regge
 formula `√(12π √V²(ℓ)) {λj} − cos(S_R(ℓ) + π/4) → 0` without hypotheses [36].
+The same formula holds at half-integer base spins: for base spins `k/2` given in doubled units with admissible
+faces, the 6j symbol at the doubled spins `λk` and the lengths `λk/2 + ½` [66]; its non-vacuity at a half-integer
+base and its agreement with the integer form are checked in [67].
 Trust checks are in [6], [7], [9], [11], [13], [15], [17], [19], [21], [23], [25], [27], [29],
 [31], [33], [35] and [37].
 
@@ -262,7 +265,8 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
    `Asymptotics.scaledKernel`, `Asymptotics.exists_norm_scaledKernel_le`,
    `Asymptotics.IsEuclid.prefactorRate_smul`, `Asymptotics.IsEuclid.reggeAction_smul`,
    `Asymptotics.abs_lead_sub_le`, `Asymptotics.IsEuclid.outer_side`,
-   `Asymptotics.racahSumAsymptotics`, `Asymptotics.ponzanoReggeFormula`
+   `Asymptotics.racahSumAsymptotics`, `Asymptotics.ponzanoReggeFormula`,
+   `Asymptotics.racahSumAB_asymptotics`
 37. Lightlike/Asymptotics/SaddleAssemblyTests.lean -
    `Asymptotics.racahSumAsymptotics_regular`, `Asymptotics.not_ponzanoReggeFormulaWith_zero`,
    `Asymptotics.not_ponzanoReggeFormulaWith_neg_quarter`, `Asymptotics.ponzanoReggeFormula_regular`,
@@ -311,6 +315,11 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
 64. Lightlike/Asymptotics/EPRL/Suppression15j.lean - `Asymptotics.EPRL.coh15j_suppression`, `Asymptotics.EPRL.coh15j_smul_eq_integral`, `Asymptotics.EPRL.contDiff_gaugeF_chartMap`
 65. Lightlike/Asymptotics/Tauberian/VacuumDominance.lean - `Tauberian.vacuum_dominance_complex`, `Tauberian.vacuum_dominance`, `Tauberian.spectralHyp_of_gap`,
     `Tauberian.dirac_not_modular`, `Tauberian.dirac_not_cardy`
+66. Lightlike/Asymptotics/PonzanoReggeHalf.lean - `Asymptotics.sixJSym_scaled_eq`,
+   `Asymptotics.tendsto_racahDeltaD_mul_exp`, `Asymptotics.ponzanoReggeFormulaD`, `PR.lengthsD`,
+   `PR.PonzanoReggeFormulaD` (half-integer base spins)
+67. Lightlike/Asymptotics/PonzanoReggeHalfTests.lean - `Asymptotics.ponzanoReggeFormulaD_half`,
+   `Asymptotics.ponzanoReggeFormulaD_regular`
 
 ## References
 
