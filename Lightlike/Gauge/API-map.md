@@ -89,7 +89,8 @@ constraint surface, and 0 is a regular value of it; the surface is a 2-dimension
 the symplectic form is nondegenerate [29].
 
 A free smooth action of a Lie group on a manifold is infinitesimally free: the generator map X ↦ X#_x is injective
-at every point [30].
+at every point; at each point a complement of the orbit directions gives a slice map G × S → M which is a
+local diffeomorphism near (1, p) [30].
 
 ## Lean References
 
@@ -147,7 +148,8 @@ at every point [30].
     `Gauge.Reduction.regularLevelSet_isSubmanifold_vector`
 29. Lightlike/Gauge/Reduction/Circle.lean - `Gauge.Reduction.circle_constraintMap_isRegular`,
     `Gauge.Reduction.ker_circleDiff`, `Gauge.Reduction.circle_reducedSpace_isSymplectic`
-30. Lightlike/Gauge/Reduction/FreeAction.lean - `Gauge.Reduction.infAction_injective`
+30. Lightlike/Gauge/Reduction/FreeAction.lean - `Gauge.Reduction.infAction_injective`,
+    `Gauge.Reduction.sliceMap`, `Gauge.Reduction.exists_sliceChart`
 
 ## References
 
