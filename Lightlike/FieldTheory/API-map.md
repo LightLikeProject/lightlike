@@ -45,7 +45,7 @@ One-particle-irreducible graphs: a labelled graph is 1PI if it is connected and 
 One-loop integrals in dimensional regularisation: the Euclidean master integral `∫ dᵈk (k² + 2k·q + M)^{-ν}` equals
 `π^{d/2} Γ(ν - d/2)/Γ(ν) · (M - |q|²)^{d/2 - ν}` in every integer dimension `0 < d < 2ν` (Schwinger's representation,
 Tonelli and the Gaussian integral) [45], and with a numerator power `(k²)^b` and a coefficient `U` of `k²`,
-Weinzierl's (2.63), through the radial moments of the Gaussian in polar coordinates [54]; as a function of the dimension it continues to a meromorphic function on `ℂ`
+Weinzierl's (2.63), through the radial moments of the Gaussian in polar coordinates [54], continued in the dimension to a meromorphic function on `ℂ`, analytic away from the poles of its two Gamma factors [56]; without the numerator power, as a function of the dimension it continues to a meromorphic function on `ℂ`
 whose poles are exactly the points `2ν + 2j`, all simple [46]. The massive tadpole `π^{d/2} Γ(1 - d/2) m^{d-2}` has its
 poles at `d = 2, 4, 6, …`, and at `d = 4` its finite part differs from that of a hard cutoff by
 `π² m² (γ - 1 + log π)` [47]. The Feynman parametrisation is not covered yet. [TODO]
@@ -163,6 +163,10 @@ The renormalization-group flow of finitely many couplings is the autonomous ODE 
     `FieldTheory.RootedTrees.counterChar_eq_neg_T_prep_of_rb`, `FieldTheory.RootedTrees.birkhoff_decomposition_of_rb`,
     `FieldTheory.RootedTrees.counterterm_eq_neg_T_of_rb`, `FieldTheory.RootedTrees.renormChar_eq_sub_T_of_rb`,
     `FieldTheory.RootedTrees.renormChar_eq_convMul_of_rb`, `FieldTheory.RootedTrees.counterDefect_eq_counit`
+56. Lightlike/FieldTheory/DimReg/ContinuationGeneral.lean - `Lightlike.FieldTheory.DimReg.dimRegMasterGen`,
+    `Lightlike.FieldTheory.DimReg.meromorphic_dimRegMasterGen`,
+    `Lightlike.FieldTheory.DimReg.integral_oneLoop_general_eq_dimRegMasterGen`,
+    `Lightlike.FieldTheory.DimReg.analyticAt_dimRegMasterGen`, `Lightlike.FieldTheory.DimReg.dimRegMasterGen_zero_one`
 
 ## References
 
