@@ -5,6 +5,9 @@ import Mathlib.Geometry.Manifold.ContMDiff.Defs
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-!
 # Regular values: the submersion normal form
@@ -386,5 +389,154 @@ theorem levelSet_isManifold (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f)
   simpa [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm] using contDiffOn_levelChart_trans hf hreg z z'
 
 end Atlas
+
+section Embedding
+
+open Manifold
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+  {EN : Type} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
+  {N : Type} [TopologicalSpace N] [ChartedSpace EN N] [IsManifold 𝓘(ℝ, EN) ∞ N]
+  {f : M → N} {c : N}
+
+/-- The differential of a map between manifolds modelled on `F` and `W`, as a continuous linear map `F →L[ℝ] W`. -/
+noncomputable def mfderivL {F W : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup W]
+    [NormedSpace ℝ W] {P Q : Type} [TopologicalSpace P] [ChartedSpace F P] [TopologicalSpace Q]
+    [ChartedSpace W Q] (g : P → Q) (x : P) : F →L[ℝ] W :=
+  mfderiv 𝓘(ℝ, F) 𝓘(ℝ, W) g x
+
+/-- The affine identification `(w, b) ↦ L (b, w - a₀)` of `EN × F` with `E`. -/
+noncomputable def levelAffine {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (L : (F × EN) ≃L[ℝ] E)
+    (a₀ : EN) : (EN × F) ≃ₜ E where
+  toFun w := L (w.2, w.1 + -a₀)
+  invFun v := ((L.symm v).2 + a₀, (L.symm v).1)
+  left_inv w := by simp
+  right_inv v := by simp
+  continuous_toFun := L.continuous.comp (continuous_snd.prodMk (continuous_fst.add continuous_const))
+  continuous_invFun :=
+    ((continuous_snd.comp L.symm.continuous).add continuous_const).prodMk (continuous_fst.comp L.symm.continuous)
+
+/-- At a point of a regular level set, `dim N ≤ dim M` and the model fibre has the complementary dimension. -/
+theorem finrank_levelModel_add (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f)
+    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) (z : f ⁻¹' {c}) :
+    Module.finrank ℝ (LevelModel E EN) + Module.finrank ℝ EN = Module.finrank ℝ E := by
+  have hs := hreg z z.2
+  have hle : Module.finrank ℝ EN ≤ Module.finrank ℝ E := by
+    have h := LinearMap.finrank_range_le (mfderivL (F := E) (W := EN) f z : E →ₗ[ℝ] EN)
+    rwa [LinearMap.range_eq_top.mpr (show Function.Surjective (mfderivL (F := E) (W := EN) f z) from hs),
+      finrank_top] at h
+  rw [finrank_euclideanSpace_fin]
+  omega
+
+/-- The chart of `M` at a point of the level set in which the inclusion reads `b ↦ (b, 0)`: the slice chart,
+with the level value moved to the origin, the factors swapped, and a linear identification with `E`. -/
+noncomputable def levelCodChart (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f)
+    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) (z : f ⁻¹' {c})
+    (L : (LevelModel E EN × EN) ≃L[ℝ] E) : OpenPartialHomeomorph M E :=
+  (levelSliceChart hf hreg z).trans (levelAffine L (chartAt EN c c)).toOpenPartialHomeomorph
+
+theorem levelCodChart_mem_maximalAtlas (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f)
+    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) (z : f ⁻¹' {c})
+    (L : (LevelModel E EN × EN) ≃L[ℝ] E) :
+    levelCodChart hf hreg z L ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M := by
+  obtain ⟨-, hψU, hψ, hψs, -⟩ := levelStraight_spec hf hreg z
+  set ψ := levelStraight hf hreg z
+  set eM := chartAt E (z : M)
+  set a₀ := chartAt EN c c
+  let K : EN × LevelModel E EN → E := fun w => L (w.2, w.1 + -a₀)
+  let Ki : E → EN × LevelModel E EN := fun v => ((L.symm v).2 + a₀, (L.symm v).1)
+  have hK : ContDiff ℝ ∞ K :=
+    L.contDiff.comp (contDiff_snd.prodMk (contDiff_fst.add contDiff_const))
+  have hKi : ContDiff ℝ ∞ Ki :=
+    ((contDiff_snd.comp L.symm.contDiff).add contDiff_const).prodMk (contDiff_fst.comp L.symm.contDiff)
+  have hcoe : ⇑(levelCodChart hf hreg z L) = K ∘ ψ ∘ eM := by
+    funext x; rfl
+  have hcoes : ⇑(levelCodChart hf hreg z L).symm = eM.symm ∘ ψ.symm ∘ Ki := by
+    funext v
+    rfl
+  rw [IsManifold.mem_maximalAtlas_iff_contMDiffOn]
+  constructor
+  · rw [hcoe]
+    have hsrc : (levelCodChart hf hreg z L).source = eM.source ∩ eM ⁻¹' ψ.source := by
+      simp [levelCodChart, levelSliceChart, OpenPartialHomeomorph.trans_source, eM, ψ]
+    rw [hsrc]
+    exact hK.contMDiff.comp_contMDiffOn ((hψ.contMDiffOn).comp
+      ((contMDiffOn_chart (x := (z : M))).mono inter_subset_left) fun x hx => hx.2)
+  · rw [hcoes]
+    have htgt : (levelCodChart hf hreg z L).target = Ki ⁻¹' (ψ.target ∩ ψ.symm ⁻¹' eM.target) := by
+      ext v
+      simp only [levelCodChart, levelSliceChart, OpenPartialHomeomorph.trans_target,
+        Homeomorph.toOpenPartialHomeomorph_target, inter_univ, mem_preimage, mem_inter_iff, mem_univ, true_and]
+      rfl
+    rw [htgt]
+    exact (contMDiffOn_chart_symm (x := (z : M))).comp
+      (hψs.contMDiffOn.comp hKi.contMDiff.contMDiffOn fun v hv => hv.1) fun v hv => hv.2
+
+/-- **The inclusion of a regular level set is a smooth embedding**: in the slice charts it reads
+`b ↦ (b, 0)`. -/
+theorem levelSet_isSmoothEmbedding (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f)
+    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) :
+    letI := levelChartedSpace hf hreg
+    IsSmoothEmbedding 𝓘(ℝ, LevelModel E EN) 𝓘(ℝ, E) ∞ (Subtype.val : f ⁻¹' {c} → M) := by
+  letI := levelChartedSpace hf hreg
+  haveI := levelSet_isManifold hf hreg
+  refine ⟨⟨EN, inferInstance, inferInstance, fun z => ?_⟩, Topology.IsEmbedding.subtypeVal⟩
+  let L : (LevelModel E EN × EN) ≃L[ℝ] E :=
+    ContinuousLinearEquiv.ofFinrankEq (by rw [Module.finrank_prod]; exact finrank_levelModel_add hf hreg z)
+  have hz := mem_levelChart_source hf hreg z
+  refine IsImmersionAtOfComplement.mk_of_continuousAt continuous_subtype_val.continuousAt L
+    (levelChart hf hreg z) (levelCodChart hf hreg z L) hz ?_
+    (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, LevelModel E EN)) (n := ∞) z)
+    (levelCodChart_mem_maximalAtlas hf hreg z L) ?_
+  · rw [levelChart, sliceChart_source, mem_preimage] at hz
+    simpa [levelCodChart, OpenPartialHomeomorph.trans_source] using hz
+  · intro b hb
+    simp only [OpenPartialHomeomorph.extend_target, modelWithCornersSelf_coe_symm, preimage_id,
+      modelWithCornersSelf_coe, range_id, inter_univ] at hb
+    have hb' : (chartAt EN c c, b) ∈ (levelSliceChart hf hreg z).target := hb
+    simp only [Function.comp_apply, OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.extend_coe_symm,
+      modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, id_eq]
+    rw [show ((levelChart hf hreg z).symm b : M) = (levelSliceChart hf hreg z).symm (chartAt EN c c, b) from
+      sliceChart_symm_apply _ _ _ _ _ hb']
+    show levelAffine L (chartAt EN c c)
+        ((levelSliceChart hf hreg z) ((levelSliceChart hf hreg z).symm (chartAt EN c c, b))) = L (b, 0)
+    rw [(levelSliceChart hf hreg z).right_inv hb']
+    simp [levelAffine]
+
+/-- **The tangent space of a regular level set is the kernel of the differential**: the differential of the
+inclusion has range `ker df`. It lies in the kernel since `f` is constant on the level set, and both have
+dimension `dim M - dim N` (the inclusion is an immersion, `df` is onto). -/
+theorem range_mfderiv_val_eq_ker (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EN) ∞ f)
+    (hreg : ∀ x : M, f x = c → Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EN) f x)) (z : f ⁻¹' {c}) :
+    letI := levelChartedSpace hf hreg
+    LinearMap.range (mfderivL (F := LevelModel E EN) (W := E) (Subtype.val : f ⁻¹' {c} → M) z).toLinearMap =
+      LinearMap.ker (mfderivL (F := E) (W := EN) f z).toLinearMap := by
+  letI := levelChartedSpace hf hreg
+  haveI := levelSet_isManifold hf hreg
+  have hemb := levelSet_isSmoothEmbedding hf hreg
+  set dv : LevelModel E EN →L[ℝ] E := mfderivL (Subtype.val : f ⁻¹' {c} → M) z
+  set df : E →L[ℝ] EN := mfderivL f z
+  have hv : MDifferentiableAt 𝓘(ℝ, LevelModel E EN) 𝓘(ℝ, E) (Subtype.val : f ⁻¹' {c} → M) z :=
+    hemb.contMDiff.mdifferentiableAt (by simp)
+  have hfd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, EN) f z := hf.mdifferentiableAt (by simp)
+  -- `f ∘ val` is constant
+  have hcomp : df.comp dv = 0 := by
+    have hconst : f ∘ (Subtype.val : f ⁻¹' {c} → M) = fun _ => c := funext fun y => y.2
+    have h := mfderiv_comp (I := 𝓘(ℝ, LevelModel E EN)) (I' := 𝓘(ℝ, E)) (I'' := 𝓘(ℝ, EN)) z hfd hv
+    rw [hconst, mfderiv_const] at h
+    exact h.symm
+  have hle : LinearMap.range dv.toLinearMap ≤ LinearMap.ker df.toLinearMap := by
+    rintro _ ⟨u, rfl⟩
+    exact congrArg (fun L : LevelModel E EN →L[ℝ] EN => L u) hcomp
+  apply Submodule.eq_of_le_of_finrank_eq hle
+  have hinj : Function.Injective dv := hemb.isImmersion.mfderiv_injective (by simp) z
+  rw [LinearMap.finrank_range_of_inj hinj]
+  have hr := LinearMap.finrank_range_add_finrank_ker df.toLinearMap
+  rw [LinearMap.range_eq_top.mpr (show Function.Surjective df from hreg z z.2), finrank_top] at hr
+  have hd := finrank_levelModel_add hf hreg z
+  omega
+
+end Embedding
 
 end Lightlike.Geometry.Submanifold
