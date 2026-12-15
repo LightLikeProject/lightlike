@@ -1720,9 +1720,9 @@
   title: "Stationary phase with complex phase, leading term (Hörmander, Theorem 7.7.5)"
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
-  decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen]
+  decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen, Lightlike.Oscillatory.stationary_phase_expansion]
   status: partial
-  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has the leading term L_0 = q(x_s) here, and the expansion to every order with Hörmander's L_j in stationary_phase_expansion (Lightlike/Oscillatory/StationaryPhaseExpansion.lean), both only for smooth φ and a and with an O(λ^{−n/2−k−1}) remainder whose constant is not uniform in a."
+  gap: "Hörmander (1990), Theorem 7.7.5, gives the expansion Σ_{j<k} ω^{−j} L_j q(x_s) for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has the expansion to every order with Hörmander's L_j (stationary_phase_expansion) only for smooth φ and a, with an O(λ^{−n/2−k−1}) remainder whose constant is not uniform in a."
   tier: established
   main: true
   source:
@@ -6308,9 +6308,9 @@
   title: "Stationary phase with complex phase, leading term, for phase and amplitude on Fin n -> R (Hörmander, Theorem 7.7.5): the integral of a e^{i tau phi} is the sum over the nondegenerate critical points of e^{i tau phi(x0)} (2 pi/tau)^{n/2} det(-iH)^{-1/2} a(x0) up to O(tau^{-n/2-1})"
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
-  decls: [Lightlike.Oscillatory.stationary_phase_pi]
+  decls: [Lightlike.Oscillatory.stationary_phase_pi, Lightlike.Oscillatory.stationary_phase_pi_expansion]
   status: partial
-  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has the leading term here, and the expansion to every order with Hörmander's L_j in stationary_phase_pi_expansion (Lightlike/Oscillatory/StationaryPhaseExpansion.lean), both only for smooth φ and a and with an O(τ^{−n/2−k−1}) remainder whose constant is not uniform in a."
+  gap: "Hörmander (1990), Theorem 7.7.5, gives the expansion Σ_{j<k} ω^{−j} L_j q(x_s) for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has the expansion to every order with Hörmander's L_j (stationary_phase_pi_expansion) only for smooth φ and a, with an O(τ^{−n/2−k−1}) remainder whose constant is not uniform in a."
   tier: established
   source:
     refs:
