@@ -7799,7 +7799,8 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarEdge.lean
   decls: [Lightlike.PR.commonForward_starAt_edge, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd]
-  status: proven
+  status: partial
+  gap: "forward-move refinement: no read source states it; the bistellar equivalence is Lickorish (1999), Corollary 5.8 (LL-0797)"
   tier: established
   source: pending
   review: kernel-checked
@@ -8813,7 +8814,8 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarManifold.lean
   decls: [Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.commonForward_starAt_edge_of_isCombManifold, Lightlike.PR.edgeData_of_isCombManifold, Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd]
-  status: proven
+  status: partial
+  gap: "forward-move refinement: no read source states it; the bistellar equivalence is Lickorish (1999), Corollary 5.8 (LL-0797)"
   tier: established
   source: pending
   review: kernel-checked
