@@ -5,7 +5,7 @@ import Lightlike.TemperleyLieb.HopfLink
 # Trust checks of the engine
 
 Statement card `docs/cards/string-diagram-engine.md`, trust check t3: the engine's evaluation of the loop and of the
-Hopf link agrees with the values on main (`closedVal_trace_jw`, `TemperleyLieb/HopfLink.lean`). The checks t1 and t2
+Hopf link agrees with the values on main (`closedVal_trace_jw`, `Lightlike/TemperleyLieb/HopfLink.lean`). The checks t1 and t2
 (a certificate of at least 50 slices replayed by the kernel, and the same certificate with one crossing sense flipped
 rejected) need the certificate of the design check, found outside Lean; they are added with it.
 

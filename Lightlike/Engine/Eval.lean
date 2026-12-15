@@ -456,7 +456,7 @@ theorem Rule.sound_zag (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLoc
   rw [← mul_assoc (nestCap _ _ _), nestCap_shift_mul_nestCup, one_mul, jwAt_idem_of_level hc]
 
 /-- **The subalgebra on no strands is the scalars** (as `eq_smul_of_mem_CSub_zero` of
-`TuraevViro/FreeLoop.lean`, repeated here to keep the engine free of the Turaev–Viro imports). -/
+`Lightlike/TuraevViro/FreeLoop.lean`, repeated here to keep the engine free of the Turaev–Viro imports). -/
 theorem eq_smul_of_mem_CSub_zero' (q : kˣ) {X : Module.End k (ModelSpace k)} (hX : X ∈ CSub q 0) :
     X = closedVal X • 1 := by
   have he : {x : Module.End k (ModelSpace k) | ∃ j < 0, x = modelE q j} = ∅ := by
@@ -829,7 +829,7 @@ lemma jwAt_nestCup_eq_Vop (a : kˣ) (n : ℕ) (hc : Level a n) :
 /-- A level bounds the levels below it. -/
 lemma level_le {a : kˣ} {N M : ℕ} (h : Level a N) (hM : M ≤ N) : Level a M := fun j hj => h j (by omega)
 
-/-- The twist of a band cup, both crossing senses (main's `bundleX_curl_cup` in `Diagram/BandCurl.lean`). -/
+/-- The twist of a band cup, both crossing senses (main's `bundleX_curl_cup` in `Lightlike/Diagram/BandCurl.lean`). -/
 lemma bundleX_cup_twist (a : kˣ) (n : ℕ) (hc : Level a (2 * n + 2)) :
     bundleX (a : k) (eA a) n n n * sh n (Vop (a ^ 2) n n n) = (twistScal a n)⁻¹ • sh n (Vop (a ^ 2) n n n) ∧
     bundleX ((a : k)⁻¹) (eA a) n n n * sh n (Vop (a ^ 2) n n n) = twistScal a n • sh n (Vop (a ^ 2) n n n) := by
