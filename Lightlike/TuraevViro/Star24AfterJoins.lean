@@ -1,6 +1,7 @@
 import Lightlike.TuraevViro.Star24AfterGlue
 import Lightlike.TuraevViro.Star24BeforeOut
 import Lightlike.TuraevViro.Star24AfterWords
+import Lightlike.TuraevViro.Star24AfterPhase
 import Lightlike.Diagram.LongCompleteness
 import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.TemperleyLieb.TwistDual
@@ -106,14 +107,137 @@ lemma sum7_reorder (n : ℕ) (f : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ �
         f a b d e t₁ t₂ t₃ =
       ∑ a ∈ range n, ∑ t₁ ∈ range n, ∑ b ∈ range n, ∑ t₂ ∈ range n, ∑ d ∈ range n, ∑ t₃ ∈ range n,
         ∑ e ∈ range n, f a b d e t₁ t₂ t₃ := by
-  sorry
+  -- move each variable to the front of the remaining ones, one transposition at a time
+  conv_lhs =>
+    enter [2, t₃, 2, t₂, 2, t₁, 2, e, 2, d]
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2, t₃, 2, t₂, 2, t₁, 2, e]
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2, t₃, 2, t₂, 2, t₁]
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2, t₃, 2, t₂]
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2, t₃]
+    rw [Finset.sum_comm]
+  conv_lhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  conv_lhs =>
+    enter [2, t₃]
+    rw [Finset.sum_comm]
+  conv_lhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun t₁ _ => ?_
+  conv_lhs =>
+    enter [2, t₃, 2, t₂, 2, e]
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2, t₃, 2, t₂]
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2, t₃]
+    rw [Finset.sum_comm]
+  conv_lhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  conv_lhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun t₂ _ => ?_
+  conv_lhs =>
+    enter [2, t₃]
+    rw [Finset.sum_comm]
+  conv_lhs => rw [Finset.sum_comm]
+
+/-- The faces read by `star45OutAdm`, in the local frames of the four 4-simplices of the star of `45` (the sets `univ.erase p`
+for `p ∈ {0, 1, 2, 3}`): the triangles of the four triads at the slots `0` and `1` and the tetrahedra `4` and `3` (reversed
+slots `0` and `1`), none of which contains the edge `45`. -/
+lemma outFaces_not_subset : ∀ p : Fin 6, p.val < 4 →
+    (∀ G ∈ ({{1, 2, 4}, {2, 3, 4}, {1, 2, 3}, {1, 3, 4}, {0, 2, 4}, {0, 3, 4}, {0, 2, 3}} : Finset (Finset (Fin 5))),
+      ¬ ({4, 5} : Finset (Fin 6)) ⊆ (G.map Fin.revPerm.toEmbedding).image p.succAbove) ∧
+    (∀ m ∈ ({0, 1} : Finset (Fin 5)),
+      ¬ ({4, 5} : Finset (Fin 6)) ⊆ ((univ : Finset (Fin 5)).erase (Fin.rev m)).image p.succAbove) := by
+  decide +kernel
+
+/-- **`star45OutAdm` reads only faces that do not contain `45`**: two colourings that agree on the faces not containing the
+edge `45` have the same outer triads. -/
+lemma star45OutAdm_congr_of_not_subset {r : ℕ} {col col' : Finset (Fin 6) → ℕ}
+    (h : ∀ F : Finset (Fin 6), ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → col F = col' F) :
+    star45OutAdm r col ↔ star45OutAdm r col' := by
+  have hp : ∀ s ∈ star45, ∃ p : Fin 6, p.val < 4 ∧ s = univ.erase p := by
+    intro s hs
+    simp only [star45, mem_insert, mem_singleton] at hs
+    rcases hs with rfl | rfl | rfl | rfl
+    · exact ⟨0, by decide, by decide⟩
+    · exact ⟨1, by decide, by decide⟩
+    · exact ⟨2, by decide, by decide⟩
+    · exact ⟨3, by decide, by decide⟩
+  have keyJ : ∀ s ∈ star45, ∀ hs : #s = 5,
+      ∀ G ∈ ({{1, 2, 4}, {2, 3, 4}, {1, 2, 3}, {1, 3, 4}, {0, 2, 4}, {0, 3, 4}, {0, 2, 3}} : Finset (Finset (Fin 5))),
+        revJ (vertJ col s hs) G = revJ (vertJ col' s hs) G := by
+    intro s hs' hs G hG
+    obtain ⟨p, hp4, rfl⟩ := hp s hs'
+    rw [vertJ_univ_erase col p rfl hs, vertJ_univ_erase col' p rfl hs]
+    exact h _ ((outFaces_not_subset p hp4).1 G hG)
+  have keyI : ∀ s ∈ star45, ∀ hs : #s = 5, ∀ m ∈ ({0, 1} : Finset (Fin 5)),
+      revI (vertI col s hs) m = revI (vertI col' s hs) m := by
+    intro s hs' hs m hm
+    obtain ⟨p, hp4, rfl⟩ := hp s hs'
+    rw [vertI_univ_erase col p rfl hs, vertI_univ_erase col' p rfl hs]
+    exact h _ ((outFaces_not_subset p hp4).2 m hm)
+  unfold star45OutAdm
+  refine forall₂_congr fun s hs => ?_
+  have hc := star45_card s hs
+  rw [keyJ s hs hc {1, 2, 4} (by decide), keyJ s hs hc {2, 3, 4} (by decide), keyJ s hs hc {1, 2, 3} (by decide),
+    keyJ s hs hc {1, 3, 4} (by decide), keyJ s hs hc {0, 2, 4} (by decide), keyJ s hs hc {0, 3, 4} (by decide),
+    keyJ s hs hc {0, 2, 3} (by decide), keyI s hs hc 0 (by decide), keyI s hs hc 1 (by decide)]
+
+/-- **The vertex vanishes off an admissible triad**: if the ten triads of the coloured 4-simplex `s` are not all
+admissible, its vertex (plain or conjugated) is `0`. -/
+lemma cyVertexAt_eq_zero_of_not_qAdm {r : ℕ} (col : Finset (Fin 6) → ℕ) (s : Finset (Fin 6)) (h : #s = 5) (o : ℤ)
+    (hn : ¬ Net15jQAdm r (vertJ col s h) (vertI col s h)) : cyVertexAt r col s o = 0 := by
+  have hz : cyVertexLoc r (fun F => col (F.map (s.orderEmbOfFin h).toEmbedding))
+      (fun m => col (s.erase (s.orderEmbOfFin h m))) = 0 := cyVertexLoc_eq_zero_of_not_qAdm hn
+  unfold cyVertexAt
+  simp only [h, ↓reduceDIte, hz, map_zero, ite_self]
+
+/-- **The four outer triads of a 4-simplex from its ten triads**: in the reversed frame, the triads at the slots `0` and `1`
+of an admissible 4-simplex. -/
+lemma outClause_of_net15jQAdm {r : ℕ} {J : Finset (Fin 5) → ℕ} {I : Fin 5 → ℕ} (h : Net15jQAdm r J I) :
+    qAdm r (revJ J {1, 2, 4}) (revJ J {2, 3, 4}) (revI I 0) ∧ qAdm r (revJ J {1, 2, 3}) (revJ J {1, 3, 4}) (revI I 0) ∧
+      qAdm r (revJ J {2, 3, 4}) (revJ J {0, 2, 4}) (revI I 1) ∧ qAdm r (revJ J {0, 3, 4}) (revJ J {0, 2, 3}) (revI I 1) := by
+  obtain ⟨-, b, c, -, e, f, -⟩ := net15jQAdm_rev h
+  exact ⟨b, e, c, f⟩
 
 /-- **The vanishing of the after side off the outer triads**: where `star45OutAdm r c` fails, a vertex of every term of
 the star of `45` has an inadmissible triad at the slots `0` or `1` (these triads read only the boundary), so the local sum
 vanishes (the statement `star24Sum_before_eq_zero_of_not_outAdm` for the after side). -/
 theorem star24Sum_after_eq_zero_of_not_outAdm {r : ℕ} (c : Finset (Fin 6) → ℕ) (hout : ¬ star45OutAdm r c) :
     star33Sum r {4, 5} (-1) c = 0 := by
-  sorry
+  rw [star24Sum_after_unfold]
+  refine sum_eq_zero fun t₆ _ => sum_eq_zero fun t₅ _ => sum_eq_zero fun t₄ _ => sum_eq_zero fun t₃ _ =>
+    sum_eq_zero fun t₂ _ => sum_eq_zero fun t₁ _ => sum_eq_zero fun e _ => sum_eq_zero fun d _ =>
+    sum_eq_zero fun b _ => sum_eq_zero fun a _ => ?_
+  have hc' : ¬ star45OutAdm r (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) := fun H =>
+    hout ((star45OutAdm_congr_of_not_subset fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ t₄ t₅ t₆ hF).1 H)
+  unfold cyStarW
+  refine mul_eq_zero_of_right _ ?_
+  rw [union_compl_fin6]
+  by_contra hne
+  apply hc'
+  intro s hs
+  obtain ⟨v, hv, rfl⟩ : ∃ v ∈ ({4, 5} : Finset (Fin 6))ᶜ, s = univ.erase v := by
+    simp only [star45, mem_insert, mem_singleton] at hs
+    rcases hs with rfl | rfl | rfl | rfl
+    · exact ⟨0, by decide, by decide⟩
+    · exact ⟨1, by decide, by decide⟩
+    · exact ⟨2, by decide, by decide⟩
+    · exact ⟨3, by decide, by decide⟩
+  have hne' := (prod_ne_zero_iff.1 hne) v hv
+  have hN : Net15jQAdm r (vertJ (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) (univ.erase v) (star45_card _ hs))
+      (vertI (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) (univ.erase v) (star45_card _ hs)) := by
+    by_contra hn
+    exact hne' (cyVertexAt_eq_zero_of_not_qAdm _ _ _ _ hn)
+  exact outClause_of_net15jQAdm hN
 
 
 /-! ### (a) A step of a join -/
@@ -360,7 +484,36 @@ theorem tlDelta_mul_tetWeight_eq_kap {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAng
     (h₁ : qAdm r x t f) (h₂ : qAdm r y z t) :
     (tlDelta r f : ℂ) * ((tlDelta r t / (tlTheta r t f x * tlTheta r t y z) : ℝ) : ℂ) =
       (kapRec (Lightlike.TV.qE θ₀) x t ((x + t - f) / 2))⁻¹ * (kapRec (Lightlike.TV.qE θ₀) y z ((y + z - t) / 2))⁻¹ := by
-  sorry
+  have hΘ : ∀ {a b c : ℕ}, qAdm r a b c → thetaKL (Lightlike.TV.qE θ₀) a b c = (tlTheta r a b c : ℂ) := by
+    intro a b c h
+    rcases hθ₀ with rfl | rfl
+    · exact (thetaKL_qE_neg (Real.pi / r) a b c).symm.trans (thetaKL_root_tl h)
+    · exact thetaKL_root_tl h
+  have hΔ : ∀ n : ℕ, deltaKL (Lightlike.TV.qE θ₀) n = (tlDelta r n : ℂ) := by
+    intro n
+    rcases hθ₀ with rfl | rfl
+    · exact (deltaKL_qE_neg (Real.pi / r) n).symm.trans (deltaKL_root_tl n)
+    · exact deltaKL_root_tl n
+  have hx := h₁
+  have hy := h₂
+  unfold qAdm Lightlike.Pentagon.Tri at hx hy
+  have k1 : kapRec (Lightlike.TV.qE θ₀) x t ((x + t - f) / 2) = (tlTheta r x t f : ℂ) / (tlDelta r f : ℂ) := by
+    have h := kapRec_root hθ₀ hr (i := (x + t - f) / 2) (a := x) (b := t) (by omega) (by omega)
+      (by rwa [show x + t - 2 * ((x + t - f) / 2) = f by omega])
+    rw [show x + t - 2 * ((x + t - f) / 2) = f by omega] at h
+    rwa [hΘ h₁, hΔ] at h
+  have k2 : kapRec (Lightlike.TV.qE θ₀) y z ((y + z - t) / 2) = (tlTheta r y z t : ℂ) / (tlDelta r t : ℂ) := by
+    have h := kapRec_root hθ₀ hr (i := (y + z - t) / 2) (a := y) (b := z) (by omega) (by omega)
+      (by rwa [show y + z - 2 * ((y + z - t) / 2) = t by omega])
+    rw [show y + z - 2 * ((y + z - t) / 2) = t by omega] at h
+    rwa [hΘ h₂, hΔ] at h
+  have e1 : tlTheta r t f x = tlTheta r x t f := by
+    rw [tlTheta_swap12 r f t x, tlTheta_swap23 r f x t, tlTheta_swap12 r x f t, tlTheta_swap23 r x t f]
+  have e2 : tlTheta r t y z = tlTheta r y z t := by
+    rw [tlTheta_swap12 r y t z, tlTheta_swap23 r y z t]
+  rw [k1, k2, e1, e2, inv_div, inv_div]
+  push_cast
+  rw [div_mul_div_comm, mul_div_assoc]
 
 /-- **P3a, the twist eigenvalues of `J1`** (this is where the weights `λ` go): the phase of the crossed slot is the twist
 eigenvalue of the first step (legs `x = c(035)`, `y = c(0345)`, channel `c(345)`) times that of the second (legs `c(034)`,
@@ -374,7 +527,13 @@ theorem phase45_eq_J1 (r : ℕ) (θ : ℝ) (C : Finset (Fin 6) → ℕ) (h₁ : 
       twistEig (aHalf θ) (C {0, 3, 5}) (C {0, 3, 4, 5}) ((C {0, 3, 5} + C {0, 3, 4, 5} - C {3, 4, 5}) / 2) *
         twistEig (aHalf θ) (C {0, 3, 4}) (C {0, 4, 5}) ((C {0, 3, 4} + C {0, 4, 5} - C {0, 3, 4, 5}) / 2) *
           phaseJ1 θ C := by
-  sorry
+  unfold qAdm Lightlike.Pentagon.Tri at h₁ h₂
+  obtain ⟨⟨hp1, h11, h12, h13⟩, -⟩ := h₁
+  obtain ⟨⟨hp2, h21, h22, h23⟩, -⟩ := h₂
+  have hq := Nat.even_iff.1 hpar
+  rw [twistEig_tri (aHalf θ) hp1 h11 h12 h13, twistEig_tri (aHalf θ) hp2 h21 h22 h23]
+  unfold phase45 phaseJ1
+  exact sign_pow_mul_three _ (Units.ne_zero _) (phase_sign_J1 hp1 h11 hp2 h21 hq) (phase_exp_J1 hp1 hp2 hq)
 
 /-- **The twist eigenvalues of `J3`**: `phaseJ1 = (λ³ λ⁴)⁻¹ phaseK3`, with `λ³` the eigenvalue of the first step of `J3`
 (legs `c(0145)`, `c(015)`, channel `c(145)`), `λ⁴` of the second (legs `c(045)`, `c(014)`, channel `c(0145)`). The remainder
@@ -386,7 +545,13 @@ theorem phaseJ1_eq_J3 (r : ℕ) (θ : ℝ) (C : Finset (Fin 6) → ℕ) (h₃ : 
       (twistEig (aHalf θ) (C {0, 1, 4, 5}) (C {0, 1, 5}) ((C {0, 1, 4, 5} + C {0, 1, 5} - C {1, 4, 5}) / 2) *
         twistEig (aHalf θ) (C {0, 4, 5}) (C {0, 1, 4}) ((C {0, 4, 5} + C {0, 1, 4} - C {0, 1, 4, 5}) / 2))⁻¹ *
           phaseK3 θ C := by
-  sorry
+  unfold qAdm Lightlike.Pentagon.Tri at h₃ h₄
+  obtain ⟨⟨hp3, h31, h32, h33⟩, -⟩ := h₃
+  obtain ⟨⟨hp4, h41, h42, h43⟩, -⟩ := h₄
+  have hq := Nat.even_iff.1 hpar
+  rw [twistEig_tri (aHalf θ) hp3 h31 h32 h33, twistEig_tri (aHalf θ) hp4 h41 h42 h43]
+  unfold phaseK3 phaseJ1
+  exact sign_pow_mul_inv _ (Units.ne_zero _) (phase_sign_J3 hp3 h31 hp4 h41 hq) (phase_exp_J3 hp3 hp4 hq)
 
 
 /-! ### (a) The three joins -/
