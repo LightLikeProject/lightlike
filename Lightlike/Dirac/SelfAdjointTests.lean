@@ -1,12 +1,14 @@
 import Mathlib
 import Lightlike.Dirac.Tests
 import Lightlike.Dirac.SelfAdjoint
+import Lightlike.Dirac.ConnesDistance2
 
 /-!
 # Trust checks for `Lightlike.Dirac.SelfAdjoint`
 
 * Non-vacuity: the Clifford module `repC` on `ℂ` (with `e₀ ↦ i`) is skew (`isSkewRep_repC`), so
-  the self-adjointness, the integrated formula and the vanishing theorem apply to it.
+  the self-adjointness, the integrated formula and the vanishing theorem apply to it, and so does the spectral
+  distance with the commutator norm on `L²(ℝ, ℂ)` (`specDist_repC`).
 * Compact support is needed in the vanishing theorem: the constant function `1` satisfies
   `D 1 = 0` on `ℝ¹` but is not `0` (`dirac_one_repC`, `one_ne_zero_fun`).
 -/
@@ -39,5 +41,8 @@ lemma one_ne_zero_fun : (fun _ : E 1 => (1 : ℂ)) ≠ 0 := by
 example {f : E 1 → ℂ} (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hD : ∀ x, dirac repC f x = 0) : f = 0 :=
   eq_zero_of_dirac_eq_zero isSkewRep_repC hf hfc hD
+
+/-- Non-vacuity of `specDist_eq_norm`: the module `repC` on `ℂ`. -/
+lemma specDist_repC (p q : E 1) : specDist repC p q = ‖p - q‖ := specDist_eq_norm isSkewRep_repC p q
 
 end Lightlike.Dirac

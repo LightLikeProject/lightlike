@@ -1574,7 +1574,7 @@
   "citations_via": "Semantic Scholar"
  },
  "carroll-1997": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Lecture Notes on General Relativity",
@@ -1596,7 +1596,7 @@
    },
    "Section 8": {
     "verified": true,
-    "snippet": "8 COSMOLOGY 225 a(t) Big Bang",
+    "snippet": "8 COSMOLOGY 218 We therefore consider our spacetime to be R × Σ, where R represents the time direction and Σ is a homogeneous and isotropi",
     "why": null
    },
    "eq. (2.19)": {
@@ -1609,6 +1609,11 @@
     "snippet": "(2.34) where “diag” means a diagonal matrix with the given elements. If n is the dimension of the manifold, s is the number of +1’s in the canonical form, and t is the number of −1’s, then s − t is the signature of the m",
     "why": null
    },
+   "eq. (3.105)": {
+    "verified": true,
+    "snippet": "(3.105) a2 Therefore the Ricci scalar, which for a two-dimensional manifold completely characterizes the curvature, is a constant over this two-sphere. This is a reflection of the fact that the manifold is “maximally sym",
+    "why": null
+   },
    "eq. (3.106)": {
     "verified": true,
     "snippet": "(3.106) which you may check is satisfied by this example. Notice that the Ricci scalar is not only constant for the two-sphere, it is manifestly positive. We say that the sphere is “positively curved” (of course a conven",
@@ -1617,6 +1622,11 @@
    "eq. (3.21)": {
     "verified": true,
     "snippet": "(3.21) 2 This is one of the most important formulas in this subject; commit it to memory. Of course, we have only proved that if a metric-compatible and torsion-free connection exists, it must be of the form (3.21); you",
+    "why": null
+   },
+   "eq. (3.64)": {
+    "verified": true,
+    "snippet": "(3.64) (Of course, if (3.63) is taken as a definition of the Riemann tensor, there is a convention that needs to be chosen for the ordering of the indices. There is no agreement at all on what this convention should be,",
     "why": null
    },
    "eq. (3.79)": {
@@ -1744,6 +1754,11 @@
     "snippet": "(7.154) 8πG where we have introduced √ G2 M 2 − a2 κ= √ . (7.155) 2GM(GM + G2 M 2 − a2 ) The quantity κ is known as the surface gravity of the black hole. It was equations like (7.154) that first started people thinking",
     "why": null
    },
+   "eq. (7.155)": {
+    "verified": true,
+    "snippet": "(7.155) 2GM(GM + G2 M 2 − a2 ) The quantity κ is known as the surface gravity of the black hole. It was equations like (7.154) that first started people thinking about the relationship between black holes and thermodynam",
+    "why": null
+   },
    "eq. (7.29)": {
     "verified": true,
     "snippet": "(7.29) r r This is true for any spherically symmetric vacuum solution to Einstein’s equations; M func- tions as a parameter, which we happen to know can be interpreted as the conventional 7 THE SCHWARZSCHILD SOLUTION AND",
@@ -1779,24 +1794,14 @@
     "snippet": "(8.36) a 3 a Together these are known as the Friedmann equations, and metrics of the form (8.7) which obey these equations define Friedmann-Robertson-Walker (FRW) universes. There is a bunch of terminology which is assoc",
     "why": null
    },
+   "eq. (8.41)": {
+    "verified": true,
+    "snippet": "(8.41) H 2 a2 The sign of k is therefore determined by whether Ω is greater than, equal to, or less than one. We have ρ < ρcrit ↔ Ω < 1 ↔ k = −1 ↔ open ρ = ρcrit ↔ Ω = 1 ↔ k = 0 ↔ flat ρ > ρcrit ↔ Ω > 1 ↔ k = +1 ↔ closed",
+    "why": null
+   },
    "eq. (8.59)": {
     "verified": true,
     "snippet": "(8.59) Λ 3 8 COSMOLOGY 228 These solutions are a little misleading. In fact the three solutions for Λ > 0 — (8.57), (8.58), and (8.59) — all represent the same spacetime, just in different coordinates. This spacetime, kn",
-    "why": null
-   },
-   "eq. (7.155)": {
-    "verified": true,
-    "snippet": "(7.155) 2GM(GM + G2 M 2 − a2 ) The quantity κ is known as the surface gravity of the black hole. It was equations like (7.154) that first started people thinking about the relationship between black holes and thermodynam",
-    "why": null
-   },
-   "eq. (3.105)": {
-    "verified": true,
-    "snippet": "(3.105) a2 Therefore the Ricci scalar, which for a two-dimensional manifold completely characterizes the curvature, is a constant over this two-sphere. This is a reflection of the fact that the manifold is “maximally sym",
-    "why": null
-   },
-   "eq. (3.64)": {
-    "verified": true,
-    "snippet": "(3.64) (Of course, if (3.63) is taken as a definition of the Riemann tensor, there is a convention that needs to be chosen for the ordering of the indices. There is no agreement at all on what this convention should be,",
     "why": null
    },
    "§3": {
@@ -4966,18 +4971,28 @@
   "citations_via": "OpenAlex"
  },
  "martinetti-2016": {
-  "checked": "2026-11-24",
+  "checked": "2026-12-15",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "From Monge to Higgs: a survey of distance computations in noncommutative geometry",
   "locations": {
+   "Lemma 2.2": {
+    "verified": true,
+    "snippet": "Lemma 2.2. [34, Lem. 1] The supremum in (2.7) can be searched equivalently on selfadjoint elements of A. In case A is unital, the supremum can be equivalently searched on positive elements. We call isometry of the state",
+    "why": null
+   },
    "eq. (2.10)": {
     "verified": true,
     "snippet": "(2.10) d(δx , δy ) = dgeo (x, y). A similar result is obtained, in case M is a spin manifold, with H = L2 (M, S) the Hilbert space of square integrable spinors and (2.11) D = ∂/ := −iγ µ (∂µ + ωµ ) the usual Dirac operat",
     "why": null
+   },
+   "eq. (2.7)": {
+    "verified": true,
+    "snippet": "(2.7) d(ϕ, ϕ0 ) := sup |ϕ(a) − ϕ0 (a)| a∈LipD (A) where the D-Lipschitz ball of A is the subset of A defined as (2.8) LD (A) := {a ∈ A, ||[D, a]|| ≤ 1} , where the norm ia the operator norm on H. In (2.8) as well as most",
+    "why": null
    }
   },
-  "citations": 18,
+  "citations": 19,
   "citations_via": "Semantic Scholar"
  },
  "mccleary-2006": {

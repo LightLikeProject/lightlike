@@ -42,8 +42,8 @@ a set inclusion along forward moves, and only under a hypothesis.
 
 ## Limitations / backlog
 
-- The `r ≥ 4` Turaev–Viro statement needs `qBiedenharnElliott` (G3-196, parked: numeric certificate for
-  Watson's transformation exists, closed form not found).
+- The `r ≥ 4` Turaev–Viro statement up to PL homeomorphism is not stated; its q-Biedenharn–Elliott input is
+  proven at every level `r ≥ 2` (`qBiedenharnElliott_all`).
 - The forward form `PachnerForwardHyp` is the milestone PL7c (route: Adiprasito–Pak, arXiv:2404.05930,
   Theorems 1.1 and 1.3, common stellar subdivisions; with the edge case of p4 above). PL7a uses it only
   as a hypothesis.
