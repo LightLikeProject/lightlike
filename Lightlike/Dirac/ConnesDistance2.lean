@@ -134,9 +134,8 @@ noncomputable def specDist (ρ : CliffordRep n V) (p q : E n) : ℝ :=
   sSup {r | ∃ f, SmoothC0 f ∧ CommLe1 ρ f ∧ r = |f p - f q|}
 
 
-lemma contDiff_one_of_inf {m : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : EuclideanSpace ℝ (Fin m) → F}
-    (hf : ContDiff ℝ ∞ f) : ContDiff ℝ 1 f :=
-  hf.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
+lemma contDiff_one_of_inf {f : E n → ℝ} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ 1 f := by
+  exact_mod_cast contDiff_infty.1 hf 1
 
 lemma continuous_norm_gradient {f : E n → ℝ} (hf : ContDiff ℝ 1 f) : Continuous fun x => ‖gradient f x‖ := by
   simp_rw [← norm_fderiv_eq_gradient]
