@@ -2478,6 +2478,7 @@ import Lightlike.Canonical.SpinNetworkBasis.Maschke
 import Lightlike.Canonical.SpinNetworkBasis.Orthonormal
 import Lightlike.Spin4.Intertwiner4
 import Lightlike.Spin4.Ladder
+import Lightlike.Spin4.NodeProjector
 import Lightlike.Spin4.Rep
 import Lightlike.Spin4.SO4
 import Lightlike.Spin4.SelfDual
@@ -2849,6 +2850,7 @@ import Lightlike.SpinFoam.EPRLStateSum.BoneCollapse
 import Lightlike.SpinFoam.EPRLStateSum.BoneWeight
 import Lightlike.SpinFoam.EPRLStateSum.VertexPerm
 import Lightlike.SpinFoam.EPRLStateSum.SortedVertex
+import Lightlike.SpinFoam.EPRLStateSum.VertexProjector
 import Lightlike.SpinFoam.EPRLStateSum.ComplexNetwork
 import Lightlike.SpinFoam.EPRLStateSum.ContractPerm
 import Lightlike.SpinFoam.EPRLStateSum.RelabelComplex
@@ -2856,6 +2858,8 @@ import Lightlike.SpinFoam.EPRLStateSum.NetworkCovariance
 import Lightlike.SpinFoam.EPRLStateSum.LinkParity
 import Lightlike.SpinFoam.EPRLStateSum.InversionParity
 import Lightlike.SpinFoam.EPRLStateSum.RelabelAmplitude
+import Lightlike.SpinFoam.EPRLStateSum.PairedNetwork
+import Lightlike.SpinFoam.EPRLStateSum.RelabelGeneral
 import Lightlike.SpinFoam.EPRLStateSum.LinkSignEven
 import Lightlike.SpinFoam.Move15
 import Lightlike.SpinFoam.Move15Global
