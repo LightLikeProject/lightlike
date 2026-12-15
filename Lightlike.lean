@@ -3172,6 +3172,7 @@ import Lightlike.FieldTheory.RootedTrees.Antipode
 import Lightlike.FieldTheory.RootedTrees.BPHZ
 import Lightlike.FieldTheory.RootedTrees.Bialgebra
 import Lightlike.FieldTheory.RootedTrees.Birkhoff
+import Lightlike.FieldTheory.RootedTrees.BirkhoffRotaBaxter
 import Lightlike.FieldTheory.RootedTrees.BirkhoffTests
 import Lightlike.FieldTheory.RootedTrees.MinimalSubtraction
 import Lightlike.FieldTheory.RootedTrees.SmallTrees
