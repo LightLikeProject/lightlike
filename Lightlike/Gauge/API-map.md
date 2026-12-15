@@ -85,7 +85,8 @@ submanifold, of codimension the dimension of the target when nonempty, whose tan
 differential [28].
 
 For the particle on a circle, the constraint map (|q|² − 1, ⟨p, q⟩) on ℝ² × ℝ² is smooth with zero set the
-constraint surface, and 0 is a regular value of it [29].
+constraint surface, and 0 is a regular value of it; the surface is a 2-dimensional embedded submanifold on which
+the symplectic form is nondegenerate [29].
 
 ## Lean References
 
@@ -141,7 +142,8 @@ constraint surface, and 0 is a regular value of it [29].
 27. Lightlike/Gauge/DiracGlueAll.lean - `Gauge.final_consistent_of_constantRank_all`, `Gauge.DiracAtlas.lower`
 28. Lightlike/Gauge/Reduction/LevelSet.lean - `Gauge.Reduction.regularLevelSet_isSubmanifold`,
     `Gauge.Reduction.regularLevelSet_isSubmanifold_vector`
-29. Lightlike/Gauge/Reduction/Circle.lean - `Gauge.Reduction.circle_constraintMap_isRegular`
+29. Lightlike/Gauge/Reduction/Circle.lean - `Gauge.Reduction.circle_constraintMap_isRegular`,
+    `Gauge.Reduction.ker_circleDiff`, `Gauge.Reduction.circle_reducedSpace_isSymplectic`
 
 ## References
 
