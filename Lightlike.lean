@@ -1107,6 +1107,7 @@ import Lightlike.ODE.Tests
 import Lightlike.ODE.StableManifold.Cutoff
 import Lightlike.ODE.StableManifold.Dichotomy
 import Lightlike.ODE.StableManifold.Hyperbolic
+import Lightlike.ODE.StableManifold.Decay
 import Lightlike.ODE.StableManifold.LocalStable
 import Lightlike.ODE.StableManifold.LocalUnstable
 import Lightlike.ODE.StableManifold.LPConverse
@@ -1348,6 +1349,7 @@ import Lightlike.OperatorAlgebras.WeylAlgebra
 import Lightlike.OperatorAlgebras.TestsWeylAlgebra
 import Lightlike.PlanarDynamics.CrossingArc
 import Lightlike.PlanarDynamics.CrossingMonotone
+import Lightlike.PlanarDynamics.CrossingClosed
 import Lightlike.PlanarDynamics.CrossingNear
 import Lightlike.PlanarDynamics.CrossingOrder
 import Lightlike.PlanarDynamics.LinearCentre
@@ -2486,6 +2488,7 @@ import Lightlike.SpinFoam.Ooguri
 import Lightlike.SpinFoam.SNet
 import Lightlike.SpinFoam.Tests
 import Lightlike.SpinFoam.Vertex
+import Lightlike.SpinFoam.VertexFifteenJ
 import Lightlike.SpinFoam.VertexAsymptoticsHyp.DensityBound
 import Lightlike.SpinFoam.VertexAsymptoticsHyp.EdgeKernel
 import Lightlike.SpinFoam.VertexAsymptoticsHyp.FarCompact
