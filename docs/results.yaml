@@ -4027,7 +4027,7 @@
   tier: established
   source:
     refs:
-      - {ref: martinetti-2016, location: "eq. (2.7)", check: "sup"}
+      - {ref: martinetti-2016, location: "eq. (2.7)", check: "operator norm"}
       - {ref: martinetti-2016, location: "eq. (2.10)", check: "geodesic"}
   review: kernel-checked
   note: "Compared with Martinetti, arXiv:1604.00499, Section 2, eqs. (2.7) and (2.10) (read): the spectral distance, the supremum of |f(p) - f(q)| over the algebra elements with operator norm of [D, f] at most 1 on the Hilbert space, between pure states is the geodesic distance, here on the circle of length L. circSpecDist_eq_iInf is (2.7) literally: the algebra is the smooth L-periodic complex functions, the Hilbert space L^2 of one period (circL2), D = -i d/dx on the dense domain of smooth periodic functions, and the operator norm of [D, f] is the supremum over the unit ball of that domain (circCommNorm), which is the norm of the bounded closure since [D, f] is multiplication by -i f'. circCommNorm_eq: that norm is sup |f'|. circConnesDist_eq_iInf is the earlier form, a supremum over real periodic C^1 functions with |f'| at most 1."
