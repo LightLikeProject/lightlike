@@ -78,9 +78,9 @@ theorem net15jTerm_freeLoops (κ : NodeKind) : Word.freeLoops [] (net15jTerm κ)
 
 /-- **The glued 15j networks are engine terms**: the closed value of the network of a node is that of the engine's
 evaluation of its term, with the slot `m̂` interpreted by `D m`, for slot operators that absorb the projectors of
-their legs and colours within the level. -/
+their legs and the ten triangle colours within the level. -/
 theorem closedVal_word_eq_eval (κ : NodeKind) (J : Finset (Fin 5) → ℕ) (θ : ℝ)
-    (D : Fin 5 → Module.End ℂ (ModelSpace ℂ)) (hlev : ∀ t, Level (aHalf θ) (J t))
+    (D : Fin 5 → Module.End ℂ (ModelSpace ℂ)) (hlev : ∀ t : Finset (Fin 5), t.card = 3 → Level (aHalf θ) (J t))
     (hD : ∀ m, projOn (aHalf θ) J (sig15.tgt (κ.refl, m)) * D m * projOn (aHalf θ) J (sig15.src (κ.refl, m)) =
       D m) :
     closedVal (κ.word J θ D) = closedVal (Word.eval (S := sig15) (aHalf θ) J (fun c : Bool × Fin 5 => D c.2) [] (net15jTerm κ)) := by

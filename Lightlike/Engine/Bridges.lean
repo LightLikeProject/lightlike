@@ -39,12 +39,16 @@ def Sense.coef (a : kˣ) : Sense → k
   | .pos => (a : k)
   | .neg => ((a⁻¹ : kˣ) : k)
 
-/-- **The projector-free operator of a generator**: as `Gen.op`, with the cup `nestCup` and the coupon `D c`. -/
+/-- **The projector-free operator of a generator**: as `Gen.op`, with the cup `nestCup`, the coupon `D c`, and the
+vertices with no admissibility guard (the channel `(x + y - e) / 2` as in the library's `Gen.eval` and `BGenB.op`;
+under `Word.VertexAdm` they agree with `Gen.op`). -/
 noncomputable def Gen.opRaw (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (g : Gen L S) :
     Module.End k (ModelSpace k) :=
   match g with
   | .cup ℓ => nestCup (a ^ 2) 0 (ν ℓ)
   | .coupon c => D c
+  | .V x y e => Vop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2)
+  | .W x y e => Wop (a ^ 2) (ν x) (ν y) ((ν x + ν y - ν e) / 2)
   | g => g.op a ν D
 
 /-- **The projector-free evaluation** of a word starting on the strands `X`. -/
@@ -116,6 +120,9 @@ def Word.loopRun : List (ℕ × Bool) → ℕ → Word L S → Option ℕ
 /-- **The number of free loops** of a word on the strands `X` (whose strands meet the projectors of the source). -/
 def Word.freeLoops (X : List L) (w : Word L S) : Option ℕ := Word.loopRun (X.map fun _ => (0, true)) 1 w
 
+/-- The labels a word reads from its source strands `X`: those of `X` and of every leg of every slice. -/
+def Word.labels (X : List L) (w : Word L S) : List L := X ++ w.flatMap fun s => s.g.src ++ s.g.tgt
+
 /-- The vertices of a word are admissible for the colours `ν`. -/
 def Word.VertexAdm (ν : L → ℕ) (w : Word L S) : Prop :=
   ∀ s ∈ w, match s.g with
@@ -142,10 +149,22 @@ theorem evalRaw_eq_bandEval [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C �
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
 projectors of their legs, the engine's evaluation is the projector-free one between the projectors of `Y` and `X`. -/
 theorem eval_eq_evalRaw (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponProj a ν D)
-    (hlev : ∀ ℓ, Level a (ν ℓ)) {X Y : List L} {w : Word L S} (hw : Word.Typed w X Y)
+    {X Y : List L} {w : Word L S} (hlev : ∀ ℓ ∈ Word.labels X w, Level a (ν ℓ)) (hw : Word.Typed w X Y)
     (hfree : Word.freeLoops X w = some 0) (hadm : Word.VertexAdm ν w) :
     Word.eval a ν D X w = projOn a ν Y * Word.evalRawFrom a ν D X w * projOn a ν X := by
   sorry
+
+/-- **The card's bridge** `eval_eq_evalWordQ`: the engine's evaluation of a closed word is `evalWordQ` of its
+translation. Against the card's statement it carries the hypotheses of bridge (ii): no free loop, admissible
+vertices, coupons absorbing the projectors of their legs and the level at the colours the word reads. Without the
+first it is false (`bridge_literal_false`: a free loop of colour 2). -/
+theorem eval_eq_evalWordQ (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponProj a ν D)
+    (σ : Sense) {w : Word L S} {G : List TemperleyLieb.Gen} (hlev : ∀ ℓ ∈ Word.labels [] w, Level a (ν ℓ))
+    (hw : Word.Typed w [] []) (hfree : Word.freeLoops [] w = some 0) (hadm : Word.VertexAdm ν w)
+    (h : Word.toGen ν σ [] w = some G) :
+    Word.eval a ν D [] w = evalWordQ a (σ.coef a) G := by
+  rw [eval_eq_evalRaw a ν D hD hlev hw hfree hadm, evalRaw_eq_evalWordQ a ν D σ h]
+  simp [projOn]
 
 section literal
 
@@ -166,7 +185,33 @@ theorem bridge_literal_false :
     Word.freeLoops [] loopWord = some 1 ∧
     Word.eval aTwo (fun _ => 2) Empty.elim [] loopWord ≠
       evalWordQ aTwo (aTwo : ℚ) [TemperleyLieb.Gen.cap 0 2, TemperleyLieb.Gen.cup 0 2] := by
-  sorry
+  refine ⟨rfl, by decide, fun h => ?_⟩
+  have h1 : (1 : Module.End ℚ (ModelSpace ℚ)) ≠ 0 := by
+    have := jwAt_ne_zero (k := ℚ) (aTwo ^ 2) 0
+    rwa [jwAt_zero_len] at this
+  have hd : ∀ j, j < 2 → chebD (loopVal (aTwo ^ 2)) j ≠ 0 := by
+    intro j hj
+    interval_cases j <;> norm_num [chebD, loopVal, aTwo, Units.val_pow_eq_pow_val]
+  -- the engine: the loop carries the projector `p₂`, so it is `Δ₂`
+  have hE : Word.eval aTwo (fun _ => 2) Empty.elim [] loopWord =
+      chebD (loopVal (aTwo ^ 2)) 2 • (1 : Module.End ℚ (ModelSpace ℚ)) := by
+    rw [← closed_loop (aTwo ^ 2) 2 hd]
+    simp only [Word.eval, loopWord, sl, List.singleton_append, Word.evalFrom, projOn, Gen.op, List.take_zero,
+      List.take_nil, colSum, List.map_nil, List.sum_nil, sh_zero_left, mul_one, one_mul, mul_assoc]
+  -- the library: the bare loop of two strands is `δ²`
+  have hQ : evalWordQ aTwo (aTwo : ℚ) [TemperleyLieb.Gen.cap 0 2, TemperleyLieb.Gen.cup 0 2] =
+      loopVal (aTwo ^ 2) ^ 2 • (1 : Module.End ℚ (ModelSpace ℚ)) := by
+    have hc := fun i => cap_cup (k := ℚ) (aTwo ^ 2) i
+    simp only [evalWordQ, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
+      TemperleyLieb.Gen.evalQ, nestCap, nestCup, one_mul, zero_add]
+    rw [show capOp (aTwo ^ 2) 0 * capOp (aTwo ^ 2) 1 * (cupOp (aTwo ^ 2) 1 * cupOp (aTwo ^ 2) 0) =
+      capOp (aTwo ^ 2) 0 * (capOp (aTwo ^ 2) 1 * cupOp (aTwo ^ 2) 1) * cupOp (aTwo ^ 2) 0 by
+        simp only [mul_assoc], hc 1, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one, smul_mul_assoc, hc 0,
+      Algebra.algebraMap_eq_smul_one, smul_smul, loopVal, pow_two]
+  rw [hE, hQ, show chebD (loopVal (aTwo ^ 2)) 2 = loopVal (aTwo ^ 2) ^ 2 - 1 by simp [chebD]; ring] at h
+  apply h1
+  have h' := sub_eq_zero.mpr h
+  rwa [← sub_smul, sub_sub_cancel_left, neg_smul, neg_eq_zero, one_smul] at h'
 
 end literal
 
