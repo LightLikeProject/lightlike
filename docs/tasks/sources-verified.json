@@ -3245,6 +3245,11 @@
     "verified": true,
     "snippet": "9.8. Modular transformations and fusion rules rules (5.14) for the c < 1 theories. We are now in a position to see",
     "why": null
+   },
+   "eq. (8.6)": {
+    "verified": true,
+    "snippet": "(8.6) is easily verified to be modular invariant. Under τ → τ +1, We close here by pointing out that the partition function (8.7) can also be each term in (8.6) acquires a phase exp 2πi 21 (p2L − p2R ), which is equal to",
+    "why": null
    }
   },
   "citations": 873,

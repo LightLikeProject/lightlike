@@ -724,6 +724,7 @@ import Lightlike.HarmonicAnalysis.PeterWeylAxioms.AxiomCheck
 import Lightlike.HarmonicAnalysis.ThetaFunctions
 import Lightlike.HarmonicAnalysis.EtaModular
 import Lightlike.HarmonicAnalysis.CompactBoson
+import Lightlike.HarmonicAnalysis.CompactBosonMomentum
 import Lightlike.HarmonicAnalysis.JacobiIdentity
 import Lightlike.GR.SAdSVacuum
 import Lightlike.GR.StaticSphericalJet

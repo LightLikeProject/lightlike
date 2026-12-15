@@ -8685,13 +8685,15 @@
 - id: LL-0656
   title: "The partition function of the compact boson of radius r, |η(τ)|^{-2} Σ_{m,n} q^{p_L²/2} q̄^{p_R²/2} with p_{L,R} = m/(2r) ± n r, is invariant under τ ↦ τ + 1, under τ ↦ −1/τ and under r ↔ 1/(2r); without the winding sum it is not invariant under τ ↦ −1/τ"
   area: SU2
-  file: Lightlike/HarmonicAnalysis/CompactBoson.lean
-  decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S, Lightlike.HarmonicAnalysis.compactBosonZ_dual, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S]
+  file: Lightlike/HarmonicAnalysis/CompactBosonMomentum.lean
+  decls: [Lightlike.HarmonicAnalysis.compactBosonZ, Lightlike.HarmonicAnalysis.compactBosonZ_add_one, Lightlike.HarmonicAnalysis.compactBosonZ_S, Lightlike.HarmonicAnalysis.compactBosonZ_dual, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S_of_pos, Lightlike.HarmonicAnalysis.bosonMomentumZ_not_S_I_mul]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: ginsparg-1988, location: "eq. (8.6)", check: "modular invariant"}
   review: kernel-checked
-  note: "Units of Ginsparg (hep-th/9108028), §8.1, eq. (8.7): p_{L,R} = m/2r ± nr, duality Z_circ(r) = Z_circ(1/2r); in the radius R = √2 r (α′ = 2) the duality is R ↔ 1/R. The S-invariance goes through Poisson summation in the momentum (the functional equation of jacobiTheta₂) to the Lagrangian form √(2r²/Im τ) Σ_{n,k} e^{-2πr²|k - nτ|²/Im τ}, invariant under (n, k) ↦ (-k, n). The non-invariance without windings is exact: at r = 1/√2, τ = 4i, Z_mom(-1/τ) = Z_mom(τ)/2. Comparison pending: Ginsparg eq. (8.7) was read for the statement card of CF4, not re-read for this entry; the comparison with Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance' (the source of CF4 r1), is pending: no open copy."
+  note: "Library check (of Ginsparg (8.6)): without the winding sum the partition function is not S-invariant, at every radius r > 0 (bosonMomentumZ_not_S_of_pos); no published source states it in this form. Units of Ginsparg (hep-th/9108028), §8.1, eq. (8.7): p_{L,R} = m/2r ± nr, duality Z_circ(r) = Z_circ(1/2r); in the radius R = √2 r (α′ = 2) the duality is R ↔ 1/R. The S-invariance goes through Poisson summation in the momentum (the functional equation of jacobiTheta₂) to the Lagrangian form √(2r²/Im τ) Σ_{n,k} e^{-2πr²|k - nτ|²/Im τ}, invariant under (n, k) ↦ (-k, n). The non-invariance without windings is exact: at r = 1/√2, τ = 4i, Z_mom(-1/τ) = Z_mom(τ)/2. Comparison pending: Ginsparg eq. (8.7) was read for the statement card of CF4, not re-read for this entry; the comparison with Di Francesco–Mathieu–Sénéchal, chapter 'Modular Invariance' (the source of CF4 r1), is pending: no open copy."
   since: unreleased
 - id: LL-0657
   title: "Jacobi's identity θ₃⁴ = θ₂⁴ + θ₄⁴ on the upper half-plane"
