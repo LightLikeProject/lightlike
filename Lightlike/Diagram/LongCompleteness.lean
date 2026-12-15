@@ -11,16 +11,18 @@ import Lightlike.TuraevViro.WordContinuity
 
 Two trivalent vertices joined by a band `e`, summed over the colour of `e` with the inverse bubble coefficient, are
 replaced by a 2-cable along the path of `e`. The proof walks one vertex along the band to the other, by local
-rewrites of band words that keep the value (`BWord.WalkStep`), and closes with mid-band completeness at the stop
+rewrites of band words that keep the value (`Walk`), and closes with mid-band completeness at the stop
 (`BWord.closedVal_stop_completeness`).
 
-The walk passes a generator on other bands (an interchange), a turn of the band (a cup or a cap: the vertex changes
-type), and puts an end vertex into stem form (a box move). It passes a crossing of the band only where the crossing is
-marked as passable (`allowed`): the long completeness here is stated for walks that pass crossings only at the leg
-crossings of one glued slot, the use made of it for the edge stars of the 2-4 moves.
+The walk is made of window rewrites (`WalkRule`) of a word whose generators carry a tag: an interchange of generators
+on disjoint bands, a turn of the walking vertex at a cup or a cap (the vertex changes type), a box move, and the
+passage of the vertex through a crossing of its stem. A passage needs a tagged crossing and tags the two crossings it
+leaves, so the tags mark the crossings descended from the leg crossings of one glued slot, the use made of the walk for
+the edge stars of the 2-4 moves. Every rule keeps the bands, the value at a root angle, the label check
+(`BWord.bandsStrictFrom`) and the tags; a walk keeps the closed value (`Walk.closedVal_eq`).
 
-DRAFT, NOT YET COMPILED: the proofs below have no `sorry` but have not been checked by Lean. The passage of a vertex
-past the glued slot (MM) is the named hypothesis `hMM` of `BWord.closedVal_longCompleteness_core`, unverified.
+The passage of a vertex past the glued slot (MM) is the named hypothesis `hMM` of
+`BWord.closedVal_longCompleteness_core`, not yet verified.
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -1056,8 +1058,8 @@ theorem Walk.closedVal_eq {w w' : TWord L} (h : Walk w w') {r : ℕ} {θ₀ : �
 `w'` is the matched stop `T ++ [V p x y, W p e₀] ++ B`, then the channel sum of `w` is the joined word.
 
 `hMM` is the mirror-match condition: at the stop the two legs meet as `x`, `y` on both sides, in one order. For the
-edge-star words it is used after passages of the leg crossings of the one crossed glued slot; MM after these passages:
-unverified (the glued word as a band word is pending). -/
+edge-star words it is used after passages of the leg crossings of the one crossed glued slot; MM after these passages
+is not yet verified. `BWord.closedVal_longCompleteness_walk` derives `hwalk` from a walk. -/
 theorem BWord.closedVal_longCompleteness_core {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) {e₀ x y : L} {p : ℕ} (w w' T B : BWord L) (hfresh : BWord.FreshRun e₀ T B)
     (hx : 1 ≤ ν x) (hy : 1 ≤ ν y) (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) {bs : List L}
@@ -1077,6 +1079,27 @@ theorem BWord.closedVal_longCompleteness_core {r : ℕ} {θ₀ : ℝ} (hθ₀ : 
   rw [← BWord.closedVal_stop_completeness hθ₀ hr ν T B hfresh hx hy hx' hy' hB hpx hpy hclosed hadmT hadmB hbndT
     hbndB]
   exact Finset.sum_congr rfl fun i hi => by rw [hwalk i hi]
+
+/-- **Long completeness along a walk**: the core, with the value condition `hwalk` derived from a walk (`Walk`) from
+the tagged word `w` to the tagged word `w'`, every word of which is admissible with colours at most `r - 2` for each
+colour of the run. `hMM` stays a hypothesis: the stop is the matched pair `V p x y`, `W p e₀`. -/
+theorem BWord.closedVal_longCompleteness_walk {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
+    (ν : L → ℕ) {e₀ x y : L} {p : ℕ} {w w' : TWord L} (T B : BWord L) (hw : Walk w w') (hfresh : BWord.FreshRun e₀ T B)
+    (hx : 1 ≤ ν x) (hy : 1 ≤ ν y) (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) {bs : List L}
+    (hB : BWord.bands B = some bs) (hpx : bs.getD p default = x) (hpy : bs.getD (p + 1) default = y)
+    (hclosed : BWord.bands (T ++ [.jw p, .jw (p + 1)] ++ B) = some [])
+    (hadmT : BWord.AdmFrom ν bs T) (hadmB : BWord.AdmFrom ν [] B)
+    (hbndT : BWord.BoundFrom ν (r - 2) bs T) (hbndB : BWord.BoundFrom ν (r - 2) [] B)
+    (hadmW : ∀ i ∈ (Finset.range (min (ν x) (ν y) + 1)).filter (fun i => ν x + ν y - i ≤ r - 2), ∀ v, Walk w v →
+      BWord.AdmFrom (Function.update ν e₀ (ν x + ν y - 2 * i)) [] v.erase ∧
+        BWord.BoundFrom (Function.update ν e₀ (ν x + ν y - 2 * i)) (r - 2) [] v.erase)
+    (hMM : w'.erase = T ++ [.V p x y, .W p e₀] ++ B) :
+    ∑ i ∈ (Finset.range (min (ν x) (ν y) + 1)).filter (fun i => ν x + ν y - i ≤ r - 2),
+        (kapRec (qE θ₀) (ν x) (ν y) i)⁻¹ *
+          closedVal (BWord.eval (aHalf θ₀) (Function.update ν e₀ (ν x + ν y - 2 * i)) w.erase) =
+      closedVal (BWord.eval (aHalf θ₀) ν (T ++ [.jw p, .jw (p + 1)] ++ B)) :=
+  BWord.closedVal_longCompleteness_core hθ₀ hr ν w.erase w'.erase T B hfresh hx hy hx' hy' hB hpx hpy hclosed hadmT
+    hadmB hbndT hbndB (fun i hi => Walk.closedVal_eq hw hθ₀ hr _ (hadmW i hi)) hMM
 
 /-! ### Checks of the walk rules -/
 

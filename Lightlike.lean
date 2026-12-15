@@ -2683,6 +2683,8 @@ import Lightlike.TuraevViro.CraneYetterReRoot
 import Lightlike.TuraevViro.CraneYetterNet15jQ
 import Lightlike.TuraevViro.CraneYetterNet15jR
 import Lightlike.TuraevViro.CraneYetterGlueNode
+import Lightlike.TuraevViro.CraneYetterGlueBand
+import Lightlike.TuraevViro.CraneYetterGlueLabels
 import Lightlike.TuraevViro.CraneYetterNodeVertex
 import Lightlike.TuraevViro.CraneYetterRelabel
 import Lightlike.TuraevViro.RecoupleSum
@@ -3643,6 +3645,7 @@ import Lightlike.TuraevViro.CraneYetterVertexReversal
 import Lightlike.TuraevViro.Star33AfterMirror
 import Lightlike.TuraevViro.CraneYetterReversal
 import Lightlike.Diagram.BandRelabel
+import Lightlike.Diagram.LongCompleteness
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TemperleyLieb.LegSlide
