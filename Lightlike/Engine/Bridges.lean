@@ -619,18 +619,11 @@ theorem Walk.absorb (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × B
       have hi := phi_out (m := M.length) (len := C.length) hout (by simp at hj; omega)
       rw [read_out _ (0, true) hA hM hT hj hC hout, markOne_snd] at hfj
       rw [jAt_out a A M T C hO hout B]
-      by_cases hx : ((sA ++ (sM ++ sC)).getD (phi A.length M.length T.length j) (0, true)).2 = true
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at hfj
+      rcases hfj with hx | hid
       · rw [htru _ (by simp; omega) hx]
-      · simp only [hx, Bool.false_or, decide_eq_true_eq] at hfj
-        exact hmark _ (by simp; omega) hfj
+      · exact hmark _ (by simp; omega) hid
   · intro j hj i hi hfj hid
-    have hout : ∀ j < (A ++ (T ++ C)).length, ((sA.map (markOne ids) ++ (sT ++ sC.map (markOne ids))).getD j
-        (0, true)).1 < n → j < A.length ∨ A.length + T.length ≤ j := by
-      intro j hj hlt
-      by_contra hleg
-      obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
-      rw [← hA, read_leg _ sA sT sC _ (by omega), hsT _ (getD_mem (by omega) _)] at hlt
-      exact lt_irrefl _ hlt
     have hfresh' : ∀ j < (A ++ (T ++ C)).length, (j < A.length ∨ A.length + T.length ≤ j) →
         ((sA.map (markOne ids) ++ (sT ++ sC.map (markOne ids))).getD j (0, true)).1 < n := by
       intro j hj ho
@@ -644,7 +637,7 @@ theorem Walk.absorb (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × B
       rw [← hA, read_leg _ sA sT sC _ (by omega)]
       exact hsT _ (getD_mem (by omega) _)
     have hoj : j < A.length ∨ A.length + T.length ≤ j := by
-      by_contra ho; rw [hlegf j hj ho] at hfj; exact Bool.noConfusion hfj
+      by_contra ho; rw [hlegf j hj ho] at hfj; simp at hfj
     have hoi : i < A.length ∨ A.length + T.length ≤ i := by
       by_contra ho
       have := hfresh' j hj hoj
@@ -662,28 +655,30 @@ theorem Walk.absorb (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × B
       by_contra ho
       obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
       rw [← hA, read_leg _ sA sT sC _ (by omega), hsT _ (getD_mem (by omega) _)] at hfj
-      exact Bool.noConfusion hfj
+      simp at hfj
     have hpj := phi_out (m := M.length) (len := C.length) hoj (by simp at hj; omega)
     rw [read_out _ (0, true) hA hM hT hj hC hoj, markOne_snd, Bool.or_eq_false_iff] at hfj
     obtain ⟨i₀, hi₀, hne, hid⟩ := hpair _ (by simp; omega) hfj.1
     have hoi₀ : i₀ < A.length ∨ A.length + M.length ≤ i₀ := by
       by_contra ho
       obtain ⟨u, rfl⟩ : ∃ u, i₀ = A.length + u := ⟨i₀ - A.length, by omega⟩
-      rw [← hA, getD_mid sA sM sC _ (by omega)] at hid
+      have hu' := getD_mid sA sM sC (0, true) (u := u) (by omega)
+      rw [hA] at hu'
+      rw [hu'] at hid
       have : ((sA ++ (sM ++ sC)).getD (phi A.length M.length T.length j) (0, true)).1 ∈ ids :=
-        hid ▸ List.mem_map_of_mem (getD_mem (by omega) _)
+        hid ▸ List.mem_map_of_mem (f := Prod.fst) (getD_mem (by omega) _)
       simp [this] at hfj
-    obtain ⟨j₀, hj₀, hoj₀, hφ⟩ := phi_inv (t := T.length) hoi₀ (by simp at hi₀; omega)
+    obtain ⟨j₀, hj₀, hoj₀, hφ⟩ := phi_inv (t := T.length) (len := C.length) hoi₀ (by simp at hi₀; omega)
     refine ⟨j₀, by simp; omega, fun h => hne (by rw [← hφ, h]), ?_⟩
     rw [read_out _ (0, true) hA hM hT (by simp; omega) hC hoj₀, read_out _ (0, true) hA hM hT hj hC hoj, markOne_fst,
       markOne_fst, hφ, hid]
   · intro x hx y hy hxy
     rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩ <;> rcases mem_out hy with hy | ⟨y₀, hy₀, rfl⟩
     · rw [hsT x hx, hsT y hy]
-    · rw [hsT x hx, markOne_fst] at hxy
-      exact absurd (hxy ▸ hfresh y₀ (mem_of_sub hy₀)) (lt_irrefl _)
-    · rw [hsT y hy, markOne_fst] at hxy
-      exact absurd (hxy ▸ hfresh x₀ (mem_of_sub hx₀)) (lt_irrefl _)
+    · have := hfresh y₀ (mem_of_sub hy₀)
+      rw [hsT x hx, markOne_fst] at hxy; simp only at hxy; omega
+    · have := hfresh x₀ (mem_of_sub hx₀)
+      rw [hsT y hy, markOne_fst] at hxy; simp only at hxy; omega
     · rw [markOne_fst, markOne_fst] at hxy
       rw [markOne_snd, markOne_snd, hxy, hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy]
   · intro x hx
@@ -721,8 +716,8 @@ theorem Walk.cup (a : kˣ) {A T C : List ℕ} {sA sT sC : List (ℕ × Bool)} {n
     by_cases ho : j < A.length ∨ A.length + T.length ≤ j
     · obtain ⟨hp, hr, -⟩ := hold j hj ho
       rw [hr] at hfj
-      rw [jAt_out a A [] T C hO ho B, htru _ hp hfj]
-    · rw [hleg j hj ho] at hfj; exact Bool.noConfusion hfj
+      rw [jAt_out a A [] T C hO ho B, List.length_nil, htru _ hp hfj]
+    · rw [hleg j hj ho] at hfj; simp at hfj
   · intro j hj i hi hfj hid
     by_cases ho : j < A.length ∨ A.length + T.length ≤ j
     · obtain ⟨hp, hr, hlt⟩ := hold j hj ho
@@ -730,7 +725,7 @@ theorem Walk.cup (a : kˣ) {A T C : List ℕ} {sA sT sC : List (ℕ × Bool)} {n
         by_contra hoi; rw [hleg i hi hoi, hr] at hid; rw [← hid] at hlt; exact lt_irrefl _ hlt
       obtain ⟨hpi, hri, -⟩ := hold i hi hoi
       rw [hr] at hfj; rw [hr, hri] at hid
-      rw [jAt_out a A [] T C hO ho B, jAt_out a A [] T C hO hoi B, hfal _ hp _ hpi hfj hid]
+      rw [jAt_out a A [] T C hO ho B, jAt_out a A [] T C hO hoi B, List.length_nil, hfal _ hp _ hpi hfj hid]
     · have hoi : ¬ (i < A.length ∨ A.length + T.length ≤ i) := by
         intro hoi
         obtain ⟨-, hri, hlt⟩ := hold i hi hoi
@@ -754,10 +749,10 @@ theorem Walk.cup (a : kˣ) {A T C : List ℕ} {sA sT sC : List (ℕ × Bool)} {n
   · intro x hx y hy hxy
     rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩ <;> rcases mem_out hy with hy | ⟨y₀, hy₀, rfl⟩
     · rw [hsT x hx, hsT y hy]
-    · rw [hsT x hx] at hxy
-      exact absurd (hxy ▸ hfresh y₀ (mem_of_sub hy₀)) (lt_irrefl _)
-    · rw [hsT y hy] at hxy
-      exact absurd (hxy ▸ hfresh x₀ (mem_of_sub hx₀)) (lt_irrefl _)
+    · have := hfresh y₀ (mem_of_sub hy₀)
+      rw [hsT x hx] at hxy; simp only [id] at hxy; omega
+    · have := hfresh x₀ (mem_of_sub hx₀)
+      rw [hsT y hy] at hxy; simp only [id] at hxy; omega
     · exact hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy
   · intro x hx
     rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩
@@ -787,7 +782,7 @@ theorem Walk.perm (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Boo
       obtain ⟨h1, h2⟩ := hπ u hu
       simp only [Φ, if_pos hl, Nat.add_sub_cancel_left, if_pos (show A.length ≤ A.length + π u ∧
         A.length + π u < A.length + M.length by omega), h2]
-      refine ⟨by simp; omega, rfl, ?_, ?_⟩
+      refine ⟨by simp; omega, by simp, ?_, ?_⟩
       · rw [← hA, getD_mid sA sT sC _ (by omega), getD_mid sA sM sC _ (by omega), hsπ u hu]
       · rw [jAt_mid a A T C (by omega), jAt_mid a A M C h1, ← mul_assoc, ← sh_mul, hP u hu, sh_mul, mul_assoc]
     · simp only [Φ, if_neg hl]
@@ -795,7 +790,7 @@ theorem Walk.perm (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Boo
       have hr := read_out id (0, true) hA hM (hsT.trans (hM.trans hT.symm)) (by simp; omega) hC ho
       simp only [List.map_id, id] at hr
       have hφ : phi A.length M.length T.length j = j := by unfold phi; split_ifs <;> omega
-      refine ⟨by simp; omega, rfl, by rw [hr, hφ], ?_⟩
+      refine ⟨by simp; omega, by simp, by rw [hr, hφ], ?_⟩
       rw [jAt_out a A M T C hO ho B, hφ]
   refine ⟨by simp [hA, hsT, hM, hT, hC], ?_, ?_, ?_, ?_, ?_⟩
   · intro j hj hfj
@@ -813,7 +808,7 @@ theorem Walk.perm (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Boo
     have hi₀' : i₀ < (A ++ (T ++ C)).length := by simp at hi₀ ⊢; omega
     obtain ⟨g1, g2, g3, -⟩ := hΦ i₀ hi₀'
     have hΦi : Φ (Φ i₀) = i₀ := g2
-    refine ⟨Φ i₀, by simp at g1 ⊢; omega, fun h => hne (by rw [← (hΦ j hj).2.1, ← h, hΦi]), ?_⟩
+    refine ⟨Φ i₀, by simp at g1 ⊢; omega, fun h => hne (by rw [← h, hΦi]), ?_⟩
     obtain ⟨-, -, g3', -⟩ := hΦ (Φ i₀) (by simp at g1 ⊢; omega)
     rw [g3', hΦi, hid]
   · intro x hx y hy hxy
@@ -880,9 +875,9 @@ theorem Walk.cap (a : kˣ) {A M C : List ℕ} {sA sC : List (ℕ × Bool)} {n p 
       (sA.map f ++ ([] ++ sC.map f)).getD j (0, true) = f ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)) ∧
       jAt a (A ++ ([] ++ C)) j * (sh A.sum O * B) = sh A.sum O * (jAt a (A ++ (M ++ C)) (phi A.length 2 0 j) * B) := by
     intro j hj
-    have ho : j < A.length ∨ A.length + ([] : List ℕ).length ≤ j := by simp
-    have hp := phi_out (m := 2) (len := C.length) ho (by simp at hj; omega)
-    refine ⟨by omega, hp.2, ?_, ?_⟩
+    have ho : j < A.length ∨ A.length + 0 ≤ j := by omega
+    have hp := phi_out (m := 2) (t := 0) (len := C.length) ho (by simp at hj; omega)
+    refine ⟨by simp only [List.length_append, hM]; omega, hp.2, ?_, ?_⟩
     · have := read_out f (M := M) (T := []) (sM := sM) (0, true) hA (by simp [sM, hM]) rfl hj hC ho
       rwa [hM] at this
     · have := jAt_out a A M [] C hO ho B; rwa [hM] at this
@@ -937,10 +932,11 @@ theorem Walk.cap (a : kˣ) {A M C : List ℕ} {sA sC : List (ℕ × Bool)} {n p 
         ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)).1 = q
     · rw [if_pos hj'] at hfj ⊢
       simp only [Bool.or_eq_false_iff] at hfj
-      have hne : p ≠ q := fun h => by rw [hpq h] at hfj; exact Bool.noConfusion hfj.1
+      have hne : p ≠ q := fun h => by simp [hpq h] at hfj
       obtain ⟨i₁, hi₁, hn₁, hd₁⟩ := hpair A.length (by omega) (by rw [stL]; exact hfj.1)
       obtain ⟨i₂, hi₂, hn₂, hd₂⟩ := hpair (A.length + 1) (by omega) (by rw [stR]; exact hfj.2)
       rw [stL] at hd₁; rw [stR] at hd₂
+      simp only at hd₁ hd₂
       have ho₁ : i₁ < A.length ∨ A.length + 2 ≤ i₁ := by
         by_contra hn
         rcases (show i₁ = A.length ∨ i₁ = A.length + 1 by omega) with rfl | rfl
