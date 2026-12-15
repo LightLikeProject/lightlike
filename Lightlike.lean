@@ -103,6 +103,7 @@ import Lightlike.Asymptotics.EPRL.Normals
 import Lightlike.Asymptotics.EPRL.OddSum
 import Lightlike.Asymptotics.EPRL.ReggeState
 import Lightlike.Asymptotics.EPRL.Suppression
+import Lightlike.Asymptotics.EPRL.VectorGeometry
 import Lightlike.Asymptotics.GammaBounds
 import Lightlike.Asymptotics.GammaBoundsTests
 import Lightlike.Asymptotics.HalfSixJ
