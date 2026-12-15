@@ -5337,17 +5337,16 @@
 - id: LL-0395
   title: "The colour-ordered Feynman amplitudes with at most one negative-helicity gluon vanish: if all polarizations are bispinors with a common angle spinor the Berends-Giele amplitude is 0 (all-plus amplitude with a common reference spinor), and the single-minus amplitude is 0 when the positive gluons share one reference spinor and the negative gluon has its own, by the gauge invariance (Ward identity) and the common-angle-spinor gauge"
   area: GR
-  file: Lightlike/GR/MHVVanishing.lean
-  decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom]
-  status: partial
-  gap: "Dixon (1996), eq. (38), and Elvang and Huang (2013), eq. (2.108), state the vanishing for the gauge-invariant amplitude, for any reference spinors; the Lean proves it only in the common-reference gauges (one common angle spinor for the all-plus amplitude, one common reference for the positive gluons of the single-minus amplitude)."
+  file: Lightlike/GR/MHVRefs.lean
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_allPlus_refs, Lightlike.SpinorHelicity.bgAmplitude_oneMinus_refs]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: dixon-1996, location: "eq. (38), Section 3.1, p. 17", check: "reference momenta"}
       - {ref: elvang-huang-2013, location: "eq. (2.108), p. 32", check: "vanish"}
   review: kernel-checked
-  note: "Compared with Dixon, Section 3.1, eq. (38), p. 17, and Elvang-Huang eq. (2.108), p. 32 (read): Dixon states the vanishing of the all-plus and single-minus tree amplitudes, proved by choosing common reference momenta, which is the method here, but the sources state it for any references, while the vanishing here holds only in the common-reference gauges (one common angle spinor for the all-plus amplitude, one common reference for the positive gluons of the single-minus amplitude); the general case needs the reference independence bgAmplitude_refs (LL-0396), which is not among the declarations of this entry. The proof: with a common angle spinor every epsilon-dot-epsilon is proportional to <kk> = 0, so each vertex of the Berends-Giele recursion keeps the form |X]<k| and the last contraction vanishes; the single-minus amplitude is brought to this gauge by changing the reference spinors of the positive gluons, which shifts their polarizations by multiples of the momenta and does not change the amplitude (multilinearity of the amplitude in each polarization and the Ward identity ward_all). Hypotheses: conserved null momenta, nonvanishing channel propagators, nonvanishing angle brackets. WEAKER: the vanishing is for the amplitudes with these reference-spinor conventions; the pole factorization into Parke-Taylor amplitudes is not yet proved."
+  note: "Compared with Dixon, Section 3.1, eq. (38), p. 17, and Elvang-Huang eq. (2.108), p. 32 (read): the all-plus and single-minus tree amplitudes vanish for any reference spinors, chosen independently for each gluon. The proof moves every reference to a common one by the reference independence of the amplitude (bgAmplitude_refs, from the Ward identity), which is the method of Dixon (common reference momenta), and there the amplitude is 0 because all polarizations share one angle spinor (bgAmplitude_eq_zero_of_angle). The kinematics are conserved null momenta with nonvanishing channel propagators, and for the single-minus amplitude also nonvanishing brackets <k t> between the negative gluon and the others."
   since: unreleased
 - id: LL-0396
   title: "The colour-ordered Feynman amplitude does not depend on the reference spinors of the polarization vectors: for conserved null momenta, nonvanishing channel propagators and nonvanishing reference brackets, changing the references |q] of the negative-helicity and <q| of the positive-helicity polarizations leaves bgAmplitude unchanged; and the three-gluon amplitudes for any helicities on conserved kinematics are <12>[q3]^2/([q1][q2]) for (-,-,+) and [12]<q'3>^2/(<q'1><q'2>) for (+,+,-)"
