@@ -1029,8 +1029,8 @@ theorem WalkRule.tags {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRu
   | _ => simp [TWord.TagsOnX] <;> rintro _ (⟨-, h⟩ | ⟨-, h⟩) <;> exact ⟨1, by simp [h]⟩
 
 omit [DecidableEq L] in
-/-- **A walk keeps the closed value** at a root angle, for every colouring under which every word of the walk is
-admissible with colours at most `r - 2`. -/
+/-- **A walk keeps the closed value** at a root angle, for every colouring under which every word reachable from `w`
+by walk steps (`Walk w v`, in either direction of each step) is admissible with colours at most `r - 2`. -/
 theorem Walk.closedVal_eq {w w' : TWord L} (h : Walk w w') {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) (hadm : ∀ v, Walk w v → BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase) :
     closedVal (BWord.eval (aHalf θ₀) ν w.erase) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
@@ -1081,8 +1081,9 @@ theorem BWord.closedVal_longCompleteness_core {r : ℕ} {θ₀ : ℝ} (hθ₀ : 
   exact Finset.sum_congr rfl fun i hi => by rw [hwalk i hi]
 
 /-- **Long completeness along a walk**: the core, with the value condition `hwalk` derived from a walk (`Walk`) from
-the tagged word `w` to the tagged word `w'`, every word of which is admissible with colours at most `r - 2` for each
-colour of the run. `hMM` stays a hypothesis: the stop is the matched pair `V p x y`, `W p e₀`. -/
+the tagged word `w` to the tagged word `w'`, when every word reachable from `w` by walk steps (`Walk w v`, in either
+direction of each step) is admissible with colours at most `r - 2` for each colour of the run. `hMM` stays a
+hypothesis: the stop is the matched pair `V p x y`, `W p e₀`. -/
 theorem BWord.closedVal_longCompleteness_walk {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) {e₀ x y : L} {p : ℕ} {w w' : TWord L} (T B : BWord L) (hw : Walk w w') (hfresh : BWord.FreshRun e₀ T B)
     (hx : 1 ≤ ν x) (hy : 1 ≤ ν y) (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) {bs : List L}
