@@ -1,4 +1,5 @@
 import Lightlike.FieldTheory.RootedTrees.Birkhoff
+import Lightlike.FieldTheory.RootedTrees.BPHZ
 
 /-!
 # The algebraic Birkhoff decomposition for an arbitrary Rota–Baxter map
@@ -17,6 +18,13 @@ definition of `φ₋`. If it vanishes on `y` and `z`, then with `a = φ₋(y)`, 
 `a = T(a − p)` and `b = T(b − q)`, the Rota–Baxter identity for `a − p` and `b − q` gives `ab = T(ab − pq)`, and
 `φ₋(yz) + T(φ̄(yz)) = ab + T(pq − ab) = 0` (`counterDefect_mul`). Induction on the polynomial structure of the
 forests then extends the vanishing from the trees to `ker ε`.
+
+The case of an idempotent Rota–Baxter projection (`RotaBaxterProj.toRotaBaxterMap`) is the BPHZ construction of
+`Lightlike/FieldTheory/RootedTrees/BPHZ.lean`, imported here: the counterterm
+`Lightlike.FieldTheory.RootedTrees.counterterm` with `Lightlike.FieldTheory.RootedTrees.counterterm_X_mk` and
+`Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T`, and the renormalized map
+`Lightlike.FieldTheory.RootedTrees.renormalized` with `Lightlike.FieldTheory.RootedTrees.renormalized_X_mk` and
+`Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul`.
 
 ## References
 
