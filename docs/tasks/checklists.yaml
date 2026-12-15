@@ -2661,7 +2661,7 @@ milestones:
         hint: "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"
       - id: m2
         kind: main
-        text: "Under the same hypotheses, the microcanonical entropy in a window, S_δ(Δ) = log ∫_{Δ−δ}^{Δ+δ} ρ, is 2π√(cΔ/3) + O(log Δ) for each fixed δ above δ_gap (Mukhametzhanov–Zhiboedov (1.4)–(1.5))"
+        text: "Under the same hypotheses, the microcanonical entropy in a window, S_δ(Δ) = log ∫_{Δ−δ}^{Δ+δ} ρ, is S_δ(Δ) = 2π√(cΔ/3) + (1/4) log(cδ⁴/(3Δ³)) + s(δ, Δ) with s_−(δ) ≤ s(δ, Δ) ≤ s_+(δ), i.e. 2π√(cΔ/3) − (3/4) log Δ + O_δ(1), for each fixed δ > √3/π (Mukhametzhanov–Zhiboedov (1.4)–(1.5))"
         decls: []
         hint: "Restated by the maintainers (2 Dec 2026): the chiral form 2π√(ch/6), which Mukhametzhanov–Zhiboedov do not state, is in docs/notes/cardy-pointwise-chiral.md as a conjecture"
       - id: p1
