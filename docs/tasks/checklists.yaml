@@ -2280,9 +2280,9 @@ milestones:
         hint: "Tau Ceti Algebra/Lie/Cohomology/ChevalleyEilenberg.lean (cite)"
       - id: m1
         kind: main
-        text: "For a Hamiltonian action of a compact Lie group G on a finite-dimensional symplectic manifold, free on the constraint set µ⁻¹(0) with 0 a regular value of the moment map, the classical BRST cohomology in degree 0 is isomorphic, as an algebra, to the G-invariant smooth functions on µ⁻¹(0)"
+        text: "For a Hamiltonian action of a compact Lie group G on a finite-dimensional symplectic manifold, free on the constraint set µ⁻¹(0) with 0 a regular value of the moment map, the classical BRST cohomology in degree 0 is isomorphic, as an algebra, to the smooth functions on µ⁻¹(0) invariant under the identity component G₀ of G (those killed by the Hamiltonian vector fields of the constraints; for G connected, the G-invariant smooth functions on µ⁻¹(0))"
         decls: []
-        hint: "The Hamiltonian action and 0 regular are implicit in the done-when (the constraints are the components of µ; the Koszul resolution needs a regular value); they are stated, not added (card docs/cards/brst-degree-zero.md, §3). Figueroa-O'Farrill–Kimura, Theorem 4.19 (H⁰_D ≅ H⁰_V(M₀), the functions constant on the leaves; read). Henneaux–Teitelboim chapters 14 and 17 (registered, not read)"
+        hint: "The Hamiltonian action and 0 regular are implicit in the done-when (the constraints are the components of µ; the Koszul resolution needs a regular value); they are stated, not added (card docs/cards/brst-degree-zero.md, §3). Figueroa-O'Farrill–Kimura, Theorem 4.19 (H⁰_D ≅ H⁰_V(M₀), the functions constant on the leaves; read). Henneaux–Teitelboim chapters 14 and 17 (registered, not read) The G-invariant form is false for a disconnected G: for ℤ/2 exchanging the two sheets of ℝ² ⊔ ℝ² (free, 𝔤 = 0, µ = 0), H⁰ = C^∞(M) has an idempotent other than 0 and 1 and the ℤ/2-invariant functions do not, so the two are not isomorphic algebras (Lightlike.Gauge.BRST.brst_degree_zero_twoSheets, isEmpty_algEquiv_swapInvariant, BRSTDisconnected.lean)"
       - id: t1
         kind: trust
         text: "For U(1) acting on ℝ² by rotations with µ(x) = |x|²/2 − c, c > 0, the degree-0 BRST cohomology is the constant functions (the invariant functions on the circle µ⁻¹(0))"
