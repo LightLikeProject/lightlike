@@ -31,9 +31,8 @@ state that the 4-simplices do not overlap; the metric is `minkG φ`.
 
 * `lorDeficit_eq_zero_of_spacelike`, `lorDeficit_eq_zero_of_timelike`,
   `lorDeficit_eq_zero_of_embedded`: a non-null triangle whose link is a cycle of non-degenerate,
-  non-overlapping 4-simplices has zero Lorentzian deficit; at a spacelike triangle its
-  tetrahedra must be non-null.
-* `IsGeometric4.lorDeficit_eq_zero`: every interior triangle of a non-null geometric triangulation
+  non-overlapping 4-simplices has zero Lorentzian deficit; its tetrahedra may be null.
+* `IsGeometric4.lorDeficit_eq_zero`: every non-null interior triangle of a geometric triangulation
   of a region of Minkowski space has zero deficit, and `IsGeometric4.lorReggeAction_eq`: its
   Lorentzian Regge action is a pure boundary term.
 -/
@@ -284,11 +283,12 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] (φ : E ≃ₗ[ℝ] (Fin 4 
 
 /-- **The normal plane of a spacelike triangle is a Minkowski plane.** Let `A, B, C, D` be a basis
 with `C, D` `minkG`-orthogonal to `A, B`, the triangle spanned by `A, B` spacelike (positive Gram
-determinant) and `C` non-null. Then the vectors orthogonal to `A, B` have a Lorentzian frame. -/
+determinant). Then the vectors orthogonal to `A, B` have a Lorentzian frame (`C` and `D` may be
+null). -/
 theorem exists_lorFrame {A B C D : E} (hli : LinearIndependent ℝ ![A, B, C, D])
     (hCA : minkG φ C A = 0) (hCB : minkG φ C B = 0) (hDA : minkG φ D A = 0)
     (hDB : minkG φ D B = 0)
-    (hG : 0 < minkG φ A A * minkG φ B B - minkG φ A B ^ 2) (hCC : minkG φ C C ≠ 0) :
+    (hG : 0 < minkG φ A A * minkG φ B B - minkG φ A B ^ 2) :
     ∃ ex et : E, minkG φ ex ex = 1 ∧ minkG φ et et = -1 ∧ minkG φ ex et = 0 ∧
       ∀ y, minkG φ y A = 0 → minkG φ y B = 0 →
         y = minkG φ y ex • ex - minkG φ y et • et := by
@@ -297,13 +297,34 @@ theorem exists_lorFrame {A B C D : E} (hli : LinearIndependent ℝ ![A, B, C, D]
   have hdet := det_gram_neg φ hli
   rw [det_gram_block _ hg hCA hCB hDA hDB] at hdet
   have hW : minkG φ C C * minkG φ D D - minkG φ C D ^ 2 < 0 := by nlinarith
-  obtain ⟨hCF, hFF⟩ := orth_step hg (D := D) hCC
-  obtain ⟨ex, et, h1, h2, h3, hexp⟩ := exists_lorFrame_of_orth hg hCF (by rw [hFF]; exact hW)
+  have hDC : minkG φ D C = minkG φ C D := hg D C
+  -- a non-null vector `C + t D` of the normal plane (`C` itself may be null)
+  have hq : ∀ t : ℝ, minkG φ (C + t • D) (C + t • D) =
+      minkG φ C C + 2 * t * minkG φ C D + t ^ 2 * minkG φ D D := fun t => by
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hDC]
+    ring
+  obtain ⟨t, ht⟩ : ∃ t : ℝ, minkG φ (C + t • D) (C + t • D) ≠ 0 := by
+    by_contra h
+    push_neg at h
+    have h0 := h 0
+    have h1 := h 1
+    have h2 := h (-1)
+    rw [hq] at h0 h1 h2
+    nlinarith
+  have hCD' : minkG φ (C + t • D) D = minkG φ C D + t * minkG φ D D := by
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
+  have hW' : minkG φ (C + t • D) (C + t • D) * minkG φ D D - minkG φ (C + t • D) D ^ 2 =
+      minkG φ C C * minkG φ D D - minkG φ C D ^ 2 := by
+    rw [hq, hCD']; ring
+  obtain ⟨hCF, hFF⟩ := orth_step hg (D := D) ht
+  obtain ⟨ex, et, h1, h2, h3, hexp⟩ :=
+    exists_lorFrame_of_orth hg hCF (by rw [hFF, hW']; exact hW)
   have hspan := hli.span_eq_top_of_card_eq_finrank' (by simp [finrank_of_equiv φ])
   refine ⟨ex, et, h1, h2, h3, fun y hyA hyB => ?_⟩
   obtain ⟨γ, δ, rfl⟩ := exists_orth_coeffs hg hspan hCA hCB hDA hDB hG.ne' hyA hyB
-  have e : γ • C + δ • D = (γ + δ * (minkG φ C D / minkG φ C C)) • C +
-      δ • (D - (minkG φ C D / minkG φ C C) • C) := by
+  have e : γ • C + δ • D = (γ + (δ - γ * t) * (minkG φ (C + t • D) D /
+      minkG φ (C + t • D) (C + t • D))) • (C + t • D) +
+      (δ - γ * t) • (D - (minkG φ (C + t • D) D / minkG φ (C + t • D) (C + t • D)) • (C + t • D)) := by
     module
   rw [e]
   exact hexp _ _
@@ -486,14 +507,56 @@ theorem lorLen_eq (x : V → E) :
     ∀ u v, u ≠ v → lorLen φ x {u, v} = minkG φ (x v - x u) (x v - x u) :=
   fun _ _ h => lorLen_pair φ x h
 
+/-- **The hinge wedge of a non-degenerate 4-simplex is never degenerate (R1).** At a spacelike
+triangle `pqr` of a non-degenerate 4-simplex `pqrsu` placed in Minkowski space, the components
+`P_s`, `P_u` of `s − p`, `u − p` orthogonal to the triangle are linearly independent, so the Gram data
+of the wedge satisfy `G_s G_u < M²` (`gram3L s · gram3L u < mixedL²`). In particular the two edges of
+a wedge are never both null and orthogonal, nor parallel: `lorDihedral4` never meets the parallel
+(sliver or half-space) wedges of Sorkin's §6-7, whose angles need `wedgeAngle`. -/
+theorem gram3L_mul_lt_mixedL_sq (x : V → E) {p q r s u : V}
+    (hnd : LinearIndependent ℝ ![x q - x p, x r - x p, x s - x p, x u - x p])
+    (hsp : 0 < gram2L (lorLen φ x) p q r) :
+    gram3L (lorLen φ x) p q r s * gram3L (lorLen φ x) p q r u <
+      mixedL (lorLen φ x) p q r s u ^ 2 := by
+  set g := minkG φ with hg_def
+  have hg : ∀ y z, g y z = g z y := minkG_comm φ
+  have hL := lorLen_eq φ x
+  have hG : 0 < g (x q - x p) (x q - x p) * g (x r - x p) (x r - x p) -
+      g (x q - x p) (x r - x p) ^ 2 := by
+    rw [← gram2L_eq_g hg x hL p q r]; exact hsp
+  have hdet := det_gram_neg φ (linIndep_perpL g hnd)
+  rw [det_gram_block _ hg (g_perpL_left hg hG.ne' _) (g_perpL_right hG.ne' _)
+    (g_perpL_left hg hG.ne' _) (g_perpL_right hG.ne' _)] at hdet
+  have hW : g (perpL g (x q - x p) (x r - x p) (x s - x p))
+        (perpL g (x q - x p) (x r - x p) (x s - x p)) *
+      g (perpL g (x q - x p) (x r - x p) (x u - x p))
+        (perpL g (x q - x p) (x r - x p) (x u - x p)) -
+      g (perpL g (x q - x p) (x r - x p) (x s - x p))
+        (perpL g (x q - x p) (x r - x p) (x u - x p)) ^ 2 < 0 := by
+    by_contra h; push_neg at h; nlinarith
+  rw [gram3L_eq_g hg x hL hsp.ne' s, gram3L_eq_g hg x hL hsp.ne' u, mixedL_eq_g hg x hL hsp.ne']
+  have := mul_neg_of_pos_of_neg (pow_pos hsp 2) hW
+  nlinarith
+
+/-- **R1, vector form**: the two orthogonal components at a spacelike triangle of a non-degenerate
+4-simplex are linearly independent. -/
+theorem linIndep_perpL_pair (g : LinearMap.BilinForm ℝ E) {A B c d : E}
+    (h : LinearIndependent ℝ ![A, B, c, d]) :
+    LinearIndependent ℝ ![perpL g A B c, perpL g A B d] := by
+  have h4 := linIndep_perpL g h
+  have := h4.comp ![2, 3] (by intro i j hij; fin_cases i <;> fin_cases j <;> simp_all)
+  convert this using 1
+  ext i; fin_cases i <;> rfl
+
 /-- **A flat Lorentzian triangulation has zero deficit at a spacelike triangle.** Let `x` place the
 vertices of `K` in a 4-dimensional real vector space `E` with inertial coordinates `φ`, so that
 the edges get the signed squared lengths `L = lorLen φ x` of Minkowski space. Suppose the link of
 the triangle `abc` is a cycle `w 0, …, w (n-1)` (`IsCycleLink4`), each 4-simplex
 `{a, b, c, w i, w (i+1)}` is non-degenerate, their interiors are pairwise disjoint, the triangle is
-spacelike (`gram2L L a b c > 0`) and no tetrahedron `{a, b, c, w i}` is null
-(`gram3L L a b c (w i) ≠ 0`). Then the Lorentzian deficit angle at `abc` is zero: Sorkin's
-complex dihedral angles add up to `−2πi`. The inner product on `E` serves only to state the
+spacelike (`gram2L L a b c > 0`). Then the Lorentzian deficit angle at `abc` is zero: Sorkin's
+complex dihedral angles add up to `−2πi`. The tetrahedra `{a, b, c, w i}` may be null: a null edge of
+a wedge contributes `−iπ/4` to each of the two wedges it bounds, and its boost terms cancel around
+the hinge (`sum_sorkinAngle_eq'`). The inner product on `E` serves only to state the
 disjointness of the 4-simplices (`open4`); the Minkowski form is `minkG φ`. -/
 theorem lorDeficit_eq_zero_of_spacelike (K : Complex4 V) (x : V → E) {a b c : V} {n : ℕ}
     {w : ℕ → V} (hc : IsCycleLink4 K a b c n w)
@@ -502,8 +565,7 @@ theorem lorDeficit_eq_zero_of_spacelike (K : Complex4 V) (x : V → E) {a b c : 
     (hdisj : ∀ i < n, ∀ j < n, i ≠ j →
       Disjoint (open4 (x a) (x b) (x c) (x (w i)) (x (w (i + 1))))
         (open4 (x a) (x b) (x c) (x (w j)) (x (w (j + 1)))))
-    (hsp : 0 < gram2L (lorLen φ x) a b c)
-    (hnull : ∀ i < n, gram3L (lorLen φ x) a b c (w i) ≠ 0) :
+    (hsp : 0 < gram2L (lorLen φ x) a b c) :
     lorDeficit K (lorLen φ x) {a, b, c} = 0 := by
   have h3 := hc.three_le
   have hn : 0 < n := by omega
@@ -518,15 +580,9 @@ theorem lorDeficit_eq_zero_of_spacelike (K : Complex4 V) (x : V → E) {a b c : 
   set P : ℕ → E := fun k => perpL g A B (x (w k) - x a) with hP
   have hPA : ∀ k, g (P k) A = 0 := fun k => g_perpL_left hg hG.ne' _
   have hPB : ∀ k, g (P k) B = 0 := fun k => g_perpL_right hG.ne' _
-  have hPP : ∀ i < n, g (P i) (P i) ≠ 0 := by
-    intro i hi h0
-    apply hnull i hi
-    rw [gram3L_eq_g hg x hL hsp.ne' (w i)]
-    change gram2L _ a b c * g (P i) (P i) = 0
-    rw [h0, mul_zero]
   have hli := linIndep_perpL g (hnd 0 hn)
   obtain ⟨ex, et, h1, h2, h3', hexp⟩ :=
-    exists_lorFrame φ hli (hPA 0) (hPB 0) (hPA 1) (hPB 1) hG (hPP 0 hn)
+    exists_lorFrame φ hli (hPA 0) (hPB 0) (hPA 1) (hPB 1) hG
   -- polar coordinates of the normal components in the Lorentzian frame
   set r : ℕ → ℝ := fun k => ‖(⟨g (P k) ex, -g (P k) et⟩ : ℂ)‖ with hr_def
   set α : ℕ → ℝ := fun k => Complex.arg ⟨g (P k) ex, -g (P k) et⟩ with hα_def
@@ -556,30 +612,30 @@ theorem lorDeficit_eq_zero_of_spacelike (K : Complex4 V) (x : V → E) {a b c : 
     intro i j
     rw [hPpol i, hPpol j]
     exact g_lorPolar hg h1 h2 h3' _ _ _ _
-  have hcos : ∀ k ≤ n, cos (2 * α k) ≠ 0 := by
-    intro k hk h0
-    have hk' : g (P k) (P k) ≠ 0 := by
-      rcases Nat.lt_or_eq_of_le hk with h | h
-      · exact hPP k h
-      · rw [h]
-        simp only [hP, hc.closed]
-        exact hPP 0 hn
-    apply hk'
-    rw [hgP, ← two_mul, h0, mul_zero]
-  have hsum := sum_sorkinAngle_eq hn α r hrpos hcos (fun i hi => (hnd' i hi).2.2)
-    ⟨by rw [hαn], by rw [hαn]⟩ hW
+  -- the wedges of the normal plane, rescaled by `√G`, `G = gram2L L a b c`
+  set c₀ := gram2L (lorLen φ x) a b c with hc₀
+  set r' : ℕ → ℝ := fun k => √c₀ * r k with hr'
+  have hsq : √c₀ ^ 2 = c₀ := Real.sq_sqrt hsp.le
+  have hr'pos : ∀ k ≤ n, 0 < r' k := fun k hk => mul_pos (Real.sqrt_pos.2 hsp) (hrpos k hk)
+  have hsum := sum_sorkinAngle_eq' hn α r' hr'pos (by simp only [hr', hrn])
+    (fun i hi => (hnd' i hi).2.2) ⟨by rw [hαn], by rw [hαn]⟩ hW
   have hterm : ∀ i ∈ range n,
       lorDihedralAt (lorLen φ x) {a, b, c, w i, w (i + 1)} {a, b, c} =
-        sorkinAngle (r i ^ 2 * cos (2 * α i)) (r (i + 1) ^ 2 * cos (2 * α (i + 1)))
-          (r i * r (i + 1) * cos (α i + α (i + 1))) := by
+        sorkinAngle (r' i ^ 2 * cos (2 * α i)) (r' (i + 1) ^ 2 * cos (2 * α (i + 1)))
+          (r' i * r' (i + 1) * cos (α i + α (i + 1))) := by
     intro i hi
     have hi' := mem_range.mp hi
     obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇⟩ := hc.simp_distinct hi'
     rw [lorDihedralAt_eq _ hc.ne_ab hc.ne_ac h₁ h₂ hc.ne_bc h₃ h₄ h₅ h₆ h₇,
       lorDihedral4_eq_of_pos hg x hL hsp (w i) (w (i + 1))]
-    change sorkinAngle (g (P i) (P i)) (g (P (i + 1)) (P (i + 1))) (g (P i) (P (i + 1))) = _
+    change sorkinAngle (c₀ * g (P i) (P i)) (c₀ * g (P (i + 1)) (P (i + 1)))
+      (c₀ * g (P i) (P (i + 1))) = _
     rw [hgP, hgP, hgP]
-    congr 1 <;> ring_nf
+    simp only [hr', two_mul]
+    congr 1
+    · linear_combination (-(r i ^ 2 * cos (α i + α i))) * hsq
+    · linear_combination (-(r (i + 1) ^ 2 * cos (α (i + 1) + α (i + 1)))) * hsq
+    · linear_combination (-(r i * r (i + 1) * cos (α i + α (i + 1)))) * hsq
   have hZ : causalZ (lorLen φ x) {a, b, c} = -Complex.I := by
     have h4 : 0 < triHL (lorLen φ x) {a, b, c} := by
       rw [triHL_eq _ hc.ne_ab hc.ne_ac hc.ne_bc]
@@ -688,23 +744,21 @@ theorem lorDeficit_eq_zero_of_embedded (K : Complex4 V) (x : V → E) {a b c : V
     (hdisj : ∀ i < n, ∀ j < n, i ≠ j →
       Disjoint (open4 (x a) (x b) (x c) (x (w i)) (x (w (i + 1))))
         (open4 (x a) (x b) (x c) (x (w j)) (x (w (j + 1)))))
-    (htri : gram2L (lorLen φ x) a b c ≠ 0)
-    (hnull : 0 < gram2L (lorLen φ x) a b c → ∀ i < n, gram3L (lorLen φ x) a b c (w i) ≠ 0) :
+    (htri : gram2L (lorLen φ x) a b c ≠ 0) :
     lorDeficit K (lorLen φ x) {a, b, c} = 0 := by
   rcases lt_or_gt_of_ne htri with h | h
   · exact lorDeficit_eq_zero_of_timelike φ K x hc hnd hdisj h
-  · exact lorDeficit_eq_zero_of_spacelike φ K x hc hnd hdisj h (hnull h)
+  · exact lorDeficit_eq_zero_of_spacelike φ K x hc hnd hdisj h
 
 /-- **In a geometric triangulation of a region of Minkowski space, a non-null triangle whose link
 is a cycle has zero deficit.** -/
 theorem IsGeometric4.lorDeficit_eq_zero_of_cycleLink {K : Complex4 V} {x : V → E}
     (hK : IsGeometric4 K x) {a b c : V} {n : ℕ} {w : ℕ → V}
-    (hc : IsCycleLink4 K a b c n w) (htri : gram2L (lorLen φ x) a b c ≠ 0)
-    (hnull : 0 < gram2L (lorLen φ x) a b c → ∀ i < n, gram3L (lorLen φ x) a b c (w i) ≠ 0) :
+    (hc : IsCycleLink4 K a b c n w) (htri : gram2L (lorLen φ x) a b c ≠ 0) :
     lorDeficit K (lorLen φ x) {a, b, c} = 0 := by
   have := LinearEquiv.finiteDimensional φ.symm
   have hE := finrank_of_equiv φ
-  apply lorDeficit_eq_zero_of_embedded φ K x hc _ _ htri hnull
+  apply lorDeficit_eq_zero_of_embedded φ K x hc _ _ htri
   · intro i hi
     obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇⟩ := hc.simp_distinct hi
     exact linIndep_of_affIndep5 x hc.ne_ab hc.ne_ac h₁ h₂ hc.ne_bc h₃ h₄ h₅ h₆ h₇
@@ -723,35 +777,33 @@ theorem IsGeometric4.lorDeficit_eq_zero_of_cycleLink {K : Complex4 V} {x : V →
       openHull_eq_open4 x hc.ne_ab hc.ne_ac k₁ k₂ hc.ne_bc k₃ k₄ k₅ k₆ k₇] at hd
     exact hd
 
-/-- **Flat Minkowski space has zero curvature: every interior triangle of a non-null geometric
+/-- **Flat Minkowski space has zero curvature: every non-null interior triangle of a geometric
 triangulation of a region of Minkowski space has Lorentzian deficit angle zero.** Here `K`
 satisfies the manifold condition at triangles and is placed in a 4-dimensional real vector space
 with inertial coordinates `φ` by a geometric triangulation `x`, with the induced signed squared
-lengths. -/
+lengths. The tetrahedra may be null (Sorkin's `−iπ/4` per null edge, arXiv:1908.10022, eqs. (18),
+(19), (22), (23)). The hypothesis `triHL t ≠ 0` is Sorkin's definedness (§9: at a null hinge opening
+angles are not well-defined, and the defect "must vanish" only "to the extent a defect angle can be
+defined at all"); a null triangle has zero area and drops out of the action
+(`IsGeometric4.lorReggeAction_eq`). -/
 theorem IsGeometric4.lorDeficit_eq_zero {K : Complex4 V} {x : V → E}
-    (hK : IsGeometric4 K x) (hM : IsTriManifold K) (hN : IsNonNull4 K (lorLen φ x))
-    {t : Finset V} (ht : t ∈ intTris4 K) :
+    (hK : IsGeometric4 K x) (hM : IsTriManifold K) {t : Finset V} (ht : t ∈ intTris4 K)
+    (ht0 : triHL (lorLen φ x) t ≠ 0) :
     lorDeficit K (lorLen φ x) t = 0 := by
-  have htris : t ∈ K.tris := (mem_filter.mp ht).1
   obtain ⟨a, b, c, n, w, rfl, hc⟩ := hM.mem_intTris4_iff.mp ht
-  refine IsGeometric4.lorDeficit_eq_zero_of_cycleLink φ hK hc (fun h0 => hN.tri _ htris ?_)
-    (fun _ i hi => hN.tet a b c (w i) ?_)
-  · rw [triHL_eq _ hc.ne_ab hc.ne_ac hc.ne_bc, h0, mul_zero]
-  · obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇⟩ := hc.simp_distinct hi
-    refine mem_faces.mpr ⟨_, hc.simp_mem hi, ?_, card_four hc.ne_ab hc.ne_ac h₁ hc.ne_bc h₃ h₅⟩
-    intro v hv
-    simp only [mem_insert, mem_singleton] at hv ⊢
-    tauto
+  refine IsGeometric4.lorDeficit_eq_zero_of_cycleLink φ hK hc (fun h0 => ht0 ?_)
+  rw [triHL_eq _ hc.ne_ab hc.ne_ac hc.ne_bc, h0, mul_zero]
 
 /-- **The Lorentzian Regge action of a flat region of Minkowski space is a pure boundary term**:
-`S = Σ_{boundary triangles} A_t (π Z_t − Σ θ)`. -/
+`S = Σ_{boundary triangles} A_t (π Z_t − Σ θ)`, null triangles and tetrahedra allowed. -/
 theorem IsGeometric4.lorReggeAction_eq {K : Complex4 V} {x : V → E}
-    (hK : IsGeometric4 K x) (hM : IsTriManifold K) (hN : IsNonNull4 K (lorLen φ x)) :
+    (hK : IsGeometric4 K x) (hM : IsTriManifold K) :
     lorReggeAction K (lorLen φ x) =
       ∑ t ∈ bdryTris4 K, (lorArea (lorLen φ x) t : ℂ) * lorBdryAngle K (lorLen φ x) t := by
-  rw [lorReggeAction, sum_eq_zero fun t ht => by rw [IsGeometric4.lorDeficit_eq_zero φ hK hM hN ht,
-    mul_zero],
-    zero_add]
+  rw [lorReggeAction, sum_eq_zero fun t ht => ?_, zero_add]
+  by_cases h0 : triHL (lorLen φ x) t = 0
+  · rw [lorArea, h0, abs_zero, Real.sqrt_zero, zero_div, Complex.ofReal_zero, zero_mul]
+  · rw [IsGeometric4.lorDeficit_eq_zero φ hK hM ht h0, mul_zero]
 
 end Embedded
 
