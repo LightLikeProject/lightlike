@@ -830,6 +830,165 @@ theorem Walk.perm (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Boo
     · exact hfresh x (List.mem_append_right _ (List.mem_append_left _ (hmem x hx)))
     · exact hfresh x (List.mem_append_right _ (List.mem_append_right _ hx))
 
+/-- The relabelling of a cap joining the components `p` and `q` (the map of `Word.loopRun` at a cap). -/
+def capRel (p q : ℕ) (t : Bool) (x : ℕ × Bool) : ℕ × Bool := if x.1 = p ∨ x.1 = q then (p, t) else x
+
+/-- **A cap** on the components `p` (left leg) and `q`, closing no free loop (`p = q` only for a marked component):
+the merged component is marked when either was. -/
+theorem Walk.cap (a : kˣ) {A M C : List ℕ} {sA sC : List (ℕ × Bool)} {n p q : ℕ} {t₁ t₂ : Bool}
+    {O B : Module.End k (ModelSpace k)} (hW : Walk a (A ++ (M ++ C)) (sA ++ ([(p, t₁), (q, t₂)] ++ sC)) n B)
+    (hA : sA.length = A.length) (hM : M.length = 2) (hpq : p = q → t₁ = true)
+    (hO : IsLocal M.sum ([] : List ℕ).sum O) (hS : O * jAt a M 1 = O * jAt a M 0) :
+    Walk a (A ++ ([] ++ C)) (sA.map (capRel p q (t₁ || t₂)) ++ ([] ++ sC.map (capRel p q (t₁ || t₂)))) n
+      (sh A.sum O * B) := by
+  obtain ⟨hlen, htru, hfal, hpair, hcons, hfresh⟩ := hW
+  set sM : List (ℕ × Bool) := [(p, t₁), (q, t₂)]
+  set f := capRel p q (t₁ || t₂)
+  have hC : sC.length = C.length := by simp [sM] at hlen; omega
+  have hlc : (A ++ (M ++ C)).length = A.length + 2 + C.length := by simp [hM]; omega
+  have stL : (sA ++ (sM ++ sC)).getD A.length (0, true) = (p, t₁) := by
+    have := getD_mid sA sM sC (0, true) (u := 0) (by simp [sM]); rw [hA] at this; simpa [sM] using this
+  have stR : (sA ++ (sM ++ sC)).getD (A.length + 1) (0, true) = (q, t₂) := by
+    have := getD_mid sA sM sC (0, true) (u := 1) (by simp [sM]); rw [hA] at this; simpa [sM] using this
+  have memL : (p, t₁) ∈ sA ++ (sM ++ sC) := by simp [sM]
+  have memR : (q, t₂) ∈ sA ++ (sM ++ sC) := by simp [sM]
+  have slide : sh A.sum O * (jAt a (A ++ (M ++ C)) (A.length + 1) * B) =
+      sh A.sum O * (jAt a (A ++ (M ++ C)) (A.length + 0) * B) := by
+    rw [jAt_mid a A M C (by omega), jAt_mid a A M C (by omega), ← mul_assoc, ← mul_assoc, ← sh_mul, ← sh_mul, hS]
+  -- every strand of the two components sends its projector to the left leg
+  have KF : ∀ i < (A ++ (M ++ C)).length, ((sA ++ (sM ++ sC)).getD i (0, true)).1 = p ∨
+      ((sA ++ (sM ++ sC)).getD i (0, true)).1 = q →
+      sh A.sum O * (jAt a (A ++ (M ++ C)) i * B) = sh A.sum O * (jAt a (A ++ (M ++ C)) (A.length + 0) * B) := by
+    intro i hi hid
+    have hx := getD_mem (show i < (sA ++ (sM ++ sC)).length by rw [hlen]; exact hi) (0, true)
+    rcases hid with hid | hid
+    · cases ht : t₁
+      · rw [Nat.add_zero, hfal A.length (by omega) i hi (by rw [stL, ht]) (by rw [stL, hid])]
+      · rw [Nat.add_zero, htru A.length (by omega) (by rw [stL, ht]),
+          htru i hi (by rw [hcons _ hx _ memL hid, ht])]
+    · rw [← slide]
+      cases ht : t₂
+      · rw [hfal (A.length + 1) (by omega) i hi (by rw [stR, ht]) (by rw [stR, hid])]
+      · rw [htru (A.length + 1) (by omega) (by rw [stR, ht]), htru i hi (by rw [hcons _ hx _ memR hid, ht])]
+  have anch : (t₁ || t₂) = true → sh A.sum O * (jAt a (A ++ (M ++ C)) (A.length + 0) * B) = sh A.sum O * B := by
+    intro h
+    rcases Bool.or_eq_true_iff.mp h with h | h
+    · rw [Nat.add_zero, htru A.length (by omega) (by rw [stL, h])]
+    · rw [← slide, htru (A.length + 1) (by omega) (by rw [stR, h])]
+  have rd : ∀ j < (A ++ ([] ++ C)).length, phi A.length 2 0 j < (A ++ (M ++ C)).length ∧
+      (phi A.length 2 0 j < A.length ∨ A.length + 2 ≤ phi A.length 2 0 j) ∧
+      (sA.map f ++ ([] ++ sC.map f)).getD j (0, true) = f ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)) ∧
+      jAt a (A ++ ([] ++ C)) j * (sh A.sum O * B) = sh A.sum O * (jAt a (A ++ (M ++ C)) (phi A.length 2 0 j) * B) := by
+    intro j hj
+    have ho : j < A.length ∨ A.length + ([] : List ℕ).length ≤ j := by simp
+    have hp := phi_out (m := 2) (len := C.length) ho (by simp at hj; omega)
+    refine ⟨by omega, hp.2, ?_, ?_⟩
+    · have := read_out f (M := M) (T := []) (sM := sM) (0, true) hA (by simp [sM, hM]) rfl hj hC ho
+      rwa [hM] at this
+    · have := jAt_out a A M [] C hO ho B; rwa [hM] at this
+  have fst_f : ∀ x : ℕ × Bool, (f x).1 = if x.1 = p ∨ x.1 = q then p else x.1 := by
+    intro x; simp only [f, capRel]; split_ifs <;> rfl
+  have snd_f : ∀ x : ℕ × Bool, (f x).2 = if x.1 = p ∨ x.1 = q then (t₁ || t₂) else x.2 := by
+    intro x; simp only [f, capRel]; split_ifs <;> rfl
+  -- an old strand outside the cap is not on a leg
+  have legid : ∀ i < (A ++ (M ++ C)).length, ¬ (i < A.length ∨ A.length + 2 ≤ i) →
+      ((sA ++ (sM ++ sC)).getD i (0, true)).1 = p ∨ ((sA ++ (sM ++ sC)).getD i (0, true)).1 = q := by
+    intro i hi ho
+    rcases (show i = A.length ∨ i = A.length + 1 by omega) with rfl | rfl
+    · left; rw [stL]
+    · right; rw [stR]
+  have inv : ∀ i < (A ++ (M ++ C)).length, (i < A.length ∨ A.length + 2 ≤ i) →
+      ∃ j < (A ++ ([] ++ C)).length, phi A.length 2 0 j = i := by
+    intro i hi ho
+    obtain ⟨j, hj, -, hφ⟩ := phi_inv (t := 0) (len := C.length) ho (by omega)
+    exact ⟨j, by simp; omega, hφ⟩
+  refine ⟨by simp [hA, hC], ?_, ?_, ?_, ?_, ?_⟩
+  · intro j hj hfj
+    obtain ⟨h1, -, h3, h4⟩ := rd j hj
+    rw [h3, snd_f] at hfj
+    rw [h4]
+    split_ifs at hfj with hid
+    · rw [KF _ h1 hid, anch hfj]
+    · rw [htru _ h1 hfj]
+  · intro j hj i hi hfj hid
+    obtain ⟨h1, -, h3, h4⟩ := rd j hj
+    obtain ⟨h1', -, h3', h4'⟩ := rd i hi
+    rw [h3, snd_f] at hfj
+    rw [h3, h3', fst_f, fst_f] at hid
+    rw [h4, h4']
+    by_cases hj' : ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)).1 = p ∨
+        ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)).1 = q
+    · rw [if_pos hj'] at hid
+      have hi' : ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 i) (0, true)).1 = p ∨
+          ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 i) (0, true)).1 = q := by
+        by_contra hn; rw [if_neg hn] at hid; exact hn (Or.inl hid)
+      rw [KF _ h1 hj', KF _ h1' hi']
+    · rw [if_neg hj'] at hfj hid
+      have hi' : ¬ (((sA ++ (sM ++ sC)).getD (phi A.length 2 0 i) (0, true)).1 = p ∨
+          ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 i) (0, true)).1 = q) := by
+        intro hn; rw [if_pos hn] at hid; exact hj' (Or.inl hid.symm)
+      rw [if_neg hi'] at hid
+      rw [hfal _ h1 _ h1' hfj hid]
+  · intro j hj hfj
+    obtain ⟨h1, ho1, h3, -⟩ := rd j hj
+    rw [h3, snd_f] at hfj
+    rw [h3, fst_f]
+    by_cases hj' : ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)).1 = p ∨
+        ((sA ++ (sM ++ sC)).getD (phi A.length 2 0 j) (0, true)).1 = q
+    · rw [if_pos hj'] at hfj ⊢
+      simp only [Bool.or_eq_false_iff] at hfj
+      have hne : p ≠ q := fun h => by rw [hpq h] at hfj; exact Bool.noConfusion hfj.1
+      obtain ⟨i₁, hi₁, hn₁, hd₁⟩ := hpair A.length (by omega) (by rw [stL]; exact hfj.1)
+      obtain ⟨i₂, hi₂, hn₂, hd₂⟩ := hpair (A.length + 1) (by omega) (by rw [stR]; exact hfj.2)
+      rw [stL] at hd₁; rw [stR] at hd₂
+      have ho₁ : i₁ < A.length ∨ A.length + 2 ≤ i₁ := by
+        by_contra hn
+        rcases (show i₁ = A.length ∨ i₁ = A.length + 1 by omega) with rfl | rfl
+        · exact hn₁ rfl
+        · rw [stR] at hd₁; exact hne hd₁.symm
+      have ho₂ : i₂ < A.length ∨ A.length + 2 ≤ i₂ := by
+        by_contra hn
+        rcases (show i₂ = A.length ∨ i₂ = A.length + 1 by omega) with rfl | rfl
+        · rw [stL] at hd₂; exact hne hd₂
+        · exact hn₂ rfl
+      rcases hj' with hjp | hjq
+      · obtain ⟨j₀, hj₀, hφ⟩ := inv i₂ hi₂ ho₂
+        refine ⟨j₀, hj₀, fun h => ?_, ?_⟩
+        · rw [h] at hφ; rw [hφ, hd₂] at hjp; exact hne hjp.symm
+        · rw [(rd j₀ hj₀).2.2.1, hφ, fst_f, if_pos (Or.inr hd₂)]
+      · obtain ⟨j₀, hj₀, hφ⟩ := inv i₁ hi₁ ho₁
+        refine ⟨j₀, hj₀, fun h => ?_, ?_⟩
+        · rw [h] at hφ; rw [hφ, hd₁] at hjq; exact hne hjq
+        · rw [(rd j₀ hj₀).2.2.1, hφ, fst_f, if_pos (Or.inl hd₁)]
+    · rw [if_neg hj'] at hfj ⊢
+      obtain ⟨i₀, hi₀, hne, hid⟩ := hpair _ h1 hfj
+      have ho : i₀ < A.length ∨ A.length + 2 ≤ i₀ := by
+        by_contra hn; rw [← hid] at hj'; exact hj' (legid i₀ hi₀ hn)
+      obtain ⟨j₀, hj₀, hφ⟩ := inv i₀ hi₀ ho
+      refine ⟨j₀, hj₀, fun h => hne (by rw [← hφ, h]), ?_⟩
+      rw [(rd j₀ hj₀).2.2.1, hφ, fst_f, hid, if_neg hj']
+  · intro x hx y hy hxy
+    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩
+    · simp at hx
+    rcases mem_out hy with hy | ⟨y₀, hy₀, rfl⟩
+    · simp at hy
+    rw [fst_f, fst_f] at hxy
+    rw [snd_f, snd_f]
+    by_cases h₀ : x₀.1 = p ∨ x₀.1 = q
+    · have h₁ : y₀.1 = p ∨ y₀.1 = q := by
+        by_contra hn; rw [if_pos h₀, if_neg hn] at hxy; exact hn (Or.inl hxy.symm)
+      rw [if_pos h₀, if_pos h₁]
+    · have h₁ : ¬ (y₀.1 = p ∨ y₀.1 = q) := by
+        intro hn; rw [if_neg h₀, if_pos hn] at hxy; exact h₀ (Or.inl hxy)
+      rw [if_neg h₀, if_neg h₁] at hxy ⊢
+      exact hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy
+  · intro x hx
+    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩
+    · simp at hx
+    rw [fst_f]; split_ifs
+    · exact hfresh _ memL
+    · exact hfresh x₀ (mem_of_sub hx₀)
+
 end walk
 
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
