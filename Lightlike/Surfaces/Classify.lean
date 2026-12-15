@@ -461,6 +461,19 @@ theorem stdModel_eq_of_inv {b b' : Bool} {n n' : ℕ} (ho : b = true ↔ b' = tr
   · rw [euler2_stdModel_true, euler2_stdModel_true] at he
     exact ⟨rfl, by omega⟩
 
+/-- **The Euler characteristics of the standard models, counted by the genus**: the sphere with
+`g` handles has `χ = 2 − 2g` for every `g`, and the connected sum of `g ≥ 1` projective planes has
+`χ = 2 − g`. Here `g` is the number of projective planes, as for Hatcher's `N_g` (Algebraic
+Topology, p. 147); the model with `g` projective planes is `stdModel false (g - 1)`, whose index
+counts the planes after the first (`euler2_stdModel_false` gives `1 − k` for `k + 1` planes).
+`euler2` is the number of vertices minus edges plus triangles of the model. -/
+theorem euler2_stdModel_genus :
+    (∀ g : ℕ, euler2 (stdModel true g) = 2 - 2 * (g : ℤ)) ∧
+      ∀ g : ℕ, 1 ≤ g → euler2 (stdModel false (g - 1)) = 2 - (g : ℤ) := by
+  refine ⟨fun g => euler2_stdModel_true g, fun g hg => ?_⟩
+  rw [euler2_stdModel_false]
+  omega
+
 /-- **The standard model is unique**: a complex related by moves to two placed standard models
 has the same model twice (moves preserve orientability and the Euler characteristic). -/
 theorem classify_unique {L : Finset (Finset V)} {b b' : Bool} {n n' : ℕ} {f f' : ℕ ↪ V}
