@@ -1764,7 +1764,7 @@ milestones:
       - id: p2
         kind: piece
         text: "2-4 recoupling identity (the 4D analogue of the 6j orthogonality)"
-        decls: [Lightlike.SpinFoam.Move24.lhs_eq_ev_NL24, Lightlike.SpinFoam.Move24.sumB_eq_ev_QB]
+        decls: [Lightlike.SpinFoam.Move24.lhs_eq_ev_NL24, Lightlike.SpinFoam.Move24.sumB_eq_ev_QB, Lightlike.SpinFoam.Move24.ev_NL_eq_QB]
       - id: p3
         kind: piece
         text: "1-5 recoupling identity"
@@ -1782,6 +1782,7 @@ milestones:
         kind: trust
         text: "Numerical verification for small spins: the invariance statements are checked by kernel computation on explicit 4-spheres"
         decls: [Lightlike.SpinFoam.amplitudeGF_move33_example, Lightlike.SpinFoam.amplitudeGF_move24_example, Lightlike.SpinFoam.amplitudeGF_move15_example]
+        gap: "the examples instantiate the invariance theorems on explicit 4-spheres and compute neither state sum. An independent evaluation (the BF state sum with fixed spins, internal tetrahedra integrated as invariant projectors of real spin-j representations, no 15j and no library code) gives equal sums before and after the 3-3 move at 18 points (integer boundary spins 1 and 2, random boundary states), to 4e-14; the 2-4 and 1-5 moves and half-integer spins are not checked, and no published value can be opened."
       - id: t2
         kind: trust
         text: "A perturbed 15j (vertex amplitude) is shown to violate the 3-3 identity"
@@ -1880,7 +1881,7 @@ milestones:
       - id: p4
         kind: piece
         text: "Action on 4-valent intertwiners: the image of an intertwiner is a Spin(4) intertwiner, with fusion coefficients given in closed form and their selection rule"
-        decls: [Lightlike.Spin4.eprlIntertwiner, Lightlike.Spin4.eprlIntertwiner_isSpin4Intertwiner, Lightlike.Spin4.eprlIntertwiner_injective_iff, Lightlike.Spin4.fusion, Lightlike.Spin4.fusion_eq, Lightlike.Spin4.fusion_eq_zero, Lightlike.Spin4.eprlRecoupling_singlet]
+        decls: [Lightlike.Spin4.eprlIntertwiner, Lightlike.Spin4.eprlIntertwiner_isSpin4Intertwiner, Lightlike.Spin4.eprlIntertwiner_injective_iff, Lightlike.Spin4.fusion, Lightlike.Spin4.fusion_eq, Lightlike.Spin4.fusion_eq_zero, Lightlike.Spin4.eprlRecoupling_singlet, Lightlike.Spin4.fusion_eq_nineJSym]
       - id: p5
         kind: piece
         text: "The weak linear simplicity constraint holds on the image of the EPRL map for 0 < γ < 1 and EPRL labels, and holds only for EPRL labels"
@@ -1890,6 +1891,7 @@ milestones:
         text: "Fusion coefficients agree with published values"
         decls: [Lightlike.Spin4.Test.fusion_third, Lightlike.Spin4.Test.fusion_nineJ_third]
         hint: "Only loosely met: f(0;0,0) = 2/3 is a hand-derived closed form and fusion_nineJ_third cross-checks against a 9j built from the 6j; no literal table from a paper."
+        gap: "no published value: the sources that can be opened (Alesci-Bianchi-Magliaro-Perini arXiv:0809.3718, the closed 9j form and asymptotics; Dona-Sarno arXiv:1807.03066, a timing table) give no fusion-coefficient numbers. An independent evaluation (CG coefficients from the Condon-Shortley definition, fusion from its definition, no library code) agrees with fusion_third, with fusion_eq_nineJSym at 4562 small-spin points and with |ABMP eqs. (7)-(8)| to 1e-15; that is a cross-check, not a published value."
       - id: t2
         kind: trust
         text: "A non-EPRL label assignment is shown to violate the simplicity constraint"
