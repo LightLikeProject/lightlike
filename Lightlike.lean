@@ -353,6 +353,7 @@ import Lightlike.Dirac.SpinLiftSmooth
 import Lightlike.Dirac.SpinorBundle
 import Lightlike.Dirac.SpinorLichnerowicz
 import Lightlike.Engine.Bridge15j
+import Lightlike.Engine.BridgeX
 import Lightlike.Engine.Bridges
 import Lightlike.Engine.Eval
 import Lightlike.Engine.FreeRibbon
