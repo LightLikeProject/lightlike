@@ -117,7 +117,8 @@ lemma CircDom.continuous_deriv {L : ℝ} {ψ : ℝ → ℂ} (h : CircDom L ψ) :
 lemma circComm_apply {f ψ : ℝ → ℂ} {x : ℝ} (hf : DifferentiableAt ℝ f x) (hψ : DifferentiableAt ℝ ψ x) :
     circComm f ψ x = -Complex.I * deriv f x * ψ x := by
   have h := hf.hasDerivAt.mul hψ.hasDerivAt
-  simp only [circComm, circDirac, h.deriv]
+  simp only [circComm, circDirac]
+  rw [show deriv (fun y => f y * ψ y) x = _ from h.deriv]
   ring
 
 lemma norm_circComm_sq {L : ℝ} {f ψ : ℝ → ℂ} (hf : CircDom L f) (hψ : CircDom L ψ) (x : ℝ) :
@@ -152,8 +153,7 @@ lemma circL2_circComm_le {L : ℝ} (hL : 0 < L) {f ψ : ℝ → ℂ} (hf : CircD
       fun x _ => mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (hB x) 2) (by positivity)
   rw [circL2_circComm hf hψ, circL2, intervalIntegral.integral_const_mul] at *
   calc √(∫ x in (0 : ℝ)..L, ‖deriv f x‖ ^ 2 * ‖ψ x‖ ^ 2)
-      ≤ √(B ^ 2 * ∫ x in (0 : ℝ)..L, ‖ψ x‖ ^ 2) := Real.sqrt_le_sqrt (by
-        rw [← intervalIntegral.integral_const_mul]; exact hmono)
+      ≤ √(B ^ 2 * ∫ x in (0 : ℝ)..L, ‖ψ x‖ ^ 2) := Real.sqrt_le_sqrt hmono
     _ = B * √(∫ x in (0 : ℝ)..L, ‖ψ x‖ ^ 2) := by
         rw [Real.sqrt_mul (sq_nonneg B), Real.sqrt_sq hB0]
 
@@ -178,7 +178,7 @@ lemma contDiff_circBump (L x₀ δ : ℝ) : ContDiff ℝ ∞ (circBump L x₀ δ
     cos (2 * π * (x - x₀) / L)).sub contDiff_const)
 
 /-- Where the bump is nonzero, `x` is within `δ` of `x₀` modulo `L`. -/
-lemma exists_near_of_circBump_ne {L : ℝ} (hL : 0 < L) {x₀ δ x : ℝ} (hδ : δ ≤ L / 2)
+lemma exists_near_of_circBump_ne {L : ℝ} (hL : 0 < L) {x₀ δ x : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ L / 2)
     (h : circBump L x₀ δ x ≠ 0) : ∃ m : ℤ, |x - x₀ - m * L| < δ := by
   have hpos : cos (2 * π * δ / L) < cos (2 * π * (x - x₀) / L) := by
     by_contra hle
@@ -189,12 +189,11 @@ lemma exists_near_of_circBump_ne {L : ℝ} (hL : 0 < L) {x₀ δ x : ℝ} (hδ :
   push_neg at hge
   have e : cos (2 * π * (x - x₀) / L) = cos (2 * π * |x - x₀ - m * L| / L) := by
     rw [show 2 * π * |x - x₀ - m * L| / L = |2 * π * (x - x₀ - m * L) / L| by
-      rw [abs_div, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * π), abs_of_pos hL], Real.cos_abs,
-      show 2 * π * (x - x₀ - m * L) / L = 2 * π * (x - x₀) / L - (m : ℤ) * (2 * π) by field_simp; ring,
+      simp only [abs_div, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * π), abs_of_pos hL], Real.cos_abs,
+      show 2 * π * (x - x₀ - m * L) / L = 2 * π * (x - x₀) / L - (m : ℤ) * (2 * π) by field_simp,
       Real.cos_sub_int_mul_two_pi]
   have hle : cos (2 * π * |x - x₀ - m * L| / L) ≤ cos (2 * π * δ / L) :=
-    Real.cos_le_cos_of_nonneg_of_le_pi (by
-      have := (abs_nonneg _).trans hge; positivity)
+    Real.cos_le_cos_of_nonneg_of_le_pi (div_nonneg (by positivity) hL.le)
       (by rw [div_le_iff₀ hL]; nlinarith [Real.pi_pos])
       (by gcongr)
   linarith
@@ -204,7 +203,7 @@ lemma le_circCommNorm {L : ℝ} (hL : 0 < L) {f : ℝ → ℂ} (hf : CircDom L f
     ‖deriv f x₀‖ ≤ circCommNorm L f := by
   have hbdd := circCommNorm_bdd hL hf
   refine le_of_forall_lt_imp_le_of_dense fun c hc => ?_
-  rcases lt_or_le c 0 with hc0 | hc0
+  rcases lt_or_ge c 0 with hc0 | hc0
   · exact hc0.le.trans (le_csSup hbdd ⟨0, ⟨fun _ => rfl, contDiff_const⟩, by simp [circL2],
       by simp [circL2, circComm, circDirac]⟩)
   -- `δ`: `c < ‖f'‖` within `δ` of `x₀`
@@ -222,7 +221,9 @@ lemma le_circCommNorm {L : ℝ} (hL : 0 < L) {f : ℝ → ℂ} (hf : CircDom L f
     have hper : Function.Periodic (fun x => b x ^ 2) L := fun x => by
       simp only [b, circBump_periodic hL x₀ δ x]
     have e : J = ∫ x in (x₀ - L / 2)..(x₀ - L / 2 + L), b x ^ 2 := by
-      rw [hJ, hper.intervalIntegral_add_eq 0 (x₀ - L / 2), zero_add]
+      have h := hper.intervalIntegral_add_eq 0 (x₀ - L / 2)
+      rw [zero_add] at h
+      rw [hJ, h]
     have hin : 0 < ∫ x in (x₀ - δ)..(x₀ + δ), b x ^ 2 := by
       refine intervalIntegral.intervalIntegral_pos_of_pos_on ((hbc.pow 2).intervalIntegrable _ _)
         (fun x hx => pow_pos (Real.smoothTransition.pos_of_pos (sub_pos.2 ?_)) 2) (by linarith)
@@ -249,7 +250,7 @@ lemma le_circCommNorm {L : ℝ} (hL : 0 < L) {f : ℝ → ℂ} (hf : CircDom L f
   have hpt : ∀ x, c ^ 2 * ‖ψ x‖ ^ 2 ≤ ‖deriv f x‖ ^ 2 * ‖ψ x‖ ^ 2 := fun x => by
     by_cases hb : b x = 0
     · simp [hψdef, hb]
-    obtain ⟨m, hm⟩ := exists_near_of_circBump_ne hL (hδL.trans (by linarith)) hb
+    obtain ⟨m, hm⟩ := exists_near_of_circBump_ne hL hδ0.le (hδL.trans (by linarith)) hb
     have hd : deriv f x = deriv f (x - m * L) := ((deriv_periodic_of_periodic hf.1).sub_int_mul_eq m).symm
     have hlt : c < ‖deriv f (x - m * L)‖ :=
       hεc (by rw [Real.dist_eq, show x - m * L - x₀ = x - x₀ - m * L by ring]; exact hm.trans_le (min_le_left _ _))
@@ -261,7 +262,9 @@ lemma le_circCommNorm {L : ℝ} (hL : 0 < L) {f : ℝ → ℂ} (hf : CircDom L f
       continuous_const.mul ((continuous_norm.comp hψ.2.continuous).pow 2)
     have hc2 : Continuous fun x => ‖deriv f x‖ ^ 2 * ‖ψ x‖ ^ 2 :=
       ((continuous_norm.comp hf.continuous_deriv).pow 2).mul ((continuous_norm.comp hψ.2.continuous).pow 2)
-    have h := intervalIntegral.integral_mono_on hL.le (hc1.intervalIntegrable _ _) (hc2.intervalIntegrable _ _)
+    have h := intervalIntegral.integral_mono_on hL.le
+      (hc1.intervalIntegrable (μ := MeasureTheory.volume) 0 L)
+      (hc2.intervalIntegrable (μ := MeasureTheory.volume) 0 L)
       fun x _ => hpt x
     rw [intervalIntegral.integral_const_mul] at h
     have h1 : ∫ x in (0 : ℝ)..L, ‖ψ x‖ ^ 2 = 1 := by
@@ -301,14 +304,14 @@ lemma circSpecDist_bdd {L : ℝ} (hL : 0 < L) (p q : ℝ) :
     rintro r ⟨f, hf, h1, rfl⟩
     simpa using norm_sub_le_of_circ hf ((circCommNorm_le_one_iff hL hf).1 h1) p q 0⟩
 
-lemma contDiff_top_circFn (ω : ℝ) {k : ℝ} (hk : 1 < k) : ContDiff ℝ ∞ (circFn ω k) := by
+lemma contDiff_top_circFn (w : ℝ) {k : ℝ} (hk : 1 < k) : ContDiff ℝ ∞ (circFn w k) := by
   rw [contDiff_iff_contDiffAt]
   intro x
-  have h1 : ContDiffAt ℝ ∞ (fun x : ℝ => cos (ω * x) / k) x :=
+  have h1 : ContDiffAt ℝ ∞ (fun x : ℝ => cos (w * x) / k) x :=
     ((contDiff_const.mul contDiff_id).cos.div_const k).contDiffAt
-  have h2 : ContDiffAt ℝ ∞ arcsin ((fun x : ℝ => cos (ω * x) / k) x) :=
-    contDiffAt_arcsin (cos_div_ne_neg_one hk (ω * x)) (cos_div_ne_one hk (ω * x))
-  exact contDiffAt_const.mul (ContDiffAt.comp x h2 h1)
+  have h2 : ContDiffAt ℝ ∞ arcsin ((fun x : ℝ => cos (w * x) / k) x) :=
+    contDiffAt_arcsin (cos_div_ne_neg_one hk (w * x)) (cos_div_ne_one hk (w * x))
+  exact contDiffAt_const.mul (ContDiffAt.comp (g := arcsin) x h2 h1)
 
 /-- The smooth approximants `circFn`, translated and cast to `ℂ`, are test functions. -/
 lemma circDom_circFn {L : ℝ} (hL : 0 < L) {k : ℝ} (hk : 1 < k) (q : ℝ) :
@@ -319,9 +322,11 @@ lemma circDom_circFn {L : ℝ} (hL : 0 < L) {k : ℝ} (hk : 1 < k) (q : ℝ) :
     ⟨fun x => by simp only [hl.1 x],
       Complex.ofRealCLM.contDiff.comp ((contDiff_top_circFn _ hk).comp (contDiff_id.sub contDiff_const))⟩
   refine ⟨hd, (circCommNorm_le_one_iff hL hd).2 fun x => ?_⟩
+  have hdiff : DifferentiableAt ℝ (fun y => circFn (2 * π / L) k (y - q)) x :=
+    ((contDiff_top_circFn _ hk).comp (contDiff_id.sub contDiff_const)).differentiable (by simp) x
   have hdx : HasDerivAt (fun y => (circFn (2 * π / L) k (y - q) : ℂ))
-      (deriv (fun y => circFn (2 * π / L) k (y - q)) x : ℂ) x :=
-    (((contDiff_circFn _ hk).comp (contDiff_id.sub contDiff_const)).differentiable le_rfl x).hasDerivAt.ofReal_comp
+      ((deriv (fun y => circFn (2 * π / L) k (y - q)) x : ℝ) : ℂ) x :=
+    hdiff.hasDerivAt.ofReal_comp
   rw [hdx.deriv, Complex.norm_real, Real.norm_eq_abs]
   exact hl.2.2 x
 
@@ -363,7 +368,7 @@ theorem circSpecDist_eq_iInf {L : ℝ} (hL : 0 < L) (p q : ℝ) :
   have hne : Nonempty ℤ := ⟨0⟩
   have hbdd : BddBelow (Set.range fun m : ℤ => |p - q - m * L|) := ⟨0, by rintro _ ⟨m, rfl⟩; exact abs_nonneg _⟩
   refine le_antisymm (le_ciInf fun m => csSup_le ⟨_, 0, ⟨fun _ => rfl, contDiff_const⟩,
-      by simp [circCommNorm_eq hL ⟨fun _ => rfl, contDiff_const⟩], rfl⟩
+      (circCommNorm_le_one_iff hL ⟨fun _ => rfl, contDiff_const⟩).2 fun x => by simp, rfl⟩
     (by rintro r ⟨f, hf, h1, rfl⟩; exact norm_sub_le_of_circ hf ((circCommNorm_le_one_iff hL hf).1 h1) p q m)) ?_
   obtain ⟨m, hm⟩ := exists_int_abs_le_half hL p q
   refine (ciInf_le hbdd m).trans ?_
