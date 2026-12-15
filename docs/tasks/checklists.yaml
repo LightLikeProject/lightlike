@@ -238,8 +238,7 @@ milestones:
       - id: t2
         kind: trust
         text: "The Kerr metric with the coefficient of g_tφ halved is not Ricci-flat, while flipping its sign gives Kerr with −a, which is Ricci-flat"
-        decls: [Lightlike.ctrl_not_ricci_flat, Lightlike.ctrl_ricci_22, Lightlike.ctrlMetric, Lightlike.kerrMetric_neg, Lightlike.kerr_isVacuumSolution]
-        gap: "the halved-g_tφ control is shown not Ricci-flat at one point only (M=1, a=1/2, r=3, θ=π/2), and the sign flip is two theorems (kerrMetric_neg, kerr_isVacuumSolution M (-a))"
+        decls: [Lightlike.ctrl_not_ricci_flat, Lightlike.ctrl_ricci_22, Lightlike.ctrlMetric, Lightlike.kerrMetric_neg, Lightlike.kerr_isVacuumSolution, Lightlike.ricci_kerr]
         hint: "The halved-g_tφ control is at M = 1, a = 1/2, r = 3, θ = π/2 only; the sign flip is two theorems (kerrMetric_neg, kerr_isVacuumSolution M (-a)), not one."
       - id: c1
         kind: catalogue
