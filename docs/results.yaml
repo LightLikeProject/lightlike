@@ -2655,7 +2655,7 @@
   title: Every representation of the CAR over R^{2n} is unitarily equivalent to the Jordan-Wigner representation tensored with the identity of a Hilbert space K, and it is irreducible iff K is one-dimensional; over R^{2n+1} the last generator becomes I_n tensored with a self-adjoint unitary of K
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/CARUnique.lean
-  decls: [Lightlike.OperatorAlgebras.car_unitarily_equivalent_jordanWigner, Lightlike.OperatorAlgebras.isIrreducibleCAR_iff, Lightlike.OperatorAlgebras.car_odd_unitarily_equivalent]
+  decls: [Lightlike.OperatorAlgebras.car_unitarily_equivalent_jordanWigner, Lightlike.OperatorAlgebras.isIrreducibleCAR_iff, Lightlike.OperatorAlgebras.nontrivial_and_isIrreducibleCAR_iff, Lightlike.OperatorAlgebras.car_odd_unitarily_equivalent]
   status: proven
   tier: established
   source:
