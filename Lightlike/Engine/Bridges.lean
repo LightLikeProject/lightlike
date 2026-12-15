@@ -691,6 +691,145 @@ theorem Walk.absorb (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × B
     · rw [hsT x hx]; exact Nat.lt_succ_self n
     · rw [markOne_fst]; exact Nat.lt_succ_of_lt (hfresh x₀ (mem_of_sub hx₀))
 
+/-- **A cup**: its two legs form a fresh unmarked component, and their projectors agree below it. -/
+theorem Walk.cup (a : kˣ) {A T C : List ℕ} {sA sT sC : List (ℕ × Bool)} {n : ℕ}
+    {O B : Module.End k (ModelSpace k)} (hW : Walk a (A ++ ([] ++ C)) (sA ++ ([] ++ sC)) n B)
+    (hA : sA.length = A.length) (hT : sT.length = T.length) (h2 : 2 ≤ T.length)
+    (hsT : ∀ x ∈ sT, x = (n, false)) (hO : IsLocal ([] : List ℕ).sum T.sum O)
+    (hS : ∀ u < T.length, ∀ u' < T.length, jAt a T u * O = jAt a T u' * O) :
+    Walk a (A ++ (T ++ C)) (sA.map id ++ (sT ++ sC.map id)) (n + 1) (sh A.sum O * B) := by
+  obtain ⟨hlen, htru, hfal, hpair, hcons, hfresh⟩ := hW
+  have hC : sC.length = C.length := by simp at hlen; omega
+  have hM : ([] : List (ℕ × Bool)).length = ([] : List ℕ).length := rfl
+  have hleg : ∀ j < (A ++ (T ++ C)).length, ¬ (j < A.length ∨ A.length + T.length ≤ j) →
+      (sA.map id ++ (sT ++ sC.map id)).getD j (0, true) = (n, false) := by
+    intro j hj ho
+    obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+    rw [← hA, read_leg _ sA sT sC _ (by omega)]
+    exact hsT _ (getD_mem (by omega) _)
+  have hold : ∀ j < (A ++ (T ++ C)).length, (j < A.length ∨ A.length + T.length ≤ j) →
+      phi A.length 0 T.length j < (A ++ ([] ++ C)).length ∧
+      ((sA.map id ++ (sT ++ sC.map id)).getD j (0, true)) =
+        (sA ++ ([] ++ sC)).getD (phi A.length 0 T.length j) (0, true) ∧
+      ((sA ++ ([] ++ sC)).getD (phi A.length 0 T.length j) (0, true)).1 < n := by
+    intro j hj ho
+    have hp := phi_out (m := 0) (len := C.length) ho (by simp at hj; omega)
+    have hp' : phi A.length 0 T.length j < (A ++ ([] ++ C)).length := by simp; omega
+    exact ⟨hp', read_out id (M := []) (0, true) hA hM hT hj hC ho, hfresh _ (getD_mem (by rw [hlen]; exact hp') _)⟩
+  refine ⟨by simp [hA, hT, hC], ?_, ?_, ?_, ?_, ?_⟩
+  · intro j hj hfj
+    by_cases ho : j < A.length ∨ A.length + T.length ≤ j
+    · obtain ⟨hp, hr, -⟩ := hold j hj ho
+      rw [hr] at hfj
+      rw [jAt_out a A [] T C hO ho B, htru _ hp hfj]
+    · rw [hleg j hj ho] at hfj; exact Bool.noConfusion hfj
+  · intro j hj i hi hfj hid
+    by_cases ho : j < A.length ∨ A.length + T.length ≤ j
+    · obtain ⟨hp, hr, hlt⟩ := hold j hj ho
+      have hoi : i < A.length ∨ A.length + T.length ≤ i := by
+        by_contra hoi; rw [hleg i hi hoi, hr] at hid; rw [← hid] at hlt; exact lt_irrefl _ hlt
+      obtain ⟨hpi, hri, -⟩ := hold i hi hoi
+      rw [hr] at hfj; rw [hr, hri] at hid
+      rw [jAt_out a A [] T C hO ho B, jAt_out a A [] T C hO hoi B, hfal _ hp _ hpi hfj hid]
+    · have hoi : ¬ (i < A.length ∨ A.length + T.length ≤ i) := by
+        intro hoi
+        obtain ⟨-, hri, hlt⟩ := hold i hi hoi
+        rw [hleg j hj ho, hri] at hid; rw [hid] at hlt; exact lt_irrefl _ hlt
+      obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      obtain ⟨u', rfl⟩ : ∃ u', i = A.length + u' := ⟨i - A.length, by omega⟩
+      rw [jAt_mid a A T C (by omega), jAt_mid a A T C (by omega), ← mul_assoc, ← mul_assoc, ← sh_mul, ← sh_mul,
+        hS u (by omega) u' (by omega)]
+  · intro j hj hfj
+    by_cases ho : j < A.length ∨ A.length + T.length ≤ j
+    · obtain ⟨hp, hr, -⟩ := hold j hj ho
+      rw [hr] at hfj ⊢
+      obtain ⟨i₀, hi₀, hne, hid⟩ := hpair _ hp hfj
+      obtain ⟨j₀, hj₀, hoj₀, hφ⟩ := phi_inv (m := 0) (t := T.length) (len := C.length)
+        (show i₀ < A.length ∨ A.length + 0 ≤ i₀ by omega) (by simp at hi₀; omega)
+      refine ⟨j₀, by simp; omega, fun h => hne (by rw [← hφ, h]), ?_⟩
+      rw [(hold j₀ (by simp; omega) hoj₀).2.1, hφ, hid]
+    · obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      refine ⟨A.length + (if u = 0 then 1 else 0), by simp; split_ifs <;> omega, by split_ifs <;> omega, ?_⟩
+      rw [hleg _ (by simp; split_ifs <;> omega) (by split_ifs <;> omega), hleg _ hj ho]
+  · intro x hx y hy hxy
+    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩ <;> rcases mem_out hy with hy | ⟨y₀, hy₀, rfl⟩
+    · rw [hsT x hx, hsT y hy]
+    · rw [hsT x hx] at hxy
+      exact absurd (hxy ▸ hfresh y₀ (mem_of_sub hy₀)) (lt_irrefl _)
+    · rw [hsT y hy] at hxy
+      exact absurd (hxy ▸ hfresh x₀ (mem_of_sub hx₀)) (lt_irrefl _)
+    · exact hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy
+  · intro x hx
+    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩
+    · rw [hsT x hx]; exact Nat.lt_succ_self n
+    · exact Nat.lt_succ_of_lt (hfresh x₀ (mem_of_sub hx₀))
+
+/-- **A crossing or a twist**: a slice permuting its strands by an involution `π`, each projector passing it. -/
+theorem Walk.perm (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Bool)} {n : ℕ}
+    {O B : Module.End k (ModelSpace k)} (hW : Walk a (A ++ (M ++ C)) (sA ++ (sM ++ sC)) n B)
+    (hA : sA.length = A.length) (hM : sM.length = M.length) (hT : T.length = M.length) (hsT : sT.length = sM.length)
+    (π : ℕ → ℕ) (hπ : ∀ u < M.length, π u < M.length ∧ π (π u) = u)
+    (hsπ : ∀ u < M.length, sT.getD u (0, true) = sM.getD (π u) (0, true)) (hmem : ∀ x ∈ sT, x ∈ sM)
+    (hO : IsLocal M.sum T.sum O) (hP : ∀ u < M.length, jAt a T u * O = O * jAt a M (π u)) :
+    Walk a (A ++ (T ++ C)) (sA ++ (sT ++ sC)) n (sh A.sum O * B) := by
+  obtain ⟨hlen, htru, hfal, hpair, hcons, hfresh⟩ := hW
+  have hC : sC.length = C.length := by simp at hlen; omega
+  -- the position map
+  let Φ : ℕ → ℕ := fun j => if A.length ≤ j ∧ j < A.length + M.length then A.length + π (j - A.length) else j
+  have hΦ : ∀ j < (A ++ (T ++ C)).length, Φ j < (A ++ (M ++ C)).length ∧ Φ (Φ j) = j ∧
+      (sA ++ (sT ++ sC)).getD j (0, true) = (sA ++ (sM ++ sC)).getD (Φ j) (0, true) ∧
+      jAt a (A ++ (T ++ C)) j * (sh A.sum O * B) = sh A.sum O * (jAt a (A ++ (M ++ C)) (Φ j) * B) := by
+    intro j hj
+    simp only [List.length_append] at hj
+    by_cases hl : A.length ≤ j ∧ j < A.length + M.length
+    · obtain ⟨u, rfl⟩ : ∃ u, j = A.length + u := ⟨j - A.length, by omega⟩
+      have hu : u < M.length := by omega
+      obtain ⟨h1, h2⟩ := hπ u hu
+      simp only [Φ, if_pos hl, Nat.add_sub_cancel_left, if_pos (show A.length ≤ A.length + π u ∧
+        A.length + π u < A.length + M.length by omega), h2]
+      refine ⟨by simp; omega, rfl, ?_, ?_⟩
+      · rw [← hA, getD_mid sA sT sC _ (by omega), getD_mid sA sM sC _ (by omega), hsπ u hu]
+      · rw [jAt_mid a A T C (by omega), jAt_mid a A M C h1, ← mul_assoc, ← sh_mul, hP u hu, sh_mul, mul_assoc]
+    · simp only [Φ, if_neg hl]
+      have ho : j < A.length ∨ A.length + T.length ≤ j := by omega
+      have hr := read_out id (0, true) hA hM (hsT.trans (hM.trans hT.symm)) (by simp; omega) hC ho
+      simp only [List.map_id, id] at hr
+      have hφ : phi A.length M.length T.length j = j := by unfold phi; split_ifs <;> omega
+      refine ⟨by simp; omega, rfl, by rw [hr, hφ], ?_⟩
+      rw [jAt_out a A M T C hO ho B, hφ]
+  refine ⟨by simp [hA, hsT, hM, hT, hC], ?_, ?_, ?_, ?_, ?_⟩
+  · intro j hj hfj
+    obtain ⟨h1, -, h3, h4⟩ := hΦ j hj
+    rw [h3] at hfj; rw [h4, htru _ h1 hfj]
+  · intro j hj i hi hfj hid
+    obtain ⟨h1, -, h3, h4⟩ := hΦ j hj
+    obtain ⟨h1', -, h3', h4'⟩ := hΦ i hi
+    rw [h3] at hfj; rw [h3, h3'] at hid
+    rw [h4, h4', hfal _ h1 _ h1' hfj hid]
+  · intro j hj hfj
+    obtain ⟨h1, -, h3, -⟩ := hΦ j hj
+    rw [h3] at hfj ⊢
+    obtain ⟨i₀, hi₀, hne, hid⟩ := hpair _ h1 hfj
+    have hi₀' : i₀ < (A ++ (T ++ C)).length := by simp at hi₀ ⊢; omega
+    obtain ⟨g1, g2, g3, -⟩ := hΦ i₀ hi₀'
+    have hΦi : Φ (Φ i₀) = i₀ := g2
+    refine ⟨Φ i₀, by simp at g1 ⊢; omega, fun h => hne (by rw [← (hΦ j hj).2.1, ← h, hΦi]), ?_⟩
+    obtain ⟨-, -, g3', -⟩ := hΦ (Φ i₀) (by simp at g1 ⊢; omega)
+    rw [g3', hΦi, hid]
+  · intro x hx y hy hxy
+    have h : ∀ z ∈ sA ++ (sT ++ sC), z ∈ sA ++ (sM ++ sC) := by
+      intro z hz; simp only [List.mem_append] at hz ⊢; rcases hz with hz | hz | hz
+      · exact Or.inl hz
+      · exact Or.inr (Or.inl (hmem z hz))
+      · exact Or.inr (Or.inr hz)
+    exact hcons x (h x hx) y (h y hy) hxy
+  · intro x hx
+    simp only [List.mem_append] at hx
+    rcases hx with hx | hx | hx
+    · exact hfresh x (List.mem_append_left _ hx)
+    · exact hfresh x (List.mem_append_right _ (List.mem_append_left _ (hmem x hx)))
+    · exact hfresh x (List.mem_append_right _ (List.mem_append_right _ hx))
+
 end walk
 
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
