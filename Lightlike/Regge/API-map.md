@@ -23,6 +23,14 @@ non-degenerate lengths the Regge action is stationary under variations that fix 
 lengths exactly when the deficit angle vanishes at every interior edge [6]. Triangulations
 embedded in `ℝ³` solve these equations [7].
 
+In every dimension `n`, Schläfli's identity `Σ_{i<j} V_ij dθ_ij = 0` holds for every variation of
+the edge lengths of an `n`-simplex whose faces of dimension `n`, `n - 1` and `n - 2` have positive
+volume, the hinge volumes `V_ij` and the dihedral angles `θ_ij` computed from the Cayley–Menger
+matrix `Γ`: `cos θ_ij = X_ij / √(X_ii X_jj)` with `X = Γ⁻¹`. The proof is dimension-free: the rows
+of `X` sum to zero, and Jacobi's complementary minor identity gives `X_ii X_jj - X_ij² =
+det Γ_hinge / det Γ` [105] {6}. The regular `n`-simplex is non-degenerate, with dihedral angle
+`arccos (1/n)` [105].
+
 In four dimensions the dihedral angles of a 4-simplex are computed from its ten edge lengths and
 agree with Euclidean geometry [8], deficit angles are defined at triangles [9], Schläfli's identity
 holds [10], the Regge equations are the vanishing of the interior deficits [11], and flat
@@ -405,6 +413,8 @@ O(‖y − x‖⁵), uniformly for x in a compact set, and the same about the mi
 103. Lightlike/Regge/Lorentzian/ReggeEquations.lean - `ReggeLor.lorReggeAction_stationary_iff`
 104. Lightlike/Regge/Linear3/SecondOrderFamily.lean - `Regge.Linear3.regge_second_order_family`,
     `Regge.Linear3.regge_second_order_of_family`
+105. Lightlike/Regge/SchlaefliSimplex.lean - `Regge.Simplex.schlaefli_simplex`,
+    `Regge.Simplex.cmInv_minor`, `Regge.Simplex.nondeg_unit`, `Regge.Simplex.dihedral_unit`
 
 ## References
 
@@ -415,3 +425,5 @@ O(‖y − x‖⁵), uniformly for x in a compact set, and the same about the mi
    *Class. Quantum Grav.* 16 (1999) 1373.
 4. M. Roček, R. M. Williams, The quantization of Regge calculus, *Z. Phys. C* 21 (1981) 371.
 5. S. H. Christiansen, On the linearization of Regge calculus, *Numer. Math.* 119 (2011) 613.
+6. B. Dittrich, L. Freidel, S. Speziale, Linearized dynamics from the 4-simplex Regge action,
+   arXiv:0707.4513 (2007), eq. (8).

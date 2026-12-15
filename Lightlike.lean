@@ -1829,6 +1829,7 @@ import Lightlike.Regge.Gradient
 import Lightlike.Regge.Manifold
 import Lightlike.Regge.ReggeEquations
 import Lightlike.Regge.Schlaefli
+import Lightlike.Regge.SchlaefliSimplex
 import Lightlike.Regge.Tests
 import Lightlike.Regge.Winding
 import Lightlike.GR.KerrFirstLaw.Focusing
