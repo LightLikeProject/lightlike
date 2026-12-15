@@ -644,7 +644,7 @@
   file: Lightlike/Asymptotics/EPRL/EPRLFormula.lean
   decls: [Lightlike.Asymptotics.EPRL.eprlAsymptoticFormula]
   status: partial
-  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves case 1 (Regge data, Regge state) for 0 < γ < 1; case 3 for 0 < γ < 1 is LL-0119 (eprlCoh_exp_decay_of_no_gluing with norm_cohAmp_eq_one_iff); missing are γ > 1 and case 2."
+  gap: "Barrett, Dowdall, Fairbairn, Gomes and Hellmann (2009), Theorem 1, give the asymptotics for 0 < γ < 1 and γ > 1, in three cases (Regge data of a non-degenerate 4-simplex, vector geometries, and other data); the Lean proves case 1 (Regge data, Regge state) for 0 < γ < 1; case 3 for 0 < γ < 1 is LL-0119 (eprlCoh_exp_decay_of_no_gluing with norm_cohAmp_eq_one_iff), and case 3 for γ > 1 is eprlVertexHigh_coh_decay_of_no_gluing in EprlHighDecay.lean (in the same reading); missing are case 1 for γ > 1 and case 2."
   tier: frontier
   main: true
   source:

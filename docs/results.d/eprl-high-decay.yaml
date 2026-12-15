@@ -1,0 +1,13 @@
+- id: LL-XXXX-a
+  title: "For γ > 1 the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^{-M}) for every M when the data admit no SU(2) gluing solution for the spins k = j⁺ − j⁻"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/EPRL/EprlHighDecay.lean
+  decls: [Lightlike.Asymptotics.EPRL.eprlVertexHigh_coh_decay_of_no_gluing, Lightlike.Asymptotics.EPRL.eprlCohHigh_exp_decay_of_no_gluing, Lightlike.Asymptotics.EPRL.eprlCohHigh, Lightlike.Asymptotics.EPRL.prod_edgePsi_lt_one, Lightlike.Asymptotics.EPRL.eprlCohHigh_oneData_decay]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: bdfgh-2009, location: "eq. (22)", check: "supressed"}
+  review: kernel-checked
+  note: "Case 3 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann for γ > 1, in the reading used for 0 < γ < 1 (LL-0119). eprlCohHigh n m g is the γ > 1 vertex contracted with the coherent intertwiners (the left side of eprlVertexHigh_coherent); n and m are the doubled j⁺ and j⁻ of the ten edges. If no X in SU(2)^5 has |F_k(X)| = 1 for k = n − m, then λ^M |eprlCohHigh(λn, λm) g| → 0 for every M (eprlVertexHigh_coh_decay_of_no_gluing). The stronger bound C (λ+1)^20 q^λ with q < 1 is eprlCohHigh_exp_decay_of_no_gluing. Route, following the source's integral form (19): the vertex is a Spin(4)^5 integral of ten edge forms (eprlVertexHigh_edgeForms). Each edge form is (n+1)(m+1) times a Spin(4) integral of two leg amplitudes (edgeForm_eq_integral). With |c₀| ≤ 1 (proved, norm_c0Low_le, since Y_low stays abstract), each leg amplitude is bounded by SU(2) overlaps raised to the spins (norm_edgeAmp_smul_le). A profile equal to 1 makes the self-dual frames glue on every edge with k > 0 (prod_edgePsi_lt_one), and compactness gives a maximum below 1 (exists_prod_edgePsi_le). Non-vacuity: the identity data with doubled spins 2 and 1 on every edge (eprlCohHigh_oneData_decay, from oneData_not_glued). Wrong input: for m = n the hypothesis fails for all data (gluing_of_eq). Differences from the source: (1) the hypothesis is no SU(2) gluing solution for the spins k, not 'neither a non-degenerate 4-geometry nor a vector geometry'. By the source's (39) the γ > 1 critical points are those of (37), as for γ < 1. For data that satisfy closure the readings agree through the source's section 5.2, which is not formalized. (2) The spins are any m ≤ n rather than j^± = |1 ± γ| k/2, which is more general. (3) The sign (−1)^χ' and the normalisation are not compared; they do not affect o(λ^{-M})."
+  since: unreleased

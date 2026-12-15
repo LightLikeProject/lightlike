@@ -116,6 +116,8 @@ real part is positive semidefinite and the matrix is symmetric [57]. Racah's sum
 
 The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64].
 
+For γ > 1, the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^{-M}) for every M when the data admit no SU(2) gluing solution for the spins k = n − m. There is also an explicit bound C (λ+1)^20 q^λ with q < 1 [68].
+
 ## Lean References
 
 1. Lightlike/Asymptotics/Saddle.lean - `Asymptotics.disc_eq`, `Asymptotics.saddle_root`,
@@ -320,6 +322,10 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
    `PR.PonzanoReggeFormulaD` (half-integer base spins)
 67. Lightlike/Asymptotics/PonzanoReggeHalfTests.lean - `Asymptotics.ponzanoReggeFormulaD_half`,
    `Asymptotics.ponzanoReggeFormulaD_regular`
+68. Lightlike/Asymptotics/EPRL/EprlHighDecay.lean - `Asymptotics.EPRL.eprlVertexHigh_coh_decay_of_no_gluing`,
+    `Asymptotics.EPRL.eprlCohHigh_exp_decay_of_no_gluing`, `Asymptotics.EPRL.eprlCohHigh`,
+    `Asymptotics.EPRL.prod_edgePsi_lt_one`, `Asymptotics.EPRL.edgeForm_eq_integral`,
+    `Asymptotics.EPRL.eprlCohHigh_oneData_decay`
 
 ## References
 

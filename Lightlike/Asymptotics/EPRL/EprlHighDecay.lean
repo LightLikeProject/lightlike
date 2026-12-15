@@ -3,11 +3,24 @@ import Lightlike.Asymptotics.EPRL.Gluing
 import Lightlike.Asymptotics.EPRL.EprlHighEdgeForms
 import Lightlike.Asymptotics.EPRL.EprlHighLeg
 import Lightlike.Spin4.NodeProjector
+import Lightlike.Asymptotics.EPRL.Decay
 
 /-!
 # Decay of the coherent EPRL vertex for `γ > 1` without a gluing solution
 
-Work in progress: the pieces of the closed form of the edge forms of `eprlVertexHigh_edgeForms`.
+Case 3 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann (arXiv:0902.1170, eq. (22)) for
+`γ > 1`: without a gluing solution the coherent vertex is `o(λ^{−M})` for every `M`
+(`eprlVertexHigh_coh_decay_of_no_gluing`), with the exponential bound `C (λ+1)^20 q^λ`
+(`eprlCohHigh_exp_decay_of_no_gluing`).
+
+The route follows the source's integral form (19). `eprlVertexHigh_edgeForms` writes the vertex as a
+`Spin(4)⁵` integral of ten edge forms. Each edge form is a dimension factor times a `Spin(4)` integral of
+two leg amplitudes (`edgeForm_eq_integral`, through the resolution of the identity in coherent states).
+Each leg amplitude has modulus at most a product of `SU(2)` overlaps raised to the spins (`|c₀| ≤ 1`,
+`norm_edgeAmp_smul_le`), so at spins `λ n, λ m` the integrand is at most `Ψ^λ` for a continuous profile
+`Ψ ≤ 1` on the compact group `Spin(4)⁵ × Spin(4)¹⁰`. `Ψ = 1` at a point forces the self-dual frames
+`X = G₊` to glue on every edge with `k = n − m > 0` (`prod_edgePsi_lt_one`), so without a gluing solution
+`max Ψ < 1` (`exists_prod_edgePsi_le`).
 -/
 
 open Matrix Finset MeasureTheory
@@ -471,5 +484,328 @@ lemma legOvl_eq_one {M M' g : SU2} {k m : ℕ} (hk : 0 < k)
   have hak : ‖((M : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * g) 0 0‖ ^ k = 1 := by
     nlinarith [mul_le_mul_of_nonneg_left hb ha0]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hk.ne').mp hak
+
+
+/-- Equal normals stay equal under a common left rotation. -/
+lemma bloch_mul_left_eq {A B : SU2} (U : SU2)
+    (h : bloch (A : Matrix (Fin 2) (Fin 2) ℂ) = bloch (B : Matrix (Fin 2) (Fin 2) ℂ)) :
+    bloch ((U * A : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = bloch ((U * B : SU2) : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [← norm_overlap_eq_one_iff] at h ⊢
+  have hU : (U : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * U = 1 :=
+    Matrix.mem_unitaryGroup_iff'.mp (Matrix.specialUnitaryGroup_le_unitaryGroup U.2)
+  rw [Submonoid.coe_mul, Submonoid.coe_mul, conjTranspose_mul, Matrix.mul_assoc,
+    ← Matrix.mul_assoc (U : Matrix (Fin 2) (Fin 2) ℂ)ᴴ, hU, Matrix.one_mul]
+  exact h
+
+/-- Right multiplication by `ε` reverses the normal. -/
+lemma bloch_mul_epsSU2 (A : SU2) :
+    bloch ((A * epsSU2 : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = -bloch (A : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [Submonoid.coe_mul]
+  exact bloch_mul_epsMat A.2
+
+/-- Equal normals after an inverse left rotation. -/
+lemma bloch_inv_mul_eq {G H B : SU2}
+    (h : bloch ((G⁻¹ * H : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = bloch (B : Matrix (Fin 2) (Fin 2) ℂ)) :
+    bloch (H : Matrix (Fin 2) (Fin 2) ℂ) = bloch ((G * B : SU2) : Matrix (Fin 2) (Fin 2) ℂ) := by
+  have := bloch_mul_left_eq G h
+  rwa [mul_inv_cancel_left] at this
+
+/-- A product of numbers in `[0, 1]` equal to one has every factor equal to one. -/
+lemma prod_eq_one_of_le_one {ι : Type*} [DecidableEq ι] {s : Finset ι} {f : ι → ℝ} (h0 : ∀ i ∈ s, 0 ≤ f i)
+    (h1 : ∀ i ∈ s, f i ≤ 1) (hp : ∏ i ∈ s, f i = 1) : ∀ i ∈ s, f i = 1 := by
+  intro i hi
+  by_contra hne
+  have hlt : f i < 1 := lt_of_le_of_ne (h1 i hi) hne
+  have hrest : ∏ j ∈ s.erase i, f j ≤ 1 :=
+    Finset.prod_le_one₀ (fun j hj => h0 j (Finset.mem_of_mem_erase hj))
+      (fun j hj => h1 j (Finset.mem_of_mem_erase hj))
+  rw [← Finset.mul_prod_erase s f hi] at hp
+  nlinarith [mul_le_mul_of_nonneg_left hrest (h0 i hi)]
+
+lemma ovIn_le_one (G H : Spin4) (b : SU2) (k m : ℕ) : ovIn G H b k m ≤ 1 := legOvl_le_one _ _ _ _ _
+lemma ovOut_le_one (G H : Spin4) (b : SU2) (k m : ℕ) : ovOut G H b k m ≤ 1 := legOvl_le_one _ _ _ _ _
+lemma ovIn_nonneg (G H : Spin4) (b : SU2) (k m : ℕ) : 0 ≤ ovIn G H b k m := legOvl_nonneg _ _ _ _ _
+lemma ovOut_nonneg (G H : Spin4) (b : SU2) (k m : ℕ) : 0 ≤ ovOut G H b k m := legOvl_nonneg _ _ _ _ _
+
+lemma edgePsi_nonneg (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2) (X : Fin 5 → Spin4) (e : Fin 10)
+    (H : Spin4) : 0 ≤ edgePsi n m g X e H := by
+  unfold edgePsi; split_ifs <;> exact mul_nonneg (ovOut_nonneg _ _ _ _ _) (ovIn_nonneg _ _ _ _ _)
+
+lemma edgePsi_le_one (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2) (X : Fin 5 → Spin4) (e : Fin 10)
+    (H : Spin4) : edgePsi n m g X e H ≤ 1 := by
+  unfold edgePsi
+  split_ifs <;>
+  · calc _ ≤ (1 : ℝ) * 1 := mul_le_mul (ovOut_le_one _ _ _ _ _) (ovIn_le_one _ _ _ _ _)
+          (ovIn_nonneg _ _ _ _ _) zero_le_one
+      _ = 1 := one_mul 1
+
+/-- Two factors in `[0, 1]` with product one are both one. -/
+lemma eq_one_of_mul_eq_one {a b : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 1) (hb0 : 0 ≤ b) (hb : b ≤ 1) (h : a * b = 1) :
+    a = 1 ∧ b = 1 := by
+  constructor <;> nlinarith [mul_le_mul_of_nonneg_left hb ha0, mul_le_mul_of_nonneg_right ha hb0]
+
+/-- **A unit edge profile glues the self-dual frames of the edge** (for `k_e > 0`): the normals of
+`X_a g_ab ε` and `X_b g_ba` agree, with `X = G₊`. -/
+theorem bloch_frames_of_edgePsi_eq_one (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2) (X : Fin 5 → Spin4)
+    (e : Fin 10) (H : Spin4) (hk : 0 < n e - m e) (h1 : edgePsi n m g X e H = 1) :
+    bloch (((X (edgeSrc e)).1 * g e 0 * epsSU2 : SU2) : Matrix (Fin 2) (Fin 2) ℂ) =
+      bloch (((X (edgeTgt e)).1 * g e 1 : SU2) : Matrix (Fin 2) (Fin 2) ℂ) := by
+  unfold edgePsi at h1
+  split_ifs at h1
+  · obtain ⟨ho, hi⟩ := eq_one_of_mul_eq_one (ovOut_nonneg _ _ _ _ _) (ovOut_le_one _ _ _ _ _)
+      (ovIn_nonneg _ _ _ _ _) (ovIn_le_one _ _ _ _ _) h1
+    have ho' := (norm_overlap_eq_one_iff _ _).mp (legOvl_eq_one hk ho)
+    have hi' := (norm_overlap_eq_one_iff _ _).mp (legOvl_eq_one hk hi)
+    -- ho' : bloch (G_s⁻¹ H ε) = bloch g0 ;  hi' : bloch (G_t⁻¹ H) = bloch g1
+    rw [mul_assoc] at ho'
+    have a1 := bloch_inv_mul_eq ho'
+    have a2 := bloch_inv_mul_eq hi'
+    rw [bloch_mul_epsSU2] at a1
+    rw [bloch_mul_epsSU2, ← a2, ← a1, neg_neg]
+  · obtain ⟨ho, hi⟩ := eq_one_of_mul_eq_one (ovOut_nonneg _ _ _ _ _) (ovOut_le_one _ _ _ _ _)
+      (ovIn_nonneg _ _ _ _ _) (ovIn_le_one _ _ _ _ _) h1
+    have ho' := (norm_overlap_eq_one_iff _ _).mp (legOvl_eq_one hk ho)
+    have hi' := (norm_overlap_eq_one_iff _ _).mp (legOvl_eq_one hk hi)
+    rw [mul_assoc] at ho'
+    have a1 := bloch_inv_mul_eq ho'
+    have a2 := bloch_inv_mul_eq hi'
+    rw [bloch_mul_epsSU2] at a1
+    rw [bloch_mul_epsSU2, ← a2, ← a1]
+
+
+/-- **Without a gluing solution for the spins `k = n − m`, the edge profiles multiply to less than
+one** at every point of `Spin(4)⁵ × Spin(4)¹⁰`: a product equal to one would make every edge with
+`k_e > 0` glue for `X = G₊`, which would give `|F_k(G₊)| = 1`. -/
+theorem prod_edgePsi_lt_one (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2)
+    (h : ¬ ∃ X : Fin 5 → SU2, ‖cohAmp (n - m) (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (X a : Matrix (Fin 2) (Fin 2) ℂ))‖ = 1)
+    (X : Fin 5 → Spin4) (H : Fin 10 → Spin4) : ∏ e, edgePsi n m g X e (H e) < 1 := by
+  refine lt_of_le_of_ne (Finset.prod_le_one₀ (fun e _ => edgePsi_nonneg _ _ _ _ _ _)
+    (fun e _ => edgePsi_le_one _ _ _ _ _ _)) fun hp => h ⟨fun a => (X a).1, ?_⟩
+  have he := prod_eq_one_of_le_one (fun e _ => edgePsi_nonneg n m g X e (H e))
+    (fun e _ => edgePsi_le_one n m g X e (H e)) hp
+  have hg : IsSU2Data (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ)) := fun e s => (g e s).2
+  unfold cohAmp
+  rw [norm_prod]
+  refine Finset.prod_eq_one fun e _ => ?_
+  rw [norm_pow, Pi.sub_apply]
+  rcases Nat.eq_zero_or_pos (n e - m e) with hk | hk
+  · rw [hk, pow_zero]
+  · have hb := bloch_frames_of_edgePsi_eq_one n m g X e (H e) hk (he e (Finset.mem_univ _))
+    rw [(norm_prop_eq_one_iff hg (fun a => (X a).1) e).mpr (by simpa [frameSrc, frameTgt] using hb), one_pow]
+
+
+lemma continuous_entry_ct_mul {α : Type*} [TopologicalSpace α] {A B : α → Matrix (Fin 2) (Fin 2) ℂ}
+    (hA : Continuous A) (hB : Continuous B) : Continuous fun x => ((A x)ᴴ * B x) 0 0 :=
+  (hA.matrix_conjTranspose.matrix_mul hB).matrix_elem 0 0
+
+lemma continuous_legOvl {α : Type*} [TopologicalSpace α] {M M' : α → Matrix (Fin 2) (Fin 2) ℂ}
+    (hM : Continuous M) (hM' : Continuous M') (b : Matrix (Fin 2) (Fin 2) ℂ) (k m : ℕ) :
+    Continuous fun x => legOvl (M x) (M' x) b k m := by
+  unfold legOvl
+  exact ((continuous_entry_ct_mul hM continuous_const).norm.pow k).mul
+    ((continuous_entry_ct_mul hM (hM'.matrix_mul continuous_const)).norm.pow m)
+
+lemma continuous_ovIn {α : Type*} [TopologicalSpace α] {G H : α → Spin4} (hG : Continuous G)
+    (hH : Continuous H) (b : SU2) (k m : ℕ) : Continuous fun x => ovIn (G x) (H x) b k m := by
+  unfold ovIn
+  exact continuous_legOvl (continuous_subtype_val.comp (hG.fst.inv.mul hH.fst))
+    (continuous_subtype_val.comp (hG.snd.inv.mul hH.snd)) _ k m
+
+lemma continuous_ovOut {α : Type*} [TopologicalSpace α] {G H : α → Spin4} (hG : Continuous G)
+    (hH : Continuous H) (b : SU2) (k m : ℕ) : Continuous fun x => ovOut (G x) (H x) b k m := by
+  unfold ovOut
+  exact continuous_legOvl (continuous_subtype_val.comp ((hG.fst.inv.mul hH.fst).mul continuous_const))
+    (continuous_subtype_val.comp ((hG.snd.inv.mul hH.snd).mul continuous_const)) _ k m
+
+/-- The profile product is continuous on `Spin(4)⁵ × Spin(4)¹⁰`. -/
+lemma continuous_prod_edgePsi (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2) :
+    Continuous fun p : (Fin 5 → Spin4) × (Fin 10 → Spin4) => ∏ e, edgePsi n m g p.1 e (p.2 e) := by
+  refine continuous_finsetProd _ fun e _ => ?_
+  have hX : ∀ a : Fin 5, Continuous fun p : (Fin 5 → Spin4) × (Fin 10 → Spin4) => p.1 a :=
+    fun a => (continuous_apply a).comp continuous_fst
+  have hH : Continuous fun p : (Fin 5 → Spin4) × (Fin 10 → Spin4) => p.2 e :=
+    (continuous_apply e).comp continuous_snd
+  unfold edgePsi
+  by_cases he : e = 2 ∨ e = 3 ∨ e = 6
+  · simp only [he, ite_true]
+    exact (continuous_ovOut (hX _) hH _ _ _).mul (continuous_ovIn (hX _) hH _ _ _)
+  · simp only [he, ite_false]
+    exact (continuous_ovOut (hX _) hH _ _ _).mul (continuous_ovIn (hX _) hH _ _ _)
+
+/-- **Compactness**: without a gluing solution for `k = n − m`, the profile product is at most some
+`q < 1` on all of `Spin(4)⁵ × Spin(4)¹⁰`. -/
+theorem exists_prod_edgePsi_le (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2)
+    (h : ¬ ∃ X : Fin 5 → SU2, ‖cohAmp (n - m) (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (X a : Matrix (Fin 2) (Fin 2) ℂ))‖ = 1) :
+    ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∀ (X : Fin 5 → Spin4) (H : Fin 10 → Spin4), ∏ e, edgePsi n m g X e (H e) ≤ q := by
+  have hne : (Set.univ : Set ((Fin 5 → Spin4) × (Fin 10 → Spin4))).Nonempty := ⟨(1, 1), Set.mem_univ _⟩
+  have hc := (continuous_prod_edgePsi n m g).continuousOn (s := Set.univ)
+  obtain ⟨p, -, hp⟩ := (isCompact_univ (X := (Fin 5 → Spin4) × (Fin 10 → Spin4))).exists_isMaxOn hne hc
+  have hlt := prod_edgePsi_lt_one n m g h p.1 p.2
+  refine ⟨∏ e, edgePsi n m g p.1 e (p.2 e), Finset.prod_nonneg fun e _ => edgePsi_nonneg _ _ _ _ _ _, hlt,
+    fun X H => ?_⟩
+  have h2 := isMaxOn_iff.mp hp (X, H) (Set.mem_univ _)
+  simpa only using h2
+
+/-- **The `γ > 1` EPRL vertex with coherent boundary data**: the vertex amplitude `eprlVertexHigh`
+contracted with the coherent intertwiners of the five nodes (with their signs), the left side of
+`eprlVertexHigh_coherent`. The spins `n`, `m` are the doubled `j⁺`, `j⁻` of the ten edges and `g` the
+`SU(2)` boundary data, `g e 0` at the source node of the edge `e` and `g e 1` at its target. -/
+noncomputable def eprlCohHigh (n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2) : ℂ :=
+  ∑ P ∈ Fintype.piFinset (fun a : Fin 5 =>
+      channel (k5Spins n a 0 - k5Spins m a 0) (k5Spins n a 1 - k5Spins m a 1)
+        (k5Spins n a 2 - k5Spins m a 2) (k5Spins n a 3 - k5Spins m a 3)),
+    (∏ a, (nodeSign (k5Spins n a - k5Spins m a) *
+      hsInner (ivec (k5Spins n a 0 - k5Spins m a 0) (k5Spins n a 1 - k5Spins m a 1)
+        (k5Spins n a 2 - k5Spins m a 2) (k5Spins n a 3 - k5Spins m a 3) (P a))
+        (homForm (k5Spins n a - k5Spins m a)
+          (cohInt (k5Spins n a - k5Spins m a) (nodeBdry g a))))) * eprlVertexHigh n m P
+
+lemma norm_nodeConst (n m : Fin 4 → ℕ) : ‖nodeConst n m‖ = 1 := by
+  simp [nodeConst, nodeSign]
+
+lemma norm_natCast_add_one (k : ℕ) : ‖(k : ℂ) + 1‖ = (k : ℝ) + 1 := by
+  rw [show (k : ℂ) + 1 = ((k + 1 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]; push_cast; ring
+
+/-- **The coherent `γ > 1` vertex at scaled spins is bounded by its dimension factors times `q^λ`**,
+for any `q` that bounds the profile product. -/
+theorem norm_eprlCohHigh_smul_le (n m : Fin 10 → ℕ) (hmn : ∀ e, m e ≤ n e) (g : Fin 10 → Fin 2 → SU2)
+    {q : ℝ} (hq : ∀ (X : Fin 5 → Spin4) (H : Fin 10 → Spin4), ∏ e, edgePsi n m g X e (H e) ≤ q) (lam : ℕ) :
+    ‖eprlCohHigh (lam • n) (lam • m) g‖ ≤
+      (∏ e, (((lam * n e : ℕ) : ℝ) + 1) * (((lam * m e : ℕ) : ℝ) + 1)) * q ^ lam := by
+  have hmn' : ∀ e, (lam • m) e ≤ (lam • n) e := fun e => by
+    simp only [Pi.smul_apply, smul_eq_mul]; exact Nat.mul_le_mul_left _ (hmn e)
+  have hs : ∀ k : Fin 10 → ℕ, lam • k = fun e => lam * k e := fun k => by ext e; simp
+  unfold eprlCohHigh
+  rw [eprlVertexHigh_edgeForms _ _ hmn' g, norm_mul, norm_prod,
+    Finset.prod_eq_one (fun a _ => norm_nodeConst _ _), one_mul]
+  calc _ ≤ ((∏ e, (((lam * n e : ℕ) : ℝ) + 1) * (((lam * m e : ℕ) : ℝ) + 1)) * q ^ lam) *
+        (Measure.pi fun _ : Fin 5 => haarSpin4).real Set.univ := by
+        refine norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall fun X => ?_)
+        rw [Finset.prod_congr rfl (fun e _ => edgeForm_eq_integral (lam • n) (lam • m) g X e),
+          Finset.prod_mul_distrib, norm_mul, ← integral_fintype_prod_eq_prod
+            (fun e h => edgeAmp (lam • n) (lam • m) g X e h)]
+        refine mul_le_mul ?_ ?_ (norm_nonneg _) (by positivity)
+        · rw [norm_prod]
+          refine le_of_eq (Finset.prod_congr rfl fun e _ => ?_)
+          rw [norm_mul, norm_natCast_add_one, norm_natCast_add_one]
+          simp [Pi.smul_apply, smul_eq_mul]
+        · calc _ ≤ q ^ lam * (Measure.pi fun _ : Fin 10 => haarSpin4).real Set.univ := by
+                refine norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall fun H => ?_)
+                rw [norm_prod, hs n, hs m]
+                calc ∏ e, ‖edgeAmp (fun e => lam * n e) (fun e => lam * m e) g X e (H e)‖
+                    ≤ ∏ e, edgePsi n m g X e (H e) ^ lam :=
+                      Finset.prod_le_prod₀ (fun e _ => norm_nonneg _)
+                        fun e _ => norm_edgeAmp_smul_le n m hmn lam g X e (H e)
+                  _ = (∏ e, edgePsi n m g X e (H e)) ^ lam := Finset.prod_pow _ _ _
+                  _ ≤ q ^ lam := pow_le_pow_left₀ (Finset.prod_nonneg fun e _ => edgePsi_nonneg _ _ _ _ _ _)
+                      (hq X H) lam
+            _ = q ^ lam := by simp
+    _ = _ := by simp
+
+
+/-- The dimension factor of one edge grows at most quadratically in the spin scale. -/
+lemma dimFactor_le (a b lam : ℕ) :
+    (((lam * a : ℕ) : ℝ) + 1) * (((lam * b : ℕ) : ℝ) + 1) ≤ ((a + 1) * (b + 1) : ℝ) * ((lam : ℝ) + 1) ^ 2 := by
+  push_cast
+  have ha : (lam : ℝ) * a + 1 ≤ (a + 1) * (lam + 1) := by
+    nlinarith [(Nat.cast_nonneg lam : (0 : ℝ) ≤ lam), (Nat.cast_nonneg a : (0 : ℝ) ≤ a)]
+  have hb : (lam : ℝ) * b + 1 ≤ (b + 1) * (lam + 1) := by
+    nlinarith [(Nat.cast_nonneg lam : (0 : ℝ) ≤ lam), (Nat.cast_nonneg b : (0 : ℝ) ≤ b)]
+  calc ((lam : ℝ) * a + 1) * (lam * b + 1) ≤ ((a + 1) * (lam + 1)) * ((b + 1) * (lam + 1)) :=
+        mul_le_mul ha hb (by positivity) (by positivity)
+    _ = _ := by ring
+
+/-- **Exponential decay of the coherent `γ > 1` vertex without a gluing solution**: if no
+`X ∈ SU(2)⁵` glues the boundary data for the spins `k = n − m`, then
+`|eprlCohHigh (λ n) (λ m) g| ≤ C (λ + 1)^20 q^λ` with `q < 1`. This is stronger than the `o(λ^{−M})` of
+BDFGH eq. (22) (`eprlVertexHigh_coh_decay_of_no_gluing` follows from it), as
+`eprlCoh_exp_decay_of_no_gluing` is for `0 < γ < 1`. -/
+theorem eprlCohHigh_exp_decay_of_no_gluing (n m : Fin 10 → ℕ) (hmn : ∀ e, m e ≤ n e)
+    (g : Fin 10 → Fin 2 → SU2)
+    (h : ¬ ∃ X : Fin 5 → SU2, ‖cohAmp (n - m) (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (X a : Matrix (Fin 2) (Fin 2) ℂ))‖ = 1) :
+    ∃ C q : ℝ, 0 ≤ C ∧ 0 ≤ q ∧ q < 1 ∧
+      ∀ lam : ℕ, ‖eprlCohHigh (lam • n) (lam • m) g‖ ≤ C * ((lam : ℝ) + 1) ^ 20 * q ^ lam := by
+  obtain ⟨q, hq0, hq1, hq⟩ := exists_prod_edgePsi_le n m g h
+  refine ⟨∏ e, ((n e + 1) * (m e + 1) : ℝ), q, by positivity, hq0, hq1, fun lam => ?_⟩
+  refine (norm_eprlCohHigh_smul_le n m hmn g hq lam).trans ?_
+  have hpoly : ∏ e, (((lam * n e : ℕ) : ℝ) + 1) * (((lam * m e : ℕ) : ℝ) + 1) ≤
+      (∏ e, ((n e + 1) * (m e + 1) : ℝ)) * ((lam : ℝ) + 1) ^ 20 := by
+    calc _ ≤ ∏ e : Fin 10, (((n e + 1) * (m e + 1) : ℝ) * ((lam : ℝ) + 1) ^ 2) :=
+          Finset.prod_le_prod₀ (fun e _ => by positivity) fun e _ => dimFactor_le _ _ _
+      _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+          ← pow_mul]
+  exact mul_le_mul_of_nonneg_right hpoly (pow_nonneg hq0 lam)
+
+/-- **The coherent `γ > 1` EPRL vertex is `o(λ^{−M})` without a gluing solution** (Barrett, Dowdall,
+Fairbairn, Gomes and Hellmann, arXiv:0902.1170, Theorem 1 case (3), eq. (22), for `γ > 1`). Here `n e` is
+the doubled `j⁺` and `m e` the doubled `j⁻` of the edge `e`, and `g` gives the `SU(2)` coherent boundary
+data (`g e 0` at the source node, `g e 1` at the target). If no `X ∈ SU(2)⁵` has `|F_k(X)| = 1` for the
+spins `k = n − m` (no gluing solution), then `λ^M |eprlCohHigh (λ n) (λ m) g| → 0` for every `M`.
+
+Differences from the source:
+1. The hypothesis is that the data admit no `SU(2)` gluing solution for the spins `k`, not that they are
+   neither a non-degenerate 4-geometry nor a vector geometry. By the source's (39) the `γ > 1` critical
+   points are those of (37), as for `γ < 1` (`eprlCoh_exp_decay_of_no_gluing`). For data that satisfy
+   closure the two readings agree through the source's §5.2, which is not formalized here.
+2. The spins are any `m ≤ n`. The source ties them through `γ` (`j^± = |1 ± γ| k / 2`), so this is more
+   general.
+3. The overall sign `(−1)^χ'` and the normalisation of the vertex are not compared with the source.
+   They do not affect `o(λ^{−M})`. -/
+theorem eprlVertexHigh_coh_decay_of_no_gluing (n m : Fin 10 → ℕ) (hmn : ∀ e, m e ≤ n e)
+    {g : Fin 10 → Fin 2 → SU2}
+    (h : ¬ ∃ X : Fin 5 → SU2, ‖cohAmp (n - m) (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (X a : Matrix (Fin 2) (Fin 2) ℂ))‖ = 1) (M : ℕ) :
+    Filter.Tendsto (fun lam : ℕ => (lam : ℝ) ^ M * ‖eprlCohHigh (lam • n) (lam • m) g‖)
+      Filter.atTop (nhds 0) := by
+  obtain ⟨C, q, hC, hq0, hq1, hb⟩ := eprlCohHigh_exp_decay_of_no_gluing n m hmn g h
+  have hlim : Filter.Tendsto (fun lam : ℕ => C * 2 ^ 20 * ((lam : ℝ) ^ (M + 20) * q ^ lam))
+      Filter.atTop (nhds 0) := by
+    simpa using (tendsto_pow_const_mul_const_pow_of_abs_lt_one (M + 20)
+      (by rwa [abs_of_nonneg hq0])).const_mul (C * 2 ^ 20)
+  refine squeeze_zero' (Filter.Eventually.of_forall fun lam => by positivity) ?_ hlim
+  filter_upwards [Filter.eventually_ge_atTop 1] with lam hlam
+  have hl : (1 : ℝ) ≤ lam := by exact_mod_cast hlam
+  have h2 : ((lam : ℝ) + 1) ^ 20 ≤ 2 ^ 20 * (lam : ℝ) ^ 20 := by
+    rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) (by linarith) 20
+  calc (lam : ℝ) ^ M * ‖eprlCohHigh (lam • n) (lam • m) g‖
+      ≤ (lam : ℝ) ^ M * (C * ((lam : ℝ) + 1) ^ 20 * q ^ lam) :=
+        mul_le_mul_of_nonneg_left (hb lam) (by positivity)
+    _ ≤ (lam : ℝ) ^ M * (C * (2 ^ 20 * (lam : ℝ) ^ 20) * q ^ lam) := by gcongr
+    _ = C * 2 ^ 20 * ((lam : ℝ) ^ (M + 20) * q ^ lam) := by ring
+
+
+/-- The identity boundary data, as `SU(2)` elements: their matrices are `oneData`. -/
+lemma coe_one_bdry : (fun (e : Fin 10) (s : Fin 2) => (((fun _ _ => 1 : Fin 10 → Fin 2 → SU2) e s : SU2) :
+    Matrix (Fin 2) (Fin 2) ℂ)) = oneData := by
+  funext e s; simp [oneData]
+
+/-- **Non-vacuity**: the identity data glue for no `X` when `k = n − m` is nonzero on the edges `01`,
+`04` and `14` (the triangle of `oneData_not_glued`). -/
+theorem noGluing_oneData (n m : Fin 10 → ℕ) (h0 : n 0 - m 0 ≠ 0) (h3 : n 3 - m 3 ≠ 0) (h6 : n 6 - m 6 ≠ 0) :
+    ¬ ∃ X : Fin 5 → SU2, ‖cohAmp (n - m)
+      (fun e s => (((fun _ _ => 1 : Fin 10 → Fin 2 → SU2) e s : SU2) : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (X a : Matrix (Fin 2) (Fin 2) ℂ))‖ = 1 := by
+  rintro ⟨X, h1⟩
+  rw [coe_one_bdry] at h1
+  have hg := (norm_cohAmp_eq_one_iff (n - m) isSU2Data_oneData X).mp h1
+  exact oneData_not_glued X ⟨hg 0 h0, hg 3 h3, hg 6 h6⟩
+
+/-- **Non-vacuity of the decay theorem**: for the identity data with `j⁺ = 1`, `j⁻ = 1/2` on every
+edge (doubled spins `2` and `1`, so `k = 1`), the coherent `γ > 1` vertex is `o(λ^{−M})`. -/
+theorem eprlCohHigh_oneData_decay (M : ℕ) :
+    Filter.Tendsto (fun lam : ℕ => (lam : ℝ) ^ M *
+      ‖eprlCohHigh (lam • fun _ => 2) (lam • fun _ => 1) (fun _ _ => 1)‖) Filter.atTop (nhds 0) :=
+  eprlVertexHigh_coh_decay_of_no_gluing _ _ (fun _ => by norm_num)
+    (noGluing_oneData _ _ (by norm_num) (by norm_num) (by norm_num)) M
+
+/-- **Wrong input**: with `m = n` (so `k = 0` on every edge) the no-gluing hypothesis fails for any
+data, since then `F_k = 1`: the theorem says nothing about such spins. -/
+theorem gluing_of_eq (n : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2) :
+    ∃ X : Fin 5 → SU2, ‖cohAmp (n - n) (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (X a : Matrix (Fin 2) (Fin 2) ℂ))‖ = 1 :=
+  ⟨fun _ => 1, by simp [cohAmp]⟩
 
 end Lightlike.Asymptotics.EPRL
