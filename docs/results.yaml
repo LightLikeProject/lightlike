@@ -4773,15 +4773,16 @@
 - id: LL-0351
   title: "The Dirac consistency algorithm with local charts glued into a finite atlas: the constraint surfaces are constant from stage dim E + 1 on, and the consistency system is solvable at every point of the final surface; this follows from constant rank of the consistency matrix near every point of the primary surface"
   area: Gauge
-  file: Lightlike/Gauge/DiracGlue.lean
-  decls: [Lightlike.Gauge.DiracAtlas.final_consistent, Lightlike.Gauge.final_consistent_of_constantRank]
+  file: Lightlike/Gauge/DiracGlueAll.lean
+  decls: [Lightlike.Gauge.DiracAtlas.final_consistent, Lightlike.Gauge.final_consistent_of_constantRank, Lightlike.Gauge.final_consistent_of_constantRank_all]
   status: proven
   tier: established
   source:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
+      - {ref: gotay-nester-1980, location: "Section V, pp. 86-88", check: "constraint algorithm"}
   review: kernel-checked
-  note: "GC4 (G3-132). Removes the hypothesis of one globally admissible selection of DiracAlgo.final_consistent_of_cover: constant rank gives local admissibility only, and the charts are glued with overlap compatibility (zeroSet_stages_inter_eq). Hypotheses: first-order bracket and ConstantRankAt (constant rank near each point, independent stage derivatives, strict differentiability). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
+  note: "Compared with Gotay and Nester (1980), Section V, pp. 86-88 (read): in finite dimension the constraint algorithm stops, M_K = M_{K+1}, with consistent equations on M_K; here with the explicit bound dim E + 1, under the regularity setting of the constant-rank hypothesis (independent stage derivatives, strict differentiability). Henneaux and Teitelboim Chapter 1 is unread. With the constant-rank hypothesis at every stage, the glued surfaces are equal at every stage k ≥ dim E + 1 (final_consistent_of_constantRank_all), each from the atlas built up to stage k; the glued surfaces do not depend on the atlas. GC4 (G3-132). Removes the hypothesis of one globally admissible selection of DiracAlgo.final_consistent_of_cover: constant rank gives local admissibility only, and the charts are glued with overlap compatibility (zeroSet_stages_inter_eq). Hypotheses: first-order bracket and ConstantRankAt (constant rank near each point, independent stage derivatives, strict differentiability). The comparison with the cited sources is pending in the registry (Wipf hep-th/9312078 is not a registered source; the comparison note docs/notes/gc4-source-dirac.md is the record)."
   since: unreleased
 - id: LL-0352
   title: "The induced form on the reduced space D^⊥/D of a linear coisotropic reduction is alternating and nondegenerate, for a nondegenerate reflexive form σ and an isotropic subspace D of a finite-dimensional space"
