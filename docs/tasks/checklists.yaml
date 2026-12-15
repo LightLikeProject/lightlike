@@ -621,6 +621,7 @@ milestones:
         kind: trust
         text: "In two dimensions the variation of ∫√g R vanishes (Gauss-Bonnet)"
         decls: [Lightlike.isEHCritical_two_dim, Lightlike.einsteinUp_two_dim]
+        gap: "the Lean result is the vanishing of the variation for Λ = 0 on coordinate ℝ² with compactly supported variations; the Gauss–Bonnet form (∫√g R = 4πχ on a closed surface) is not proved"
         hint: "Λ = 0, coordinate ℝ²."
       - id: t3
         kind: trust
@@ -741,7 +742,7 @@ milestones:
         hint: "Spherical part only: pi^2 * integral |F|^2 = 1/4 * integral rho tanh(pi rho) |f^(rho)|^2; no discrete-series weight, density not tied to an abstract decomposition of L2(SL(2,R))."
       - id: t3
         kind: trust
-        text: "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation"
+        text: "A real parameter outside the complementary series, up to the equivalence σ ↔ 1 − σ (Casimir q ≤ 0, i.e. |τ| ≥ 1), gives a non-unitary representation"
         decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one, Lightlike.Lorentz.SL2RPlancherel.no_unitaryRealization, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_upper_opE, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_lower_opF, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_expH_opH]
         hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation."
       - id: c1
@@ -1643,11 +1644,13 @@ milestones:
         kind: piece
         text: "The Lorentzian deficit angle (with the Sorkin angles at spacelike and timelike triangles) and the Lorentzian Regge action are defined"
         decls: [Lightlike.ReggeLor.lorDeficit, Lightlike.ReggeLor.lorReggeAction, Lightlike.ReggeLor.lorDihedral4, Lightlike.ReggeLor.sorkinAngle]
+        gap: "Sorkin's angles are defined for wedges with a null edge too (Sorkin 2019, Sections 5 and 7); the Lean angle lorDihedral4 is the junk value 0 at null triangles"
         hint: "lorDihedral4 returns the junk value 0 at null triangles; the theorems exclude them by non-null hypotheses."
       - id: t1
         kind: trust
         text: "A flat Lorentzian triangulation has zero deficits"
         decls: [Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero, Lightlike.ReggeLor.Tests.lorDeficit_T, Lightlike.ReggeLor.Tests.lorDeficit_S]
+        gap: "proved for triangulations with no null triangles or tetrahedra (IsNonNull4); the null-edge version (Sorkin 2019, Sections 5 and 7) is not proved"
       - id: t2
         kind: trust
         text: "Euclidean angles used on Lorentzian data give a wrong (non-zero) deficit on a flat triangulation"
@@ -2285,9 +2288,9 @@ milestones:
         hint: "Tau Ceti Algebra/Lie/Cohomology/ChevalleyEilenberg.lean (cite)"
       - id: m1
         kind: main
-        text: "For a Hamiltonian action of a compact Lie group G on a finite-dimensional symplectic manifold, free on the constraint set µ⁻¹(0) with 0 a regular value of the moment map, the classical BRST cohomology in degree 0 is isomorphic, as an algebra, to the G-invariant smooth functions on µ⁻¹(0)"
+        text: "For a Hamiltonian action of a compact Lie group G on a finite-dimensional symplectic manifold, free on the constraint set µ⁻¹(0) with 0 a regular value of the moment map, the classical BRST cohomology in degree 0 is isomorphic, as an algebra, to the smooth functions on µ⁻¹(0) invariant under the identity component G₀ of G (those killed by the Hamiltonian vector fields of the constraints; for G connected, the G-invariant smooth functions on µ⁻¹(0))"
         decls: []
-        hint: "The Hamiltonian action and 0 regular are implicit in the done-when (the constraints are the components of µ; the Koszul resolution needs a regular value); they are stated, not added (card docs/cards/brst-degree-zero.md, §3). Figueroa-O'Farrill–Kimura, Theorem 4.19 (H⁰_D ≅ H⁰_V(M₀), the functions constant on the leaves; read). Henneaux–Teitelboim chapters 14 and 17 (registered, not read)"
+        hint: "The Hamiltonian action and 0 regular are implicit in the done-when (the constraints are the components of µ; the Koszul resolution needs a regular value); they are stated, not added (card docs/cards/brst-degree-zero.md, §3). Figueroa-O'Farrill–Kimura, Theorem 4.19 (H⁰_D ≅ H⁰_V(M₀), the functions constant on the leaves; read). Henneaux–Teitelboim chapters 14 and 17 (registered, not read) The G-invariant form is false for a disconnected G: for ℤ/2 exchanging the two sheets of ℝ² ⊔ ℝ² (free, 𝔤 = 0, µ = 0), H⁰ = C^∞(M) has an idempotent other than 0 and 1 and the ℤ/2-invariant functions do not, so the two are not isomorphic algebras (Lightlike.Gauge.BRST.brst_degree_zero_twoSheets, isEmpty_algEquiv_swapInvariant, BRSTDisconnected.lean)"
       - id: t1
         kind: trust
         text: "For U(1) acting on ℝ² by rotations with µ(x) = |x|²/2 − c, c > 0, the degree-0 BRST cohomology is the constant functions (the invariant functions on the circle µ⁻¹(0))"
@@ -2611,8 +2614,8 @@ milestones:
         gap: "source unread: no location stating it has been read and compared (the Heisenberg vertex operator algebra of m1 has no read source yet)"
       - id: t2
         kind: trust
-        text: "A field with a wrong locality order is shown not to satisfy locality"
-        decls: [Lightlike.CFT.not_vlocal_bosonA_one]
+        text: "A locality order below the true one fails while locality holds: the Heisenberg field (bosonA at momentum 0) is shown not to be local with itself of order 1 and to be local with itself of order 2 (locality asks for some order N, and order N implies order N + 1)"
+        decls: [Lightlike.CFT.not_vlocal_bosonA_one, Lightlike.CFT.vlocal_bosonA, Lightlike.CFT.VLocal.mono]
         gap: "source unread: no location stating it has been read and compared (the Heisenberg vertex operator algebra of m1 has no read source yet)"
       - id: r1
         kind: review
@@ -2666,7 +2669,7 @@ milestones:
         hint: "Restated by the maintainers (2 Dec 2026) to the form the source proves. Lightlike.Tauberian.cardy_mz (Lightlike/Asymptotics/Tauberian/CardyRelative.lean) is eq. (1.8) with its error term; compare its hypotheses with the source (r1) before naming it here. The pointwise form log ρ(Δ) is in docs/notes/cardy-pointwise-chiral.md"
       - id: m2
         kind: main
-        text: "Under the same hypotheses, the microcanonical entropy in a window, S_δ(Δ) = log ∫_{Δ−δ}^{Δ+δ} ρ, is 2π√(cΔ/3) + O(log Δ) for each fixed δ above δ_gap (Mukhametzhanov–Zhiboedov (1.4)–(1.5))"
+        text: "Under the same hypotheses, the microcanonical entropy in a window, S_δ(Δ) = log ∫_{Δ−δ}^{Δ+δ} ρ, is S_δ(Δ) = 2π√(cΔ/3) + (1/4) log(cδ⁴/(3Δ³)) + s(δ, Δ) with s_−(δ) ≤ s(δ, Δ) ≤ s_+(δ), i.e. 2π√(cΔ/3) − (3/4) log Δ + O_δ(1), for each fixed δ > √3/π, and for δ ∼ Δ^α with 0 < α ≤ 1/2, s(δ, Δ) = log[sinh(π√(c/3) δ/√Δ)/(π√(c/3) δ/√Δ)] + O(Δ^{−α}), as Δ → ∞ (Mukhametzhanov–Zhiboedov (1.4)–(1.5))"
         decls: []
         hint: "Restated by the maintainers (2 Dec 2026): the chiral form 2π√(ch/6), which Mukhametzhanov–Zhiboedov do not state, is in docs/notes/cardy-pointwise-chiral.md as a conjecture"
       - id: p1
