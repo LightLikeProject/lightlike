@@ -3130,6 +3130,21 @@
   "citations": 348,
   "citations_via": "OpenAlex"
  },
+ "gentle-2004": {
+  "checked": "2026-12-15",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "Regge calculus: a unique tool for numerical relativity",
+  "locations": {
+   "eq. (4)": {
+    "verified": true,
+    "snippet": "(4) scribed by Gentle and Miller [8]. Their approach is based δlj i δlj on an identification of the geometric degrees of freedom and conformal structures employed in the York initial where IR is the lattice form of the H",
+    "why": null
+   }
+  },
+  "citations": 42,
+  "citations_via": "Semantic Scholar"
+ },
  "gerard-2019": {
   "checked": "2026-11-24",
   "exists": true,
