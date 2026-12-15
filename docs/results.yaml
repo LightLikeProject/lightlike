@@ -599,15 +599,16 @@
   area: Regge
   file: Lightlike/Regge/D4/ReggeEquations.lean
   decls: [Lightlike.Regge4.reggeAction4_stationary_iff]
-  status: partial
-  gap: "No cited location states the 4D Regge equations as titled: Dittrich, Freidel and Speziale (2007), eq. (1), define the action, their eq. (7) is the derivative of one simplex's action in hinge-volume variables, and Barrett, Roček and Williams (1999), eq. (6), is Schläfli's identity; the comparison with a source stating the equations is pending."
+  status: proven
   tier: established
   source:
     refs:
+      - {ref: gentle-2004, location: "eq. (4)", check: "Regge equations"}
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (7)", check: "dihedral angles"}
       - {ref: brw-1999, location: "eq. (6)", check: "Jacobian"}
   review: kernel-checked
+  note: "Gentle (2004), Section II, eq. (4), states the vacuum Regge equations 0 = δI_R/δl_j = 2 Σ_i (δA_i/δl_j) ε_i for the action (3), 2 Σ_i ε_i A_i over all triangles, implied by the Regge identity (5). reggeAction4_stationary_iff proves the equivalence of stationarity and these equations (the Schläfli step proved, not assumed): for a closed complex (no boundary tetrahedra) every edge is interior and the action is (3) up to the factor 2; with a boundary, the lengths of the boundary edges are held fixed and the equations hold at the interior edges, where only interior triangles contain the edge. Dittrich, Freidel and Speziale (2007), eqs. (1) and (7), and Barrett, Roček and Williams (1999), eq. (6), are context: the action, the one-simplex derivative and Schläfli's identity."
   since: 0.1.0
 - id: LL-0045
   title: Expansion of the squared geodesic distance to fifth order, uniformly on compact sets
