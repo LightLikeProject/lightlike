@@ -1,5 +1,6 @@
 import Lightlike.SpinFoam.EPRLStateSum.NetworkCovariance
 import Lightlike.Recoupling.Span
+import Lightlike.SpinFoam.EPRLStateSum.NodeCoefOrth
 
 /-!
 # The EPRL state sum does not depend on a basis of the tetrahedra
@@ -13,9 +14,13 @@ intertwiner read through the sorted basis. The state sum with these labels equal
 The proof is Parseval on the invariants (`Recoupling.sum_inner_mul_inner_of_span`): each tetrahedron of a closed complex
 has two incidences (`fiberOf_card`), so its label sum is the kernel `Σ_k ⟨ψ_k, ι_z⟩ ⟨ψ_k, ι_z'⟩ = ⟨ι_z, ι_z'⟩`, which does
 not depend on `ψ`; the rest of the sum factors through these kernels (`sum_prod_vertex_eq`).
+
+The vertex itself is the contraction of the sorted-leg intertwiners along the links,
+`Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_contract5` in `Lightlike/SpinFoam/EPRLStateSum/SortedVertex.lean`, imported here
+through `BasisFree → NetworkCovariance → RelabelComplex → ComplexNetwork → SortedVertex`.
 -/
 
-open Finset Lightlike.FourD Lightlike.Recoupling
+open Finset Lightlike.FourD Lightlike.Recoupling Lightlike.Pentagon
 
 namespace Lightlike.SpinFoam.EPRLStateSum
 
@@ -110,10 +115,17 @@ lemma nodeT_incTet_eq_zero (K : Complex4 V) (col : Finset V → ℕ) (p : K.simp
     (hz : ¬(Tri (tetLeg K col (incTet K p) 0) (tetLeg K col (incTet K p) 1) z ∧
       Tri z (tetLeg K col (incTet K p) 2) (tetLeg K col (incTet K p) 3))) (x : ℕ) :
     nodeT (complexJ K col p.1) p.2 z x = 0 := by
-  -- route: nodeT = Σ_m nodeI z m · η · nodeP, nodeI = fourRecoupling (legs) z m ∝ sixJSym j₁ j₂ z j₄ j₃ m, whose triads
-  -- (j₁ j₂ z) and (j₄ j₃ z) are those of hz (legs by complexJ_succAbove); every term vanishes by the 6j triangle and parity
-  -- rules (sixJSym_eq_zero_of_gt and its column symmetries, sixJSym_eq_zero_of_odd)
-  sorry
+  unfold nodeT
+  refine sum_eq_zero fun m _ => ?_
+  have h0 : nodeI (complexJ K col p.1) p.2 z m = 0 := by
+    by_contra h
+    unfold nodeI at h
+    have hs := fourRecoupling_support h
+    have hl : ∀ k : Fin 4, complexJ K col p.1 p.2 (p.2.succAbove k) = tetLeg K col (incTet K p) k :=
+      fun k => complexJ_succAbove K col p.1 p.2 k
+    rw [hl 0, hl 1, hl 2, hl 3] at hs
+    exact hz ⟨hs.1, hs.2.1⟩
+  rw [h0, zero_mul, zero_mul]
 
 /-- **The kernel of a tetrahedron does not depend on the basis**: for two incidences `p₁, p₂` of `t`,
 `Σ_k nodeTB(p₁; k, x₁) nodeTB(p₂; k, x₂) = Σ_z nodeT(p₁; z, x₁) nodeT(p₂; z, x₂)`. -/
