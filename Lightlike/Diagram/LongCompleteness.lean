@@ -48,12 +48,18 @@ def BWord.BoundFrom (ν : L → ℕ) (N : ℕ) (bs : List L) : BWord L → Prop
   | g :: w => BWord.BoundFrom ν N bs w ∧ ∀ bs' bs'', BWord.bandsFrom bs w = some bs' → g.bands bs' = some bs'' →
       ∀ ℓ ∈ bs'', ν ℓ ≤ N
 
+/-- A colour bound holds for every larger bound. -/
+theorem BWord.BoundFrom.mono {ν : L → ℕ} {N M : ℕ} (hNM : N ≤ M) {bs : List L} :
+    ∀ {w : BWord L}, BWord.BoundFrom ν N bs w → BWord.BoundFrom ν M bs w
+  | [], h => fun ℓ hℓ => (h ℓ hℓ).trans hNM
+  | _ :: _, h => ⟨BWord.BoundFrom.mono hNM h.1, fun b b' h1 h2 ℓ hℓ => (h.2 b b' h1 h2 ℓ hℓ).trans hNM⟩
+
 /-- **One generator at `a = e^{iθ/2}` has continuous entries in `θ`** and keeps the windows of its bands, when its
 conditions hold and the quantum integers below the colour bound do not vanish at `θ₀`. -/
 theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (ν : L → ℕ)
     {bs bs' : List L} (g : BGenB L) (h : g.bands bs = some bs') (hadm : g.Adm ν bs) (hb : ∀ ℓ ∈ bs, ν ℓ ≤ N)
-    (hb' : ∀ ℓ ∈ bs', ν ℓ ≤ N) :
-    EntryCont (bandStrands ν bs) (bandStrands ν bs') (fun θ => g.op (aHalf θ) ν bs) θ₀ := by
+    (hb' : ∀ ℓ ∈ bs', ν ℓ ≤ N) (w : ℕ) :
+    EntryCont (bandStrands ν bs + w) (bandStrands ν bs' + w) (fun θ => g.op (aHalf θ) ν bs) θ₀ := by
   -- case by case as `BGenB.isTLWord_op` (BlockPass.lean)
   have mem : ∀ i, i < bs.length → bs.getD i default ∈ bs := fun i hi => by
     rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem hi
@@ -63,7 +69,7 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     split_ifs at h with hi
     cases h
     have hT := bandStrands_eq ν bs i
-    refine ((entryCont_nestCup (l := strandsBelow ν bs i) (c := bandStrands ν bs) (by omega) θ₀ (ν ℓ)).congr
+    refine ((entryCont_nestCup (l := strandsBelow ν bs i) (c := bandStrands ν bs + w) (by omega) θ₀ (ν ℓ)).congr
       (fun θ => by simp only [BGenB.op, aHalf_sq])).cast_counts rfl ?_
     rw [strands_take_append]
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
@@ -78,10 +84,10 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     have h2 := sum_drop_eq ν bs (i := i + 1) (by omega)
     rw [show i + 1 + 1 = i + 2 by omega] at h2
     refine ((entryCont_nestCap' (l := strandsBelow ν bs i)
-      (m := strandsBelow ν bs i + ((bs.drop (i + 2)).map ν).sum) (by omega) θ₀ (ν (bs.getD i default))).congr
+      (m := strandsBelow ν bs i + ((bs.drop (i + 2)).map ν).sum + w) (by omega) θ₀ (ν (bs.getD i default))).congr
       (fun θ => by simp only [BGenB.op, aHalf_sq])).cast_counts (by omega) ?_
     rw [← List.append_nil (bs.take i), strands_take_append]
-    simp
+    simp only [List.map_nil, List.sum_nil, add_zero]
   | jw i =>
     simp only [BGenB.bands] at h
     split_ifs at h with hi
@@ -89,7 +95,7 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     have hT := bandStrands_eq ν bs i
     have h1 := sum_drop_eq ν bs hi
     have hc := hb _ (mem i hi)
-    exact (entryCont_jwAt (n := bandStrands ν bs) (s := strandsBelow ν bs i) θ₀ (ν (bs.getD i default)) (by omega)
+    exact (entryCont_jwAt (n := bandStrands ν bs + w) (s := strandsBelow ν bs i) θ₀ (ν (bs.getD i default)) (by omega)
       (fun j hj => hd j (by omega))).congr (fun θ => by simp only [BGenB.op, aHalf_sq])
   | V i x y =>
     simp only [BGenB.bands] at h
@@ -102,7 +108,7 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     have hxN := hb' x (by simp)
     have hyN := hb' y (by simp)
     have hf' : (ν x + ν y - ν (bs.getD i default)) / 2 = f := by omega
-    refine ((entryCont_sh_Vop (p := strandsBelow ν bs i) (m := bandStrands ν bs) (N := N) θ₀ hfx hfy (by omega)
+    refine ((entryCont_sh_Vop (p := strandsBelow ν bs i) (m := bandStrands ν bs + w) (N := N) θ₀ hfx hfy (by omega)
       hxN hyN (by omega) hd).congr (fun θ => by simp only [BGenB.op, aHalf_sq, hf'])).cast_counts rfl ?_
     rw [strands_take_append]
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
@@ -121,7 +127,7 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     have heN := hb' e (by simp)
     have hf' : (ν (bs.getD i default) + ν (bs.getD (i + 1) default) - ν e) / 2 = f := by omega
     refine ((entryCont_sh_Wop (p := strandsBelow ν bs i)
-      (m := strandsBelow ν bs i + ν e + ((bs.drop (i + 2)).map ν).sum) (N := N) θ₀ hfx hfy (by omega) hxN hyN
+      (m := strandsBelow ν bs i + ν e + ((bs.drop (i + 2)).map ν).sum + w) (N := N) θ₀ hfx hfy (by omega) hxN hyN
       (by omega) hd).congr (fun θ => by simp only [BGenB.op, aHalf_sq, hf'])).cast_counts (by omega) ?_
     rw [strands_take_append]
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
@@ -144,18 +150,18 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     rw [e]
     cases d with
     | true =>
-      exact (entryCont_bundleX (N := bandStrands ν bs) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
+      exact (entryCont_bundleX (N := bandStrands ν bs + w) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
         (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, if_true])
     | false =>
-      exact (entryCont_bundleX_eA_inv (N := bandStrands ν bs) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
+      exact (entryCont_bundleX_eA_inv (N := bandStrands ν bs + w) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
         (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, Bool.false_eq_true, if_false])
 
 /-- **A band word at `a = e^{iθ/2}` has continuous entries in `θ`**, from the strands of the bands it starts on to
 the strands of the bands it ends on. -/
 theorem BWord.entryCont_evalFrom {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (ν : L → ℕ)
-    (bs : List L) : ∀ (w : BWord L) {bs' : List L}, BWord.bandsFrom bs w = some bs' → BWord.AdmFrom ν bs w →
+    (bs : List L) (n : ℕ) : ∀ (w : BWord L) {bs' : List L}, BWord.bandsFrom bs w = some bs' → BWord.AdmFrom ν bs w →
       BWord.BoundFrom ν N bs w →
-      EntryCont (bandStrands ν bs) (bandStrands ν bs') (fun θ => BWord.evalFrom (aHalf θ) ν bs w) θ₀
+      EntryCont (bandStrands ν bs + n) (bandStrands ν bs' + n) (fun θ => BWord.evalFrom (aHalf θ) ν bs w) θ₀
   | [], bs', h, _, _ => by
     simp only [BWord.bandsFrom, Option.some.injEq] at h
     subst h
@@ -172,18 +178,97 @@ theorem BWord.entryCont_evalFrom {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → 
         simp only [BWord.bandsFrom] at h1
         obtain ⟨c, hc1, hc2⟩ := Option.bind_eq_some_iff.mp h1
         exact hbnd.1.2 c bs' hc1 hc2
-    have hg := g.entryCont_op θ₀ hd ν h2 (hadm.2 bs' h1) hb' (hbnd.2 bs' bs'' h1 h2)
+    have hg := g.entryCont_op θ₀ hd ν h2 (hadm.2 bs' h1) hb' (hbnd.2 bs' bs'' h1 h2) n
     simp only [BWord.evalFrom, h1, Option.map_some, Option.getD_some]
-    exact hg.mul (BWord.entryCont_evalFrom θ₀ hd ν bs w h1 hadm.1 hbnd.1)
+    exact hg.mul (BWord.entryCont_evalFrom θ₀ hd ν bs n w h1 hadm.1 hbnd.1)
+
+/-- The bands after a generator carry only labels of the bands before it and of the generator. -/
+theorem BGenB.not_mem_bands {e₀ : L} {bs bs' : List L} (g : BGenB L) (h : g.bands bs = some bs') (hbs : e₀ ∉ bs)
+    (hg : e₀ ∉ g.labels) : e₀ ∉ bs' := by
+  have hd : ∀ n, e₀ ∉ bs.drop n := fun n hm => hbs (List.mem_of_mem_drop hm)
+  have ht : ∀ n, e₀ ∉ bs.take n := fun n hm => hbs (List.mem_of_mem_take hm)
+  cases g with
+  | cup i ℓ =>
+    simp only [BGenB.bands] at h; split_ifs at h; cases h
+    simp only [BGenB.labels, List.mem_singleton] at hg
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, not_or]
+    exact ⟨⟨ht i, hg, hg⟩, hd i⟩
+  | cap i =>
+    simp only [BGenB.bands] at h; split_ifs at h; cases h
+    simp only [List.mem_append, not_or]; exact ⟨ht i, hd _⟩
+  | jw i =>
+    simp only [BGenB.bands] at h; split_ifs at h; cases h; exact hbs
+  | V i x y =>
+    simp only [BGenB.bands] at h; split_ifs at h; cases h
+    simp only [BGenB.labels, List.mem_cons, List.not_mem_nil, or_false, not_or] at hg
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, not_or]
+    exact ⟨⟨ht i, hg.1, hg.2⟩, hd _⟩
+  | W i e =>
+    simp only [BGenB.bands] at h; split_ifs at h; cases h
+    simp only [BGenB.labels, List.mem_singleton] at hg
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, not_or]
+    exact ⟨⟨ht i, hg⟩, hd _⟩
+  | X i d =>
+    simp only [BGenB.bands] at h; split_ifs at h with hi; cases h
+    have m0 : bs.getD i default ∈ bs := by rw [List.getD_eq_getElem _ _ (by omega)]; exact List.getElem_mem _
+    have m1 : bs.getD (i + 1) (bs.getD i default) ∈ bs := by rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem _
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, not_or]
+    exact ⟨⟨ht i, fun he => hbs (he ▸ m1), fun he => hbs (he ▸ m0)⟩, hd _⟩
+
+omit [DecidableEq L] in
+/-- The strands below a band do not see a label off the bands. -/
+theorem strandsBelow_update_fresh {e₀ : L} (ν : L → ℕ) (c : ℕ) {bs : List L} (hbs : e₀ ∉ bs) (i : ℕ) :
+    strandsBelow (Function.update ν e₀ c) bs i = strandsBelow ν bs i := by
+  classical
+  unfold strandsBelow
+  congr 1
+  refine List.map_congr_left fun ℓ hℓ => ?_
+  exact Function.update_of_ne (fun he => hbs (he ▸ List.mem_of_mem_take hℓ)) _ _
+
+/-- **One generator does not see a label it never meets.** -/
+theorem BGenB.op_update_fresh {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {e₀ : L} (c : ℕ) {bs bs' : List L}
+    (g : BGenB L) (h : g.bands bs = some bs') (hbs : e₀ ∉ bs) (hg : e₀ ∉ g.labels) :
+    g.op a (Function.update ν e₀ c) bs = g.op a ν bs := by
+  have hS := strandsBelow_update_fresh ν c hbs
+  have hG : ∀ i, i < bs.length → Function.update ν e₀ c (bs.getD i default) = ν (bs.getD i default) := fun i hi =>
+    Function.update_of_ne (fun he => hbs (he ▸ (by rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem _))) _ _
+  have hL : ∀ ℓ ∈ g.labels, Function.update ν e₀ c ℓ = ν ℓ := fun ℓ hℓ =>
+    Function.update_of_ne (fun he => hg (he ▸ hℓ)) _ _
+  cases g with
+  | cup i ℓ => simp only [BGenB.op, hS, hL ℓ (by simp [BGenB.labels])]
+  | cap i =>
+    simp only [BGenB.bands] at h; split_ifs at h with hi
+    simp only [BGenB.op, hS, hG i (by omega)]
+  | jw i =>
+    simp only [BGenB.bands] at h; split_ifs at h with hi
+    simp only [BGenB.op, hS, hG i hi]
+  | V i x y =>
+    simp only [BGenB.bands] at h; split_ifs at h with hi
+    simp only [BGenB.op, hS, hG i hi, hL x (by simp [BGenB.labels]), hL y (by simp [BGenB.labels])]
+  | W i e =>
+    simp only [BGenB.bands] at h; split_ifs at h with hi
+    simp only [BGenB.op, hS, hG i (by omega), hG (i + 1) hi, hL e (by simp [BGenB.labels])]
+  | X i d =>
+    simp only [BGenB.bands] at h; split_ifs at h with hi
+    simp only [BGenB.op, hS, hG i (by omega), hG (i + 1) hi]
 
 /-- **A colour of a label the word never meets does not change its operator**: if `e₀` is on none of the bands `bs`
-and no generator of `w` names it, the operator of `w` is the same under `ν` and under `ν` changed at `e₀`. -/
+and no generator of a fitting word `w` names it, the operator of `w` is the same under `ν` and under `ν` changed at
+`e₀`; nor is `e₀` on the bands it ends on. -/
 theorem BWord.evalFrom_update_fresh {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {e₀ : L} (c : ℕ) (bs : List L)
-    (hbs : e₀ ∉ bs) : ∀ (w : BWord L), (∀ g ∈ w, e₀ ∉ g.labels) →
-      BWord.evalFrom a (Function.update ν e₀ c) bs w = BWord.evalFrom a ν bs w := by
-  -- the bands after each generator carry only labels of `bs` and of the generators (`BGenB.bands`), so `e₀` is on
-  -- none of them; each `BGenB.op` reads `ν` only on its bands and its own labels
-  sorry
+    (hbs : e₀ ∉ bs) : ∀ (w : BWord L) {bs' : List L}, BWord.bandsFrom bs w = some bs' → (∀ g ∈ w, e₀ ∉ g.labels) →
+      e₀ ∉ bs' ∧ BWord.evalFrom a (Function.update ν e₀ c) bs w = BWord.evalFrom a ν bs w
+  | [], bs', h, _ => by
+    simp only [BWord.bandsFrom, Option.some.injEq] at h
+    exact ⟨h ▸ hbs, rfl⟩
+  | g :: w, bs'', h, hw => by
+    simp only [BWord.bandsFrom] at h
+    obtain ⟨bs', h1, h2⟩ := Option.bind_eq_some_iff.mp h
+    obtain ⟨ih1, ih2⟩ :=
+      BWord.evalFrom_update_fresh a ν c bs hbs w h1 fun g' hg' => hw g' (List.mem_cons_of_mem _ hg')
+    have hg := hw g List.mem_cons_self
+    refine ⟨g.not_mem_bands h2 ih1 hg, ?_⟩
+    simp only [BWord.evalFrom, ih2, h1, Option.map_some, Option.getD_some, g.op_update_fresh a ν c h2 ih1 hg]
 
 /-- The stop pair `[V p x y, W p e₀]` and the projector pair `[jw p, jw (p + 1)]` have the same bands from any `bs`
 with `x`, `y` at `p`, `p + 1`: so the stop word closes exactly when the joined word does. -/
@@ -207,12 +292,71 @@ theorem BWord.closedVal_stop_completeness {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
           closedVal (BWord.eval (aHalf θ₀) (Function.update ν e₀ (ν x + ν y - 2 * i))
             (T ++ [.V p x y, .W p e₀] ++ B)) =
       closedVal (BWord.eval (aHalf θ₀) ν (T ++ [.jw p, .jw (p + 1)] ++ B)) := by
-  -- split both sides with `BWord.eval_append` at `B` and at the pair; `T`, `B` do not see the update
-  -- (`BWord.evalFrom_update_fresh`, FreshRun); the pair is `sh s (Vop * Wop)` resp. `sh s (Qab)`
-  -- (`BGenB.op`, `Qab` = `jwAt 0 a * jwAt a b`); then `closedVal_mid_band_Qab_root` with
-  -- `T θ := evalFrom (aHalf θ) ν bs T`, `B θ := evalFrom (aHalf θ) ν [] B`: `hT`/`hB` from `BWord.isTLWord_evalFrom`
-  -- and `aHalf_sq`, `hTc`/`hBc` from `BWord.entryCont_evalFrom` with `N := r - 1` and `hθ₀.chebD_ne hr`
-  sorry
+  classical
+  set s := strandsBelow ν bs p with hs
+  set t := ((bs.drop (p + 2)).map ν).sum with ht
+  -- the bands: `B` ends on `bs`, the pair keeps `bs`, `T` closes from `bs`
+  have hB0 : BWord.bandsFrom [] B = some bs := by rw [← BWord.bands_eq_bandsFrom]; exact hB
+  have hp1 : p + 1 < bs.length := by
+    by_contra hn
+    rw [BWord.bands_eq_bandsFrom, BWord.bandsFrom_append, hB0, Option.bind_some, BWord.bandsFrom_append] at hclosed
+    simp [BWord.bandsFrom, BGenB.bands, hn] at hclosed
+  have hPj : BWord.bandsFrom bs [.jw p, .jw (p + 1)] = some bs := by
+    simp [BWord.bandsFrom, BGenB.bands, hp1, show p < bs.length by omega]
+  have hT0 : BWord.bandsFrom bs T = some [] := by
+    rw [BWord.bands_eq_bandsFrom, BWord.bandsFrom_append, hB0, Option.bind_some, BWord.bandsFrom_append, hPj,
+      Option.bind_some] at hclosed
+    exact hclosed
+  have hS : BWord.bandsFrom bs [.V p x y, .W p e₀] = some bs := (BWord.bandsFrom_stop_eq_jw hp1 hpx hpy).trans hPj
+  have he₀ : e₀ ∉ bs := hfresh.2.2 bs hB
+  have hwin : bandStrands ν bs = s + (ν x + ν y) + t := by
+    -- `bandStrands_eq` at `p`, then `sum_drop_eq` at `p` and `p + 1`
+    sorry
+  -- the pair: the projectors are `sh s (Qab)`, the stop of channel `i` is `sh s (Vop * Wop)`
+  have hpair : ∀ θ, BWord.evalFrom (aHalf θ) ν bs [.jw p, .jw (p + 1)] = sh s (Qab (qE θ) (ν x) (ν y)) := by
+    -- `BGenB.op` of `jw`, `aHalf_sq`, `Qab`, `sh_mul`, `sh_jwAt`, and `strandsBelow ν bs (p + 1) = s + ν x`
+    sorry
+  have hstop : ∀ i, i ≤ min (ν x) (ν y) →
+      BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ (ν x + ν y - 2 * i)) bs [.V p x y, .W p e₀] =
+        sh s (Vop (qE θ₀) (ν x) (ν y) i * Wop (qE θ₀) (ν x) (ν y) i) := by
+    -- `W p e₀` on `bs` then `V p x y` on `bs.take p ++ [e₀] ++ bs.drop (p + 2)`; the channel index is
+    -- `(ν x + ν y - (ν x + ν y - 2 i)) / 2 = i` on both; `x, y ≠ e₀` since they are on `bs` (`he₀`)
+    sorry
+  -- the words above and below do not see the channel colour
+  have hTf : ∀ c, BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ c) bs T = BWord.evalFrom (aHalf θ₀) ν bs T :=
+    fun c => (BWord.evalFrom_update_fresh (aHalf θ₀) ν c bs he₀ T hT0 hfresh.1).2
+  have hBf : ∀ c, BWord.eval (aHalf θ₀) (Function.update ν e₀ c) B = BWord.eval (aHalf θ₀) ν B := fun c => by
+    rw [BWord.eval_eq_evalFrom, BWord.eval_eq_evalFrom]
+    exact (BWord.evalFrom_update_fresh (aHalf θ₀) ν c [] (List.not_mem_nil) B hB0 hfresh.2.1).2
+  -- split both sides
+  have hsplit : ∀ (ν' : L → ℕ) (P : BWord L), BWord.bandsFrom bs P = some bs →
+      BWord.eval (aHalf θ₀) ν' (T ++ P ++ B) =
+        BWord.evalFrom (aHalf θ₀) ν' bs T * BWord.evalFrom (aHalf θ₀) ν' bs P * BWord.eval (aHalf θ₀) ν' B :=
+    fun ν' P hP => by rw [BWord.eval_append _ _ _ hB, BWord.evalFrom_append _ _ T hP]
+  rw [hsplit ν _ hPj, hpair θ₀]
+  -- continuity of `T` and `B` in the angle, on every window
+  have hd : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  have hbT : BWord.BoundFrom ν (r - 1) bs T := hbndT.mono (by omega)
+  have hbB : BWord.BoundFrom ν (r - 1) [] B := hbndB.mono (by omega)
+  have key := closedVal_mid_band_Qab_root hθ₀ hr (s := s) (t := t) hx hy hx' hy'
+    (T := fun θ => BWord.evalFrom (aHalf θ) ν bs T) (B := fun θ => BWord.eval (aHalf θ) ν B)
+    (fun θ => by
+      have := BWord.isTLWord_evalFrom (aHalf θ) ν bs T hT0 hadmT
+      rw [aHalf_sq, hwin] at this; simpa [bandStrands] using this)
+    (fun θ => by
+      have := BWord.isTLWord_evalFrom (aHalf θ) ν [] B hB0 hadmB
+      rw [aHalf_sq, hwin, ← BWord.eval_eq_evalFrom] at this; simpa [bandStrands] using this)
+    (fun w => by
+      have := BWord.entryCont_evalFrom θ₀ hd ν bs w T hT0 hadmT hbT
+      rw [hwin] at this; simpa [bandStrands] using this)
+    (fun w => by
+      have := BWord.entryCont_evalFrom θ₀ hd ν [] w B hB0 hadmB hbB
+      simp only [← BWord.eval_eq_evalFrom] at this
+      rw [hwin] at this; simpa [bandStrands, add_comm] using this)
+  rw [key]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hi' : i ≤ min (ν x) (ν y) := Nat.lt_succ_iff.mp (Finset.mem_range.mp (Finset.mem_filter.mp hi).1)
+  rw [hsplit _ _ hS, hTf, hBf, hstop i hi']
 
 /-- The kinds of steps of the walk of a vertex along its stem. -/
 inductive WalkKind
