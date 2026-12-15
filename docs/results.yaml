@@ -7284,7 +7284,8 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/ScriLimit.lean
   decls: [Lightlike.tendsto_scriCoord_ray]
-  status: proven
+  status: partial
+  gap: "Oblak (4.5)-(4.8) states past null infinity / Lorentz; Lean has future null infinity / Poincaré"
   tier: frontier
   source: pending
   review: kernel-checked
