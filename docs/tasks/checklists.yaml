@@ -1964,8 +1964,9 @@ milestones:
       - id: t2
         kind: trust
         text: "Normals that do not close give the exponential suppression expected in the literature"
-        decls: [Lightlike.Spin4.cohInt_two_suppressed, Lightlike.Spin4.normSq_cohInt_le_exp, Lightlike.Spin4.cohInt_suppressed, Lightlike.Spin4.Test.four_valent_suppressed, Lightlike.Spin4.Test.closed_not_suppressed]
-        hint: "An upper bound exp(-n|ΣK_aν_a|²/(12ΣK_a)), not an asymptotic formula."
+        decls: [Lightlike.Spin4.cohInt_two_suppressed, Lightlike.Spin4.normSq_cohInt_le_exp, Lightlike.Spin4.cohInt_suppressed, Lightlike.Spin4.Test.four_valent_suppressed, Lightlike.Spin4.Test.closed_not_suppressed, Lightlike.Spin4.normSq_cohInt_le_tilt, Lightlike.Spin4.normSq_cohInt_le_tilt_cosh, Lightlike.Spin4.two_valent_tilt_tight]
+        gap: "only upper bounds are proved (the rate inf over tilts (numerically the exact rate; not proved for valence ≥ 3), normSq_cohInt_le_tilt, tight for two legs); no lower bound or asymptotic f ∼ C λ^{−3/2} e^{−λ I(N)} for valence ≥ 3. Livine–Speziale (30)'s exponent −λ N·H⁻¹N is the quadratic part of I, not the exact rate ((19) is exact for two legs)"
+        hint: "Upper bounds: exp(-n|ΣK_aν_a|²/(12ΣK_a)), and the tilted Chernoff bound Π_a(cosh t − sinh t u·ν_a)^{J_a} for every unit u and t, at the rate inf over tilts (numerically the exact rate; not proved for valence ≥ 3); not an asymptotic formula."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
