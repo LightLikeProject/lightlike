@@ -139,7 +139,7 @@ lemma contDiff_one_of_inf {f : E n → ℝ} (hf : ContDiff ℝ ∞ f) : ContDiff
 
 lemma continuous_norm_gradient {f : E n → ℝ} (hf : ContDiff ℝ 1 f) : Continuous fun x => ‖gradient f x‖ := by
   simp_rw [← norm_fderiv_eq_gradient]
-  exact (hf.continuous_fderiv le_rfl).norm
+  exact (hf.continuous_fderiv (by simp)).norm
 
 /-- `[D, f] ψ = cliff (∇f) ψ` (Leibniz, `dirac_smul`). -/
 lemma diracComm_apply (ρ : CliffordRep n V) {f : E n → ℝ} {ψ : E n → V} {x : E n}
@@ -162,7 +162,7 @@ lemma spinL2_diracComm {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) {f : E n → 
   unfold spinL2
   congr 2
   funext x
-  rw [diracComm_apply ρ (hf.differentiable le_rfl x) (hψ.1.differentiable (by simp) x), norm_cliff hρ, mul_pow]
+  rw [diracComm_apply ρ (hf.differentiable (by simp) x) (hψ.1.differentiable (by simp) x), norm_cliff hρ, mul_pow]
 
 /-- The witnesses `M (π/2 - arctan (√(‖x - q‖² + η²) / M))`: smooth, vanishing at infinity, with gradient of
 norm at most `1`. -/
@@ -186,9 +186,12 @@ lemma abs_sqrt_sub_le (a b η : ℝ) : |√(a ^ 2 + η ^ 2) - √(b ^ 2 + η ^ 2
     have hab := abs_nonneg (a - b)
     have h3 : a ^ 2 ≤ b ^ 2 + 2 * |b| * |a - b| + (a - b) ^ 2 := by
       have : 2 * b * (a - b) ≤ 2 * |b| * |a - b| := by
-        rw [mul_assoc, mul_assoc]; gcongr; exact (le_abs_self _).trans (abs_mul b (a - b)).ge
+        have h5 := le_abs_self (b * (a - b))
+        rw [abs_mul] at h5
+        linarith
       nlinarith
-    nlinarith [mul_le_mul_of_nonneg_right hb hab]
+    have h4 : |b| * |a - b| ≤ √(b ^ 2 + η ^ 2) * |a - b| := mul_le_mul_of_nonneg_right hb hab
+    nlinarith [h4, hB2, h3, sq_abs (a - b)]
   rw [abs_sub_le_iff]
   constructor
   · linarith [key a b]
@@ -232,10 +235,11 @@ lemma tendsto_specWit (q : E n) {M η : ℝ} (hM : 0 < M) (hη : 0 < η) :
     refine Filter.Tendsto.atTop_div_const hM (Filter.tendsto_atTop_mono (fun x => ?_) hn)
     calc ‖x‖ - ‖q‖ ≤ ‖x - q‖ := norm_sub_norm_le x q
       _ = √(‖x - q‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
-      _ ≤ √(‖x - q‖ ^ 2 + η ^ 2) := Real.sqrt_le_sqrt (by positivity)
+      _ ≤ √(‖x - q‖ ^ 2 + η ^ 2) := Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg η))
   have h := (((Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp hr).const_sub
     (Real.pi / 2)).const_mul M
-  simpa [specWit] using h
+  show Filter.Tendsto (fun x => M * (Real.pi / 2 - Real.arctan (√(‖x - q‖ ^ 2 + η ^ 2) / M))) _ _
+  simpa using h
 
 /-- The witness gap: `M (arctan(√(d² + η²)/M) - arctan(η/M)) ≥ (d - η)/(1 + (d² + η²)/M²)`. -/
 lemma specWit_gap_ge (q p : E n) {M η : ℝ} (hM : 0 < M) (hη : 0 < η) :
@@ -264,7 +268,8 @@ lemma specWit_gap_ge (q p : E n) {M η : ℝ} (hM : 0 < M) (hη : 0 < η) :
       rw [Real.deriv_arctan] at hcd
       have hc2 : c ^ 2 ≤ b ^ 2 := by nlinarith [hc.1, hc.2]
       have e : Real.arctan b - Real.arctan a = (b - a) * (1 / (1 + c ^ 2)) := by
-        rw [hcd]; field_simp [(sub_pos.2 hlt).ne']
+        have hcd' : 1 / (1 + c ^ 2) = (Real.arctan b - Real.arctan a) / (b - a) := hcd
+        rw [hcd']; field_simp [(sub_pos.2 hlt).ne']
       rw [e, div_eq_mul_one_div]
       exact mul_le_mul_of_nonneg_left (one_div_le_one_div_of_le (by positivity) (by linarith))
         (sub_nonneg.2 hlt.le)
@@ -281,7 +286,7 @@ lemma specWit_gap_ge (q p : E n) {M η : ℝ} (hM : 0 < M) (hη : 0 < η) :
 /-- **`‖[D, f]‖ ≤ 1` is `‖∇f‖ ≤ 1`.** -/
 theorem commLe1_iff {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) [Nontrivial V]
     {f : E n → ℝ} (hf : ContDiff ℝ 1 f) : CommLe1 ρ f ↔ ∀ x, ‖gradient f x‖ ≤ 1 := by
-  have hfd : Differentiable ℝ f := hf.differentiable le_rfl
+  have hfd : Differentiable ℝ f := hf.differentiable (by simp)
   have hg : Continuous fun x => ‖gradient f x‖ ^ 2 := (continuous_norm_gradient hf).pow 2
   constructor
   · intro hC x₀
@@ -301,7 +306,7 @@ theorem commLe1_iff {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) [Nontrivial V]
     simp only [one_mul] at hI1
     -- `ψ` has positive mass
     have hpos : 0 < ∫ x, ‖ψ x‖ ^ 2 := by
-      rw [integral_pos_iff_support_of_nonneg (fun x => by positivity) hI1]
+      rw [MeasureTheory.integral_pos_iff_support_of_nonneg (fun x => by positivity) hI1]
       refine lt_of_lt_of_le (Metric.measure_ball_pos MeasureTheory.volume x₀ (half_pos hε))
         (MeasureTheory.measure_mono fun x hx => ?_)
       have h1 : b x = 1 := b.one_of_mem_closedBall (Metric.ball_subset_closedBall hx)
@@ -350,7 +355,9 @@ theorem specDist_eq_norm {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) [Nontrivial
       (by simp)
   have hT : Filter.Tendsto (fun M : ℝ => G M⁻¹) Filter.atTop (nhds d) := by
     have := hGc.tendsto.comp (tendsto_inv_atTop_zero (𝕜 := ℝ))
-    simpa [hG] using this
+    have h0 : G 0 = d := by simp [hG]
+    rw [h0] at this
+    exact this
   refine le_of_tendsto hT (Filter.eventually_atTop.2 ⟨1, fun M hM => ?_⟩)
   have hM : 0 < M := by linarith
   have hη : 0 < M⁻¹ := inv_pos.2 hM
