@@ -262,7 +262,7 @@ Done-when texts and trust checks: [milestones.md](milestones.md#gauge-theory-and
 
 | Task | Title | Source | Size | Difficulty | Needs |
 |---|---|---|---|---|---|
-| [`T-GC4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GC4%22) | Constrained Hamiltonian systems: first- and second-class constraints; Marsden–Weinstein reduction (with … | henneaux-teitelboim-1992, cannas-da-silva-2001 | L | advanced |  |
+| [`T-GC4`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GC4%22) | Constrained Hamiltonian systems: first- and second-class constraints; Marsden–Weinstein reduction (with … | henneaux-teitelboim-1992, cannas-da-silva-2001, … | L | advanced |  |
 | [`T-GC1`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GC1%22) | Principal bundles, connections, curvature, holonomy (trivial bundles over ℝⁿ first) | hamilton-2017 | L | advanced | GE1 |
 | [`T-GC2`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GC2%22) | Connections on graphs: holonomies, gauge action, cylindrical functions, spin-network functions | baez-1996, ashtekar-lewandowski-2004 | M | intermediate |  |
 | [`T-GC5`](https://github.com/LightlikeProject/lightlike/issues?q=is%3Aissue+in%3Atitle+%22T-GC5%22) | First-order gravity: Palatini and Holst actions, Ashtekar–Barbero variables | holst-1996, barbero-1995 | L | advanced | GE1, GC1 |
