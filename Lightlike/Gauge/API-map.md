@@ -80,6 +80,18 @@ and `0` a regular value of `Φ = (μ b_i)_i`, `ω ↦ ω_{∅∅}|_{Φ⁻¹(0)}`
 an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, to the invariant functions on `Φ⁻¹(0)`
 [24] {6}.
 
+A level set of a regular value of a smooth map between finite-dimensional manifolds is a closed embedded
+submanifold, of codimension the dimension of the target when nonempty, whose tangent space is the kernel of the
+differential [28].
+
+For the particle on a circle, the constraint map (|q|² − 1, ⟨p, q⟩) on ℝ² × ℝ² is smooth with zero set the
+constraint surface, and 0 is a regular value of it; the surface is a 2-dimensional embedded submanifold on which
+the symplectic form is nondegenerate [29].
+
+A free smooth action of a Lie group on a manifold is infinitesimally free: the generator map X ↦ X#_x is injective
+at every point; at each point a complement of the orbit directions gives a slice map G × S → M which is a
+local diffeomorphism near (1, p) [30].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -132,6 +144,12 @@ an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, 
     `Gauge.tangentCone_constraintSet_eq`, `Gauge.hamField_mem_tangentCone_of_firstClass`,
     `Gauge.gradForm_hamField_eq_zero_of_mem_tangentCone`
 27. Lightlike/Gauge/DiracGlueAll.lean - `Gauge.final_consistent_of_constantRank_all`, `Gauge.DiracAtlas.lower`
+28. Lightlike/Gauge/Reduction/LevelSet.lean - `Gauge.Reduction.regularLevelSet_isSubmanifold`,
+    `Gauge.Reduction.regularLevelSet_isSubmanifold_vector`
+29. Lightlike/Gauge/Reduction/Circle.lean - `Gauge.Reduction.circle_constraintMap_isRegular`,
+    `Gauge.Reduction.ker_circleDiff`, `Gauge.Reduction.circle_reducedSpace_isSymplectic`
+30. Lightlike/Gauge/Reduction/FreeAction.lean - `Gauge.Reduction.infAction_injective`,
+    `Gauge.Reduction.sliceMap`, `Gauge.Reduction.exists_sliceChart`
 
 ## References
 

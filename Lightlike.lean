@@ -3689,3 +3689,6 @@ import Lightlike.TemperleyLieb.LegSlide
 import Lightlike.TuraevViro.Net15jLegSlide
 import Lightlike.TuraevViro.Net15jNormalForm
 import Lightlike.Geometry.Submanifold.RegularValue
+import Lightlike.Gauge.Reduction.LevelSet
+import Lightlike.Gauge.Reduction.Circle
+import Lightlike.Gauge.Reduction.FreeAction
