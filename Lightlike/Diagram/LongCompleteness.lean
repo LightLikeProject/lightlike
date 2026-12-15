@@ -49,12 +49,14 @@ def BWord.BoundFrom (ν : L → ℕ) (N : ℕ) (bs : List L) : BWord L → Prop
   | g :: w => BWord.BoundFrom ν N bs w ∧ ∀ bs' bs'', BWord.bandsFrom bs w = some bs' → g.bands bs' = some bs'' →
       ∀ ℓ ∈ bs'', ν ℓ ≤ N
 
+omit [DecidableEq L] in
 /-- A colour bound holds for every larger bound. -/
 theorem BWord.BoundFrom.mono {ν : L → ℕ} {N M : ℕ} (hNM : N ≤ M) {bs : List L} :
     ∀ {w : BWord L}, BWord.BoundFrom ν N bs w → BWord.BoundFrom ν M bs w
   | [], h => fun ℓ hℓ => (h ℓ hℓ).trans hNM
   | _ :: _, h => ⟨BWord.BoundFrom.mono hNM h.1, fun b b' h1 h2 ℓ hℓ => (h.2 b b' h1 h2 ℓ hℓ).trans hNM⟩
 
+omit [DecidableEq L] in
 /-- **One generator at `a = e^{iθ/2}` has continuous entries in `θ`** and keeps the windows of its bands, when its
 conditions hold and the quantum integers below the colour bound do not vanish at `θ₀`. -/
 theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD (loopVal (qE θ₀)) j ≠ 0) (ν : L → ℕ)
@@ -152,10 +154,11 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     cases d with
     | true =>
       exact (entryCont_bundleX (N := bandStrands ν bs + w) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
-        (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, if_true])
+        (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, ite_true])
     | false =>
       exact (entryCont_bundleX_eA_inv (N := bandStrands ν bs + w) θ₀ (strandsBelow ν bs i) (ν (bs.getD i default))
-        (ν (bs.getD (i + 1) default)) (by omega)).congr (fun θ => by simp only [BGenB.op, Bool.false_eq_true, if_false])
+        (ν (bs.getD (i + 1) default)) (by omega)).congr
+        (fun θ => by simp only [BGenB.op, Bool.false_eq_true, ite_false])
 
 /-- **A band word at `a = e^{iθ/2}` has continuous entries in `θ`**, from the strands of the bands it starts on to
 the strands of the bands it ends on. -/
@@ -183,6 +186,7 @@ theorem BWord.entryCont_evalFrom {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → 
     simp only [BWord.evalFrom, h1, Option.map_some, Option.getD_some]
     exact hg.mul (BWord.entryCont_evalFrom θ₀ hd ν bs n w h1 hadm.1 hbnd.1)
 
+omit [DecidableEq L] in
 /-- The bands after a generator carry only labels of the bands before it and of the generator. -/
 theorem BGenB.not_mem_bands {e₀ : L} {bs bs' : List L} (g : BGenB L) (h : g.bands bs = some bs') (hbs : e₀ ∉ bs)
     (hg : e₀ ∉ g.labels) : e₀ ∉ bs' := by
@@ -222,7 +226,7 @@ theorem strandsBelow_update_fresh {e₀ : L} (ν : L → ℕ) (c : ℕ) {bs : Li
   unfold strandsBelow
   congr 1
   refine List.map_congr_left fun ℓ hℓ => ?_
-  exact Function.update_of_ne (fun he => hbs (he ▸ List.mem_of_mem_take hℓ)) _ _
+  exact Function.update_of_ne (fun (he : ℓ = e₀) => hbs (he ▸ List.mem_of_mem_take hℓ)) _ _
 
 /-- **One generator does not see a label it never meets.** -/
 theorem BGenB.op_update_fresh {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {e₀ : L} (c : ℕ) {bs bs' : List L}
@@ -230,9 +234,10 @@ theorem BGenB.op_update_fresh {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {
     g.op a (Function.update ν e₀ c) bs = g.op a ν bs := by
   have hS := strandsBelow_update_fresh ν c hbs
   have hG : ∀ i, i < bs.length → Function.update ν e₀ c (bs.getD i default) = ν (bs.getD i default) := fun i hi =>
-    Function.update_of_ne (fun he => hbs (he ▸ (by rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem _))) _ _
+    Function.update_of_ne (fun (he : bs.getD i default = e₀) =>
+      hbs (he ▸ (by rw [List.getD_eq_getElem _ _ hi]; exact List.getElem_mem _))) _ _
   have hL : ∀ ℓ ∈ g.labels, Function.update ν e₀ c ℓ = ν ℓ := fun ℓ hℓ =>
-    Function.update_of_ne (fun he => hg (he ▸ hℓ)) _ _
+    Function.update_of_ne (fun (he : ℓ = e₀) => hg (he ▸ hℓ)) _ _
   cases g with
   | cup i ℓ => simp only [BGenB.op, hS, hL ℓ (by simp [BGenB.labels])]
   | cap i =>
@@ -297,6 +302,7 @@ theorem fuse_bands_facts {bs : List L} {p : ℕ} (hp : p + 1 < bs.length) (e : L
   · rw [List.getD_eq_getElem?_getD, List.getElem?_append_right (by omega), hl, Nat.sub_self]
     simp
 
+omit [DecidableEq L] in
 /-- The stop pair `[V p x y, W p e₀]` and the projector pair `[jw p, jw (p + 1)]` have the same bands from any `bs`
 with `x`, `y` at `p`, `p + 1`: so the stop word closes exactly when the joined word does. -/
 theorem BWord.bandsFrom_stop_eq_jw {x y e₀ : L} {p : ℕ} {bs : List L} (hp : p + 1 < bs.length)
@@ -347,7 +353,7 @@ theorem BWord.closedVal_stop_completeness {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
     have h1 := bandStrands_eq ν bs p
     have h2 := sum_drop_eq ν bs hp0
     have h3 := sum_drop_eq ν bs hp1
-    have h4 : ((bs.drop (p + 1 + 1)).map ν).sum = t := by rw [ht] <;> rfl
+    have h4 : ((bs.drop (p + 1 + 1)).map ν).sum = t := by rw [ht]
     rw [hpx] at h2
     rw [hpy] at h3
     omega
