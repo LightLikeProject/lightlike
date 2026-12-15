@@ -275,8 +275,7 @@ milestones:
       - id: t1
         kind: trust
         text: "The compactified Minkowski space is a region of the Einstein static universe"
-        decls: [Lightlike.pullback_compact, Lightlike.compactify_mem, Lightlike.pullback_esu_doubling, Lightlike.minkowski_eq_conformal_esu]
-        gap: "the cited decls are the polar form on r > 0 (compactify_mem needs 0 < y 1; the axis χ = 0, which Carroll includes on p. 196, is excluded) and do not state onto the region"
+        decls: [Lightlike.pullback_compact, Lightlike.compactify_mem, Lightlike.pullback_esu_doubling, Lightlike.minkowski_eq_conformal_esu, Lightlike.minkowski_eq_conformal_esu_cartesian, Lightlike.bijOn_cartMap]
       - id: t2
         kind: trust
         text: "A non-conformal rescaling of Minkowski space is shown to fail"
