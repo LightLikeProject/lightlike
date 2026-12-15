@@ -214,4 +214,53 @@ theorem farData_of_lcond {m j : ℕ} (hj : 2 ≤ j) (hjm : j ≤ m + 3) {K : Kin
     · have h10 := ite_apply_ne (hc 10 d j) ⟨hd, hdm, hj, hjd, Or.inr rfl⟩
       exact hsw _ _ (hsand d hd hdm _ h10).2
 
+/-! ### The conditions along the reductions -/
+
+/-- **The conditions of the whole induction** at `m + 3` gluons with the second negative gluon at `j`: the local
+conditions of each step, pulled back along the reductions and the cyclic relabellings of `Gmax`. -/
+def Fset : ℕ → ℕ → Set (Kin → ℂ)
+  | 0, _ => ∅
+  | m + 1, j => if 2 ≤ j then LocalF (m + 1) j ∪ (fun g => g ∘ red) '' Fset m (j - 1)
+      else LocalF (m + 1) 1 ∪
+        (fun g => g ∘ rot (m + 1)) '' (LocalF (m + 1) (m + 3) ∪ (fun g => g ∘ red) '' Fset m (m + 2))
+
+lemma countable_Fset : ∀ m j, (Fset m j).Countable
+  | 0, _ => by simp [Fset]
+  | m + 1, j => by
+    unfold Fset
+    split_ifs
+    · exact (countable_LocalF _ _).union ((countable_Fset m _).image _)
+    · exact (countable_LocalF _ _).union
+        (((countable_LocalF _ _).union ((countable_Fset m _).image _)).image _)
+
+/-- **Where all the conditions are nonzero, the kinematics lie in the maximal closed class `Gmax`.** -/
+theorem gmax_of_Fset : ∀ m j, 1 ≤ j → j ≤ m + 2 → ∀ K : Kin, KinOK m K → (∀ g ∈ Fset m j, g K ≠ 0) →
+    Gmax m j K.1 K.2
+  | 0, j, hj, hjm, K, hK, _ =>
+    ⟨⟨hj, hjm⟩, hK.1, hK.2 0 1 (by omega) (by omega) (by omega), hK.2 1 2 (by omega) (by omega) (by omega),
+      hK.2 2 0 (by omega) (by omega) (by omega)⟩
+  | m + 1, j, hj, hjm, K, hK, hF => by
+    unfold Gmax
+    refine ⟨⟨hj, hjm⟩, ?_⟩
+    by_cases h2 : 2 ≤ j
+    · rw [if_pos h2]
+      have hF' : ∀ g ∈ LocalF (m + 1) j ∪ (fun g => g ∘ red) '' Fset m (j - 1), g K ≠ 0 := by
+        intro g hg; apply hF; unfold Fset; rw [if_pos h2]; exact hg
+      refine ⟨farData_of_lcond h2 hjm hK fun τ a b => hF' _ (Or.inl (lcond_mem _ _ τ a b)), ?_⟩
+      exact gmax_of_Fset m (j - 1) (by omega) (by omega) (red K) hK.red
+        fun g hg => hF' (g ∘ red) (Or.inr ⟨g, hg, rfl⟩)
+    · rw [if_neg h2]
+      have hj1 : j = 1 := by omega
+      subst hj1
+      have hF' : ∀ g ∈ LocalF (m + 1) 1 ∪ (fun g => g ∘ rot (m + 1)) ''
+          (LocalF (m + 1) (m + 3) ∪ (fun g => g ∘ red) '' Fset m (m + 2)), g K ≠ 0 := by
+        intro g hg; apply hF; unfold Fset; rw [if_neg h2]; exact hg
+      refine ⟨⟨hK.1, fun d hd hdm => ?_⟩, fun a b hab => hK.2 a b (by omega) (by omega) (fun h => hab (Fin.ext h)),
+        ?_, ?_⟩
+      · exact ite_apply_ne (hF' _ (Or.inl (lcond_mem (m + 1) 1 12 d 0))) ⟨hd, hdm⟩
+      · exact farData_of_lcond (j := m + 3) (by omega) le_rfl hK.rot fun τ a b =>
+          hF' _ (Or.inr ⟨lcond (m + 1) (m + 3) τ a b, Or.inl (lcond_mem _ _ τ a b), rfl⟩)
+      · exact gmax_of_Fset m (m + 2) (by omega) le_rfl (red (rot (m + 1) K)) hK.rot.red
+          fun g hg => hF' ((g ∘ red) ∘ rot (m + 1)) (Or.inr ⟨g ∘ red, Or.inr ⟨g, hg, rfl⟩, rfl⟩)
+
 end Lightlike.SpinorHelicity
