@@ -42,6 +42,10 @@ face of the corner; it keeps the Euler characteristic and connectivity, and the 
 darts of the bipartition, so rooted planar maps with n edges and rooted planar quadrangulations with n faces
 correspond [9]. Tutte's count therefore depends only on the Cori–Vauquelin–Schaeffer bijection, which is stated,
 not yet proven.
+Toward it, the contour of a labelled plane forest is encoded as a non-crossing chord diagram with labels, and
+labelled forests with e edges correspond to valid labelled chord diagrams on 2e points [17]; a chord diagram
+read as a one-face map is planar exactly when its chords do not cross, so the contour map of a plane tree is a
+planar map with one face [18].
 
 A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
 Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
@@ -104,6 +108,12 @@ even positions: the Narayana numbers, from a reflection formula for nonnegative 
    `RandomGeometry.TreeWords.card_runsC`
 16. Lightlike/RandomGeometry/RandomMatrix/NarayanaDyck.lean - `RandomGeometry.NarayanaDyck.card_dyck_evenUps`,
    `RandomGeometry.NarayanaDyck.card_prefixes`
+17. Lightlike/RandomGeometry/PlanarMaps/ChordForests.lean - `RandomGeometry.PlanarMap.LTree.forestsEquivChords`,
+   `RandomGeometry.PlanarMap.LTree.forestChord_spec`, `RandomGeometry.PlanarMap.LTree.forestLabel_spec`,
+   `RandomGeometry.PlanarMap.LTree.exists_forest`, `RandomGeometry.PlanarMap.LTree.forest_injective`
+18. Lightlike/RandomGeometry/PlanarMaps/ChordTrees.lean - `RandomGeometry.PlanarMap.isPlanar_contourMap`,
+   `RandomGeometry.PlanarMap.numCycles_chordσ`, `RandomGeometry.PlanarMap.nonCrossing_of_numCycles`,
+   `RandomGeometry.PlanarMap.numCycles_chordσ_remove`, `RandomGeometry.PlanarMap.numCycles_of_intertwine`
 
 ## References
 
