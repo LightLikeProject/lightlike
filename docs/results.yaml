@@ -214,17 +214,16 @@
 - id: LL-0015
   title: The principal series of SL(2,ℂ) is a unitary representation
   area: Lorentz
-  file: Lightlike/Lorentz/PrincipalSeries.lean
-  decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_mul]
-  status: partial
-  gap: "A unitary representation in the sense of Knapp (1986), Chapter II, and Martin-Dussaud (2019), §7.3, is also strongly continuous; the Lean proves only that each π(g) is unitary and that π(gh) = π(g)π(h), and strong continuity is not among the declarations (it is the separate entry LL-0420)."
+  file: Lightlike/Lorentz/Continuity.lean
+  decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
       - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "Strong continuity is proved as `Lightlike.Lorentz.continuous_principalSeries` in Lightlike/Lorentz/Continuity.lean (see LL-0420)."
+  note: "The three parts of a unitary representation: each π(g) is unitary (principalSeries_mem_unitary), π(gh) = π(g)π(h) (principalSeries_mul), and strong continuity, g ↦ π(g)f continuous for every f ∈ L²(ℂ) (continuous_principalSeries, Lightlike/Lorentz/Continuity.lean, also LL-0420), with the joint continuity of the action (continuous_principalSeries_action)."
   since: 0.1.0
 - id: LL-0016
   title: The Casimirs of the principal series (k, ρ) are k² − ρ² − 1 and kρ
@@ -4478,16 +4477,17 @@
 - id: LL-0329
   title: "The Ward identity of the colour-ordered Feynman amplitudes holds at every gluon for every number of gluons, and with it the factorization on the poles and the recursion hold without the Ward identity as a hypothesis"
   area: GR
-  file: Lightlike/GR/FeynmanWard.lean
-  decls: [Lightlike.SpinorHelicity.ward_all, Lightlike.SpinorHelicity.residue_factorization', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels']
+  file: Lightlike/GR/MHVRecursion.lean
+  decls: [Lightlike.SpinorHelicity.ward_all, Lightlike.SpinorHelicity.residue_factorization', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels_refs, Lightlike.SpinorHelicity.true_recursion_refs]
   status: conditional
   tier: established
   source:
     refs:
       - {ref: elvang-huang-2013, location: "eq. (3.4)"}
+      - {ref: elvang-huang-2013, location: "eq. (3.8)", check: "angle and square spinors"}
   review: kernel-checked
   hypotheses: [Lightlike.SpinorHelicity.LargeZFalloff]
-  note: "Conditional (inventory, 25 Nov 2026): ward_all and residue_factorization' are unconditional, but the recursion bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as the hypothesis hinf (LargeZFalloff), which this library does not prove. G3-073. P·J(a,…,b) = −(1/√2) Σ_c J(a,…,c) J(c+1,…,b) for null momenta and transverse polarizations (mdot_momRange_bgCurrent), by strong induction on the current recursion; at P² = 0 this is the on-shell Ward identity at the last gluon (ward_last), and the cyclic property (Elvang-Huang p. 25) gives it at every gluon (ward_all). The Gervais-Neveu form of the identity is not printed in the sources read (Dixon hep-ph/9601359 (57) is for Feynman gauge). bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as a hypothesis (hinf): the falloff is not proved. The comparison with the source is pending (Elvang-Huang p. 17 for the Ward identity is not a recorded verified location)."
+  note: "Conditional (inventory, 25 Nov 2026): ward_all and residue_factorization' are unconditional, but the recursion bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as the hypothesis hinf (LargeZFalloff), which this library does not prove. G3-073. P·J(a,…,b) = −(1/√2) Σ_c J(a,…,c) J(c+1,…,b) for null momenta and transverse polarizations (mdot_momRange_bgCurrent), by strong induction on the current recursion; at P² = 0 this is the on-shell Ward identity at the last gluon (ward_last), and the cyclic property (Elvang-Huang p. 25) gives it at every gluon (ward_all). The Gervais-Neveu form of the identity is not printed in the sources read (Dixon hep-ph/9601359 (57) is for Feynman gauge). bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as a hypothesis (hinf): the falloff is not proved. The comparison with the source is pending (Elvang-Huang p. 17 for the Ward identity is not a recorded verified location). With generic reference spinors: bgAmplitude_eq_sum_channels_refs states the recursion (3.7) under the BCFW [i,j> shift of Elvang-Huang (3.8), for any helicities and polarizations with fixed reference spinors that have no pole at z = 0 or at the poles, under the falloff (3.6); off finitely many z the amplitude agrees with the one in the gauge |q_i] = |j], <q_j| = <i|, which is entire (bgAmplitude_eq_of_gauge), so the residues agree (bgAmplitude_eq_sum_channels_of_eventuallyEq)."
   since: unreleased
 - id: LL-0330
   title: "Trust checks of the Einstein equations for FLRW with a perfect fluid: de Sitter space (a = e^{Ht}, k = 0, ρ = -p) is a solution iff H² = 8πGρ/3, Einstein's static universe (a constant, k = 1, dust) is a solution iff Λ = 1/a² = 4πGρ, and with k = -1 there is no static dust solution"
@@ -5355,17 +5355,16 @@
 - id: LL-0395
   title: "The colour-ordered Feynman amplitudes with at most one negative-helicity gluon vanish: if all polarizations are bispinors with a common angle spinor the Berends-Giele amplitude is 0 (all-plus amplitude with a common reference spinor), and the single-minus amplitude is 0 when the positive gluons share one reference spinor and the negative gluon has its own, by the gauge invariance (Ward identity) and the common-angle-spinor gauge"
   area: GR
-  file: Lightlike/GR/MHVVanishing.lean
-  decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom]
-  status: partial
-  gap: "Dixon (1996), eq. (38), and Elvang and Huang (2013), eq. (2.108), state the vanishing for the gauge-invariant amplitude, for any reference spinors; the Lean proves it only in the common-reference gauges (one common angle spinor for the all-plus amplitude, one common reference for the positive gluons of the single-minus amplitude)."
+  file: Lightlike/GR/MHVRefs.lean
+  decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom, Lightlike.SpinorHelicity.bgAmplitude_allPlus_refs, Lightlike.SpinorHelicity.bgAmplitude_oneMinus_refs]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: dixon-1996, location: "eq. (38), Section 3.1, p. 17", check: "reference momenta"}
       - {ref: elvang-huang-2013, location: "eq. (2.108), p. 32", check: "vanish"}
   review: kernel-checked
-  note: "Compared with Dixon, Section 3.1, eq. (38), p. 17, and Elvang-Huang eq. (2.108), p. 32 (read): Dixon states the vanishing of the all-plus and single-minus tree amplitudes, proved by choosing common reference momenta, which is the method here, but the sources state it for any references, while the vanishing here holds only in the common-reference gauges (one common angle spinor for the all-plus amplitude, one common reference for the positive gluons of the single-minus amplitude); the general case needs the reference independence bgAmplitude_refs (LL-0396), which is not among the declarations of this entry. The proof: with a common angle spinor every epsilon-dot-epsilon is proportional to <kk> = 0, so each vertex of the Berends-Giele recursion keeps the form |X]<k| and the last contraction vanishes; the single-minus amplitude is brought to this gauge by changing the reference spinors of the positive gluons, which shifts their polarizations by multiples of the momenta and does not change the amplitude (multilinearity of the amplitude in each polarization and the Ward identity ward_all). Hypotheses: conserved null momenta, nonvanishing channel propagators, nonvanishing angle brackets. WEAKER: the vanishing is for the amplitudes with these reference-spinor conventions; the pole factorization into Parke-Taylor amplitudes is not yet proved."
+  note: "Compared with Dixon, Section 3.1, eq. (38), p. 17, and Elvang-Huang eq. (2.108), p. 32 (read): the all-plus and single-minus tree amplitudes vanish for any reference spinors, chosen independently for each gluon. The proof moves every reference to a common one by the reference independence of the amplitude (bgAmplitude_refs, from the Ward identity), which is the method of Dixon (common reference momenta), and there the amplitude is 0 because all polarizations share one angle spinor (bgAmplitude_eq_zero_of_angle). The common-reference forms (bgAmplitude_allPlus, bgAmplitude_oneMinus) are in this file; the any-reference forms bgAmplitude_allPlus_refs and bgAmplitude_oneMinus_refs are in Lightlike/GR/MHVRefs.lean, which imports it. The kinematics are conserved null momenta with nonvanishing channel propagators, and for the single-minus amplitude also nonvanishing brackets <k t> between the negative gluon and the others."
   since: unreleased
 - id: LL-0396
   title: "The colour-ordered Feynman amplitude does not depend on the reference spinors of the polarization vectors: for conserved null momenta, nonvanishing channel propagators and nonvanishing reference brackets, changing the references |q] of the negative-helicity and <q| of the positive-helicity polarizations leaves bgAmplitude unchanged; and the three-gluon amplitudes for any helicities on conserved kinematics are <12>[q3]^2/([q1][q2]) for (-,-,+) and [12]<q'3>^2/(<q'1><q'2>) for (+,+,-)"
