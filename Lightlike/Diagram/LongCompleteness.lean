@@ -1,6 +1,8 @@
 import Mathlib
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandFarComm
+import Lightlike.Diagram.BandVertexTurn
+import Lightlike.Diagram.BandZigzag
 import Lightlike.TuraevViro.MidBandRoot
 import Lightlike.TuraevViro.WordContinuity
 
@@ -79,6 +81,7 @@ theorem BGenB.entryCont_op {N : ℕ} (θ₀ : ℝ) (hd : ∀ j, j < N → chebD 
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
     omega
   | cap i =>
+    have h0 := h
     simp only [BGenB.bands] at h
     split_ifs at h with hi
     cases h
@@ -506,13 +509,379 @@ def WalkStep (κ : WalkKind) (w w' : TWord L) : Prop :=
 /-- A walk: finitely many steps. -/
 def Walk : TWord L → TWord L → Prop := Relation.ReflTransGen fun w w' => ∃ κ, WalkStep κ w w'
 
+omit [DecidableEq L] in
+/-- Erasing the tags commutes with moving the word up. -/
+@[simp] theorem TWord.erase_shiftPos (n : ℕ) (w : TWord L) : (w.shiftPos n).erase = w.erase.shiftPos n := by
+  simp [TWord.erase, TWord.shiftPos, BWord.shiftPos, Function.comp_def]
+
+omit [Inhabited L] [DecidableEq L] in
+/-- Erasing the tags of a concatenation. -/
+@[simp] theorem TWord.erase_append (w w' : TWord L) : (w ++ w').erase = w.erase ++ w'.erase := List.map_append ..
+
+omit [DecidableEq L] in
+/-- A window and its rewrite run from the same bands to the same bands. -/
+theorem WalkRule.bands_spec {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') :
+    ∃ out, BWord.bandsFrom bs u.erase = some out ∧ BWord.bandsFrom bs u'.erase = some out := by
+  cases h with
+  | @interchange l l' r r' u v hu hv =>
+    have a1 : BWord.bandsFrom (l ++ r) u.erase = some (l' ++ r) := by
+      simpa using BWord.bandsFrom_shiftPos [] r hu
+    have a2 : BWord.bandsFrom (l' ++ r) (v.erase.shiftPos l'.length) = some (l' ++ r') := by
+      simpa using BWord.bandsFrom_shiftPos l' [] hv
+    have b1 : BWord.bandsFrom (l ++ r) (v.erase.shiftPos l.length) = some (l ++ r') := by
+      simpa using BWord.bandsFrom_shiftPos l [] hv
+    have b2 : BWord.bandsFrom (l ++ r') u.erase = some (l' ++ r') := by
+      simpa using BWord.bandsFrom_shiftPos [] r' hu
+    refine ⟨l' ++ r', ?_, ?_⟩ <;>
+      simp only [TWord.erase_append, TWord.erase_shiftPos, BWord.bandsFrom_append, a1, a2, b1, b2, Option.bind_some]
+  | _ => exact ⟨_, by simp [TWord.erase, BWord.bandsFrom, BGenB.bands]; rfl, by simp [TWord.erase, BWord.bandsFrom, BGenB.bands]⟩
+
+omit [DecidableEq L] in
 /-- **A walk rule keeps the bands.** -/
 theorem WalkRule.bandsFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u')
     (l r : List L) :
     BWord.bandsFrom (l ++ bs ++ r) (u.shiftPos l.length).erase =
       BWord.bandsFrom (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
-  sorry
+  obtain ⟨out, h1, h2⟩ := h.bands_spec
+  rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.bandsFrom_shiftPos l r h1, BWord.bandsFrom_shiftPos l r h2]
 
+omit [DecidableEq L] in
+/-- **A generator moved up has the same conditions**, where it is defined on its own bands. -/
+theorem BGenB.adm_shiftPos (ν : L → ℕ) (pre post : List L) {bs bs' : List L} (g : BGenB L)
+    (h : g.bands bs = some bs') : (g.shiftPos pre.length).Adm ν (pre ++ bs ++ post) ↔ g.Adm ν bs := by
+  have e : ∀ j, j < bs.length → (pre ++ bs ++ post).getD (pre.length + j) default = bs.getD j default := by
+    intro j hj
+    rw [List.append_assoc, getD_length_add_append, List.getD_append _ _ _ _ hj]
+  cases g with
+  | cap i =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    simp only [BGenB.shiftPos, BGenB.Adm, show pre.length + i + 1 = pre.length + (i + 1) by omega, e i (by omega),
+      e (i + 1) hi]
+  | V i x y =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    simp only [BGenB.shiftPos, BGenB.Adm, e i hi]
+  | W i e' =>
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    simp only [BGenB.shiftPos, BGenB.Adm, show pre.length + i + 1 = pre.length + (i + 1) by omega, e i (by omega),
+      e (i + 1) hi]
+  | _ => simp [BGenB.shiftPos, BGenB.Adm]
+
+omit [DecidableEq L] in
+/-- **A word moved up has the same conditions**, where it is defined on its own bands. -/
+theorem BWord.admFrom_shiftPos (ν : L → ℕ) (pre post : List L) {bs : List L} :
+    ∀ {bs' : List L} {u : BWord L}, BWord.bandsFrom bs u = some bs' →
+      (BWord.AdmFrom ν (pre ++ bs ++ post) (u.shiftPos pre.length) ↔ BWord.AdmFrom ν bs u)
+  | _, [], _ => by simp [BWord.AdmFrom]
+  | bs', g :: u, h => by
+    simp only [BWord.bandsFrom] at h
+    obtain ⟨m, h₁, h₂⟩ := Option.bind_eq_some_iff.mp h
+    rw [BWord.shiftPos_cons]
+    simp only [BWord.AdmFrom, BWord.admFrom_shiftPos ν pre post h₁, BWord.bandsFrom_shiftPos pre post h₁, h₁,
+      Option.some.injEq, forall_eq', BGenB.adm_shiftPos ν pre post g h₂]
+
+omit [DecidableEq L] in
+/-- The conditions of a concatenation include those of its first part. -/
+theorem BWord.AdmFrom.of_append {ν : L → ℕ} {bs : List L} :
+    ∀ {w u : BWord L}, BWord.AdmFrom ν bs (w ++ u) → BWord.AdmFrom ν bs u
+  | [], _, h => h
+  | _ :: w, _, h => BWord.AdmFrom.of_append (w := w) h.1
+
+omit [DecidableEq L] in
+/-- A colour bound bounds the starting bands. -/
+theorem BWord.BoundFrom.start {ν : L → ℕ} {N : ℕ} {bs : List L} :
+    ∀ {w : BWord L}, BWord.BoundFrom ν N bs w → ∀ ℓ ∈ bs, ν ℓ ≤ N
+  | [], h => h
+  | _ :: _, h => BWord.BoundFrom.start h.1
+
+omit [DecidableEq L] in
+/-- **A colour bound of a word moved up bounds the word**, where it is defined on its own bands. -/
+theorem BWord.BoundFrom.of_shiftPos {ν : L → ℕ} {N : ℕ} (pre post : List L) {bs : List L} :
+    ∀ {bs' : List L} {u : BWord L}, BWord.bandsFrom bs u = some bs' →
+      BWord.BoundFrom ν N (pre ++ bs ++ post) (u.shiftPos pre.length) → BWord.BoundFrom ν N bs u
+  | _, [], _, hb => by
+    simp only [BWord.shiftPos_nil, BWord.BoundFrom] at hb ⊢
+    exact fun ℓ hℓ => hb ℓ (by simp [hℓ])
+  | bs', g :: u, h, hb => by
+    simp only [BWord.bandsFrom] at h
+    obtain ⟨m, h₁, h₂⟩ := Option.bind_eq_some_iff.mp h
+    rw [BWord.shiftPos_cons] at hb
+    refine ⟨BWord.BoundFrom.of_shiftPos pre post h₁ hb.1, fun m' m'' hm hg ℓ hℓ => ?_⟩
+    rw [h₁, Option.some.injEq] at hm
+    subst hm
+    exact hb.2 _ _ (BWord.bandsFrom_shiftPos pre post h₁) (BGenB.bands_shiftPos pre post g hg) ℓ (by simp [hℓ])
+
+omit [DecidableEq L] in
+/-- A colour bound of a concatenation includes that of its first part. -/
+theorem BWord.BoundFrom.of_append {ν : L → ℕ} {N : ℕ} {bs : List L} :
+    ∀ {w u : BWord L}, BWord.BoundFrom ν N bs (w ++ u) → BWord.BoundFrom ν N bs u
+  | [], _, h => h
+  | _ :: w, _, h => BWord.BoundFrom.of_append (w := w) h.1
+
+omit [DecidableEq L] in
+/-- A colour bound bounds the final bands. -/
+theorem BWord.BoundFrom.finish {ν : L → ℕ} {N : ℕ} {bs : List L} :
+    ∀ {u : BWord L} {m : List L}, BWord.BoundFrom ν N bs u → BWord.bandsFrom bs u = some m → ∀ ℓ ∈ m, ν ℓ ≤ N
+  | [], m, h, hm => by
+    simp only [BWord.bandsFrom, Option.some.injEq] at hm
+    subst hm; exact h
+  | g :: u, m, h, hm => by
+    simp only [BWord.bandsFrom] at hm
+    obtain ⟨m₀, h₁, h₂⟩ := Option.bind_eq_some_iff.mp hm
+    exact h.2 m₀ m h₁ h₂
+
+omit [DecidableEq L] in
+/-- A colour bound of `w ++ u` bounds `w` from the bands after `u`. -/
+theorem BWord.BoundFrom.append_left {ν : L → ℕ} {N : ℕ} {bs m : List L} :
+    ∀ {w u : BWord L}, BWord.BoundFrom ν N bs (w ++ u) → BWord.bandsFrom bs u = some m → BWord.BoundFrom ν N m w
+  | [], _, h, hm => h.finish hm
+  | _ :: w, _, h, hm => ⟨BWord.BoundFrom.append_left (w := w) h.1 hm, fun b b' hb hg => h.2 b b' (by
+      show BWord.bandsFrom bs (w ++ _) = _; rw [BWord.bandsFrom_append, hm, Option.bind_some]; exact hb) hg⟩
+
+omit [DecidableEq L] in
+/-- The conditions of `w ++ u` include those of `w` from the bands after `u`. -/
+theorem BWord.AdmFrom.append_left {ν : L → ℕ} {bs m : List L} :
+    ∀ {w u : BWord L}, BWord.AdmFrom ν bs (w ++ u) → BWord.bandsFrom bs u = some m → BWord.AdmFrom ν m w
+  | [], _, _, _ => trivial
+  | _ :: w, _, h, hm => ⟨BWord.AdmFrom.append_left (w := w) h.1 hm, fun b hb => h.2 b (by
+      show BWord.bandsFrom bs (w ++ _) = _; rw [BWord.bandsFrom_append, hm, Option.bind_some]; exact hb)⟩
+
+section Turns
+
+/-! ### The turns of the walk
+
+A vertex on a leg of a cup, or a dual vertex closed by a cap, turns into the other kind of vertex. Each turn is a
+chain of the library's moves: the vertex turn of `BandVertexTurn.lean`, far commutation, a zig-zag, and a box move of
+`BandBoxRewrite.lean`. All four are numerically checked in both senses beforehand; here they are proved. -/
+
+variable {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ)
+
+omit [DecidableEq L] in
+/-- **T1**: a vertex on the right leg of a cup is the dual vertex on two cups. -/
+theorem BWord.evalFrom_turnCupRight (x y e : L) (hp : Even (ν x + ν y + ν e)) (h1 : ν x ≤ ν y + ν e)
+    (h2 : ν y ≤ ν x + ν e) (h3 : ν e ≤ ν x + ν y)
+    (hd : ∀ j, j < max (ν x) (max (ν y) (ν e)) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν [] [.V 1 x y, .cup 0 e] = BWord.evalFrom a ν [] [.W 0 e, .cup 1 x, .cup 0 y] := by
+  have s1 : BWord.evalFrom a ν [e, e] [.V 1 x y] = BWord.evalFrom a ν [e, e] [.cap 1, .W 2 e, .cup 3 x, .cup 2 y] := by
+    simpa using (BWord.evalFrom_turnVW a ν [e] [] e y x (i := 1) rfl
+      (by rwa [show ν e + ν y + ν x = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))).symm
+  have s1b : BWord.bandsFrom [e, e] [.V 1 x y] = BWord.bandsFrom [e, e] [.cap 1, .W 2 e, .cup 3 x, .cup 2 y] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have e1 := BWord.evalFrom_rewrite_mid a ν (bs := []) (B := [.cup 0 e]) (by simp [BWord.bandsFrom, BGenB.bands])
+    s1b s1 []
+  have hu : BWord.bandsFrom ([] : List L) [.cup 0 e] = some [e, e] := by simp [BWord.bandsFrom, BGenB.bands]
+  have hv : BWord.bandsFrom ([] : List L) [.W 0 e, .cup 1 x, .cup 0 y] = some [e, x, y] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have ha : BWord.AdmFrom ν ([] : List L) [.cup 0 e] := by simp [BWord.AdmFrom, BGenB.Adm]
+  have e2 := BWord.evalFrom_rewrite a ν (BWord.bandsFrom_farComm [] hu hv) (BWord.evalFrom_farComm a ν [] hu ha hv)
+    [.cap 1]
+  have z : BWord.evalFrom a ν [e, x, y] [.cap 1, .cup 0 e] = BWord.evalFrom a ν [e, x, y] [] := by
+    simpa using BWord.evalFrom_zigR a ν [] [x, y] e (i := 0) rfl
+  have zb : BWord.bandsFrom [e, x, y] [.cap 1, .cup 0 e] = BWord.bandsFrom [e, x, y] [] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have e3 := BWord.evalFrom_rewrite_mid a ν (bs := []) (B := [.W 0 e, .cup 1 x, .cup 0 y]) hv zb z []
+  simp only [List.nil_append, List.cons_append, List.append_nil, BWord.shiftPos, List.map, BGenB.shiftPos,
+    List.length_cons, List.length_nil, Nat.reduceAdd, Nat.add_zero, Nat.zero_add] at e1 e2 e3
+  exact e1.trans (e2.trans e3)
+
+omit [DecidableEq L] in
+/-- **The cup rotation**: a vertex on the right leg of the cup of `e` is the vertex on the left leg of the cup of
+`y`, the three outputs `e, x, y` kept. -/
+theorem BWord.evalFrom_rotCup (x y e : L) (hp : Even (ν x + ν y + ν e)) (h1 : ν x ≤ ν y + ν e)
+    (h2 : ν y ≤ ν x + ν e) (h3 : ν e ≤ ν x + ν y)
+    (hd : ∀ j, j < max (ν x) (max (ν y) (ν e)) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν [] [.V 1 x y, .cup 0 e] = BWord.evalFrom a ν [] [.V 0 e x, .cup 0 y] := by
+  have w : BWord.evalFrom a ν [y, y] [.W 0 e, .cup 1 x] = BWord.evalFrom a ν [y, y] [.V 0 e x] := by
+    simpa using BWord.evalFrom_boxW2 a ν [] [y] y x e (i := 0) rfl
+      (by rwa [show ν y + ν x + ν e = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))
+  have wb : BWord.bandsFrom [y, y] [.W 0 e, .cup 1 x] = BWord.bandsFrom [y, y] [.V 0 e x] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have e1 := BWord.evalFrom_rewrite_mid a ν (bs := []) (B := [.cup 0 y]) (by simp [BWord.bandsFrom, BGenB.bands])
+    wb w []
+  simp only [List.nil_append, List.cons_append] at e1
+  exact (BWord.evalFrom_turnCupRight a ν x y e hp h1 h2 h3 hd).trans e1
+
+omit [DecidableEq L] in
+/-- **T2**: a vertex on the left leg of a cup is the dual vertex on two cups. -/
+theorem BWord.evalFrom_turnCupLeft (x y e : L) (hp : Even (ν x + ν y + ν e)) (h1 : ν x ≤ ν y + ν e)
+    (h2 : ν y ≤ ν x + ν e) (h3 : ν e ≤ ν x + ν y)
+    (hd : ∀ j, j < max (ν x) (max (ν y) (ν e)) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν [] [.V 0 x y, .cup 0 e] = BWord.evalFrom a ν [] [.W 2 e, .cup 1 y, .cup 0 x] := by
+  have r := BWord.evalFrom_rotCup a ν y e x (by rwa [show ν y + ν e + ν x = ν x + ν y + ν e by ring]) (by omega)
+    (by omega) (by omega) (fun j hj => hd j (by omega))
+  have w : BWord.evalFrom a ν [x, x] [.V 1 y e] = BWord.evalFrom a ν [x, x] [.W 2 e, .cup 1 y] := by
+    simpa using (BWord.evalFrom_boxW1 a ν [x] [] y x e (i := 1) rfl
+      (by rwa [show ν y + ν x + ν e = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))).symm
+  have wb : BWord.bandsFrom [x, x] [.V 1 y e] = BWord.bandsFrom [x, x] [.W 2 e, .cup 1 y] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have e1 := BWord.evalFrom_rewrite_mid a ν (bs := []) (B := [.cup 0 x]) (by simp [BWord.bandsFrom, BGenB.bands])
+    wb w []
+  simp only [List.nil_append, List.cons_append] at e1
+  exact r.symm.trans e1
+
+omit [DecidableEq L] in
+/-- **The cap rotation**: on the bands `x, y, e`, joining `x, y` into `e` and closing the two `e` is joining `y, e`
+into `x` and closing the two `x`. -/
+theorem BWord.evalFrom_rotCap (x y e : L) (hp : Even (ν x + ν y + ν e)) (h1 : ν x ≤ ν y + ν e)
+    (h2 : ν y ≤ ν x + ν e) (h3 : ν e ≤ ν x + ν y)
+    (hd : ∀ j, j < max (ν x) (max (ν y) (ν e)) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν [x, y, e] [.cap 0, .W 0 e] = BWord.evalFrom a ν [x, y, e] [.cap 0, .W 1 x] := by
+  -- the left side: the dual vertex bent into a vertex
+  have l1 : BWord.evalFrom a ν [x, y, e] [.W 0 e] = BWord.evalFrom a ν [x, y, e] [.cap 1, .V 0 e y] := by
+    simpa using (BWord.evalFrom_boxV2 a ν [] [e] e y x (i := 0) rfl
+      (by rwa [show ν e + ν y + ν x = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))).symm
+  have l1b : BWord.bandsFrom [x, y, e] [.W 0 e] = BWord.bandsFrom [x, y, e] [.cap 1, .V 0 e y] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have L1 := BWord.evalFrom_rewrite a ν l1b l1 [.cap 0]
+  -- the right side: the vertex turn, far commutation and a zig-zag
+  have r1 : BWord.evalFrom a ν [x, y, e] [.W 1 x] =
+      BWord.evalFrom a ν [x, y, e] [.cap 2, .cap 3, .V 2 e y, .cup 1 x] := by
+    simpa using (BWord.evalFrom_turnWV a ν [x] [] y e x (i := 1) rfl
+      (by rwa [show ν y + ν e + ν x = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))).symm
+  have r1b : BWord.bandsFrom [x, y, e] [.W 1 x] = BWord.bandsFrom [x, y, e] [.cap 2, .cap 3, .V 2 e y, .cup 1 x] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have R1 := BWord.evalFrom_rewrite a ν r1b r1 [.cap 0]
+  have hu : BWord.bandsFrom [x, x] [.cap 0] = some [] := by simp [BWord.bandsFrom, BGenB.bands]
+  have hv : BWord.bandsFrom [x, y, e] [.cap 0, .cap 1, .V 0 e y] = some [] := by simp [BWord.bandsFrom, BGenB.bands]
+  have ha : BWord.AdmFrom ν [x, x] [.cap 0] := by simp [BWord.AdmFrom, BGenB.Adm, BWord.bandsFrom]
+  have R2 := BWord.evalFrom_rewrite_mid a ν (bs := [x, y, e]) (B := [.cup 1 x])
+    (by simp [BWord.bandsFrom, BGenB.bands]) (BWord.bandsFrom_farComm [] hu hv)
+    (BWord.evalFrom_farComm a ν [] hu ha hv) []
+  have z : BWord.evalFrom a ν [x, y, e] [.cap 0, .cup 1 x] = BWord.evalFrom a ν [x, y, e] [] := by
+    simpa using BWord.evalFrom_zigL a ν [] [y, e] x (i := 0) rfl
+  have zb : BWord.bandsFrom [x, y, e] [.cap 0, .cup 1 x] = BWord.bandsFrom [x, y, e] [] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have R3 := BWord.evalFrom_rewrite a ν zb z [.cap 0, .cap 1, .V 0 e y]
+  simp only [List.nil_append, List.cons_append, List.append_nil, BWord.shiftPos, List.map,
+    BGenB.shiftPos, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.add_zero, Nat.zero_add] at L1 R1 R2 R3
+  exact L1.trans (R3.symm.trans (R2.trans R1.symm))
+
+omit [DecidableEq L] in
+/-- **T3**: a dual vertex capped on its right is a vertex under two caps. -/
+theorem BWord.evalFrom_turnCapRight (x y e : L) (hp : Even (ν x + ν y + ν e)) (h1 : ν x ≤ ν y + ν e)
+    (h2 : ν y ≤ ν x + ν e) (h3 : ν e ≤ ν x + ν y)
+    (hd : ∀ j, j < max (ν x) (max (ν y) (ν e)) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν [x, y, e] [.cap 0, .W 0 e] = BWord.evalFrom a ν [x, y, e] [.cap 0, .cap 1, .V 2 y x] := by
+  have v : BWord.evalFrom a ν [x, y, e] [.W 1 x] = BWord.evalFrom a ν [x, y, e] [.cap 1, .V 2 y x] := by
+    simpa using (BWord.evalFrom_boxV1 a ν [x] [] y x e (i := 1) rfl
+      (by rwa [show ν y + ν x + ν e = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))).symm
+  have vb : BWord.bandsFrom [x, y, e] [.W 1 x] = BWord.bandsFrom [x, y, e] [.cap 1, .V 2 y x] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have e1 := BWord.evalFrom_rewrite a ν vb v [.cap 0]
+  simp only [List.cons_append, List.nil_append] at e1
+  exact (BWord.evalFrom_rotCap a ν x y e hp h1 h2 h3 hd).trans e1
+
+omit [DecidableEq L] in
+/-- **T4**: a dual vertex capped on its left is a vertex under two caps. -/
+theorem BWord.evalFrom_turnCapLeft (x y e : L) (hp : Even (ν x + ν y + ν e)) (h1 : ν x ≤ ν y + ν e)
+    (h2 : ν y ≤ ν x + ν e) (h3 : ν e ≤ ν x + ν y)
+    (hd : ∀ j, j < max (ν x) (max (ν y) (ν e)) → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν [e, x, y] [.cap 0, .W 1 e] = BWord.evalFrom a ν [e, x, y] [.cap 0, .cap 1, .V 0 y x] := by
+  have r := BWord.evalFrom_rotCap a ν e x y (by rwa [show ν e + ν x + ν y = ν x + ν y + ν e by ring]) (by omega)
+    (by omega) (by omega) (fun j hj => hd j (by omega))
+  have v : BWord.evalFrom a ν [e, x, y] [.W 0 y] = BWord.evalFrom a ν [e, x, y] [.cap 1, .V 0 y x] := by
+    simpa using (BWord.evalFrom_boxV2 a ν [] [y] y x e (i := 0) rfl
+      (by rwa [show ν y + ν x + ν e = ν x + ν y + ν e by ring]) (by omega) (by omega) (by omega)
+      (fun j hj => hd j (by omega))).symm
+  have vb : BWord.bandsFrom [e, x, y] [.W 0 y] = BWord.bandsFrom [e, x, y] [.cap 1, .V 0 y x] := by
+    simp [BWord.bandsFrom, BGenB.bands]
+  have e1 := BWord.evalFrom_rewrite a ν vb v [.cap 0]
+  simp only [List.cons_append, List.nil_append] at e1
+  exact r.symm.trans e1
+
+end Turns
+
+omit [DecidableEq L] in
+/-- **A walk rule keeps the value of its window**, for every colouring under which the window is admissible, with
+the quantum dimensions nonzero up to its largest colour. The turns are the vertex-turn identities of
+`BandVertexTurn.lean` bent by zig-zags; the passes are `BWord.evalFrom_passUp` and `BWord.evalFrom_passDown` with a
+one-generator block; the box moves are those of `BandBoxRewrite.lean`; the interchange is far commutation. -/
+theorem WalkRule.evalFrom_window {k : Type*} [Field k] {κ : WalkKind} {bs : List L} {u u' : TWord L}
+    (h : WalkRule κ bs u u') (a : kˣ) (ν : L → ℕ) {N : ℕ} (hadm : BWord.AdmFrom ν bs u.erase)
+    (hbnd : BWord.BoundFrom ν N bs u.erase) (hd : ∀ j, j ≤ N → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν bs u.erase = BWord.evalFrom a ν bs u'.erase := by
+  have hs := hbnd.start
+  cases h with
+  | t1 x y e =>
+    obtain ⟨f, h1, h2, h3⟩ : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have hb := BWord.BoundFrom.finish hbnd (m := [e, x, y]) (by simp [TWord.erase, BWord.bandsFrom, BGenB.bands])
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hb
+    simpa [TWord.erase] using BWord.evalFrom_turnCupRight a ν x y e ⟨ν e + f, by omega⟩ (by omega) (by omega)
+      (by omega) (fun j hj => hd j (by omega))
+  | t2 x y e =>
+    obtain ⟨f, h1, h2, h3⟩ : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have hb := BWord.BoundFrom.finish hbnd (m := [x, y, e]) (by simp [TWord.erase, BWord.bandsFrom, BGenB.bands])
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hb
+    simpa [TWord.erase] using BWord.evalFrom_turnCupLeft a ν x y e ⟨ν e + f, by omega⟩ (by omega) (by omega)
+      (by omega) (fun j hj => hd j (by omega))
+  | t3 x y e =>
+    obtain ⟨f, h1, h2, h3⟩ : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have hb := hs
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hb
+    simpa [TWord.erase] using BWord.evalFrom_turnCapRight a ν x y e ⟨ν e + f, by omega⟩ (by omega) (by omega)
+      (by omega) (fun j hj => hd j (by omega))
+  | t4 x y e =>
+    obtain ⟨f, h1, h2, h3⟩ : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have hb := hs
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hb
+    simpa [TWord.erase] using BWord.evalFrom_turnCapLeft a ν x y e ⟨ν e + f, by omega⟩ (by omega) (by omega)
+      (by omega) (fun j hj => hd j (by omega))
+  | n1 x y e c d =>
+    have hA : BWord.AdmFrom ν [e] [.V 0 x y] := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have := BWord.evalFrom_passDown a ν d [] [] c (mid := [e]) (mid' := [x, y]) (u := [.V 0 x y])
+      (by simp [BWord.bandsFrom, BGenB.bands]) hA
+    simpa [TWord.erase, BWord.crossDown, BWord.shiftPos, BGenB.shiftPos, List.range_succ] using this.symm
+  | n2 x y e c d =>
+    have hA : BWord.AdmFrom ν [e] [.V 0 x y] := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have := BWord.evalFrom_passUp a ν d [] [] c (mid := [e]) (mid' := [x, y]) (u := [.V 0 x y])
+      (by simp [BWord.bandsFrom, BGenB.bands]) hA
+    simpa [TWord.erase, BWord.crossUp, BWord.shiftPos, BGenB.shiftPos, List.range_succ] using this.symm
+  | n3 x y e c d =>
+    have hA : BWord.AdmFrom ν [x, y] [.W 0 e] := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have := BWord.evalFrom_passDown a ν d [] [] c (mid := [x, y]) (mid' := [e]) (u := [.W 0 e])
+      (by simp [BWord.bandsFrom, BGenB.bands]) hA
+    simpa [TWord.erase, BWord.crossDown, BWord.shiftPos, BGenB.shiftPos, List.range_succ] using this
+  | n4 x y e c d =>
+    have hA : BWord.AdmFrom ν [x, y] [.W 0 e] := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have := BWord.evalFrom_passUp a ν d [] [] c (mid := [x, y]) (mid' := [e]) (u := [.W 0 e])
+      (by simp [BWord.bandsFrom, BGenB.bands]) hA
+    simpa [TWord.erase, BWord.crossUp, BWord.shiftPos, BGenB.shiftPos, List.range_succ] using this
+  | j1 ℓ =>
+    have hℓ := hs ℓ (by simp)
+    simpa [TWord.erase] using BWord.evalFrom_boxJ1 a ν [] [] ℓ (i := 0) rfl (fun j hj => hd j (by omega))
+  | j2 ℓ =>
+    have hℓ := hs ℓ (by simp)
+    simpa [TWord.erase] using BWord.evalFrom_boxJ2 a ν [] [] ℓ (i := 0) rfl (fun j hj => hd j (by omega))
+  | v1 x y e =>
+    have hx := hs x (by simp)
+    obtain ⟨f, h1, h2, h3⟩ : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    simpa [TWord.erase] using BWord.evalFrom_boxV1 a ν [] [] x y e (i := 0) rfl ⟨ν e + f, by omega⟩ (by omega)
+      (by omega) (by omega) (fun j hj => hd j (by omega))
+  | @interchange l l' r r' u v hu hv =>
+    have hadm' : BWord.AdmFrom ν l u.erase := by
+      have h0 := hadm
+      simp only [TWord.erase_append, TWord.erase_shiftPos] at h0
+      exact (BWord.admFrom_shiftPos ν [] r hu).1 (by simpa using h0.of_append)
+    simpa [TWord.erase_append, TWord.erase_shiftPos] using BWord.evalFrom_farComm a ν [] hu hadm' hv
+
+omit [DecidableEq L] in
 /-- **A walk rule keeps the value** at a root angle, for every colouring under which the window is admissible with
 colours at most `r - 2`. -/
 theorem WalkRule.evalFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') {r : ℕ}
@@ -521,27 +890,167 @@ theorem WalkRule.evalFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h :
     (hbnd : BWord.BoundFrom ν (r - 2) (l ++ bs ++ rr) (u.shiftPos l.length).erase) :
     BWord.evalFrom (aHalf θ₀) ν (l ++ bs ++ rr) (u.shiftPos l.length).erase =
       BWord.evalFrom (aHalf θ₀) ν (l ++ bs ++ rr) (u'.shiftPos l.length).erase := by
-  sorry
+  obtain ⟨out, h1, h2⟩ := h.bands_spec
+  rw [TWord.erase_shiftPos] at hadm hbnd
+  have hd : ∀ j, j ≤ r - 2 → chebD (loopVal (aHalf θ₀ ^ 2)) j ≠ 0 := fun j hj => by
+    rw [aHalf_sq]; exact hθ₀.chebD_ne hr hj
+  rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.evalFrom_shiftPos _ ν l rr h1,
+    BWord.evalFrom_shiftPos _ ν l rr h2,
+    h.evalFrom_window _ ν ((BWord.admFrom_shiftPos ν l rr h1).1 hadm) (hbnd.of_shiftPos l rr h1) hd]
+
+/-- The label check refines the bands: where it succeeds it gives the bands. -/
+theorem BGenB.bands_of_bandsStrict {g : BGenB L} {bs bs' : List L} (h : g.bandsStrict bs = some bs') :
+    g.bands bs = some bs' := by
+  cases g <;> simp only [BGenB.bandsStrict] at h <;> try exact h
+  split_ifs at h; exact h
+
+/-- The label check of a word refines its bands. -/
+theorem BWord.bandsFrom_of_bandsStrictFrom {bs : List L} :
+    ∀ {w : BWord L} {bs' : List L}, BWord.bandsStrictFrom bs w = some bs' → BWord.bandsFrom bs w = some bs'
+  | [], _, h => h
+  | g :: w, bs', h => by
+    simp only [BWord.bandsStrictFrom] at h
+    obtain ⟨m, hm, hg⟩ := Option.bind_eq_some_iff.mp h
+    simp only [BWord.bandsFrom, BWord.bandsFrom_of_bandsStrictFrom hm, Option.bind_some,
+      BGenB.bands_of_bandsStrict hg]
+
+/-- The label check of a concatenation. -/
+theorem BWord.bandsStrictFrom_append (bs : List L) (w u : BWord L) :
+    BWord.bandsStrictFrom bs (w ++ u) = (BWord.bandsStrictFrom bs u).bind fun bs' => BWord.bandsStrictFrom bs' w := by
+  induction w with
+  | nil => simp [BWord.bandsStrictFrom]
+  | cons g w ih => simp only [List.cons_append, BWord.bandsStrictFrom, ih, Option.bind_assoc]
+
+/-- **A generator moved up checks the same labels**, where it is defined on its own bands. -/
+theorem BGenB.bandsStrict_shiftPos (pre post : List L) {bs bs' : List L} (g : BGenB L) (h : g.bands bs = some bs') :
+    (g.shiftPos pre.length).bandsStrict (pre ++ bs ++ post) = (g.bandsStrict bs).map (pre ++ · ++ post) := by
+  have hs := BGenB.bands_shiftPos pre post g h
+  cases g with
+  | cap i =>
+    have h0 := h
+    simp only [BGenB.bands] at h
+    split_ifs at h with hi
+    have e : ∀ j, j < bs.length → (pre ++ bs ++ post).getD (pre.length + j) default = bs.getD j default := by
+      intro j hj
+      rw [List.append_assoc, getD_length_add_append, List.getD_append _ _ _ _ hj]
+    simp only [BGenB.shiftPos] at hs ⊢
+    simp only [BGenB.bandsStrict, e i (by omega), show pre.length + i + 1 = pre.length + (i + 1) by omega,
+      e (i + 1) hi]
+    split_ifs <;> simp_all
+  | _ => simp only [BGenB.shiftPos] at hs ⊢; simp only [BGenB.bandsStrict, hs, h, Option.map_some]
+
+/-- **A word moved up checks the same labels**, where it is defined on its own bands. -/
+theorem BWord.bandsStrictFrom_shiftPos (pre post : List L) {bs : List L} :
+    ∀ {bs' : List L} {u : BWord L}, BWord.bandsFrom bs u = some bs' →
+      BWord.bandsStrictFrom (pre ++ bs ++ post) (u.shiftPos pre.length) =
+        (BWord.bandsStrictFrom bs u).map (pre ++ · ++ post)
+  | _, [], _ => by simp [BWord.bandsStrictFrom]
+  | bs', g :: u, h => by
+    simp only [BWord.bandsFrom] at h
+    obtain ⟨m, h₁, h₂⟩ := Option.bind_eq_some_iff.mp h
+    rw [BWord.shiftPos_cons, BWord.bandsStrictFrom, BWord.bandsStrictFrom_shiftPos pre post h₁, BWord.bandsStrictFrom]
+    cases hs : BWord.bandsStrictFrom bs u with
+    | none => rfl
+    | some m' =>
+      obtain rfl : m' = m := Option.some.inj ((BWord.bandsFrom_of_bandsStrictFrom hs).symm.trans h₁)
+      simp only [Option.map_some, Option.bind_some, BGenB.bandsStrict_shiftPos pre post g h₂]
+
+/-- A window and its rewrite pass the label check alike. -/
+theorem WalkRule.bandsStrict_spec {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') :
+    BWord.bandsStrictFrom bs u.erase = BWord.bandsStrictFrom bs u'.erase := by
+  cases h with
+  | @interchange l l' r r' u v hu hv =>
+    have su : ∀ post, BWord.bandsStrictFrom (l ++ post) u.erase =
+        (BWord.bandsStrictFrom l u.erase).map (· ++ post) := fun post => by
+      simpa using BWord.bandsStrictFrom_shiftPos [] post hu
+    have sv : ∀ pre, BWord.bandsStrictFrom (pre ++ r) (v.erase.shiftPos pre.length) =
+        (BWord.bandsStrictFrom r v.erase).map (pre ++ ·) := fun pre => by
+      simpa using BWord.bandsStrictFrom_shiftPos pre [] hv
+    simp only [TWord.erase_append, TWord.erase_shiftPos, BWord.bandsStrictFrom_append, su, sv]
+    cases h1 : BWord.bandsStrictFrom l u.erase <;> cases h2 : BWord.bandsStrictFrom r v.erase
+    · rfl
+    · simp [su, h1]
+    · rename_i m
+      obtain rfl : m = l' := Option.some.inj ((BWord.bandsFrom_of_bandsStrictFrom h1).symm.trans hu)
+      simp [sv, h2]
+    · rename_i m n
+      obtain rfl : m = l' := Option.some.inj ((BWord.bandsFrom_of_bandsStrictFrom h1).symm.trans hu)
+      obtain rfl : n = r' := Option.some.inj ((BWord.bandsFrom_of_bandsStrictFrom h2).symm.trans hv)
+      simp [su, sv, h1, h2]
+  | _ => simp [TWord.erase, BWord.bandsStrictFrom, BGenB.bandsStrict, BGenB.bands]
 
 /-- **A walk rule keeps the label check.** -/
 theorem WalkRule.bandsStrictFrom_eq {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u')
     (l r : List L) :
     BWord.bandsStrictFrom (l ++ bs ++ r) (u.shiftPos l.length).erase =
       BWord.bandsStrictFrom (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
-  sorry
+  obtain ⟨out, h1, h2⟩ := h.bands_spec
+  rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.bandsStrictFrom_shiftPos l r h1,
+    BWord.bandsStrictFrom_shiftPos l r h2, h.bandsStrict_spec]
 
-/-- **A walk rule creates tagged crossings only from a tagged one**: the tagged generators of `u'` are crossings,
-and `u'` has a tagged generator only if `u` has one. -/
-theorem WalkRule.tags {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') (hu : u.TagsOnX) :
-    u'.TagsOnX ∧ ((∃ g ∈ u', g.2 = true) → ∃ g ∈ u, g.2 = true) := by
-  sorry
+omit [Inhabited L] [DecidableEq L] in
+/-- A generator moved up is a crossing exactly when it is one. -/
+theorem BGenB.exists_shiftPos_eq_X (n : ℕ) (g : BGenB L) :
+    (∃ i d, g.shiftPos n = .X i d) ↔ ∃ i d, g = .X i d := by
+  cases g <;> simp [BGenB.shiftPos]
 
+omit [Inhabited L] [DecidableEq L] in
+/-- Moving a walk word up keeps which generators are tagged crossings. -/
+theorem TWord.tagsOnX_shiftPos (n : ℕ) (w : TWord L) : (w.shiftPos n).TagsOnX ↔ w.TagsOnX := by
+  simp only [TWord.TagsOnX, TWord.shiftPos, List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
+  exact forall₂_congr fun g _ => imp_congr_right fun _ => BGenB.exists_shiftPos_eq_X n g.1
+
+omit [Inhabited L] [DecidableEq L] in
+/-- Moving a walk word up keeps whether it has a tag. -/
+theorem TWord.exists_tag_shiftPos (n : ℕ) (w : TWord L) :
+    (∃ g ∈ w.shiftPos n, g.2 = true) ↔ ∃ g ∈ w, g.2 = true := by
+  simp [TWord.shiftPos]
+
+omit [Inhabited L] [DecidableEq L] in
+/-- Tagged crossings of a concatenation. -/
+theorem TWord.tagsOnX_append (w w' : TWord L) : (w ++ w').TagsOnX ↔ w.TagsOnX ∧ w'.TagsOnX := by
+  simp only [TWord.TagsOnX, List.mem_append]
+  exact ⟨fun h => ⟨fun g hg => h g (.inl hg), fun g hg => h g (.inr hg)⟩,
+    fun h g hg => hg.elim (h.1 g) (h.2 g)⟩
+
+omit [DecidableEq L] in
+/-- **A walk rule keeps the provenance tags**: a window has only crossings tagged exactly when its rewrite has, and
+it has a tagged generator exactly when its rewrite has. So in either direction a rule creates a tagged crossing only
+from a tagged one (an N rule passes one tagged crossing and leaves two), and no other generator is ever tagged. -/
+theorem WalkRule.tags {κ : WalkKind} {bs : List L} {u u' : TWord L} (h : WalkRule κ bs u u') :
+    (u.TagsOnX ↔ u'.TagsOnX) ∧ ((∃ g ∈ u, g.2 = true) ↔ ∃ g ∈ u', g.2 = true) := by
+  cases h with
+  | interchange u v hu hv =>
+    simp only [TWord.tagsOnX_append, TWord.tagsOnX_shiftPos, List.mem_append, or_and_right, exists_or,
+      TWord.exists_tag_shiftPos]
+    exact ⟨and_comm, or_comm⟩
+  | _ => simp [TWord.TagsOnX] <;> rintro _ (⟨-, h⟩ | ⟨-, h⟩) <;> exact ⟨1, by simp [h]⟩
+
+omit [DecidableEq L] in
 /-- **A walk keeps the closed value** at a root angle, for every colouring under which every word of the walk is
 admissible with colours at most `r - 2`. -/
 theorem Walk.closedVal_eq {w w' : TWord L} (h : Walk w w') {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) (hadm : ∀ v, Walk w v → BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase) :
     closedVal (BWord.eval (aHalf θ₀) ν w.erase) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
-  sorry
+  induction h with
+  | refl => rfl
+  | @tail b c hab hbc ih =>
+    have hwc : Walk w c := hab.tail hbc
+    refine ih.trans (congrArg closedVal ?_)
+    obtain ⟨κ, A, B, u, u', l, bs, r', hρ, hB, rfl, rfl⟩ := hbc
+    have hB' : BWord.bandsFrom [] B.erase = some (l ++ bs ++ r') := by rwa [← BWord.bands_eq_bandsFrom]
+    have win : ∀ v : TWord L, Walk w (A ++ v ++ B) →
+        BWord.AdmFrom ν (l ++ bs ++ r') v.erase ∧ BWord.BoundFrom ν (r - 2) (l ++ bs ++ r') v.erase := by
+      intro v hv
+      obtain ⟨h1, h2⟩ := hadm _ hv
+      simp only [TWord.erase_append] at h1 h2
+      exact ⟨(h1.append_left hB').of_append, (h2.append_left hB').of_append⟩
+    simp only [TWord.erase_append]
+    rcases hρ with hρ | hρ
+    · exact BWord.eval_rewrite _ ν (hρ.bandsFrom_eq l r')
+        (hρ.evalFrom_eq hθ₀ hr ν l r' (win _ hab).1 (win _ hab).2) A.erase hB
+    · exact (BWord.eval_rewrite _ ν (hρ.bandsFrom_eq l r')
+        (hρ.evalFrom_eq hθ₀ hr ν l r' (win _ hwc).1 (win _ hwc).2) A.erase hB).symm
 
 /-- **Long completeness, the core**: if the walk takes the word `w` to a word `w'` (each colour of the run kept), and
 `w'` is the matched stop `T ++ [V p x y, W p e₀] ++ B`, then the channel sum of `w` is the joined word.
@@ -568,5 +1077,25 @@ theorem BWord.closedVal_longCompleteness_core {r : ℕ} {θ₀ : ℝ} (hθ₀ : 
   rw [← BWord.closedVal_stop_completeness hθ₀ hr ν T B hfresh hx hy hx' hy' hB hpx hpy hclosed hadmT hadmB hbndT
     hbndB]
   exact Finset.sum_congr rfl fun i hi => by rw [hwalk i hi]
+
+/-! ### Checks of the walk rules -/
+
+/-- T1 runs from no bands to the bands `e, x, y` on both sides. -/
+example : BWord.bandsFrom ([] : List ℕ) [.V 1 1 2, .cup 0 3] = some [3, 1, 2] ∧
+    BWord.bandsFrom ([] : List ℕ) [.W 0 3, .cup 1 1, .cup 0 2] = some [3, 1, 2] := by decide
+
+/-- Control: T1 with its two cups swapped ends on other bands, so it is not a rewrite of the window. -/
+example : BWord.bandsFrom ([] : List ℕ) [.W 0 3, .cup 1 2, .cup 0 1] ≠ some [3, 1, 2] := by decide
+
+/-- Control: a pass through an untagged crossing is not a walk rule. -/
+example (d : Bool) : ¬ WalkRule .cross ([1, 2] : List ℕ) [(.V 1 3 4, false), (.X 0 d, false)]
+    [(.X 0 d, true), (.X 1 d, true), (.V 0 3 4, false)] := by
+  intro h; cases h
+
+/-- Non-vacuity: one turn is a walk. -/
+example : Walk ([(.V 1 1 1, false), (.cup 0 2, false)] : TWord ℕ)
+    [(.W 0 2, false), (.cup 1 1, false), (.cup 0 1, false)] :=
+  Relation.ReflTransGen.single ⟨.turn, [], [], _, _, [], [], [], .inl (.t1 1 1 2), rfl,
+    by simp [TWord.shiftPos, BGenB.shiftPos], by simp [TWord.shiftPos, BGenB.shiftPos]⟩
 
 end Lightlike.TemperleyLieb
