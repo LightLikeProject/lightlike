@@ -9,6 +9,12 @@ are entire in `z` (`[1 0̂] = [1 0]`, `⟨0 1̂⟩ = ⟨0 1⟩` do not depend on
 `bgAmplitude_eq_sum_channels'` requires. The termwise falloff of `BCFWFalloff.lean` is proved for constant generic
 references; by the reference independence (`bgAmplitude_refs`) the two amplitudes agree for large `|z|`, so the good-gauge
 amplitude also tends to `0`.
+
+`true_recursion_refs` instantiates the recursion with generic reference spinors under any BCFW shift,
+`Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels_refs`, which rests on
+`Lightlike.SpinorHelicity.ward_all`, `Lightlike.SpinorHelicity.residue_factorization'` and
+`Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels'`; all four are in Lightlike/GR/FeynmanWard.lean (imported via
+MHVRefs.lean and MHVVanishing.lean).
 -/
 
 open Filter Topology Matrix

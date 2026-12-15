@@ -4467,7 +4467,7 @@
 - id: LL-0329
   title: "The Ward identity of the colour-ordered Feynman amplitudes holds at every gluon for every number of gluons, and with it the factorization on the poles and the recursion hold without the Ward identity as a hypothesis"
   area: GR
-  file: Lightlike/GR/FeynmanWard.lean
+  file: Lightlike/GR/MHVRecursion.lean
   decls: [Lightlike.SpinorHelicity.ward_all, Lightlike.SpinorHelicity.residue_factorization', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels_refs, Lightlike.SpinorHelicity.true_recursion_refs]
   status: conditional
   tier: established
