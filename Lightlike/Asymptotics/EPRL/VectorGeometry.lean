@@ -18,7 +18,12 @@ Case 2 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann (arXiv:09
   4-geometry from its Theorem 2 (bivector geometry), Theorem 3 (reconstruction) and the rigidity of
   simplices with congruent faces; none of these is formalized here, so it enters as a hypothesis.
 * `coh15j_oneClass`: stationary phase for one class (the sixteen sign points of `asymptotics_finite_max`).
-* `eprlCoh_vectorGeometry`: `|f4| = (2π/λ)^12 N + O(λ^{−13})`.
+* `eprlCoh_vectorGeometry`, `eprlCoh_vectorGeometry_det`: `|f4| = (2π/λ)^12 N + O(λ^{−13})`, the
+  second with `N = 2^8 / ((4π)^16 √|det H|)` as in (69). The uniqueness hypothesis makes these
+  narrower than the source's case 2.
+* `isVectorGeometry_vg`, `vg_nondegenerate`, `vg_hyps`: a concrete vector geometry with integer edge
+  vectors; its uniqueness and `det H ≠ 0` are checked numerically
+  (`scripts/asymptotics/vector_geometry_check.py`).
 -/
 
 open Matrix Finset Quaternion
@@ -208,8 +213,12 @@ theorem IsVectorGeometry.closure {k : Fin 10 → ℕ} {g : Fin 10 → Fin 2 → 
       · simp only [hs, ht, ite_false, smul_zero, mulVec_zero]
   rw [Finset.sum_congr rfl fun e _ => he e, ← Matrix.mulVec_sum, hcl a, mulVec_zero]
 
-/-- **One solution class** (Barrett, Dowdall, Fairbairn, Gomes and Hellmann, Lemma 4, type 2):
-any two solutions of (45) differ by the symmetries `U_a ↦ ε_a Y U_a`, `Y ∈ SU(2)`, `ε_a = ±1`. -/
+/-- **One solution class** (Barrett, Dowdall, Fairbairn, Gomes and Hellmann, Lemma 4, type 2:
+"There is only one distinct solution to (45)"): any two solutions of (45) differ by the symmetries
+`U_a ↦ ε_a Y U_a`, `Y ∈ SU(2)`, `ε_a = ±1`. The source proves this for a vector geometry that is not
+a non-degenerate 4-geometry, from its Theorem 2 (bivector geometries), Theorem 3 (reconstruction of
+a 4-simplex) and the rigidity of simplices with congruent faces; none of these is formalized, so the
+results of this file take it as a hypothesis. -/
 def OneSolutionClass (g : Fin 10 → Fin 2 → SU2) : Prop :=
   ∀ U U' : Fin 5 → SU2, SolvesOrientation g U → SolvesOrientation g U' →
     ∃ Y : SU2, ∀ a, (U' a : Matrix (Fin 2) (Fin 2) ℂ) = Y * U a ∨
@@ -399,9 +408,24 @@ lemma leading_isBigO (F I : ℂ) (hF : ‖F‖ = 1) :
   apply le_of_eq
   ring
 
-/-- **The coherent EPRL integral for a vector geometry with one solution class** (`0 < γ < 1`): with
-`n`, `m` positive multiples of the vector-geometry spins `k`, `|f4| = (2π/λ)^12 N + O(λ^{−13})`, with
-`N = 2^8 (4π)^{−16} |det(−H_n)|^{−1/2} |det(−H_m)|^{−1/2}` written through `invSqrtDet`. -/
+/-- **The coherent EPRL integral for a vector geometry with one solution class** (Barrett, Dowdall,
+Fairbairn, Gomes and Hellmann, Theorem 1, case 2, eq. (21), with `N` of eq. (69), `0 < γ < 1`): with
+`n`, `m` positive multiples of the vector-geometry spins `k`,
+`|f4| = (2π/λ)^12 N + O(λ^{−13})`, `N = 2^8 (4π)^{−16} |G(−H_n)| |G(−H_m)|`, where
+`G = invSqrtDet` and `|G(M)| = |det M|^{−1/2}` (`eprlCoh_vectorGeometry_det` gives the form of (69)).
+
+Differences from the source:
+* **narrower**: the uniqueness of the solution class, `OneSolutionClass` (the conclusion of the
+  source's Lemma 4, type 2), is a hypothesis; the source derives it for a vector geometry that is not
+  a non-degenerate 4-geometry (Theorems 2 and 3 and simplex rigidity, not formalized);
+* `det(−H) ≠ 0` for both factors is a hypothesis, as the source assumes it for its stationary
+  phase (section 5.1, "det H ≠ 0");
+* the solution `c` is given in the gauge `c₄ = 1` (one exists: `IsVectorGeometry.exists_solution_gauge`);
+* as in the source, only the modulus is stated (the source does not evaluate the phase in case 2);
+* the spins have even node sums at every node, without which the coherent integral vanishes
+  identically (`OddSum.lean`), as in `Coh15jAsymptoticFormula`.
+Non-vacuity: `vg_hyps` (Lean) and `scripts/asymptotics/vector_geometry_check.py` (uniqueness and
+`det ≠ 0` for that example, numerical evidence). -/
 theorem eprlCoh_vectorGeometry (k n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2)
     (hv : IsVectorGeometry k g) (hk : ∀ e, k e ≠ 0) {rn rm : ℝ} (hrn : 0 < rn) (hrm : 0 < rm)
     (hnk : ∀ e, (n e : ℝ) = rn * k e) (hmk : ∀ e, (m e : ℝ) = rm * k e)
@@ -473,5 +497,131 @@ theorem eprlCoh_vectorGeometry (k n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 �
   refine Asymptotics.IsBigO.of_bound 1 (Filter.Eventually.of_forall fun lam => ?_)
   rw [one_mul, Real.norm_eq_abs, ← hAB, eprlCoh_eq_mul]
   exact abs_norm_sub_norm_le _ _
+
+
+/-- `|invSqrtDet M| = |det M|^{−1/2}` for a nonsingular `M` (`invSqrtDet_sq_mul_det`). -/
+lemma norm_invSqrtDet {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (hM : M.det ≠ 0) :
+    ‖invSqrtDet M‖ = (√‖M.det‖)⁻¹ := by
+  have hroots : ∀ μ ∈ M.charpoly.roots, μ ≠ 0 := fun μ hμ h0 => by
+    rw [det_eq_prod_roots_charpoly] at hM
+    exact hM (Multiset.prod_eq_zero (h0 ▸ hμ))
+  have h := congrArg norm (invSqrtDet_sq_mul_det M hroots)
+  rw [norm_mul, norm_pow, norm_one] at h
+  have hd : 0 < ‖M.det‖ := norm_pos_iff.mpr hM
+  have hs : 0 < √‖M.det‖ := Real.sqrt_pos.mpr hd
+  have hx : 0 ≤ ‖invSqrtDet M‖ := norm_nonneg _
+  have h2 : (‖invSqrtDet M‖ * √‖M.det‖) ^ 2 = 1 := by rw [mul_pow, Real.sq_sqrt hd.le, h]
+  have h1 : ‖invSqrtDet M‖ * √‖M.det‖ = 1 := by
+    have h0 : 0 ≤ ‖invSqrtDet M‖ * √‖M.det‖ := mul_nonneg hx hs.le
+    nlinarith [sq_nonneg (‖invSqrtDet M‖ * √‖M.det‖ - 1)]
+  field_simp
+  linarith
+
+/-- **Case 2 in the form of eq. (69)**: under the hypotheses of `eprlCoh_vectorGeometry`,
+`|f4| = (2π/λ)^12 · 2^8 / ((4π)^16 √|det(−H_n) det(−H_m)|) + O(λ^{−13})`. The source's
+`det H({X,X})` is the determinant of the block-diagonal Hessian of the two `SU(2)` factors; here its
+blocks are `−hessAmp n` and `−hessAmp m`, in the chart of `hessAmp`. -/
+theorem eprlCoh_vectorGeometry_det (k n m : Fin 10 → ℕ) (g : Fin 10 → Fin 2 → SU2)
+    (hv : IsVectorGeometry k g) (hk : ∀ e, k e ≠ 0) {rn rm : ℝ} (hrn : 0 < rn) (hrm : 0 < rm)
+    (hnk : ∀ e, (n e : ℝ) = rn * k e) (hmk : ∀ e, (m e : ℝ) = rm * k e)
+    (hevn : ∀ a, Even (∑ l, k5Spins n a l)) (hevm : ∀ a, Even (∑ l, k5Spins m a l))
+    (hone : OneSolutionClass g) (c : Fin 5 → SU2) (hc : SolvesOrientation g c) (hc4 : c 4 = 1)
+    (hdn : (-hessAmp n (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (c a : Matrix (Fin 2) (Fin 2) ℂ))).det ≠ 0)
+    (hdm : (-hessAmp m (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun a => (c a : Matrix (Fin 2) (Fin 2) ℂ))).det ≠ 0) :
+    (fun lam : ℕ => ‖eprlCoh (lam • n) (lam • m) (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))‖ -
+        (2 * Real.pi / lam) ^ 12 * (2 ^ 8 / ((4 * Real.pi) ^ 16 *
+          √(‖(-hessAmp n (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+              (fun a => (c a : Matrix (Fin 2) (Fin 2) ℂ))).det‖ *
+            ‖(-hessAmp m (fun e s => (g e s : Matrix (Fin 2) (Fin 2) ℂ))
+              (fun a => (c a : Matrix (Fin 2) (Fin 2) ℂ))).det‖))))
+      =O[Filter.atTop] fun lam : ℕ => ((lam : ℝ) ^ 13)⁻¹ := by
+  refine (eprlCoh_vectorGeometry k n m g hv hk hrn hrm hnk hmk hevn hevm hone c hc hc4 hdn hdm).congr_left
+    fun lam => ?_
+  rw [norm_invSqrtDet _ hdn, norm_invSqrtDet _ hdm, Real.sqrt_mul (norm_nonneg _)]
+  field_simp
+
+/-! ## Non-vacuity: a concrete vector geometry -/
+
+/-- **Every unit vector is a Bloch vector**: for `w ⬝ w = 1` some `g ∈ SU(2)` has `ν(g) = w`. -/
+theorem exists_su2_bloch_eq (w : Fin 3 → ℝ) (hw : w ⬝ᵥ w = 1) :
+    ∃ g : SU2, bloch (g : Matrix (Fin 2) (Fin 2) ℂ) = w := by
+  set k : ℍ := ⟨0, w 2, w 1, w 0⟩
+  have hk : k.re = 0 := rfl
+  have hn : normSq k = 1 := by
+    rw [Quaternion.normSq_def']
+    simp only [dotProduct, Fin.sum_univ_three] at hw
+    simp [k]; linarith
+  refine ⟨quatEquiv ⟨liftQuat (vec3 k), mem_unitary_of_normSq (normSq_liftQuat hk hn)⟩, ?_⟩
+  rw [coe_quatEquiv]
+  change bloch (toMat (liftQuat (vec3 k))) = w
+  rw [bloch_toMat, rotI_liftQuat hk hn]
+  ext i; fin_cases i <;> rfl
+
+/-- The ten edge vectors `A_e = k_e v_e` of the example (integer vectors of integer length). -/
+def vgA : Fin 10 → Fin 3 → ℤ :=
+  ![![-3, 6, -2], ![4, 2, -4], ![0, 0, 2], ![-1, -8, 4], ![0, 6, 0], ![0, -6, -8], ![-3, 6, 6],
+    ![1, 4, 8], ![3, 4, -12], ![1, -2, 2]]
+
+/-- The doubled spins of the example: `k_e = |A_e|`. -/
+def vgK : Fin 10 → ℕ := ![7, 6, 2, 9, 6, 10, 9, 9, 13, 3]
+
+/-- The unit vectors `v_e = A_e / k_e` of the example. -/
+noncomputable def vgV (e : Fin 10) : Fin 3 → ℝ := fun i => (vgA e i : ℝ) / vgK e
+
+lemma vgV_unit (e : Fin 10) : vgV e ⬝ᵥ vgV e = 1 := by
+  fin_cases e <;> simp [vgV, vgA, vgK, dotProduct, Fin.sum_univ_three] <;> norm_num
+
+lemma vgV_neg_unit (e : Fin 10) : -vgV e ⬝ᵥ -vgV e = 1 := by
+  rw [neg_dotProduct, dotProduct_neg, neg_neg, vgV_unit]
+
+/-- The element of `SU(2)` at the source node of the edge `e` of the example, with `ν = v_e`. -/
+noncomputable def vgSrc (e : Fin 10) : SU2 := (exists_su2_bloch_eq (vgV e) (vgV_unit e)).choose
+
+/-- The element of `SU(2)` at the target node of the edge `e` of the example, with `ν = −v_e`. -/
+noncomputable def vgTgt (e : Fin 10) : SU2 := (exists_su2_bloch_eq (-vgV e) (vgV_neg_unit e)).choose
+
+/-- The boundary data of the example: `ν(g_ab) = v_e` at the source node, `ν(g_ba) = −v_e` at the
+target node (so `h_a = 1`). -/
+noncomputable def vgData (e : Fin 10) : Fin 2 → SU2 := ![vgSrc e, vgTgt e]
+
+lemma bloch_vgData_zero (e : Fin 10) : bloch ((vgData e 0 : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = vgV e :=
+  (exists_su2_bloch_eq (vgV e) (vgV_unit e)).choose_spec
+
+lemma bloch_vgData_one (e : Fin 10) : bloch ((vgData e 1 : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = -vgV e :=
+  (exists_su2_bloch_eq (-vgV e) (vgV_neg_unit e)).choose_spec
+
+/-- **The example is a vector geometry**, with `h_a = 1` and closure `Σ_b k_ab v_ab = 0` at every node
+(checked on the integer vectors `A_e`). -/
+theorem isVectorGeometry_vg : IsVectorGeometry vgK vgData := by
+  refine ⟨vgV, vgV_unit, fun a => ?_, fun _ => 1, fun e => ⟨?_, ?_⟩⟩
+  · ext i
+    fin_cases a <;> fin_cases i <;>
+      simp [Fin.sum_univ_succ, edgeSrc, edgeTgt, vgV, vgA, vgK] <;> norm_num
+  · rw [bloch_vgData_zero]; simp
+  · rw [bloch_vgData_one]; simp
+
+/-- **The tetrahedra of the example are non-degenerate**: at every node, any three of the four
+normals are linearly independent. -/
+theorem vg_nondegenerate (a : Fin 5) (i j l : Fin 4) (hij : i < j) (hjl : j < l) :
+    Matrix.det (Matrix.of ![bloch ((nodeBdry vgData a i : SU2) : Matrix (Fin 2) (Fin 2) ℂ),
+      bloch ((nodeBdry vgData a j : SU2) : Matrix (Fin 2) (Fin 2) ℂ),
+      bloch ((nodeBdry vgData a l : SU2) : Matrix (Fin 2) (Fin 2) ℂ)]) ≠ 0 := by
+  fin_cases a <;> fin_cases i <;> fin_cases j <;> fin_cases l <;> simp at hij hjl ⊢ <;>
+    simp [nodeBdry, bloch_vgData_zero, bloch_vgData_one, Matrix.det_fin_three, vgV, vgA, vgK] <;> norm_num
+
+/-- **Non-vacuity of `eprlCoh_vectorGeometry`, Lean part**: the example is a vector geometry with
+nonzero spins, the spins `n = 4k`, `m = 2k` (`γ = 1/3`) have even node sums, and (45) has a solution
+in the gauge `U₄ = 1`. The remaining hypotheses (one solution class, `det H ≠ 0`) are checked
+numerically, not proved (`scripts/asymptotics/vector_geometry_check.py`). -/
+theorem vg_hyps :
+    IsVectorGeometry vgK vgData ∧ (∀ e, vgK e ≠ 0) ∧
+      (∀ a, Even (∑ l, k5Spins (fun e => 4 * vgK e) a l)) ∧
+      (∀ a, Even (∑ l, k5Spins (fun e => 2 * vgK e) a l)) ∧
+      ∃ c : Fin 5 → SU2, SolvesOrientation vgData c ∧ c 4 = 1 := by
+  refine ⟨isVectorGeometry_vg, fun e => by fin_cases e <;> decide, fun a => ?_, fun a => ?_,
+    isVectorGeometry_vg.exists_solution_gauge⟩ <;>
+  · fin_cases a <;> simp [k5Spins, Fin.sum_univ_four, vgK] <;> decide
 
 end Lightlike.Asymptotics.EPRL

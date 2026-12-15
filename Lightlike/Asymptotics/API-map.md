@@ -118,6 +118,8 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
 
 For γ > 1, the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^{-M}) for every M when the data admit no SU(2) gluing solution for the spins k = n − m. There is also an explicit bound C (λ+1)^20 q^λ with q < 1 [68].
 
+For 0 < γ < 1 and boundary data that form a vector geometry, |f4| = (2π/λ)^12 N + O(λ^{-13}), with N = 2^8 / ((4π)^16 √|det H|) as in Barrett, Dowdall, Fairbairn, Gomes and Hellmann (69), when the orientation equations (45) have one solution class (the conclusion of their Lemma 4, here a hypothesis) and det H ≠ 0. A concrete vector geometry with integer edge vectors satisfies the Lean hypotheses; its uniqueness and det H ≠ 0 are checked numerically [69].
+
 ## Lean References
 
 1. Lightlike/Asymptotics/Saddle.lean - `Asymptotics.disc_eq`, `Asymptotics.saddle_root`,
@@ -326,6 +328,9 @@ For γ > 1, the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^
     `Asymptotics.EPRL.eprlCohHigh_exp_decay_of_no_gluing`, `Asymptotics.EPRL.eprlCohHigh`,
     `Asymptotics.EPRL.prod_edgePsi_lt_one`, `Asymptotics.EPRL.edgeForm_eq_integral`,
     `Asymptotics.EPRL.eprlCohHigh_oneData_decay`
+69. Lightlike/Asymptotics/EPRL/VectorGeometry.lean - `Asymptotics.EPRL.eprlCoh_vectorGeometry`,
+    `Asymptotics.EPRL.eprlCoh_vectorGeometry_det`, `Asymptotics.EPRL.IsVectorGeometry`,
+    `Asymptotics.EPRL.OneSolutionClass`, `Asymptotics.EPRL.coh15j_oneClass`, `Asymptotics.EPRL.vg_hyps`
 
 ## References
 
