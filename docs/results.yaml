@@ -9630,7 +9630,7 @@
   title: "Non-vacuity: a Poisson process with Lebesgue intensity on the line, with its count and conditioning on the unit interval"
   area: Probability
   file: Lightlike/Probability/PoissonProcess/Tests.lean
-  decls: [Lightlike.Probability.lebesgue_count_unit, Lightlike.Probability.lebesgue_cond_unit]
+  decls: [Lightlike.Probability.lebesgue_count_unit, Lightlike.Probability.lebesgue_cond_unit, Lightlike.Probability.lebesgue_count_univ]
   status: proven
   tier: established
   source:
