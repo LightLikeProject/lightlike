@@ -16,7 +16,8 @@ orthogonal for all spins [2]. The Biedenharn–Elliott identity is part of the P
 {2}.
 
 The 15j symbol of the 4-simplex is defined as a sum over intermediate spins [3]. It equals the
-contraction of ten 3j symbols over the 4-simplex for all spins [4], and it satisfies an
+contraction of five normalised intertwiners over the 4-simplex up to the factor √((i₀+1)⋯(i₄+1)) [4], and
+the contraction of ten 3j symbols over the 4-simplex itself, for all spins [7]. It satisfies an
 orthogonality relation [5]. Reference values for small spins are checked in the test files
 {3}. The 10j symbol of the Barrett–Crane model is not yet formalized. [TODO]
 
@@ -34,6 +35,8 @@ Exchanging two rows of a 9j symbol multiplies it by the sign (-1)^S, with S the 
 5. Lightlike/Recoupling/Orthogonality.lean - `Recoupling.sum_fifteenJ_mul_fifteenJ`,
    `Recoupling.sum_mobius_mul_mobius`
 6. Lightlike/Recoupling/NineJSwap.lean - `Recoupling.nineJSym_swapRows`
+7. Lightlike/Recoupling/TenThreeJ.lean - `Recoupling.tenThreeJSimplex_eq`, `Recoupling.tenThreeJSimplex`,
+   `Recoupling.fifteenJSimplex_eq_mul_tenThreeJ`
 
 ## References
 
