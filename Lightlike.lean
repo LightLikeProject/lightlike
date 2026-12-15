@@ -628,6 +628,7 @@ import Lightlike.GR.EFConstants
 import Lightlike.GR.EFNullGeodesic
 import Lightlike.GR.AdSConformal
 import Lightlike.GR.AdSTwo
+import Lightlike.GR.AdSBall
 import Lightlike.GR.ConformalMinkowski
 import Lightlike.GR.ConformalPoincare
 import Lightlike.GR.AdSConformalBoundary.ScriPlus
