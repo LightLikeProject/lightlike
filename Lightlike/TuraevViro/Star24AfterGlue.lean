@@ -398,6 +398,58 @@ lemma slot_congr_col {s : Finset (Fin 6)} (h : #s = 5) {col col' : Finset (Fin 6
   · rw [slotUp_vert, slotUp_vert]; simp only [hf]
   · rw [revI_vertI_apply, revI_vertI_apply]; exact hc _ subset_rfl
 
+/-- **The triads of a slot of the outer tetrahedra** (the slots `0, 1`) from the outer triads. -/
+lemma slotQAdm_lt2 {r : ℕ} {c col' : Finset (Fin 6) → ℕ} (hout : star45OutAdm r c)
+    (hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → col' F = c F) (n : Fin #star45) (m : Fin 5) (hm : (m : ℕ) < 2) :
+    qAdm r (slotLow (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).1
+        (slotLow (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).2
+        (revI (vertI col' (starNode star45 n) (star45_card _ (starNode_mem _ n))) m) ∧
+      qAdm r (slotUp (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).1
+        (slotUp (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).2
+        (revI (vertI col' (starNode star45 n) (star45_card _ (starNode_mem _ n))) m) := by
+  have hsub := slotTet_lt2 n m hm
+  obtain ⟨hL, hU, hI⟩ := slot_congr_col (star45_card _ (starNode_mem _ n)) (col := c) (col' := col') m
+    (fun F hF => hcol F (fun h45 => hsub (h45.trans hF)))
+  rw [hL, hU, hI]
+  have ho := hout (starNode star45 n) (starNode_mem _ n)
+  fin_cases m
+  · exact ⟨ho.1, ho.2.1⟩
+  · exact ⟨ho.2.2.1, ho.2.2.2⟩
+  all_goals simp at hm
+
+/-- **The triads of a slot of a tetrahedron of nonzero weight.** -/
+lemma slotQAdm_ge2 {r : ℕ} (col' : Finset (Fin 6) → ℕ) (n : Fin #star45) (m : Fin 5)
+    (hw0 : cyTetWeight r col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) ≠ 0) :
+    qAdm r (slotLow (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).1
+        (slotLow (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).2
+        (revI (vertI col' (starNode star45 n) (star45_card _ (starNode_mem _ n))) m) ∧
+      qAdm r (slotUp (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).1
+        (slotUp (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).2
+        (revI (vertI col' (starNode star45 n) (star45_card _ (starNode_mem _ n))) m) := by
+  have key := tree45.cyTetWeight_slot (r := r) star45_card col' (o33 (-1)) n m col' (fun _ _ => rfl)
+  have hY : (tlDelta r (col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)) /
+      (tlTheta r ((tree45.toGlue star45_card col' (o33 (-1))).src n m).1
+          ((tree45.toGlue star45_card col' (o33 (-1))).src n m).2
+          (col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)) *
+        tlTheta r ((tree45.toGlue star45_card col' (o33 (-1))).tgt n m).1
+          ((tree45.toGlue star45_card col' (o33 (-1))).tgt n m).2
+          (col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m))) : ℝ) ≠ 0 := by
+    intro h0
+    apply hw0
+    have : ((cyTetWeight r col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) : ℝ) : ℂ) = 0 := by
+      rw [key, h0]; simp
+    exact_mod_cast this
+  obtain ⟨-, hth⟩ := div_ne_zero_iff.1 hY
+  obtain ⟨h1, h2⟩ := mul_ne_zero_iff.1 hth
+  have q1 := qAdm_of_tlTheta_ne h1
+  have q2 := qAdm_of_tlTheta_ne h2
+  simp only [GlueTree.src, GlueTree.tgt, NodeKind.slotSrc, NodeKind.slotTgt] at q1 q2
+  by_cases hr : ((tree45.toGlue star45_card col' (o33 (-1))).kind n).refl = true
+  · simp only [hr, ↓reduceIte] at q1 q2
+    exact ⟨q2, q1⟩
+  · simp only [hr, Bool.false_eq_true, ↓reduceIte] at q1 q2
+    exact ⟨q1, q2⟩
+
 /-- **The ten triads of every node of the star of `45`** at the level, from the outer triads and the weights of the
 six tetrahedra. -/
 lemma nodeQAdm {r : ℕ} {c col' : Finset (Fin 6) → ℕ} (hout : star45OutAdm r c)
@@ -407,42 +459,101 @@ lemma nodeQAdm {r : ℕ} {c col' : Finset (Fin 6) → ℕ} (hout : star45OutAdm 
   rw [net15jQAdm_iff_slots]
   intro m
   by_cases hm : (m : ℕ) < 2
-  · have hsub := slotTet_lt2 n m hm
-    obtain ⟨hL, hU, hI⟩ := slot_congr_col (star45_card _ (starNode_mem _ n)) (col := c) (col' := col') m
-      (fun F hF => hcol F (fun h45 => hsub (h45.trans hF)))
-    rw [hL, hU, hI]
-    have ho := hout (starNode star45 n) (starNode_mem _ n)
-    fin_cases m
-    · exact ⟨ho.1, ho.2.1⟩
-    · exact ⟨ho.2.2.1, ho.2.2.2⟩
-    all_goals simp at hm
-  · have hm2 : 2 ≤ (m : ℕ) := by omega
-    have hw0 := h6 _ (slotTet_ge2 n m hm2)
-    have key := tree45.cyTetWeight_slot (r := r) star45_card col' (o33 (-1)) n m col' (fun _ _ => rfl)
-    have hY : (tlDelta r (col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)) /
-        (tlTheta r ((tree45.toGlue star45_card col' (o33 (-1))).src n m).1
-            ((tree45.toGlue star45_card col' (o33 (-1))).src n m).2
-            (col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)) *
-          tlTheta r ((tree45.toGlue star45_card col' (o33 (-1))).tgt n m).1
-            ((tree45.toGlue star45_card col' (o33 (-1))).tgt n m).2
-            (col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m))) : ℝ) ≠ 0 := by
-      intro h0
-      apply hw0
-      have : ((cyTetWeight r col' (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) : ℝ) : ℂ) = 0 := by
-        rw [key, h0]; simp
-      exact_mod_cast this
-    obtain ⟨-, hth⟩ := div_ne_zero_iff.1 hY
-    obtain ⟨h1, h2⟩ := mul_ne_zero_iff.1 hth
-    have q1 := qAdm_of_tlTheta_ne h1
-    have q2 := qAdm_of_tlTheta_ne h2
-    simp only [GlueTree.src, GlueTree.tgt, NodeKind.slotSrc, NodeKind.slotTgt] at q1 q2
-    by_cases hr : ((tree45.toGlue star45_card col' (o33 (-1))).kind n).refl = true
-    · simp only [hr, ↓reduceIte] at q1 q2
-      exact ⟨q2, q1⟩
-    · simp only [hr, Bool.false_eq_true, ↓reduceIte] at q1 q2
-      exact ⟨q1, q2⟩
+  · exact slotQAdm_lt2 hout hcol n m hm
+  · exact slotQAdm_ge2 col' n m (h6 _ (slotTet_ge2 n m (by omega)))
 
 end nodeFacts
+
+/-! ### Channels of the glued tetrahedra -/
+
+section chan
+
+lemma card_tetFace' {s : Finset (Fin 6)} (h : #s = 5) (m : Fin 5) (j : Fin 4) : #(tetFace s h m j) = 3 := by
+  rw [tetFace_eq, Finset.card_erase_of_mem (Finset.orderEmbOfFin_mem _ _ _), card_slotTet]
+
+/-- The four faces of the tetrahedron of a slot fuse in pairs (the lower and the upper legs) into the colour `w`. -/
+def TetTri (col : Finset (Fin 6) → ℕ) (s : Finset (Fin 6)) (h : #s = 5) (m : Fin 5) (w : ℕ) : Prop :=
+  IsTriad (col (tetFace s h m 1)) (col (tetFace s h m 3)) w ∧ IsTriad (col (tetFace s h m 0)) (col (tetFace s h m 2)) w
+
+lemma slotTriad_iff {s : Finset (Fin 6)} (h : #s = 5) (col : Finset (Fin 6) → ℕ) (m : Fin 5) (w : ℕ) :
+    (IsTriad (slotLow (revJ (vertJ col s h)) m).1 (slotLow (revJ (vertJ col s h)) m).2 w ∧
+      IsTriad (slotUp (revJ (vertJ col s h)) m).1 (slotUp (revJ (vertJ col s h)) m).2 w) ↔ TetTri col s h m w := by
+  rw [slotLow_vert, slotUp_vert]
+  unfold TetTri IsTriad
+  split_ifs <;> (try dsimp only) <;> omega
+
+lemma tetFace_congr {s s' : Finset (Fin 6)} (h : #s = 5) (h' : #s' = 5) {m m' : Fin 5}
+    (hts : slotTet s h m = slotTet s' h' m') (j : Fin 4) : tetFace s h m j = tetFace s' h' m' j := by
+  have key : ∀ (A B : Finset (Fin 6)) (hA : #A = 4) (hB : #B = 4), A = B →
+      A.orderEmbOfFin hA j = B.orderEmbOfFin hB j := by
+    rintro A B hA hB rfl; rfl
+  rw [tetFace_eq, tetFace_eq, key _ _ (card_slotTet s h m) (card_slotTet s' h' m') hts, hts]
+
+lemma tetTri_congr_tet {col : Finset (Fin 6) → ℕ} {s s' : Finset (Fin 6)} (h : #s = 5) (h' : #s' = 5) {m m' : Fin 5}
+    (hts : slotTet s h m = slotTet s' h' m') (w : ℕ) : TetTri col s h m w ↔ TetTri col s' h' m' w := by
+  unfold TetTri
+  simp only [tetFace_congr h h' hts]
+
+lemma tetTri_congr_col {col col' : Finset (Fin 6) → ℕ} (hc : ∀ F, #F = 3 → col F = col' F) {s : Finset (Fin 6)}
+    (h : #s = 5) (m : Fin 5) (w : ℕ) : TetTri col s h m w ↔ TetTri col' s h m w := by
+  have hf : ∀ j, col (tetFace s h m j) = col' (tetFace s h m j) := fun j => hc _ (card_tetFace' h m j)
+  unfold TetTri
+  simp only [hf]
+
+lemma slotTet_root45 (m : Fin 5) :
+    slotTet (starNode star45 root45) (star45_card _ (starNode_mem _ root45)) m =
+      ![({1, 2, 3, 4} : Finset (Fin 6)), {1, 2, 3, 5}, {1, 2, 4, 5}, {1, 3, 4, 5}, {2, 3, 4, 5}] m := by
+  rw [slotTet_eq_of_eq starNode_root45 (star45_card _ (starNode_mem _ root45)) (by decide) m, slotTet_n1]
+
+lemma slotTet_root45_2 :
+    slotTet (starNode star45 root45) (star45_card _ (starNode_mem _ root45)) 2 = {1, 2, 4, 5} := by
+  rw [slotTet_root45]; rfl
+
+lemma slotTet_root45_3 :
+    slotTet (starNode star45 root45) (star45_card _ (starNode_mem _ root45)) 3 = {1, 3, 4, 5} := by
+  rw [slotTet_root45]; rfl
+
+lemma slotTet_root45_4 :
+    slotTet (starNode star45 root45) (star45_card _ (starNode_mem _ root45)) 4 = {2, 3, 4, 5} := by
+  rw [slotTet_root45]; rfl
+
+/-- **A tetrahedron of the root fuses**: its faces fuse in pairs into some colour within the level. -/
+def TetChan (r : ℕ) (col : Finset (Fin 6) → ℕ) (m : Fin 5) : Prop :=
+  ∃ w, w ≤ r - 2 ∧ TetTri col (starNode star45 root45) (star45_card _ (starNode_mem _ root45)) m w
+
+lemma cotree_ne {r : ℕ} {col' : Finset (Fin 6) → ℕ}
+    (hcot : cyTetWeight r col' {0, 1, 4, 5} ≠ 0 ∧ cyTetWeight r col' {0, 2, 4, 5} ≠ 0 ∧
+      cyTetWeight r col' {0, 3, 4, 5} ≠ 0) {F : Finset (Fin 6)} (hmem : F ∈ sixTets) (hnt : ¬ treeTet F) :
+    cyTetWeight r col' F ≠ 0 := by
+  simp only [sixTets, Finset.mem_insert, Finset.mem_singleton] at hmem
+  rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hcot.1
+  · exact hcot.2.1
+  · exact hcot.2.2
+  · exact absurd (Or.inl rfl) hnt
+  · exact absurd (Or.inr (Or.inl rfl)) hnt
+  · exact absurd (Or.inr (Or.inr rfl)) hnt
+
+/-- **The slots of the star of `45` that do not carry a glued tetrahedron have triads at the level**, in a colouring
+that agrees with the outer colours and has the cotree weights nonzero. -/
+lemma slotTriad_nontree {r : ℕ} {c col' : Finset (Fin 6) → ℕ} (hout : star45OutAdm r c)
+    (hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → col' F = c F)
+    (hcot : cyTetWeight r col' {0, 1, 4, 5} ≠ 0 ∧ cyTetWeight r col' {0, 2, 4, 5} ≠ 0 ∧
+      cyTetWeight r col' {0, 3, 4, 5} ≠ 0) (n : Fin #star45) (m : Fin 5)
+    (hnt : ¬ treeTet (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)) :
+    qAdm r (slotLow (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).1
+        (slotLow (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).2
+        (revI (vertI col' (starNode star45 n) (star45_card _ (starNode_mem _ n))) m) ∧
+      qAdm r (slotUp (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).1
+        (slotUp (revJ (vertJ col' (starNode star45 n) (star45_card _ (starNode_mem _ n)))) m).2
+        (revI (vertI col' (starNode star45 n) (star45_card _ (starNode_mem _ n))) m) := by
+  by_cases hm : (m : ℕ) < 2
+  · exact slotQAdm_lt2 hout hcol n m hm
+  · exact slotQAdm_ge2 col' n m (cotree_ne hcot (slotTet_ge2 n m (by omega)) hnt)
+
+end chan
+
+
 
 /-! ### The glued word does not read the colours of the glued tetrahedra -/
 
@@ -1216,28 +1327,196 @@ lemma closedVal_glue_pos {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : 
     (fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ t₄ t₅ t₆ hF) (CotW_star24Col hcot t₄ t₅ t₆)
     (by rw [hCwd, colE_treeE_star24Col, gE_2, gE_3, gE_4]) (gE_starTet c a b d e t₁ t₂ t₃ t₄ t₅ t₆)
 
-/-- **When no colouring of the glued tetrahedra is admissible at every node, the glued word is `0`** (not proved here:
-`ASSUMPTION`). -/
+/-- The glued tree of the star of `45` at a colouring. -/
+noncomputable abbrev glue45 (col : Finset (Fin 6) → ℕ) : GlueTree #star45 := tree45.toGlue star45_card col (o33 (-1))
+
+/-- **A colouring of the glued tetrahedra admissible at every node**, from the channels of the three tetrahedra of the
+root: the faces of each fuse in pairs into the colour given. -/
+lemma hT_of_chan {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
+    (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0)) {w₄ w₅ w₆ : ℕ}
+    (h4 : TetTri (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (starNode star45 root45)
+      (star45_card _ (starNode_mem _ root45)) 2 w₄)
+    (h5 : TetTri (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (starNode star45 root45)
+      (star45_card _ (starNode_mem _ root45)) 3 w₅)
+    (h6 : TetTri (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (starNode star45 root45)
+      (star45_card _ (starNode_mem _ root45)) 4 w₆) (n : Fin #star45) :
+    Net15jAdmissible ((glue45 (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆)).J n)
+      ((glue45 (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆)).I n) := by
+  have hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆ F = c F :=
+    fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ w₄ w₅ w₆ hF
+  have hfaces : ∀ F : Finset (Fin 6), #F = 3 →
+      star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆ F = star24Col c a b d e t₁ t₂ t₃ 0 0 0 F := fun F hF =>
+    star24Col_congr_tree c a b d e t₁ t₂ t₃ w₄ w₅ w₆ 0 0 0
+      ⟨fun e' => by rw [e'] at hF; exact absurd hF (by decide), fun e' => by rw [e'] at hF; exact absurd hF (by decide),
+        fun e' => by rw [e'] at hF; exact absurd hF (by decide)⟩
+  have hcotw := CotW_star24Col hcot w₄ w₅ w₆
+  refine net15jAdmissible_of_slots (J := revJ (vertJ (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (starNode star45 n)
+      (star45_card _ (starNode_mem _ n)))) (I := revI (vertI (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (starNode star45 n)
+      (star45_card _ (starNode_mem _ n)))) (fun m => ?_)
+  by_cases ht : treeTet (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)
+  · rw [slotTriad_iff, revI_vertI_apply]
+    rcases ht with e' | e' | e'
+    · rw [e', star24Col_1245]
+      exact (tetTri_congr_tet _ _ (e'.trans slotTet_root45_2.symm) w₄).2
+        ((tetTri_congr_col hfaces _ 2 w₄).2 h4)
+    · rw [e', star24Col_1345]
+      exact (tetTri_congr_tet _ _ (e'.trans slotTet_root45_3.symm) w₅).2
+        ((tetTri_congr_col hfaces _ 3 w₅).2 h5)
+    · rw [e', star24Col_2345]
+      exact (tetTri_congr_tet _ _ (e'.trans slotTet_root45_4.symm) w₆).2
+        ((tetTri_congr_col hfaces _ 4 w₆).2 h6)
+  · have := slotTriad_nontree h.hout hcol hcotw n m ht
+    exact ⟨isTriad_of_qAdm this.1, isTriad_of_qAdm this.2⟩
+
+/-- A colouring admissible at every node has a channel at each tetrahedron of the root. -/
+lemma tetChan_of_hT {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} {w₄ w₅ w₆ : ℕ} (h4 : w₄ ≤ r - 2) (h5 : w₅ ≤ r - 2)
+    (h6 : w₆ ≤ r - 2)
+    (hT : ∀ n, Net15jAdmissible ((glue45 (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆)).J n)
+      ((glue45 (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆)).I n)) :
+    TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 2 ∧ TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 3 ∧
+      TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 4 := by
+  have hfaces : ∀ F : Finset (Fin 6), #F = 3 →
+      star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆ F = star24Col c a b d e t₁ t₂ t₃ 0 0 0 F := fun F hF =>
+    star24Col_congr_tree c a b d e t₁ t₂ t₃ w₄ w₅ w₆ 0 0 0
+      ⟨fun e' => by rw [e'] at hF; exact absurd hF (by decide), fun e' => by rw [e'] at hF; exact absurd hF (by decide),
+        fun e' => by rw [e'] at hF; exact absurd hF (by decide)⟩
+  have key : ∀ (s : Fin 5) (w : ℕ), w ≤ r - 2 →
+      star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆
+        (slotTet (starNode star45 root45) (star45_card _ (starNode_mem _ root45)) s) = w →
+      TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) s := by
+    intro s w hw hI
+    refine ⟨w, hw, ?_⟩
+    have h1 := slot_triads _ _ (hT root45) s
+    have h1' : IsTriad (slotLow (revJ (vertJ (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (starNode star45 root45)
+          (star45_card _ (starNode_mem _ root45)))) s).1
+        (slotLow (revJ (vertJ (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (starNode star45 root45)
+          (star45_card _ (starNode_mem _ root45)))) s).2 w ∧
+        IsTriad (slotUp (revJ (vertJ (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (starNode star45 root45)
+          (star45_card _ (starNode_mem _ root45)))) s).1
+        (slotUp (revJ (vertJ (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (starNode star45 root45)
+          (star45_card _ (starNode_mem _ root45)))) s).2 w := by
+      rw [← hI]; exact h1
+    exact (tetTri_congr_col hfaces _ s w).1
+      ((slotTriad_iff (star45_card _ (starNode_mem _ root45)) (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) s w).1 h1')
+  refine ⟨key 2 w₄ h4 ?_, key 3 w₅ h5 ?_, key 4 w₆ h6 ?_⟩
+  · rw [slotTet_root45_2, star24Col_1245]
+  · rw [slotTet_root45_3, star24Col_1345]
+  · rw [slotTet_root45_4, star24Col_2345]
+
+/-- **The slots of the glued tree at the root that carry no glued network, and the networks glued into the root,
+have triads at the level**, so that the glued word is a word of the weak kind. -/
+lemma weakT_tree45 {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
+    (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0)) :
+    (glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).WeakT r root45 := by
+  have hCt := h.le (Nat.zero_le (r - 2)) (Nat.zero_le (r - 2)) (Nat.zero_le (r - 2))
+  have hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → star24Col c a b d e t₁ t₂ t₃ 0 0 0 F = c F :=
+    fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ 0 0 0 hF
+  refine ⟨fun m hm => ?_, fun m c' m' xl xu hk m'' hm'' => ?_⟩
+  · rw [kid_eq_none_iff] at hm
+    have hm2 : (m : ℕ) < 2 := by
+      fin_cases m
+      · decide
+      · decide
+      all_goals exact absurd ⟨rfl, by decide⟩ hm
+    refine ⟨GlueTree.slotTri_of_qAdm (slotQAdm_lt2 h.hout hcol root45 m hm2), ?_⟩
+    show revI (vertI (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (starNode star45 root45)
+      (star45_card _ (starNode_mem _ root45))) m ≤ r - 2
+    rw [revI_vertI_apply]; exact hCt _
+  · have hsome : ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).kid root45 m).isSome := by rw [hk]; rfl
+    rw [kid_isSome_iff] at hsome
+    obtain ⟨-, hm234⟩ := hsome
+    obtain ⟨hkid, htet⟩ := tree45.toGlue_kid star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1)) hk
+    have hcr : c' ≠ root45 := fun e' => hkid.1 (by rw [e']; exact starNode_root45)
+    have hm2 : 2 ≤ (m : ℕ) := by
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm234
+      rcases hm234 with rfl | rfl | rfl <;> decide
+    have htree : treeTet (slotTet (starNode star45 c') (star45_card _ (starNode_mem _ c')) m') := by
+      rw [htet]; exact (treeTet_slot root45 m).2 (Or.inl ⟨rfl, hm2⟩)
+    have hm4 : (m' : ℕ) = 4 := by
+      rcases (treeTet_slot c' m').1 htree with h' | h'
+      · exact absurd h'.1 hcr
+      · rw [h'.2]; rfl
+    have hne : ¬ treeTet (slotTet (starNode star45 c') (star45_card _ (starNode_mem _ c')) m'') := by
+      intro ht
+      rcases (treeTet_slot c' m'').1 ht with h' | h'
+      · exact hcr h'.1
+      · apply hm''
+        apply Fin.ext
+        rw [hm4, h'.2]
+        rfl
+    have hq := slotTriad_nontree h.hout hcol hcot c' m'' hne
+    refine ⟨(kid_eq_none_iff _ _ _ _).2 (fun h' => hcr h'.1), GlueTree.slotTri_of_qAdm hq, ?_⟩
+    show revI (vertI (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (starNode star45 c')
+      (star45_card _ (starNode_mem _ c'))) m'' ≤ r - 2
+    rw [revI_vertI_apply]; exact hCt _
+
+/-- **When some tetrahedron of the root has no channel, the glued word is `0`**: the end and the start legs of its
+slot fuse into no common colour within the level. -/
 lemma closedVal_glue_zero {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
     (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0))
-    (hno : ¬ ∃ w₄ w₅ w₆ : ℕ, w₄ ≤ r - 2 ∧ w₅ ≤ r - 2 ∧ w₆ ≤ r - 2 ∧
-      ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
-        ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n)) :
+    (hall : ¬ (TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 2 ∧ TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 3 ∧
+      TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 4)) :
     closedVal ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1))).glueWord
         (-(Real.pi / r)) 2 root45) = 0 := by
-  sorry
+  have hr : 2 ≤ r := by have := h.hr3; omega
+  obtain ⟨s, hs, hnc⟩ : ∃ s : Fin 5, s ∈ ({2, 3, 4} : Finset (Fin 5)) ∧
+      ¬ TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) s := by
+    by_contra hcon
+    push_neg at hcon
+    exact hall ⟨hcon 2 (by decide), hcon 3 (by decide), hcon 4 (by decide)⟩
+  have hsome : ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).kid root45 s).isSome := by
+    rw [kid_isSome_iff]; exact ⟨rfl, hs⟩
+  obtain ⟨⟨c', m', xl, xu⟩, hk⟩ := Option.isSome_iff_exists.1 hsome
+  have hfit := tree45.toGlue_fits star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1))
+  have hW := weakT_tree45 h hcot
+  have hCt := h.le (Nat.zero_le (r - 2)) (Nat.zero_le (r - 2)) (Nat.zero_le (r - 2))
+  have hθ₀ : IsRootAngle r (-(Real.pi / r)) := Or.inr rfl
+  have hJ : ∀ n s, (glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).J n s ≤ r - 2 := fun n s => by
+    show revJ (vertJ (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (starNode star45 n)
+      (star45_card _ (starNode_mem _ n))) s ≤ r - 2
+    rw [revJ_vertJ_apply]; exact hCt _
+  have hno : ∀ i ∈ chanR r ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).1
+        ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).2,
+      ∀ j ∈ chanR r ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).tgt root45 s).1
+        ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).tgt root45 s).2,
+      ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).1 +
+          ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).2 - 2 * i ≠
+        ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).tgt root45 s).1 +
+          ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).tgt root45 s).2 - 2 * j := by
+    intro i hi j hj heq
+    apply hnc
+    simp only [chanR, Finset.mem_filter, Finset.mem_range] at hi hj
+    obtain ⟨w, hw⟩ : ∃ w, w = ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).1 +
+      ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).2 - 2 * i := ⟨_, rfl⟩
+    refine ⟨w, by omega, ?_⟩
+    have htri : IsTriad ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).1
+          ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).src root45 s).2 w ∧
+        IsTriad ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).tgt root45 s).1
+          ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).tgt root45 s).2 w := by
+      unfold IsTriad; omega
+    exact (slotTriad_iff (star45_card _ (starNode_mem _ root45)) (star24Col c a b d e t₁ t₂ t₃ 0 0 0) s w).1
+      ((GlueTree.srcTgtTriad_iff root45 s w).1 htri)
+  have key : closedVal (((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).kind root45).word
+      ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).J root45) (-(Real.pi / r))
+      (Function.update ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).glueD (-(Real.pi / r)) 2 root45) s
+        ((glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).glueD (-(Real.pi / r)) 2 root45 s))) = 0 :=
+    (glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).closedVal_glueSlot_zero hfit hW hθ₀ h.hr3 hJ hk
+      (D := fun θ m'' => (glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).glueD θ 2 root45 m'')
+      (fun θ m'' _ => (glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).isTLWord_glueD_two hfit hW θ m'')
+      (fun m'' _ w => (glue45 (star24Col c a b d e t₁ t₂ t₃ 0 0 0)).entryCont_glueD_two hfit hW hθ₀ hr hJ m'' w) hno
+  rw [Function.update_eq_self] at key
+  exact key
 
 lemma treeTerm_zero {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
     (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0))
-    (hno : ¬ ∃ w₄ w₅ w₆ : ℕ, w₄ ≤ r - 2 ∧ w₅ ≤ r - 2 ∧ w₆ ≤ r - 2 ∧
-      ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
-        ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n))
+    (hall : ¬ (TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 2 ∧ TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 3 ∧
+      TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 4))
     {t₄ t₅ t₆ : ℕ} (h4 : t₄ ≤ r - 2) (h5 : t₅ ≤ r - 2) (h6 : t₆ ≤ r - 2) :
     treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) = 0 := by
   by_contra hne
   have hr : 2 ≤ r := by have := h.hr3; omega
-  exact hno ⟨t₄, t₅, t₆, h4, h5, h6, hT_of_weights hr h.hout _ (o33 (-1))
-    (fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ t₄ t₅ t₆ hF) (CotW_star24Col hcot t₄ t₅ t₆) hne⟩
+  exact hall (tetChan_of_hT h4 h5 h6 (hT_of_weights hr h.hout _ (o33 (-1))
+    (fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ t₄ t₅ t₆ hF) (CotW_star24Col hcot t₄ t₅ t₆) hne))
 
 lemma cancel_phase {P S Q : ℂ} (hP : P ≠ 0) (Y : ℂ) (hY : Y = Q) : Y * S = Q * P⁻¹ * (P * S) := by
   subst hY; field_simp
@@ -1287,17 +1566,16 @@ lemma star45_core (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F 
     rw [Finset.mul_sum]
   rw [hLHS]
   by_cases hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0)
-  · by_cases hw : ∃ w₄ w₅ w₆ : ℕ, w₄ ≤ r - 2 ∧ w₅ ≤ r - 2 ∧ w₆ ≤ r - 2 ∧
-        ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
-          ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n)
-    · obtain ⟨w₄, w₅, w₆, hw4, hw5, hw6, hT⟩ := hw
-      rw [closedVal_glue_pos h hcot hw4 hw5 hw6 hT]
+  · by_cases hall : TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 2 ∧ TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 3 ∧
+        TetChan r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) 4
+    · obtain ⟨⟨w₄, hw4, h4⟩, ⟨w₅, hw5, h5⟩, ⟨w₆, hw6, h6⟩⟩ := hall
+      rw [closedVal_glue_pos h hcot hw4 hw5 hw6 (hT_of_chan h hcot h4 h5 h6)]
       exact cancel_phase (phase45_ne_zero _ _) _ (by ring)
-    · rw [closedVal_glue_zero h hcot hw, mul_zero]
+    · rw [closedVal_glue_zero h hcot hall, mul_zero]
       have hS : ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
           treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) = 0 :=
         Finset.sum_eq_zero fun t₆ ht₆ => Finset.sum_eq_zero fun t₅ ht₅ => Finset.sum_eq_zero fun t₄ ht₄ =>
-          treeTerm_zero h hcot hw (by have := Finset.mem_range.1 ht₄; omega)
+          treeTerm_zero h hcot hall (by have := Finset.mem_range.1 ht₄; omega)
             (by have := Finset.mem_range.1 ht₅; omega) (by have := Finset.mem_range.1 ht₆; omega)
       rw [hS, mul_zero]
   · have hz : cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 1, 4, 5} = 0 ∨

@@ -467,4 +467,171 @@ theorem vVal_gOf_crossed' (hpm : ∀ t : Finset V, ∀ a ∈ S, ∀ b ∈ S, ∀
 
 end StarTree
 
+section weakGlue
+
+variable {N : ℕ} (G : GlueTree N)
+
+/-- The legs of a slot are triads with its tetrahedron colour, at both ends. -/
+def GlueTree.SlotTri (n : Fin N) (m : Fin 5) : Prop :=
+  IsTriad (G.src n m).1 (G.src n m).2 (G.I n m) ∧ IsTriad (G.tgt n m).1 (G.tgt n m).2 (G.I n m)
+
+/-- **The slot hypotheses of the glued tree at the node `n`, read only where the tetrahedron colour is read**: the
+slots of `n` that are not glued are triads within the level, and the networks glued into `n` have no glued slots of
+their own, and triads within the level at the slots other than the one they are opened at. -/
+structure GlueTree.WeakT (r : ℕ) (n : Fin N) : Prop where
+  tri : ∀ m, G.kid n m = none → G.SlotTri n m ∧ G.I n m ≤ r - 2
+  kid : ∀ m c m' xl xu, G.kid n m = some (c, m', xl, xu) → ∀ m'', m'' ≠ m' →
+    G.kid c m'' = none ∧ G.SlotTri c m'' ∧ G.I c m'' ≤ r - 2
+
+variable {G}
+
+lemma GlueTree.slotTri_of_isTriad {n : Fin N} {m : Fin 5}
+    (h : IsTriad (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 (G.I n m) ∧
+      IsTriad (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 (G.I n m)) : G.SlotTri n m := by
+  obtain ⟨hl, hu⟩ := h
+  unfold GlueTree.SlotTri GlueTree.src GlueTree.tgt NodeKind.slotSrc NodeKind.slotTgt
+  split_ifs
+  · exact ⟨hu, hl⟩
+  · exact ⟨hl, hu⟩
+
+lemma GlueTree.slotTri_of_qAdm {r : ℕ} {n : Fin N} {m : Fin 5}
+    (h : qAdm r (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 (G.I n m) ∧
+      qAdm r (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 (G.I n m)) : G.SlotTri n m :=
+  G.slotTri_of_isTriad ⟨isTriad_of_qAdm h.1, isTriad_of_qAdm h.2⟩
+
+lemma GlueTree.srcTgtTriad_iff (n : Fin N) (m : Fin 5) (w : ℕ) :
+    (IsTriad (G.src n m).1 (G.src n m).2 w ∧ IsTriad (G.tgt n m).1 (G.tgt n m).2 w) ↔
+      (IsTriad (slotLow (G.J n) m).1 (slotLow (G.J n) m).2 w ∧
+        IsTriad (slotUp (G.J n) m).1 (slotUp (G.J n) m).2 w) := by
+  unfold GlueTree.src GlueTree.tgt NodeKind.slotSrc NodeKind.slotTgt
+  split_ifs <;> tauto
+
+lemma net15jAdmissible_of_slots {J : Finset (Fin 5) → ℕ} {I : Fin 5 → ℕ}
+    (h : ∀ m : Fin 5, IsTriad (slotLow J m).1 (slotLow J m).2 (I m) ∧ IsTriad (slotUp J m).1 (slotUp J m).2 (I m)) :
+    Net15jAdmissible J I :=
+  ⟨(h 4).2, (h 2).2, (h 4).1, (h 2).1, (h 1).2, (h 0).2, (h 3).2, (h 1).1, (h 0).1, (h 3).1⟩
+
+lemma GlueTree.isTLWord_nodeDumb' {n : Fin N} {m : Fin 5} (h : G.SlotTri n m) (θ : ℝ) :
+    IsTLWord (qE θ) (G.srcW n m) (G.tgtW n m) (G.nodeDumb θ n m) := by
+  obtain ⟨hs, ht⟩ := h
+  obtain ⟨es, xs, ys⟩ := hs.arms
+  obtain ⟨et, xt, yt⟩ := ht.arms
+  exact (G.kind n).isTLWord_dumb (G.J n) θ m xs ys xt yt
+    (by (try unfold arms15 at *); (try unfold GlueTree.src GlueTree.tgt at *); omega)
+
+lemma GlueTree.entryCont_nodeDumb' {n : Fin N} {m : Fin 5} (h : G.SlotTri n m) {r : ℕ} {θ₀ : ℝ}
+    (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) (hIm : G.I n m ≤ r - 2) (w : ℕ) :
+    EntryCont (G.srcW n m + w) (G.tgtW n m + w) (fun θ => G.nodeDumb θ n m) θ₀ := by
+  obtain ⟨hs, ht⟩ := h
+  obtain ⟨es, xs, ys⟩ := hs.arms
+  obtain ⟨et, xt, yt⟩ := ht.arms
+  exact (G.kind n).entryCont_dumb (G.J n) hθ₀ hr (hJ n) m xs ys xt yt
+    (by (try unfold GlueTree.src GlueTree.tgt at *); omega) (by (try unfold GlueTree.src at *); omega) w
+
+variable {r : ℕ}
+
+/-- The crossed opened word of a glued slot is a word from the start to the end of the slot, at depth one. -/
+lemma GlueTree.isTLWord_glueX_one (hfit : G.Fits) {n : Fin N} (hW : G.WeakT r n) (θ : ℝ) {m : Fin 5} {c : Fin N}
+    {m' : Fin 5} {xl xu : Bool} (hk : G.kid n m = some (c, m', xl, xu)) :
+    IsTLWord (qE θ) (G.srcW n m) (G.tgtW n m) (G.glueX θ 1 c m' xl xu n m) := by
+  obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+  have hO := (G.kind c).isTLWord_openW (G.J c) θ (G.glueD θ 1 c) m' (fun m'' hm'' => by
+    obtain ⟨hkn, htri, -⟩ := hW.kid m c m' xl xu hk m'' hm''
+    rw [G.glueD_of_kid_none θ hkn 1]
+    exact G.isTLWord_nodeDumb' htri θ)
+  have hXu := isTLWord_legCross θ true xu (G.src c m')
+  have hXl := isTLWord_legCross θ false xl (G.src n m)
+  have e1 : (G.kind c).tgtW (G.J c) m' = G.srcW n m := h1
+  have e2 : (G.kind c).srcW (G.J c) m' = G.tgtW n m := h2
+  have e3 : (G.src c m').1 + (G.src c m').2 = G.tgtW n m := h2
+  rw [e1, e2] at hO
+  rw [e3] at hXu
+  exact (hXu.mul hO).mul hXl
+
+lemma GlueTree.entryCont_glueX_one (hfit : G.Fits) {n : Fin N} (hW : G.WeakT r n) {θ₀ : ℝ}
+    (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool}
+    (hk : G.kid n m = some (c, m', xl, xu)) (w : ℕ) :
+    EntryCont (G.srcW n m + w) (G.tgtW n m + w) (fun θ => G.glueX θ 1 c m' xl xu n m) θ₀ := by
+  obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+  have hO := (G.kind c).entryCont_openW (G.J c) θ₀ m' (D := fun θ => G.glueD θ 1 c)
+    (fun m'' hm'' w' => by
+      obtain ⟨hkn, htri, hle⟩ := hW.kid m c m' xl xu hk m'' hm''
+      refine (G.entryCont_nodeDumb' htri hθ₀ hr hJ hle w').congr fun θ => ?_
+      rw [G.glueD_of_kid_none θ hkn 1]) w
+  have hXu := entryCont_legCross θ₀ true xu (G.src c m') w
+  have hXl := entryCont_legCross θ₀ false xl (G.src n m) w
+  have e1 : (G.kind c).tgtW (G.J c) m' = G.srcW n m := h1
+  have e2 : (G.kind c).srcW (G.J c) m' = G.tgtW n m := h2
+  have e3 : (G.src c m').1 + (G.src c m').2 + w = G.tgtW n m + w := by rw [← h2]; rfl
+  have e4 : (G.src n m).1 + (G.src n m).2 + w = G.srcW n m + w := rfl
+  rw [e1, e2] at hO
+  rw [e3] at hXu
+  rw [e4] at hXl
+  exact ((hXu.mul hO).mul hXl).congr fun θ => rfl
+
+/-- Every slot word of the glued tree at depth two is a Temperley–Lieb word from the start to the end of its slot. -/
+lemma GlueTree.isTLWord_glueD_two (hfit : G.Fits) {n : Fin N} (hW : G.WeakT r n) (θ : ℝ) (m : Fin 5) :
+    IsTLWord (qE θ) (G.srcW n m) (G.tgtW n m) (G.glueD θ 2 n m) := by
+  cases hk : G.kid n m with
+  | none =>
+    rw [G.glueD_of_kid_none θ hk 2]
+    exact G.isTLWord_nodeDumb' (hW.tri m hk).1 θ
+  | some val =>
+    obtain ⟨c, m', xl, xu⟩ := val
+    obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+    rw [G.glueD_succ_of_kid θ 1 hk]
+    have hQu := isTLWord_Qab (k := ℂ) (qE θ) (G.tgt n m).1 (G.tgt n m).2
+    have hQl := isTLWord_Qab (k := ℂ) (qE θ) (G.src n m).1 (G.src n m).2
+    have hX := G.isTLWord_glueX_one hfit hW θ hk
+    have e3 : (G.tgt n m).1 + (G.tgt n m).2 = G.tgtW n m := rfl
+    have e4 : (G.src n m).1 + (G.src n m).2 = G.srcW n m := rfl
+    rw [e3] at hQu
+    rw [e4] at hQl
+    exact (hQu.mul hX).mul hQl
+
+lemma GlueTree.entryCont_glueD_two (hfit : G.Fits) {n : Fin N} (hW : G.WeakT r n) {θ₀ : ℝ}
+    (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) (m : Fin 5) (w : ℕ) :
+    EntryCont (G.srcW n m + w) (G.tgtW n m + w) (fun θ => G.glueD θ 2 n m) θ₀ := by
+  have hd : ∀ j, j ≤ r - 2 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr hj
+  cases hk : G.kid n m with
+  | none =>
+    refine (G.entryCont_nodeDumb' (hW.tri m hk).1 hθ₀ hr hJ (hW.tri m hk).2 w).congr fun θ => ?_
+    rw [G.glueD_of_kid_none θ hk 2]
+  | some val =>
+    obtain ⟨c, m', xl, xu⟩ := val
+    obtain ⟨h1, h2⟩ := hfit n m c m' xl xu hk
+    obtain ⟨s1, s2, t1, t2⟩ := G.src_tgt_le hJ n m
+    have hX := G.entryCont_glueX_one hfit hW hθ₀ hr hJ hk w
+    have hQu := entryCont_Qab (N := (G.tgt n m).1 + (G.tgt n m).2 + w) (a := (G.tgt n m).1) (b := (G.tgt n m).2)
+      (by omega) θ₀ (fun j hj => hd j (le_trans hj (max_le t1 t2)))
+    have hQl := entryCont_Qab (N := (G.src n m).1 + (G.src n m).2 + w) (a := (G.src n m).1) (b := (G.src n m).2)
+      (by omega) θ₀ (fun j hj => hd j (le_trans hj (max_le s1 s2)))
+    have e3 : (G.tgt n m).1 + (G.tgt n m).2 + w = G.tgtW n m + w := rfl
+    have e4 : (G.src n m).1 + (G.src n m).2 + w = G.srcW n m + w := rfl
+    rw [e3] at hQu
+    rw [e4] at hQl
+    exact ((hQu.mul hX).mul hQl).congr fun θ => by rw [G.glueD_succ_of_kid θ 1 hk]
+
+/-- **A glued slot whose end and start legs have no common channel within the level kills the glued word.** The slot of
+the root `n` carries the network `c`; the other slots carry any words that are Temperley–Lieb words with continuous
+entries. -/
+theorem GlueTree.closedVal_glueSlot_zero (hfit : G.Fits) {n : Fin N} (hW : G.WeakT r n) {θ₀ : ℝ}
+    (hθ₀ : IsRootAngle r θ₀) (hr3 : 3 ≤ r) (hJ : ∀ n s, G.J n s ≤ r - 2) {m : Fin 5} {c : Fin N} {m' : Fin 5} {xl xu : Bool}
+    (hk : G.kid n m = some (c, m', xl, xu))
+    {D : ℝ → Fin 5 → Module.End ℂ (ModelSpace ℂ)}
+    (hD : ∀ θ m'', m'' ≠ m → IsTLWord (qE θ) (G.srcW n m'') (G.tgtW n m'') (D θ m''))
+    (hDc : ∀ m'', m'' ≠ m → ∀ w, EntryCont (G.srcW n m'' + w) (G.tgtW n m'' + w) (fun θ => D θ m'') θ₀)
+    (hno : ∀ i ∈ chanR r (G.src n m).1 (G.src n m).2, ∀ j ∈ chanR r (G.tgt n m).1 (G.tgt n m).2,
+      (G.src n m).1 + (G.src n m).2 - 2 * i ≠ (G.tgt n m).1 + (G.tgt n m).2 - 2 * j) :
+    closedVal ((G.kind n).word (G.J n) θ₀ (Function.update (D θ₀) m (G.glueD θ₀ 2 n m))) = 0 := by
+  have hr : 2 ≤ r := by omega
+  have hX := fun θ => G.isTLWord_glueX_one hfit hW θ hk
+  have key := (G.kind n).word_slot_glue_root (G.J n) hθ₀ hr m (D := D) hD hDc (hJ n) hX
+    (G.entryCont_glueX_one hfit hW hθ₀ hr hJ hk) _ (schur_hS_root hθ₀ hr3 _ _ _ _ (hX θ₀))
+  rw [G.glueD_succ_of_kid θ₀ 1 hk]
+  refine key.trans (Finset.sum_eq_zero fun i hi => Finset.sum_eq_zero fun j hj => ?_)
+  exact if_neg (hno i hi j hj)
+
+end weakGlue
+
 end Lightlike.TV
