@@ -10,8 +10,12 @@
   python3 scripts/sources.py chapters DOI N M    titles of chapters N..M of a book with chapter DOIs
   python3 scripts/sources.py search TEXT         arXiv and Crossref records matching a title/author query
 
-A reference exists when its arXiv ID (arXiv API), DOI (Crossref) or ISBN (Open Library) resolves
-to a record whose title matches the one recorded in sources.yaml. A location (for example
+A reference exists when its arXiv ID (arXiv API), DOI (Crossref), ISBN (Open Library) or Library
+of Congress control number (`lccn: <LCCN>`, the LC catalogue record at lccn.loc.gov; for a book or
+translation with no DOI or ISBN) resolves to a record whose title matches the one recorded in
+sources.yaml; for an LCCN the record's publication year must also be the year of the cited edition
+(`year:`, else the last four-digit year in `cite`). An LC record that cannot be reached is a warning
+and the reference stays unverified. A location (for example
 "Theorem 5.9" or "eq. (2.10)") is verified when it appears in the arXiv full text with one of
 the reference's keywords near it; locations in books without an arXiv version stay unverified
 and are reported as such. Citation counts come from OpenAlex (DOI) or Semantic Scholar (arXiv).
@@ -182,6 +186,46 @@ def openlibrary(isbn):
     m = json.loads(raw)
     return {"title": (m.get("title", "") + " " + m.get("subtitle", "")).strip(), "authors": [],
             "year": re.sub(r"\D", "", m.get("publish_date", ""))[-4:]}
+
+
+LCCN = re.compile(r"[a-z]{0,3}\d{8}(\d{2})?")
+MARC = "{http://www.loc.gov/MARC21/slim}"
+
+
+def lccn_record(lccn):
+    """The Library of Congress catalogue record (MARCXML) of a normalised LCCN: title (245 $a $b) and
+    publication year (260/264 $c, else 008 Date 1); None when there is no such record; raises when
+    the catalogue cannot be reached."""
+    raw = get(f"https://lccn.loc.gov/{lccn}/marcxml")
+    if not raw:
+        return None
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return None
+    rec = root if root.tag == MARC + "record" else root.find(".//" + MARC + "record")
+    if rec is None:
+        return None
+
+    def sub(tag, codes):
+        return [s.text or "" for d in rec.findall(MARC + "datafield") if d.get("tag") == tag
+                for s in d.findall(MARC + "subfield") if s.get("code") in codes]
+
+    title = " ".join(" ".join(sub("245", "ab")).split()).rstrip(" ./:;")
+    if not title:
+        return None
+    years = [y for c in sub("260", "c") + sub("264", "c") for y in re.findall(r"\d{4}", c)]
+    f008 = next((c.text or "" for c in rec.findall(MARC + "controlfield") if c.get("tag") == "008"), "")
+    year = years[0] if years else (f008[7:11] if re.fullmatch(r"\d{4}", f008[7:11]) else "")
+    return {"title": title, "year": year, "authors": [a for a in sub("100", "a") + sub("700", "a")]}
+
+
+def key_year(r):
+    """The year of the cited edition: `year:`, else the last four-digit year in the cite."""
+    if r.get("year"):
+        return str(r["year"])
+    ys = re.findall(r"\b(1[5-9]\d\d|20\d\d)\b", r.get("cite") or "")
+    return ys[-1] if ys else ""
 
 
 def citations(ref):
@@ -535,6 +579,16 @@ def cmd_verify(keys):
             got, rec["via"] = crossref(r["doi"]), "Crossref"
         if not got and r.get("isbn"):
             got, rec["via"] = openlibrary(r["isbn"]), "Open Library"
+        if not got and r.get("lccn"):
+            rec["via"] = "Library of Congress"
+            try:
+                got = lccn_record(str(r["lccn"]))
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                print(f"warning: {k}: LC record {r['lccn']} not reachable ({e}); not verified")
+            if got and got["year"] != key_year(r):
+                rec["fetched_title"] = got["title"]
+                rec["why"] = f"LC record year {got['year'] or 'missing'} is not the cited edition's {key_year(r) or 'missing'}"
+                got = None
         if got:
             rec["fetched_title"] = got["title"]
             rec["exists"] = title_ok(r["title"], got["title"])
@@ -615,8 +669,11 @@ def cmd_check():
         for f in ("cite", "title"):
             if not r.get(f):
                 errs.append(f"{k}: missing {f}")
-        if not (r.get("arxiv") or r.get("doi") or r.get("isbn")):
-            errs.append(f"{k}: needs an arXiv ID, DOI or ISBN to be verifiable")
+        if not (r.get("arxiv") or r.get("doi") or r.get("isbn") or r.get("lccn")):
+            errs.append(f"{k}: needs an arXiv ID, DOI, ISBN or LCCN to be verifiable")
+        if r.get("lccn") is not None and not LCCN.fullmatch(str(r["lccn"])):
+            errs.append(f"{k}: lccn must be a normalised Library of Congress control number, "
+                        f"e.g. 63060331 (got {r['lccn']!r})")
         if not (ver.get(k) or {}).get("exists"):
             errs.append(f"{k}: not verified (run `python3 scripts/sources.py verify {k}`)")
         for f in ("edition", "sha256", "page_offset"):
