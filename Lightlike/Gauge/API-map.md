@@ -92,7 +92,7 @@ an odd derivation of that product. So `H⁰_BRST` is isomorphic, as an algebra, 
    `Gauge.zeroSet_stages_eq`
 5. Lightlike/Gauge/DiracGlue.lean - `Gauge.DiracAtlas`, `Gauge.DiracAtlas.final_consistent`,
    `Gauge.final_consistent_of_constantRank`
-6. Lightlike/Gauge/ReducedForm.lean - `Gauge.reducedForm`, `Gauge.reducedForm_isAlt`, `Gauge.reducedForm_nondegenerate`
+6. Lightlike/Gauge/ReducedForm.lean - `Gauge.reducedForm`, `Gauge.reducedForm_isAlt`, `Gauge.reducedForm_nondegenerate`, `Gauge.reducedForm_isRefl`
 7. Lightlike/Gauge/FaddeevPopov.lean - `Gauge.fpMatrix`, `Gauge.linearIndependent_hamField_of_det_ne_zero`,
    `Gauge.eq_zero_of_mem_ker_of_det_ne_zero`
 8. Lightlike/Gauge/GaugeFlow.lean - `Gauge.hamField`, `Gauge.pairing_hamField_eq_zero_of_firstClass`,
