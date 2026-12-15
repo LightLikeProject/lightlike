@@ -3577,7 +3577,7 @@
   title: "The chirality of an orientable finite spectral triple over a sum of complex matrix algebras acting complex-linearly is a sign on each vertex, symmetric under the charge conjugation"
   area: NCG
   file: Lightlike/NCG/Chirality.lean
-  decls: [Lightlike.NCG.IsOrientable, Lightlike.NCG.chiScalar, Lightlike.NCG.grading_smul_of_mem_Vsub, Lightlike.NCG.chiScalarAt_eq, Lightlike.NCG.chiScalar_eq_one_or, Lightlike.NCG.chiScalar_symm]
+  decls: [Lightlike.NCG.IsOrientable, Lightlike.NCG.chiScalar, Lightlike.NCG.grading_smul_of_mem_Vsub, Lightlike.NCG.grading_smul_of_mem_range_projH, Lightlike.NCG.grading_projH, Lightlike.NCG.projH, Lightlike.NCG.chiScalarAt_eq, Lightlike.NCG.chiScalar_eq_one_or, Lightlike.NCG.chiScalar_symm]
   status: proven
   tier: established
   source:
