@@ -666,7 +666,7 @@
     refs:
       - {ref: sorkin-2019, location: "Section 9", check: "defect"}
   review: kernel-checked
-  note: "Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Null triangles and tetrahedra are excluded (IsNonNull4); the null cases are not covered. Checked numerically (scripts/regge). That flat Minkowski regions have zero deficit angles is proved as `Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero` in Lightlike/Regge/Lorentzian/Embedded.lean."
+  note: "Sorkin's complex Lorentzian angles, with the complex action weighted by Z = -i on spacelike and 1 on timelike triangles. For a 4D triangulation embedded in Minkowski space, every deficit angle vanishes (IsGeometric4.lorDeficit_eq_zero), the action is differentiable in the squared edge lengths with the Lorentzian Schläfli identity (lorSchlaefli4_finset, hasFDerivAt_lorReggeAction), and the flat configuration is stationary (lorReggeAction_stationary). Euclidean angles on the same Lorentzian data give deficit π, so the Lorentzian angles are needed (wrong_eucAngle_T). Tetrahedra may be null (Sorkin's −iπ/4 per null edge, eqs. (18), (19), (22), (23)); the deficit theorem assumes only the triangle non-null, Sorkin's definedness of a defect angle (Section 9), and stationarity still assumes no null triangles or tetrahedra (IsNonNull4). Checked numerically (scripts/regge). That flat Minkowski regions have zero deficit angles is proved as `Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero` in Lightlike/Regge/Lorentzian/Embedded.lean."
   since: 0.2.0
 - id: LL-0049
   title: "The gauge-fixed Ooguri state sum at finite cutoff, for cutoffs large enough on the faces inside the move, is invariant under the 4D Pachner 3-3 move, and the gauge rule survives the move"
@@ -5278,7 +5278,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/ShiftedTheta.lean
   decls: [Lightlike.HeatKernel.tsum_exp_neg_shift, Lightlike.HeatKernel.abs_tsum_shift_sub_le, Lightlike.HeatKernel.gaussTail]
-  status: proven
+  status: partial
+  gap: "the Lean proves the Gaussian instance (Jacobi's theta transformation with a real shift); Poisson summation itself, of which it is a special case, is not in the library's catalogue (Mathlib has it, not audited); pending also an owner ruling whether Jacobi's identity is a result in its own right"
   tier: established
   source: pending
   review: kernel-checked
@@ -5979,9 +5980,11 @@
   decls: [Lightlike.minkowski_isVacuumSolution]
   status: proven
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: carroll-1997, location: "Chapter 7", check: "With the possible exception of Minkowski space"}
   review: kernel-checked
-  note: "Comparison pending (no source was read at a cited location). The coordinate vacuum equations G_{mu nu} + Lambda g_{mu nu} = 0 with Lambda = 0 hold at every point of R^n for the constant metric eta, for every dimension n, because the Riemann tensor vanishes (Minkowski flatness) and so do the Ricci tensor, the scalar curvature and the Einstein tensor."
+  note: "Compared with Carroll (1997), Chapter 7 (read): it names Minkowski space as a solution of the full vacuum Einstein equations in four dimensions (Christiansen (2011), Section 1, remarks the same); the Lean is more general (every dimension n, Λ = 0 explicit, all of R^n). The coordinate vacuum equations G_{mu nu} + Lambda g_{mu nu} = 0 with Lambda = 0 hold at every point of R^n for the constant metric eta, for every dimension n, because the Riemann tensor vanishes (Minkowski flatness) and so do the Ricci tensor, the scalar curvature and the Einstein tensor."
   since: unreleased
 - id: LL-0445
   title: The Euclidean EPRL vertex amplitude (Immirzi parameter below 1) is the contraction along the complete graph K5 of five EPRL node tensors, which are the matrices of the EPRL map of the SU(2) intertwiners, and it is the fusion-coefficient sum of products of two SU(2) 15j symbols
@@ -6666,7 +6669,8 @@
   area: GR
   file: Lightlike/Geometry/HeatKernel/Consistency.lean
   decls: [Lightlike.HeatKernel.hasHeatExpansionTo_sphereTrace_geom]
-  status: proven
+  status: partial
+  gap: "the Lean gives the heat trace of the unit 2-sphere to order t² with the Seeley–DeWitt coefficients a0, a1, a2 evaluated there; the general Seeley–DeWitt coefficients of a Laplace-type operator, and the full asymptotic series on S², are not proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -6822,9 +6826,9 @@
   decls: [Lightlike.SpinorHelicity.Tests.gmax_six, Lightlike.SpinorHelicity.closedClass_Gmax]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source states the genericity conditions of the Feynman-rule induction; the Parke-Taylor formula is compared in the entry of the Parke-Taylor induction). The class Gmax (MHVMax.lean, closedClass_Gmax) unfolds the far step and the cyclic step along the reductions of the induction down to three gluons, so it is closed by construction; the point of TestsMHVSix.lean (found by a rational search, scripts not part of the library) satisfies every hypothesis of every reduction: all brackets and propagators of the shifted channels are checked by norm_num through the bracket formulas of MHVBrackets.lean (mdot_range_self, mdot_range_ref, zpole_eq_sums), with the pole spinors given explicitly. With the four-gluon entry (four gluons, all generic kinematics) and the five-gluon entry (five gluons) this removes the caveat that the class is empty beyond three gluons; for seven gluons the same method gives an explicit point in Gmax 4 j for j = 1, ..., 6 (gmax_seven in TestsMHVSeven.lean, not a catalogue entry); for eight or more gluons that the class is nonempty is not proved. That Gmax is closed under the reductions is proved as `Lightlike.SpinorHelicity.closedClass_Gmax` in Lightlike/GR/MHVMax.lean."
+  note: "Library route lemma (non-vacuity of the hypotheses of the library's Feynman-rule Parke-Taylor induction at six gluons); no published source states it in this form. (No source states the genericity conditions of the Feynman-rule induction; the Parke-Taylor formula is compared in the entry of the Parke-Taylor induction). The class Gmax (MHVMax.lean, closedClass_Gmax) unfolds the far step and the cyclic step along the reductions of the induction down to three gluons, so it is closed by construction; the point of TestsMHVSix.lean (found by a rational search, scripts not part of the library) satisfies every hypothesis of every reduction: all brackets and propagators of the shifted channels are checked by norm_num through the bracket formulas of MHVBrackets.lean (mdot_range_self, mdot_range_ref, zpole_eq_sums), with the pole spinors given explicitly. With the four-gluon entry (four gluons, all generic kinematics) and the five-gluon entry (five gluons) this removes the caveat that the class is empty beyond three gluons; for seven gluons the same method gives an explicit point in Gmax 4 j for j = 1, ..., 6 (gmax_seven in TestsMHVSeven.lean, not a catalogue entry); for eight or more gluons that the class is nonempty is not proved. That Gmax is closed under the reductions is proved as `Lightlike.SpinorHelicity.closedClass_Gmax` in Lightlike/GR/MHVMax.lean."
   since: unreleased
 - id: LL-0508
   title: "The Parke-Taylor formula for four gluons from the Feynman rules on all generic kinematics: for momentum-conserving four-gluon kinematics with all angle and square brackets nonzero and generic references, the colour-ordered Berends-Giele amplitude with the negative gluons at 0 and j (any position) equals <0j>^4/(<01><12><23><30>)"
@@ -6848,9 +6852,9 @@
   decls: [Lightlike.SpinorHelicity.Gen5_closed, Lightlike.SpinorHelicity.trueKin_five, Lightlike.SpinorHelicity.Tests.gen5_point]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "Comparison pending (no source states the genericity conditions of the Feynman-rule induction; the Parke-Taylor formula is compared in the entry of the Parke-Taylor induction). Gen5_closed shows that that induction applies to the class Gen5, and trueKin_five that its members satisfy the hypotheses of the BCFW recursion (momentum conservation, nonzero brackets, nonvanishing propagators P_012^2, P_123^2 and P_123 . r, distinct poles); the explicit point is in TestsMHVFive.lean. For six gluons the maximal closed class is nonempty (the six-gluon entry); for seven gluons too (gmax_seven, TestsMHVSeven.lean); for eight or more gluons that the class is nonempty is not proved."
+  note: "Library route lemma (non-vacuity of the hypotheses of the library's Feynman-rule Parke-Taylor induction at five gluons); no published source states it in this form. (No source states the genericity conditions of the Feynman-rule induction; the Parke-Taylor formula is compared in the entry of the Parke-Taylor induction). Gen5_closed shows that that induction applies to the class Gen5, and trueKin_five that its members satisfy the hypotheses of the BCFW recursion (momentum conservation, nonzero brackets, nonvanishing propagators P_012^2, P_123^2 and P_123 . r, distinct poles); the explicit point is in TestsMHVFive.lean. For six gluons the maximal closed class is nonempty (the six-gluon entry); for seven gluons too (gmax_seven, TestsMHVSeven.lean); for eight or more gluons that the class is nonempty is not proved."
   since: unreleased
 - id: LL-0510
   title: "A quasi-free state of the Weyl algebra of a finite-dimensional symplectic space is pure if and only if there is a compatible complex structure (J^2 = -1, eta J-invariant and positive definite, omega(x,y) = -eta(x,Jy)): if there is none, the state is a proper convex combination of two different states (the Gaussian-weighted splitting of the quasi-free kernel)"
@@ -7210,7 +7214,8 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/ScriPlus.lean
   decls: [Lightlike.scriPlus_eq_range, Lightlike.scriFactor_scriPlus, Lightlike.compactify_tendsto_scriPoint]
-  status: proven
+  status: partial
+  gap: "the Lean identifies future null infinity along outgoing radial null rays of Minkowski space; that every future-directed null geodesic ends on it is not proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -7221,7 +7226,8 @@
   area: GR
   file: Lightlike/GR/AdSConformal.lean
   decls: [Lightlike.pullback_adsGlobal]
-  status: proven
+  status: partial
+  gap: "the Lean treats global anti-de Sitter space with d = 3 and L = 1; the conformal map to half the Einstein static universe for every dimension d + 1 and radius L is not proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -7285,11 +7291,14 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/ScriLimit.lean
   decls: [Lightlike.tendsto_scriCoord_ray]
-  status: proven
+  status: partial
+  gap: "Oblak (4.5)-(4.8) states past null infinity / Lorentz; Lean has future null infinity / Poincaré"
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: oblak-2015, location: "eqs. (4.5), (4.7), (4.8), §4.2, pp. 43-46", check: "advanced time"}
   review: kernel-checked
-  note: "GE7 m1, fourth layer (the analysis part); the milestone m1 stays open. Comparison pending (no source was read at a cited location). The image of the ray is V + c (1, n') with c = K s and V = u Λ e₀ + a, and for a unit n' the retarded time V₀ + c - |V⃗ + c n'| converges to V₀ - n' · V⃗ and the direction (V⃗ + c n') / |V⃗ + c n'| converges to n' (tendsto_retarded, tendsto_direction: |V⃗ + c n'|² = c² + 2 c n' · V⃗ + |V⃗|², so |V⃗ + c n'| / c → 1 and |V⃗ + c n'| - c → n' · V⃗). The limit V₀ - n' · V⃗ is u / K - (1, n') · a because the Minkowski product of (1, n') with Λ e₀ is -1 / K (invariance of the product under Λ). Limits: the statement is in Cartesian retarded time and direction, not in the compactified chart (the angle chart is singular at the poles, and the relation to compactify and scriPoint is not stated); only rays of fixed retarded time and direction are treated, not sequences of points approaching null infinity in general; the dilation is not included."
+  note: "GE7 m1, fourth layer (the analysis part); the milestone m1 stays open. Compared with Oblak (2015), §4.2, eqs. (4.5)-(4.8) (read): the source takes the limit r → ∞ at fixed (u, z) of the action of a Lorentz transformation, u′ = u/F + O(1/r), z′ = Möbius(z) + O(1/r), at past null infinity with advanced time and stereographic z; the Lean is the time-reversed statement at future null infinity with retarded time and unit vectors, for the whole Poincaré group (translations included). The image of the ray is V + c (1, n') with c = K s and V = u Λ e₀ + a, and for a unit n' the retarded time V₀ + c - |V⃗ + c n'| converges to V₀ - n' · V⃗ and the direction (V⃗ + c n') / |V⃗ + c n'| converges to n' (tendsto_retarded, tendsto_direction: |V⃗ + c n'|² = c² + 2 c n' · V⃗ + |V⃗|², so |V⃗ + c n'| / c → 1 and |V⃗ + c n'| - c → n' · V⃗). The limit V₀ - n' · V⃗ is u / K - (1, n') · a because the Minkowski product of (1, n') with Λ e₀ is -1 / K (invariance of the product under Λ). Limits: the statement is in Cartesian retarded time and direction, not in the compactified chart (the angle chart is singular at the poles, and the relation to compactify and scriPoint is not stated); only rays of fixed retarded time and direction are treated, not sequences of points approaching null infinity in general; the dilation is not included."
   since: unreleased
 - id: LL-0545
   title: "The dilation x ↦ c x, c > 0, acts on the retarded time and direction (t - |x⃗|, x⃗ / |x⃗|) of Minkowski space by (u, n) ↦ (c u, n), and it commutes with the action of the Poincaré transformations on null infinity once the translation is scaled: scaling the image of (u, n) under (Λ, a) is the image of the scaled point under (Λ, c a)"
@@ -7307,11 +7316,15 @@
   area: GR
   file: Lightlike/GR/AdSConformalBoundary/ScriPoincare.lean
   decls: [Lightlike.poincare_act_scriPlus]
-  status: proven
+  status: partial
+  gap: "Barnich–Troessaert §6.4 state the action of the extended BMS4 group (superrotations and supertranslations, with the unit-sphere conformal factor (6.82)) on future null infinity, of which the Poincaré group is the subgroup (6.81)-(6.83); the Lean proves the Poincaré case only. The limit clause is compared with Oblak §4.2 (Lorentz part, past null infinity)"
   tier: frontier
-  source: pending
+  source:
+    refs:
+      - {ref: barnich-troessaert-2016, location: "eqs. (6.77), (6.81)-(6.83), §6.4, p. 33", check: "ordinary translations corresponding to the terms"}
+      - {ref: oblak-2015, location: "eqs. (4.5), (4.7), (4.8), §4.2, pp. 43-46", check: "advanced time"}
   review: kernel-checked
-  note: "GE7 m1 (main statement), assembled from the layers NullDirection, ScriAction (group law, scriAct_comp), SphereConformal, ScriLimit and ScriDilation (dilation, scriDil_scriAct). Comparison pending (no source was read at a cited location): the standard action of the Poincaré group on future null infinity, where the retarded time transforms with the factor K and the sphere by the Möbius action. Limits: Cartesian retarded time and direction, not the compactified chart; the Poincaré group is the set of pairs (Λ, a) with Λ an orthochronous Lorentz matrix, not a group type (the group law and the composition rule hold for the pairs); the conformal factor on the sphere is stated through the length of the differential of the direction map on tangent vectors, not as an equation of metrics on a manifold; the dilation is a separate theorem (scriDil_scriAct) and is not part of this statement; the BMS supertranslations are not treated. That n ↦ n′ has the stated differential is proved as `Lightlike.hasDerivAt_nullDirMap` in Lightlike/GR/AdSConformalBoundary/SphereConformal.lean (see LL-0543)."
+  note: "GE7 m1 (main statement), assembled from the layers NullDirection, ScriAction (group law, scriAct_comp), SphereConformal, ScriLimit and ScriDilation (dilation, scriDil_scriAct). Compared with Barnich–Troessaert (2016) §6.4 and Oblak (2015) §4.2 (read; see the gap): the standard action of the Poincaré group on future null infinity, where the retarded time transforms with the factor K and the sphere by the Möbius action. Limits: Cartesian retarded time and direction, not the compactified chart; the Poincaré group is the set of pairs (Λ, a) with Λ an orthochronous Lorentz matrix, not a group type (the group law and the composition rule hold for the pairs); the conformal factor on the sphere is stated through the length of the differential of the direction map on tangent vectors, not as an equation of metrics on a manifold; the dilation is a separate theorem (scriDil_scriAct) and is not part of this statement; the BMS supertranslations are not treated. That n ↦ n′ has the stated differential is proved as `Lightlike.hasDerivAt_nullDirMap` in Lightlike/GR/AdSConformalBoundary/SphereConformal.lean (see LL-0543)."
   since: unreleased
 - id: LL-0547
   title: The Einstein tensor of a locally smooth Levi-Civita connection on a manifold modelled with corners on any finite-dimensional real normed space is divergence free, without a Hausdorff hypothesis
@@ -7682,7 +7695,8 @@
   area: GR
   file: Lightlike/Dirac/SpinLiftSmooth.lean
   decls: [Lightlike.Dirac.SpinLift.exists_spinStructure_equiv, Lightlike.Dirac.SpinLift.smoothSpinAtlas]
-  status: proven
+  status: partial
+  gap: "the Lean proves the equivalence of the principal-bundle and atlas forms of a spin structure for the orthonormal frame bundle of a Riemannian manifold; the statement for every oriented vector bundle is not proved"
   tier: established
   source: pending
   review: kernel-checked
@@ -8280,9 +8294,9 @@
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (7.149)", check: "irreducible mass"}
-      - {ref: carroll-1997, location: "eq. (7.152)", check: "irreducible"}
+      - {ref: carroll-1997, location: "eq. (7.152)", check: "extreme Kerr black hole"}
   review: kernel-checked
-  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Carroll states this case after eq. (7.152): the best one can do is to start with an extreme Kerr black hole, from which approximately 29% of its mass can be extracted. At J = M² the horizon is r₊ = M and (7.149) gives M_irr = M/√2, so M − M_irr = (1 − 1/√2)M; the 29% is proved as 0.29 < 1 − √2/2 < 0.30."
   since: unreleased
 - id: LL-0625
   title: "Push-up, first form: y ∈ I⁺(x), z ∈ J⁺(y) imply z ∈ I⁺(x)"
@@ -9333,7 +9347,8 @@
   area: GR
   file: Lightlike/GR/ParkeTaylorRecFamily.lean
   decls: [Lightlike.SpinorHelicity.isBCFWFamilyMHV_recFamily, Lightlike.SpinorHelicity.recFamily]
-  status: proven
+  status: partial
+  gap: "special case of LL-0393: Elvang–Huang (2.77) states the three-point MHV amplitudes in general; the Lean gives one non-vacuity instance (the family recFamily built from those seeds by the BCFW recursions of LL-0267), and no source location states this instance."
   tier: established
   source:
     refs:
@@ -9360,7 +9375,8 @@
   area: GR
   file: Lightlike/GR/BCFWBadShift.lean
   decls: [Lightlike.SpinorHelicity.badShift_residue_misses, Lightlike.SpinorHelicity.goodShift_residue_recovers, Lightlike.SpinorHelicity.badAmp_eq, Lightlike.SpinorHelicity.goodAmp_eq]
-  status: proven
+  status: partial
+  gap: "special case of LL-0394: Elvang–Huang (3.11) states the large-z behaviour of every shift type; the Lean checks one bad [+,−⟩ shift and one good [−,+⟩ shift of the four-gluon Parke–Taylor amplitude at one explicit point, and no source location states this instance."
   tier: established
   source:
     refs:

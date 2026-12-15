@@ -116,7 +116,14 @@ theorem lorArea_eq (L : Finset V → ℝ) {p q r : V} (hpq : p ≠ q) (hpr : p �
 noncomputable def lorAngleSum (K : Complex4 V) (L : Finset V → ℝ) (t : Finset V) : ℂ :=
   ∑ σ ∈ K.star t, lorDihedralAt L σ t
 
-/-- The **Lorentzian deficit angle** `ε_t = 2π Z_t − Σ_{σ ⊃ t} θ_{tσ}` at an interior triangle. -/
+/-- The **Lorentzian deficit angle** `ε_t = 2π Z_t − Σ_{σ ⊃ t} θ_{tσ}` at an interior triangle.
+
+At a null triangle (`triHL L t = 0`) the value is a junk value, outside Sorkin's definedness:
+"It seems that opening angles are not well-defined in such a space … to the extent a defect angle
+can be defined at all, it must vanish … A null hinge does not contribute to S, since its area is by
+definition zero" (arXiv:1908.10022, §9). No theorem uses that value: the flat-space theorem
+`IsGeometric4.lorDeficit_eq_zero` assumes `triHL L t ≠ 0`, which is exactly that definedness, and
+`IsGeometric4.lorReggeAction_eq` drops null triangles through their zero area `lorArea`. -/
 noncomputable def lorDeficit (K : Complex4 V) (L : Finset V → ℝ) (t : Finset V) : ℂ :=
   2 * π * causalZ L t - lorAngleSum K L t
 
