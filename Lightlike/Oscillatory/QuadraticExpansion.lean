@@ -627,4 +627,199 @@ theorem quadratic_phase_expansion {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsSym
         rw [← Real.rpow_neg hτpos.le, mul_left_comm, ← Real.rpow_add hτpos]
         congr 2; ring
 
+/-! ## Uniform constants
+
+The induction above carries constants uniform in the amplitude once the leading term does:
+`quadratic_phase_uniform` bounds the leading-term error by `C N(u) τ^{-n/2-1}` with `C` depending
+only on `A` and `N(u) = |u(0)| + ∫ |ξ|² |𝓕(u e^{|x|²/2})(ξ)| dξ` (`quadNorm`). Order `k` then has
+the error `C_k M_k(u) τ^{-n/2-k-1}`, `M_k(u) = Σ_{j ≤ k} N(Δ_A^j u)` (`quadSemi`). -/
+
+section Uniform
+
+open scoped FourierTransform
+
+/-- `N(u) = |u(0)| + ∫ |ξ|² |𝓕(u e^{|x|²/2})(ξ)| dξ`, the norm of `quadratic_phase_uniform`. -/
+noncomputable def quadNorm (u : (Fin n → ℝ) → ℂ) : ℝ :=
+  ‖u 0‖ + ∫ ξ, ‖ξ‖ ^ 2 * ‖𝓕 (toEuc (gaussWeighted u)) ξ‖
+
+/-- `M_k(u) = Σ_{j ≤ k} N(Δ_A^j u)`. -/
+noncomputable def quadSemi (A : Matrix (Fin n) (Fin n) ℂ) (u : (Fin n → ℝ) → ℂ) (k : ℕ) : ℝ :=
+  ∑ j ∈ range (k + 1), quadNorm ((lapA A)^[j] u)
+
+lemma quadNorm_nonneg (u : (Fin n → ℝ) → ℂ) : 0 ≤ quadNorm u :=
+  add_nonneg (norm_nonneg _) (integral_nonneg fun _ => by positivity)
+
+lemma quadSemi_nonneg (A : Matrix (Fin n) (Fin n) ℂ) (u : (Fin n → ℝ) → ℂ) (k : ℕ) :
+    0 ≤ quadSemi A u k :=
+  Finset.sum_nonneg fun _ _ => quadNorm_nonneg _
+
+lemma quadSemi_zero (A : Matrix (Fin n) (Fin n) ℂ) (u : (Fin n → ℝ) → ℂ) :
+    quadSemi A u 0 = quadNorm u := by
+  simp [quadSemi]
+
+lemma quadSemi_lapA_le (A : Matrix (Fin n) (Fin n) ℂ) (u : (Fin n → ℝ) → ℂ) (k : ℕ) :
+    quadSemi A (lapA A u) k ≤ quadSemi A u (k + 1) := by
+  rw [quadSemi, quadSemi, Finset.sum_range_succ' _ (k + 1)]
+  simp only [Function.iterate_succ_apply]
+  linarith [quadNorm_nonneg ((lapA A)^[0] u)]
+
+/-- The leading term for `J`, uniform: `‖J_u(τ) - c₀ u(0)‖ ≤ C N(u) τ⁻¹` for `τ ≥ τ₀`, with `C`,
+`τ₀` depending only on `A`. -/
+theorem quadJ_expansion_zero_uniform {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsSymm)
+    (hIm : ∀ x, 0 ≤ (qform A x).im) (hdet : A.det ≠ 0) :
+    ∃ C τ₀ : ℝ, 0 ≤ C ∧ 0 < τ₀ ∧ ∀ u : (Fin n → ℝ) → ℂ, ContDiff ℝ ∞ u → HasCompactSupport u →
+      ∀ τ ≥ τ₀, ‖quadJ A u τ - quadLead A * quadPoly A u 0 τ‖ ≤
+        C * quadSemi A u 0 * τ ^ (-((0 : ℕ) : ℝ) - 1) := by
+  obtain ⟨C, τ₀, hτ₀, h⟩ := quadratic_phase_uniform hA hIm hdet
+  refine ⟨max C 0, τ₀, le_max_right _ _, hτ₀, fun u hu hus τ hτ => ?_⟩
+  have hτpos : 0 < τ := hτ₀.trans_le hτ
+  have hr : 0 < τ ^ ((n : ℝ) / 2) := Real.rpow_pos_of_pos hτpos _
+  have e : quadJ A u τ - quadLead A * quadPoly A u 0 τ =
+      ((τ ^ ((n : ℝ) / 2) : ℝ) : ℂ) * ((∫ x, u x * cexp (I * τ * qform A x / 2)) -
+        ((2 * π / τ) ^ ((n : ℝ) / 2) : ℝ) * invSqrtDet (-I • A) * u 0) := by
+    have hpow : ((τ ^ ((n : ℝ) / 2) : ℝ) : ℂ) * (((2 * π / τ) ^ ((n : ℝ) / 2) : ℝ) : ℂ) =
+        (((2 * π) ^ ((n : ℝ) / 2) : ℝ) : ℂ) := by
+      rw [← ofReal_mul, Real.div_rpow (by positivity) hτpos.le, mul_div_cancel₀ _ hr.ne']
+    simp only [quadJ, quadInt, quadExp, quadLead, quadPoly, zero_add, Finset.range_one,
+      Finset.sum_singleton, pow_zero, Complex.ofReal_one, one_mul, quadCoeff_zero]
+    rw [mul_sub, ← mul_assoc, ← mul_assoc, hpow]
+  have hN : quadSemi A u 0 = quadNorm u := quadSemi_zero A u
+  rw [e, norm_mul, Complex.norm_real, Real.norm_of_nonneg hr.le, hN]
+  have h1 := h u hu hus τ hτ
+  have hN0 := quadNorm_nonneg u
+  calc τ ^ ((n : ℝ) / 2) * ‖_‖
+      ≤ τ ^ ((n : ℝ) / 2) * (max C 0 * quadNorm u * τ ^ (-((n : ℝ) / 2) - 1)) := by
+        refine mul_le_mul_of_nonneg_left (h1.trans ?_) hr.le
+        have ht : 0 ≤ τ ^ (-((n : ℝ) / 2) - 1) := Real.rpow_nonneg hτpos.le _
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) hN0) ht
+    _ = max C 0 * quadNorm u * τ ^ (-((0 : ℕ) : ℝ) - 1) := by
+        rw [mul_left_comm, ← Real.rpow_add hτpos]
+        congr 2; push_cast; ring
+
+/-- **Every order for `J`, uniform in the amplitude**: there is `τ₀`, depending only on `A`, and
+for each `k` a constant `C`, depending only on `A` and `k`, with
+`‖J_u(τ) - c₀ P_k(u)(τ)‖ ≤ C M_k(u) τ^{-k-1}` for all smooth compactly supported `u`, `τ ≥ τ₀`. -/
+theorem quadJ_expansion_uniform {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsSymm)
+    (hIm : ∀ x, 0 ≤ (qform A x).im) (hdet : A.det ≠ 0) :
+    ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ u : (Fin n → ℝ) → ℂ, ContDiff ℝ ∞ u →
+      HasCompactSupport u → ∀ τ ≥ τ₀,
+        ‖quadJ A u τ - quadLead A * quadPoly A u k τ‖ ≤ C * quadSemi A u k * τ ^ (-(k : ℝ) - 1) := by
+  obtain ⟨C₀, τ₀, hC₀, hτ₀, h₀⟩ := quadJ_expansion_zero_uniform hA hIm hdet
+  refine ⟨τ₀, hτ₀, fun k => ?_⟩
+  induction k with
+  | zero => exact ⟨C₀, hC₀, h₀⟩
+  | succ k ih =>
+    obtain ⟨C₁, hC₁, h₁⟩ := ih
+    refine ⟨C₁ / 2 / ((k : ℝ) + 2), by positivity, fun u hu hus τ hτ => ?_⟩
+    set S := quadSemi A (lapA A u) k with hS
+    set E : ℝ → ℂ := fun τ => quadJ A u τ - quadLead A * quadPoly A u (k + 1) τ
+    set E' : ℝ → ℂ := fun τ => -(I / (2 * τ ^ 2)) *
+      (quadJ A (lapA A u) τ - quadLead A * quadPoly A (lapA A u) k τ)
+    have hd : ∀ s, τ₀ ≤ s → HasDerivAt E (E' s) s := by
+      intro s hs
+      have hs0 : 0 < s := hτ₀.trans_le hs
+      have := (hasDerivAt_quadJ hA hdet hu hus hs0).sub
+        ((hasDerivAt_quadPoly A u k hs0.ne').const_mul (quadLead A))
+      convert this using 1
+      simp only [E']; ring
+    have hc : ContinuousOn E' (Ici τ₀) := by
+      intro s hs
+      have hs0 : 0 < s := hτ₀.trans_le hs
+      have hs0' : (s : ℂ) ≠ 0 := ofReal_ne_zero.mpr hs0.ne'
+      refine ContinuousAt.continuousWithinAt ?_
+      refine ContinuousAt.mul ?_ ((continuousAt_quadJ hA hdet (contDiff_lapA A hu)
+        (hasCompactSupport_lapA A hus) hs0).sub
+          ((continuousAt_quadPoly A _ k hs0.ne').const_mul _))
+      refine ContinuousAt.neg (continuousAt_const.div ?_ ?_)
+      · exact continuousAt_const.mul (continuous_ofReal.continuousAt.pow 2)
+      · simpa using hs0'
+    have hb : ∀ s, τ₀ ≤ s → ‖E' s‖ ≤ C₁ * S / 2 * s ^ (-(((k : ℝ) + 2) + 1)) := by
+      intro s hs
+      have hs0 : 0 < s := hτ₀.trans_le hs
+      simp only [E']
+      rw [norm_mul, norm_neg, norm_div, Complex.norm_I, norm_mul, Complex.norm_two, norm_pow,
+        Complex.norm_real, Real.norm_of_nonneg hs0.le]
+      have h1 := h₁ (lapA A u) (contDiff_lapA A hu) (hasCompactSupport_lapA A hus) s hs
+      have e : s ^ (-(((k : ℝ) + 2) + 1)) = (s ^ 2)⁻¹ * s ^ (-(k : ℝ) - 1) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_neg hs0.le, ← Real.rpow_add hs0]
+        congr 1; push_cast; ring
+      rw [e]
+      have hs2 : 0 < s ^ 2 := by positivity
+      calc 1 / (2 * s ^ 2) * ‖_‖ ≤ 1 / (2 * s ^ 2) * (C₁ * S * s ^ (-(k : ℝ) - 1)) :=
+            mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = C₁ * S / 2 * ((s ^ 2)⁻¹ * s ^ (-(k : ℝ) - 1)) := by field_simp
+    have hlim : Tendsto E atTop (𝓝 0) := by
+      have hJ : Tendsto (fun τ => quadJ A u τ - quadLead A * quadPoly A u 0 τ) atTop (𝓝 0) := by
+        rw [tendsto_zero_iff_norm_tendsto_zero]
+        refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)
+          ((eventually_ge_atTop τ₀).mono fun τ hτ => h₀ u hu hus τ hτ) ?_
+        have : Tendsto (fun τ : ℝ => τ ^ (-((0 : ℕ) : ℝ) - 1)) atTop (𝓝 0) := by
+          refine (tendsto_rpow_neg_atTop (y := 1) one_pos).congr fun τ => ?_
+          norm_num
+        simpa using this.const_mul (C₀ * quadSemi A u 0)
+      have hP : Tendsto (fun τ => quadPoly A u 0 τ - quadPoly A u (k + 1) τ) atTop (𝓝 0) := by
+        simpa using (tendsto_quadPoly A u 0).sub (tendsto_quadPoly A u (k + 1))
+      have := hJ.add (hP.const_mul (quadLead A))
+      simp only [mul_zero, add_zero] at this
+      refine this.congr fun τ => ?_
+      simp only [E]; ring
+    have hτpos : 0 < τ := hτ₀.trans_le hτ
+    have := norm_le_of_hasDerivAt_of_tendsto (p := (k : ℝ) + 2) hτ₀ (by positivity) hd hc hb
+      hlim τ hτ
+    have hSle : S ≤ quadSemi A u (k + 1) := quadSemi_lapA_le A u k
+    have hpow : 0 ≤ τ ^ (-((k : ℝ) + 2)) := Real.rpow_nonneg hτpos.le _
+    refine this.trans ?_
+    rw [show (-((k + 1 : ℕ) : ℝ) - 1) = -((k : ℝ) + 2) by push_cast; ring]
+    have hk : (0 : ℝ) < (k : ℝ) + 2 := by positivity
+    calc C₁ * S / 2 / ((k : ℝ) + 2) * τ ^ (-((k : ℝ) + 2))
+        = C₁ / 2 / ((k : ℝ) + 2) * S * τ ^ (-((k : ℝ) + 2)) := by ring
+      _ ≤ C₁ / 2 / ((k : ℝ) + 2) * quadSemi A u (k + 1) * τ ^ (-((k : ℝ) + 2)) := by
+        gcongr
+
+/-- **The quadratic-phase lemma to every order, uniform in the amplitude** (Hörmander,
+Lemma 7.7.3, with a Fourier norm): for `A` complex symmetric with `det A ≠ 0` and
+`Im ⟨A x, x⟩ ≥ 0` there is `τ₀ > 0`, and for each `k` a constant `C`, depending only on `A` and
+`k`, such that for every smooth compactly supported `u` and `τ ≥ τ₀`
+`|∫ u e^{iτ⟨A x, x⟩/2} - (2π/τ)^{n/2} invSqrtDet(-iA) Σ_{j ≤ k} τ^{-j} (i/2)^j/j! (Δ_A^j u)(0)|
+  ≤ C M_k(u) τ^{-n/2-k-1}`,
+with `M_k(u) = Σ_{j ≤ k} (|Δ_A^j u(0)| + ∫ |ξ|² |𝓕(Δ_A^j u · e^{|x|²/2})(ξ)| dξ)` (`quadSemi`).
+Theorem 7.7.5 bounds the error of the full expansion by `Σ_{|α| ≤ 2k} sup |D^α u|`; this
+Fourier norm of `u e^{|x|²/2}` and of `Δ_A^j u e^{|x|²/2}` is a different seminorm, needing more
+derivatives, and is not compared with it here. -/
+theorem quadratic_phase_expansion_uniform {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsSymm)
+    (hIm : ∀ x, 0 ≤ (qform A x).im) (hdet : A.det ≠ 0) :
+    ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ u : (Fin n → ℝ) → ℂ, ContDiff ℝ ∞ u →
+      HasCompactSupport u → ∀ τ ≥ τ₀,
+        ‖(∫ x, u x * cexp (I * τ * qform A x / 2)) -
+          ((2 * π / τ) ^ ((n : ℝ) / 2) : ℝ) * invSqrtDet (-I • A) *
+            ∑ j ∈ range (k + 1), ((τ⁻¹ ^ j : ℝ) : ℂ) *
+              ((I / 2) ^ j / (j.factorial : ℂ) * (lapA A)^[j] u 0)‖ ≤
+          C * quadSemi A u k * τ ^ (-((n : ℝ) / 2) - k - 1) := by
+  obtain ⟨τ₀, hτ₀, hk⟩ := quadJ_expansion_uniform hA hIm hdet
+  refine ⟨τ₀, hτ₀, fun k => ?_⟩
+  obtain ⟨C, hC, h⟩ := hk k
+  refine ⟨C, hC, fun u hu hus τ hτ => ?_⟩
+  have hτpos : 0 < τ := hτ₀.trans_le hτ
+  have hr : 0 < τ ^ ((n : ℝ) / 2) := Real.rpow_pos_of_pos hτpos _
+  have hrc : ((τ ^ ((n : ℝ) / 2) : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hr.ne'
+  have e : (∫ x, u x * cexp (I * τ * qform A x / 2)) -
+        ((2 * π / τ) ^ ((n : ℝ) / 2) : ℝ) * invSqrtDet (-I • A) *
+          ∑ j ∈ range (k + 1), ((τ⁻¹ ^ j : ℝ) : ℂ) *
+            ((I / 2) ^ j / (j.factorial : ℂ) * (lapA A)^[j] u 0) =
+      ((τ ^ ((n : ℝ) / 2) : ℝ) : ℂ)⁻¹ * (quadJ A u τ - quadLead A * quadPoly A u k τ) := by
+    simp only [quadJ, quadInt, quadExp, quadLead, quadPoly, quadCoeff]
+    rw [Real.div_rpow (by positivity) hτpos.le]
+    push_cast
+    field_simp
+  rw [e, norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hr.le]
+  calc (τ ^ ((n : ℝ) / 2))⁻¹ * ‖_‖
+      ≤ (τ ^ ((n : ℝ) / 2))⁻¹ * (C * quadSemi A u k * τ ^ (-(k : ℝ) - 1)) :=
+        mul_le_mul_of_nonneg_left (h u hu hus τ hτ) (by positivity)
+    _ = C * quadSemi A u k * τ ^ (-((n : ℝ) / 2) - k - 1) := by
+        rw [← Real.rpow_neg hτpos.le, mul_left_comm, ← Real.rpow_add hτpos]
+        congr 2; ring
+
+end Uniform
+
 end Lightlike.Oscillatory

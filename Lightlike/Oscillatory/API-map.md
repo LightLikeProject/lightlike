@@ -44,7 +44,8 @@ To every order, `∫ a e^{iτφ} = Σ_{x₀ ∈ K} e^{iτφ(x₀)} (2π/τ)^{n/2
 τ^{−j} L_j a(x₀) + O(τ^{−n/2−k−1})` for every `k`, with Hörmander's operators
 `L_j u = Σ_{μ ≤ 2j} i^μ/μ! (i/2)^{j+μ}/(j+μ)! Δ_A^{j+μ}(g^μ u)(x₀)`, `g` the phase minus its
 quadratic part ((7.7.13) of {1}) [16]. The proof expands the quadratic-phase lemma to every order
-by an ODE in `τ` [17], expands `e^{iτg}` by Taylor's formula, and collects powers of `τ`, using
+by an ODE in `τ` [17] (for the quadratic phase alone, with a constant uniform in the amplitude
+in the Fourier norm of `quadratic_phase_uniform`, applied to `Δ_A^j u` for `j ≤ k` [17]), expands `e^{iτg}` by Taylor's formula, and collects powers of `τ`, using
 that `g^μ u` vanishes to order `3μ` [16]. The constant of the remainder depends on `a`, and the data
 are smooth where Theorem 7.7.5 needs only finitely many derivatives. `L_0 a = a(x₀)`, and `L_1`,
 `L_2` written out term by term are checked, as is a phase with two critical points [18].
@@ -85,7 +86,8 @@ refuted [13] [14].
 16. Lightlike/Oscillatory/StationaryPhaseExpansion.lean - `Oscillatory.stationary_phase_expansion`,
     `Oscillatory.stationary_phase_pi_expansion`, `Oscillatory.stationary_phase_local_expansion`,
     `Oscillatory.statL`
-17. Lightlike/Oscillatory/QuadraticExpansion.lean - `Oscillatory.quadratic_phase_expansion`
+17. Lightlike/Oscillatory/QuadraticExpansion.lean - `Oscillatory.quadratic_phase_expansion`,
+    `Oscillatory.quadratic_phase_expansion_uniform`
 18. Lightlike/Oscillatory/StationaryPhaseExpansionTests.lean - `Oscillatory.statL_zero`,
     `Oscillatory.statL_one`, `Oscillatory.statL_two`,
     `Oscillatory.stationary_phase_twoPhase_expansion`
