@@ -20,6 +20,10 @@ Proof.
    isometry; an `ε/3` argument gives `π(g) f → f` as `g → 1` for all `f` (`tendsto_one`).
 4. `π(g) f = π(g₀) π(g₀⁻¹ g) f` moves continuity from `1` to any `g₀`.
 
+With unitarity and the homomorphism property, `Lightlike.Lorentz.principalSeries_mem_unitary` and
+`Lightlike.Lorentz.principalSeries_mul` in Lightlike/Lorentz/PrincipalSeries.lean (imported here), the principal series
+is a unitary representation in the sense of Knapp, Chapter II.
+
 References: G. B. Folland, *A Course in Abstract Harmonic Analysis* (CRC Press, 1995),
 Chapter 3 (strong continuity of unitary representations); A. W. Knapp, *Representation Theory of
 Semisimple Groups* (Princeton, 1986), Chapter II.
