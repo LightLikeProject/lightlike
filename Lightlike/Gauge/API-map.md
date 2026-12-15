@@ -88,6 +88,9 @@ For the particle on a circle, the constraint map (|q|² − 1, ⟨p, q⟩) on �
 constraint surface, and 0 is a regular value of it; the surface is a 2-dimensional embedded submanifold on which
 the symplectic form is nondegenerate [29].
 
+A free smooth action of a Lie group on a manifold is infinitesimally free: the generator map X ↦ X#_x is injective
+at every point [30].
+
 ## Lean References
 
 1. Lightlike/Gauge/Constraints.lean - `Gauge.phaseGrad`, `Gauge.gradForm`, `Gauge.poissonBracket_eq_gradForm`,
@@ -144,6 +147,7 @@ the symplectic form is nondegenerate [29].
     `Gauge.Reduction.regularLevelSet_isSubmanifold_vector`
 29. Lightlike/Gauge/Reduction/Circle.lean - `Gauge.Reduction.circle_constraintMap_isRegular`,
     `Gauge.Reduction.ker_circleDiff`, `Gauge.Reduction.circle_reducedSpace_isSymplectic`
+30. Lightlike/Gauge/Reduction/FreeAction.lean - `Gauge.Reduction.infAction_injective`
 
 ## References
 
