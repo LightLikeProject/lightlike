@@ -1503,6 +1503,21 @@
   "citations": 2309,
   "citations_via": "Semantic Scholar"
  },
+ "cadena-2015": {
+  "checked": "2026-12-16",
+  "exists": true,
+  "via": "arXiv API",
+  "fetched_title": "A note on Tauberian Theorems of Exponential Type",
+  "locations": {
+   "Corollary 1": {
+    "verified": true,
+    "snippet": "Corollary 1 (Kohlbecker’s Tauberian theorem [5], version given by Bingham et al. [1], pp. 247). Let µ be a measure on R, supported by [0; ∞) and finite on compact sets. Let Z M(λ) := e −x/λ dµ(x) (λ > 0). [0;∞) Let α > 1",
+    "why": null
+   }
+  },
+  "citations": 3,
+  "citations_via": "Semantic Scholar"
+ },
  "calabrese-cardy-2004": {
   "checked": "2026-11-08",
   "exists": true,
