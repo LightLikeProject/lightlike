@@ -521,7 +521,8 @@
   area: Spin4
   file: Lightlike/Spin4/Fusion.lean
   decls: [Lightlike.Spin4.eprlIntertwiner_injective_iff]
-  status: proven
+  status: partial
+  gap: "the Lean statement is for four-valent nodes (n₁, …, n₄); the title, and Kamiński–Kisielowski–Lewandowski, speak of nodes of any valence"
   tier: frontier
   source:
     refs:
@@ -1059,7 +1060,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/ForcingMove33.lean
   decls: [Lightlike.SpinFoam.Forcing33.local33_prop, Lightlike.SpinFoam.Forcing33.local33_vars, Lightlike.SpinFoam.Forcing33.forcing_dichotomy, Lightlike.SpinFoam.Forcing33.forces_move33_iff]
-  status: proven
+  status: partial
+  gap: "forces_move33_iff also assumes σ ∉ T and T ⊆ K.tris, which the title does not state"
   tier: frontier
   source:
     refs:
@@ -1876,7 +1878,7 @@
   title: "Robustness of a forcing set of triangles is not kept by the 3-3 Pachner move"
   area: SpinFoam
   file: Lightlike/SpinFoam/ForcingRobustCounterexample.lean
-  decls: [Lightlike.SpinFoam.robust_Kcex, Lightlike.SpinFoam.not_robust_Kcex_move, Lightlike.SpinFoam.robust_not_kept_by_move33]
+  decls: [Lightlike.SpinFoam.robust_Kcex, Lightlike.SpinFoam.not_robust_Kcex_move, Lightlike.SpinFoam.robust_not_kept_by_move33, Lightlike.SpinFoam.isMoveCex]
   status: proven
   tier: frontier
   source: structural
@@ -4186,8 +4188,8 @@
 - id: LL-0307
   title: "The gauge-fixed Ooguri state sum depends on the gauge set only through its forcing closure: mutually forcing gauge sets give equal sums at every cutoff, and a gauge set whose closure is every triangle gives 1"
   area: SpinFoam
-  file: Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosure.lean
-  decls: [Lightlike.SpinFoam.amplitudeGF_union_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_forcedTris, Lightlike.SpinFoam.amplitudeGF_eq_of_mutual_forces]
+  file: Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosureTotal.lean
+  decls: [Lightlike.SpinFoam.amplitudeGF_union_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_forcedTris, Lightlike.SpinFoam.amplitudeGF_eq_of_mutual_forces, Lightlike.SpinFoam.amplitudeGF_eq_one_of_forcedTris_eq_tris]
   status: proven
   tier: frontier
   source:
@@ -4200,7 +4202,7 @@
   title: "The forcing closure of a set of triangles is a closure operator, forcing is its inclusion order, and the gauge-fixed state sum is constant on forcing classes"
   area: SpinFoam
   file: Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosureOrder.lean
-  decls: [Lightlike.SpinFoam.forces_iff_forcedTris_subset, Lightlike.SpinFoam.Forces.trans', Lightlike.SpinFoam.forcedTris_eq_iff_mutual_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_forces_forces]
+  decls: [Lightlike.SpinFoam.forces_iff_forcedTris_subset, Lightlike.SpinFoam.Forces.trans', Lightlike.SpinFoam.forcedTris_eq_iff_mutual_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_forces_forces, Lightlike.SpinFoam.subset_forcedTris, Lightlike.SpinFoam.forcedTris_mono, Lightlike.SpinFoam.forcedTris_forcedTris]
   status: proven
   tier: frontier
   source:
@@ -6681,7 +6683,7 @@
   title: The gauge-fixed Ooguri state sum does not depend on the gauge set when each gauge set forces every triangle, and equals 1 at every cutoff
   area: SpinFoam
   file: Lightlike/SpinFoam/GaugeIndependence.lean
-  decls: [Lightlike.SpinFoam.amplitudeGF_eq_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_isGauge_forces]
+  decls: [Lightlike.SpinFoam.amplitudeGF_eq_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_isGauge_forces, Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces]
   status: proven
   tier: frontier
   source:
@@ -7813,7 +7815,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/BoneAmplitude.lean
   decls: [Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_sphere6_low_spin, Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_wrong_face]
-  status: proven
+  status: partial
+  gap: "the value 65 is stated for signedSum with weightWrong, the signed Ooguri sum with the face weight (J+1)² over some incidence bijection, not for the EPRL state sum amplitudeI with a modified face amplitude as the title says"
   tier: frontier
   source:
     refs:
@@ -7969,7 +7972,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/SortedVertex.lean
   decls: [Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_contract5]
-  status: proven
+  status: partial
+  gap: "simpEIAux_eq_contract5 identifies the vertex with a contraction of the sorted spins for symmetric J; the title's consequence, that the vertex amplitude does not depend on a choice of basis of the tetrahedra, has no Lean statement"
   tier: frontier
   source:
     refs:
