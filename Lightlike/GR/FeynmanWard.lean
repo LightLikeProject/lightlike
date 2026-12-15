@@ -932,13 +932,13 @@ lemma bcfwLt_eq (lt : ℕ → Fin 2 → ℂ) (i j : ℕ) (z : ℂ) (t : ℕ) :
   · simp
 
 /-- `|a + z b]⟨c| = |a]⟨c| + z |b]⟨c|`. -/
-lemma nullMom_add_smul_left (a b c : Fin 2 → ℂ) (z : ℂ) :
+lemma nullMom_add_smul_fst (a b c : Fin 2 → ℂ) (z : ℂ) :
     nullMom (a + z • b) c = nullMom a c + z • nullMom b c := by
   funext μ
   fin_cases μ <;> simp [nullMom, momOf, vecMulVec_apply] <;> ring
 
 /-- `|a]⟨c − z d| = |a]⟨c| − z |a]⟨d|`. -/
-lemma nullMom_sub_smul_right (a c d : Fin 2 → ℂ) (z : ℂ) :
+lemma nullMom_sub_smul_snd (a c d : Fin 2 → ℂ) (z : ℂ) :
     nullMom a (c - z • d) = nullMom a c - z • nullMom a d := by
   funext μ
   fin_cases μ <;> simp [nullMom, momOf, vecMulVec_apply] <;> ring
@@ -950,10 +950,10 @@ lemma bcfwMom_eq (l lt : ℕ → Fin 2 → ℂ) {i j : ℕ} (hij : i ≠ j) (z :
   simp only [bcfwMom, bcfwL_eq, bcfwLt_eq]
   by_cases h1 : t = i
   · subst h1
-    simp only [eq_self_iff_true, if_true, if_neg hij, sub_zero, smul_zero, nullMom_add_smul_left]
+    simp only [eq_self_iff_true, if_true, if_neg hij, sub_zero, smul_zero, nullMom_add_smul_fst]
   · by_cases h2 : t = j
     · subst h2
-      simp only [eq_self_iff_true, if_true, if_neg h1, smul_zero, add_zero, nullMom_sub_smul_right]
+      simp only [eq_self_iff_true, if_true, if_neg h1, smul_zero, add_zero, nullMom_sub_smul_snd]
       simp only [zero_sub, smul_neg, sub_eq_add_neg]
     · simp only [if_neg h1, if_neg h2, smul_zero, add_zero, sub_zero, sub_self]
 

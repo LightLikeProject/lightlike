@@ -305,4 +305,112 @@ theorem true_recursion (m j : ℕ) (l lt : ℕ → Fin 2 → ℂ) (qs0 qa0 : Fin
       exact polRef_transverse _ _ _ _ _ t)
   rw [key, hC, Finset.sum_image (fun a _ b _ h => by simpa using h)]
 
+/-- **Non-vacuity of `bgAmplitude_eq_sum_channels_refs`**: on the kinematics of the MHV induction (`TrueKin`, carried by
+`FarData.K` of every closed class, e.g. at the explicit spinors of `gen5_point` and `gmax_seven`), with the `[0, 1⟩` shift and the references `|q] = |1]`,
+`⟨q| = ⟨0|`, its hypotheses hold and it gives the recursion of `true_recursion`. -/
+theorem true_recursion_refs (m j : ℕ) (l lt : ℕ → Fin 2 → ℂ) (qs0 qa0 : Fin 2 → ℂ) (K : TrueKin m j l lt qs0 qa0)
+    (lP ltP : ℕ → Fin 2 → ℂ)
+    (hP : ∀ d, 2 ≤ d → d ≤ m + 1 →
+      momRange (shiftedMom l lt (zpole l lt d)) 1 d = nullMom (lP d) (ltP d))
+    (hq1 : ∀ d, 2 ≤ d → d ≤ m + 1 → angleBr (lt 0) (ltP d) ≠ 0)
+    (hq2 : ∀ d, 2 ≤ d → d ≤ m + 1 → squareBr (l 1) (lP d) ≠ 0) :
+    bgAmplitude m (shiftedMom l lt 0) (shiftedPol l lt (l 1) (lt 0) j 0) =
+      ∑ d ∈ Finset.Icc 2 (m + 1),
+        (1 / mdot (momRange (shiftedMom l lt 0) 1 d) (momRange (shiftedMom l lt 0) 1 d)) *
+          channelTerm m (shiftedMom l lt (zpole l lt d)) (shiftedPol l lt (l 1) (lt 0) j (zpole l lt d)) 1 d
+            (lP d) (ltP d) (l 1) (lt 0) := by
+  classical
+  have hj2 := K.hj
+  have hM : bcfwMom l lt 0 1 = shiftedMom l lt := by
+    funext z t
+    simp only [bcfwMom, bcfwL, bcfwLt, shiftedMom]
+  have hE : bcfwPol (fun t => t = 0 ∨ t = j) l lt (fun _ => l 1) (fun _ => lt 0) 0 1 =
+      shiftedPol l lt (l 1) (lt 0) j := by
+    funext z t
+    simp only [bcfwPol, shiftedPol, bcfwL, bcfwLt]
+    split_ifs <;> subst_vars <;> first | rfl | omega
+  have hF := falloffData_spinor m j K.hj l lt qs0 qa0 K.hq1 K.hq0 K.hone K.hother
+  set r := nullMom (l 1) (lt 0) with hr
+  set C : Finset (ℕ × ℕ) := (Finset.Icc 2 (m + 1)).image (fun d => (1, d)) with hC
+  have hmemC : ∀ x, x ∈ C ↔ x.1 = 1 ∧ 2 ≤ x.2 ∧ x.2 ≤ m + 1 := fun x => by
+    simp only [hC, Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨d, hd, rfl⟩; exact ⟨rfl, hd⟩
+    · rintro ⟨h1, h2, h3⟩; exact ⟨x.2, ⟨h2, h3⟩, by ext <;> simp [h1]⟩
+  have gen := bgAmplitude_eq_sum_channels_refs m (fun t => t = 0 ∨ t = j) l lt (fun _ => l 1) (fun _ => lt 0)
+    (i := 0) (j := 1)
+  rw [hM, hE] at gen
+  have key := gen (by norm_num) (by omega) (by omega) C
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      exact ⟨by omega, h3, by omega⟩)
+    (fun x => -2 * mdot (momRange (shiftedMom l lt 0) 1 x.2) r)
+    (fun x => zpole l lt x.2)
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      exact mul_ne_zero (by norm_num) (K.hone x.2 h2 h3))
+    (fun x hx z => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      rw [h1]; exact hF.mdot_one h2 z)
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      rw [h1]; exact K.hP0 x.2 h2 h3)
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      rw [h1]
+      have hs : (-2 : ℂ) * mdot (momRange (shiftedMom l lt 0) 1 x.2) r ≠ 0 :=
+        mul_ne_zero (by norm_num) (K.hone x.2 h2 h3)
+      have hne : mdot (momRange (shiftedMom l lt 0) 1 x.2) r ≠ 0 := K.hone x.2 h2 h3
+      unfold zpole
+      rw [← hr]
+      field_simp
+      ring)
+    (fun x hx y hy hxy => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      obtain ⟨h1', h2', h3'⟩ := (hmemC y).1 hy
+      have := K.hinj x.2 y.2 h2 h3 h2' h3' hxy
+      ext <;> simp [h1, h1', this])
+    (fun c d hcd hd hne hnC z => by
+      have hc : c ≠ 1 := fun hc1 => hnC ((hmemC (c, d)).2 ⟨hc1, by omega, hd⟩)
+      rw [hF.momRange_const hcd hc z]
+      exact K.hother c d hcd hd hc hne)
+    (tendsto_goodGauge m j K.hj K.hjm l lt qs0 qa0 K.hq1 K.hq0 K.hone K.hother K.hcons K.hqsj K.hqat K.g0 K.gj K.g1 K.gt)
+    (fun x => lP x.2) (fun x => ltP x.2) (fun _ => l 1) (fun _ => lt 0)
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      rw [h1]; exact hP x.2 h2 h3)
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      exact hq1 x.2 h2 h3)
+    (fun x hx => by
+      obtain ⟨h1, h2, h3⟩ := (hmemC x).1 hx
+      exact hq2 x.2 h2 h3)
+    K.hcons
+    (fun t ht hn => by
+      rcases hn with rfl | rfl
+      · refine ⟨K.g0, fun x _ => ?_⟩
+        simp only [bcfwL, eq_self_iff_true, if_true, squareBr_add_smul]
+        rw [show squareBr (l 1) (l 1) = 0 by rw [squareBr_eq]; ring, mul_zero, add_zero]
+        exact K.g0
+      · refine ⟨K.gj, fun x _ => ?_⟩
+        simp only [bcfwL]
+        split_ifs with h0
+        · omega
+        · exact K.gj)
+    (fun t ht hn => by
+      have ht0 : t ≠ 0 := fun h => hn (Or.inl h)
+      have htj : t ≠ j := fun h => hn (Or.inr h)
+      by_cases ht1 : t = 1
+      · subst ht1
+        refine ⟨K.g1, fun x _ => ?_⟩
+        simp only [bcfwLt, eq_self_iff_true, if_true, angleBr_sub_smul]
+        rw [show angleBr (lt 0) (lt 0) = 0 by rw [angleBr_eq]; ring, neg_zero, mul_zero, add_zero]
+        exact K.g1
+      · have h2 : 2 ≤ t := by omega
+        refine ⟨K.gt t h2 ht htj, fun x _ => ?_⟩
+        simp only [bcfwLt, if_neg ht1]
+        exact K.gt t h2 ht htj)
+    ⟨fun _ => K.g0, fun _ => K.g1⟩
+  rw [key, hC, Finset.sum_image (fun a _ b _ h => by simpa using h)]
+
 end Lightlike.SpinorHelicity
