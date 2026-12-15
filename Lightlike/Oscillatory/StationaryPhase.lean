@@ -32,6 +32,9 @@ to the leading term: the amplitude is flat there, so it vanishes to every order 
   (`ofEuc`, `isBigO_euc_of_pi`).
 * `stationary_phase_pi_of_isOpen`, `stationary_phase_of_isOpen`: the corollaries with Hörmander's
   hypothesis, `Im φ ≥ 0` on an open set containing the support.
+
+The expansion to every order, with Hörmander's operators `L_j`, is `stationary_phase_expansion`
+and `stationary_phase_pi_expansion` in `Lightlike.Oscillatory.StationaryPhaseExpansion`.
 -/
 
 @[expose] public section

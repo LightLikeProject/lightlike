@@ -567,19 +567,18 @@
   review: kernel-checked
   since: 0.1.0
 - id: LL-0042
-  title: Schläfli's identity for a tetrahedron
+  title: "Schläfli's identity for an n-simplex in every dimension n: at an n-simplex whose faces of dimension n, n − 1 and n − 2 have positive Cayley–Menger volume, Σ_{i<j} V_ij dθ_ij = 0 for every variation of the edge lengths"
   area: Regge
-  file: Lightlike/Regge/Schlaefli.lean
-  decls: [Lightlike.Regge.schlaefli]
-  status: partial
-  gap: "the Schläfli identity for an n-simplex in every dimension n, eq. (8) of Dittrich, Freidel and Speziale; only the tetrahedron (n = 3) is proved"
+  file: Lightlike/Regge/SchlaefliSimplex.lean
+  decls: [Lightlike.Regge.schlaefli, Lightlike.Regge.Simplex.schlaefli_simplex]
+  status: proven
   tier: established
   main: true
   source:
     refs:
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (8)", check: "Schläfli identity"}
   review: kernel-checked
-  note: "The statement is for a tetrahedron (n = 3): edge lengths as the hinge volumes, at a non-degenerate tetrahedron, in every direction of the six edge lengths, with the interior dihedral angles. The cited identity, eq. (8) of Dittrich, Freidel and Speziale, holds for an n-simplex; the general case, which the 4-simplex needs, is not formalized here."
+  note: "schlaefli_simplex: for every n, edge lengths ℓ and direction v, the derivative at τ = 0 of Σ_{i<j} V_ij θ_ij(ℓ + τ v) vanishes (hinge volumes fixed, angles varying), where V_ij is the (n − 2)-volume of the face opposite the edge ij and θ_ij the interior dihedral angle between the facets opposite i and j, both from the Cayley–Menger matrix Γ: squared volumes (−1)^{k+1} det Γ_face/(2^k (k!)²), cos θ_ij = X_ij/√(X_ii X_jj) with X = Γ⁻¹. The hypothesis Nondeg (positive squared volume of the simplex, its facets and its hinges) holds for every non-degenerate Euclidean n-simplex and for the regular simplex for every n ≥ 2 (nondeg_unit); dihedral_unit gives arccos(1/n). Compared with Dittrich, Freidel and Speziale, eq. (8), Σ_ij V_ij dθ_ij = 0 for an n-simplex in their double-index notation: match. Their non-vanishing Jacobian ∂V_ij/∂l_kl serves the change of variables in the Regge action (5)–(7), not (8), and is not assumed. The tetrahedron case n = 3 with edge lengths as hinge volumes is Lightlike.Regge.schlaefli (Lightlike/Regge/Schlaefli.lean)."
   since: 0.1.0
 - id: LL-0043
   title: The Regge equations are the vanishing of the interior deficit angles, in 3D
@@ -1721,9 +1720,9 @@
   title: "Stationary phase with complex phase, leading term (Hörmander, Theorem 7.7.5)"
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
-  decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen]
+  decls: [Lightlike.Oscillatory.stationary_phase, Lightlike.Oscillatory.stationary_phase_of_isOpen, Lightlike.Oscillatory.stationary_phase_expansion]
   status: partial
-  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has only the leading term L_0 = q(x_s), for smooth data, with a non-uniform O(λ^{−n/2−1}) remainder."
+  gap: "Hörmander (1990), Theorem 7.7.5, gives the expansion Σ_{j<k} ω^{−j} L_j q(x_s) for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean has the expansion to every order with Hörmander's L_j (stationary_phase_expansion) only for smooth φ and a, with an O(λ^{−n/2−k−1}) remainder whose constant is not uniform in a."
   tier: established
   main: true
   source:
@@ -6309,9 +6308,9 @@
   title: "Stationary phase with complex phase, leading term, for phase and amplitude on Fin n -> R (Hörmander, Theorem 7.7.5): the integral of a e^{i tau phi} is the sum over the nondegenerate critical points of e^{i tau phi(x0)} (2 pi/tau)^{n/2} det(-iH)^{-1/2} a(x0) up to O(tau^{-n/2-1})"
   area: Oscillatory
   file: Lightlike/Oscillatory/StationaryPhase.lean
-  decls: [Lightlike.Oscillatory.stationary_phase_pi]
+  decls: [Lightlike.Oscillatory.stationary_phase_pi, Lightlike.Oscillatory.stationary_phase_pi_expansion]
   status: partial
-  gap: "Hörmander (1990), Theorem 7.7.5, gives for every k the expansion Σ_{j<k} ω^{−j} L_j q(x_s) with the operators L_j, for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has only the leading term, for smooth data, with a non-uniform O(τ^{−n/2−1}) remainder."
+  gap: "Hörmander (1990), Theorem 7.7.5, gives the expansion Σ_{j<k} ω^{−j} L_j q(x_s) for q ∈ C_0^{2k} and f ∈ C^{3k+1}, with the uniform bound C ω^{−k} Σ_{|α|≤2k} sup|D^α q|; the Lean (the τ form of LL-0126) has the expansion to every order with Hörmander's L_j (stationary_phase_pi_expansion) only for smooth φ and a, with an O(τ^{−n/2−k−1}) remainder whose constant is not uniform in a."
   tier: established
   source:
     refs:
