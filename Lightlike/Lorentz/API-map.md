@@ -21,7 +21,10 @@ transformations and a multiplier, in the convention of Rühl {1} and of Barrett 
 jointly continuous [3].
 
 On homogeneous functions on `ℂ²` of the matching degree, the two Casimir operators act as the
-scalars `k² − ρ² − 1` and `kρ` [4].
+scalars `k² − ρ² − 1` and `kρ` [4]. As operators on `L²(ℂ)`: the one-parameter groups of the boosts and
+rotations in the principal series are strongly continuous unitary groups, their Stone generators act on the
+charts of smooth homogeneous functions by the derivatives of the action, and the Casimirs built from them act by
+`k² − ρ² − 1` and `kρ` on the span of these vectors, which is dense in `L²(ℂ)` [133].
 
 Restricted to SU(2), the representation `(k, ρ)` is the Hilbert direct sum of the spins `|k| + ℓ`
 for `ℓ ∈ ℕ`, each occurring exactly once [5].
@@ -85,10 +88,19 @@ principal series acts unitarily on `L²(ℝ)`, jointly continuously in `(g, f)` 
 discrete series acts unitarily on the weighted Bergman space `A²_n` of the upper half-plane, a
 closed subspace that the action preserves and that is nonzero for `n ≥ 2` [29] [30]. The Casimir
 operator is `-(1 + ν²)/4` on the principal series and `(n/2)(n/2 - 1)` on holomorphic functions,
-attained by the nonzero vector `lowestVec n` of `A²_n` [31]. For the principal-series model with parameter
+attained by the nonzero vector `lowestVec n` of `A²_n` [31]. On `L²(ℝ)` the three one-parameter subgroups of the unitary principal series have
+Stone generators that contain the smooth compactly supported functions in their domains and act there by `-i` times
+the derived actions; the Casimir combination of these generators is `(1 + ν²)/4` on each such function [132]; the smooth compactly supported
+functions are dense in `L²(ℝ)` [136]. For the discrete series `D_n⁺`, `n ≥ 2`, on `A²_n` the one-parameter subgroups along `lower`, `upper`, `expH` are
+unitary groups whose Stone generators contain the `K`-finite vectors `e_k` in their domains and act there by the ladder
+relations; the Casimir `H²/4 + (EF + FE)/2` built from them is `(n/2)(n/2 - 1)` on the span of the `e_k`, which is
+dense in `A²_n` [135]. The same holds for `D_n⁻` (`D_n⁺` composed with `g ↦ JgJ`): its groups along `lower`, `upper` are those of `D_n⁺`
+with time reversed and along `expH` the same, so `E, F` change sign and the Casimir is unchanged [137]. For the principal-series model with parameter
 `ν = iτ`, no positive definite sesquilinear form on smooth functions has the generators skew when `|τ| > 1`,
-and none when `τ = 1`, by the sign of the Casimir on the `K`-fixed vector; for `|τ| < 1` (the complementary
-series) there is no such obstruction [42] [43].
+and none when `τ = 1`, by the sign of the Casimir on the `K`-fixed vector [42] [43]; on all smooth functions
+this holds for every `τ`, since `d/dx` skew already forces `B(1, 1) = 0` [42]. On the `K`-finite vectors, the
+span of the `K`-types `w_k`, the generators act by three-term ladder relations, and no positive definite skew
+form exists for `|τ| > 1`, for `τ = 1` and for `τ = -1` [131]. Hence for `|τ| ≥ 1` no unitary representation realizes these vectors: there is no injective map of them into the domains of the Stone generators of unitary one-parameter groups that turns `E, F, H` into `i` times the generators; `E, F, H` are the derivatives at `0` of the model action along `upper`, `lower`, `expH` [134].
 
 The Taylor coefficients at 0 of a holomorphic function on the unit disc are the Fourier modes of its restriction
 to a circle [62], and the disc integral of k(w) conj(w)^m ρ(|w|) is 2π a_m ∫ s^{2m+1} ρ [63]. For n ≥ 2 the vectors
@@ -165,7 +177,10 @@ discrete-series coefficients [111]; and the even block isometries are onto [112]
 
 Further results of this area in the results catalogue:
 The spherical Plancherel theorem for SL(2,R): the spherical transform is a unitary equivalence from
-L²(1,∞) onto L²(0,∞), with the density ρ tanh(πρ) [32]. The spherical Plancherel formula for SL(2,R) on
+L²(1,∞) onto L²(0,∞), with the density ρ tanh(πρ) [32]. The K-biinvariant functions (2π)⁻¹F(v(g)),
+v(g) = ½ Σ g_ij², give an isometric lift of L²(1,∞) into L²(SL(2,R)), by the radial integration
+∫ G(v(g)) dg = 4π² ∫_{v>1} G(v) dv; on these functions the spherical transform is isometric [130], and every K-biinvariant class in
+L²(SL(2,R)) is such a lift (averaging over K × K in polar coordinates) [138]. The spherical Plancherel formula for SL(2,R) on
 smooth compactly supported functions of the hyperbolic distance, with the density ρ tanh(πρ) [33]. For the K-type (l, r) of radial functions, the squared L² norm of the l-fold ladder image of the profile sinh^r ξ G^{(r)}(cosh ξ) is the Plancherel integral with the extra weights ∏_{k<l}((k+1/2)² + ρ²) and ∏_{k<r}((k+1/2)² + ρ²) [44]. The invariant measure of the upper half-plane is, in hyperbolic polar coordinates about i, sinh ξ dξ dφ, with φ the angle and ξ the hyperbolic distance [45]; the Haar measure of SL(2,ℝ), normalised by the Iwasawa chart, is in the Cartan coordinates k_α a(ξ) k_θ twice the product of sinh ξ dξ with dα on (-π/2, π/2) and dθ on a period [46]; over the full torus of angles in (0, 2π]² the factor 2 is absorbed [48]. Parseval's identity on the square (0,1]² holds for continuous functions [47], and with it the integral of |f|² against the Haar measure is (2π)² times the integral over ξ > 0 of sinh ξ times the sum of the squared moduli of the K × K Fourier components of f [49]. For a C¹ function of the four entries of g, the partial derivatives of its restriction to the coordinates k_α a(ξ) k_θ are expressed by the right derivatives in three fixed directions [50]; on the K × K Fourier components the sum and the difference A ± iB of two of them act as the raising and lowering ladder operators f' ∓ ((n cosh ξ − m)/(2 sinh ξ)) f, from the component (m, n) to (m, n ± 2) [51], and the integral of |A + iB|² is (2π)² times the integral over ξ > 0 of sinh ξ times the sum of the squared moduli of the raised components [52]. Since the element −1 of SL(2,ℝ) is a rotation by π that commutes with every a(ξ), the K × K Fourier component (m, n) of a continuous function vanishes when m − n is odd, so only the even components (m, n both even, integer K-types) and the odd ones (both odd, half-integer K-types) occur [53]. A classical solution G of the lowered ladder equation on (0, ∞) is orthogonal, in L²((0, ∞), sinh ξ dξ), to every ladder image of a C¹ function that vanishes for large ξ and whose product with G and sinh ξ tends to 0 at 0 [54]. Conversely, a function locally integrable on (0, ∞) that is orthogonal to the ladder images of all smooth compactly supported functions is almost everywhere a multiple of the kernel function sinh ξ^{-(l+1)} tanh(ξ/2)^{-r} of the lowered ladder, itself orthogonal to every such ladder image [55]. Every smooth compactly supported function on (0, ∞) is the K-type (l, r) ladder image of a radial generator, so the K-type Plancherel identity holds for every test function of the block [56]. It extends to a linear isometry of L²(0, ∞), sending π √(sinh ξ) times the ladder image of G to √(ρ tanh(πρ) w_l w_r)/2 times the spherical transform of G [57]. For the opposite-sign K-types (l, -s) the ladder images of the radial generators satisfy the same identity, with the weights w_l w_s [58]. A test function of (0, ∞) is such an image exactly when it is orthogonal to the min(l, s) functions (cosh ξ − 1)^(i+s)/sinh^(l+s) ξ, l − s ≤ i < l, the discrete directions of the block [59] [60]. In L²(0, ∞) the closure of these images is the orthocomplement of the span of the discrete directions, and the weighted transform is isometric on them [61]. The K × K decomposition extends to all of L²(SL(2,R)): every F has components in L²(0, ∞) with ‖F‖² = (2π)² Σ_m ‖F_m‖² [91]. In an opposite-sign block, ‖H‖² is the square norm of the weighted transform of the continuous part plus the square norm of the projection onto the discrete directions [92]. The
 massive one-particle representation of the Poincaré group, induced from SU(2): it preserves the L² norm,
 is covariant under translations, has P² = m², W² = −m² s(s+1) and n+1 states per momentum [34]. The
@@ -281,7 +296,8 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
     `Lorentz.Poincare.WignerClassification`, `Lorentz.Poincare.trivialRep_classified`
 42. Lightlike/Lorentz/SL2RPlancherel/NoInvariantFormBoundary.lean -
     `Lorentz.SL2RPlancherel.eq_zero_of_casimir_zero`,
-    `Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary`: no positive definite skew form for `τ = 1`
+    `Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary`: no positive definite skew form for `τ = 1`,
+    `Lorentz.SL2RPlancherel.no_positive_form_opF_skew`
 43. Lightlike/Lorentz/SL2RPlancherel/NoInvariantForm.lean - `Lorentz.SL2RPlancherel.no_invariant_form`,
     `Lorentz.SL2RPlancherel.no_invariant_form_smooth`: no positive definite skew form for `|τ| > 1`
 44. Lightlike/Lorentz/SL2RPlancherel/KTypeLR.lean - `Lorentz.SL2RPlancherel.norm_sq_ktype_lr`,
@@ -489,6 +505,27 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
 128. Lightlike/Poincare/ChartTestDense.lean - `Poincare.ChartTest.dense_toL2`, `Poincare.ChartTest.span_toL2_dense`
 129. Lightlike/Poincare/PauliLubanskiSqStone.lean - `Poincare.ChartTest.pauliLubanski_sq_stone_twice`, `Poincare.ChartTest.plStone_eq`,
     `Poincare.ChartTest.plStone_eq_plTest`, `Poincare.matSmooth_plMat`
+130. Lightlike/Lorentz/SL2RPlancherel/BiInvariant.lean - `Lorentz.SL2RPlancherel.lintegral_haarR_coshRadius`,
+    `Lorentz.SL2RPlancherel.map_coshRadius_haarR`, `Lorentz.SL2RPlancherel.biLift`, `Lorentz.SL2RPlancherel.coeFn_biLift`,
+    `Lorentz.SL2RPlancherel.coshRadius_rot_mul_mul_rot`, `Lorentz.SL2RPlancherel.norm_biLift_eq_norm_sphericalL2Equiv`
+131. Lightlike/Lorentz/SL2RPlancherel/NoInvariantFormKType.lean - `Lorentz.SL2RPlancherel.opE_wK`,
+    `Lorentz.SL2RPlancherel.opF_wK`, `Lorentz.SL2RPlancherel.opH_wK`, `Lorentz.SL2RPlancherel.no_invariant_form_kFinite`,
+    `Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one`, `Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one`
+132. Lightlike/Lorentz/SL2RGeneratorL2.lean - `Lorentz.SL2R.tendsto_generatorQuotient`,
+    `Lorentz.SL2R.toL2_mem_domain`, `Lorentz.SL2R.generator_toL2`, `Lorentz.SL2R.casimir_principal_L2`
+133. Lightlike/Lorentz/PrincipalSeriesGeneratorL2.lean - `Lorentz.principalSeries_casimir_L2`, `Lorentz.casimir_L2_dense_domain`,
+    `Lorentz.PSTest.casimir1L2_toL2`, `Lorentz.PSTest.casimir2L2_toL2`, `Lorentz.topologicalClosure_span_toL2`,
+    `Lorentz.PSTest.tendsto_generatorQuotient_toL2`, `Lorentz.isOneParameterUnitaryGroup_boostU`, `Lorentz.isOneParameterUnitaryGroup_rotU`
+134. Lightlike/Lorentz/SL2RPlancherel/NoUnitaryKType.lean - `Lorentz.SL2RPlancherel.no_unitaryRealization`,
+    `Lorentz.SL2RPlancherel.hasDerivAt_act_upper_opE`, `Lorentz.SL2RPlancherel.hasDerivAt_act_lower_opF`,
+    `Lorentz.SL2RPlancherel.hasDerivAt_act_expH_opH`
+135. Lightlike/Lorentz/SL2RDiscreteGeneratorL2.lean - `Lorentz.SL2R.casimir_discrete_L2`, `Lorentz.SL2R.casimirD_kEl`,
+    `Lorentz.SL2R.generator_kEl`, `Lorentz.SL2R.tendsto_generatorQuotient_ladder`, `Lorentz.SL2R.isOneParameterUnitaryGroup_curveU`
+136. Lightlike/Lorentz/SL2RTestDense.lean - `Lorentz.SL2R.TestFunction.span_toL2_dense`, `Lorentz.SL2R.TestFunction.dense_range_toL2`
+137. Lightlike/Lorentz/SL2RDiscreteMinusGeneratorL2.lean - `Lorentz.SL2R.casimir_discreteMinus_L2`, `Lorentz.SL2R.casimirDMinus_eq`,
+    `Lorentz.SL2R.curveUDMinus_eq`, `Lorentz.SL2R.dpiOf_reverse`
+138. Lightlike/Lorentz/SL2RPlancherel/BiInvariantConverse.lean - `Lorentz.SL2RPlancherel.exists_biLift_eq`,
+    `Lorentz.SL2RPlancherel.range_biLift`, `Lorentz.SL2RPlancherel.isKBiInvariant_biLift`, `Lorentz.SL2RPlancherel.exists_profile`
 
 ## References
 

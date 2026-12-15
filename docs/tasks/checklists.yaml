@@ -654,9 +654,8 @@ milestones:
       - id: t1
         kind: trust
         text: "The Casimir values of the principal series are (k^2 - rho^2 - 1) and k rho"
-        decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart]
-        hint: "Stated on homogeneous functions on C^2 (the chart model), linked to the L2 action by Lightlike.Lorentz.chart_actH, not as an operator on L2(C)."
-        gap: "the Casimir operators on the smooth vectors of the principal series on L²(ℂ), with domains, and their two values; the Lean gives the values for the differential operators on homogeneous functions and on chart functions"
+        decls: [Lightlike.Lorentz.casimir1_eq, Lightlike.Lorentz.casimir2_eq, Lightlike.Lorentz.chart_actH, Lightlike.Lorentz.chartLie_chart, Lightlike.Lorentz.chartLie_chartLie, Lightlike.Lorentz.isCurveThrough_boostCurve, Lightlike.Lorentz.isCurveThrough_rotCurve, Lightlike.Lorentz.boostCurve_add, Lightlike.Lorentz.rotCurve_add, Lightlike.Lorentz.chartCasimir1_eq, Lightlike.Lorentz.chartCasimir2_eq, Lightlike.Lorentz.principalSeries_chart, Lightlike.Lorentz.principalSeries_casimir_L2, Lightlike.Lorentz.casimir_L2_dense_domain, Lightlike.Lorentz.PSTest.casimir1L2_toL2, Lightlike.Lorentz.PSTest.casimir2L2_toL2]
+        hint: "On homogeneous functions on C^2 (casimir1_eq, casimir2_eq) and on their charts (chartCasimir1_eq, chartCasimir2_eq). On L2(C): principalSeries_casimir_L2 builds the Casimirs from the Stone generators of the boost and rotation one-parameter groups and gives the two values on the charts of smooth homogeneous functions, whose span is dense (casimir_L2_dense_domain); a core statement for the generators is not given."
       - id: t2
         kind: trust
         text: "A non-unitary parameter (Im rho != 0) gives a representation that does not preserve the L2 norm"
@@ -727,11 +726,11 @@ milestones:
       - id: p3
         kind: piece
         text: "The spherical Plancherel transform is an isometry onto its image on K-biinvariant functions"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph]
+        decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.lintegral_haarR_coshRadius, Lightlike.Lorentz.SL2RPlancherel.biLift, Lightlike.Lorentz.SL2RPlancherel.norm_biLift_eq_norm_sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.exists_biLift_eq, Lightlike.Lorentz.SL2RPlancherel.range_biLift]
       - id: t1
         kind: trust
         text: "The Casimir values of the principal and discrete series"
-        decls: [Lightlike.Lorentz.SL2R.casimir_principal, Lightlike.Lorentz.SL2R.casimir_discrete, Lightlike.Lorentz.SL2RPlancherel.casimir_complementary]
+        decls: [Lightlike.Lorentz.SL2R.casimir_principal, Lightlike.Lorentz.SL2R.casimir_discrete, Lightlike.Lorentz.SL2RPlancherel.casimir_complementary, Lightlike.Lorentz.SL2R.generator_toL2, Lightlike.Lorentz.SL2R.casimir_principal_L2, Lightlike.Lorentz.SL2R.casimir_discrete_L2, Lightlike.Lorentz.SL2R.casimirD_kEl, Lightlike.Lorentz.SL2R.TestFunction.span_toL2_dense, Lightlike.Lorentz.SL2R.casimir_discreteMinus_L2]
       - id: t2
         kind: trust
         text: "The Plancherel density of the principal series is proportional to rho tanh(pi rho)"
@@ -740,8 +739,8 @@ milestones:
       - id: t3
         kind: trust
         text: "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary]
-        hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation. Missing: the statement on the smooth vectors, the boundary and sigma < 0 cases, and a statement about unitarity of the group representation."
+        decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one, Lightlike.Lorentz.SL2RPlancherel.no_unitaryRealization, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_upper_opE, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_lower_opF, Lightlike.Lorentz.SL2RPlancherel.hasDerivAt_act_expH_opH]
+        hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation."
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
