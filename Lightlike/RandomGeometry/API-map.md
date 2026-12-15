@@ -53,6 +53,10 @@ The Cori–Vauquelin–Schaeffer map sends a labelled tree and a sign to its clo
 and rooted at the arc of the root corner. The labels of the closure are its distances from the extra vertex,
 so an isomorphism of rooted pointed closures is a rotation of the contour that keeps the root corner, and the
 map is injective [20].
+Conversely, in a pointed planar quadrangulation labelled by distances, every face has two arcs going down; joined
+in pairs within faces and ordered around their starts, they form a map with at least n + 1 vertices that is
+connected, so by the Euler bound it has one face: the contour of a tree whose closure is the quadrangulation.
+So the map is a bijection, and Tutte's count of rooted planar maps follows [21].
 
 A Wigner matrix X_N has independent centred real entries Z_{ij}/√N (i < j) of variance 1/N, symmetric, with diagonal
 Y_i/√N {3}. Its expected moments (1/N) E tr X_N^k should tend to the semicircle moments, C_{k/2} for even k and 0 for
@@ -128,6 +132,10 @@ even positions: the Narayana numbers, from a reflection formula for nonnegative 
 20. Lightlike/RandomGeometry/PlanarMaps/CvsInj.lean - `RandomGeometry.PlanarMap.cvsMap_injective`,
    `RandomGeometry.PlanarMap.cvsMap`, `RandomGeometry.PlanarMap.Closure.Data.iso_rotation`,
    `RandomGeometry.PlanarMap.Closure.Data.isDistLabel`, `RandomGeometry.PlanarMap.IsDistLabel.unique`
+21. Lightlike/RandomGeometry/PlanarMaps/CvsSurj.lean - `RandomGeometry.PlanarMap.cvsMap_bijective`,
+   `RandomGeometry.PlanarMap.cvsMap_surjective`, `RandomGeometry.PlanarMap.cvsBijection`,
+   `RandomGeometry.PlanarMap.tutteCount`, `RandomGeometry.PlanarMap.Opening.Lab.numCycles_succ`,
+   `RandomGeometry.PlanarMap.Opening.Lab.firstRet_walk`, `RandomGeometry.PlanarMap.Opening.Lab.rmap_face`
 
 ## References
 
