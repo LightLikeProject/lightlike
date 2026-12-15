@@ -1,6 +1,7 @@
 import Lightlike.TuraevViro.Star24AfterGlue
 import Lightlike.TuraevViro.Star24BeforeOut
 import Lightlike.TuraevViro.Star24AfterWords
+import Lightlike.TuraevViro.Star24AfterRelabel
 import Lightlike.TuraevViro.Star24AfterPhase
 import Lightlike.Diagram.LongCompleteness
 import Lightlike.Diagram.LongCompletenessTwisted
@@ -61,8 +62,7 @@ the labels `faceLab`, `slotTet` of the sorted vertices of each 4-simplex): the d
 (`Star24AfterWords`), up to the numbering of the nodes. **The part of the check that is not decided**: `word45c_eq_tab`
 (the word of the table tree is `word45c`, generator by generator) is a kernel computation; this lemma is the identification
 of `toGlue` with the table. -/
-theorem word45_eq_tab : word45 = word45Tab := by
-  sorry
+theorem word45_eq_tab : word45 = word45Tab := glueBand_tree45_eq_tab
 
 /-- `word45` is the concrete word `word45c`. -/
 theorem word45_eq_word45c : word45 = word45c := word45_eq_tab.trans word45c_eq_tab
@@ -655,11 +655,129 @@ noncomputable def wordBefore : BWord Lab :=
   (tree0123.toGlue star0123_card (fun _ => 0) (o33 1)).glueBand (StarTree.faceLabs star0123_card)
     (StarTree.tetLabs star0123_card) 2 root0123
 
+/-! #### The star of `0123` -/
+
+/-- Each row of `vertsBefore` is strictly increasing. -/
+lemma vertsBefore_strictMono (n : Fin 2) : StrictMono (vertsBefore n) := by
+  have h : ∀ n : Fin 2, ∀ a b : Fin 5, a < b → vertsBefore n a < vertsBefore n b := by decide +kernel
+  exact fun a b hab => h n a b hab
+
+/-- The 4-simplex of each row of `vertsBefore` is in the star of `0123`. -/
+lemma vertsBefore_mem (n : Fin 2) : Finset.univ.image (vertsBefore n) ∈ star0123 := by
+  have h : ∀ n : Fin 2, Finset.univ.image (vertsBefore n) ∈ star0123 := by decide +kernel
+  exact h n
+
+/-- **The node of the table tree `tabBefore` in the numbering of `star0123`.** -/
+noncomputable def num0123 : Fin 2 → Fin #star0123 := starNum vertsBefore vertsBefore_mem
+
+/-- The 4-simplex of the node `num0123 n` is the one with the sorted vertices `vertsBefore n`. -/
+lemma starNode_num0123 (n : Fin 2) : starNode star0123 (num0123 n) = Finset.univ.image (vertsBefore n) :=
+  starNode_starNum vertsBefore vertsBefore_mem n
+
+/-- The numbering `num0123` of the two 4-simplices of the star is injective. -/
+lemma num0123_injective : Function.Injective num0123 := by
+  intro a b h
+  have h' := congrArg (starNode star0123) h
+  rw [starNode_num0123, starNode_num0123] at h'
+  have key : ∀ a b : Fin 2, Finset.univ.image (vertsBefore a) = Finset.univ.image (vertsBefore b) → a = b := by
+    decide +kernel
+  exact key a b h'
+
+/-- The root `01234` of the numbering is the node `0` of the table. -/
+lemma root0123_eq_num0123 : root0123 = num0123 0 :=
+  starNode_injective star0123 (by
+    have : starNode star0123 root0123 = {0, 1, 2, 3, 4} := by simp [starNode, root0123]
+    rw [this, starNode_num0123]; decide +kernel)
+
+/-- The tetrahedron of a slot of a numbered node is the table one. -/
+lemma slotTet_num0123 (n : Fin 2) (m : Fin 5) :
+    slotTet (starNode star0123 (num0123 n)) (star0123_card _ (starNode_mem _ (num0123 n))) m = tetT vertsBefore n m :=
+  congrFun (tetLabs_starNum star0123_card vertsBefore vertsBefore_mem vertsBefore_strictMono n) m
+
+/-- Every node of the star of `0123` is `01234` or `01235`. -/
+lemma node_cases0123 (n : Fin #star0123) :
+    starNode star0123 n = {0, 1, 2, 3, 4} ∨ starNode star0123 n = {0, 1, 2, 3, 5} := by
+  have h := starNode_mem star0123 n
+  simp only [star0123, Finset.mem_insert, Finset.mem_singleton] at h
+  exact h
+
+/-- The depth of the root of `tree0123` is `0`. -/
+lemma depth0123_root : tree0123.depth {0, 1, 2, 3, 4} = 0 := by
+  rw [StarTree.depth]
+  simp [tree0123]
+
+/-- The child `01235` of `tree0123` is at depth `1`. -/
+lemma depth0123_child : tree0123.depth {0, 1, 2, 3, 5} = 1 := by
+  rw [tree0123.depth_of_ne_root (by decide) (by decide)]
+  show tree0123.depth {0, 1, 2, 3, 4} + 1 = 1
+  rw [depth0123_root]
+
+/-- **The kinds of `tree0123.toGlue` are the kinds of the table `tabBefore`.** -/
+lemma kind0123 (n : Fin 2) :
+    (tree0123.toGlue star0123_card (fun _ => 0) (o33 1)).kind (num0123 n) = tabBefore.kind n := by
+  have hn : n = 0 ∨ n = 1 := by revert n; decide
+  have e0 : Finset.univ.image (vertsBefore 0) = {0, 1, 2, 3, 4} := by decide +kernel
+  have e1 : Finset.univ.image (vertsBefore 1) = {0, 1, 2, 3, 5} := by decide +kernel
+  have o : (o33 1 {0, 1, 2, 3, 4}, o33 1 {0, 1, 2, 3, 5}) = (-1, 1) := by decide +kernel
+  simp only [Prod.mk.injEq] at o
+  obtain ⟨o0, o1⟩ := o
+  simp only [StarTree.toGlue, starNode_num0123]
+  rcases hn with rfl | rfl
+  · rw [e0, depth0123_root, o0]
+    try rfl
+  · rw [e1, depth0123_child, o1]
+    try rfl
+
+/-- The children of the numbered nodes of `tree0123`, in the table. -/
+lemma isKid0123 (n : Fin 2) (m : Fin 5) (c : Fin #star0123) :
+    tree0123.IsKid star0123_card (num0123 n) m c ↔
+      (starNode star0123 c ≠ {0, 1, 2, 3, 4} ∧ {0, 1, 2, 3, 4} = Finset.univ.image (vertsBefore n) ∧
+        starNode star0123 c ∩ Finset.univ.image (vertsBefore n) = tetT vertsBefore n m) := by
+  unfold StarTree.IsKid
+  rw [slotTet_num0123 n m, starNode_num0123 n]
+  rfl
+
+/-- **The glued children of `tree0123.toGlue` are those of the table `tabBefore`** (up to the numbering of the nodes). -/
+lemma kid0123 (n : Fin 2) (m : Fin 5) :
+    (tree0123.toGlue star0123_card (fun _ => 0) (o33 1)).kid (num0123 n) m =
+      (tabBefore.kid n m).map fun p => (num0123 p.1, p.2.1, p.2.2.1, p.2.2.2) := by
+  by_cases hnm : n = 0 ∧ m = 0
+  · obtain ⟨rfl, rfl⟩ := hnm
+    have hk : tree0123.IsKid star0123_card (num0123 0) 0 (num0123 1) := by
+      rw [isKid0123, starNode_num0123]; decide +kernel
+    refine (tree0123.toGlue_kid_some star0123_card _ _ (m' := 0) hk ?_ ?_).trans rfl
+    · intro c' hc'
+      rw [isKid0123] at hc'
+      have key : ∀ s ∈ star0123, (s ≠ {0, 1, 2, 3, 4} ∧ {0, 1, 2, 3, 4} = Finset.univ.image (vertsBefore 0) ∧
+          s ∩ Finset.univ.image (vertsBefore 0) = tetT vertsBefore 0 0) → s = Finset.univ.image (vertsBefore 1) := by
+        decide +kernel
+      apply starNode_injective star0123
+      rw [starNode_num0123]
+      exact key _ (starNode_mem _ c') hc'
+    · rw [slotTet_num0123, slotTet_num0123]
+      decide +kernel
+  · refine (tree0123.toGlue_kid_none star0123_card _ _ ?_).trans ?_
+    · rintro ⟨c, hc⟩
+      rw [isKid0123] at hc
+      have key : ∀ (n : Fin 2) (m : Fin 5) (s : Finset (Fin 6)), s ∈ star0123 → ¬ (n = 0 ∧ m = 0) →
+          ¬ (s ≠ {0, 1, 2, 3, 4} ∧ {0, 1, 2, 3, 4} = Finset.univ.image (vertsBefore n) ∧
+            s ∩ Finset.univ.image (vertsBefore n) = tetT vertsBefore n m) := by decide +kernel
+      exact key n m _ (starNode_mem _ c) hnm hc
+    · have key : ∀ n : Fin 2, ∀ m : Fin 5, ¬ (n = 0 ∧ m = 0) → tabBefore.kid n m = none := by decide +kernel
+      simp only [key n m hnm, Option.map_none]
+
 /-- **`wordBefore` is the glued band word of the table tree `tabBefore`** (the data of `tree0123.toGlue` at `o33 1`):
 the identification of `toGlue` with the table, as `word45_eq_tab`; the word of the table tree is `wordBeforeC`
 (`wordBeforeC_eq_tab`, a kernel computation). -/
 theorem wordBefore_eq_tab : wordBefore = wordBeforeTab := by
-  sorry
+  unfold wordBefore wordBeforeTab
+  have h := GlueTree.glueBand_relabel (tree0123.toGlue star0123_card (fun _ => 0) (o33 1)) tabBefore
+    (StarTree.faceLabs star0123_card) (labT vertsBefore) (StarTree.tetLabs star0123_card) (tetT vertsBefore) num0123
+    kind0123 (faceLabs_starNum star0123_card vertsBefore vertsBefore_mem vertsBefore_strictMono)
+    (fun n m => congrFun (tetLabs_starNum star0123_card vertsBefore vertsBefore_mem vertsBefore_strictMono n) m)
+    kid0123 2 0
+  rw [root0123_eq_num0123]
+  exact h
 
 /-- `wordBefore` is the concrete word `wordBeforeC`. -/
 theorem wordBefore_eq_wordBeforeC : wordBefore = wordBeforeC := wordBefore_eq_tab.trans wordBeforeC_eq_tab
