@@ -46,7 +46,7 @@ total derivative integrates to zero and the Chern–Simons action changes by `�
 number [15] {5}. The hedgehog `cos f + i sin f x̂·σ`, with `f` from `−π` at the
 origin to `0` outside a ball, satisfies these hypotheses and has winding number `1`; under it the action changes by
 exactly `−8π²κ` [16]. Hence `exp(i S_CS)` is invariant under it for every such field exactly
-when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes sign [17] {5}.
+when `4πκ` is an integer, and for the wrong level `κ = 1/(8π)` it changes sign [17] {5}. Toward the integrality of the winding number in general: for a map `f : E → E` differentiable on an open set, the critical values are null for every additive Haar measure, so every nonempty open set contains a regular value [31].
 
 For a moment map `μ` of a symplectic Lie group action, the kernel of `dμ` at a point is the symplectic orthogonal
 of the tangent space of the orbit through it [18] {3}.
@@ -150,6 +150,8 @@ local diffeomorphism near (1, p) [30].
     `Gauge.Reduction.ker_circleDiff`, `Gauge.Reduction.circle_reducedSpace_isSymplectic`
 30. Lightlike/Gauge/Reduction/FreeAction.lean - `Gauge.Reduction.infAction_injective`,
     `Gauge.Reduction.sliceMap`, `Gauge.Reduction.exists_sliceChart`
+31. Lightlike/Gauge/ChernSimons/RegularValues.lean - `Gauge.ChernSimons.addHaar_criticalValues_eq_zero`,
+    `Gauge.ChernSimons.exists_regularValue_mem`
 
 ## References
 
