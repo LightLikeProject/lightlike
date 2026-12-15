@@ -90,9 +90,13 @@ lemma exists_angleBr_ne (w : ℕ → Fin 2 → ℂ) (n : ℕ) (hw : ∀ a ≤ n,
   · apply hc; rw [Finset.mem_image]
     exact ⟨a, by simp; omega, by field_simp; linear_combination h⟩
 
+/-- Spinors vanishing beyond the gluon `m + 2`. -/
+def ZB (m : ℕ) (K : Kin) : Prop := ∀ t, m + 2 < t → K.1 t = 0 ∧ K.2 t = 0
+
 /-- **Lifting along the reduction**: every good kinematics of `m + 3` gluons is the reduction of a good kinematics of
 `m + 4` gluons. -/
-lemma exists_red_eq {m : ℕ} {K₀ : Kin} (h : KinOK m K₀) : ∃ K, KinOK (m + 1) K ∧ red K = K₀ := by
+lemma exists_red_eq {m : ℕ} {K₀ : Kin} (h : KinOK m K₀) (hz : ZB m K₀) :
+    ∃ K, KinOK (m + 1) K ∧ ZB (m + 1) K ∧ red K = K₀ := by
   have hne : ∀ a ≤ m + 2, K₀.2 a ≠ 0 := fun a ha h0 => by
     have := h.2 a (if a = 0 then 1 else 0) ha (by split_ifs <;> omega) (by split_ifs <;> omega)
     rw [h0] at this; simp [angleBr_eq] at this
@@ -112,7 +116,13 @@ lemma exists_red_eq {m : ℕ} {K₀ : Kin} (h : KinOK m K₀) : ∃ K, KinOK (m 
         exact h.2 _ _ (by split_ifs <;> omega) (by split_ifs <;> omega) (by split_ifs <;> omega)
   have h01 : angleBr (Lt 0) (Lt 1) ≠ 0 := hbr 0 1 (by omega) (by omega) (by omega)
   have h02 : angleBr (Lt 0) (Lt 2) ≠ 0 := hbr 0 2 (by omega) (by omega) (by omega)
-  refine ⟨(solveL (m + 1) l Lt, Lt), ⟨momRange_solveL (m + 1) l Lt h01, hbr⟩, ?_⟩
+  refine ⟨(solveL (m + 1) l Lt, Lt), ⟨momRange_solveL (m + 1) l Lt h01, hbr⟩, fun t ht => ?_, ?_⟩
+  · refine ⟨?_, ?_⟩
+    · show solveL (m + 1) l Lt t = 0
+      rw [solveL_of_two_le l Lt (show 2 ≤ t by omega)]
+      simp only [hl, show ¬ t ≤ 2 by omega, ite_false]; exact (hz (t - 1) (by omega)).1
+    · show Lt t = 0
+      simp only [hLt, show t ≠ 1 by omega, show t ≠ 0 by omega, ite_false]; exact (hz (t - 1) (by omega)).2
   have hLt' : redLt Lt = K₀.2 := by
     funext t; by_cases ht : t = 0
     · simp [redLt, hLt, ht]
