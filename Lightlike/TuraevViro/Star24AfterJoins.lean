@@ -14,7 +14,7 @@ import Lightlike.TuraevViro.Star24AfterChan
 # The 2-4 move at `0123`: the three joins, the free loop and the case identity (statements; QU2 case 0123, steps 3 to 6)
 
 Statements, compiled to check their types. The lemmas that carry the mathematics are stated without proof; the glue is proved from them
-(`star24Sum_after_eq_sum_term`, `chain_sum_eq` from the plain and twisted cores, `cyN_ne_zero`, `phase45_eq_split`, and the
+(`star24Sum_after_eq_sum_term`, `chain_sum_eq_supp` from the plain and twisted cores, `cyN_ne_zero`, `phase45_eq_split`, and the
 case theorem `star24_0123_case`). The route (after `star24Sum_after_eq_glueBand`, which writes the after side as the closed
 value of one glued band word `word45`, summed over the colours of the inner triangles `045, 145, 245, 345` and the cotree
 tetrahedra `0145, 0245, 0345`):
@@ -39,7 +39,11 @@ tetrahedra `0145, 0245, 0345`):
   (`star24_0123_case`), assembled from (a) to (e).
 
 The degenerate colourings (a leg of colour `0`, a channel at which the input word is not admissible) are not restricted
-out of the sums: they are the lemmas `chain_zero_leg` and `chain_term_vanish`, `chain_joined_vanish`.
+out of the sums: a leg of colour `0` is `chain_zero_leg`; off the source support `Supp45` (no colouring of the tree
+tetrahedra `1245, 1345, 2345`, which are summed inside the glued word, makes the star admissible) the words vanish:
+`word45c_closedVal_eq_zero_off_support` (V1, proved from `star45_core`) for the input word, and the hypotheses `hin`,
+`hout` of `chain_sum_eq_supp` for the words of the later steps (**V2, the open claim**). On the support every channel is
+admissible (`chainIn_chanOK_of_qAdm`, the hypothesis `hH`).
 -/
 
 open Finset Lightlike.TemperleyLieb
@@ -235,6 +239,68 @@ theorem star24Sum_after_eq_zero_of_not_outAdm {r : ℕ} (c : Finset (Fin 6) → 
     exact hne' (cyVertexAt_eq_zero_of_not_qAdm _ _ _ _ hn)
   exact outClause_of_net15jQAdm hN
 
+
+lemma tlDelta_ne_zero_of_le {r n : ℕ} (hr : 2 ≤ r) (hn : n ≤ r - 2) : (tlDelta r n : ℂ) ≠ 0 := by
+  unfold tlDelta
+  push_cast
+  exact mul_ne_zero (pow_ne_zero _ (by norm_num))
+    (Complex.ofReal_ne_zero.mpr (qnum_pos hr (by omega) (by omega)).ne')
+
+/-- **The source support of the star of `45`** at the inner colours `a, b, d, e` (triangles `045, 145, 245, 345`) and
+`t₁, t₂, t₃` (cotree tetrahedra `0145, 0245, 0345`): some colours `t₄, t₅, t₆ ≤ r - 2` of the tree tetrahedra
+`1245, 1345, 2345` make the four 4-simplices of the star admissible within the level. -/
+def Supp45 (r : ℕ) (c : Finset (Fin 6) → ℕ) (a b d e t₁ t₂ t₃ : ℕ) : Prop :=
+  ∃ t₄ t₅ t₆ : ℕ, t₄ ≤ r - 2 ∧ t₅ ≤ r - 2 ∧ t₆ ≤ r - 2 ∧
+    ∀ s (hs : s ∈ star45), Net15jQAdm r (vertJ (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) s (star45_card s hs))
+      (vertI (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) s (star45_card s hs))
+
+/-- **The glued word of the star of `45` vanishes off the source support** (V1): with the outer triads admissible, the
+inner colours within the level and the three cotree weights nonzero, if no colouring of the tree tetrahedra makes the four
+4-simplices admissible, the closed value of `word45c` is `0`. From `star45_core`: the sum over the tree colours of the star
+weight is `0` (a vertex of each term is off `qAdm`), and the other factors of the right side are nonzero. -/
+theorem word45c_closedVal_eq_zero_off_support {r : ℕ} (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2)
+    (hout : star45OutAdm r c) {a b d e t₁ t₂ t₃ : ℕ} (ha : a ≤ r - 2) (hb : b ≤ r - 2) (hd : d ≤ r - 2) (he : e ≤ r - 2)
+    (ht₁ : t₁ ≤ r - 2) (ht₂ : t₂ ≤ r - 2) (ht₃ : t₃ ≤ r - 2)
+    (hW₁ : cyTetWeight r (sc45 c a b d e t₁ t₂ t₃) {0, 1, 4, 5} ≠ 0)
+    (hW₂ : cyTetWeight r (sc45 c a b d e t₁ t₂ t₃) {0, 2, 4, 5} ≠ 0)
+    (hW₃ : cyTetWeight r (sc45 c a b d e t₁ t₂ t₃) {0, 3, 4, 5} ≠ 0)
+    (hS : ¬ Supp45 r c a b d e t₁ t₂ t₃) :
+    closedVal (BWord.eval (aHalf (-(Real.pi / r))) (sc45 c a b d e t₁ t₂ t₃) word45c) = 0 := by
+  have hr : 2 ≤ r := by omega
+  have key := star45_core hr3 c hc hout a b d e t₁ t₂ t₃ ha hb hd he ht₁ ht₂ ht₃
+  have hL : ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
+      cyStarW r {4, 5} {4, 5}ᶜ (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) = 0 := by
+    refine sum_eq_zero fun t₆ h₆ => sum_eq_zero fun t₅ h₅ => sum_eq_zero fun t₄ h₄ => ?_
+    simp only [mem_range] at h₆ h₅ h₄
+    unfold cyStarW
+    refine mul_eq_zero_of_right _ ?_
+    rw [union_compl_fin6]
+    by_contra hne
+    apply hS
+    refine ⟨t₄, t₅, t₆, by omega, by omega, by omega, fun s hs => ?_⟩
+    obtain ⟨v, hv, rfl⟩ : ∃ v ∈ ({4, 5} : Finset (Fin 6))ᶜ, s = univ.erase v := by
+      simp only [star45, mem_insert, mem_singleton] at hs
+      rcases hs with rfl | rfl | rfl | rfl
+      · exact ⟨0, by decide, by decide⟩
+      · exact ⟨1, by decide, by decide⟩
+      · exact ⟨2, by decide, by decide⟩
+      · exact ⟨3, by decide, by decide⟩
+    have hne' := (prod_ne_zero_iff.1 hne) v hv
+    by_contra hn
+    exact hne' (cyVertexAt_eq_zero_of_not_qAdm _ _ _ _ hn)
+  rw [hL, glueBand_tree45, word45_eq_word45c] at key
+  have hP : (phase45 (-(Real.pi / r)) (star24Col c a b d e t₁ t₂ t₃ 0 0 0))⁻¹ ≠ 0 :=
+    inv_ne_zero (phase45_ne_zero _ _)
+  have h₁ : (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 1, 4, 5} : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr hW₁
+  have h₂ : (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 2, 4, 5} : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr hW₂
+  have h₃ : (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 3, 4, 5} : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr hW₃
+  have hpre := mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
+    (tlDelta_ne_zero_of_le hr ha) (tlDelta_ne_zero_of_le hr hb)) (tlDelta_ne_zero_of_le hr hd))
+    (tlDelta_ne_zero_of_le hr he)) h₁) h₂) h₃) hP
+  exact (mul_eq_zero.mp key.symm).resolve_left hpre
 
 /-! ### (a) A step of a join -/
 
@@ -478,24 +544,6 @@ theorem chain_stopCol (r : ℕ) (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, ν
   obtain ⟨n, -, hn⟩ := hch
   exact stopCol_of_check hlev (chain_check k) hn.1
 
-/-- **Term vanishing at the channels where the input word is not admissible**: at a channel colour `c` of the run `e₀` for which the input word is not admissible (or leaves the level), both the closed
-value of the input word and that of the stop word vanish (a vertex of the word has an inadmissible triad). The sums are
-unchanged. **PROXY**: the vanishing of a closed band word at an inadmissible triad is not in the library. -/
-theorem chain_term_vanish (r : ℕ) (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, ν F ≤ r - 2) (c : ℕ)
-    (hc : ¬ ChanOK r (Function.update ν (chainData k).e₀ c) (chainIn k)) :
-    closedVal (BWord.eval (aHalf (-(Real.pi / r))) (Function.update ν (chainData k).e₀ c) (chainIn k)) = 0 ∧
-      closedVal (BWord.eval (aHalf (-(Real.pi / r))) (Function.update ν (chainData k).e₀ c) (chainData k).stop) = 0 := by
-  sorry
-
-/-- **The joined word vanishes when no channel is admissible**: with legs of colour at least `1` and the input word
-inadmissible at every channel colour, the closed value of the joined word is `0`, the value of the (empty) channel sum. -/
-theorem chain_joined_vanish (r : ℕ) (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, ν F ≤ r - 2) (hx : 1 ≤ ν (chainData k).x)
-    (hy : 1 ≤ ν (chainData k).y)
-    (hno : ∀ n ∈ joinChans r (ν (chainData k).x) (ν (chainData k).y),
-      ¬ ChanOK r (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainIn k)) :
-    closedVal (BWord.eval (aHalf (-(Real.pi / r))) ν (chainData k).out) = 0 := by
-  sorry
-
 /-- **The zero-leg step** (cf. `closedVal_mid_band_Qab_zero_leg`): when a leg of
 the stop has colour `0` the stop has one channel and the channel idempotent is the pair projector, so the channel sum is
 the closed value of the joined word. The walk equality at the one channel is the hypothesis `hw` (an instance of
@@ -548,39 +596,52 @@ theorem step_core {r : ℕ} (hr : 2 ≤ r) (ν : Lab → ℕ) (w : BWord Lab) (s
         (hlev _) hB hpy hpx hcl hadmT hadmB hbndT hbndB hw rfl
       simpa [stepWt, StepData.out, joinedWord, joinChans, htw] using this
 
-/-- **A step is the core**: the channel sum of the input word with the weight `κ⁻¹` (times the twist eigenvalue, its
-inverse, or nothing) is the closed value of the joined word, at every colouring of the family within the level. From the
-plain core, the twisted core and its inverse (at colourings with legs `≥ 1` and an admissible channel), and the lemmas
-`chain_zero_leg`, `chain_term_vanish`, `chain_joined_vanish` at the others. -/
-theorem chain_sum_eq {r : ℕ} (hr : 2 ≤ r) (k : Fin 6) {ι : Type} {dom : ι → Prop} {ν : ι → Lab → ℕ}
-    (js : JoinStep r dom ν (chainIn k) (chainData k)) {i : ι} (hi : dom i) (hlev : ∀ F, ν i F ≤ r - 2) :
+/-- A step over a family restricts to a smaller domain (used to restrict the steps of `JoinChain` to the colourings
+where the pending cotree weights are nonzero). -/
+lemma JoinStep.mono {r : ℕ} {ι : Type} {dom dom' : ι → Prop} {ν : ι → Lab → ℕ} {w : BWord Lab} {s : StepData}
+    (js : JoinStep r dom ν w s) (h : ∀ i, dom' i → dom i) : JoinStep r dom' ν w s :=
+  ⟨fun i hi => js.hwalk i (h i hi)⟩
+
+/-- **A step is the core, with the source support** : `Sp` is a
+predicate on the colourings of the family (the source support). On `Sp`, every channel of the input word is admissible
+(`hH`, the lemma `chainIn_chanOK_of_qAdm`); off `Sp`, the input word vanishes at every channel (`hin`) and the joined
+word vanishes (`hout`); `hin`, `hout` are the open claim V2 (the joined words vanish off the source support), V1 for
+the input word `word45c`. Then the weighted channel sum is the closed value of the joined word at every colouring of the
+family within the level. -/
+theorem chain_sum_eq_supp {r : ℕ} (hr : 2 ≤ r) (k : Fin 6) {ι : Type} {dom : ι → Prop} {ν : ι → Lab → ℕ}
+    (js : JoinStep r dom ν (chainIn k) (chainData k)) (Sp : (Lab → ℕ) → Prop)
+    (hH : ∀ i, dom i → Sp (ν i) → ∀ n ∈ joinChans r (ν i (chainData k).x) (ν i (chainData k).y),
+      ChanOK r (Function.update (ν i) (chainData k).e₀ (ν i (chainData k).x + ν i (chainData k).y - 2 * n)) (chainIn k))
+    (hin : ∀ i, dom i → ¬ Sp (ν i) → ∀ n ∈ joinChans r (ν i (chainData k).x) (ν i (chainData k).y),
+      closedVal (BWord.eval (aHalf (-(Real.pi / r)))
+        (Function.update (ν i) (chainData k).e₀ (ν i (chainData k).x + ν i (chainData k).y - 2 * n)) (chainIn k)) = 0)
+    (hout : ∀ i, dom i → ¬ Sp (ν i) → closedVal (BWord.eval (aHalf (-(Real.pi / r))) (ν i) (chainData k).out) = 0)
+    {i : ι} (hi : dom i) (hlev : ∀ F, ν i F ≤ r - 2) :
     ∑ n ∈ joinChans r (ν i (chainData k).x) (ν i (chainData k).y),
         (kapRec (Lightlike.TV.qE (-(Real.pi / r))) (ν i (chainData k).x) (ν i (chainData k).y) n)⁻¹ *
           stepWt (-(Real.pi / r)) (ν i (chainData k).x) (ν i (chainData k).y) n (chainData k).tw *
           closedVal (BWord.eval (aHalf (-(Real.pi / r)))
             (Function.update (ν i) (chainData k).e₀ (ν i (chainData k).x + ν i (chainData k).y - 2 * n)) (chainIn k)) =
       closedVal (BWord.eval (aHalf (-(Real.pi / r))) (ν i) (chainData k).out) := by
-  have hst := chain_static k
+  by_cases hS : Sp (ν i)
+  swap
+  · rw [hout i hi hS]
+    exact Finset.sum_eq_zero fun n hn => by rw [hin i hi hS n hn, mul_zero]
   have hw := js.hwalk i hi hlev
   by_cases h0 : ν i (chainData k).x = 0 ∨ ν i (chainData k).y = 0
   · exact chain_zero_leg hr k (ν i) hlev h0 hw
   push Not at h0
   have hx : 1 ≤ ν i (chainData k).x := Nat.one_le_iff_ne_zero.2 h0.1
   have hy : 1 ≤ ν i (chainData k).y := Nat.one_le_iff_ne_zero.2 h0.2
-  by_cases hex : ∃ n ∈ joinChans r (ν i (chainData k).x) (ν i (chainData k).y),
-      ChanOK r (Function.update (ν i) (chainData k).e₀ (ν i (chainData k).x + ν i (chainData k).y - 2 * n)) (chainIn k)
-  swap
-  · push Not at hex
-    rw [chain_joined_vanish r k (ν i) hlev hx hy hex]
-    refine Finset.sum_eq_zero fun n hn => ?_
-    rw [(chain_term_vanish r k (ν i) hlev _ (hex n hn)).1, mul_zero]
-  have hcol := chain_stopCol r k (ν i) hlev hx hy hex
-  refine step_core hr (ν i) (chainIn k) (chainData k) hst hcol hx hy hlev fun n hn => ?_
-  by_cases hok : ChanOK r (Function.update (ν i) (chainData k).e₀ (ν i (chainData k).x + ν i (chainData k).y - 2 * n))
-      (chainIn k)
-  · exact hw n hn hok
-  · have := chain_term_vanish r k (ν i) hlev _ hok
-    rw [this.1, this.2]
+  have hmem : min (ν i (chainData k).x) (ν i (chainData k).y) ∈
+      joinChans r (ν i (chainData k).x) (ν i (chainData k).y) := by
+    have h1 := hlev (chainData k).x
+    have h2 := hlev (chainData k).y
+    simp only [joinChans, mem_filter, mem_range]
+    omega
+  have hcol := chain_stopCol r k (ν i) hlev hx hy ⟨_, hmem, hH i hi hS _ hmem⟩
+  exact step_core hr (ν i) (chainIn k) (chainData k) (chain_static k) hcol hx hy hlev
+    fun n hn => hw n hn (hH i hi hS n hn)
 
 
 /-! ### The colourings of the steps and the weights left by each join -/
@@ -735,7 +796,10 @@ theorem phaseJ1_eq_J3 (r : ℕ) (θ : ℝ) (C : Finset (Fin 6) → ℕ) (h₃ : 
 Step 1 (`stepJ1a`) sums the run `345` with legs `(035, 0345)`, step 2 (`stepJ1b`) the run `0345` with legs `(034, 045)`; both
 stops reversed (the cable passed the crossed slot), both closed by `X false` (`stepJ1a_tw`, `stepJ1b_tw`). The state-sum
 weights `Δ_e W(0345) phase45⁻¹` are `κ⁻¹ κ⁻¹ (λ¹ λ²)⁻¹ phaseJ1⁻¹` (`tlDelta_mul_tetWeight_eq_kap`, `phase45_eq_J1`). The
-hypotheses are the two walks (`JoinStep`: the words and the cuts are concrete). -/
+hypotheses are the two walks (`JoinStep`: the words and the cuts are concrete).
+Proof plan: each step is `chain_sum_eq_supp` on `JoinStep.mono` of the field of `JoinChain`, restricted to the colourings
+with the pending cotree weights nonzero (where one vanishes, both sides carry that zero weight); there `Sp` is the
+source support, `hin`/`hout` are V2 (open). -/
 theorem join1 {r : ℕ} (hr3 : 3 ≤ r) {c : Finset (Fin 6) → ℕ} (hc : ∀ F, c F ≤ r - 2) (hout : star45OutAdm r c)
     (s₁ : JoinStep r (inR r) (nuA c) word45c stepJ1a) (s₂ : JoinStep r (inR r) (nuB c) stepJ1a.out stepJ1b)
     (a b d t₁ t₂ : ℕ) (ha : a < r - 1) (hb : b < r - 1) (hd : d < r - 1) (ht₁ : t₁ < r - 1) (ht₂ : t₂ < r - 1) :
@@ -745,7 +809,10 @@ theorem join1 {r : ℕ} (hr3 : 3 ≤ r) {c : Finset (Fin 6) → ℕ} (hc : ∀ F
 /-- **J2 (matched, plain core)**: join the tetrahedron `0245` along the triangle `245`. Step 1 (`stepJ2a`) sums the run `245`
 with legs `(025, 0245)`, step 2 (`stepJ2b`) the run `0245` with legs `(024, 045)`; both stops matched, the joined words carry
 no crossing. The weights `Δ_d W(0245)` are `κ⁻¹ κ⁻¹` and `phase45` does not read `245` or `0245`. The hypotheses are the two
-walks. -/
+walks.
+Proof plan: each step is `chain_sum_eq_supp` on `JoinStep.mono` of the field of `JoinChain`, restricted to the colourings
+with the pending cotree weights nonzero (where one vanishes, both sides carry that zero weight); there `Sp` is the
+source support, `hin`/`hout` are V2 (open). -/
 theorem join2 {r : ℕ} (hr3 : 3 ≤ r) {c : Finset (Fin 6) → ℕ} (hc : ∀ F, c F ≤ r - 2) (hout : star45OutAdm r c)
     (s₃ : JoinStep r (inR r) (nuB c) stepJ1b.out stepJ2a) (s₄ : JoinStep r (inR r) (nuC c) stepJ2a.out stepJ2b)
     (a b t₁ : ℕ) (ha : a < r - 1) (hb : b < r - 1) (ht₁ : t₁ < r - 1) :
@@ -756,7 +823,10 @@ theorem join2 {r : ℕ} (hr3 : 3 ≤ r) {c : Finset (Fin 6) → ℕ} (hc : ∀ F
 the run `145` with legs `(0145, 015)`, step 2 (`stepJ3b`) the run `0145` with legs `(045, 014)`; both stops reversed, both
 closed by `X true` (`stepJ3a_tw`, `stepJ3b_tw`). The remaining weights `Δ_b W(0145) phaseJ1⁻¹` are
 `κ⁻¹ κ⁻¹ λ³ λ⁴ phaseK3⁻¹` (`phaseJ1_eq_J3`). The leg `045` of step 2 is the cable that closes on itself: the loop of
-`join_loop`. The hypotheses are the two walks. -/
+`join_loop`. The hypotheses are the two walks.
+Proof plan: each step is `chain_sum_eq_supp` on `JoinStep.mono` of the field of `JoinChain`, restricted to the colourings
+with the pending cotree weights nonzero (where one vanishes, both sides carry that zero weight); there `Sp` is the
+source support, `hin`/`hout` are V2 (open). -/
 theorem join3 {r : ℕ} (hr3 : 3 ≤ r) {c : Finset (Fin 6) → ℕ} (hc : ∀ F, c F ≤ r - 2) (hout : star45OutAdm r c)
     (s₅ : JoinStep r (inR r) (nuC c) stepJ2b.out stepJ3a) (s₆ : JoinStep r (inR r) (nuD c) stepJ3a.out stepJ3b)
     (a : ℕ) (ha : a < r - 1) :
