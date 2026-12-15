@@ -2414,6 +2414,7 @@ tasks:
     decl: "Lightlike.OperatorAlgebras.momentumMin_deficiency"
     duplicate_of: "LL-0166"
     promoted_to: "Lightlike.OperatorAlgebras.deficiency_indices_momentumMin"
+    partial: "LL-0166"
     routes: ["The adjoint of -i d/dx on C_c^∞(0,1) is -i d/dx on H¹(0,1) (weak derivative); ker(A† ∓ i) is spanned by exp(∓x), found by solving the ODE for an absolutely continuous function; density of C_c^∞(0,1) in L²(0,1) (Mathlib: density of compactly supported smooth functions in Lp)."]
     labels: ["proof-task", "area: operator-algebras", "size: M", "intermediate"]
   - id: "T-OP1-P6"
@@ -2434,6 +2435,7 @@ tasks:
     decl: "Lightlike.OperatorAlgebras.momentumGraph_closure_eq"
     duplicate_of: "LL-0167"
     promoted_to: "Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq"
+    partial: "LL-0167"
     routes: ["Mollification: for f in C²_c(0,1), f * ρ_ε is C_c^∞(0,1) for small ε, and f * ρ_ε → f and (f * ρ_ε)' = f' * ρ_ε → f' in L²(0,1), so every graph point of the C² operator is a limit of graph points of the C_c^∞ operator; the other inclusion is monotonicity (momentumGraphSmooth_le). Needs: convolution with a mollifier commutes with the derivative and converges in L² (Mathlib: ContDiffBump, convolution approximation of the identity)."]
     labels: ["proof-task", "area: operator-algebras", "size: M", "intermediate"]
   - id: "T-OP1-P7"
