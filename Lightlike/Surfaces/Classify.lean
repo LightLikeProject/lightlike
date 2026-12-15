@@ -470,7 +470,9 @@ counts the planes after the first (`euler2_stdModel_false` gives `1 − k` for `
 theorem euler2_stdModel_genus :
     (∀ g : ℕ, euler2 (stdModel true g) = 2 - 2 * (g : ℤ)) ∧
       ∀ g : ℕ, 1 ≤ g → euler2 (stdModel false (g - 1)) = 2 - (g : ℤ) := by
-  sorry
+  refine ⟨fun g => euler2_stdModel_true g, fun g hg => ?_⟩
+  rw [euler2_stdModel_false]
+  omega
 
 /-- **The standard model is unique**: a complex related by moves to two placed standard models
 has the same model twice (moves preserve orientability and the Euler characteristic). -/
