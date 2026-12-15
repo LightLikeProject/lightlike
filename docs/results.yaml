@@ -8276,9 +8276,9 @@
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (7.149)", check: "irreducible mass"}
-      - {ref: carroll-1997, location: "eq. (7.152)", check: "irreducible"}
+      - {ref: carroll-1997, location: "eq. (7.152)", check: "extreme Kerr black hole"}
   review: kernel-checked
-  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Comparison with the source at the cited location pending."
+  note: "The locked statement of a proof task, proven there and promoted into the library with its proof. Carroll states this case after eq. (7.152): the best one can do is to start with an extreme Kerr black hole, from which approximately 29% of its mass can be extracted. At J = M² the horizon is r₊ = M and (7.149) gives M_irr = M/√2, so M − M_irr = (1 − 1/√2)M; the 29% is proved as 0.29 < 1 − √2/2 < 0.30."
   since: unreleased
 - id: LL-0625
   title: "Push-up, first form: y ∈ I⁺(x), z ∈ J⁺(y) imply z ∈ I⁺(x)"
@@ -9329,7 +9329,8 @@
   area: GR
   file: Lightlike/GR/ParkeTaylorRecFamily.lean
   decls: [Lightlike.SpinorHelicity.isBCFWFamilyMHV_recFamily, Lightlike.SpinorHelicity.recFamily]
-  status: proven
+  status: partial
+  gap: "special case of LL-0393: Elvang–Huang (2.77) states the three-point MHV amplitudes in general; the Lean gives one non-vacuity instance (the family recFamily built from those seeds by the BCFW recursions of LL-0267), and no source location states this instance."
   tier: established
   source:
     refs:
@@ -9356,7 +9357,8 @@
   area: GR
   file: Lightlike/GR/BCFWBadShift.lean
   decls: [Lightlike.SpinorHelicity.badShift_residue_misses, Lightlike.SpinorHelicity.goodShift_residue_recovers, Lightlike.SpinorHelicity.badAmp_eq, Lightlike.SpinorHelicity.goodAmp_eq]
-  status: proven
+  status: partial
+  gap: "special case of LL-0394: Elvang–Huang (3.11) states the large-z behaviour of every shift type; the Lean checks one bad [+,−⟩ shift and one good [−,+⟩ shift of the four-gluon Parke–Taylor amplitude at one explicit point, and no source location states this instance."
   tier: established
   source:
     refs:
