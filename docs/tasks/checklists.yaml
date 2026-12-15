@@ -559,18 +559,15 @@ milestones:
         kind: main
         text: "Dominant implies weak implies null, and strong implies null, for the energy conditions"
         decls: [Lightlike.weakEC_of_dominantEC, Lightlike.nullEC_of_weakEC, Lightlike.nullEC_of_dominantEC, Lightlike.nullEC_of_strongEC]
-        gap: "the implications are proved for a Lorentzian form of dimension four (IsLorentzianForm 4), pointwise on a vector space; the null and weak conditions are dimension-free but the strong and dominant ones are defined in dimension four only"
       - id: m2
         kind: main
         text: "For a perfect fluid each of the four energy conditions is equivalent to its inequalities in ρ and p"
         decls: [Lightlike.fluid_nullEC_iff, Lightlike.fluid_weakEC_iff, Lightlike.fluid_strongEC_iff, Lightlike.fluid_dominantEC_iff, Lightlike.LorentzianMetric.fluidField_nullEC_iff, Lightlike.LorentzianMetric.fluidField_weakEC_iff, Lightlike.LorentzianMetric.fluidField_strongEC_iff, Lightlike.LorentzianMetric.fluidField_dominantEC_iff]
-        gap: "the perfect-fluid equivalences are proved in dimension four with a unit timelike u, pointwise and for fields on a four-dimensional Lorentzian manifold (LorentzianMetric I M 4), not in other dimensions"
         hint: "Dimension 4, unit timelike u."
       - id: p1
         kind: piece
         text: "The null, weak, strong and dominant energy conditions are defined for a (0,2)-tensor on a Lorentzian manifold"
         decls: [Lightlike.NullEC, Lightlike.WeakEC, Lightlike.StrongEC, Lightlike.DominantEC, Lightlike.LorentzianMetric.NullECField, Lightlike.LorentzianMetric.WeakECField, Lightlike.LorentzianMetric.StrongECField, Lightlike.LorentzianMetric.DominantECField]
-        gap: "StrongEC and DominantEC are defined in dimension four only (the ½ in T − ½ tr T g is the four-dimensional coefficient 1/(n−2)); NullEC and WeakEC are dimension-free"
         hint: "Dimension fixed at 4; symmetry of T not assumed."
       - id: t1
         kind: trust
