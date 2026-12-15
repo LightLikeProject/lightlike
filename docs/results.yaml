@@ -3658,7 +3658,8 @@
   area: GR
   file: Lightlike/GR/ParkeTaylorAll.lean
   decls: [Lightlike.SpinorHelicity.IsBCFWFamilyMHV, Lightlike.SpinorHelicity.parkeTaylor_bcfw_far, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv']
-  status: conditional
+  status: partial
+  gap: "derive the BCFW recursion from the large-z falloff (Elvang–Huang (3.11)) rather than assume it: the Lean takes the single-diagram recursions of the family (IsBCFWFamilyMHV) as a hypothesis"
   hypotheses: [Lightlike.SpinorHelicity.IsBCFWFamilyMHV]
   tier: established
   source:
