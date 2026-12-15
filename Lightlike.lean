@@ -595,6 +595,8 @@ import Lightlike.GR.MHVFive
 import Lightlike.GR.MHVFiveAmplitude
 import Lightlike.GR.MHVFour
 import Lightlike.GR.MHVMax
+import Lightlike.GR.MHVChart
+import Lightlike.GR.MHVDense
 import Lightlike.GR.TestsMHVFive
 import Lightlike.GR.TestsMHVInduction
 import Lightlike.GR.TestsMHVSeven
