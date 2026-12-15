@@ -542,4 +542,68 @@ theorem amplitudeI_wrong_face :
       weightWrong_col0, amplitudeI_sphere6_low_spin]
     norm_num
 
+
+/-- **The EPRL state sum at `γ = 1` with the face amplitude squared**: `amplitudeI 1 K cut` with each face amplitude
+`faceAmp 1 J = J + 1` replaced by `(J + 1)²`, everything else (edge amplitudes, sorted-basis vertices, cutoff)
+unchanged. -/
+noncomputable def amplitudeIFaceSq {V : Type*} [LinearOrder V] (K : Complex4 V) (cut : Finset V → ℕ) : ℂ :=
+  ∑ c ∈ K.tris.pi (fun f => range (cut f + 1)),
+    (∏ f ∈ K.tris, ((EPRL.faceAmp 1 (Lightlike.PR.extS K.tris c f) : ℂ)) ^ 2) *
+      (∏ _t ∈ K.tets, (EPRL.edgeAmp : ℂ)) *
+      ∑ i ∈ Fintype.piFinset (tetBoxI K (Lightlike.PR.extS K.tris c)),
+        ∏ s : K.simps, vertexI 1 K (Lightlike.PR.extS K.tris c) i s
+
+/-- The vertex sum of a colouring at `γ = 1` is the intrinsic tetrahedron sum, for an incidence bijection. -/
+lemma sum_vertexI_one_eq_tetSum {V : Type*} [LinearOrder V] (K : Complex4 V) (col : Finset V → ℕ)
+    (e : K.tets × Bool ≃ K.simps × Fin 5) (he : ∀ t b, incTet K (e (t, b)) = t) :
+    ∑ i ∈ Fintype.piFinset (tetBoxI K col), ∏ s : K.simps, vertexI 1 K col i s =
+      ((∑ i ∈ Fintype.piFinset (fun t : K.tets =>
+          range (complexJ K col (e (t, false)).1 (e (t, false)).2 ((e (t, false)).2.succAbove 0) +
+            complexJ K col (e (t, false)).1 (e (t, false)).2 ((e (t, false)).2.succAbove 1) + 1)),
+        tetSumTerm K col i : ℝ) : ℂ) := by
+  have hbox : tetBoxI K col = fun t =>
+      range (complexJ K col (e (t, false)).1 (e (t, false)).2 ((e (t, false)).2.succAbove 0) +
+        complexJ K col (e (t, false)).1 (e (t, false)).2 ((e (t, false)).2.succAbove 1) + 1) := by
+    funext t
+    rw [complexJ_succAbove, complexJ_succAbove, he t false]
+    rfl
+  rw [hbox, Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  unfold tetSumTerm
+  rw [Complex.ofReal_prod]
+  exact Finset.prod_congr rfl fun s _ => vertexI_one K _ i s
+
+/-- The wrong-face weight of an extended colouring: the face factor `(J + 1)²` only sees the triangle colours. -/
+lemma weightWrong_extL (K : Complex4 (Fin 6)) (col : Finset (Fin 6) → ℕ) (L : K.tets → ℕ) :
+    weightWrong K (extL K col L) =
+      (∏ f ∈ K.tris, ((col f : ℝ) + 1) ^ 2) * ∏ s : K.simps, simpW (extL K col L) s.1 := by
+  unfold weightWrong
+  rw [Finset.prod_coe_sort K.simps (fun s => simpW (extL K col L) s)]
+  congr 1
+  exact Finset.prod_congr rfl fun f hf => by rw [extL_of_mem_tris K _ L hf]
+
+/-- **The EPRL state sum with the squared face amplitude is the signed Ooguri sum with the weight `weightWrong`**
+(face weight `(J + 1)²`), for every incidence bijection of a complex on six vertices. -/
+theorem amplitudeIFaceSq_eq_signedSum (K : Complex4 (Fin 6)) (e : K.tets × Bool ≃ K.simps × Fin 5)
+    (he : ∀ t b, incTet K (e (t, b)) = t) (cut : Finset (Fin 6) → ℕ) :
+    amplitudeIFaceSq K cut = ((signedSum K cut e (weightWrong K) : ℝ) : ℂ) := by
+  unfold amplitudeIFaceSq signedSum
+  rw [Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [sum_vertexI_one_eq_tetSum K _ e he, complex_tetSum_labels_ooguri_explicit K _ e he]
+  simp only [weightWrong_extL, EPRL.faceAmp_one, EPRL.edgeAmp, Nat.cast_one, Finset.prod_const_one, mul_one]
+  push_cast
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun L _ => by ring
+
+/-- **t2 for the EPRL state sum itself: with the face amplitude `(J + 1)²` instead of `J + 1` the EPRL state sum at
+`γ = 1` on the boundary of the 5-simplex with the bone cutoff is `1 + 64 = 65`**, not the `5` of
+`amplitudeI_sphere6_low_spin`. -/
+theorem amplitudeIFaceSq_sphere6 :
+    amplitudeIFaceSq sphere6 col0 = 65 ∧ amplitudeIFaceSq sphere6 col0 ≠ amplitudeI 1 sphere6 col0 := by
+  obtain ⟨e, he⟩ := exists_complex_incidence sphere6 sphere6_checks.2.2
+  rw [amplitudeIFaceSq_eq_signedSum sphere6 e he, signedSum_col0 e he (weightWrong sphere6)
+    (fun col col' h => weightWrong_congr sphere6 h), weightWrong_zero, weightWrong_col0, amplitudeI_sphere6_low_spin]
+  norm_num
+
 end Lightlike.SpinFoam.EPRLStateSum.Trust
