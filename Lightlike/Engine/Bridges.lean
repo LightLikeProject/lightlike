@@ -1,6 +1,7 @@
 import Lightlike.Engine.Eval
 import Lightlike.TemperleyLieb.ReflectionQ
 import Lightlike.TemperleyLieb.BandWord
+import Lightlike.TemperleyLieb.CrossingRotate
 
 /-!
 # Bridges from engine words to the library's words
@@ -138,7 +139,49 @@ with the crossing coefficient of the sense `σ`. -/
 theorem evalRaw_eq_evalWordQ (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (σ : Sense)
     {X : List L} {w : Word L S} {G : List TemperleyLieb.Gen} (h : Word.toGen ν σ X w = some G) :
     Word.evalRawFrom a ν D X w = evalWordQ a (σ.coef a) G := by
-  sorry
+  induction w generalizing X G with
+  | nil =>
+    simp only [Word.toGen, Option.some.injEq] at h
+    subst h
+    simp [Word.evalRawFrom, evalWordQ]
+  | cons s w ih =>
+    obtain ⟨j, g⟩ := s
+    -- one slice: its translated operator is the last factor of `evalWordQ`
+    have step : ∀ g' : TemperleyLieb.Gen,
+        sh (colSum ν (X.take j)) (g.opRaw a ν D) = g'.evalQ a (σ.coef a) →
+        (∃ rest, Word.toGen ν σ ((⟨j, g⟩ : Slice L S).apply X) w = some rest ∧ rest ++ [g'] = G) →
+        Word.evalRawFrom a ν D X (⟨j, g⟩ :: w) = evalWordQ a (σ.coef a) G := by
+      rintro g' hg ⟨rest, hr, rfl⟩
+      rw [Word.evalRawFrom, ih hr, evalWordQ, evalWordQ, List.map_append, List.prod_append, List.map_singleton,
+        List.prod_singleton, hg]
+    cases g with
+    | cup ℓ =>
+      simp [Word.toGen, Option.bind_eq_some_iff] at h
+      refine step _ ?_ h
+      simp only [Gen.opRaw, TemperleyLieb.Gen.evalQ]
+      rw [sh_nestCup, zero_add]
+    | cap ℓ =>
+      simp [Word.toGen, Option.bind_eq_some_iff] at h
+      refine step _ ?_ h
+      simp only [Gen.opRaw, Gen.op, TemperleyLieb.Gen.evalQ]
+      rw [sh_nestCap, zero_add]
+    | V x y e =>
+      simp [Word.toGen, Option.bind_eq_some_iff] at h
+      exact step _ rfl h
+    | W x y e =>
+      simp [Word.toGen, Option.bind_eq_some_iff] at h
+      exact step _ rfl h
+    | X ℓ m s' =>
+      by_cases hs : s' = σ
+      · subst hs
+        simp [Word.toGen, Option.bind_eq_some_iff] at h
+        refine step _ ?_ h
+        simp only [Gen.opRaw, TemperleyLieb.Gen.evalQ]
+        cases s' <;> exact sh_bundleX_gen a _ _ _ _
+      · simp [Word.toGen, hs] at h
+    | jw ℓ => simp [Word.toGen] at h
+    | tw ℓ s' => simp [Word.toGen] at h
+    | coupon c => simp [Word.toGen] at h
 
 /-- **Bridge (i), band words**: the projector-free evaluation of a closed word is `BWord.eval` of its translation. -/
 theorem evalRaw_eq_bandEval [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k))
