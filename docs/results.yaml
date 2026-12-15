@@ -5337,7 +5337,7 @@
 - id: LL-0395
   title: "The colour-ordered Feynman amplitudes with at most one negative-helicity gluon vanish: if all polarizations are bispinors with a common angle spinor the Berends-Giele amplitude is 0 (all-plus amplitude with a common reference spinor), and the single-minus amplitude is 0 when the positive gluons share one reference spinor and the negative gluon has its own, by the gauge invariance (Ward identity) and the common-angle-spinor gauge"
   area: GR
-  file: Lightlike/GR/MHVVanishing.lean
+  file: Lightlike/GR/MHVRefs.lean
   decls: [Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle, Lightlike.SpinorHelicity.bgAmplitude_allPlus, Lightlike.SpinorHelicity.bgAmplitude_oneMinus, Lightlike.SpinorHelicity.bgAmplitude_update_add_mom, Lightlike.SpinorHelicity.bgAmplitude_allPlus_refs, Lightlike.SpinorHelicity.bgAmplitude_oneMinus_refs]
   status: proven
   tier: established

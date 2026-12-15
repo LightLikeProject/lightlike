@@ -12,6 +12,12 @@ momenta, nonvanishing channel propagators and nonvanishing reference brackets.
 
 The three-gluon amplitudes with general references are `bgAmplitude_three_mmp_gen` and `bgAmplitude_three_ppm_gen`
 (`MHVThreeGen.lean`).
+
+The vanishing for any references, `bgAmplitude_allPlus_refs` and `bgAmplitude_oneMinus_refs`, reduces to the
+common-reference forms `Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle`,
+`Lightlike.SpinorHelicity.bgAmplitude_allPlus` and `Lightlike.SpinorHelicity.bgAmplitude_oneMinus`, with the shift
+invariance `Lightlike.SpinorHelicity.bgAmplitude_update_add_mom`, in Lightlike/GR/MHVVanishing.lean (imported here)
+and the files it imports.
 -/
 
 open Matrix
