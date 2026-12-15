@@ -4786,8 +4786,9 @@
   title: "The induced form on the reduced space D^⊥/D of a linear coisotropic reduction is alternating and nondegenerate, for a nondegenerate reflexive form σ and an isotropic subspace D of a finite-dimensional space"
   area: Gauge
   file: Lightlike/Gauge/ReducedForm.lean
-  decls: [Lightlike.Gauge.reducedForm_isAlt, Lightlike.Gauge.reducedForm_nondegenerate]
-  status: proven
+  decls: [Lightlike.Gauge.reducedForm_isAlt, Lightlike.Gauge.reducedForm_nondegenerate, Lightlike.Gauge.reducedForm_isRefl]
+  status: partial
+  gap: "the title claims the induced form is alternating for every nondegenerate reflexive σ, which is false for a symmetric σ (its reduced form is symmetric); the Lean proves it nondegenerate and reflexive for reflexive σ and alternating for alternating σ, the symplectic case of the source; pending an owner retitle"
   tier: established
   source:
     refs:
