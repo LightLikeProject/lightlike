@@ -9500,7 +9500,7 @@
       - {ref: weinzierl-2006, location: "eq. (2.63)", check: "master formula"}
       - {ref: weinzierl-2006, location: "eq. (2.40)", check: "Euclidean"}
   review: kernel-checked
-  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Compared with Weinzierl (2006), eq. (2.63), p. 15, and eq. (2.40), p. 12 (read): the master formula ∫ d^Dk/(iπ^{D/2}) (−k²)^a/[−Uk² + F]^ν = Γ(D/2 + a)Γ(ν − D/2 − a)/(Γ(D/2)Γ(ν)) U^{−D/2−a}/F^{ν−D/2−a}, after the Wick rotation (2.40) and the shift of the loop momentum, gives at a = 0, U = 1, F = M − |q|² the formula here, constants included. Narrower than the source: a = 0 and U = 1 only. The source states the formula formally; here integrability is proved for integer 0 < d < 2ν."
+  note: "Lebesgue measure on EuclideanSpace ℝ (Fin d). Proved by Schwinger's representation, Tonelli and the Gaussian integral, not by the radial integral and the Beta function. Compared with Weinzierl (2006), eq. (2.63), p. 15, and eq. (2.40), p. 12 (read): the master formula ∫ d^Dk/(iπ^{D/2}) (−k²)^a/[−Uk² + F]^ν = Γ(D/2 + a)Γ(ν − D/2 − a)/(Γ(D/2)Γ(ν)) U^{−D/2−a}/F^{ν−D/2−a}, after the Wick rotation (2.40) and the shift of the loop momentum, gives at a = 0, U = 1, F = M − |q|² the formula here, constants included. Narrower than the source: a = 0 and U = 1 only. The source states the formula formally; here integrability is proved for integer 0 < d < 2ν. The general form of Weinzierl (2.63), with the numerator power and U, is integral_oneLoop_general (Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean, its own entry)."
   since: unreleased
 - id: LL-0720
   title: "The master formula continued in the dimension: F(D) = π^{D/2} Γ(ν − D/2)/Γ(ν) · a^{D/2 − ν} is meromorphic on ℂ, equals the master integral at its integer dimensions, and its poles are exactly the points D = 2ν + 2j, j ∈ ℕ, all simple"
@@ -10260,4 +10260,30 @@
       - {ref: cky-1997, location: "Figure 23, p. 21", check: "generalized 15-j symbol"}
   review: kernel-checked
   note: "For r ≥ 2 and every colouring J of the ten faces and I of the five tetrahedra of a 4-simplex with all colours ≤ r - 2: cyVertexLoc r J I = closedVal (net15j a (revJ J) (revI I)) with a = e^{-iπ/(2r)} if the ten vertex triads are admissible within the level (Net15jQAdm), and 0 otherwise (cyVertexLoc_eq_ite); the conjugate of cyVertexLoc is the same network at a⁻¹, every crossing inverted (conj_cyVertexLoc_eq_ite). net15j (CraneYetterNet15j.lean) is the word of the Temperley–Lieb model read from Fig. 23 of cky-1997: five dumbbells (one per tetrahedron), ten face arcs, the arc of 123 crossing those of 134 and 034, crossings crossA a = a + a⁻¹ e. revJ, revI reverse the vertex order (m ↦ 4 - m). This closes the gap that the closed form was checked against the diagram only numerically. The transcription was compared with Fig. 23 (p. 21): the five dumbbells and their leg fusions (Def. 3.1), the ten arcs, 123 as the unbroken over-strand with 134 and then 034 under it, each crossing A·1 + A⁻¹·e, and the loop value d. Convention: cky-1997 take q = e^{iπ/r} and A = e^{iπ/(2r)}, so a = e^{-iπ/(2r)} here is their A⁻¹: cyVertexLoc is the mirror of Fig. 23 (on the reversed colouring), and Fig. 23 at their own A is conj_cyVertexLoc_eq_ite. Convention map (orientation reversal ↔ A ↦ A⁻¹, i.e. q ↦ q⁻¹, i.e. complex conjugation of each vertex): cky-1997 p. 20 assigns to a 4-simplex of orientation o the Fig. 23 network (p. 21) at A if o = 1 and its mirror (A⁻¹) otherwise; the library's cyVertexAt (CraneYetter.lean) assigns cyVertexLoc if o = 1 and its conjugate otherwise. By cyVertexLoc_eq_ite and conj_cyVertexLoc_eq_ite, the library's vertex of an o-simplex on (J, I) is cky-1997's vertex of a (−o)-simplex on the reversed colouring. cyVertexAt and cyTetWeight read the local order off the global order of the vertices, so reversing the colouring of every simplex is the same complex with the global order reversed; on each 4-simplex that is the permutation (04)(13), which is even, so o is unchanged; the face weights are untouched, and the tetrahedron weight θ(τ, τ₀, τ₂) θ(τ, τ₁, τ₃) keeps its pairs under τ_k ↦ τ_{3−k}. By their Theorem 3.2 (independence of the ordered triangulation, p. 20), craneYetter K o is their state sum for −o, equivalently at A⁻¹. (Remark: numerically the closed form is itself unchanged by the reversal, for all nonzero colourings at r = 3–6.) With this choice craneYetter reproduces their closed formula κ^{σ} for the oriented CP² (craneYetter_three_cp2)."
+  since: unreleased
+- id: LL-0779
+  title: "The Euclidean one-loop master integral with a numerator power: for U > 0, F > 0 and real b, ν with -d/2 < b < ν - d/2, in every integer dimension d ≥ 1, (k²)^b (U k² + F)^{-ν} is integrable and ∫ dᵈk (k²)^b (U k² + F)^{-ν} = π^{d/2} Γ(d/2 + b) Γ(ν - b - d/2)/(Γ(d/2) Γ(ν)) · U^{-d/2-b} F^{d/2+b-ν}"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean
+  decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop_general, Lightlike.FieldTheory.DimReg.lintegral_oneLoop_general, Lightlike.FieldTheory.DimReg.integral_gaussian_moment]
+  status: partial
+  gap: "integer dimensions only: the continuation in D of eq. (2.63) is proven only for b = 0, U = 1 (LL-0720)"
+  tier: established
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "Feynman"}
+  review: kernel-checked
+  note: "Weinzierl (2.63) in its Euclidean form after the Wick rotation (2.40): ∫ dᴰK/π^{D/2} (K²)^a/(U K² + F)^ν = Γ(D/2 + a)/Γ(D/2) Γ(ν - a - D/2)/Γ(ν) U^{-D/2-a} F^{D/2+a-ν}, with Weinzierl's a as the real power b, in integer dimension; the case b = 0, U = 1 is LL-0719. Integrability is proved, where the source states the formula formally. The proof uses the radial moments of the Gaussian, ∫ (k²)^b e^{-t k²} dᵈk = π^{d/2} Γ(d/2 + b)/Γ(d/2) t^{-d/2-b} (integral_gaussian_moment), by integration in polar coordinates with the constant fixed by the Gaussian integral, then Schwinger's representation, Tonelli and the Gamma integral. The continuation in the dimension (LL-0720 for b = 0, U = 1) is not covered for b ≠ 0."
+  since: unreleased
+- id: LL-0780
+  title: "The Heisenberg vertex operator algebra: the free boson at momentum 0 on its Fock module, with vacuum |0⟩, conformal vector ω = ½ a₋₁² |0⟩, central charge 1, Y(a₋₁|0⟩, z) = a(z), the modes of Y(ω, z) the free-boson Virasoro operators and the grading by degree, satisfies the vertex operator algebra axioms (vacuum, creation, translation, locality, Virasoro relations with L₋₁ = T, a grading with finite-dimensional pieces bounded below)"
+  area: CFT
+  file: Lightlike/CFT/VOAHeisenberg.lean
+  decls: [Lightlike.CFT.heisenberg_isVOA, Lightlike.CFT.heisenbergVOA, Lightlike.CFT.heisY_ω, Lightlike.CFT.vReconstruction]
+  status: partial
+  gap: "source unread: no open copy of Frenkel-Ben-Zvi or Lepowsky-Li has been read, so no location stating the Heisenberg vertex operator algebra with ω = ½ a₋₁² |0⟩ and c = 1 has been compared with the Lean statement"
+  tier: established
+  source: pending
+  review: kernel-checked
+  note: "Built by the reconstruction theorem (vReconstruction, Lightlike/CFT/VOAReconstruction.lean, locality in place of the Borcherds identity) from the single generating field a(z), local of order 2 with itself; heisY_ω identifies Y(ω, z) with the free-boson Virasoro operators. The axioms are those of Lightlike.CFT.VertexOperatorAlgebra. The field K is any field of characteristic zero."
   since: unreleased
