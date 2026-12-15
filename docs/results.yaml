@@ -3516,7 +3516,7 @@
   title: The commutators of second quantization for finitely many modes, [dΓ(h₁), dΓ(h₂)] = dΓ([h₁, h₂]), [dΓ(h), a*(w)] = a*(hw) and [dΓ(h), a(w)] = -a(h* w), for the CAR and the CCR alike
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantFinite.lean
-  decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsModeAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_car, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ccr, Lightlike.OperatorAlgebras.SecondQuantFinite.commutator_number, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator]
+  decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsModeAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_car, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ccr, Lightlike.OperatorAlgebras.SecondQuantFinite.commutator_number, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator, Lightlike.OperatorAlgebras.SecondQuantFinite.creVec, Lightlike.OperatorAlgebras.SecondQuantFinite.annVec, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creVec, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annVec]
   status: proven
   tier: established
   source:
