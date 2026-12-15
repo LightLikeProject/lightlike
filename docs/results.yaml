@@ -242,7 +242,7 @@
   title: The principal series (k, ρ) restricted to SU(2) is the direct sum of the spins |k| + ℓ, each once
   area: Lorentz
   file: Lightlike/Lorentz/SU2Decomposition.lean
-  decls: [Lightlike.Lorentz.principalSeries_isHilbertSum, Lightlike.Lorentz.intertwiner_eq_smul]
+  decls: [Lightlike.Lorentz.principalSeries_isHilbertSum, Lightlike.Lorentz.intertwiner_eq_smul, Lightlike.Lorentz.principalSeries_suV]
   status: proven
   tier: established
   source:
@@ -377,7 +377,8 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/GaugeFixed.lean
   decls: [Lightlike.PR.amplitudeGF_eqvGen, Lightlike.PR.amplitudeGF_eqvGen_tree]
-  status: proven
+  status: partial
+  gap: "Freidel–Louapre (eq. (67)) state that the doubly gauge-fixed partition function, with no cutoff, is the same for every triangulation with the given boundary; the Lean gives equality at a finite cutoff, along chains of 2-3, 1-4 and recut steps whose cutoff conditions hold, with a single gauge tree and no dual tree"
   tier: frontier
   source:
     refs:
@@ -520,7 +521,8 @@
   area: Spin4
   file: Lightlike/Spin4/Fusion.lean
   decls: [Lightlike.Spin4.eprlIntertwiner_injective_iff]
-  status: proven
+  status: partial
+  gap: "the Lean statement is for four-valent nodes (n₁, …, n₄); the title, and Kamiński–Kisielowski–Lewandowski, speak of nodes of any valence"
   tier: frontier
   source:
     refs:
@@ -657,7 +659,7 @@
   title: "Lorentzian Regge calculus with Sorkin's complex angles: flat Minkowski regions have zero deficit angles and solve the Regge equations"
   area: Regge
   file: Lightlike/Regge/Lorentzian/FlatSolution.lean
-  decls: [Lightlike.ReggeLor.IsGeometric4.lorReggeAction_stationary]
+  decls: [Lightlike.ReggeLor.IsGeometric4.lorReggeAction_stationary, Lightlike.ReggeLor.IsGeometric4.lorDeficit_eq_zero]
   status: proven
   tier: frontier
   source:
@@ -767,8 +769,8 @@
 - id: LL-0056
   title: Expansion of the squared geodesic distance about the midpoint to sixth order, uniformly on compact sets, with the order sharp
   area: Regge
-  file: Lightlike/Regge/Geodesic/Sixth.lean
-  decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6]
+  file: Lightlike/Regge/Geodesic/Tests.lean
+  decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6, Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp]
   status: proven
   tier: established
   source:
@@ -782,7 +784,8 @@
   area: Regge
   file: Lightlike/Regge/Geodesic/Riemannian.lean
   decls: [Lightlike.Geodesic.IsRiemMetric.riemannianEDist_eq, Lightlike.Geodesic.IsRiemMetric.riemannianEDist_eq_iInf, Lightlike.Geodesic.IsRiemMetric.riemannianEDist_eq_of_isPreconnected]
-  status: proven
+  status: partial
+  gap: "the title states the equality with no hypothesis; the Lean needs an admissible curve joining the two points, or U preconnected (without them riemannianEDist is ⊤ while the chart distance is the junk value 0); the hypothesis is to be named in the title"
   tier: established
   source: structural
   review: kernel-checked
@@ -1058,7 +1061,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/ForcingMove33.lean
   decls: [Lightlike.SpinFoam.Forcing33.local33_prop, Lightlike.SpinFoam.Forcing33.local33_vars, Lightlike.SpinFoam.Forcing33.forcing_dichotomy, Lightlike.SpinFoam.Forcing33.forces_move33_iff]
-  status: proven
+  status: partial
+  gap: "forces_move33_iff also assumes σ ∉ T and T ⊆ K.tris, which the title does not state"
   tier: frontier
   source:
     refs:
@@ -1309,7 +1313,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianNode.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_block, Lightlike.Asymptotics.Lorentzian.re_hessRR_neg, Lightlike.Asymptotics.Lorentzian.hessZZ_line, Lightlike.Asymptotics.Lorentzian.hessZZ_block, Lightlike.Asymptotics.Lorentzian.hessXZ_block, Lightlike.Asymptotics.Lorentzian.endForm, Lightlike.Asymptotics.Lorentzian.hasDerivAt_srcCoeff, Lightlike.Asymptotics.Lorentzian.hasDerivAt_tgtCoeff]
-  status: proven
+  status: partial
+  gap: "the title omits the hypotheses of hessXX_block: a Lorentzian critical point (IsLorCritical) with unit spinors, p = γ j and overlaps in the slit plane; pending an owner retitle"
   tier: frontier
   source:
     refs:
@@ -1597,7 +1602,7 @@
   title: For γ < 1 the Euclidean EPRL vertex, contracted with the coherent boundary intertwiners, is the coherent EPRL integral, which is the product of two coherent 15j integrals
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/EprlCoherentVertex.lean
-  decls: [Lightlike.Asymptotics.EPRL.k5Contract4_eprlCohNode, Lightlike.Asymptotics.EPRL.eprlVertex_coherent]
+  decls: [Lightlike.Asymptotics.EPRL.k5Contract4_eprlCohNode, Lightlike.Asymptotics.EPRL.eprlVertex_coherent, Lightlike.Asymptotics.EPRL.eprlCoh_eq_mul]
   status: proven
   tier: frontier
   source:
@@ -1611,7 +1616,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/Suppression.lean
   decls: [Lightlike.Asymptotics.EPRL.local_suppression, Lightlike.Asymptotics.EPRL.suppression_finite_max]
-  status: proven
+  status: partial
+  gap: "suppression_finite_max is stated for an abstract F on SU(2)^4 with finitely many maxima and is not instantiated to the coherent 15j integrand; Barrett et al. (2009) eq. (22), case 3, cover all non-geometric boundary data"
   tier: frontier
   source:
     refs:
@@ -1823,7 +1829,8 @@
   area: Lorentz
   file: Lightlike/Lorentz/Plancherel.lean
   decls: [Lightlike.Lorentz.plancherel, Lightlike.Lorentz.plancherel_trace, Lightlike.Lorentz.plancherel_trace_perezRovelli, Lightlike.Lorentz.plancherel_trace_ruhl]
-  status: proven
+  status: partial
+  gap: "the title's Hilbert–Schmidt norm ‖π_{n,ρ}(f)‖_HS is in the Lean the L² norm of the kernel psKernel; that π_{n,ρ}(f) is the kernel operator is LL-0474, but the Hilbert–Schmidt norm of a kernel operator on L²(ℂ) equal to the L² norm of its kernel is not proven"
   tier: established
   source:
     refs:
@@ -1875,7 +1882,7 @@
   title: "Robustness of a forcing set of triangles is not kept by the 3-3 Pachner move"
   area: SpinFoam
   file: Lightlike/SpinFoam/ForcingRobustCounterexample.lean
-  decls: [Lightlike.SpinFoam.robust_Kcex, Lightlike.SpinFoam.not_robust_Kcex_move, Lightlike.SpinFoam.robust_not_kept_by_move33]
+  decls: [Lightlike.SpinFoam.robust_Kcex, Lightlike.SpinFoam.not_robust_Kcex_move, Lightlike.SpinFoam.robust_not_kept_by_move33, Lightlike.SpinFoam.isMoveCex]
   status: proven
   tier: frontier
   source: structural
@@ -3765,7 +3772,7 @@
   title: "The principal series of SL(2,R), |cx+d|^{iν-1} on L²(R), is a unitary representation"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPrincipal.lean
-  decls: [Lightlike.Lorentz.SL2R.principalSeries_mem_unitary]
+  decls: [Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.continuous_principalSeries_action]
   status: proven
   tier: established
   source:
@@ -4185,8 +4192,8 @@
 - id: LL-0307
   title: "The gauge-fixed Ooguri state sum depends on the gauge set only through its forcing closure: mutually forcing gauge sets give equal sums at every cutoff, and a gauge set whose closure is every triangle gives 1"
   area: SpinFoam
-  file: Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosure.lean
-  decls: [Lightlike.SpinFoam.amplitudeGF_union_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_forcedTris, Lightlike.SpinFoam.amplitudeGF_eq_of_mutual_forces]
+  file: Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosureTotal.lean
+  decls: [Lightlike.SpinFoam.amplitudeGF_union_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_forcedTris, Lightlike.SpinFoam.amplitudeGF_eq_of_mutual_forces, Lightlike.SpinFoam.amplitudeGF_eq_one_of_forcedTris_eq_tris]
   status: proven
   tier: frontier
   source:
@@ -4199,7 +4206,7 @@
   title: "The forcing closure of a set of triangles is a closure operator, forcing is its inclusion order, and the gauge-fixed state sum is constant on forcing classes"
   area: SpinFoam
   file: Lightlike/SpinFoam/OoguriGaugeFixed/ForcingClosureOrder.lean
-  decls: [Lightlike.SpinFoam.forces_iff_forcedTris_subset, Lightlike.SpinFoam.Forces.trans', Lightlike.SpinFoam.forcedTris_eq_iff_mutual_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_forces_forces]
+  decls: [Lightlike.SpinFoam.forces_iff_forcedTris_subset, Lightlike.SpinFoam.Forces.trans', Lightlike.SpinFoam.forcedTris_eq_iff_mutual_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_forces_forces, Lightlike.SpinFoam.subset_forcedTris, Lightlike.SpinFoam.forcedTris_mono, Lightlike.SpinFoam.forcedTris_forcedTris]
   status: proven
   tier: frontier
   source:
@@ -4597,7 +4604,7 @@
       - {ref: bdfhp-2010, location: "eq. (56)", check: "suppressed"}
   review: kernel-checked
   hypotheses: [Lightlike.Asymptotics.Lorentzian.CriticalSetIs]
-  note: "Conditional (inventory, 25 Nov 2026) on CriticalSetIs (hypothesis hK): that every critical point of tsupport A with Re S = 0 lies in the finite set K is an open hypothesis of LL-0135, not proved on main. Source check (27 Nov 2026): BDFHP (2010) eq. (53) is the asymptotic formula, not the estimate of the compact part of the far remainder. The paper states, for boundary data without a Lorentzian 4-geometry or vector geometry solution, that the amplitude is suppressed, f4 = o(lambda^-K) for every K (eq. (56), Section 6.4, p. 30), and cites Hormander for the stationary phase method; the split into cutoffs chi <= psi and the estimate of the part (psi - chi) A e^{lambda S} is the library's own step of that argument (read; Hormander not read). SF10 (G2-028), task T-SF10-P5: the part ψ − χ of the split of T-SF10-P3, by expPhase_suppressed applied to the compactly supported amplitude (ψ − χ) A, which vanishes near K. Hypothesis hK is CriticalSetIs with the cutoff 1: every critical point of tsupport A with Re S = 0 lies in K. The non-compact part 1 − ψ (T-SF10-P6) is open, so FarRemainderBound is not discharged; a numerical test supports the needed gap Re S ≤ −δ outside a compact set (docs/notes/sf10-p6-numeric.md)."
+  note: "The title omits the hypotheses of lorVertex_farRemainder_compact_proof: the critical set is K (CriticalSetIs, the open hypothesis that makes the entry conditional), p = γ j, 0 < j, unit spinors, overlaps in the slit plane and an amplitude smooth on U (owner retitle requested). Conditional (inventory, 25 Nov 2026) on CriticalSetIs (hypothesis hK): that every critical point of tsupport A with Re S = 0 lies in the finite set K is an open hypothesis of LL-0135, not proved on main. Source check (27 Nov 2026): BDFHP (2010) eq. (53) is the asymptotic formula, not the estimate of the compact part of the far remainder. The paper states, for boundary data without a Lorentzian 4-geometry or vector geometry solution, that the amplitude is suppressed, f4 = o(lambda^-K) for every K (eq. (56), Section 6.4, p. 30), and cites Hormander for the stationary phase method; the split into cutoffs chi <= psi and the estimate of the part (psi - chi) A e^{lambda S} is the library's own step of that argument (read; Hormander not read). SF10 (G2-028), task T-SF10-P5: the part ψ − χ of the split of T-SF10-P3, by expPhase_suppressed applied to the compactly supported amplitude (ψ − χ) A, which vanishes near K. Hypothesis hK is CriticalSetIs with the cutoff 1: every critical point of tsupport A with Re S = 0 lies in K. The non-compact part 1 − ψ (T-SF10-P6) is open, so FarRemainderBound is not discharged; a numerical test supports the needed gap Re S ≤ −δ outside a compact set (docs/notes/sf10-p6-numeric.md)."
   since: unreleased
 - id: LL-0338
   title: "The Hessian of the Lorentzian vertex action at a point with Re S = 0 is invertible if and only if no nonzero real vector lies in the common kernel of the real and imaginary parts of its negative; the real part is positive semidefinite and the matrix is symmetric"
@@ -6680,7 +6687,7 @@
   title: The gauge-fixed Ooguri state sum does not depend on the gauge set when each gauge set forces every triangle, and equals 1 at every cutoff
   area: SpinFoam
   file: Lightlike/SpinFoam/GaugeIndependence.lean
-  decls: [Lightlike.SpinFoam.amplitudeGF_eq_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_isGauge_forces]
+  decls: [Lightlike.SpinFoam.amplitudeGF_eq_of_forces, Lightlike.SpinFoam.amplitudeGF_eq_of_isGauge_forces, Lightlike.SpinFoam.amplitudeGF_eq_one_of_forces]
   status: proven
   tier: frontier
   source:
@@ -7812,7 +7819,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/BoneAmplitude.lean
   decls: [Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_sphere6_low_spin, Lightlike.SpinFoam.EPRLStateSum.Trust.amplitudeI_wrong_face]
-  status: proven
+  status: partial
+  gap: "the value 65 is stated for signedSum with weightWrong, the signed Ooguri sum with the face weight (J+1)² over some incidence bijection, not for the EPRL state sum amplitudeI with a modified face amplitude as the title says"
   tier: frontier
   source:
     refs:
@@ -7968,7 +7976,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/EPRLStateSum/SortedVertex.lean
   decls: [Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_contract5]
-  status: proven
+  status: partial
+  gap: "simpEIAux_eq_contract5 identifies the vertex with a contraction of the sorted spins for symmetric J; the title's consequence, that the vertex amplitude does not depend on a choice of basis of the tetrahedra, has no Lean statement"
   tier: frontier
   source:
     refs:
@@ -8733,7 +8742,7 @@
   tier: frontier
   source: pending
   review: kernel-checked
-  note: "QU5, the forward half of the move invariance. For a chain of forward moves K to K' (ForwardMoves) and any gauge set T ⊆ K.edges and cutoff cut there are T' ⊇ T and cut' with cut' = cut on every summed edge of K and amplitudeGF K' T' cut' = amplitudeGF K T cut. Each move is preceded by a change of the cutoffs of the edges it creates (DE for a 2-3 move, the edges through the new vertex for a 1-4 move), so the cutoff inequalities of GFStep hold and amplitudeGF_eqvGen applies. The inverse moves (3-2, 4-1) are not covered: they need the cutoff inequalities on edges that already exist. Comparison pending: a statement about this library's regularised amplitude. No unproved hypothesis."
+  note: "QU5, the forward half of the move invariance. For a chain of forward moves K to K' (ForwardMoves) and any gauge set T ⊆ K.edges and cutoff cut there are T' ⊇ T and cut' with cut' = cut on every edge of K (the old cutoffs are kept) and amplitudeGF K' T' cut' = amplitudeGF K T cut. Each move is preceded by a change of the cutoffs of the edges it creates (DE for a 2-3 move, the edges through the new vertex for a 1-4 move), so the cutoff inequalities of GFStep hold and amplitudeGF_eqvGen applies. The inverse moves (3-2, 4-1) are not covered: they need the cutoff inequalities on edges that already exist. Comparison pending: a statement about this library's regularised amplitude. No unproved hypothesis."
   since: unreleased
 - id: LL-0659
   title: "The full q-orthogonality of the 6j symbol at every level r ≥ 2: Σ_x [x+1][q+1]{B A x; E F q}{B A x; E F q'} = δ_{qq'} for q admissible with A, E and with B, F, and 0 otherwise"
@@ -8766,7 +8775,8 @@
   area: Lorentz
   file: Lightlike/Poincare/PauliLubanskiMassless.lean
   decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_lorCurve]
-  status: proven
+  status: partial
+  gap: "the title omits the hypotheses of hasDerivAt_pauliLubanski_massless: the state is differentiable in the momentum chart and the momentum has P_00 > 0 (almost every momentum of the orbit); no published source was read; pending an owner retitle"
   tier: established
   source: pending
   review: kernel-checked
@@ -8777,7 +8787,8 @@
   area: Lorentz
   file: Lightlike/Poincare/PauliLubanskiMasslessSq.lean
   decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
-  status: proven
+  status: partial
+  gap: "the title omits the hypotheses of hasDerivAt_pauliLubanski_massless_twice: the state is differentiable in the momentum chart and the momentum has P_00 > 0 (almost every momentum of the orbit); pauliLubanski_sq_massless itself is unconditional; no published source was read; pending an owner retitle"
   tier: established
   source: pending
   review: kernel-checked
