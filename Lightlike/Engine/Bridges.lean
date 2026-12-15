@@ -76,20 +76,24 @@ def Word.toGen (ν : L → ℕ) (σ : Sense) : List L → Word L S → Option (L
     let rest ← Word.toGen ν σ (s.apply X) w
     pure (rest ++ [g])
 
+/-- The band generator of a slice; `none` on a twist or a coupon. -/
+def Slice.toBandG (s : Slice L S) : Option (BGenB L) :=
+  match s.g with
+  | .cup ℓ => some (BGenB.cup s.k ℓ)
+  | .cap _ => some (BGenB.cap s.k)
+  | .jw _ => some (BGenB.jw s.k)
+  | .V x y _ => some (BGenB.V s.k x y)
+  | .W _ _ e => some (BGenB.W s.k e)
+  | .X _ _ .pos => some (BGenB.X s.k true)
+  | .X _ _ .neg => some (BGenB.X s.k false)
+  | _ => none
+
 /-- **The translation into a band word** (in the order of `BWord`, the last slice first); `none` on a twist or a
 coupon. -/
 def Word.toBand : Word L S → Option (BWord L)
   | [] => some []
   | s :: w => do
-    let g ← match s.g with
-      | .cup ℓ => some (BGenB.cup s.k ℓ)
-      | .cap _ => some (BGenB.cap s.k)
-      | .jw _ => some (BGenB.jw s.k)
-      | .V x y _ => some (BGenB.V s.k x y)
-      | .W _ _ e => some (BGenB.W s.k e)
-      | .X _ _ .pos => some (BGenB.X s.k true)
-      | .X _ _ .neg => some (BGenB.X s.k false)
-      | _ => none
+    let g ← s.toBandG
     let rest ← Word.toBand w
     pure (rest ++ [g])
 
@@ -201,18 +205,11 @@ sum of the strands to its left. -/
 lemma slice_toBand [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) {X : List L}
     {s : Slice L S} (hfit : s.k + s.g.src.length ≤ X.length ∧ (X.drop s.k).take s.g.src.length = s.g.src)
     {g' : BGenB L}
-    (hg : (match s.g with
-      | .cup ℓ => some (BGenB.cup s.k ℓ)
-      | .cap _ => some (BGenB.cap s.k)
-      | .jw _ => some (BGenB.jw s.k)
-      | .V x y _ => some (BGenB.V s.k x y)
-      | .W _ _ e => some (BGenB.W s.k e)
-      | .X _ _ .pos => some (BGenB.X s.k true)
-      | .X _ _ .neg => some (BGenB.X s.k false)
-      | _ => none) = some g') :
+    (hg : s.toBandG = some g') :
     g'.bands X = some (s.apply X) ∧
       g'.op a ν X = sh (colSum ν (X.take s.k)) (s.g.opRaw a ν D) := by
   obtain ⟨j, g⟩ := s
+  unfold Slice.toBandG at hg
   obtain ⟨hk, hsrc⟩ := hfit
   have hp : strandsBelow ν X j = colSum ν (X.take j) := rfl
   cases g with
@@ -259,11 +256,14 @@ lemma slice_toBand [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C → Module.
     have h1 := getD_of_fit (i := 1) hsrc (by omega) (X.getD j default)
     have h1' := getD_of_fit (i := 1) hsrc (by omega) default
     simp only [add_zero, List.getD_cons_zero, List.getD_cons_succ] at h0 h1 h1'
+    have e0 : X[j]?.getD default = ℓ := by rw [← h0, List.getD_eq_getElem?_getD]
+    have e1 : X[j + 1]'(by omega) = m := by
+      rw [← h1', List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
     cases σ <;> simp only [Option.some.injEq] at hg <;> subst hg <;>
-      refine ⟨by simp [BGenB.bands, show j + 1 < X.length by omega, Slice.apply, Gen.tgt, Gen.src, h0, h1], ?_⟩ <;>
+      refine ⟨by simp [BGenB.bands, show j + 1 < X.length by omega, Slice.apply, Gen.tgt, Gen.src, e0, e1], ?_⟩ <;>
       simp only [BGenB.op, Gen.opRaw, Gen.op, hp, h0, h1', if_true, Bool.false_eq_true, if_false]
     · exact (sh_bundleX_gen a _ _ _ _).symm
-    · rw [sh_bundleX_gen a _ _ _ _, Units.val_inv_eq_inv_val]
+    · rw [Units.val_inv_eq_inv_val]; exact (sh_bundleX_gen a _ _ _ _).symm
   | tw ℓ σ => cases σ <;> simp at hg
   | coupon c => simp at hg
 
@@ -350,8 +350,10 @@ lemma getD_out {α : Type*} (f : α → α) (sA sM sT sC : List α) (d : α) {j 
 
 lemma sum_split_at (A : List ℕ) {j : ℕ} (h : j < A.length) :
     A.sum = (A.take j).sum + A.getD j 0 + (A.drop (j + 1)).sum := by
-  conv_lhs => rw [← List.take_append_drop j A, List.drop_eq_getElem_cons h]
-  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h, add_assoc]
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h, Option.getD_some]
+  have e := congrArg List.sum (List.take_append_drop j A)
+  rw [List.drop_eq_getElem_cons h, List.sum_append, List.sum_cons] at e
+  omega
 
 lemma jAt_append_left (a : kˣ) (A B : List ℕ) {j : ℕ} (h : j < A.length) :
     jAt (k := k) a (A ++ B) j = jAt a A j := by
@@ -667,7 +669,7 @@ theorem Walk.absorb (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × B
       rw [hu'] at hid
       have : ((sA ++ (sM ++ sC)).getD (phi A.length M.length T.length j) (0, true)).1 ∈ ids :=
         hid ▸ List.mem_map_of_mem (f := Prod.fst) (getD_mem (by omega) _)
-      simp [this] at hfj
+      exact (decide_eq_false_iff_not.mp hfj.2) this
     obtain ⟨j₀, hj₀, hoj₀, hφ⟩ := phi_inv (t := T.length) (len := C.length) hoi₀ (by simp at hi₀; omega)
     refine ⟨j₀, by simp; omega, fun h => hne (by rw [← hφ, h]), ?_⟩
     rw [read_out _ (0, true) hA hM hT (by simp; omega) hC hoj₀, read_out _ (0, true) hA hM hT hj hC hoj, markOne_fst,
@@ -747,17 +749,17 @@ theorem Walk.cup (a : kˣ) {A T C : List ℕ} {sA sT sC : List (ℕ × Bool)} {n
       refine ⟨A.length + (if u = 0 then 1 else 0), by simp; split_ifs <;> omega, by split_ifs <;> omega, ?_⟩
       rw [hleg _ (by simp; split_ifs <;> omega) (by split_ifs <;> omega), hleg _ hj ho]
   · intro x hx y hy hxy
-    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩ <;> rcases mem_out hy with hy | ⟨y₀, hy₀, rfl⟩
+    rcases mem_out hx with hx | ⟨x₀, hx₀, hxe⟩ <;> rcases mem_out hy with hy | ⟨y₀, hy₀, hye⟩
     · rw [hsT x hx, hsT y hy]
     · have := hfresh y₀ (mem_of_sub hy₀)
-      rw [hsT x hx] at hxy; simp only [id] at hxy; omega
+      rw [hsT x hx, hye] at hxy; simp only [id] at hxy; omega
     · have := hfresh x₀ (mem_of_sub hx₀)
-      rw [hsT y hy] at hxy; simp only [id] at hxy; omega
-    · exact hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy
+      rw [hsT y hy, hxe] at hxy; simp only [id] at hxy; omega
+    · rw [hxe, hye] at hxy ⊢; exact hcons x₀ (mem_of_sub hx₀) y₀ (mem_of_sub hy₀) hxy
   · intro x hx
-    rcases mem_out hx with hx | ⟨x₀, hx₀, rfl⟩
+    rcases mem_out hx with hx | ⟨x₀, hx₀, hxe⟩
     · rw [hsT x hx]; exact Nat.lt_succ_self n
-    · exact Nat.lt_succ_of_lt (hfresh x₀ (mem_of_sub hx₀))
+    · rw [hxe]; exact Nat.lt_succ_of_lt (hfresh x₀ (mem_of_sub hx₀))
 
 /-- **A crossing or a twist**: a slice permuting its strands by an involution `π`, each projector passing it. -/
 theorem Walk.perm (a : kˣ) {A M T C : List ℕ} {sA sM sT sC : List (ℕ × Bool)} {n : ℕ}
@@ -878,7 +880,7 @@ theorem Walk.cap (a : kˣ) {A M C : List ℕ} {sA sC : List (ℕ × Bool)} {n p 
     have ho : j < A.length ∨ A.length + 0 ≤ j := by omega
     have hp := phi_out (m := 2) (t := 0) (len := C.length) ho (by simp at hj; omega)
     refine ⟨by simp only [List.length_append, hM]; omega, hp.2, ?_, ?_⟩
-    · have := read_out f (M := M) (T := []) (sM := sM) (0, true) hA (by simp [sM, hM]) rfl hj hC ho
+    · have := read_out f (M := M) (T := []) (sM := sM) (sT := []) (0, true) hA (by simp [sM, hM]) rfl hj hC ho
       rwa [hM] at this
     · have := jAt_out a A M [] C hO ho B; rwa [hM] at this
   have fst_f : ∀ x : ℕ × Bool, (f x).1 = if x.1 = p ∨ x.1 = q then p else x.1 := by
@@ -1052,11 +1054,13 @@ theorem bridge_literal_false :
     rw [show capOp (aTwo ^ 2) 0 * capOp (aTwo ^ 2) 1 * (cupOp (aTwo ^ 2) 1 * cupOp (aTwo ^ 2) 0) =
       capOp (aTwo ^ 2) 0 * (capOp (aTwo ^ 2) 1 * cupOp (aTwo ^ 2) 1) * cupOp (aTwo ^ 2) 0 by
         simp only [mul_assoc], hc 1, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one, smul_mul_assoc, hc 0,
-      Algebra.algebraMap_eq_smul_one, smul_smul, loopVal, pow_two]
+      Algebra.algebraMap_eq_smul_one, smul_smul]
+    congr 1
+    simp only [loopVal]
+    ring
   rw [hE, hQ, show chebD (loopVal (aTwo ^ 2)) 2 = loopVal (aTwo ^ 2) ^ 2 - 1 by simp [chebD]; ring] at h
   apply h1
-  have h' := sub_eq_zero.mpr h
-  rwa [← sub_smul, sub_sub_cancel_left, neg_smul, neg_eq_zero, one_smul] at h'
+  linear_combination (norm := module) -h
 
 end literal
 
