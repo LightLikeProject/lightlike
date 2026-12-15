@@ -9901,16 +9901,15 @@
 - id: LL-0748
   title: "The BPHZ counterterm as the antipode twisted by the renormalization scheme: for a Rota–Baxter projection T and a character φ of the Connes–Kreimer Hopf algebra of rooted forests, the counterterm character S_R^φ equals −T(R̄) on all of ker ε, R̄ the Bogoliubov preparation, and the renormalized character is the convolution S_R^φ ⋆ φ"
   area: FieldTheory
-  file: Lightlike/FieldTheory/RootedTrees/BPHZ.lean
-  decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_X_mk, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul, Lightlike.FieldTheory.RootedTrees.renormalized_X_mk]
-  status: partial
-  gap: "Ebrahimi-Fard–Guo–Kreimer (25)–(26) give φ₋ = −R(φ̄) and φ₊ = (1 − R)(φ̄) on ker ε for any Rota–Baxter map R of weight 1 into a commutative algebra; the Lean takes T idempotent (a Rota–Baxter projection), and its proof of counterterm_eq_neg_T on all of ker ε uses the idempotence (T_of_mem_range)."
+  file: Lightlike/FieldTheory/RootedTrees/BirkhoffRotaBaxter.lean
+  decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_X_mk, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul, Lightlike.FieldTheory.RootedTrees.renormalized_X_mk, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T_of_rb, Lightlike.FieldTheory.RootedTrees.renormChar_eq_sub_T_of_rb, Lightlike.FieldTheory.RootedTrees.renormChar_eq_convMul_of_rb, Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition_of_rb, Lightlike.FieldTheory.RootedTrees.counterChar_eq_neg_T_prep_of_rb, Lightlike.FieldTheory.RootedTrees.RotaBaxterMap, Lightlike.FieldTheory.RootedTrees.RotaBaxterProj.toRotaBaxterMap, Lightlike.FieldTheory.RootedTrees.counterDefect_eq_counit]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: ebrahimi-fard-guo-kreimer-2004, location: "eqs. (25)–(26)", check: "twisted antipode"}
   review: kernel-checked
-  note: "FT2 m1. Compared with Ebrahimi-Fard–Guo–Kreimer arXiv:hep-th/0407082, §4, eqs. (25)–(26), pp. 12–13 (read), for the Hopf algebra of Feynman graphs or rooted trees (Example 3.3, p. 5): the twisted antipode S_R^φ := φ₋ = −R(φ̄) gives the counterterm, φ₊ = (1 − R)(φ̄) the renormalized character, φ = φ₋^{⋆−1} ⋆ φ₊. Here T is a Rota–Baxter projection (idempotent), narrower than their weight-1 Rota–Baxter map (the gap). The graph version is Connes–Kreimer arXiv:hep-th/9912092, (25)–(29), (44), (48). counterterm is the character with the recursion's values on trees (counterterm_X_mk: S_R^φ(t) = −T(φ(t) + Σ' S_R^φ(t') φ(t'')) over the reduced coproduct); counterterm_eq_neg_T gives S_R^φ = −T(R̄) on every forest of ker ε, which uses the Rota–Baxter property; renormalized_eq_convMul is renormalized = counterterm ⋆ φ, and renormalized_X_mk is R = R̄ − T(R̄) on trees. Differences from the graph version: (1) the Hopf algebra of rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042), not the Hopf algebra of Feynman graphs, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) φ an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U of (24); (3) T an arbitrary Rota–Baxter projection, the analytic statements on γ₋ (holomorphy on C₋, (50)) not claimed; (4) the plain coproduct with T acting in the target. At T = id the counterterm is φ ∘ S (counterterm_id). No unproved hypothesis."
+  note: "FT2 m1. Compared with Ebrahimi-Fard–Guo–Kreimer arXiv:hep-th/0407082, §4, eqs. (25)–(26), pp. 12–13 (read), for the Hopf algebra of Feynman graphs or rooted trees (Example 3.3, p. 5): the twisted antipode S_R^φ := φ₋ = −R(φ̄) gives the counterterm, φ₊ = (1 − R)(φ̄) the renormalized character, φ = φ₋^{⋆−1} ⋆ φ₊. Here T is any Rota–Baxter map of their weight θ = 1 (λ = −1 in Guo's convention), with no idempotence (RotaBaxterMap, BirkhoffRotaBaxter.lean): counterterm_eq_neg_T_of_rb is S_R^φ = −T(R̄) on all of ker ε, renormChar_eq_sub_T_of_rb is R = (1 − T)(R̄) there, renormChar_eq_convMul_of_rb is R = S_R^φ ⋆ φ, and birkhoff_decomposition_of_rb is φ = φ₋^{⋆−1} ⋆ φ₊ with φ₋ ∈ T(A), φ₊ ∈ (1 − T)(A) on ker ε; the proof makes the defect φ₋ + T(φ̄) vanish on ker ε from the Rota–Baxter identity alone (counterDefect_eq_counit). For a Rota–Baxter projection these are counterterm, counterterm_eq_neg_T, renormalized and renormalized_eq_convMul of BPHZ.lean. The graph version is Connes–Kreimer arXiv:hep-th/9912092, (25)–(29), (44), (48). counterterm is the character with the recursion's values on trees (counterterm_X_mk: S_R^φ(t) = −T(φ(t) + Σ' S_R^φ(t') φ(t'')) over the reduced coproduct); counterterm_eq_neg_T gives S_R^φ = −T(R̄) on every forest of ker ε, which uses the Rota–Baxter property; renormalized_eq_convMul is renormalized = counterterm ⋆ φ, and renormalized_X_mk is R = R̄ − T(R̄) on trees. Differences from the graph version: (1) the Hopf algebra of rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042), not the Hopf algebra of Feynman graphs, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) φ an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U of (24); (3) T an arbitrary Rota–Baxter map, the analytic statements on γ₋ (holomorphy on C₋, (50)) not claimed; (4) the plain coproduct with T acting in the target. At T = id the counterterm is φ ∘ S (counterterm_id). No unproved hypothesis."
   since: unreleased
 - id: LL-0749
   title: "The renormalization-group flow of finitely many couplings as the autonomous ODE dg/dl = β(g): the fixed points are the constant trajectories, the linearization at a fixed point is the derivative of β, the critical exponents are its complex eigenvalues (the roots of its characteristic polynomial), and ν is the inverse of the largest positive real eigenvalue; for the one-loop φ⁴ flow ν is 1/λ₊ at the Wilson–Fisher point and 1/2 at the Gaussian point"
@@ -10294,14 +10293,13 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/DimReg/OneLoopGeneral.lean
   decls: [Lightlike.FieldTheory.DimReg.integral_oneLoop_general, Lightlike.FieldTheory.DimReg.lintegral_oneLoop_general, Lightlike.FieldTheory.DimReg.integral_gaussian_moment]
-  status: partial
-  gap: "integer dimensions only: the continuation in D of eq. (2.63) is proven only for b = 0, U = 1 (LL-0720)"
+  status: proven
   tier: established
   source:
     refs:
       - {ref: weinzierl-2006, location: "eq. (2.63)", check: "Feynman"}
   review: kernel-checked
-  note: "Weinzierl (2.63) in its Euclidean form after the Wick rotation (2.40): ∫ dᴰK/π^{D/2} (K²)^a/(U K² + F)^ν = Γ(D/2 + a)/Γ(D/2) Γ(ν - a - D/2)/Γ(ν) U^{-D/2-a} F^{D/2+a-ν}, with Weinzierl's a as the real power b, in integer dimension; the case b = 0, U = 1 is LL-0719. Integrability is proved, where the source states the formula formally. The proof uses the radial moments of the Gaussian, ∫ (k²)^b e^{-t k²} dᵈk = π^{d/2} Γ(d/2 + b)/Γ(d/2) t^{-d/2-b} (integral_gaussian_moment), by integration in polar coordinates with the constant fixed by the Gaussian integral, then Schwinger's representation, Tonelli and the Gamma integral. The continuation in the dimension (LL-0720 for b = 0, U = 1) is not covered for b ≠ 0."
+  note: "Weinzierl (2.63) in its Euclidean form after the Wick rotation (2.40): ∫ dᴰK/π^{D/2} (K²)^a/(U K² + F)^ν = Γ(D/2 + a)/Γ(D/2) Γ(ν - a - D/2)/Γ(ν) U^{-D/2-a} F^{D/2+a-ν}, with Weinzierl's a as the real power b, in integer dimension; the case b = 0, U = 1 is LL-0719. Integrability is proved, where the source states the formula formally. The proof uses the radial moments of the Gaussian, ∫ (k²)^b e^{-t k²} dᵈk = π^{d/2} Γ(d/2 + b)/Γ(d/2) t^{-d/2-b} (integral_gaussian_moment), by integration in polar coordinates with the constant fixed by the Gaussian integral, then Schwinger's representation, Tonelli and the Gamma integral. The continuation in the dimension (LL-0720 for b = 0, U = 1) is not covered for b ≠ 0. The continuation in D of the right side, for every b and U, is ContinuationGeneral.lean (meromorphic_dimRegMasterGen, integral_oneLoop_general_eq_dimRegMasterGen)."
   since: unreleased
 - id: LL-0780
   title: "The Heisenberg vertex operator algebra: the free boson at momentum 0 on its Fock module, with vacuum |0⟩, conformal vector ω = ½ a₋₁² |0⟩, central charge 1, Y(a₋₁|0⟩, z) = a(z), the modes of Y(ω, z) the free-boson Virasoro operators and the grading by degree, satisfies the vertex operator algebra axioms (vacuum, creation, translation, locality, Virasoro relations with L₋₁ = T, a grading with finite-dimensional pieces bounded below)"
@@ -10381,4 +10379,43 @@
       - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
   review: kernel-checked
   note: "Kitaev (76) for both D^± and across representations (his δ(λ - λ') is a Kronecker delta between the discrete series n ≠ n'), at λ = n/2 with n ≥ 2 an integer, on SL(2,R): within one series by Schur orthogonality, for n ≠ n' by inner_uLp_uLp_ne and for D^+ against D^- by inner_uLp_uLpBar (DiscreteMinus.lean). The normalisation uses the formal degree 8π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean); haarR is Kitaev's measure on the PSL(2,R) fundamental domain."
+  since: unreleased
+- id: LL-0786
+  title: "Spin networks span the gauge-invariant functions for every compact group: for a compact Hausdorff second-countable group G and a finite directed graph, the closed linear span of the spin-network functions (an irreducible representation class on each edge, an invariant tensor at each vertex) is the subspace of gauge-invariant functions in L²(G^E), and the spin networks of orthonormal bases of the invariant tensors are an orthonormal basis of it (Baez, Lemma 3)"
+  area: Canonical
+  file: Lightlike/Canonical/SpinNetworkCompact/Basis.lean
+  decls: [Lightlike.Canonical.SpinNetworkCompact.gaugeInv_eq_closure_spinNetwork, Lightlike.Canonical.SpinNetworkCompact.spinNetwork_orthonormal_basis]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: baez-1996, location: "Lemma 3", check: "spin network"}
+  review: kernel-checked
+  note: "G is a compact Hausdorff second-countable topological group (every compact Lie group is one) with Haar probability measure μ; L²(G^E) is taken for the product measure. The gauge action is (act g h)_e = g_{src e} h_e g_{tgt e}⁻¹; Baez uses g_{tgt e} h_e g_{src e}⁻¹, and the two are exchanged by h ↦ h⁻¹ with ρ ↔ ρ*. Edge labels are classes of irreducible continuous unitary matrix representations (IrrClass) with a chosen representative; intertwiners are invariant coefficient tensors on the matrix indices of the edges at each vertex (IsVertexInt), contracted with the matrix entries of the edge holonomies (spinNetwork). gaugeInv_eq_closure_spinNetwork: the closure of the span of all spin networks is gaugeInv. spinNetwork_orthonormal_basis: for families b n v of invariant tensors, orthonormal for the Frobenius inner product and spanning the invariant tensors, the spin networks with one basis tensor per vertex are orthonormal and their closed span is gaugeInv. Route: every matrix coefficient of a finite-dimensional unitary representation is a combination of coefficients of the class representatives (complete reducibility, coe_mem_irrSpan_of_mem_matrixCoeffSpan, Maschke.lean); with Stone–Weierstrass on G^E the normalised product coefficients are a Hilbert basis of L²(G^E) (phiAHilbertBasis, Complete.lean); the gauge average ∫ gauge g f dg is the orthogonal projection onto gaugeInv (gaugeAvg_eq_starProjection, Gauge.lean) and sends a product coefficient to the spin network of the averaged vertex tensors (gaugeAvg_phiLp, Span.lean). Non-vacuity: orthonormal bases of the invariant tensors exist at every vertex and colouring (exists_vertexInt_orthonormal), so every finite graph has an orthonormal basis of spin networks of its gauge-invariant functions (exists_spinNetwork_orthonormal_basis, NonVacuity.lean). The SU(2) case is LL-0753."
+  since: unreleased
+- id: LL-0787
+  title: "The one-loop master formula with a numerator power continued in the dimension: G(D) = π^{D/2} Γ(D/2 + b) Γ(ν - b - D/2)/(Γ(D/2) Γ(ν)) · U^{-D/2-b} F^{D/2+b-ν} is meromorphic on ℂ, equals the integral ∫ dᵈk (k²)^b (U k² + F)^{-ν} at its integer dimensions d ≥ 1 with -d/2 < b < ν - d/2, and is analytic wherever neither D/2 + b nor ν - b - D/2 is a pole of Γ"
+  area: FieldTheory
+  file: Lightlike/FieldTheory/DimReg/ContinuationGeneral.lean
+  decls: [Lightlike.FieldTheory.DimReg.dimRegMasterGen, Lightlike.FieldTheory.DimReg.meromorphic_dimRegMasterGen, Lightlike.FieldTheory.DimReg.integral_oneLoop_general_eq_dimRegMasterGen, Lightlike.FieldTheory.DimReg.analyticAt_dimRegMasterGen, Lightlike.FieldTheory.DimReg.dimRegMasterGen_zero_one]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: weinzierl-2006, location: "eq. (2.63)", check: "Feynman"}
+  review: kernel-checked
+  note: "Weinzierl (2.63) is stated in D dimensions, the result of the integer-dimensional integral continued through the Gamma function (§2.4.5); here the right side as a function of D ∈ ℂ, with U, F > 0 and real b, ν (Weinzierl's a is b). meromorphic_dimRegMasterGen: G is meromorphic on ℂ (1/Γ(D/2) is entire). integral_oneLoop_general_eq_dimRegMasterGen: at d ∈ ℕ, d ≥ 1, -d/2 < b < ν - d/2, G(d) is the integral of integral_oneLoop_general (OneLoopGeneral.lean). analyticAt_dimRegMasterGen: G is analytic at every D with D/2 + b and ν - b - D/2 not in {0, -1, -2, …}. dimRegMasterGen_zero_one: for b = 0, U = 1, G = dimRegMaster with a = F (LL-0720) off the poles of Γ(D/2). Limits: the exact pole set is not determined: the zeros of 1/Γ(D/2) can cancel poles of Γ(D/2 + b) when b is an integer, so the poles lie in the two families D = -2b - 2j and D = 2(ν - b) + 2j, j ∈ ℕ, without a statement of which ones occur or their orders (for b = 0, U = 1 this is LL-0720)."
+  since: unreleased
+- id: LL-0788
+  title: "The EPRL state sum for |γ| ≤ 1 on a closed 4-complex does not depend on the order of the vertices: for every permutation σ of the vertices, the state sum of the relabelled complex with the relabelled cutoff equals that of the complex"
+  area: SpinFoam
+  file: Lightlike/SpinFoam/EPRLStateSum/RelabelGeneral.lean
+  decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI_relabel, Lightlike.SpinFoam.EPRLStateSum.ZnetG_relabel_eq, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_relabel_sphere]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: eprl-2008, location: "Section III", check: "EUCLIDEAN"}
+  review: kernel-checked
+  note: "The independence is the library's own statement; the source (Engle, Pereira, Rovelli and Livine 2008) fixes no order or sign convention. The range |γ| ≤ 1 contains the Euclidean model 0 < γ < 1 of the source, with spins j± = (1 ± γ) j / 2; the source's γ > 1 branch (lowest component j+ − j−) is a different vertex, not implemented by amplitudeI, and not covered. The hypothesis is a closed 4-complex (IsClosed4); a complex with boundary is not covered. At γ = 1 the statement is LL-0600. Proof: for |γ| ≤ 1 the two labels of an EPRL-admissible spin add up to it (eprlN_add_eprlM_of_abs_le), so a node of the vertex is the EPRL image Φ(ι) = (P⁺ ⊗ P⁻) ∘ Y of its intertwiner (eprlNode_eq_phiT, Spin4/NodeProjector.lean) and the change from the sorted to the positional tetrahedron label is linear in ι (sum_nodeT_simpEL, EPRLStateSum/VertexProjector.lean); the state sum is then a network with the kernel Σ_k Φ(ι_k) ⊗ Φ(ι_k) on every tetrahedron (amplitudeI_eq_sum_ZnetG, EPRLStateSum/PairedNetwork.lean). The kernel does not depend on the order of the legs (kernel_perm, Spin4/NodeProjector.lean); a reversed link multiplies the network by (-1)^(n + m) = (-1)^J, and the total sign is even on a closed complex as at γ = 1 (LL-0601). Non-vacuity: γ = 1/2 on the boundary of the 5-simplex (amplitudeI_relabel_sphere)."
   since: unreleased
