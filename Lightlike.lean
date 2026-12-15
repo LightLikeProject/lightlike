@@ -1246,6 +1246,7 @@ import Lightlike.OperatorAlgebras.StoneGenerator
 import Lightlike.OperatorAlgebras.StoneUnique
 import Lightlike.OperatorAlgebras.StoneVN
 import Lightlike.OperatorAlgebras.StoneVNSymplectic
+import Lightlike.OperatorAlgebras.StoneVNSchrodinger
 import Lightlike.OperatorAlgebras.QuasiFree
 import Lightlike.OperatorAlgebras.QuasiFreeState.BoundedForm
 import Lightlike.OperatorAlgebras.QuasiFreeState.ComplexStructure
