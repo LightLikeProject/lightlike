@@ -39,7 +39,8 @@ increasing order. An orientation of a 4-complex is then a sign `±1` for each 4-
   fundamental cycle.
 * `bd_fundChain`: the boundary of the fundamental chain is the fundamental chain of the boundary
   tetrahedra with the induced orientation (and it is a cycle, by `bd_bd`).
-* `isOrientation_sphere`: the boundary of a 5-simplex is orientable.
+* `isOrientation_sphere`: the boundary of a 5-simplex is orientable; `fundChain_sphere`: the
+  fundamental chain of its orientation `relSign S` is the boundary chain `∂[S]`.
 * `isOrientable_move_iff`: **Pachner moves preserve orientability**, in both directions.
 -/
 
@@ -510,16 +511,20 @@ theorem IsOrientation.bd_fundChain_bdry (ho : K.IsOrientation o) :
     bd (fundChain K.bdryTets (K.bdryOrient o)) = 0 := by
   rw [← ho.bd_fundChain, bd_bd]
 
+/-- **The fundamental chain of the boundary of a 5-simplex is the boundary chain of the
+5-simplex**: with the incidence numbers `relSign S` as signs, `Σ_s [S : s] [s] = ∂[S]`. -/
+theorem fundChain_sphere {S : Finset V} (hS : #S = 6) :
+    fundChain (sphere S).simps (relSign S) = bdSimplex S := by
+  rw [sphere, fundChain]
+  dsimp only
+  rw [powersetCard_eq_image_erase (by rw [hS] : #S = 5 + 1), sum_image fun x hx y hy hxy =>
+    erase_injOn S hx hy hxy, bdSimplex]
+  exact sum_congr rfl fun v hv => by rw [relSign_erase hv]
+
 /-- **The boundary of a 5-simplex is orientable**: `s ↦ [S : s]` is an orientation, whose
 fundamental cycle is `∂[S]`. -/
 theorem isOrientation_sphere {S : Finset V} (hS : #S = 6) : (sphere S).IsOrientation (relSign S) := by
-  have hchain : fundChain (sphere S).simps (relSign S) = bdSimplex S := by
-    rw [sphere, fundChain]
-    dsimp only
-    rw [powersetCard_eq_image_erase (by rw [hS] : #S = 5 + 1), sum_image fun x hx y hy hxy =>
-      erase_injOn S hx hy hxy, bdSimplex]
-    exact sum_congr rfl fun v hv => by rw [relSign_erase hv]
-  rw [isOrientation_iff_of_closed (isClosed4_sphere hS), hchain, bd_bdSimplex]
+  rw [isOrientation_iff_of_closed (isClosed4_sphere hS), fundChain_sphere hS, bd_bdSimplex]
   refine ⟨fun s hs => ?_, rfl⟩
   obtain ⟨hsS, hs5⟩ := mem_powersetCard.mp hs
   exact relSign_eq_one_or hsS (by rw [hS, hs5])
