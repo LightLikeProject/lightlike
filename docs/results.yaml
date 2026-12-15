@@ -4477,16 +4477,17 @@
 - id: LL-0329
   title: "The Ward identity of the colour-ordered Feynman amplitudes holds at every gluon for every number of gluons, and with it the factorization on the poles and the recursion hold without the Ward identity as a hypothesis"
   area: GR
-  file: Lightlike/GR/FeynmanWard.lean
-  decls: [Lightlike.SpinorHelicity.ward_all, Lightlike.SpinorHelicity.residue_factorization', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels']
+  file: Lightlike/GR/MHVRecursion.lean
+  decls: [Lightlike.SpinorHelicity.ward_all, Lightlike.SpinorHelicity.residue_factorization', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels', Lightlike.SpinorHelicity.bgAmplitude_eq_sum_channels_refs, Lightlike.SpinorHelicity.true_recursion_refs]
   status: conditional
   tier: established
   source:
     refs:
       - {ref: elvang-huang-2013, location: "eq. (3.4)"}
+      - {ref: elvang-huang-2013, location: "eq. (3.8)", check: "angle and square spinors"}
   review: kernel-checked
   hypotheses: [Lightlike.SpinorHelicity.LargeZFalloff]
-  note: "Conditional (inventory, 25 Nov 2026): ward_all and residue_factorization' are unconditional, but the recursion bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as the hypothesis hinf (LargeZFalloff), which this library does not prove. G3-073. P·J(a,…,b) = −(1/√2) Σ_c J(a,…,c) J(c+1,…,b) for null momenta and transverse polarizations (mdot_momRange_bgCurrent), by strong induction on the current recursion; at P² = 0 this is the on-shell Ward identity at the last gluon (ward_last), and the cyclic property (Elvang-Huang p. 25) gives it at every gluon (ward_all). The Gervais-Neveu form of the identity is not printed in the sources read (Dixon hep-ph/9601359 (57) is for Feynman gauge). bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as a hypothesis (hinf): the falloff is not proved. The comparison with the source is pending (Elvang-Huang p. 17 for the Ward identity is not a recorded verified location)."
+  note: "Conditional (inventory, 25 Nov 2026): ward_all and residue_factorization' are unconditional, but the recursion bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as the hypothesis hinf (LargeZFalloff), which this library does not prove. G3-073. P·J(a,…,b) = −(1/√2) Σ_c J(a,…,c) J(c+1,…,b) for null momenta and transverse polarizations (mdot_momRange_bgCurrent), by strong induction on the current recursion; at P² = 0 this is the on-shell Ward identity at the last gluon (ward_last), and the cyclic property (Elvang-Huang p. 25) gives it at every gluon (ward_all). The Gervais-Neveu form of the identity is not printed in the sources read (Dixon hep-ph/9601359 (57) is for Feynman gauge). bgAmplitude_eq_sum_channels' still takes the large-z falloff (3.6) as a hypothesis (hinf): the falloff is not proved. The comparison with the source is pending (Elvang-Huang p. 17 for the Ward identity is not a recorded verified location). With generic reference spinors: bgAmplitude_eq_sum_channels_refs states the recursion (3.7) under the BCFW [i,j> shift of Elvang-Huang (3.8), for any helicities and polarizations with fixed reference spinors that have no pole at z = 0 or at the poles, under the falloff (3.6); off finitely many z the amplitude agrees with the one in the gauge |q_i] = |j], <q_j| = <i|, which is entire (bgAmplitude_eq_of_gauge), so the residues agree (bgAmplitude_eq_sum_channels_of_eventuallyEq)."
   since: unreleased
 - id: LL-0330
   title: "Trust checks of the Einstein equations for FLRW with a perfect fluid: de Sitter space (a = e^{Ht}, k = 0, ρ = -p) is a solution iff H² = 8πGρ/3, Einstein's static universe (a constant, k = 1, dust) is a solution iff Λ = 1/a² = 4πGρ, and with k = -1 there is no static dust solution"

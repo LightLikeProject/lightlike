@@ -15,9 +15,9 @@ The three-gluon amplitudes with general references are `bgAmplitude_three_mmp_ge
 
 The vanishing for any references, `bgAmplitude_allPlus_refs` and `bgAmplitude_oneMinus_refs`, reduces to the
 common-reference forms `Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle`,
-`Lightlike.SpinorHelicity.bgAmplitude_allPlus` and `Lightlike.SpinorHelicity.bgAmplitude_oneMinus`, with the shift
-invariance `Lightlike.SpinorHelicity.bgAmplitude_update_add_mom`, in Lightlike/GR/MHVVanishing.lean (imported here)
-and the files it imports.
+`Lightlike.SpinorHelicity.bgAmplitude_allPlus` and `Lightlike.SpinorHelicity.bgAmplitude_oneMinus` in
+Lightlike/GR/MHVVanishing.lean (imported here), with the shift invariance
+`Lightlike.SpinorHelicity.bgAmplitude_update_add_mom` in Lightlike/GR/FeynmanWard.lean (imported by MHVVanishing.lean).
 -/
 
 open Matrix
