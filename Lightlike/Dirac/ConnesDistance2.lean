@@ -98,4 +98,49 @@ theorem connesDist_eq_norm {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) [Nontrivi
     connesDist ρ p q = ‖p - q‖ :=
   le_antisymm (connesDist_le hρ p q) (le_connesDist hρ p q)
 
+/-! ## The spectral distance with the commutator norm on `L²(ℝⁿ, V)`
+
+Martinetti (arXiv:1604.00499, eqs. (2.7)-(2.11)): the spectral distance is the supremum of `|f(p) - f(q)|` over
+the `f` of the algebra `C₀^∞` (smooth, vanishing at infinity) with `‖[D, f]‖ ≤ 1` in the operator norm on the
+Hilbert space of square integrable spinors. Here the Hilbert space is `L²(ℝⁿ, V)` (`spinL2`), `D` is the flat
+Dirac operator `dirac ρ` on its dense domain of smooth compactly supported spinors (`SpinDom`), and
+`‖[D, f]‖ ≤ 1` is the operator bound `‖[D, f] ψ‖ ≤ ‖ψ‖` on that domain (`CommLe1`), which is the bound for the
+closure. It holds exactly when `‖∇f‖ ≤ 1` everywhere (`commLe1_iff`), and the spectral distance is the Euclidean
+distance (`specDist_eq_norm`). The functions are real (the self-adjoint elements).
+-/
+
+open scoped ContDiff
+
+/-- The `L²` norm of a spinor field. -/
+noncomputable def spinL2 (ψ : E n → V) : ℝ := √(∫ x, ‖ψ x‖ ^ 2)
+
+/-- The dense domain of `D`: smooth compactly supported spinors. -/
+def SpinDom (ψ : E n → V) : Prop := ContDiff ℝ ∞ ψ ∧ HasCompactSupport ψ
+
+/-- The commutator `[D, f] ψ = D (f ψ) - f D ψ`. -/
+noncomputable def diracComm (ρ : CliffordRep n V) (f : E n → ℝ) (ψ : E n → V) : E n → V :=
+  fun x => dirac ρ (fun y => f y • ψ y) x - f x • dirac ρ ψ x
+
+/-- `‖[D, f]‖ ≤ 1` in the operator norm on `L²(ℝⁿ, V)`. -/
+def CommLe1 (ρ : CliffordRep n V) (f : E n → ℝ) : Prop :=
+  ∀ ψ, SpinDom ψ → spinL2 (diracComm ρ f ψ) ≤ spinL2 ψ
+
+/-- The algebra `C₀^∞(ℝⁿ)` of smooth real functions vanishing at infinity. -/
+def SmoothC0 (f : E n → ℝ) : Prop := ContDiff ℝ ∞ f ∧ Filter.Tendsto f (Filter.cocompact (E n)) (nhds 0)
+
+/-- Martinetti's spectral distance (2.7) on `ℝⁿ`. -/
+noncomputable def specDist (ρ : CliffordRep n V) (p q : E n) : ℝ :=
+  sSup {r | ∃ f, SmoothC0 f ∧ CommLe1 ρ f ∧ r = |f p - f q|}
+
+/-- **`‖[D, f]‖ ≤ 1` is `‖∇f‖ ≤ 1`.** -/
+theorem commLe1_iff {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) [Nontrivial V] [MeasurableSpace V] [BorelSpace V]
+    {f : E n → ℝ} (hf : ContDiff ℝ 1 f) : CommLe1 ρ f ↔ ∀ x, ‖gradient f x‖ ≤ 1 := by
+  sorry
+
+/-- **Connes' distance on `ℝⁿ` with the commutator norm** (Martinetti (2.7), (2.10)-(2.11)): the spectral
+distance of the flat Dirac operator on `L²(ℝⁿ, V)` with the algebra `C₀^∞(ℝⁿ)` is the Euclidean distance. -/
+theorem specDist_eq_norm {ρ : CliffordRep n V} (hρ : IsSkewRep ρ) [Nontrivial V] [MeasurableSpace V]
+    [BorelSpace V] (p q : E n) : specDist ρ p q = ‖p - q‖ := by
+  sorry
+
 end Lightlike.Dirac
