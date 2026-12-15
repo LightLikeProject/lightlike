@@ -17,9 +17,10 @@ is therefore false as soon as a colour is at least 2: `bridge_literal_false` eva
 `chebD 2` in the engine and to `δ²` in `evalWordQ`. The bridge is split:
 * (i) `evalRaw_eq_evalWordQ`, `evalRaw_eq_bandEval`: the projector-free evaluation `Word.evalRawFrom` of an engine
   word is the evaluation of its translation (`Word.toGen`, `Word.toBand`), with no hypothesis;
-* (ii) `eval_eq_evalRaw`: the engine's evaluation is the projector-free one between the projectors of the source and
-  the target, for a word with no free loop (`Word.freeLoops`: a closed strand component meeting no vertex, projector or
-  coupon) whose vertices are admissible and whose coupons absorb the projectors of their legs.
+* (ii), not proved in this file: the engine's evaluation is the projector-free one between the projectors of the
+  source and the target, for a word with no free loop (`Word.freeLoops`: a closed strand component meeting no vertex,
+  projector or coupon) whose vertices are admissible and whose coupons absorb the projectors of their legs. The walk
+  invariant `Walk` and its steps `Walk.absorb`, `Walk.cup`, `Walk.perm`, `Walk.cap` are the slices of its proof.
 
 **Crossing senses.** `evalWordQ a c` gives every crossing the same coefficient `c` (its `X s m n` carries a position
 `s`, not a sense), so `Word.toGen ν σ` translates the words whose crossings all have the sense `σ`, with `c = a` for
@@ -989,30 +990,6 @@ theorem Walk.cap (a : kˣ) {A M C : List ℕ} {sA sC : List (ℕ × Bool)} {n p 
 
 end walk
 
-/-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
-projectors of their legs and act only on their legs, the engine's evaluation is the projector-free one between the
-projectors of `Y` and `X`. Locality is needed: a coupon with no legs whose operator is `e₁` on the strands of a cup
-of colour 2 closed after a projector separates the two sides (`δ Δ₂` raw against `(δ - δ⁻¹) Δ₂`). -/
-theorem eval_eq_evalRaw (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponProj a ν D)
-    (hloc : CouponLocal ν D)
-    {X Y : List L} {w : Word L S} (hlev : ∀ ℓ ∈ Word.labels X w, Level a (ν ℓ)) (hw : Word.Typed w X Y)
-    (hfree : Word.freeLoops X w = some 0) (hadm : Word.VertexAdm ν w) :
-    Word.eval a ν D X w = projOn a ν Y * Word.evalRawFrom a ν D X w * projOn a ν X := by
-  sorry
-
-/-- **The card's bridge** `eval_eq_evalWordQ`: the engine's evaluation of a closed word is `evalWordQ` of its
-translation. Against the card's statement it carries the hypotheses of bridge (ii): no free loop, admissible
-vertices, coupons absorbing the projectors of their legs and local to them, and the level at the colours the word reads. Without the
-first it is false (`bridge_literal_false`: a free loop of colour 2). -/
-theorem eval_eq_evalWordQ (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponProj a ν D)
-    (hloc : CouponLocal ν D)
-    (σ : Sense) {w : Word L S} {G : List TemperleyLieb.Gen} (hlev : ∀ ℓ ∈ Word.labels [] w, Level a (ν ℓ))
-    (hw : Word.Typed w [] []) (hfree : Word.freeLoops [] w = some 0) (hadm : Word.VertexAdm ν w)
-    (h : Word.toGen ν σ [] w = some G) :
-    Word.eval a ν D [] w = evalWordQ a (σ.coef a) G := by
-  rw [eval_eq_evalRaw a ν D hD hloc hlev hw hfree hadm, evalRaw_eq_evalWordQ a ν D σ h]
-  simp [projOn]
-
 section literal
 
 /-- The signature with no coupons. -/
@@ -1026,7 +1003,7 @@ def aTwo : ℚˣ := Units.mk0 2 two_ne_zero
 
 /-- **The card's literal bridge is false**: the free loop of colour 2 translates to the numeric word
 `[cap 0 2, cup 0 2]`, whose `evalWordQ` (the loop value `δ²`) differs from the engine's evaluation (`chebD 2`) at
-`a = 2`; the loop is a free loop, which the hypothesis of `eval_eq_evalRaw` excludes. -/
+`a = 2`; the loop is a free loop, which the hypothesis of bridge (ii) excludes. -/
 theorem bridge_literal_false :
     Word.toGen (fun _ => 2) .pos [] loopWord = some [TemperleyLieb.Gen.cap 0 2, TemperleyLieb.Gen.cup 0 2] ∧
     Word.freeLoops [] loopWord = some 1 ∧

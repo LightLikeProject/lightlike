@@ -16,10 +16,10 @@ indices). A reflected network is the reversed word with cups and caps exchanged 
 exchanged (`net15jDR`, `Blk15.evalR`). The mirror image (`κ.inv`, coefficient `a⁻¹`) has every crossing of sense
 `neg`.
 
-`closedVal_word_eq_eval` needs the slot operators to absorb the projectors of their legs and to act only on their
-legs (true of the dumbbells
-`net15jDumb`, which are built from `Vop` and `Wop`), and the level condition at the colours. No other hypothesis:
-the term has no free loop (`net15jTerm_freeLoops`, by the kernel), so the projectors of the engine are absorbed.
+`evalRaw_net15jTerm` is the projector-free evaluation of the term. Its identification with the engine's evaluation
+is bridge (ii), not proved here; it would need the slot operators to absorb the projectors of their legs and to act
+only on their legs (true of the dumbbells `net15jDumb`, which are built from `Vop` and `Wop`), and the level
+condition at the colours. The term has no free loop (`net15jTerm_freeLoops`, by the kernel).
 -/
 
 open Lightlike.TemperleyLieb Lightlike.TV
@@ -166,44 +166,5 @@ theorem evalRaw_net15jTerm (κ : NodeKind) (J : Finset (Fin 5) → ℕ) (θ : �
     Blk15.evalQ, Blk15.evalR, slotPos, crossCoef, Sense.coef, List.prod_cons, List.prod_nil, mul_one, one_mul,
     mul_assoc, sh_nestCup, sh_nestCap, sh_bundleX_gen, sh_zero_left, aHalf_sq, eA, two_mul, add_zero, zero_add,
     add_assoc, add_comm, add_left_comm, Nat.add_sub_cancel]
-
-/-- **The glued 15j networks are engine terms**/-- **The glued 15j networks are engine terms**: the closed value of the network of a node is that of the engine's
-evaluation of its term, with the slot `m̂` interpreted by `D m`, for slot operators that absorb the projectors of
-their legs and the ten triangle colours within the level. -/
-theorem closedVal_word_eq_eval (κ : NodeKind) (J : Finset (Fin 5) → ℕ) (θ : ℝ)
-    (D : Fin 5 → Module.End ℂ (ModelSpace ℂ)) (hlev : ∀ t : Finset (Fin 5), t.card = 3 → Level (aHalf θ) (J t))
-    (hD : ∀ m, projOn (aHalf θ) J (sig15.tgt (κ.refl, m)) * D m * projOn (aHalf θ) J (sig15.src (κ.refl, m)) =
-      D m)
-    (hloc : ∀ m, IsLocal (colSum J (sig15.src (κ.refl, m))) (colSum J (sig15.tgt (κ.refl, m))) (D m)) :
-    closedVal (κ.word J θ D) = closedVal (Word.eval (S := sig15) (aHalf θ) J (fun c : Bool × Fin 5 => D c.2) [] (net15jTerm κ)) := by
-  -- the coupons of the other orientation do not occur: interpret them by `0`, so that every coupon absorbs
-  set D' : Bool × Fin 5 → Module.End ℂ (ModelSpace ℂ) := fun c => if c.1 = κ.refl then D c.2 else 0 with hD'
-  have hor : ∀ s ∈ net15jTerm κ, ∀ c, s.g = Gen.coupon c → (fun c : Bool × Fin 5 => D c.2) c = D' c := by
-    intro s hs c hc
-    have h := List.all_eq_true.1 (net15jTerm_couponsOriented κ) s hs
-    simp only [hc, beq_iff_eq] at h
-    simp [hD', h]
-  have hproj : CouponProj (aHalf θ) J D' := by
-    rintro ⟨r, m⟩
-    by_cases hr : r = κ.refl
-    · subst hr
-      simpa [hD'] using hD m
-    · simp [hD', hr]
-  have hloc' : CouponLocal J D' := by
-    rintro ⟨r, m⟩
-    by_cases hr : r = κ.refl
-    · subst hr
-      simpa [hD'] using hloc m
-    · simp only [hD', hr, if_false]
-      intro Y
-      simp
-  have hlev' : ∀ t ∈ Word.labels [] (net15jTerm κ), Level (aHalf θ) (J t) :=
-    fun t ht => hlev t (net15jTerm_labels_card κ t ht)
-  have h := eval_eq_evalRaw (aHalf θ) J D' hproj hloc' hlev' (net15jTerm_typed κ) (net15jTerm_freeLoops κ)
-    (Word.vertexAdm_of_noVertex J (net15jTerm_noVertex κ))
-  unfold Word.eval at h ⊢
-  rw [Word.evalFrom_congr_D _ _ _ _ hor, h, Word.evalRawFrom_congr_D _ _ _ _ (fun s hs c hc => (hor s hs c hc).symm),
-    evalRaw_net15jTerm]
-  simp [projOn]
 
 end Lightlike.Engine
