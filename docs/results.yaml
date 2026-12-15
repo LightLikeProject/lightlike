@@ -3271,7 +3271,7 @@
   file: Lightlike/Spacetime/FLRWSphereEinstein.lean
   decls: [Lightlike.flrwSphere_einsteinEq_leviCivita_iff_friedmann, Lightlike.closedDeSitter_einsteinEq, Lightlike.closedDeSitter_wrong_sign, Lightlike.Cosmology.flrwManifold_einstein_iff_friedmann]
   status: partial
-  gap: "Carroll (1997), eq. (8.36), gives Friedmann's equations for spatial curvature k = +1, 0 and −1; the Lean proves the equivalence for k = 1 only (an open interval times the 3-sphere), with a comoving perfect fluid whose ρ and p depend on t only by assumption."
+  gap: "Carroll (1997), eq. (8.36), gives Friedmann's equations for spatial curvature k = +1, 0 and −1; the Lean proves the equivalence on the whole of I × S³ for k = 1 and, for every k, on the chart domain {1 + k|x|²/4 > 0} of isotropic coordinates (for k > 0 a 3-sphere of radius 1/√k with a point missing); Σ is a simply connected model space (no quotients such as the 3-torus), and the fluid is comoving with ρ and p functions of t by assumption."
   tier: established
   source:
     refs:
@@ -4654,8 +4654,7 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Verlinde.lean
   decls: [Lightlike.TV.fusionN, Lightlike.TV.fusionN_comm₁₂, Lightlike.TV.fusionN_comm₂₃, Lightlike.TV.fusionN_zero_left, Lightlike.TV.fusion_dim, Lightlike.TV.fusion_assoc_small, Lightlike.TV.fusion_assoc]
-  status: partial
-  gap: "the general form is LL-0769 (fusion_assoc)"
+  status: proven
   tier: established
   source:
     refs:
@@ -4669,8 +4668,7 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Verlinde.lean
   decls: [Lightlike.TV.sMat, Lightlike.TV.sMat_comm, Lightlike.TV.sMat_zero_left, Lightlike.TV.sMat_zero_zero_pos, Lightlike.TV.verlinde_zero, Lightlike.TV.verlinde]
-  status: partial
-  gap: "the general form is LL-0769 (verlinde)"
+  status: proven
   tier: established
   source:
     refs:
@@ -8419,8 +8417,7 @@
   area: TuraevViro
   file: Lightlike/TuraevViro/Verlinde.lean
   decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq, Lightlike.TV.sum_hopf_mul_hopf]
-  status: partial
-  gap: "the general form is LL-0769 (sum_hopf_mul_hopf)"
+  status: proven
   tier: established
   source:
     refs:
