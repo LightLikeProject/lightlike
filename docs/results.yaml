@@ -5931,7 +5931,7 @@
   title: Stellar-equivalent closed combinatorial 3-manifolds (4-manifolds) given by their tetrahedra (4-simplices) are related by chains of the 2-3, 3-2, 1-4 and 4-1 moves (the 4D moves), and conversely
   area: PL
   file: Lightlike/PL/PachnerMoves.lean
-  decls: [Lightlike.PL.pachner3, Lightlike.PL.pachner4]
+  decls: [Lightlike.PL.pachner3, Lightlike.PL.pachner4, Lightlike.PL.SComplex.pachner_plHomeomorphic]
   status: partial
   tier: established
   source:
@@ -5939,7 +5939,7 @@
       - {ref: lickorish-1999, location: "Theorem 5.9", check: "bistellar"}
   review: kernel-checked
   gap: "Lickorish Theorem 5.9 is stated for closed combinatorial n-manifolds of every dimension n; pachner3 and pachner4 are its cases n = 3 and n = 4 in the move language of the Ponzano-Regge and 4D files. The statement for every n is in the library as LL-0065 (pachner_plHomeomorphic)"
-  note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023. Limits: the cases n = 3 and n = 4 of a theorem stated for all n; the full statement is LL-0065."
+  note: "For closed combinatorial 3-manifolds K, K' of Lightlike.PR.Complex3 (a nonempty complex given by its tetrahedra, with the 2-3, 3-2, 1-4 and 4-1 moves of the Ponzano-Regge file), the generated complexes are stellar equivalent exactly when the copies of K and K' on the vertex type V + N (an unlimited supply of new vertices) are related by a chain of those four moves (Relation.EqvGen Move3Step). It follows from Pachner's theorem (LL-0023, SComplex.pachner) and the fact that a bistellar move with 5 vertices on the generated complex is one of the four moves (exists_move3). pachner4 is the same statement for closed combinatorial 4-manifolds given by their 4-simplices (IsCombManifold4, nonempty) with the 4D moves of the four-dimensional file (Move4Step). KIND representation: Lickorish's Theorem 5.9 is about general complexes and bistellar moves, here specialised to the pure 3- and 4-complexes given by their top simplices; the chain runs on the copies on V + N because stellar moves need new vertices; the stellar version is used as in LL-0023. Limits: the cases n = 3 and n = 4 of a theorem stated for all n; the full statement is LL-0065. The statement in every dimension n, with PL homeomorphism, is LL-0065 (pachner_plHomeomorphic, Lightlike/PL/PachnerPL.lean); pachner3 and pachner4 are its cases n = 3 and n = 4 in the move language of the Ponzano-Regge and 4D files."
   since: unreleased
 
 - id: LL-0442
