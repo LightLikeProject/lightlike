@@ -2487,6 +2487,7 @@ import Lightlike.SpinFoam.Ooguri
 import Lightlike.SpinFoam.SNet
 import Lightlike.SpinFoam.Tests
 import Lightlike.SpinFoam.Vertex
+import Lightlike.SpinFoam.VertexFifteenJ
 import Lightlike.SpinFoam.VertexAsymptoticsHyp.DensityBound
 import Lightlike.SpinFoam.VertexAsymptoticsHyp.EdgeKernel
 import Lightlike.SpinFoam.VertexAsymptoticsHyp.FarCompact

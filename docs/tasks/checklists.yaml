@@ -1772,7 +1772,8 @@ milestones:
       - id: p4
         kind: piece
         text: "The Ooguri vertex amplitude is the 15j symbol, so the identities above are identities of 15j symbols"
-        decls: [Lightlike.Recoupling.fifteenJSimplex_eq, Lightlike.SpinFoam.ampP, Lightlike.SpinFoam.vertexAmp]
+        decls: [Lightlike.Recoupling.fifteenJSimplex_eq, Lightlike.SpinFoam.ampP, Lightlike.SpinFoam.vertexAmp, Lightlike.SpinFoam.vertexContr_eq, Lightlike.SpinFoam.ampP_eq_fifteenJ, Lightlike.SpinFoam.abs_ampSign]
+        hint: "Convention: vertexAmp (= ampP) is the 15j symbol of the first kind times the sign ampSign (|ampSign| = 1) and the intertwiner normalisation √(Π(K_a + 1)), exactly (ampP_eq_fifteenJ); vertexContr_eq ties it to the spin-network contraction."
       - id: p5
         kind: piece
         text: "Global invariance of the gauge-fixed amplitude with the new inner triangles gauge-fixed (2-4, 4-2, 1-5, 5-1, 3-3)"
@@ -1837,7 +1838,8 @@ milestones:
       - id: p2
         kind: piece
         text: "The vertex amplitude of a 4-simplex is the 15j symbol"
-        decls: [Lightlike.SpinFoam.vertexAmp, Lightlike.SpinFoam.ampP, Lightlike.Recoupling.fifteenJSimplex_eq]
+        decls: [Lightlike.SpinFoam.vertexAmp, Lightlike.SpinFoam.ampP, Lightlike.Recoupling.fifteenJSimplex_eq, Lightlike.SpinFoam.vertexContr_eq, Lightlike.SpinFoam.ampP_eq_fifteenJ, Lightlike.SpinFoam.abs_ampSign]
+        hint: "Convention: vertexAmp (= ampP) is the 15j symbol of the first kind times the sign ampSign (|ampSign| = 1) and the intertwiner normalisation √(Π(K_a + 1)), exactly (ampP_eq_fifteenJ); vertexContr_eq ties it to the spin-network contraction."
       - id: p3
         kind: piece
         text: "The gauge rule (a set of triangles with fixed spin 0 whose complement collapses) and its cardinality"
