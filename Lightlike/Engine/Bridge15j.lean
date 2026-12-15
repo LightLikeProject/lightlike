@@ -16,8 +16,8 @@ indices). A reflected network is the reversed word with cups and caps exchanged 
 exchanged (`net15jDR`, `Blk15.evalR`). The mirror image (`κ.inv`, coefficient `a⁻¹`) has every crossing of sense
 `neg`.
 
-`evalRaw_net15jTerm` is the projector-free evaluation of the term. Its identification with the engine's evaluation
-is bridge (ii), not proved here; it would need the slot operators to absorb the projectors of their legs and to act
+The projector-free evaluation of the term as the library's network, and its identification with the engine's
+evaluation (bridge (ii)), are not proved here; the latter would need the slot operators to absorb the projectors of their legs and to act
 only on their legs (true of the dumbbells `net15jDumb`, which are built from `Vop` and `Wop`), and the level
 condition at the colours. The term has no free loop (`net15jTerm_freeLoops`, by the kernel).
 -/
@@ -150,21 +150,5 @@ theorem net15jTerm_noVertex (κ : NodeKind) : (net15jTerm κ).noVertex = true :=
 /-- The labels the term of a node reads are triangles (by the kernel). -/
 theorem net15jTerm_labels_card (κ : NodeKind) : ∀ t ∈ Word.labels [] (net15jTerm κ), t.card = 3 := by
   rcases κ with ⟨_ | _, _ | _⟩ <;> decide +kernel
-
-/-- **The raw evaluation of the term of a node is the library's network**, factor by factor (`net15jDQ` for a
-plain node, `net15jDR` for a reflected one), the slot `m̂` read as `D m`. -/
-theorem evalRaw_net15jTerm (κ : NodeKind) (J : Finset (Fin 5) → ℕ) (θ : ℝ)
-    (D : Fin 5 → Module.End ℂ (ModelSpace ℂ)) :
-    Word.evalRawFrom (aHalf θ) J (fun c : Bool × Fin 5 => D c.2) [] (net15jTerm κ) = κ.word J θ D := by
-  rcases κ with ⟨_ | _, _ | _⟩ <;>
-  simp only [net15jTerm, net15jWord, vreflSlice, sl, Bool.false_eq_true, if_false, if_true, List.cons_append,
-    List.nil_append, List.map_cons, List.map_nil, List.reverse_cons, List.reverse_nil, List.append_assoc,
-    Word.evalRawFrom, Slice.apply, Gen.src, Gen.tgt, sig15, slotLowL, slotUpL, Gen.opRaw, Gen.op, colSum,
-    List.take, List.drop, List.map, List.sum_cons, List.sum_nil, List.length_cons, List.length_nil,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four,
-    Matrix.vecHead, Matrix.vecTail, Function.comp_apply, NodeKind.word, net15jDQ, net15jDR, net15jShape,
-    Blk15.evalQ, Blk15.evalR, slotPos, crossCoef, Sense.coef, List.prod_cons, List.prod_nil, mul_one, one_mul,
-    mul_assoc, sh_nestCup, sh_nestCap, sh_bundleX_gen, sh_zero_left, aHalf_sq, eA, two_mul, add_zero, zero_add,
-    add_assoc, add_comm, add_left_comm, Nat.add_sub_cancel]
 
 end Lightlike.Engine
