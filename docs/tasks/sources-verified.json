@@ -1894,7 +1894,7 @@
   "citations_via": "OpenAlex"
  },
  "cky-1997": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv abs page",
   "fetched_title": "State-Sum Invariants of 4-Manifolds I",
@@ -1943,9 +1943,14 @@
     "verified": true,
     "snippet": "5.2 Roberts’ Chain Mail Roberts considers a triangulated 4-manifold W and its dual handlebody decomposition D ∗ . The 0- handles of D ∗ correspond to the 4-simplices of W ; the 1-handles of D∗ correspond to the tet",
     "why": null
+   },
+   "Figure 23, p. 21": {
+    "verified": true,
+    "snippet": "Figure 23 if the orientation of ξ induced by the ordering of the vertices is the same as the ambient orientation, and by the endomorphism of I represented graphically by the network obtained from that in Figure 23 by mir",
+    "why": null
    }
   },
-  "citations": 172,
+  "citations": 174,
   "citations_via": "Semantic Scholar"
  },
  "clason-2017": {
