@@ -181,7 +181,7 @@ theorem isSimplex_minus : IsSimplex sMinus := by
     try norm_num
 
 /-- **Wrong-model check: the areas do not determine the lengths.** Two different valid Euclidean
-4-simplices have the same ten triangle areas. -/
+4-simplices, related by exchanging vertices 3 and 4, have the same ten triangle areas. -/
 theorem corner_pair : sPlus ≠ sMinus ∧ area sPlus = area sMinus ∧ IsSimplex sPlus ∧
     IsSimplex sMinus := by
   refine ⟨?_, ?_, isSimplex_plus, isSimplex_minus⟩

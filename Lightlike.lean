@@ -2466,11 +2466,20 @@ import Lightlike.Canonical.SpinNetworkBasis.Gauge
 import Lightlike.Canonical.SpinNetworkBasis.GaugeSpan
 import Lightlike.Canonical.SpinNetworkBasis.Span
 import Lightlike.Canonical.SpinNetworkBasis.Theta
+import Lightlike.Canonical.SpinNetworkCompact.Basic
+import Lightlike.Canonical.SpinNetworkCompact.Basis
+import Lightlike.Canonical.SpinNetworkCompact.Complete
+import Lightlike.Canonical.SpinNetworkCompact.Gauge
+import Lightlike.Canonical.SpinNetworkCompact.Maschke
+import Lightlike.Canonical.SpinNetworkCompact.NonVacuity
+import Lightlike.Canonical.SpinNetworkCompact.Orthonormal
+import Lightlike.Canonical.SpinNetworkCompact.Span
 import Lightlike.Canonical.SpinNetworkBasis.HilbertBasis
 import Lightlike.Canonical.SpinNetworkBasis.Maschke
 import Lightlike.Canonical.SpinNetworkBasis.Orthonormal
 import Lightlike.Spin4.Intertwiner4
 import Lightlike.Spin4.Ladder
+import Lightlike.Spin4.NodeProjector
 import Lightlike.Spin4.Rep
 import Lightlike.Spin4.SO4
 import Lightlike.Spin4.SelfDual
@@ -2842,6 +2851,7 @@ import Lightlike.SpinFoam.EPRLStateSum.BoneCollapse
 import Lightlike.SpinFoam.EPRLStateSum.BoneWeight
 import Lightlike.SpinFoam.EPRLStateSum.VertexPerm
 import Lightlike.SpinFoam.EPRLStateSum.SortedVertex
+import Lightlike.SpinFoam.EPRLStateSum.VertexProjector
 import Lightlike.SpinFoam.EPRLStateSum.ComplexNetwork
 import Lightlike.SpinFoam.EPRLStateSum.ContractPerm
 import Lightlike.SpinFoam.EPRLStateSum.RelabelComplex
@@ -2849,6 +2859,8 @@ import Lightlike.SpinFoam.EPRLStateSum.NetworkCovariance
 import Lightlike.SpinFoam.EPRLStateSum.LinkParity
 import Lightlike.SpinFoam.EPRLStateSum.InversionParity
 import Lightlike.SpinFoam.EPRLStateSum.RelabelAmplitude
+import Lightlike.SpinFoam.EPRLStateSum.PairedNetwork
+import Lightlike.SpinFoam.EPRLStateSum.RelabelGeneral
 import Lightlike.SpinFoam.EPRLStateSum.LinkSignEven
 import Lightlike.SpinFoam.Move15
 import Lightlike.SpinFoam.Move15Global
@@ -3173,6 +3185,7 @@ import Lightlike.FieldTheory.RootedTrees.Antipode
 import Lightlike.FieldTheory.RootedTrees.BPHZ
 import Lightlike.FieldTheory.RootedTrees.Bialgebra
 import Lightlike.FieldTheory.RootedTrees.Birkhoff
+import Lightlike.FieldTheory.RootedTrees.BirkhoffRotaBaxter
 import Lightlike.FieldTheory.RootedTrees.BirkhoffTests
 import Lightlike.FieldTheory.RootedTrees.MinimalSubtraction
 import Lightlike.FieldTheory.RootedTrees.SmallTrees
@@ -3180,6 +3193,7 @@ import Lightlike.FieldTheory.RootedTrees.Tests
 import Lightlike.FieldTheory.DimReg.OneLoop
 import Lightlike.FieldTheory.DimReg.OneLoopGeneral
 import Lightlike.FieldTheory.DimReg.Continuation
+import Lightlike.FieldTheory.DimReg.ContinuationGeneral
 import Lightlike.FieldTheory.DimReg.Tadpole
 import Lightlike.GFT.Borel.Deriv
 import Lightlike.GFT.Borel.NormBound

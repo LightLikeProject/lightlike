@@ -2015,7 +2015,7 @@ milestones:
       - id: p2
         kind: piece
         text: "The EPRL state sum is independent of the vertex order of the 4-simplices"
-        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeIeps_relabel]
+        decls: [Lightlike.SpinFoam.EPRLStateSum.amplitudeI_one_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeIeps_relabel, Lightlike.SpinFoam.EPRLStateSum.amplitudeI_relabel]
         hint: "No statement found."
       - id: p3
         kind: piece
@@ -2906,7 +2906,7 @@ milestones:
       - id: m1
         kind: main
         text: "The BPHZ counterterm map is the antipode of the Hopf algebra twisted by the renormalization scheme, and the renormalized map is its convolution with the unrenormalized one"
-        decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul]
+        decls: [Lightlike.FieldTheory.RootedTrees.counterterm, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T, Lightlike.FieldTheory.RootedTrees.renormalized, Lightlike.FieldTheory.RootedTrees.renormalized_eq_convMul, Lightlike.FieldTheory.RootedTrees.counterterm_eq_neg_T_of_rb, Lightlike.FieldTheory.RootedTrees.renormChar_eq_sub_T_of_rb, Lightlike.FieldTheory.RootedTrees.renormChar_eq_convMul_of_rb, Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition_of_rb, Lightlike.FieldTheory.RootedTrees.RotaBaxterMap, Lightlike.FieldTheory.RootedTrees.RotaBaxterProj.toRotaBaxterMap]
         hint: "Accepted difference (maintainers, 2 Dec 2026): the counterterm is the antipode twisted by the renormalization map, as in the sources (Kreimer q-alg/9707029: 'the antipode S[R[X]] coincides with the counterterm Z[X]'; Connes–Kreimer hep-th/9912092, eqs. (25)–(29) and (48)); the done-when's 'the antipode as the BPHZ counterterm map' is read in that sense"
       - id: t1
         kind: trust
