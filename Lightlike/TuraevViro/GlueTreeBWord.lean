@@ -88,12 +88,12 @@ theorem cupsB_spec : ∀ (l : List L) (i : ℕ) (bs : List L), i ≤ bs.length �
     have hlen : (bs.take i).length = i := List.length_take_of_le hi
     have h1 : BWord.bandsFrom bs [.cup i b] = some (bs.take i ++ ([b, b] ++ bs.drop i)) := by
       simp [BWord.bandsFrom, BGenB.bands, hi]
-    have hle : i + 1 ≤ (bs.take i ++ ([b, b] ++ bs.drop i)).length := by simp [hlen]; omega
+    have hle : i + 1 ≤ (bs.take i ++ ([b, b] ++ bs.drop i)).length := by simp [hlen] <;> omega
     obtain ⟨ihb, ihe⟩ := cupsB_spec l (i + 1) _ hle
     have htake : (bs.take i ++ ([b, b] ++ bs.drop i)).take (i + 1) = bs.take i ++ [b] := by
-      rw [List.take_append_eq_append_take, hlen, List.take_of_length_le (by omega)]; simp
+      rw [List.take_append, hlen, List.take_of_length_le (by omega)]; simp
     have hdrop : (bs.take i ++ ([b, b] ++ bs.drop i)).drop (i + 1) = b :: bs.drop i := by
-      rw [List.drop_append_eq_append_drop, hlen, List.drop_eq_nil_of_le (by omega)]; simp
+      rw [List.drop_append, hlen, List.drop_eq_nil_of_le (by omega)]; simp
     have hsb : strandsBelow ν (bs.take i ++ ([b, b] ++ bs.drop i)) (i + 1) = strandsBelow ν bs i + ν b := by
       simp only [strandsBelow, htake, List.map_append, List.sum_append, List.map_cons, List.map_nil, List.sum_cons,
         List.sum_nil, add_zero]
@@ -116,18 +116,22 @@ theorem capsB_spec : ∀ (l A C : List L) (i : ℕ), A.length = i →
   | b :: l, A, C, i, hA => by
     have hbs : A ++ b :: l ++ (b :: l).reverse ++ C = (A ++ [b]) ++ l ++ l.reverse ++ ([b] ++ C) := by simp
     obtain ⟨ihb, ihe⟩ := capsB_spec l (A ++ [b]) ([b] ++ C) (i + 1) (by simp [hA])
-    have hi : i + 1 < (A ++ [b] ++ ([b] ++ C)).length := by simp [hA]; omega
+    have hi : i + 1 < (A ++ [b] ++ ([b] ++ C)).length := by simp [hA] <;> omega
     have hget : (A ++ [b] ++ ([b] ++ C)).getD i default = b := by
-      rw [List.getD_eq_getElem _ _ (by simp [hA]; omega)]; simp [List.getElem_append, hA]
+      rw [List.getD_eq_getElem _ _ (by simp [hA] <;> omega)]; simp [List.getElem_append, hA]
     have htake : (A ++ [b] ++ ([b] ++ C)).take i = A := by
-      rw [List.append_assoc, List.take_append_eq_append_take, hA]; simp [List.take_of_length_le, hA]
+      rw [List.append_assoc, List.take_append, hA]; simp [List.take_of_length_le, hA]
     have hdrop : (A ++ [b] ++ ([b] ++ C)).drop (i + 2) = C := by
-      rw [List.append_assoc, List.drop_append_eq_append_drop, hA]
+      rw [List.append_assoc, List.drop_append, hA]
       simp [List.drop_eq_nil_of_le, hA, show i + 2 - i = 2 by omega]
     rw [hbs]
     refine ⟨?_, ?_⟩
     · show (BWord.bandsFrom _ (capsB (i + 1) l.length)).bind (BGenB.bands (.cap i)) = _
-      rw [ihb]; simp [BGenB.bands, hi, htake, hdrop]
+      rw [ihb]
+      have hi' : i + 1 < A.length + (C.length + 1 + 1) := by omega
+      have ht : List.take i (A ++ b :: b :: C) = A := by subst hA; simp
+      have hd : List.drop (i + 2) (A ++ b :: b :: C) = C := by subst hA; simp [List.drop_append]
+      simp [BGenB.bands, hi', ht, hd]
     · show ((BWord.bandsFrom _ (capsB (i + 1) l.length)).map fun bs' => (BGenB.cap i).op a ν bs').getD 0 *
           BWord.evalFrom a ν _ (capsB (i + 1) l.length) = _
       rw [ihb, ihe]
@@ -152,18 +156,23 @@ theorem crossOut_spec (d : Bool) (x y : L) (C : List L) (l : List L) :
       rfl
     have hX : BWord.bandsFrom (l ++ x :: y :: b :: C) [.X l.length d, .X (l.length + 1) d] =
         some (l ++ [b] ++ x :: y :: C) := by
-      simp [BWord.bandsFrom, BGenB.bands, List.take_append_eq_append_take, List.drop_append_eq_append_drop,
-        List.getD_eq_getElem?_getD, List.getElem?_append_right]
+      have := BWord.bandsFrom_shiftIdx l (x :: y :: b :: C) [.X 0 d, .X 1 d]
+      simp only [BWord.shiftIdx, List.map_cons, List.map_nil, BGenB.shiftIdx, zero_add, add_comm 1] at this
+      rw [this]
+      simp [BWord.bandsFrom, BGenB.bands]
     refine ⟨?_, ?_⟩
     · rw [hw, BWord.bandsFrom_append, ihb, Option.bind_some, hX]
     · rw [hw, BWord.evalFrom_append a ν _ ihb, ihe]
       have e : BWord.evalFrom a ν (l ++ x :: y :: b :: C) [.X l.length d, .X (l.length + 1) d] =
           bundleX (TemperleyLieb.crossCoef a d) (eA a) (l.map ν).sum (ν x) (ν b) *
             bundleX (TemperleyLieb.crossCoef a d) (eA a) ((l.map ν).sum + ν x) (ν y) (ν b) := by
-        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, TemperleyLieb.crossCoef,
-          List.take_append_eq_append_take, List.drop_append_eq_append_drop, List.getD_eq_getElem?_getD,
-          List.getElem?_append_right, mul_one, add_comm]
-      rw [e, ← bundleX_split_at_coef a (isTL_TemperleyLieb.crossCoef a d), List.map_append, List.sum_append, List.map_singleton,
+        have := BWord.evalFrom_shiftIdx a ν l (x :: y :: b :: C) [.X 0 d, .X 1 d]
+        simp only [BWord.shiftIdx, List.map_cons, List.map_nil, BGenB.shiftIdx, zero_add, add_comm 1] at this
+        rw [this]
+        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, bandStrands, sh_mul,
+          sh_bundleX_pos, TemperleyLieb.crossCoef, add_comm,
+          show ∀ n : ℕ, 2 < 1 + (1 + (n + 1)) from fun n => by omega]
+      rw [e, ← bundleX_split_at_coef a (TemperleyLieb.isTL_crossCoef a d), List.map_append, List.sum_append, List.map_singleton,
         List.sum_singleton]
       have := bundleX_add_right' (TemperleyLieb.crossCoef a d) (eA (k := k) a) 0 (ν x + ν y) (l.map ν).sum (ν b)
       rw [zero_add] at this
@@ -185,19 +194,25 @@ theorem crossIn_spec (d : Bool) (x y : L) (C : List L) (l : List L) :
       rfl
     have hX : BWord.bandsFrom (l ++ [b] ++ x :: y :: C) [.X (l.length + 1) d, .X l.length d] =
         some (l ++ x :: y :: b :: C) := by
-      simp [BWord.bandsFrom, BGenB.bands, List.take_append_eq_append_take, List.drop_append_eq_append_drop,
-        List.getD_eq_getElem?_getD, List.getElem?_append_right]
+      rw [show l ++ [b] ++ x :: y :: C = l ++ (b :: x :: y :: C) by simp]
+      have := BWord.bandsFrom_shiftIdx l (b :: x :: y :: C) [.X 1 d, .X 0 d]
+      simp only [BWord.shiftIdx, List.map_cons, List.map_nil, BGenB.shiftIdx, zero_add, add_comm 1] at this
+      rw [this]
+      simp [BWord.bandsFrom, BGenB.bands]
     refine ⟨?_, ?_⟩
     · rw [hw, BWord.bandsFrom_append, hX, Option.bind_some, ihb]; simp
     · rw [hw, BWord.evalFrom_append a ν _ hX, ihe]
       have e : BWord.evalFrom a ν (l ++ [b] ++ x :: y :: C) [.X (l.length + 1) d, .X l.length d] =
           bundleX (TemperleyLieb.crossCoef a d) (eA a) ((l.map ν).sum + ν x) (ν b) (ν y) *
             bundleX (TemperleyLieb.crossCoef a d) (eA a) (l.map ν).sum (ν b) (ν x) := by
-        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, TemperleyLieb.crossCoef,
-          List.take_append_eq_append_take, List.drop_append_eq_append_drop, List.getD_eq_getElem?_getD,
-          List.getElem?_append_right, mul_one, add_comm]
+        rw [show l ++ [b] ++ x :: y :: C = l ++ (b :: x :: y :: C) by simp]
+        have := BWord.evalFrom_shiftIdx a ν l (b :: x :: y :: C) [.X 1 d, .X 0 d]
+        simp only [BWord.shiftIdx, List.map_cons, List.map_nil, BGenB.shiftIdx, zero_add, add_comm 1] at this
+        rw [this]
+        simp [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, bandStrands, sh_mul,
+          sh_bundleX_pos, TemperleyLieb.crossCoef, add_comm]
       rw [e, ← bundleX_add_right', List.map_append, List.sum_append, List.map_singleton, List.sum_singleton]
-      have := bundleX_split_at_coef a (isTL_TemperleyLieb.crossCoef a d) 0 (l.map ν).sum (ν x + ν y) (ν b)
+      have := bundleX_split_at_coef a (TemperleyLieb.isTL_crossCoef a d) 0 (l.map ν).sum (ν x + ν y) (ν b)
       rw [zero_add] at this
       rw [this]
 

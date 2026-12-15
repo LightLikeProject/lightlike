@@ -164,7 +164,8 @@ theorem net15jBWord_eval_nf04b (a : kˣ) (ν : Face5 → ℕ) (d : Bool)
     have hadm : BWord.AdmFrom ν ([{0, 1, 2}, {0, 1, 4}, {1, 3, 4}] : List Face5)
         [.V 1 {0, 1, 3} {0, 3, 4}, .W 1 {0, 1, 3, 4}] := by
       simp only [BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm]
-      refine ⟨⟨trivial, ?_⟩, ?_⟩ <;> simp <;> first | exact hw | exact hv | simpa using hv
+      refine ⟨⟨trivial, ?_⟩, ?_⟩ <;> simp <;> first | exact hw | exact hv | simpa using hv |
+        (intro bs' h; simp [BGenB.bands] at h; subst h; simpa using hv)
     have hB : BWord.bands ([.cup 4 {0, 1, 3}, .X 3 d] ++ net15jHead d) =
         some ([{0, 1, 2}, {0, 1, 4}, {1, 3, 4}] ++ [{0, 3, 4}, {0, 1, 3}, {0, 1, 3}, {1, 2, 3}, {0, 2, 3}]) := by
       cases d <;> decide
