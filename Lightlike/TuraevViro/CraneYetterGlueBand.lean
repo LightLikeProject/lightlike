@@ -36,6 +36,10 @@ of the complex (`StarTree.eval_glueBand_toGlue`).
 Checks: the crossing sense of a node gives its coefficient and the opposite sense a different one
 (`crossSense_eq`, `crossCoef_false_ne_true`), and on a star of two 4-simplices with a zero colour a slot is glued to
 the explicit child and the theorem applies (`twoStar_glueBand`).
+
+This band word is the input of the long completeness argument (`Lightlike/Diagram/LongCompleteness.lean`), which is
+proved only under the named, not yet verified hypothesis `hMM` of `BWord.closedVal_longCompleteness_core` (the two
+legs meet in one order at the walk's stop). Nothing here verifies `hMM`.
 -/
 
 open Finset Lightlike.TemperleyLieb

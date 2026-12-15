@@ -13,6 +13,10 @@ its child the legs meet face by face (`StarTree.toGlue_legsAligned`).
 The proof follows the band computation of `CraneYetterGlueBand.lean` step by step, with the label check added: words
 without caps check nothing (`BWord.bandsStrictFrom_eq_of_noCap`), a word moved up checks what it checked
 (`BWord.bandsStrictFrom_shiftPos`), and the rainbows close each band with its mirror image.
+
+The label check is what the walk of the long completeness argument needs of its input word. That argument still rests
+on the named, not yet verified hypothesis `hMM` of `BWord.closedVal_longCompleteness_core`; this file does not verify
+it.
 -/
 
 open Finset
