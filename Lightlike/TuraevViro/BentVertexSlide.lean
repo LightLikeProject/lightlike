@@ -102,7 +102,7 @@ theorem sideSwitch_in_sh (a : kˣ) (d : Bool) (s : ℕ) {n₁ n₂ m c : ℕ} {Z
       bundleX (crossCoef a d) (eA a) s c m * sh (s + c) Z * bundleX (crossCoef a (!d)) (eA a) s n₁ c := by
   have h := congrArg (sh s) (sideSwitch_in a d (c := c) hZ)
   simp only [sh_mul, sh_bundleX_pos, sh_sh, zero_add] at h
-  rw [add_comm n₁ s, add_comm c s] at h
+  rw [add_comm n₁ s] at h
   exact h
 
 /-! ### The bent-vertex slides as operator identities -/
@@ -143,7 +143,6 @@ theorem slideV_op (a : kˣ) (d : Bool) (s : ℕ) {x y e c : ℕ}
   have hR := congrArg (sh s) (bundleX_mul_word_right a d c hV)
   simp only [sh_mul, sh_bundleX_pos, sh_sh, zero_add] at hR
   have hS := bundleX_split_at_coef a (isTL_crossCoef a d) s x c e
-  rw [add_comm c s] at hR
   rw [← hR, hS]
 
 /-- **A band crossing the left input of a dual vertex whose other input is bent up by a cup** (operator form): on the
@@ -183,7 +182,7 @@ theorem BWord.evalFrom_bentV2 (x y e c : L) (d : Bool) {i : ℕ} (hi : l₁.leng
     BWord.evalFrom a ν (l₁ ++ e :: c :: y :: l₂) [.cap (i + 1), .V i x y, .X (i + 1) d] =
       BWord.evalFrom a ν (l₁ ++ e :: c :: y :: l₂) [.X i d, .W (i + 1) x, .X i (!d)] := by
   subst hi; box_simp
-  have h := bentV2_op a d (strandsBelow ν l₁ l₁.length) (c := ν c) hp hxy hx hy hd
+  have h := bentV2_op a d (bandStrands ν l₁) (c := ν c) hp hxy hx hy hd
   cases d <;> simpa [crossCoef, strandsBelow_length_append, mul_assoc, add_assoc] using h
 
 /-- **BS-W1, bands**: `[W (i+2) e, cup (i+1) x, X i d]` and `[X i d, X (i+1) d, V i x e]` have the same bands from
@@ -203,7 +202,7 @@ theorem BWord.evalFrom_bentW1 (x y e c : L) (d : Bool) {i : ℕ} (hi : l₁.leng
     BWord.evalFrom a ν (l₁ ++ y :: c :: l₂) [.W (i + 2) e, .cup (i + 1) x, .X i d] =
       BWord.evalFrom a ν (l₁ ++ y :: c :: l₂) [.X i d, .X (i + 1) d, .V i x e] := by
   subst hi; box_simp
-  have h := bentW1_op a d (strandsBelow ν l₁ l₁.length) (c := ν c) hp hxy hx hy hd
+  have h := bentW1_op a d (bandStrands ν l₁) (c := ν c) hp hxy hx hy hd
   cases d <;> simpa [crossCoef, strandsBelow_length_append, mul_assoc, add_assoc] using h
 
 /-- **The vertex slide, bands**: `[V (i+1) x e, X i d]` and `[X i d, X (i+1) d, V i x e]` have the same bands from
@@ -221,7 +220,7 @@ theorem BWord.evalFrom_slideV (x y e c : L) (d : Bool) {i : ℕ} (hi : l₁.leng
     BWord.evalFrom a ν (l₁ ++ y :: c :: l₂) [.V (i + 1) x e, .X i d] =
       BWord.evalFrom a ν (l₁ ++ y :: c :: l₂) [.X i d, .X (i + 1) d, .V i x e] := by
   subst hi; box_simp
-  have h := slideV_op a d (strandsBelow ν l₁ l₁.length) (c := ν c) hf
+  have h := slideV_op a d (bandStrands ν l₁) (c := ν c) hf
   cases d <;> simpa [crossCoef, strandsBelow_length_append, mul_assoc, add_assoc] using h
 
 end Slides
@@ -246,11 +245,27 @@ def BWord.shiftIdx (t : ℕ) (w : BWord L) : BWord L := w.map (BGenB.shiftIdx t)
 
 omit [Inhabited L] in
 lemma take_length_add_append' (l₁ r : List L) (j : ℕ) : (l₁ ++ r).take (j + l₁.length) = l₁ ++ r.take j := by
-  rw [add_comm]; exact List.take_length_add_append
+  rw [add_comm]; exact List.take_length_add_append j
 
 omit [Inhabited L] in
 lemma drop_length_add_append' (l₁ r : List L) (j : ℕ) : (l₁ ++ r).drop (j + l₁.length) = r.drop j := by
-  rw [add_comm]; exact List.drop_length_add_append
+  rw [add_comm]; exact List.drop_length_add_append j
+
+omit [Inhabited L] in
+lemma drop_append_add_length (l₁ r : List L) (i j : ℕ) :
+    (l₁ ++ r).drop (i + (l₁.length + j)) = r.drop (i + j) := by
+  rw [show i + (l₁.length + j) = l₁.length + (i + j) by omega]; exact List.drop_length_add_append _
+
+omit [Inhabited L] in
+lemma getElem_append_add_length (l₁ r : List L) (i j : ℕ) (h : i + (l₁.length + j) < (l₁ ++ r).length) :
+    (l₁ ++ r)[i + (l₁.length + j)] = r[i + j]'(by simp at h; omega) := by
+  rw [List.getElem_append_right (by omega)]
+  congr 1
+  omega
+
+omit [Inhabited L] in
+lemma getElem?_append_add_length (l₁ r : List L) (i : ℕ) : (l₁ ++ r)[i + l₁.length]? = r[i]? := by
+  rw [List.getElem?_append_right (by omega), Nat.add_sub_cancel]
 
 /-- A generator moved past the bands `l₁` acts on the bands `l₂` after them. -/
 theorem BGenB.bands_shiftIdx (l₁ l₂ : List L) (g : BGenB L) :
@@ -259,7 +274,8 @@ theorem BGenB.bands_shiftIdx (l₁ l₂ : List L) (g : BGenB L) :
     simp only [BGenB.shiftIdx, BGenB.bands, List.length_append, take_length_add_append',
       drop_length_add_append', show ∀ j, j + 2 + l₁.length = (j + 2) + l₁.length from fun _ => rfl] <;>
     split_ifs <;> first | omega | simp_all [List.append_assoc, getD_length_add_append, add_comm, add_assoc,
-      add_left_comm, take_length_add_append', drop_length_add_append']
+      add_left_comm, take_length_add_append', drop_length_add_append', drop_append_add_length,
+      getElem_append_add_length, getElem?_append_add_length]
 
 /-- The operator of a generator moved past the bands `l₁` is its operator on `l₂`, moved past the strands of `l₁`. -/
 theorem BGenB.op_shiftIdx (a : kˣ) (ν : L → ℕ) (l₁ l₂ : List L) (g : BGenB L) :
@@ -299,16 +315,18 @@ theorem BWord.evalFrom_shiftIdx (a : kˣ) (ν : L → ℕ) (l₁ l₂ : List L) 
 theorem BGenB.bands_append_right {l₁ l₁' : List L} (l₂ : List L) (g : BGenB L) (h : g.bands l₁ = some l₁') :
     g.bands (l₁ ++ l₂) = some (l₁' ++ l₂) := by
   cases g <;> simp only [BGenB.bands] at h ⊢ <;> split_ifs at h with hi <;> cases h <;>
-    simp_all [List.take_append_of_le_length, List.drop_append_of_le_length, List.getD_append, Nat.le_of_lt,
-      show ∀ j, j + 1 < l₁.length → j + 2 ≤ l₁.length from fun _ h => h, List.append_assoc] <;> omega
+    simp_all [List.take_append_of_le_length, List.drop_append_of_le_length, List.getElem?_append_left,
+      show ∀ j, j + 1 < l₁.length → j + 2 ≤ l₁.length from fun _ h => h, List.append_assoc,
+      show ∀ j, j + 1 < l₁.length → j ≤ l₁.length from fun _ h => by omega, show ∀ j, j + 1 < l₁.length → j < l₁.length from fun _ h => by omega, show ∀ j, j < l₁.length → j ≤ l₁.length from fun _ h => by omega] <;> omega
 
 /-- The operator of a generator that fits the bands `l₁` does not see the bands `l₂` after them. -/
 theorem BGenB.op_append_right (a : kˣ) (ν : L → ℕ) {l₁ l₁' : List L} (l₂ : List L) (g : BGenB L)
     (h : g.bands l₁ = some l₁') : g.op a ν (l₁ ++ l₂) = g.op a ν l₁ := by
   have hs : ∀ i, i ≤ l₁.length → strandsBelow ν (l₁ ++ l₂) i = strandsBelow ν l₁ i := fun i hi => by
     simp [strandsBelow, List.take_append_of_le_length hi]
-  cases g <;> simp only [BGenB.bands] at h <;> split_ifs at h with hi <;>
-    simp [BGenB.op, hs _ (by omega), List.getD_append _ _ _ _ (by omega : _ < l₁.length)]
+  cases g <;> simp only [BGenB.bands] at h <;> split_ifs at h with hi <;> cases h <;>
+    simp_all [BGenB.op, hs, List.getElem?_append_left,
+      show ∀ j, j + 1 < l₁.length → j ≤ l₁.length from fun _ h => by omega, show ∀ j, j + 1 < l₁.length → j < l₁.length from fun _ h => by omega, show ∀ j, j < l₁.length → j ≤ l₁.length from fun _ h => by omega]
 
 /-- A word that runs on the bands `l₁` runs on `l₁ ++ l₂` with the same bands after it and `l₂` untouched. -/
 theorem BWord.bandsFrom_append_right {l₁ l₁' : List L} (l₂ : List L) (w : BWord L)
