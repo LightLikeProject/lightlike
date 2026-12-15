@@ -301,8 +301,11 @@ theorem evalRaw_eq_bandEval [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C �
   exact (evalRaw_eq_bandEvalFrom a ν D w hw h).2
 
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
-projectors of their legs, the engine's evaluation is the projector-free one between the projectors of `Y` and `X`. -/
+projectors of their legs and act only on their legs, the engine's evaluation is the projector-free one between the
+projectors of `Y` and `X`. Locality is needed: a coupon with no legs whose operator is `e₁` on the strands of a cup
+of colour 2 closed after a projector separates the two sides (`δ Δ₂` raw against `(δ - δ⁻¹) Δ₂`). -/
 theorem eval_eq_evalRaw (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponProj a ν D)
+    (hloc : CouponLocal ν D)
     {X Y : List L} {w : Word L S} (hlev : ∀ ℓ ∈ Word.labels X w, Level a (ν ℓ)) (hw : Word.Typed w X Y)
     (hfree : Word.freeLoops X w = some 0) (hadm : Word.VertexAdm ν w) :
     Word.eval a ν D X w = projOn a ν Y * Word.evalRawFrom a ν D X w * projOn a ν X := by
@@ -310,14 +313,15 @@ theorem eval_eq_evalRaw (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (Mo
 
 /-- **The card's bridge** `eval_eq_evalWordQ`: the engine's evaluation of a closed word is `evalWordQ` of its
 translation. Against the card's statement it carries the hypotheses of bridge (ii): no free loop, admissible
-vertices, coupons absorbing the projectors of their legs and the level at the colours the word reads. Without the
+vertices, coupons absorbing the projectors of their legs and local to them, and the level at the colours the word reads. Without the
 first it is false (`bridge_literal_false`: a free loop of colour 2). -/
 theorem eval_eq_evalWordQ (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponProj a ν D)
+    (hloc : CouponLocal ν D)
     (σ : Sense) {w : Word L S} {G : List TemperleyLieb.Gen} (hlev : ∀ ℓ ∈ Word.labels [] w, Level a (ν ℓ))
     (hw : Word.Typed w [] []) (hfree : Word.freeLoops [] w = some 0) (hadm : Word.VertexAdm ν w)
     (h : Word.toGen ν σ [] w = some G) :
     Word.eval a ν D [] w = evalWordQ a (σ.coef a) G := by
-  rw [eval_eq_evalRaw a ν D hD hlev hw hfree hadm, evalRaw_eq_evalWordQ a ν D σ h]
+  rw [eval_eq_evalRaw a ν D hD hloc hlev hw hfree hadm, evalRaw_eq_evalWordQ a ν D σ h]
   simp [projOn]
 
 section literal
