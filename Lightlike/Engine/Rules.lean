@@ -172,7 +172,7 @@ def Rule.Cond (a : kˣ) (ν : L → ℕ) : Rule L S → Prop
 /-- The mirror image of a generator in a vertical line with the crossings switched (the card's `mirror`): the legs
 exchanged, each crossing's over-strand changing leg position, so that its sense is kept, and the twists kept; this
 is the rotation by `π` about the vertical axis of the drawing plane, an isotopy, as main's `wordRefl` keeps the
-sense of `bundleX`. Switching the senses as well would give the mirror link (`trust_trefoil_chiral`). `none` for a
+sense of `bundleX`. Switching the senses as well would give the mirror link (a chirality trust check, deferred). `none` for a
 coupon (a signature carries no mirror). -/
 def Gen.mirror : Gen L S → Option (Gen L S)
   | .cup ℓ => some (.cup ℓ)

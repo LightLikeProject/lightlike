@@ -15,7 +15,9 @@ holds for the fixed `(a, ν)` (`Rel`), and by the mirror relation on closed word
 Composition is concatenation of words in diagrammatic order (`f ≫ g = f ++ g`). The tensor product of objects is
 concatenation of lists; on words, `f ⊗ g` is `f` followed by `g` shifted to the right of the strands of `f`'s
 target. The associator and unitors are identities (`eqToIso`). The braiding passes the strands of `X` over those of
-`Y` (`X x y pos`). Mathlib has no pivotal or ribbon class: the twist and `twist_tensor` are stated as theorems.
+`Y` (`X x y pos`). Mathlib has no pivotal or ribbon class: the twist and its balancing axiom are to be stated as
+theorems. The self-duality and braiding instances, the twist and `braidTree` are deferred: their proofs wait on the
+naturality of the braiding past one generator.
 
 Not yet a relation: the F-move (generic-`q` recoupling, to be added; see `Rules.lean`).
 
@@ -29,7 +31,7 @@ Not yet a relation: the F-move (generic-`q` recoupling, to be added; see `Rules.
 * *A non-admissible vertex evaluates to `0`* (`Gen.op`, the Kauffman–Lins convention): without it the vertex is not
   local to its strands (`not_isLocal_Vop_inadmissible`). The relation is unchanged, since every rule with a vertex in
   its pattern, other than `swap`, requires admissibility.
-* *`braidTree` is a derived identity* (`FreeRibbon.braidTree`), not a rule.
+* *`braidTree` is to be a derived identity*, not a rule (deferred, see above).
 -/
 
 open CategoryTheory MonoidalCategory Lightlike.TemperleyLieb
@@ -850,7 +852,7 @@ class FreeRibbon.Rigid (a : kˣ) (ν : L → ℕ) : Prop where
 The field `adm` is a stand-in, and it makes the braided layer **narrower** than the card: it excludes every
 signature with an odd colour (`Adm 1 1 1` fails). The card's form needs a rule that a non-admissible vertex is `0`
 (`vanish`, sound under the convention of `Gen.op`), which is pending; with it, `adm` is dropped. The proofs use `adm`
-only through `Gen.NatOk` (`FreeRibbon.braid_nat_gen_left`, `FreeRibbon.braid_nat_gen_right`). -/
+only through `Gen.NatOk` (the naturality of the braiding past one generator, deferred). -/
 class FreeRibbon.Good (a : kˣ) (ν : L → ℕ) : Prop extends FreeRibbon.Rigid a ν where
   /-- The level of a strand passing a cup, a cap or a projector (`natJw`, `natCup`, `natCap`). -/
   levelNat : ∀ ℓ m : L, Level a (ν ℓ + 2 * ν m + 2)
@@ -894,15 +896,6 @@ example : FreeRibbon.Good (k := ℚ) (1 : ℚˣ) (fun _ : Unit => 0) := by
       levelVert := fun _ _ _ => h2
       adm := fun _ _ _ => by decide }
 
-/-- **Self-duality**: every label is its own dual, with the cup as coevaluation and the cap as evaluation, at the
-level of its projector (`FreeRibbon.Rigid`). -/
-noncomputable instance [FreeRibbon.Rigid a ν] (ℓ : L) :
-    ExactPairing (FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ) (FreeRibbon.strand ℓ) where
-  coevaluation' := FreeRibbon.word (sl 0 (.cup ℓ)) (typed_sl0 (.cup ℓ))
-  evaluation' := FreeRibbon.word (sl 0 (.cap ℓ)) (typed_sl0 (.cap ℓ))
-  coevaluation_evaluation' := sorry
-  evaluation_coevaluation' := sorry
-
 /-- The strand `x` crossing the strands `Y` from left to right, over them (`pos`) or under them (`neg`), placed
 with `n` strands to its left. -/
 def crossRun (n : ℕ) (x : L) (Y : List L) (s : Sense) : Word L S :=
@@ -927,86 +920,5 @@ def Gen.NatOk (a : kˣ) (ν : L → ℕ) : Gen L S → Prop
   | .X _ _ _ => True
   | .tw m _ => Level a (2 * ν m + 2) ∧ ∀ ℓ : L, Level a (ν ℓ + 2 * ν m + 2)
   | .coupon _ => False
-
-/-- **A strand passes a generator on its right** (naturality of the braiding in its second argument, one generator):
-`ℓ` crossing over the source strands of `g`, then `g`, equals `g` on the right, then `ℓ` crossing over its target
-strands. -/
-theorem FreeRibbon.braid_nat_gen_right (ℓ : L) (g : Gen L S) (hg : g.NatOk a ν)
-    (h₁ : Word.Typed (Word.shiftR 1 (sl 0 g) ++ braidWord .pos [ℓ] g.tgt) (ℓ :: g.src) (g.tgt ++ [ℓ]))
-    (h₂ : Word.Typed (braidWord .pos [ℓ] g.src ++ sl 0 g) (ℓ :: g.src) (g.tgt ++ [ℓ])) :
-    (FreeRibbon.word _ h₁ : HomQ k a ν S _ _) = FreeRibbon.word _ h₂ := by
-  sorry
-
-/-- **A strand passes a generator on its left** (naturality of the braiding in its first argument, one generator). -/
-theorem FreeRibbon.braid_nat_gen_left (ℓ : L) (g : Gen L S) (hg : g.NatOk a ν)
-    (h₁ : Word.Typed (sl 0 g ++ braidWord .pos g.tgt [ℓ]) (g.src ++ [ℓ]) (ℓ :: g.tgt))
-    (h₂ : Word.Typed (braidWord .pos g.src [ℓ] ++ Word.shiftR 1 (sl 0 g)) (g.src ++ [ℓ]) (ℓ :: g.tgt)) :
-    (FreeRibbon.word _ h₁ : HomQ k a ν S _ _) = FreeRibbon.word _ h₂ := by
-  sorry
-
-/-- Under the conditions of the braided layer, every generator of a signature without coupons passes a strand. -/
-theorem FreeRibbon.Good.natOk [IsEmpty S.C] [FreeRibbon.Good a ν] (g : Gen L S) : g.NatOk a ν := by
-  sorry
-
-/-- **The braiding** of the free ribbon category, for a signature without coupons and under the conditions of the
-braided layer (`FreeRibbon.Good`). Narrower than the card in two ways: no coupons (the rules have no naturality rule
-for them; a rule `natCoupon` is pending) and the stand-in `FreeRibbon.Good.adm` (see there). -/
-noncomputable instance [IsEmpty S.C] [FreeRibbon.Good a ν] : BraidedCategory (FreeRibbon k a L ν S) where
-  braiding X Y :=
-    { hom := FreeRibbon.word (braidWord .pos X.as Y.as) (by sorry)
-      inv := FreeRibbon.word (braidInvWord X.as Y.as) (by sorry)
-      hom_inv_id := sorry
-      inv_hom_id := sorry }
-  braiding_naturality_right := sorry
-  braiding_naturality_left := sorry
-  hexagon_forward := sorry
-  hexagon_reverse := sorry
-
-/-- The twist of a single strand: the generator `tw ℓ pos`. -/
-noncomputable def FreeRibbon.twistStrand [FreeRibbon.Rigid a ν] (ℓ : L) : FreeRibbon.strand (k := k) (a := a) (ν := ν) (S := S) ℓ ≅
-    FreeRibbon.strand ℓ where
-  hom := FreeRibbon.word (sl 0 (.tw ℓ .pos)) (typed_sl0 (.tw ℓ .pos))
-  inv := FreeRibbon.word (sl 0 (.tw ℓ .neg)) (typed_sl0 (.tw ℓ .neg))
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- **The twist** `θ_X : X ≅ X`, by recursion on the strands: `θ_{ℓ :: X} = (θ_ℓ ⊗ θ_X) ≫ β ≫ β`. -/
-noncomputable def FreeRibbon.twist [IsEmpty S.C] [FreeRibbon.Good a ν] : (X : List L) → (⟨X⟩ : FreeRibbon k a L ν S) ≅ ⟨X⟩
-  | [] => Iso.refl _
-  | ℓ :: X => (tensorIso (FreeRibbon.twistStrand ℓ) (FreeRibbon.twist X)) ≪≫
-      (β_ (FreeRibbon.strand ℓ) (⟨X⟩ : FreeRibbon k a L ν S)) ≪≫ (β_ _ _)
-
-/-- **The twist is natural.** -/
-theorem FreeRibbon.twist_naturality [IsEmpty S.C] [FreeRibbon.Good a ν] {X Y : FreeRibbon k a L ν S} (f : X ⟶ Y) :
-    f ≫ (FreeRibbon.twist Y.as).hom = (FreeRibbon.twist X.as).hom ≫ f := by
-  sorry
-
-/-- **The balancing axiom** `θ_{X ⊗ Y} = (θ_X ⊗ θ_Y) ≫ β_{X,Y} ≫ β_{Y,X}`. -/
-theorem FreeRibbon.twist_tensor [IsEmpty S.C] [FreeRibbon.Good a ν] (X Y : FreeRibbon k a L ν S) :
-    (FreeRibbon.twist (X ⊗ Y).as).hom =
-      ((FreeRibbon.twist X.as).hom ⊗ₘ (FreeRibbon.twist Y.as).hom) ≫ (β_ X Y).hom ≫ (β_ Y X).hom := by
-  sorry
-
-end Lightlike.Engine
-
-namespace Lightlike.Engine
-
-open CategoryTheory Lightlike.TemperleyLieb
-
-universe u
-
-variable {k : Type u} [Field k] {L : Type} [DecidableEq L] {S : Sig L} {a : kˣ} {ν : L → ℕ}
-
-/-- **The braiding of trees** (`braid_UL` on main, `TemperleyLieb/BraidTrees.lean`): the tree `D → (e, c)`,
-`e → (x, y)` followed by the bundle `x, y` crossing over `c` is the twist eigenvalue times the tree `D → (c, e)`,
-`e → (x, y)`. A derived identity, not a generator: as on main, it is `natVl` (the vertex `e → (x, y)` passes the
-crossing) followed by `legBraidV` (the crossing of the legs `e, c` of the vertex `D`). -/
-theorem FreeRibbon.braidTree (x y c e D : L) (hxy : Adm (ν x) (ν y) (ν e)) (hec : Adm (ν e) (ν c) (ν D))
-    (hlev : Level a (ν c + ν x + ν y + ν e + 2))
-    (h₁ : Word.Typed (sl 0 (.V e c D) ++ sl 0 (.V x y e) ++ braidWord .pos [x, y] [c] : Word L S) [D] [c, x, y])
-    (h₂ : Word.Typed (sl 0 (.V c e D) ++ sl 1 (.V x y e) : Word L S) [D] [c, x, y]) :
-    (FreeRibbon.ofWord _ h₁ : (⟨[D]⟩ : FreeRibbon k a L ν S) ⟶ ⟨[c, x, y]⟩) =
-      twistEig a (ν e) (ν c) ((ν e + ν c - ν D) / 2) • FreeRibbon.ofWord _ h₂ := by
-  sorry
 
 end Lightlike.Engine

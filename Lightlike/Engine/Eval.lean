@@ -21,11 +21,10 @@ import Lightlike.TemperleyLieb.Contraction
 # The evaluation of the free ribbon category into the Temperley–Lieb model
 
 Statement card `docs/cards/string-diagram-engine.md`, (a)2. The evaluation of a typed word (`Word.eval`,
-projected: `evalFrom X w · P_X`) extends linearly to combinations of words and is well defined on the quotient
-(`FreeRibbon.eval_congr`: every rule instance is sound under its side condition, `Rule.sound`, and so is the mirror
-relation, `mirror_sound`). It satisfies `eval_id` (the projectors of the strands), `eval_comp` (the operator product,
-in the reverse order of the diagrammatic composition), `eval_tensor` (the product with `sh`), and agrees on each
-generator with its model operator (`eval_gen`; the crossing is `bundleX`, `eval_X`).
+projected: `evalFrom X w · P_X`) extends linearly to combinations of words (`FreeRibbon.evalF`). The soundness of
+the individual rules is proved here (`Rule.sound_*`). Deferred: the soundness of every rule instance at once and of
+the mirror relation, hence the evaluation on the quotient, and its laws (identity, composition, tensor product,
+generators).
 
 **Hypotheses.**
 * `hlev : ∀ ℓ, Level a (ν ℓ)`: the projectors of all strands exist (the card's level condition).
@@ -191,7 +190,6 @@ theorem projOn_idem (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)
       _ = sh (ν ℓ) (projOn a ν X * projOn a ν X) * (jwAt (a ^ 2) 0 (ν ℓ) * jwAt (a ^ 2) 0 (ν ℓ)) := by
           rw [hc, sh_mul]; simp only [mul_assoc]
       _ = projOn a ν (ℓ :: X) := by rw [projOn_idem a ν hlev X, jwAt_idem_of_level (hlev ℓ), projOn]
-
 
 omit [DecidableEq L] in
 /-- **A bundle crossing carries the projectors of its source to those of its target** (either scalar `c` whose
@@ -1176,159 +1174,12 @@ theorem Rule.sound_natWr (D : S.C → Module.End k (ModelSpace k)) (ℓ x y e : 
     have := bundleX_Wop_gen (k := k) a ((a : k)⁻¹) hn (fun l => bundleX_inv_Vop a hfx hfy l) (ν ℓ)
     rw [he] at this; exact this.symm
 
-/-- **Local soundness of the rules**: on strands `X` where the left side and every word of the right side are typed
-`X → Y`, the left side evaluates as the combination of the right side, under the rule's side condition. -/
-theorem Rule.sound (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
-    (r : Rule L S) (hc : r.Cond a ν) (X Y : List L) (h : Word.Typed r.lhs X Y)
-    (h' : ∀ p ∈ r.rhs a ν, Word.Typed p.2 X Y) :
-    Word.eval a ν D X r.lhs = ((r.rhs a ν).map fun p => p.1 • Word.eval a ν D X p.2).sum := by
-  cases r with
-  | twEig ℓ s => exact Rule.sound_twEig D ℓ s X
-  | jwAbs ℓ => exact Rule.sound_jwAbs D ℓ hc X Y h
-  | zig ℓ => exact Rule.sound_zig D hD ℓ hc X Y h
-  | zag ℓ => exact Rule.sound_zag D hD ℓ hc X Y h
-  | loop ℓ => exact Rule.sound_loop D ℓ hc X
-  | swap g₁ g₂ d => exact Rule.sound_swap D hD g₁ g₂ d X Y h
-  | R2 ℓ m s => exact Rule.sound_R2 D ℓ m s X
-  | natJw ℓ m s => exact Rule.sound_natJw D hD hlev ℓ m s X Y h
-  | natCup ℓ m s => exact Rule.sound_natCup D ℓ m s X Y h
-  | natCap ℓ m s => exact Rule.sound_natCap D ℓ m s X Y h
-  | R3 ℓ m n s₁ s₂ s₃ => exact Rule.sound_R3 D ℓ m n s₁ s₂ s₃ hc X Y h
-  | curl ℓ s => exact Rule.sound_curl D hD ℓ s hc X Y h
-  | rotJw ℓ => exact Rule.sound_rotJw D hD hlev ℓ X Y h
-  | legBraidV x y e => exact Rule.sound_legBraidV D x y e hc X Y h
-  | legBraidW x y e => exact Rule.sound_legBraidW D x y e hc X Y h
-  | natVl ℓ x y e s => exact Rule.sound_natVl D ℓ x y e s X Y h
-  | natVr ℓ x y e s => exact Rule.sound_natVr D ℓ x y e s X Y h
-  | natWl ℓ x y e s => exact Rule.sound_natWl D ℓ x y e s X Y h
-  | natWr ℓ x y e s => exact Rule.sound_natWr D ℓ x y e s X Y h
-  | _ => sorry
-
-/-- **Soundness of the mirror relation**: a closed word without coupons evaluates as its mirror image. -/
-theorem mirror_sound (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ)) (w w' : Word L S)
-    (hw : Word.Typed w [] []) (hm : Word.mirrorFrom [] w = some w') :
-    Word.eval a ν D [] w = Word.eval a ν D [] w' := by
-  sorry
-
 namespace FreeRibbon
 
 /-- The evaluation of combinations of typed words. -/
 noncomputable def evalF (D : S.C → Module.End k (ModelSpace k)) (X Y : List L) :
     (TW L S X Y →₀ k) →ₗ[k] Module.End k (ModelSpace k) :=
   Finsupp.linearCombination k fun w => Word.eval a ν D X w.1
-
-/-- **The evaluation is well defined on the quotient**: it vanishes on the congruence. -/
-theorem eval_congr (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
-    (X Y : List L) : relSub k a ν X Y ≤ LinearMap.ker (evalF (S := S) (a := a) (ν := ν) D X Y) := by
-  sorry
-
-/-- **The evaluation** of a morphism of `FreeRibbon` in the Temperley–Lieb model. -/
-noncomputable def evalM (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
-    {X Y : FreeRibbon k a L ν S} (f : X ⟶ Y) : Module.End k (ModelSpace k) :=
-  Quotient.lift (s := (relSub k a ν X.as Y.as).quotientRel) (fun x => evalF D X.as Y.as x)
-    (fun x y hxy => by
-      have h := eval_congr D hD hlev X.as Y.as ((Submodule.quotientRel_def _).1 hxy)
-      rw [LinearMap.mem_ker, map_sub, sub_eq_zero] at h
-      exact h)
-    (show HomQ k a ν S X.as Y.as from f)
-
-variable (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D) (hlev : ∀ ℓ, Level a (ν ℓ))
-
-
-/-- The evaluation of a class. -/
-lemma evalM_mk {X Y : FreeRibbon k a L ν S} (x : TW L S X.as Y.as →₀ k) :
-    evalM D hD hlev (show X ⟶ Y from Submodule.Quotient.mk x) = evalF (a := a) (ν := ν) D X.as Y.as x := rfl
-
-/-- The evaluation is additive. -/
-lemma evalM_add {X Y : FreeRibbon k a L ν S} (f g : X ⟶ Y) :
-    evalM D hD hlev (f + g) = evalM D hD hlev f + evalM D hD hlev g := by
-  induction f using Submodule.Quotient.induction_on with | H x =>
-  induction g using Submodule.Quotient.induction_on with | H y =>
-  exact map_add (evalF (a := a) (ν := ν) D X.as Y.as) x y
-
-/-- The evaluation of a word. -/
-theorem eval_ofWord {X Y : FreeRibbon k a L ν S} (w : Word L S) (h : Word.Typed w X.as Y.as) :
-    evalM D hD hlev (FreeRibbon.ofWord w h : X ⟶ Y) = Word.eval a ν D X.as w := by
-  change evalF D X.as Y.as (Finsupp.single ⟨w, h⟩ 1) = _
-  simp [evalF]
-
-/-- **The identity** evaluates to the projectors of its strands, not to `1`: this is the projected convention of
-`Word.eval` (the zigzag rules make the identity word equal to a cup followed by a cap, whose value carries the
-projector). -/
-theorem eval_id (X : FreeRibbon k a L ν S) : evalM D hD hlev (𝟙 X) = projOn a ν X.as := by
-  rw [show 𝟙 X = FreeRibbon.ofWord (X := X) (Y := X) [] (FreeRibbon.typed_nil X.as) from rfl, eval_ofWord]
-  simp [Word.eval, Word.evalFrom]
-
-/-- **Composition** evaluates to the operator product, in the reverse (operator) order. -/
-theorem eval_comp {X Y Z : FreeRibbon k a L ν S} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    evalM D hD hlev (f ≫ g) = evalM D hD hlev g * evalM D hD hlev f := by
-  induction f using Submodule.Quotient.induction_on with | H x =>
-  induction g using Submodule.Quotient.induction_on with | H y =>
-  change evalF (a := a) (ν := ν) D X.as Z.as (FreeRibbon.compF _ _ _ x y) =
-    evalF (a := a) (ν := ν) D Y.as Z.as y * evalF (a := a) (ν := ν) D X.as Y.as x
-  induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add x₁ x₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, mul_add]
-  | single w c =>
-    induction y using Finsupp.induction_linear with
-    | zero => simp
-    | add y₁ y₂ h₁ h₂ => simp only [map_add, h₁, h₂, add_mul]
-    | single w' c' =>
-      rw [FreeRibbon.compF_single]
-      simp only [evalF, Finsupp.linearCombination_single, smul_mul_smul_comm]
-      rw [eval_comp_word D hD hlev w.2 w'.2, mul_comm c c']
-
-/-- **The tensor product** evaluates to the product with the second factor translated past the strands of the
-first factor's target. -/
-theorem eval_tensor {X Y X' Y' : FreeRibbon k a L ν S} (f : X ⟶ Y) (g : X' ⟶ Y') :
-    evalM D hD hlev (f ⊗ₘ g) = sh (colSum ν Y.as) (evalM D hD hlev g) * evalM D hD hlev f := by
-  induction f using Submodule.Quotient.induction_on with | H x =>
-  induction g using Submodule.Quotient.induction_on with | H y =>
-  change evalF (a := a) (ν := ν) D (X.as ++ X'.as) (Y.as ++ Y'.as) (FreeRibbon.tensorF _ _ _ _ x y) =
-    sh (colSum ν Y.as) (evalF (a := a) (ν := ν) D X'.as Y'.as y) * evalF (a := a) (ν := ν) D X.as Y.as x
-  induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add x₁ x₂ h₁ h₂ => rw [map_add, LinearMap.add_apply, map_add, h₁, h₂, map_add, mul_add]
-  | single w c =>
-    induction y using Finsupp.induction_linear with
-    | zero => simp [sh_zero]
-    | add y₁ y₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, sh_add, add_mul]
-    | single w' c' =>
-      rw [FreeRibbon.tensorF_single]
-      simp only [evalF, Finsupp.linearCombination_single, sh_smul, smul_mul_smul_comm]
-      rw [eval_tensor_word D hD w.2 w'.2, mul_comm c c']
-
-/-- **A generator** evaluates to its model operator after the projectors of its source strands (`cup` to
-`jwAt · nestCup`, `cap` to `nestCap`, `V` to `Vop`, `W` to `Wop`, `jw` to `jwAt`, a coupon to its sandwiched
-operator). -/
-theorem eval_gen (g : Gen L S) (h : Word.Typed (sl 0 g) g.src g.tgt) :
-    evalM D hD hlev (FreeRibbon.ofWord (sl 0 g) h : (⟨g.src⟩ : FreeRibbon k a L ν S) ⟶ ⟨g.tgt⟩) =
-      g.op a ν D * projOn a ν g.src := by
-  rw [eval_ofWord]
-  simp only [Word.eval, sl, Word.evalFrom, one_mul, List.take_zero, colSum, List.map_nil, List.sum_nil,
-    sh_zero_left']
-
-/-- **The crossing** evaluates to the bundle crossing `bundleX` (after the projectors); stated where the braiding
-exists (`FreeRibbon.Good`, no coupons). For any signature, `eval_gen` gives the same value for the generator
-`X ℓ m pos`. -/
-theorem eval_X [IsEmpty S.C] [FreeRibbon.Good a ν] (ℓ m : L) :
-    evalM D hD hlev (β_ (FreeRibbon.strand ℓ) (FreeRibbon.strand m : FreeRibbon k a L ν S)).hom =
-      bundleX (a : k) (eA a) 0 (ν ℓ) (ν m) * projOn a ν [ℓ, m] := by
-  sorry
-
-/-- **The cup** (coevaluation of the self-duality of `[ℓ]`) evaluates to `jwAt · nestCup`. -/
-theorem eval_cup [FreeRibbon.Rigid a ν] (ℓ : L) :
-    evalM D hD hlev (η_ (FreeRibbon.strand ℓ) (FreeRibbon.strand ℓ : FreeRibbon k a L ν S)) =
-      jwAt (a ^ 2) 0 (ν ℓ) * nestCup (a ^ 2) 0 (ν ℓ) := by
-  have := eval_gen D hD hlev (.cup ℓ) (typed_sl0 (.cup ℓ))
-  simp only [Gen.op, Gen.src, projOn, mul_one] at this
-  exact this
-
-/-- **The cap** (evaluation of the self-duality of `[ℓ]`) evaluates to `nestCap` after the projectors. -/
-theorem eval_cap [FreeRibbon.Rigid a ν] (ℓ : L) :
-    evalM D hD hlev (ε_ (FreeRibbon.strand ℓ) (FreeRibbon.strand ℓ : FreeRibbon k a L ν S)) =
-      nestCap (a ^ 2) 0 (ν ℓ) * projOn a ν [ℓ, ℓ] := by
-  exact eval_gen D hD hlev (.cap ℓ) (typed_sl0 (.cap ℓ))
 
 end FreeRibbon
 

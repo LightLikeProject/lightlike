@@ -32,16 +32,6 @@ def Word.MapIso (code : L → ℕ) (w w' : Word L S) (pi : List ℕ) : Prop :=
   ∃ b b', Word.toBand w = some b ∧ Word.toBand w' = some b' ∧ isoCheck (BWord.map code b) (BWord.map code b') pi = true ∧
     (BWord.freeLoopLabels code b).Perm (BWord.freeLoopLabels code b')
 
-/-- **Drawing independence**: two closed crossing-free words with isomorphic labelled maps, admissible vertices and
-colours within the level have the same closed value. -/
-theorem closedVal_eval_eq_of_mapIso (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k))
-    (hlev : ∀ ℓ, Level a (ν ℓ)) (code : L → ℕ) (hcode : Function.Injective code) {w w' : Word L S}
-    (hw : Word.Typed w [] []) (hw' : Word.Typed w' [] []) (hcf : Word.CrossingFree w)
-    (hcf' : Word.CrossingFree w') (hadm : Word.VertexAdm ν w) (hadm' : Word.VertexAdm ν w') {pi : List ℕ}
-    (hiso : Word.MapIso code w w' pi) :
-    closedVal (Word.eval a ν D [] w) = closedVal (Word.eval a ν D [] w') := by
-  sorry
-
 section trust
 
 /-- A theta network: the vertex `2 → (0, 1)` and the dual vertex `(0, 1) → 2`, closed by the cup and the cap of `2`
@@ -61,11 +51,6 @@ def dumbbell : Word (Fin 3) (Sig.empty (Fin 3)) :=
 isomorphism checked in the kernel). -/
 theorem thetaA_mapIso_thetaB : Word.MapIso (fun i : Fin 3 => i.val) thetaA thetaB [0, 1, 2, 3, 4, 5] :=
   ⟨_, _, rfl, rfl, by decide +kernel, by decide +kernel⟩
-
-/-- **Trust check, rejection**: the theta network and the dumbbell, with the same number of darts, have no
-isomorphism of labelled maps. -/
-theorem not_mapIso_theta_dumbbell (pi : List ℕ) : ¬ Word.MapIso (fun i : Fin 3 => i.val) thetaA dumbbell pi := by
-  sorry
 
 end trust
 

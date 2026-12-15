@@ -5,15 +5,16 @@ import Lightlike.Engine.Eval
 
 Statement card `docs/cards/string-diagram-engine.md`, (a)4 and (d). A certificate is a list of steps found outside
 Lean; `replay` applies them to a word by structural recursion, with decidable equality of words, so that a replay
-on concrete words reduces in the kernel (`decide +kernel`, standard axioms). `replay_sound`: a successful replay and
-its side conditions give `eval w = c • eval w'`.
+on concrete words reduces in the kernel (`decide +kernel`, standard axioms). Its soundness (a successful replay and
+its side conditions give `eval w = c • eval w'`) is not stated here yet: it waits for the soundness of the rules.
 
 **Format** (amends the card's section (d), which allows it). A step names the rule instance itself (`Rule L S`,
 whose constructors carry the labels and senses of the card's `args`), the slice index `pos` of the match (the card's
 `at`, a Lean keyword), the strand offset `off`, and the direction: forward replaces the left side by the right side,
 backward the right side by the left side. Every rule has a single-term right side (`Rule.rhs_eq`), so a step gives
 one word and one scalar factor. The scalar (`Scal`) and the side conditions (`Cond`) are recorded symbolically, as
-the list of steps' rules, and evaluated at `(a, ν)` only in `replay_sound`: the replay does not depend on the colours.
+the list of steps' rules, to be evaluated at `(a, ν)` only by the soundness statement: the replay does not depend on
+the colours.
 -/
 
 open Lightlike.TemperleyLieb
@@ -95,14 +96,5 @@ noncomputable def scalEval (a : kˣ) (ν : L → ℕ) (c : List (Rule L S × Boo
 step. -/
 def condsHold (a : kˣ) (ν : L → ℕ) (c : List (Rule L S × Bool)) : Prop :=
   ∀ p ∈ c, p.1.Cond a ν ∧ (p.2 = true → p.1.scal a ν ≠ 0)
-
-/-- **Soundness of replay**: a successful replay of a word typed `X → Y`, under its side conditions, gives
-`eval w = c • eval w'`. -/
-theorem replay_sound (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hD : CouponLocal ν D)
-    (hlev : ∀ ℓ, Level a (ν ℓ)) {X Y : List L} {w w' : Word L S} {ss : List (Step L S)}
-    {c : List (Rule L S × Bool)} (hw : Word.Typed w X Y) (h : replay w ss = some (c, w'))
-    (hc : condsHold a ν c) :
-    Word.Typed w' X Y ∧ Word.eval a ν D X w = scalEval a ν c • Word.eval a ν D X w' := by
-  sorry
 
 end Lightlike.Engine
