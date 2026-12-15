@@ -3646,6 +3646,7 @@ import Lightlike.TuraevViro.Star33AfterMirror
 import Lightlike.TuraevViro.CraneYetterReversal
 import Lightlike.Diagram.BandRelabel
 import Lightlike.Diagram.LongCompleteness
+import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TemperleyLieb.LegSlide
