@@ -1295,7 +1295,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/CriticalGradient.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hasDerivAt_lorAction_critical, Lightlike.Asymptotics.Lorentzian.hcl_of_closure]
-  status: proven
+  status: partial
+  gap: "hasDerivAt_lorAction_critical assumes hslit (the product of the two overlaps of every edge lies in the slit plane), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered; and only the sufficiency direction of the critical-point equations (21), (24), (25) is stated."
   tier: frontier
   source:
     refs:
@@ -1322,7 +1323,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianAssembly.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_cross, Lightlike.Asymptotics.Lorentzian.hessZZ_cross, Lightlike.Asymptotics.Lorentzian.nodeBilin_self, Lightlike.Asymptotics.Lorentzian.hessBlockMatrix_symm]
-  status: proven
+  status: partial
+  gap: "hessXX_cross assumes hslit (the overlap products lie in the slit plane for s near 0), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi, and their eq. (59) states the vanishing without it), so critical configurations with an overlap product on the negative real axis are not covered; and hessBlockMatrix is the library's assembled matrix, not shown to be the matrix of second derivatives of eq. (58) in a chart."
   tier: frontier
   source:
     refs:
@@ -1335,7 +1337,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianNode.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_curve, Lightlike.Asymptotics.Lorentzian.srcCoeff_adj_gen, Lightlike.Asymptotics.Lorentzian.tgtCoeff_adj_gen]
-  status: proven
+  status: partial
+  gap: "hessXX_curve assumes hslit (the overlap products lie in the slit plane at the critical configuration), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered."
   tier: frontier
   source:
     refs:
@@ -1419,7 +1422,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/ClosureFromCritical.lean
   decls: [Lightlike.Asymptotics.Lorentzian.critical_configuration_closure, Lightlike.Asymptotics.Lorentzian.no_critical_without_closure, Lightlike.Asymptotics.Lorentzian.aligned_of_re_lorAction_eq_zero, Lightlike.Asymptotics.Lorentzian.hasDerivAt_lorAction_aligned, Lightlike.Asymptotics.Lorentzian.exists_sl2_curve]
-  status: proven
+  status: partial
+  gap: "critical_configuration_closure and no_critical_without_closure assume hslit (the overlap products lie in the slit plane), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered, and the absence of critical configurations without closure is not shown for them."
   tier: frontier
   source:
     refs:
@@ -4599,7 +4603,8 @@
   area: Asymptotics
   file: Lightlike/SpinFoam/VertexAsymptoticsHyp/HessianIffVertex.lean
   decls: [Lightlike.Asymptotics.Lorentzian.lorHessian_neg_symm_psd, Lightlike.Asymptotics.Lorentzian.lorHessian_det_ne_zero_iff_ker, Lightlike.Asymptotics.Lorentzian.lorHessian_det_ne_zero_iff_quad]
-  status: proven
+  status: partial
+  gap: "the declarations assume hPx (the overlaps lie in the slit plane, off the cut of the principal logarithm) besides the point lying in the domain, a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered."
   tier: frontier
   source:
     refs:
