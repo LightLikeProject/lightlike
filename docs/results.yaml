@@ -214,8 +214,8 @@
 - id: LL-0015
   title: The principal series of SL(2,ℂ) is a unitary representation
   area: Lorentz
-  file: Lightlike/Lorentz/PrincipalSeries.lean
-  decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.continuous_principalSeries]
+  file: Lightlike/Lorentz/Continuity.lean
+  decls: [Lightlike.Lorentz.principalSeries_mem_unitary, Lightlike.Lorentz.principalSeries_mul, Lightlike.Lorentz.continuous_principalSeries, Lightlike.Lorentz.continuous_principalSeries_action]
   status: proven
   tier: established
   source:
@@ -223,7 +223,7 @@
       - {ref: knapp-1986, location: "Chapter: Chapter II. Representations of SU(2), SL(2, ℝ) and SL(2, ℂ)|10.1515/9781400883974-005"}
       - {ref: martin-dussaud-2019, location: "§7.3", check: "unitary"}
   review: kernel-checked
-  note: "The three parts of a unitary representation: each π(g) is unitary (principalSeries_mem_unitary), π(gh) = π(g)π(h) (principalSeries_mul), and strong continuity, g ↦ π(g)f continuous for every f ∈ L²(ℂ) (continuous_principalSeries, Lightlike/Lorentz/Continuity.lean, also LL-0420); joint continuity of the action follows for a unitary representation (LL-0420)."
+  note: "The three parts of a unitary representation: each π(g) is unitary (principalSeries_mem_unitary), π(gh) = π(g)π(h) (principalSeries_mul), and strong continuity, g ↦ π(g)f continuous for every f ∈ L²(ℂ) (continuous_principalSeries, Lightlike/Lorentz/Continuity.lean, also LL-0420), with the joint continuity of the action (continuous_principalSeries_action)."
   since: 0.1.0
 - id: LL-0016
   title: The Casimirs of the principal series (k, ρ) are k² − ρ² − 1 and kρ
