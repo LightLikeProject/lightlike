@@ -70,13 +70,13 @@ theorem tv_count : (tvModel r hr).Count := fun p d hp hd =>
 theorem tv_dim_ne : ∀ J, J < (tvModel r hr).N → (tvModel r hr).dim J ≠ 0 := fun J hJ =>
   (qnum_pos hr (by omega) (by simp only [tvModel] at hJ; omega)).ne'
 
-/-- The q-Biedenharn–Elliott identity at `q = e^{iπ/r}` (**hypothesis**; checked numerically). -/
+/-- The q-Biedenharn–Elliott identity at `q = e^{iπ/r}` (`Model.BE`). Stated here as a `Prop`; it is proven at every
+level `r ≥ 2` by `qBiedenharnElliott_all`. -/
 def qBiedenharnElliott : Prop := (tvModel r hr).BE
 
 /-- Diagonal q-6j orthogonality at `q = e^{iπ/r}`: `Σ_x [x + 1] {B A x; E F q}_q² = [q + 1]⁻¹` on the admissible
 colourings (`Model.Orth`). Stated here as a `Prop`; it is proven at every level `r ≥ 2` by
-`TV.Refl.qOrthogonality_proved`. Only this diagonal relation is proven: the off-diagonal orthogonality of the q-6j
-symbols is not stated in the library. -/
+`TV.Refl.qOrthogonality_proved`. The off-diagonal relation (`= 0` for `q ≠ q'`) is `TV.Refl.qSixJ_orth_all`. -/
 def qOrthogonality : Prop := (tvModel r hr).Orth
 
 /-- **The Turaev–Viro state sum** `W^{-#vertices} Σ_colourings ∏ (-1)^J [J+1] ∏ signs ∏ {6j}_q`. -/
