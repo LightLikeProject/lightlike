@@ -4523,7 +4523,7 @@
   title: "OP2 in one place: a Fock representation exists on every complex Hilbert space, a Bogoliubov transformation is implemented iff its antilinear part is Hilbert-Schmidt (Shale), |alpha|^2 - |beta|^2 = 1 for one mode, and a constant |beta| on l^2(N) is not implementable"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FockShale/Summary.lean
-  decls: [Lightlike.OperatorAlgebras.fockRepOf_implements_iff, Lightlike.OperatorAlgebras.squeeze_norm_alpha_sq_sub_norm_beta_sq_one, Lightlike.OperatorAlgebras.squeezeEllTwo_not_implementable, Lightlike.OperatorAlgebras.squeeze_implementable]
+  decls: [Lightlike.OperatorAlgebras.fockRepOf_implements_iff, Lightlike.OperatorAlgebras.bogoliubov_one_mode_norm_alpha_sq_sub_norm_beta_sq, Lightlike.OperatorAlgebras.not_implements_of_norm_betaPart_eq, Lightlike.OperatorAlgebras.not_implements_of_le_norm_betaPart, Lightlike.OperatorAlgebras.squeeze_norm_alpha_sq_sub_norm_beta_sq_one, Lightlike.OperatorAlgebras.squeezeEllTwo_not_implementable, Lightlike.OperatorAlgebras.squeeze_implementable]
   status: proven
   tier: established
   source:

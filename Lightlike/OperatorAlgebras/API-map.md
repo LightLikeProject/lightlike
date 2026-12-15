@@ -514,7 +514,8 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 121. Lightlike/OperatorAlgebras/FockShale/Summary.lean - `OperatorAlgebras.fockRepOf_implements_iff`,
      `OperatorAlgebras.squeeze_norm_alpha_sq_sub_norm_beta_sq_one`,
      `OperatorAlgebras.squeezeEllTwo_not_implementable`,
-     `OperatorAlgebras.squeeze_implementable`
+     `OperatorAlgebras.squeeze_implementable`, `OperatorAlgebras.bogoliubov_one_mode_norm_alpha_sq_sub_norm_beta_sq`,
+     `OperatorAlgebras.not_implements_of_le_norm_betaPart`, `OperatorAlgebras.not_implements_of_norm_betaPart_eq`
 122. Lightlike/OperatorAlgebras/QuasiFreeState/ComplexStructure.lean -
      `OperatorAlgebras.QuasiFreeState.isPureState_qfState_of_complexStructure`,
      `OperatorAlgebras.QuasiFreeState.isPureState_qfState_of_complexStructure_retract`
