@@ -130,6 +130,8 @@ import Lightlike.Asymptotics.RidgeTests
 import Lightlike.Asymptotics.Saddle
 import Lightlike.Asymptotics.SaddleAssembly
 import Lightlike.Asymptotics.SaddleAssemblyTests
+import Lightlike.Asymptotics.PonzanoReggeHalf
+import Lightlike.Asymptotics.PonzanoReggeHalfTests
 import Lightlike.Asymptotics.RacahSaddles.OneSaddle
 import Lightlike.Asymptotics.RacahSaddles.Cancellation
 import Lightlike.Asymptotics.RacahSaddles.CancellationGrowth
@@ -1669,6 +1671,8 @@ import Lightlike.Poincare.PauliLubanskiStone
 import Lightlike.Poincare.ConeGeneratorL2
 import Lightlike.Poincare.ConePauliLubanskiStone
 import Lightlike.Poincare.ConeTestDense
+import Lightlike.Poincare.ChartTestDense
+import Lightlike.Poincare.PauliLubanskiSqStone
 import Lightlike.Poincare.RestSpin
 import Lightlike.Poincare.RestStabiliser
 import Lightlike.Poincare.ShellChart
@@ -1904,6 +1908,7 @@ import Lightlike.Regge.CMS4.Second4
 import Lightlike.Regge.CMS4.Second4b
 import Lightlike.Regge.Linear3.AngleSmooth
 import Lightlike.Regge.Linear3.SecondOrder
+import Lightlike.Regge.Linear3.SecondOrderFamily
 import Lightlike.Regge.Linear3.SaintVenantHvec
 import Lightlike.Regge.Linear3.SaintVenantSigma0
 import Lightlike.Regge.Linear3.SaintVenantSigma1
@@ -2968,8 +2973,12 @@ import Lightlike.TemperleyLieb.CapShift
 import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
+import Lightlike.Diagram.BandBlockPass
 import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
+import Lightlike.Diagram.BandJwAbsorb
+import Lightlike.Diagram.BandVertexTurn
+import Lightlike.Diagram.BandFarComm
 import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
 import Lightlike.Diagram.BandCrossQuarter
@@ -3609,6 +3618,9 @@ import Lightlike.CFT.WittUniversal
 import Lightlike.CFT.FreeBoson
 import Lightlike.CFT.VOA
 import Lightlike.CFT.VOAFields
+import Lightlike.CFT.VOAReconstruction
+import Lightlike.CFT.VOAHeisenberg
+import Lightlike.CFT.VOAHeisenbergChecks
 import Lightlike.CFT.BcSystem
 import Lightlike.CFT.Majorana
 import Lightlike.CFT.BetaGamma
