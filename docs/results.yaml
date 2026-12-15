@@ -8888,15 +8888,18 @@
 - id: LL-0673
   title: The successive crossings of every planar orbit with a transversal form a monotone sequence along it, constant exactly for a closed orbit
   area: PlanarDynamics
-  file: Lightlike/PlanarDynamics/CrossingMonotone.lean
-  decls: [Lightlike.PlanarDynamics.crossings_monotone_or_antitone, Lightlike.PlanarDynamics.crossings_const_or_strictMono_or_strictAnti, Lightlike.PlanarDynamics.crossings_monotone]
+  file: Lightlike/PlanarDynamics/CrossingClosed.lean
+  decls: [Lightlike.PlanarDynamics.crossings_monotone_or_antitone, Lightlike.PlanarDynamics.crossings_const_or_strictMono_or_strictAnti, Lightlike.PlanarDynamics.crossings_monotone, Lightlike.PlanarDynamics.crossings_const_iff_closed, Lightlike.PlanarDynamics.crossings_const_iff_periodic, Lightlike.PlanarDynamics.crossings_const_of_periodic]
   status: proven
   tier: established
   source:
     refs:
       - {ref: perko-2001, location: "Chapter: Nonlinear Systems: Global Theory|10.1007/978-1-4613-0003-8_3"}
+      - {ref: teschl-2012, location: "Lemma 7.9", check: "monotone"}
+      - {ref: teschl-2012, location: "Corollary 7.10", check: "transversal arc"}
+      - {ref: teschl-2012, location: "Corollary 7.11", check: "periodic"}
   review: kernel-checked
-  note: "For f : ℝ × ℝ → ℝ × ℝ of class C¹, a regular point x₀ and the transversal Σ = B(x₀, δ) ∩ {φ = 0} of exists_transversal, ordered by ψ x = det(x − x₀, f x₀): for successive crossing times u 0 < u 1 < ⋯ of any solution with Σ (it meets Σ at each u k and not in between), either all crossing points coincide (a closed orbit) or k ↦ ψ(γ(u k)) is strictly increasing or strictly decreasing (crossings_const_or_strictMono_or_strictAnti); in particular it is monotone or antitone (crossings_monotone_or_antitone). The proof goes through the Jordan curve theorem LL-0125: the orbit arc between two crossings and the segment back form a Jordan curve (exists_jordan). Comparison pending: Perko §3.7 and Hirsch–Smale were not read at a cited location for this entry."
+  note: "Compared with Teschl, Ordinary Differential Equations and Dynamical Systems, §7.3, Lemma 7.9 (the crossings are monotone, p. 221) and Corollaries 7.10 and 7.11 (a closed orbit meets a transversal arc once, p. 222) (read); Perko §3.7 is unread (no open copy). For f : ℝ × ℝ → ℝ × ℝ of class C¹, a regular point x₀ and the transversal Σ = B(x₀, δ) ∩ {φ = 0} of exists_transversal, ordered by ψ x = det(x − x₀, f x₀): for successive crossing times u 0 < u 1 < ⋯ of any solution with Σ (it meets Σ at each u k and not in between), either all crossing points coincide (a closed orbit) or k ↦ ψ(γ(u k)) is strictly increasing or strictly decreasing (crossings_const_or_strictMono_or_strictAnti); in particular it is monotone or antitone (crossings_monotone_or_antitone). The proof goes through the Jordan curve theorem LL-0125: the orbit arc between two crossings and the segment back form a Jordan curve (exists_jordan). Comparison pending: Perko §3.7 and Hirsch–Smale were not read at a cited location for this entry."
   since: unreleased
 - id: LL-0674
   title: A linear centre in the plane has only periodic solutions and no limit cycle

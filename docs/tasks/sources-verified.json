@@ -6288,11 +6288,29 @@
   }
  },
  "teschl-2012": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "Open Library",
   "fetched_title": "Ordinary differential equations and dynamical systems",
   "locations": {
+   "Corollary 7.10": {
+    "verified": true,
+    "snippet": "Corollary 7.10. Let Σ be a transversal arc. Then ωσ (x) intersects Σ in at most one point. Proof. Suppose there are two points of intersections y1 and y2 . Then t",
+    "why": null,
+    "page": 222
+   },
+   "Corollary 7.11": {
+    "verified": true,
+    "snippet": "Corollary 7.11. Suppose ωσ (x) ∩ γσ (x) 6= ∅. Then x is periodic and hence ω+ (x) = ω− (x) = γ(x). Proof. By assumption there is some y ∈ ωσ (x) ∩ γσ (x). Moreove",
+    "why": null,
+    "page": 222
+   },
+   "Lemma 7.9": {
+    "verified": true,
+    "snippet": "Lemma 7.9. Let x0 ∈ M be a regular point and Σ a transversal arc con- taining x0 . Denote by xn = Φ(tn , x0 ), n ≥ 1, the (maybe finite) ordered (according to tn )",
+    "why": null,
+    "page": 221
+   },
    "Theorem 6.10": {
     "verified": true,
     "snippet": "Theorem 6.10 (Exponential stability via linearization). Suppose f ∈ C 1 has a fixed point x0 and suppose that all eigenvalues of the Jacobian matrix at x0 have neg",
