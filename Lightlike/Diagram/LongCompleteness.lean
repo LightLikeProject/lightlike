@@ -16,7 +16,8 @@ type), and puts an end vertex into stem form (a box move). It passes a crossing 
 marked as passable (`allowed`): the long completeness here is stated for walks that pass crossings only at the leg
 crossings of one glued slot, the use made of it for the edge stars of the 2-4 moves.
 
-STATEMENT DRAFT: the declarations below carry `sorry` and were not compiled. They are proposals for review.
+DRAFT, NOT YET COMPILED: the proofs below have no `sorry` but have not been checked by Lean. The passage of a vertex
+past the glued slot (MM) is the named hypothesis `hMM` of `BWord.closedVal_longCompleteness_core`, unverified.
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -215,11 +216,9 @@ theorem BGenB.not_mem_bands {e₀ : L} {bs bs' : List L} (g : BGenB L) (h : g.ba
     simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, not_or]
     exact ⟨⟨ht i, fun he => hbs (he ▸ m1), fun he => hbs (he ▸ m0)⟩, hd _⟩
 
-omit [DecidableEq L] in
 /-- The strands below a band do not see a label off the bands. -/
 theorem strandsBelow_update_fresh {e₀ : L} (ν : L → ℕ) (c : ℕ) {bs : List L} (hbs : e₀ ∉ bs) (i : ℕ) :
     strandsBelow (Function.update ν e₀ c) bs i = strandsBelow ν bs i := by
-  classical
   unfold strandsBelow
   congr 1
   refine List.map_congr_left fun ℓ hℓ => ?_
@@ -270,12 +269,46 @@ theorem BWord.evalFrom_update_fresh {k : Type*} [Field k] (a : kˣ) (ν : L → 
     refine ⟨g.not_mem_bands h2 ih1 hg, ?_⟩
     simp only [BWord.evalFrom, ih2, h1, Option.map_some, Option.getD_some, g.op_update_fresh a ν c h2 ih1 hg]
 
+omit [DecidableEq L] in
+/-- The bands `bs` with the bands `p`, `p + 1` read off: `bs = bs.take p ++ bs[p] :: bs[p + 1] :: bs.drop (p + 2)`. -/
+theorem eq_take_pair_drop {bs : List L} {p : ℕ} (hp : p + 1 < bs.length) :
+    bs = bs.take p ++ (bs.getD p default :: bs.getD (p + 1) default :: bs.drop (p + 2)) := by
+  have hp0 : p < bs.length := by omega
+  have h2 : bs.drop (p + 2) = bs.drop (p + 1 + 1) := rfl
+  rw [h2, List.getD_eq_getElem _ _ hp0, List.getD_eq_getElem _ _ hp, ← List.drop_eq_getElem_cons hp,
+    ← List.drop_eq_getElem_cons hp0, List.take_append_drop]
+
+omit [DecidableEq L] in
+/-- The bands after the dual vertex `W p e` on `bs`, `bs.take p ++ [e] ++ bs.drop (p + 2)`: the band `p` is there, the
+bands below it are those of `bs`, the bands above it those of `bs` above `p + 1`, and the band `p` is `e`. -/
+theorem fuse_bands_facts {bs : List L} {p : ℕ} (hp : p + 1 < bs.length) (e : L) :
+    p < (bs.take p ++ [e] ++ bs.drop (p + 2)).length ∧
+      (bs.take p ++ [e] ++ bs.drop (p + 2)).take p = bs.take p ∧
+      (bs.take p ++ [e] ++ bs.drop (p + 2)).drop (p + 1) = bs.drop (p + 2) ∧
+      (bs.take p ++ [e] ++ bs.drop (p + 2)).getD p default = e := by
+  have hl : (bs.take p).length = p := List.length_take_of_le (by omega)
+  have hA : bs.take p ++ [e] ++ bs.drop (p + 2) = bs.take p ++ (e :: bs.drop (p + 2)) := by simp
+  rw [hA]
+  refine ⟨?_, List.take_left' hl, ?_, ?_⟩
+  · simp only [List.length_append, List.length_cons, hl]; omega
+  · have h := List.drop_length_add_append (l₁ := bs.take p) (l₂ := e :: bs.drop (p + 2)) 1
+    rw [hl] at h
+    simpa using h
+  · rw [List.getD_eq_getElem?_getD, List.getElem?_append_right (by omega), hl, Nat.sub_self]
+    simp
+
 /-- The stop pair `[V p x y, W p e₀]` and the projector pair `[jw p, jw (p + 1)]` have the same bands from any `bs`
 with `x`, `y` at `p`, `p + 1`: so the stop word closes exactly when the joined word does. -/
 theorem BWord.bandsFrom_stop_eq_jw {x y e₀ : L} {p : ℕ} {bs : List L} (hp : p + 1 < bs.length)
     (hpx : bs.getD p default = x) (hpy : bs.getD (p + 1) default = y) :
     BWord.bandsFrom bs [.V p x y, .W p e₀] = BWord.bandsFrom bs [.jw p, .jw (p + 1)] := by
-  sorry
+  have hp0 : p < bs.length := by omega
+  obtain ⟨hlen, htk, hdr, -⟩ := fuse_bands_facts hp e₀
+  have hs := eq_take_pair_drop hp
+  rw [hpx, hpy] at hs
+  simp only [BWord.bandsFrom, BGenB.bands, Option.bind_some, hp, hp0, hlen, htk, hdr, ↓reduceIte]
+  conv_rhs => rw [hs]
+  simp
 
 /-- **Mid-band completeness at the stop of a walk, for band words at a root of unity**: the dual vertex joining the
 bands `p`, `p + 1` (labels `x`, `y`) into `e₀`, followed by the vertex splitting `e₀` back into `x`, `y`, summed over
@@ -309,19 +342,50 @@ theorem BWord.closedVal_stop_completeness {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRo
     exact hclosed
   have hS : BWord.bandsFrom bs [.V p x y, .W p e₀] = some bs := (BWord.bandsFrom_stop_eq_jw hp1 hpx hpy).trans hPj
   have he₀ : e₀ ∉ bs := hfresh.2.2 bs hB
+  have hp0 : p < bs.length := by omega
   have hwin : bandStrands ν bs = s + (ν x + ν y) + t := by
-    -- `bandStrands_eq` at `p`, then `sum_drop_eq` at `p` and `p + 1`
-    sorry
+    have h1 := bandStrands_eq ν bs p
+    have h2 := sum_drop_eq ν bs hp0
+    have h3 := sum_drop_eq ν bs hp1
+    have h4 : ((bs.drop (p + 1 + 1)).map ν).sum = t := by rw [ht] <;> rfl
+    rw [hpx] at h2
+    rw [hpy] at h3
+    omega
+  have hsb1 : strandsBelow ν bs (p + 1) = ν x + s := by
+    have h1 := bandStrands_eq ν bs p
+    have h2 := bandStrands_eq ν bs (p + 1)
+    have h3 := sum_drop_eq ν bs hp0
+    rw [hpx] at h3
+    omega
   -- the pair: the projectors are `sh s (Qab)`, the stop of channel `i` is `sh s (Vop * Wop)`
   have hpair : ∀ θ, BWord.evalFrom (aHalf θ) ν bs [.jw p, .jw (p + 1)] = sh s (Qab (qE θ) (ν x) (ν y)) := by
-    -- `BGenB.op` of `jw`, `aHalf_sq`, `Qab`, `sh_mul`, `sh_jwAt`, and `strandsBelow ν bs (p + 1) = s + ν x`
-    sorry
+    intro θ
+    simp only [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, Option.bind_some, hp1, ↓reduceIte, Option.map_some,
+      Option.getD_some, mul_one, BGenB.op, hpx, hpy, aHalf_sq, Qab, sh_mul, sh_jwAt, ← hs, hsb1, zero_add]
   have hstop : ∀ i, i ≤ min (ν x) (ν y) →
       BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ (ν x + ν y - 2 * i)) bs [.V p x y, .W p e₀] =
         sh s (Vop (qE θ₀) (ν x) (ν y) i * Wop (qE θ₀) (ν x) (ν y) i) := by
     -- `W p e₀` on `bs` then `V p x y` on `bs.take p ++ [e₀] ++ bs.drop (p + 2)`; the channel index is
     -- `(ν x + ν y - (ν x + ν y - 2 i)) / 2 = i` on both; `x, y ≠ e₀` since they are on `bs` (`he₀`)
-    sorry
+    intro i hi
+    obtain ⟨hix, hiy⟩ := le_min_iff.mp hi
+    clear hi
+    have hxm : x ∈ bs := by rw [← hpx, List.getD_eq_getElem _ _ hp0]; exact List.getElem_mem hp0
+    have hym : y ∈ bs := by rw [← hpy, List.getD_eq_getElem _ _ hp1]; exact List.getElem_mem hp1
+    have hxe : x ≠ e₀ := fun h => he₀ (h ▸ hxm)
+    have hye : y ≠ e₀ := fun h => he₀ (h ▸ hym)
+    obtain ⟨-, htk, -, hget⟩ := fuse_bands_facts hp1 e₀
+    have hsb0 : strandsBelow (Function.update ν e₀ (ν x + ν y - 2 * i)) bs p = s := by
+      rw [strandsBelow_update_fresh ν _ he₀ p, hs]
+    have hsbW : strandsBelow (Function.update ν e₀ (ν x + ν y - 2 * i)) (bs.take p ++ [e₀] ++ bs.drop (p + 2)) p =
+        s := by
+      rw [← hsb0]
+      unfold strandsBelow
+      rw [htk]
+    have hch : (ν x + ν y - (ν x + ν y - 2 * i)) / 2 = i := by omega
+    simp only [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, Option.bind_some, hp1, ↓reduceIte, Option.map_some,
+      Option.getD_some, mul_one, BGenB.op, hsb0, hsbW, hget, hpx, hpy, Function.update_of_ne hxe,
+      Function.update_of_ne hye, Function.update_self, aHalf_sq, hch, sh_mul]
   -- the words above and below do not see the channel colour
   have hTf : ∀ c, BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ c) bs T = BWord.evalFrom (aHalf θ₀) ν bs T :=
     fun c => (BWord.evalFrom_update_fresh (aHalf θ₀) ν c bs he₀ T hT0 hfresh.1).2
