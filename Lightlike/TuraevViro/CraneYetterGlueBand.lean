@@ -38,8 +38,11 @@ Checks: the crossing sense of a node gives its coefficient and the opposite sens
 the explicit child and the theorem applies (`twoStar_glueBand`).
 
 This band word is the input of the long completeness argument (`Lightlike/Diagram/LongCompleteness.lean`), which is
-proved only under the named, not yet verified hypothesis `hMM` of `BWord.closedVal_longCompleteness_core` (the two
-legs meet in one order at the walk's stop). Nothing here verifies `hMM`.
+proved only under the named hypothesis `hMM` of `BWord.closedVal_longCompleteness_core` (the two legs meet in one
+order at the walk's stop). Nothing here proves `hMM`. On the computed walks the legs meet in reversed order at the
+stop: on the edge-star words of two cores, the join of the tetrahedron 0235 along the triangle 235 (core 0145) and that
+of 0345 along 345 (core 0123), walked from either end, brings the legs as `x`, `y` to a vertex that reads them as `y`,
+`x` (a computation on a transcription of the words, not a Lean proof), so `hMM` as stated fails on those words.
 -/
 
 open Finset Lightlike.TemperleyLieb

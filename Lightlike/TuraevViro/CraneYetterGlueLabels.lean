@@ -14,9 +14,12 @@ The proof follows the band computation of `CraneYetterGlueBand.lean` step by ste
 without caps check nothing (`BWord.bandsStrictFrom_eq_of_noCap`), a word moved up checks what it checked
 (`BWord.bandsStrictFrom_shiftPos`), and the rainbows close each band with its mirror image.
 
-The label check is what the walk of the long completeness argument needs of its input word. That argument still rests
-on the named, not yet verified hypothesis `hMM` of `BWord.closedVal_longCompleteness_core`; this file does not verify
-it.
+The label check is what the walk of the long completeness argument needs of its input word. That argument rests on
+the named hypothesis `hMM` of `BWord.closedVal_longCompleteness_core`, which this file does not prove. On the computed
+walks the legs meet in reversed order at the stop: on the edge-star words of two cores, the join of the tetrahedron
+0235 along the triangle 235 (core 0145) and that of 0345 along 345 (core 0123), walked from either end, brings the legs
+as `x`, `y` to a vertex that reads them as `y`, `x` (a computation on a transcription of the words, not a Lean proof),
+so `hMM` as stated fails on those words.
 -/
 
 open Finset

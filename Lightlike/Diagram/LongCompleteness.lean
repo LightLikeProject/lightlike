@@ -22,7 +22,11 @@ the edge stars of the 2-4 moves. Every rule keeps the bands, the value at a root
 (`BWord.bandsStrictFrom`) and the tags; a walk keeps the closed value (`Walk.closedVal_eq`).
 
 The passage of a vertex past the glued slot (MM) is the named hypothesis `hMM` of
-`BWord.closedVal_longCompleteness_core`, not yet verified.
+`BWord.closedVal_longCompleteness_core`. On the computed walks the legs meet in reversed order at the stop. On the
+edge-star words of two cores, the join of the tetrahedron 0235 along the triangle 235 (core 0145) and that of 0345
+along 345 (core 0123), walked from either end, the walker brings its legs as `x`, `y` to a vertex that reads them as
+`y`, `x`. This is a computation on a transcription of the words, not a Lean proof, so `hMM` as stated fails on those
+words.
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -1058,8 +1062,12 @@ theorem Walk.closedVal_eq {w w' : TWord L} (h : Walk w w') {r : ℕ} {θ₀ : �
 `w'` is the matched stop `T ++ [V p x y, W p e₀] ++ B`, then the channel sum of `w` is the joined word.
 
 `hMM` is the mirror-match condition: at the stop the two legs meet as `x`, `y` on both sides, in one order. For the
-edge-star words it is used after passages of the leg crossings of the one crossed glued slot; MM after these passages
-is not yet verified. `BWord.closedVal_longCompleteness_walk` derives `hwalk` from a walk. -/
+edge-star words it is used after passages of the leg crossings of the one crossed glued slot. It is a named
+hypothesis. On the computed walks the legs meet in reversed order at the stop: on the edge-star words of two cores,
+the join of the tetrahedron 0235 along the triangle 235 (core 0145) and that of 0345 along 345 (core 0123), walked from
+either end, brings the legs as `x`, `y` to a vertex that reads them as `y`, `x` (a computation on a transcription of
+the words, not a Lean proof), so `hMM` as stated fails on those words. `BWord.closedVal_longCompleteness_walk`
+derives `hwalk` from a walk. -/
 theorem BWord.closedVal_longCompleteness_core {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) {e₀ x y : L} {p : ℕ} (w w' T B : BWord L) (hfresh : BWord.FreshRun e₀ T B)
     (hx : 1 ≤ ν x) (hy : 1 ≤ ν y) (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) {bs : List L}
@@ -1082,8 +1090,9 @@ theorem BWord.closedVal_longCompleteness_core {r : ℕ} {θ₀ : ℝ} (hθ₀ : 
 
 /-- **Long completeness along a walk**: the core, with the value condition `hwalk` derived from a walk (`Walk`) from
 the tagged word `w` to the tagged word `w'`, when every word reachable from `w` by walk steps (`Walk w v`, in either
-direction of each step) is admissible with colours at most `r - 2` for each colour of the run. `hMM` stays a
-hypothesis: the stop is the matched pair `V p x y`, `W p e₀`. -/
+direction of each step) is admissible with colours at most `r - 2` for each colour of the run. `hMM` stays a named
+hypothesis (the stop is the matched pair `V p x y`, `W p e₀`); on the computed edge-star walks the legs meet reversed,
+so it fails there as stated (see `BWord.closedVal_longCompleteness_core`). -/
 theorem BWord.closedVal_longCompleteness_walk {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) {e₀ x y : L} {p : ℕ} {w w' : TWord L} (T B : BWord L) (hw : Walk w w') (hfresh : BWord.FreshRun e₀ T B)
     (hx : 1 ≤ ν x) (hy : 1 ≤ ν y) (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) {bs : List L}
