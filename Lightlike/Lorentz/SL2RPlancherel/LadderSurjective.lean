@@ -243,6 +243,21 @@ theorem norm_sq_eq_of_isTest (r l : ℕ) {H : ℝ → ℂ} (hH : ContDiff ℝ �
   congr 1
   exact setIntegral_congr_fun measurableSet_Ioi fun ξ hξ => by rw [hG ξ hξ]
 
+/-- **The K-type Plancherel identity for the generator of `H`**: for natural `l, r` and a smooth `H`
+with compact support in `(0, ∞)` there is a smooth compactly supported `G` whose `(l, r)` ladder
+image is `H` on `(0, ∞)` and for which the identity of `norm_sq_eq_of_isTest` holds. -/
+theorem exists_hLR_eq_and_norm_sq_eq (r l : ℕ) {H : ℝ → ℂ} (hH : ContDiff ℝ ∞ H)
+    (hHc : HasCompactSupport H) (hHsub : tsupport H ⊆ Ioi 0) :
+    ∃ G : ℝ → ℂ, ContDiff ℝ ∞ G ∧ HasCompactSupport G ∧ (∀ ξ, 0 < ξ → hLR r G l ξ = H ξ) ∧
+      Real.pi ^ 2 * ∫ ξ in Ioi (0 : ℝ), ‖H ξ‖ ^ 2 * Real.sinh ξ =
+        (1 / 4 : ℝ) * ∫ ρ in Ioi (0 : ℝ), ρ * Real.tanh (Real.pi * ρ) * wl l ρ * wl r ρ *
+          ‖sphTransformH G ρ‖ ^ 2 := by
+  obtain ⟨G, hGs, hGc, hG⟩ := exists_hLR_eq r l hH hHc hHsub
+  refine ⟨G, hGs, hGc, hG, ?_⟩
+  rw [← norm_sq_ktype_lr hGs hGc r l]
+  congr 1
+  exact setIntegral_congr_fun measurableSet_Ioi fun ξ hξ => by rw [hG ξ hξ]
+
 /-- Non-vacuity: the hypotheses of `norm_sq_eq_of_isTest` hold for the zero function, and the
 generator exists for every block. -/
 example (r l : ℕ) : ∃ G : ℝ → ℂ, ContDiff ℝ ∞ G ∧ HasCompactSupport G ∧

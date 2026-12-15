@@ -321,11 +321,13 @@ The Lorentzian EPRL vertex amplitude with the ε twist on the bra legs is finite
     `Lorentz.SL2RPlancherel.ae_eq_const_mul_ladKer_of_orth`,
     `Lorentz.SL2RPlancherel.integral_ladUp_mul_ladKer`, `Lorentz.SL2RPlancherel.ladDown_ladKer`
 56. Lightlike/Lorentz/SL2RPlancherel/LadderSurjective.lean -
-    `Lorentz.SL2RPlancherel.exists_hLR_eq`, `Lorentz.SL2RPlancherel.norm_sq_eq_of_isTest`
+    `Lorentz.SL2RPlancherel.exists_hLR_eq`, `Lorentz.SL2RPlancherel.norm_sq_eq_of_isTest`,
+    `Lorentz.SL2RPlancherel.exists_hLR_eq_and_norm_sq_eq`
 57. Lightlike/Lorentz/SL2RPlancherel/KTypeBlockL2.lean - `Lorentz.SL2RPlancherel.blockL2`,
     `Lorentz.SL2RPlancherel.norm_blockL2`, `Lorentz.SL2RPlancherel.blockL2_apply`
 58. Lightlike/Lorentz/SL2RPlancherel/KTypeOpposite.lean - `Lorentz.SL2RPlancherel.norm_sq_ktype_opp`
-59. Lightlike/Lorentz/SL2RPlancherel/LadderOppositeSurjective.lean - `Lorentz.SL2RPlancherel.exists_hLRN_eq`
+59. Lightlike/Lorentz/SL2RPlancherel/LadderOppositeSurjective.lean - `Lorentz.SL2RPlancherel.exists_hLRN_eq`,
+    `Lorentz.SL2RPlancherel.exists_hLRN_eq_iff`
 60. Lightlike/Lorentz/SL2RPlancherel/LadderOppositeOrth.lean - `Lorentz.SL2RPlancherel.integral_hLRN_mul_phiN`
 61. Lightlike/Lorentz/SL2RPlancherel/KTypeOppositeL2.lean - `Lorentz.SL2RPlancherel.closure_range_blockEN`,
     `Lorentz.SL2RPlancherel.norm_blockFN`

@@ -8,7 +8,8 @@ import Lightlike.Lorentz.SL2RPlancherel.LadderSurjective
 For natural `l, s`, a smooth `H` with compact support in `(0, ∞)` that is orthogonal in
 `L²((0, ∞), sinh ξ dξ)` to the discrete directions `φ_i = (cosh ξ - 1)^{i+s} / sinh^{l+s} ξ`
 (`l - s ≤ i < l`, `phiN`) is an opposite-sign ladder image `hLRN s G l` of a smooth compactly
-supported radial generator `G` (`exists_hLRN_eq`).  In `v = cosh ξ`: the `l`-fold primitive `P`
+supported radial generator `G` (`exists_hLRN_eq`); conversely every such image is orthogonal to
+them (`exists_hLRN_eq_iff`).  In `v = cosh ξ`: the `l`-fold primitive `P`
 from `+∞` of `k = H(arcosh v) (v - 1)^s / sinh^{l+s}(arcosh v)` has `P^{(j)}(1) = 0` for
 `j < min(l, s)` (the moments, `integral_pow_mul_iteratedDeriv`), it is a polynomial near `v = 1`
 (`eq_taylor_of_iteratedDeriv_eq_zero`), hence `P = (v - 1)^s Q` there, and `G^{(s)} = P / (v - 1)^s`
@@ -266,6 +267,19 @@ theorem exists_hLRN_eq (s l : ℕ) {H : ℝ → ℂ} (hH : ContDiff ℝ ∞ H) (
   calc _ = ((Real.sinh ξ ^ (l + s) * (Real.cosh ξ - 1) ^ (-(s : ℤ)) *
         ((Real.cosh ξ - 1) ^ s / Real.sinh ξ ^ (l + s)) : ℝ) : ℂ) * H ξ := by push_cast; ring
     _ = H ξ := by rw [hreal]; simp
+
+/-- **The opposite-sign ladder images, both directions**: for natural `l, s`, a smooth `H` with
+compact support in `(0, ∞)` is an opposite-sign ladder image `hLRN s G l` (on `(0, ∞)`) of a smooth
+compactly supported `G` if and only if it is orthogonal in `L²((0, ∞), sinh ξ dξ)` to the discrete
+directions `φ_i` (`phiN s l i`), `l - s ≤ i < l`. -/
+theorem exists_hLRN_eq_iff (s l : ℕ) {H : ℝ → ℂ} (hH : ContDiff ℝ ∞ H)
+    (hHc : HasCompactSupport H) (hHsub : tsupport H ⊆ Ioi 0) :
+    (∃ G : ℝ → ℂ, ContDiff ℝ ∞ G ∧ HasCompactSupport G ∧ ∀ ξ, 0 < ξ → hLRN s G l ξ = H ξ) ↔
+      ∀ i : ℕ, l ≤ i + s → i < l →
+        ∫ ξ in Ioi (0 : ℝ), H ξ * ((phiN s l i ξ : ℝ) : ℂ) * (Real.sinh ξ : ℂ) = 0 := by
+  refine ⟨fun ⟨G, hGs, hGc, hG⟩ i hli hil => ?_, exists_hLRN_eq s l hH hHc hHsub⟩
+  rw [← integral_hLRN_mul_phiN s l i hGs hGc hli hil]
+  exact setIntegral_congr_fun measurableSet_Ioi fun ξ hξ => by rw [hG ξ hξ]
 
 /-- Non-vacuity: the zero function satisfies the hypotheses of `exists_hLRN_eq`. -/
 example (s l : ℕ) : ∃ G : ℝ → ℂ, ContDiff ℝ ∞ G ∧ HasCompactSupport G ∧
