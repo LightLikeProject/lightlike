@@ -172,7 +172,8 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
     `OperatorAlgebras.momentumGraphSmooth_ne_bot`
 13. Lightlike/OperatorAlgebras/MomentumMollify.lean - `OperatorAlgebras.moll`,
     `OperatorAlgebras.bumpOfRadius`, `OperatorAlgebras.momentumGraph_le_closure`,
-    `OperatorAlgebras.closure_momentumGraphSmooth_eq` (the proof of task T-OP1-P6, by mollification)
+    `OperatorAlgebras.closure_momentumGraphSmooth_eq` (the proof of task T-OP1-P6, by mollification),
+    `OperatorAlgebras.closure_eq_of_smooth_le_of_le`
 14. Lightlike/OperatorAlgebras/FockUnique.lean - `OperatorAlgebras.fockGram`, `OperatorAlgebras.fockMap`,
     `OperatorAlgebras.fockEquiv`, `OperatorAlgebras.fockUnitary`, `OperatorAlgebras.fockUnitary_spec`
     (the proof of task T-OP2-P2)

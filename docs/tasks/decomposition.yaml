@@ -256,7 +256,7 @@ tasks:
     title: "On L²(0,1), the closure of -i d/dx on C² functions supported inside (0,1) equals its closure on C_c^∞(0,1)"
     file: Tasks/OP/T_OP1_P6.lean
     decl: Lightlike.OperatorAlgebras.momentumGraph_closure_eq
-    duplicate_of: Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq
+    duplicate_of: LL-0167
     size: M
     difficulty: intermediate
     routes:
