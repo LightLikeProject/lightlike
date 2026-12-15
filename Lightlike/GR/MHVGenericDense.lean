@@ -182,7 +182,7 @@ lemma agree_kin_restrictK {M : ℕ} {K : Kin} (hK : KinOK M K) : Agree M (kin M 
 def wK (M : ℕ) (S : Finset ℕ) (v : ℕ → Fin 2 → ℂ) : Kin := (solveL M (wL S v) wLt, wLt)
 
 lemma kinOK_wK (M : ℕ) (S : Finset ℕ) (v : ℕ → Fin 2 → ℂ) : KinOK M (wK M S v) :=
-  ⟨momRange_wMom_total M S v, fun a b _ _ hab => angleBr_wLt_ne hab⟩
+  ⟨momRange_wMom_total M S v, fun _ _ _ _ hab => angleBr_wLt_ne hab⟩
 
 lemma witX_of_wK {M j τ a b : ℕ} (hj : j ≤ M + 2) {S : Finset ℕ} {v : ℕ → Fin 2 → ℂ}
     (h : lcond M j τ a b (wK M S v) ≠ 0) : WitX M (lcond M j τ a b) := by
@@ -196,7 +196,7 @@ lemma witX_of_wK {M j τ a b : ℕ} (hj : j ≤ M + 2) {S : Finset ℕ} {v : ℕ
 lemma lcond_wK_one {M j τ a b : ℕ} (h : lcond M j τ a b = 1) : lcond M j τ a b (wK M ∅ 0) ≠ 0 := by
   rw [h]; exact one_ne_zero
 
-lemma exists_other {M j : ℕ} (hM : 1 ≤ M) (hj : 2 ≤ j) (hjM : j ≤ M + 2) : ∃ k, 2 ≤ k ∧ j ≠ k ∧ k ≤ M + 2 := by
+lemma exists_other {M j : ℕ} (hM : 1 ≤ M) : ∃ k, 2 ≤ k ∧ j ≠ k ∧ k ≤ M + 2 := by
   by_cases h : j = 2
   · exact ⟨3, by omega, by omega, by omega⟩
   · exact ⟨2, le_rfl, h, by omega⟩
@@ -209,90 +209,90 @@ theorem witX_lcond {M j : ℕ} (hM : 1 ≤ M) (hj : j ≤ M + 2) (τ a b : ℕ) 
       (by omega)).1
   | 1 =>
     by_cases hc : 2 ≤ j
-    · obtain ⟨k, hk, hjk, hkM⟩ := exists_other hM hc hj
+    · obtain ⟨k, hk, hjk, hkM⟩ := exists_other (j := j) hM
       refine witX_of_wK hj (S := {j, k}) (v := vC j) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact (wit_sq_ref hc hk hjk hj hkM).2
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 2 => exact witX_of_wK hj (S := {2, 3}) (v := vC 2) (wit_sq_one_zero (m := M) le_rfl (by omega) (by omega)
       (by omega) (by omega))
   | 3 =>
     by_cases hc : 2 ≤ j
-    · obtain ⟨k, hk, hjk, hkM⟩ := exists_other hM hc hj
+    · obtain ⟨k, hk, hjk, hkM⟩ := exists_other (j := j) hM
       refine witX_of_wK hj (S := {j, k}) (v := vC j) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_sq_one hc hk hjk hj hkM
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 4 => exact witX_of_wK hj (S := {2, 3}) (v := vC 2) (wit_sq_one (m := M) le_rfl (by omega) (by omega)
       (by omega) (by omega))
   | 5 =>
     by_cases hc : 2 ≤ a ∧ a ≤ M + 1
     · refine witX_of_wK hj (S := {2, M + 2}) (v := vA) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_one hc.1 hc.2
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 6 =>
     by_cases hc : ChanOK M a b
     · have hc' := hc
       unfold ChanOK at hc'
       rcases hc' with ⟨rfl, hb, hbM⟩ | ⟨ha1, hab, hbM, hn⟩
       · refine witX_of_wK hj (S := {2, M + 2}) (v := vA) ?_
-        simp only [lcond, if_pos hc]
+        simp only [lcond, ite_eq_left hc]
         exact wit_P0 hb hbM
       · rcases Nat.lt_or_ge a 2 with ha | ha
         · have ha0 : a = 0 := by omega
           subst ha0
           refine witX_of_wK hj (S := {b + 1, M + 2}) (v := fun t => if t = b + 1 then e0 else e1) ?_
-          simp only [lcond, if_pos hc]
+          simp only [lcond, ite_eq_left hc]
           exact wit_channel_zero (by omega) (by omega)
         · refine witX_of_wK hj (S := {a, b}) (v := fun t => if t = a then e0 else e1) ?_
-          simp only [lcond, if_pos hc]
+          simp only [lcond, ite_eq_left hc]
           exact wit_channel ha hab (by omega)
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 7 =>
     by_cases hc : 2 ≤ a ∧ a < b ∧ b ≤ M + 1
     · refine witX_of_wK hj (S := {2, b, M + 2}) (v := vB b) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_inj hc.1 hc.2.1 hc.2.2
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 8 =>
     by_cases hc : 3 ≤ a ∧ a ≤ M + 1
     · refine witX_of_wK hj (S := {2, 3, M + 2}) (v := vD) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_pole_zero (by omega) hc.1 hc.2
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 9 =>
     by_cases hc : 3 ≤ a ∧ a ≤ M + 1 ∧ a < j
     · refine witX_of_wK hj (S := {2, 3, M + 2}) (v := vD) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_pole_hat (by omega) hc.1 hc.2.1
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 10 =>
     by_cases hc : 3 ≤ a ∧ a ≤ M + 1 ∧ 2 ≤ b ∧ b ≤ a ∧ (a < j ∨ b = j)
     · refine witX_of_wK hj (S := {2, 3, M + 2}) (v := vD) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_pole_leg (by omega) hc.1 hc.2.1 hc.2.2.1 (by omega)
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 11 =>
     by_cases hc : 2 ≤ j ∧ 3 ≤ a ∧ a ≤ M + 1 ∧ j ≤ a
     · obtain ⟨S, v, -, hv⟩ := wit_hat_leg (by omega) hc.2.1 hc.2.2.1 hc.1 hc.2.2.2
       refine witX_of_wK hj (S := S) (v := v) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact hv
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 12 =>
     by_cases hc : 1 ≤ a ∧ a ≤ M
     · refine witX_of_wK hj (S := {a + 1, M + 2}) (v := fun t => if t = a + 1 then e0 else e1) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       exact wit_channel_zero hc.1 hc.2
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | 13 =>
     by_cases hc : a ≤ M + 2
     · refine witX_of_wK hj (S := ∅) (v := 0) ?_
-      simp only [lcond, if_pos hc]
+      simp only [lcond, ite_eq_left hc]
       show angleBr e1 (wLt a) ≠ 0
       rw [angleBr_e1_wLt]; exact neg_ne_zero.2 one_ne_zero
-    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, if_neg hc]))
+    · exact witX_of_wK hj (lcond_wK_one (by simp only [lcond, ite_eq_right hc]))
   | n + 14 => exact witX_of_wK hj (lcond_wK_one (by simp only [lcond]))
 
 /-! ### Every condition is analytic along the chart -/
@@ -327,8 +327,8 @@ end
 lemma anaS_ite {N : ℕ} {c : Prop} [Decidable c] {f : Kin → ℂ} {Φ : Free N → Kin} (h : c → AnaS (fun x => f (Φ x))) :
     AnaS (fun x => (if c then f else 1) (Φ x)) := by
   by_cases hc : c
-  · simp only [if_pos hc]; exact h hc
-  · simp only [if_neg hc, Pi.one_apply]; exact anaS_const 1
+  · simp only [ite_eq_left hc]; exact h hc
+  · simp only [ite_eq_right hc, Pi.one_apply]; exact anaS_const 1
 
 /-- **Every local condition is analytic along the good analytic kinematic maps.** -/
 theorem anaCond_lcond (M j τ a b : ℕ) : AnaCond M (lcond M j τ a b) := by

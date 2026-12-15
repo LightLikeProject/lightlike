@@ -126,7 +126,7 @@ lemma exists_red_eq {m : ℕ} {K₀ : Kin} (h : KinOK m K₀) (hz : ZB m K₀) :
   have hLt' : redLt Lt = K₀.2 := by
     funext t; by_cases ht : t = 0
     · simp [redLt, hLt, ht]
-    · simp [redLt, hLt, ht, show t + 1 ≠ 1 by omega]
+    · simp [redLt, hLt, ht]
   simp only [SpinorHelicity.red]
   rw [redL_solveL m l Lt h01 h02, hLt']
   have hK := solveL_eq_of_cons (m := m) (h.2 0 1 (by omega) (by omega) (by omega)) h.1
@@ -263,9 +263,9 @@ lemma isPreconnected_Ugen (N : ℕ) : IsPreconnected (Ugen N) := by
       angleBr (u.2 a) (u.2 b) + (angleBr (u.2 a) (w.2 b) + angleBr (w.2 a) (u.2 b)) * z +
         angleBr (w.2 a) (w.2 b) * z ^ 2 = 0} := by
     intro z hz
-    simp only [Ugen, mem_setOf_eq, not_forall, not_not] at hz
+    simp only [Ugen, mem_ofPred_eq, not_forall, not_not] at hz
     obtain ⟨a, b, hab, h⟩ := hz
-    simp only [mem_iUnion, mem_setOf_eq]
+    simp only [mem_iUnion, mem_ofPred_eq]
     refine ⟨a, b, hab, ?_⟩
     rw [← angleBr_line (u.2 a) (w.2 a) (u.2 b) (w.2 b) z]
     simpa [hw] using h
@@ -335,7 +335,7 @@ lemma extN_snd_of_lt {N : ℕ} (x : Free N) {t : ℕ} (ht : t < N) : extN x.2 t 
 theorem anaKin_kin (m : ℕ) : AnaKin (m + 3) m (kin m) := by
   have h01 : ∀ x ∈ Ugen (m + 3), angleBr (extN x.2 0) (extN x.2 1) ≠ 0 := fun x hx => by
     rw [extN_snd_of_lt x (by omega), extN_snd_of_lt x (by omega)]
-    exact hx _ _ (by simp [Fin.ext_iff])
+    exact hx _ _ (by simp)
   have h10 : ∀ x ∈ Ugen (m + 3), angleBr (extN x.2 1) (extN x.2 0) ≠ 0 := fun x hx => by
     rw [angleBr_swap]; exact neg_ne_zero.2 (h01 x hx)
   refine ⟨fun t => ?_, fun t => anaV_extN_snd t, fun x hx => ⟨momRange_solveL m _ _ (h01 x hx), ?_⟩⟩
