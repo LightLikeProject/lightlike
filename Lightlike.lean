@@ -2465,6 +2465,14 @@ import Lightlike.Canonical.SpinNetworkBasis.Gauge
 import Lightlike.Canonical.SpinNetworkBasis.GaugeSpan
 import Lightlike.Canonical.SpinNetworkBasis.Span
 import Lightlike.Canonical.SpinNetworkBasis.Theta
+import Lightlike.Canonical.SpinNetworkCompact.Basic
+import Lightlike.Canonical.SpinNetworkCompact.Basis
+import Lightlike.Canonical.SpinNetworkCompact.Complete
+import Lightlike.Canonical.SpinNetworkCompact.Gauge
+import Lightlike.Canonical.SpinNetworkCompact.Maschke
+import Lightlike.Canonical.SpinNetworkCompact.NonVacuity
+import Lightlike.Canonical.SpinNetworkCompact.Orthonormal
+import Lightlike.Canonical.SpinNetworkCompact.Span
 import Lightlike.Canonical.SpinNetworkBasis.HilbertBasis
 import Lightlike.Canonical.SpinNetworkBasis.Maschke
 import Lightlike.Canonical.SpinNetworkBasis.Orthonormal
