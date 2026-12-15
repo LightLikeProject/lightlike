@@ -104,7 +104,8 @@ theorem IsGeometric4.lorReggeAction_stationary {K : Complex4 V} {x : V → E}
     HasDerivAt (fun τ => lorReggeAction K (lineL (lorLen φ x) v τ)) 0 0 :=
   (lorReggeAction_stationary_iff (IsGeometric4.lorLengthsNondeg4 φ hK hN)).mpr
     (fun _ _ => sum_eq_zero fun t ht => by
-      rw [IsGeometric4.lorDeficit_eq_zero φ hK hM hN (mem_filter.mp ht).1, mul_zero]) v hv
+      rw [IsGeometric4.lorDeficit_eq_zero φ hK hM (mem_filter.mp ht).1
+        (hN.tri _ (mem_filter.mp (mem_filter.mp ht).1).1), mul_zero]) v hv
 
 end Flat
 
