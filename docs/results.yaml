@@ -2006,8 +2006,8 @@
 - id: LL-0149
   title: The link of a simplex of the dual of a colored graph is the dual of a bubble, as a colored graph
   area: GFT
-  file: Lightlike/GFT/DualLink.lean
-  decls: [Lightlike.GFT.ColoredGraph.linkIso, Lightlike.GFT.ColoredGraph.link_isDual_of_two_le]
+  file: Lightlike/GFT/LinkGraph.lean
+  decls: [Lightlike.GFT.ColoredGraph.link_isDual_linkGraph, Lightlike.GFT.ColoredGraph.exists_link_isDual_linkGraph, Lightlike.GFT.ColoredGraph.linkGraph, Lightlike.GFT.ColoredGraph.linkGraphIso, Lightlike.GFT.ColoredGraph.linkIso, Lightlike.GFT.ColoredGraph.link_isDual_of_two_le]
   status: proven
   tier: established
   source:
@@ -2242,22 +2242,24 @@
 - id: LL-0166
   title: The momentum operator on smooth functions supported inside the unit interval has deficiency indices (1, 1)
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/MomentumDeficiency.lean
-  decls: [Lightlike.OperatorAlgebras.deficiency_indices_momentumMin]
-  status: proven
+  file: Lightlike/OperatorAlgebras/MomentumSmoothDeficiency.lean
+  decls: [Lightlike.OperatorAlgebras.deficiency_indices_momentumSmooth, Lightlike.OperatorAlgebras.dense_momentumSmooth_domain, Lightlike.OperatorAlgebras.adjoint_momentumSmooth, Lightlike.OperatorAlgebras.deficiency_indices_momentumMin]
+  status: partial
+  gap: "source unread: Hall, Quantum Theory for Mathematicians (2013), Chapter 9, has no open copy, and the statement was not read there"
   tier: established
   source:
     refs:
       - {ref: hall-2013, location: "Chapter: Unbounded Self-Adjoint Operators|10.1007/978-1-4614-7116-5_9"}
   review: kernel-checked
-  note: "The operator -i d/dx on the C^2 functions supported inside (0, 1) is densely defined in L^2(0, 1), and its deficiency spaces at i and -i are one-dimensional, so it has self-adjoint extensions and none is distinguished. The comparison with the cited source is pending: the registry location is the chapter, and the statement was not read there. Difference to be approved by a maintainer: the domain is the C^2 functions supported inside (0, 1); the closure of the operator is the same from C_c^infinity (the closure of the momentum graph on the interval)."
+  note: "The operator -i d/dx on the smooth functions supported inside (0, 1) (deficiency_indices_momentumSmooth) is densely defined in L^2(0, 1), and its deficiency spaces at i and -i are one-dimensional, so it has self-adjoint extensions and none is distinguished. Its adjoint is that of the operator on the C^2 functions supported inside (0, 1) (adjoint_momentumSmooth), the two graphs having the same closure, and that operator has the same deficiency indices (deficiency_indices_momentumMin). The registry location in Hall is the chapter; the statement was not read there."
   since: 0.3.0
 - id: LL-0167
   title: The closure of the momentum operator on the unit interval does not depend on the class of test functions
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/MomentumMollify.lean
-  decls: [Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq]
-  status: proven
+  decls: [Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq, Lightlike.OperatorAlgebras.closure_eq_of_smooth_le_of_le]
+  status: partial
+  gap: "source unread: Hall, Quantum Theory for Mathematicians (2013), Chapter 9, has no open copy; the statement is not yet checked against it"
   tier: established
   source:
     refs:
@@ -3516,7 +3518,7 @@
   title: The commutators of second quantization for finitely many modes, [dΓ(h₁), dΓ(h₂)] = dΓ([h₁, h₂]), [dΓ(h), a*(w)] = a*(hw) and [dΓ(h), a(w)] = -a(h* w), for the CAR and the CCR alike
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/SecondQuantFinite.lean
-  decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsModeAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_car, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ccr, Lightlike.OperatorAlgebras.SecondQuantFinite.commutator_number, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator]
+  decls: [Lightlike.OperatorAlgebras.SecondQuantFinite.IsModeAlgebra, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_car, Lightlike.OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ccr, Lightlike.OperatorAlgebras.SecondQuantFinite.commutator_number, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator, Lightlike.OperatorAlgebras.SecondQuantFinite.creVec, Lightlike.OperatorAlgebras.SecondQuantFinite.annVec, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creVec, Lightlike.OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annVec]
   status: proven
   tier: established
   source:
@@ -4523,7 +4525,7 @@
   title: "OP2 in one place: a Fock representation exists on every complex Hilbert space, a Bogoliubov transformation is implemented iff its antilinear part is Hilbert-Schmidt (Shale), |alpha|^2 - |beta|^2 = 1 for one mode, and a constant |beta| on l^2(N) is not implementable"
   area: OperatorAlgebras
   file: Lightlike/OperatorAlgebras/FockShale/Summary.lean
-  decls: [Lightlike.OperatorAlgebras.fockRepOf_implements_iff, Lightlike.OperatorAlgebras.squeeze_norm_alpha_sq_sub_norm_beta_sq_one, Lightlike.OperatorAlgebras.squeezeEllTwo_not_implementable, Lightlike.OperatorAlgebras.squeeze_implementable]
+  decls: [Lightlike.OperatorAlgebras.fockRepOf_implements_iff, Lightlike.OperatorAlgebras.bogoliubov_one_mode_norm_alpha_sq_sub_norm_beta_sq, Lightlike.OperatorAlgebras.not_implements_of_norm_betaPart_eq, Lightlike.OperatorAlgebras.not_implements_of_le_norm_betaPart, Lightlike.OperatorAlgebras.squeeze_norm_alpha_sq_sub_norm_beta_sq_one, Lightlike.OperatorAlgebras.squeezeEllTwo_not_implementable, Lightlike.OperatorAlgebras.squeeze_implementable]
   status: proven
   tier: established
   source:

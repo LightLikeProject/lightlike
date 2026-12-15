@@ -172,7 +172,8 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
     `OperatorAlgebras.momentumGraphSmooth_ne_bot`
 13. Lightlike/OperatorAlgebras/MomentumMollify.lean - `OperatorAlgebras.moll`,
     `OperatorAlgebras.bumpOfRadius`, `OperatorAlgebras.momentumGraph_le_closure`,
-    `OperatorAlgebras.closure_momentumGraphSmooth_eq` (the proof of task T-OP1-P6, by mollification)
+    `OperatorAlgebras.closure_momentumGraphSmooth_eq` (the proof of task T-OP1-P6, by mollification),
+    `OperatorAlgebras.closure_eq_of_smooth_le_of_le`
 14. Lightlike/OperatorAlgebras/FockUnique.lean - `OperatorAlgebras.fockGram`, `OperatorAlgebras.fockMap`,
     `OperatorAlgebras.fockEquiv`, `OperatorAlgebras.fockUnitary`, `OperatorAlgebras.fockUnitary_spec`
     (the proof of task T-OP2-P2)
@@ -460,7 +461,9 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 110. Lightlike/OperatorAlgebras/SecondQuantFinite.lean - `OperatorAlgebras.SecondQuantFinite.IsModeAlgebra`, `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_car`,
     `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ccr`, `OperatorAlgebras.SecondQuantFinite.IsModeAlgebra.four`, `OperatorAlgebras.SecondQuantFinite.commutator_number`, `OperatorAlgebras.SecondQuantFinite.dGamma`,
     `OperatorAlgebras.SecondQuantFinite.dGamma_sub`, `OperatorAlgebras.SecondQuantFinite.dGamma_mul`, `OperatorAlgebras.SecondQuantFinite.commutator_dGamma`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creation`,
-    `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator`
+    `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annihilation`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator`,
+    `OperatorAlgebras.SecondQuantFinite.creVec`, `OperatorAlgebras.SecondQuantFinite.annVec`, `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_creVec`,
+    `OperatorAlgebras.SecondQuantFinite.dGamma_commutator_annVec`
 111. Lightlike/OperatorAlgebras/TestsSecondQuantFinite.lean - `OperatorAlgebras.SecondQuantFinite.annOne`, `OperatorAlgebras.SecondQuantFinite.creOne`, `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_oneMode`,
     `OperatorAlgebras.SecondQuantFinite.dGamma_oneMode`, `OperatorAlgebras.SecondQuantFinite.not_isModeAlgebra_oneMode_boson`
 112. Lightlike/OperatorAlgebras/SecondQuantLadder.lean - `OperatorAlgebras.SecondQuantFinite.isModeAlgebra_ladderSystem`, `OperatorAlgebras.SecondQuantFinite.dGamma_ladderSystem`
@@ -512,7 +515,8 @@ systems, is stated here as a wrapper of Physlib's theorem; the proof is in Physl
 121. Lightlike/OperatorAlgebras/FockShale/Summary.lean - `OperatorAlgebras.fockRepOf_implements_iff`,
      `OperatorAlgebras.squeeze_norm_alpha_sq_sub_norm_beta_sq_one`,
      `OperatorAlgebras.squeezeEllTwo_not_implementable`,
-     `OperatorAlgebras.squeeze_implementable`
+     `OperatorAlgebras.squeeze_implementable`, `OperatorAlgebras.bogoliubov_one_mode_norm_alpha_sq_sub_norm_beta_sq`,
+     `OperatorAlgebras.not_implements_of_le_norm_betaPart`, `OperatorAlgebras.not_implements_of_norm_betaPart_eq`
 122. Lightlike/OperatorAlgebras/QuasiFreeState/ComplexStructure.lean -
      `OperatorAlgebras.QuasiFreeState.isPureState_qfState_of_complexStructure`,
      `OperatorAlgebras.QuasiFreeState.isPureState_qfState_of_complexStructure_retract`
