@@ -4658,16 +4658,17 @@
 - id: LL-0341
   title: "The expansion Θ = tr ∇V of a smooth null geodesic field V of the Levi-Civita connection is the frame expansion Σᵢ g(∇_{eᵢ} V, eᵢ) over any n − 2 orthonormal vectors orthogonal to the null pair V, N with g(V, N) = −1"
   area: Spacetime
-  file: Lightlike/Spacetime/NullFrameExpansion.lean
-  decls: [Lightlike.trappedExp_expansionM_eq, Lightlike.trappedExp_cov_null, Lightlike.Penrose.NullFrame.trace_eq]
-  status: proven
+  file: Lightlike/Spacetime/NullHatExpansion.lean
+  decls: [Lightlike.trappedExp_expansionM_eq, Lightlike.trappedExp_cov_null, Lightlike.Penrose.NullFrame.trace_eq, Lightlike.expansionM_eq_hatExpansion, Lightlike.Penrose.hatTrace_eq]
+  status: partial
+  gap: "Kar and SenGupta §D call the hatted trace the expansion but write no formula for Θ̂ and no identity Θ̂ = ∇·k; the Lean reads their hatted expansion as h^{ab}B̂_ab and proves it equals tr ∇V. The re-cite, Poisson (2004) §2.4, has no open copy."
   tier: established
   source:
     refs:
       - {ref: kar-sengupta-2007, location: "Section D", check: "transverse"}
       - {ref: kar-sengupta-2007, location: "eq. (17)", check: "null"}
   review: kernel-checked
-  note: "Source check (27 Nov 2026): Kar and SenGupta (2007) eq. (17) is the null focusing equation, not the identity between the expansion of a null geodesic field and the frame trace. Their Section D, just before eq. (17), constructs the transverse metric h_ab = g_ab + k_a N_b + k_b N_a from an auxiliary null vector N with k.N = -1 (so that k^a h_ab = 0 and N^a h_ab = 0, two-dimensional), takes B_ab = nabla_b k_a, and calls the hatted trace the expansion (read); the identity of this entry, with an orthonormal frame, is the library's own formulation of that construction. G1-012 (closed trapped surfaces), the link between the expansion of the null normals of a surface and the Θ of raychaudhuri_null_focusing_manifold (LL for G1-009). Linear algebra first: in a nondegenerate symmetric form on a space of dimension m + 2 with an orthonormal m-frame orthogonal to a null pair (V, N), g(V, N) = -1, tr A = Σᵢ B(A eᵢ, eᵢ) − B(A V, N) − B(A N, V) (NullFrame.trace_eq); then g(∇_u V, V) = 0 for a null field (trappedExp_cov_null, from the chart statement covD_orthogonal_of_const) and ∇_V V = 0 kill the two correction terms. Hypotheses: V smooth, g(V, V) = 0 near x, ∇_V V = 0 at x, n ≥ 2. It does not say that the frame spans the tangent space of a surface: that, and that V is a null normal of the surface, belong to the definition of the trapped surface. The comparison with Kar and SenGupta is pending (only eq. (17) is a recorded verified location)."
+  note: "Source check (27 Nov 2026): Kar and SenGupta (2007) eq. (17) is the null focusing equation, not the identity between the expansion of a null geodesic field and the frame trace. Their Section D, just before eq. (17), constructs the transverse metric h_ab = g_ab + k_a N_b + k_b N_a from an auxiliary null vector N with k.N = -1 (so that k^a h_ab = 0 and N^a h_ab = 0, two-dimensional), takes B_ab = nabla_b k_a, and calls the hatted trace the expansion (read); the identity of this entry, with an orthonormal frame, is the library's own formulation of that construction. G1-012 (closed trapped surfaces), the link between the expansion of the null normals of a surface and the Θ of raychaudhuri_null_focusing_manifold (LL for G1-009). Linear algebra first: in a nondegenerate symmetric form on a space of dimension m + 2 with an orthonormal m-frame orthogonal to a null pair (V, N), g(V, N) = -1, tr A = Σᵢ B(A eᵢ, eᵢ) − B(A V, N) − B(A N, V) (NullFrame.trace_eq); then g(∇_u V, V) = 0 for a null field (trappedExp_cov_null, from the chart statement covD_orthogonal_of_const) and ∇_V V = 0 kill the two correction terms. Hypotheses: V smooth, g(V, V) = 0 near x, ∇_V V = 0 at x, n ≥ 2. It does not say that the frame spans the tangent space of a surface: that, and that V is a null normal of the surface, belong to the definition of the trapped surface. The comparison with Kar and SenGupta is pending (only eq. (17) is a recorded verified location). KS's hatted expansion, read as h^{ab}B̂_ab (the formula is not written in §D), equals tr ∇V (expansionM_eq_hatExpansion): with B̂_ab = g(∇_{∂_b}V, ∂_a) and h^{ab} = (G⁻¹HG⁻¹)^{ab} in the model coordinates, for any auxiliary N, KS's null N with V·N = −1 being a special case (Penrose.hatTrace_eq: h^{ab}g(A∂_b, ∂_a) = tr A + g(AN, V) + g(AV, N), and both extra terms vanish)."
   since: unreleased
 - id: LL-0342
   title: "The fusion ring of SU(2) at level r - 2: the coefficients N_ab^c = 1 for admissible triples are symmetric, 0 is the unit, the quantum dimension [a+1] is multiplicative, and the ring is associative at every level"
@@ -4951,7 +4952,7 @@
       - {ref: bgv-1992, location: "Chapter: Clifford Modules and Dirac Operators|10.1007/978-3-642-58088-8_4"}
   review: kernel-checked
   hypotheses: [Lightlike.Dirac.FrameRicciIdentity]
-  note: "Conditional (inventory, 25 Nov 2026) on the Ricci identity for the frame Hessian (hypothesis hRicci, FrameRicciIdentity); R is any array with the Riemann symmetries hR1, hP, hB, which are part of the statement. For the curvature of the frame connection itself, lichnerowicz_general (LL-0291) uses ricci_identity in place of hRicci. GE5 (G1-017). In a frame with antisymmetric connection form ω, D²f = -Σᵢ ∇²f(eᵢ, eᵢ) + (s/4) f with s = Σ Rᵢⱼⱼᵢ, for a curvature with the Riemann symmetries. The Ricci identity (the antisymmetric part of the frame Hessian is the spinor curvature ¼ Σ Rᵢⱼₖₗ γₖγₗ acting on f) is a HYPOTHESIS here, not derived. Compare LL entry for lichnerowicz_general (torsion-free skew frame on ℝⁿ). Not covered: a spin manifold (spin structure, global Dirac operator) and the Lichnerowicz formula on it. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number). Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry."
+  note: "Conditional (inventory, 25 Nov 2026) on the Ricci identity for the frame Hessian (hypothesis hRicci, FrameRicciIdentity); R is any array with the Riemann symmetries hR1, hP, hB, which are part of the statement. For the curvature of the frame connection itself, lichnerowicz_general (LL-0291) uses ricci_identity in place of hRicci. GE5 (G1-017). In a frame with antisymmetric connection form ω, D²f = -Σᵢ ∇²f(eᵢ, eᵢ) + (s/4) f with s = Σ Rᵢⱼⱼᵢ, for a curvature with the Riemann symmetries. The Ricci identity (the antisymmetric part of the frame Hessian is the spinor curvature ¼ Σ Rᵢⱼₖₗ γₖγₗ acting on f) is a HYPOTHESIS here, not derived. Compare LL entry for lichnerowicz_general (torsion-free skew frame on ℝⁿ). The unconditional form, with the Ricci identity derived and R the curvature of the connection, is LL-0745: in a general C² frame on ℝⁿ (lichnerowicz_frame_general) and on a spin manifold for the Levi-Civita spin connection (the decls of LL-0577). In this entry's own frame, the constant basis of ℝⁿ, a torsion-free skew ω is 0, so the hypothesis form is kept here. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number). Riemannian only: the metric is positive definite and the structure group is Spin(n); the Lorentzian case (Spin(1,3), time orientation) is not covered by this entry."
   since: unreleased
 - id: LL-0363
   title: "On the unit 2-sphere the curvature term of the Lichnerowicz formula is s/4 and not s/2"
@@ -7772,11 +7773,14 @@
   area: PonzanoRegge
   file: Lightlike/PonzanoRegge/TriangulationIndependence/StellarForward.lean
   decls: [Lightlike.PR.ofComplex3_move14_eq_starAt, Lightlike.PR.ForwardMoves.exists_starAt_triangle, Lightlike.PR.ForwardMoves.exists_starAt_triangle_of_isCombManifold, Lightlike.PR.ForwardMoves.edges_subset, Lightlike.PR.not_forwardMoves_starAt_edge]
-  status: proven
+  status: partial
+  gap: "Lickorish, Corollary 5.8, gives the bistellar equivalence of a combinatorial n-manifold with its stellar subdivision at any interior simplex with shellable link, in every dimension; the Lean covers dimension three with the simplex a tetrahedron or a triangle (forward moves), not vertices or edges and not other dimensions"
   tier: established
-  source: pending
+  source:
+    refs:
+      - {ref: lickorish-1999, location: "Corollary 5.8", check: "suppose that lk (A, M ) is shellable"}
   review: kernel-checked
-  note: "For a complex of tetrahedra (Complex3): the stellar subdivision at a tetrahedron is exactly one 1-4 move (ofComplex3_move14_eq_starAt, in the starAt form of the library's stellar subdivisions); at a triangle shared by two tetrahedra it is a 1-4 move followed by one 2-3 move (ForwardMoves.exists_starAt_triangle); no edge subdivision is a forward descendant, because forward moves (2-3 and 1-4) only add edges (ForwardMoves.edges_subset) while the subdivision at an edge deletes it (not_forwardMoves_starAt_edge). Piece p4 of PL7a, with LL-0586 for edges. Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions."
+  note: "Compared with Lickorish (1999), Corollary 5.8 (read): for a combinatorial n-manifold M and an interior simplex A with shellable link, M is bistellar equivalent to the stellar subdivision (A, a)M, in every dimension and for every such A; the Lean, in dimension three, gives the subdivisions at a tetrahedron or a triangle by forward moves only (1-4 and 2-3), and shows that an edge subdivision is not a forward descendant (a statement not in the source). For a complex of tetrahedra (Complex3): the stellar subdivision at a tetrahedron is exactly one 1-4 move (ofComplex3_move14_eq_starAt, in the starAt form of the library's stellar subdivisions); at a triangle shared by two tetrahedra it is a 1-4 move followed by one 2-3 move (ForwardMoves.exists_starAt_triangle); no edge subdivision is a forward descendant, because forward moves (2-3 and 1-4) only add edges (ForwardMoves.edges_subset) while the subdivision at an edge deletes it (not_forwardMoves_starAt_edge). Piece p4 of PL7a, with LL-0586 for edges. Search: Mathlib, Physlib and Tau Ceti have no Pachner moves or stellar subdivisions."
   since: unreleased
 - id: LL-0586
   title: "The stellar subdivision of a combinatorial 3-complex at an edge AB whose link is a cycle of at least three tetrahedra and whose vertex A has a 2-sphere link has a common forward descendant with the complex"
@@ -9503,10 +9507,12 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/RootedTrees/Birkhoff.lean
   decls: [Lightlike.FieldTheory.RootedTrees.birkhoff_decomposition]
-  status: proven
+  status: partial
+  gap: "Connes–Kreimer (2000) Theorem 4 is the Birkhoff decomposition on the Hopf algebra of Feynman graphs (and it holds on any connected graded Hopf algebra); the Lean proves it on the Connes–Kreimer Hopf algebra of rooted forests only"
   tier: established
   source:
     refs:
+      - {ref: connes-kreimer-2000, location: "§3, Theorem 4", check: "Birkhoff decomposition"}
       - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
   review: kernel-checked
   note: "FT2 p2. A Rota–Baxter projection is T with T ∘ T = T and T(xy) + T(x)T(y) = T(T(x)y + xT(y)) (RotaBaxterProj); φ₋ (counterChar) is the character with φ₋(t) = −T(φ̄(t)) on trees, φ̄ the Bogoliubov preparation, φ̄(t) = φ(t) + Σ_C φ₋(P^C)φ(R^C) over the proper admissible cuts (prepMap_X_mk_eq_cuts); φ₊ = φ₋ ⋆ φ (renormChar); φ₋^{*−1} = φ₋ ∘ S, two-sided, in Mathlib's convolution monoid. The Rota–Baxter property enters through the closure of T(A) and (1 − T)(A) under products, which carries the recursion from trees to all forests of ker ε. Setting compared with Connes–Kreimer arXiv:hep-th/9912092 §III: (1) rooted forests over ℚ (Connes–Kreimer arXiv:hep-th/9808042, Kreimer arXiv:q-alg/9707029), not the Feynman-graph Hopf algebra, the recursions corresponding under γ ↔ pruned part, Γ/γ ↔ trunk; (2) an arbitrary character into a commutative ℚ-algebra, more general than the dimensionally regularized U (24); (4) the plain coproduct with T in the target, as in arXiv:hep-th/9912092, not Kreimer's R-dependent coproduct (q-alg/9707029, (33)). No unproved hypothesis."
@@ -9516,10 +9522,12 @@
   area: FieldTheory
   file: Lightlike/FieldTheory/RootedTrees/MinimalSubtraction.lean
   decls: [Lightlike.FieldTheory.RootedTrees.minimalSubtractionRB, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_zero, Lightlike.FieldTheory.RootedTrees.minimalSubtraction_ne_id, Lightlike.FieldTheory.RootedTrees.birkhoff_minimalSubtraction]
-  status: proven
+  status: partial
+  gap: "as LL-0717 (rooted forests, not Feynman graphs), and the analytic form of Connes–Kreimer Theorem 4 (γ₋ holomorphic, γ₋(∞) = 1, the dimensionally regularised loop on a circle) is replaced by formal Laurent series"
   tier: established
   source:
     refs:
+      - {ref: connes-kreimer-2000, location: "§3, Theorem 4", check: "Birkhoff decomposition"}
       - {ref: connes-kreimer-2000, location: "Abstract", check: "Riemann-Hilbert"}
   review: kernel-checked
   note: "FT2 p2. T = HahnSeries.truncLT 0 on LaurentSeries K; Rota–Baxter because the pole parts and the power series are both closed under products (RotaBaxterProj.ofSplit); T(z⁻¹) = z⁻¹ and T(1) = 0. Setting difference (3): formal Laurent series K((z)) at 0, T the pole part; the analytic statements of arXiv:hep-th/9912092 (γ₋ holomorphic on C₋, γ₋(∞) = 1, (50)) are not claimed. The ℚ-algebra structure used is Mathlib's coefficientwise HahnSeries.instAlgebra (a local instance; see the module docstring). Control: the projection of ℚ[X] onto ℚ·X is idempotent but not Rota–Baxter, and the counterterm leaves its image (projX_not_rotaBaxter, RootedTrees/BirkhoffTests.lean). No unproved hypothesis."
@@ -9871,15 +9879,14 @@
   title: "The Lichnerowicz formula in a torsion-free skew frame on R^n without curvature hypotheses: for a C² frame, linearly independent at x, with the skewness, bracket and torsion relations on a neighbourhood of x, D^2 f = -sum of second covariant derivatives plus (s/4) f at x, with s the scalar curvature of the frame connection"
   area: GR
   file: Lightlike/Dirac/LichnerowiczFrame.lean
-  decls: [Lightlike.Dirac.lichnerowicz_frame_general]
-  status: partial
-  gap: "operator form on a spin manifold (spinor bundle, Dirac operator on sections); the library has the local-frame identity on ℝⁿ"
+  decls: [Lightlike.Dirac.lichnerowicz_frame_general, Lightlike.Dirac.SpinStructure.dirac_sq_eq_rough_add_scal_div_four, Lightlike.Dirac.SpinStructure.dirac_sq]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: friedrich-kirchberg-2001, location: "eq. (11)", check: "Lichnerowicz"}
   review: kernel-checked
-  note: "The pair symmetry and the first Bianchi identity of the frame curvature, assumed in lichnerowicz_general (LL-0291), are derived here from the frame (curvF_bianchi_frame), so the formula holds with no curvature hypothesis. Representation as in LL-0291: V-valued C² functions on R^n with a Clifford representation, a local frame with structure functions, pointwise at x; not the global operator identity on a closed spin manifold. Riemannian only (Spin(n))."
+  note: "The pair symmetry and the first Bianchi identity of the frame curvature, assumed in lichnerowicz_general (LL-0291), are derived here from the frame (curvF_bianchi_frame), so the formula holds with no curvature hypothesis. Representation as in LL-0291: V-valued C² functions on R^n with a Clifford representation, a local frame with structure functions, pointwise at x. The operator form on a spin manifold is SpinStructure.dirac_sq_eq_rough_add_scal_div_four and SpinStructure.dirac_sq (Lightlike/Dirac/SpinLichnerowicz.lean, the decls of LL-0577): for every smooth spinor field of a spin structure (atlas form) of a Riemannian manifold, with the frame-independent Dirac operator and rough Laplacian and the Levi-Civita spin connection, D²ψ = ∇*∇ψ + (R/4)ψ, the form (11) of Friedrich and Kirchberg rearranged; there the Ricci identity and the Riemann symmetries are derived for the Levi-Civita connection (hess_antisymm, riem_eq, riem_symm), and no compactness is assumed. Riemannian only (Spin(n))."
   since: unreleased
 - id: LL-0746
   title: "The three-gluon MHV amplitudes with independent reference spinors: for conserved spinor kinematics and references chosen independently for each leg (|q1], |q2] for the negative legs and <q3| for the positive leg of 1-2-3+), the colour-ordered Feynman amplitude is <12>^3/(<23><31>), and <31>^3/(<12><23>) for 1-2+3-"

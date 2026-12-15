@@ -8,6 +8,10 @@ import Lightlike.Dirac.Jacobi
 `C²` frame (linearly independent, structure functions, torsion-free skew connection) it is a
 theorem (`curvF_bianchi_frame`), so the formula holds with only frame data as hypotheses.
 
+The operator form on a spin manifold, for the Levi-Civita spin connection of a spin structure of a
+Riemannian manifold, is `SpinStructure.dirac_sq_eq_rough_add_scal_div_four` and
+`SpinStructure.dirac_sq` in `Lightlike.Dirac.SpinLichnerowicz`.
+
 ## References
 
 * N. Berline, E. Getzler, M. Vergne, *Heat Kernels and Dirac Operators* (1992), chapter
