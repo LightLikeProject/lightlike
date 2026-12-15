@@ -1187,6 +1187,7 @@ milestones:
         kind: main
         text: "Near a non-degenerate critical point of a smooth function, with the critical point at x = 0 and a parameter λ, there are smooth coordinates (a local diffeomorphism fixing λ) in which f(x, λ) = f(0, λ) + Σ wᵢ yᵢ² with every wᵢ = ±1"
         decls: [Lightlike.Morse.morse_diagonal]
+        gap: "Benedetti (2019), Theorem 1.13, takes f smooth on an open set U containing the critical point; the declarations assume f smooth (ContDiff ℝ ∞) on the whole of E × F, a stronger hypothesis."
       - id: p1
         kind: piece
         text: "The chart of the diagonal normal form is defined: a local diffeomorphism of E × F fixing the parameter, smooth with smooth inverse at the base point"
@@ -1195,6 +1196,7 @@ milestones:
         kind: piece
         text: "The Morse lemma with parameters: f(x, λ) = f(0, λ) + ½ B(Φ(x, λ), Φ(x, λ)) near (0, λ₀) with Φ smooth, and (x, λ) ↦ (Φ(x, λ), λ) a local diffeomorphism"
         decls: [Lightlike.Morse.morse_lemma_with_parameters, Lightlike.Morse.morse_coordinates]
+        gap: "Benedetti (2019), Theorem 1.13, takes f smooth on an open set U containing the critical point; the declarations assume f smooth (ContDiff ℝ ∞) on the whole of E × F, a stronger hypothesis."
       - id: t1
         kind: trust
         text: "The number k of negative signs equals the number of negative eigenvalues of the Hessian"

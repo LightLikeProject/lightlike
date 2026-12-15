@@ -270,15 +270,16 @@
   title: Orthonormal 4-valent intertwiners and orthogonality of the 6j recoupling matrix
   area: Recoupling
   file: Lightlike/Recoupling/Intertwiner.lean
-  decls: [Lightlike.Recoupling.sum_fourJ_mul_fourJ, Lightlike.Recoupling.sixJSym_orth_all]
+  decls: [Lightlike.Recoupling.sum_fourJ_mul_fourJ_general, Lightlike.Recoupling.sum_fourJ_mul_fourJ, Lightlike.Recoupling.sixJSym_orth_all]
   status: proven
   tier: established
   source:
     refs:
       - {ref: martin-dussaud-2019, location: "§5.4", check: "direct sum"}
+      - {ref: martin-dussaud-2019, location: "eq. (49)", check: "orthogonality relations"}
       - {ref: martin-dussaud-2019, location: "§5.5", check: "6j"}
   review: kernel-checked
-  note: "Physlib-ready rework (T-UP-4, G3-148): Lightlike/Upstream/SpinReps2/SixJOrth.lean proves PhyslibAlpha.Sl2.sixJSym_orth (positive spins), sixJSym_sq_orth and sixJSym_orth_all (all spins, zero-spin cases in SixJZero.lean); Intertwiner.lean has the orthonormality of the 4-valent intertwiners (sum_fourJ_mul_fourJ). Not a separate registry entry: the names have no Lightlike prefix. The pull request to Physlib has not been opened by this project."
+  note: "Physlib-ready rework (T-UP-4, G3-148): Lightlike/Upstream/SpinReps2/SixJOrth.lean proves PhyslibAlpha.Sl2.sixJSym_orth (positive spins), sixJSym_sq_orth and sixJSym_orth_all (all spins, zero-spin cases in SixJZero.lean); Intertwiner.lean has the orthogonality of the 4jm symbols in Martin-Dussaud's general form, eq. (49): summed over m1, m2, m3 only, with the fourth spins j4, l4 and projections m4, n4 free, the sum is delta_{k k'} delta_{j4 l4} delta_{m4 n4}/(j4 + 1) for admissible (j1 j2 k), (k j3 j4) and m4 (sum_fourJ_mul_fourJ_general; doubled spins, fourJ carries the normalisation sqrt(k + 1), so the source's 1/((2 j12 + 1)(2 j4 + 1)) becomes 1/(j4 + 1)), and the orthonormality of the 4-valent intertwiners of fixed spins with all four projections summed (sum_fourJ_mul_fourJ). Not a separate registry entry: the names have no Lightlike prefix. The pull request to Physlib has not been opened by this project."
   since: 0.1.0
 - id: LL-0020
   title: The contraction of ten 3j symbols over the 4-simplex is the 15j symbol
@@ -1298,7 +1299,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/CriticalGradient.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hasDerivAt_lorAction_critical, Lightlike.Asymptotics.Lorentzian.hcl_of_closure]
-  status: proven
+  status: partial
+  gap: "hasDerivAt_lorAction_critical assumes hslit (the product of the two overlaps of every edge lies in the slit plane), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered; and only the sufficiency direction of the critical-point equations (21), (24), (25) is stated."
   tier: frontier
   source:
     refs:
@@ -1326,7 +1328,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianAssembly.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_cross, Lightlike.Asymptotics.Lorentzian.hessZZ_cross, Lightlike.Asymptotics.Lorentzian.nodeBilin_self, Lightlike.Asymptotics.Lorentzian.hessBlockMatrix_symm]
-  status: proven
+  status: partial
+  gap: "hessXX_cross assumes hslit (the overlap products lie in the slit plane for s near 0), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi, and their eq. (59) states the vanishing without it), so critical configurations with an overlap product on the negative real axis are not covered; and hessBlockMatrix is the library's assembled matrix, not shown to be the matrix of second derivatives of eq. (58) in a chart."
   tier: frontier
   source:
     refs:
@@ -1339,7 +1342,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianNode.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_curve, Lightlike.Asymptotics.Lorentzian.srcCoeff_adj_gen, Lightlike.Asymptotics.Lorentzian.tgtCoeff_adj_gen]
-  status: proven
+  status: partial
+  gap: "hessXX_curve assumes hslit (the overlap products lie in the slit plane at the critical configuration), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered."
   tier: frontier
   source:
     refs:
@@ -1423,7 +1427,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/ClosureFromCritical.lean
   decls: [Lightlike.Asymptotics.Lorentzian.critical_configuration_closure, Lightlike.Asymptotics.Lorentzian.no_critical_without_closure, Lightlike.Asymptotics.Lorentzian.aligned_of_re_lorAction_eq_zero, Lightlike.Asymptotics.Lorentzian.hasDerivAt_lorAction_aligned, Lightlike.Asymptotics.Lorentzian.exists_sl2_curve]
-  status: proven
+  status: partial
+  gap: "critical_configuration_closure and no_critical_without_closure assume hslit (the overlap products lie in the slit plane), a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered, and the absence of critical configurations without closure is not shown for them."
   tier: frontier
   source:
     refs:
@@ -2306,7 +2311,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/MorseLemma.lean
   decls: [Lightlike.Morse.morse_lemma_with_parameters, Lightlike.Morse.morse_coordinates, Lightlike.Morse.morse_diagonal, Lightlike.Morse.not_hasDiagonalMorseChart_cube]
-  status: proven
+  status: partial
+  gap: "Benedetti (2019), Theorem 1.13, takes f smooth on an open set U containing the critical point; the declarations assume f smooth (ContDiff ℝ ∞) on the whole of E × F, a stronger hypothesis."
   tier: established
   source:
     refs:
@@ -3740,26 +3746,28 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/SphericalSurjective.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.surjective_sphericalL2]
-  status: proven
+  status: partial
+  gap: "Kitaev (80) gives the full Plancherel measure of PSL(2,R), with the discrete series D_n^±, and (79) that of the universal cover; here only the K-biinvariant part, as a unitary L²(1,∞) → L²(0,∞) in the library's normalisation"
   tier: established
   source:
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
-  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
+  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; this entry is the spherical part. The full formula of (80), all K-types with the principal series (densities ρ tanh(πρ) and ρ coth(πρ)) and the discrete series D_n^±, is proven in LL-0606 (PlancherelTie.lean, plancherel_tie) and LL-0647 (PlancherelTieOne.lean, planT_tie_kitaev), with the Plancherel identity LL-0649 (PlancherelTransform.lean, norm_sq_planT). The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
   since: unreleased
 - id: LL-0274
   title: "The spherical Plancherel formula for SL(2,R) on smooth compactly supported functions of the hyperbolic distance, with the density ρ tanh(πρ)"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/SphericalClean.lean
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph]
-  status: proven
+  status: partial
+  gap: "Kitaev (80) is the full Plancherel measure of PSL(2,R), with the discrete series; here the identity for K-biinvariant smooth compactly supported F only, with the constants π² and 1/4 of the library's Abel-Fourier normalisation"
   tier: established
   source:
     refs:
       - {ref: kitaev-2017, location: "Section 4", check: "Plancherel"}
   review: kernel-checked
-  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; the discrete series D_n (weight (2π)^{-2}(n - 1/2)) and the non-spherical K-types are NOT proven, so this does not close HA3. The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
+  note: "Compared with Kitaev, arXiv:1711.08169, Section 4, eq. (79), p. 14, and eq. (80), p. 15 (read 24 November 2026): the Plancherel measure of PSL(2,R) on the principal series C_{1/4+s^2} is (2π)^{-2} tanh(πs) s ds, the same density ρ tanh(πρ) with ρ = s. Difference (representation): only the spherical, K-biinvariant part is proven, as the transform of a function of v = cosh r > 1 in a square-root normalisation; this entry is the spherical part. The full formula of (80), all K-types with the principal series (densities ρ tanh(πρ) and ρ coth(πρ)) and the discrete series D_n^±, is proven in LL-0606 (PlancherelTie.lean, plancherel_tie) and LL-0647 (PlancherelTieOne.lean, planT_tie_kitaev), with the Plancherel identity LL-0649 (PlancherelTransform.lean, norm_sq_planT). The comparison with Knapp (1986) and Gelfand-Graev-Vilenkin (1966) is pending: the books were not read at the cited locations."
   since: unreleased
 - id: LL-0275
   title: "The principal series of SL(2,R), |cx+d|^{iν-1} on L²(R), is a unitary representation"
@@ -4603,7 +4611,8 @@
   area: Asymptotics
   file: Lightlike/SpinFoam/VertexAsymptoticsHyp/HessianIffVertex.lean
   decls: [Lightlike.Asymptotics.Lorentzian.lorHessian_neg_symm_psd, Lightlike.Asymptotics.Lorentzian.lorHessian_det_ne_zero_iff_ker, Lightlike.Asymptotics.Lorentzian.lorHessian_det_ne_zero_iff_quad]
-  status: proven
+  status: partial
+  gap: "the declarations assume hPx (the overlaps lie in the slit plane, off the cut of the principal logarithm) besides the point lying in the domain, a hypothesis of the principal-branch action that Barrett, Dowdall, Fairbairn, Hellmann and Pereira (2010) do not make (their action is defined modulo 2πi), so critical configurations with an overlap product on the negative real axis are not covered."
   tier: frontier
   source:
     refs:
@@ -5414,11 +5423,12 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteDegree.lean
   decls: [Lightlike.Lorentz.formal_degree_lowest, Lightlike.Lorentz.coeff_lowest, Lightlike.Lorentz.norm_sq_lowestClass, Lightlike.Lorentz.norm_sq_coeff_lowest]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source read at a cited location for the formal degree of D_n^+ of SL(2,R); Knapp 1986 Chapter II and Lang, SL2(R), Chapter IX state it for their normalisations of the Haar measure). Here dg is the Haar measure with the radial formula integral Phi(cosh d(g)) dg = 4 pi^2 integral_{t>1} Phi(t) dt (RadialHaar.lean), D_n acts by (D_n(g) f)(z) = (bz+d)^(-n) f((az+c)/(bz+d)) on A^2_n = holomorphic classes in L^2(H, y^n dmu_H), and the lowest weight vector is e_0 = (z+i)^(-n). The proof: the reproducing property of e_0, integral_H phi conj(e_0) y^(n-2) dA = (4 pi/(n-1)) (-2i)^(-n) phi(i) for holomorphic phi, by the Cayley transform to the unit disc (Jacobian 4/|1-w|^4) and the weighted mean-value property of holomorphic functions on the disc; then |<e_0, D_n(g) e_0>|^2 = (4 pi/(n-1))^2 4^(-n) (2(1+cosh d(g)))^(-n) and the radial Haar integral. WEAKER: only the lowest weight vector (Schur orthogonality for all vectors needs the irreducibility of D_n^+, not proved here); the antiholomorphic series, the principal series and the assembly of the Plancherel formula are not proved."
+  note: "Comparison pending (no source read at a cited location for the formal degree of D_n^+ of SL(2,R); Knapp 1986 Chapter II and Lang, SL2(R), Chapter IX state it for their normalisations of the Haar measure). Here dg is the Haar measure with the radial formula integral Phi(cosh d(g)) dg = 4 pi^2 integral_{t>1} Phi(t) dt (RadialHaar.lean), D_n acts by (D_n(g) f)(z) = (bz+d)^(-n) f((az+c)/(bz+d)) on A^2_n = holomorphic classes in L^2(H, y^n dmu_H), and the lowest weight vector is e_0 = (z+i)^(-n). The proof: the reproducing property of e_0, integral_H phi conj(e_0) y^(n-2) dA = (4 pi/(n-1)) (-2i)^(-n) phi(i) for holomorphic phi, by the Cayley transform to the unit disc (Jacobian 4/|1-w|^4) and the weighted mean-value property of holomorphic functions on the disc; then |<e_0, D_n(g) e_0>|^2 = (4 pi/(n-1))^2 4^(-n) (2(1+cosh d(g)))^(-n) and the radial Haar integral. WEAKER: only the lowest weight vector (Schur orthogonality for all vectors needs the irreducibility of D_n^+, not proved here); the antiholomorphic series, the principal series and the assembly of the Plancherel formula are not proved. The formal degree for all K-weight vectors (Kitaev (76)) is DiscreteSchurKfinal.lean (lintegral_norm_sq_mcoef_kvec), the orthogonality of distinct pairs DiscreteSchurOrth.lean (integral_mcoef_orth), and all vectors DiscreteSchurAll.lean (lintegral_norm_sq_mcoef_eq); schurRatio = 8π²/(n-1) is schurRatio_eq (DiscretePlancherelTerm.lean)."
   since: unreleased
 - id: LL-0400
   title: "The reproducing property of (z+i)^(-n) in the weighted Bergman space of the upper half-plane: for n >= 2 and phi holomorphic with integrable pairing, the integral of phi(z) conj((z+i)^(-n)) y^(n-2) over the upper half-plane is (4 pi/(n-1)) (-2i)^(-n) phi(i)"
@@ -5436,11 +5446,12 @@
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchur.lean
   decls: [Lightlike.Lorentz.schur_lowest, Lightlike.Lorentz.norm_sq_pairing_holo, Lightlike.Lorentz.inner_lowest_holo]
-  status: proven
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
   tier: established
   source: pending
   review: kernel-checked
-  note: "Comparison pending (no source read at a cited location). Proof: the reproducing property of e_0 (LL-0400), unitarity of D_n, the Iwasawa integral over SL(2,R) (the integrand depends only on z = g.i since D_n(k_theta) e_0 is a phase times e_0), (g_z^-1)^T i = -1/z and the invariance of the hyperbolic measure under z -> -1/z. This also shows that e_0 is cyclic. WEAKER: Schur orthogonality for pairs of arbitrary vectors needs the irreducibility of D_n^+ and is not proved; formal degree for e_0 itself is LL-0399."
+  note: "Comparison pending (no source read at a cited location). Proof: the reproducing property of e_0 (LL-0400), unitarity of D_n, the Iwasawa integral over SL(2,R) (the integrand depends only on z = g.i since D_n(k_theta) e_0 is a phase times e_0), (g_z^-1)^T i = -1/z and the invariance of the hyperbolic measure under z -> -1/z. This also shows that e_0 is cyclic. The formal degree for e_0 itself is LL-0399. Schur orthogonality for all K-weight pairs and the norm identity for all pairs of vectors of A^2_n are proven: DiscreteSchurKfinal.lean (lintegral_norm_sq_mcoef_kvec), DiscreteSchurOrth.lean (integral_mcoef_orth) and DiscreteSchurAll.lean (lintegral_norm_sq_mcoef_eq); the polarized relation for two different pairs is not stated."
   since: unreleased
 - id: LL-0402
   title: "The four-point Wick expansion for fermionic split fields and for the CAR fields of a Bogoliubov vacuum: <phi1 phi2 phi3 phi4> = p12 p34 - p13 p24 + p14 p23 with the pair expectations pij of the fields"
@@ -5461,9 +5472,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_ktype_eq_sph]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "PARTIAL: only the K-types (l, 0) of radial functions F o cosh, proved by induction on l from the spherical Plancherel formula (norm_sq_eq_sph): the step is K_{l+1}(F) = S_l(F, QF) + l(l+1) K_l(F) (Kform_succ, integration by parts against the weight (v^2-1)^l, with (QF)^(l) = -((v^2-1)F^(l+2) + 2(l+1)vF^(l+1) + l(l+1)F^(l))) together with (QF)^ = (1/4 + rho^2) F^ (sphTransformH_radialQ) and polarisation; it multiplies the weight by (l+1/2)^2 + rho^2, the ladder factor of Kitaev arXiv:1711.08169 eq. (60) (read: the factor of the lowering/raising operators on the Casimir eigenfunctions). Comparison with Lang or Knapp pending (source exploratory). The general K-types (l, r), r != 0, the base case (1,1), the discrete series part and the assembly of the Plancherel formula of SL(2,R) are not proved."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. The ladder factor (l+1/2)^2+rho^2 is that of Kitaev arXiv:1711.08169 eq. (60) at lambda = 1/2 + i rho. PARTIAL: only the K-types (l, 0) of radial functions F o cosh, proved by induction on l from the spherical Plancherel formula (norm_sq_eq_sph): the step is K_{l+1}(F) = S_l(F, QF) + l(l+1) K_l(F) (Kform_succ, integration by parts against the weight (v^2-1)^l, with (QF)^(l) = -((v^2-1)F^(l+2) + 2(l+1)vF^(l+1) + l(l+1)F^(l))) together with (QF)^ = (1/4 + rho^2) F^ (sphTransformH_radialQ) and polarisation; it multiplies the weight by (l+1/2)^2 + rho^2, the ladder factor of Kitaev arXiv:1711.08169 eq. (60) (read: the factor of the lowering/raising operators on the Casimir eigenfunctions). Comparison with Lang or Knapp pending (source exploratory). The general K-types (l, r), r != 0, the base case (1,1), the discrete series part and the assembly of the Plancherel formula of SL(2,R) are not proved."
   since: unreleased
 - id: LL-0404
   title: "Face counts and Euler characteristic of the 4-simplex and of the boundary of a 5-simplex: a 4-simplex has f_k = C(5, k+1), the boundary of a 5-simplex has f_k = C(6, k+1) for k <= 4, so Euler characteristics 1 and 2"
@@ -7101,9 +7112,9 @@
   decls: [Lightlike.Lorentz.SL2RPlancherel.norm_sq_ktype_lr, Lightlike.Lorentz.SL2RPlancherel.Nform_succ, Lightlike.Lorentz.SL2RPlancherel.LRClaim_all]
   status: proven
   tier: established
-  source: pending
+  source: structural
   review: kernel-checked
-  note: "PARTIAL step toward the Plancherel formula of SL(2,R) (layer 1 of three): only the K-types (l, r) of radial generators G (functions of the hyperbolic distance, G o cosh), by induction on l from the K-types (r, 0) (the earlier entry on the K-types (l, 0), base l = 0 through the change of variables v = cosh xi, Nform_zero). The step is N_{l+1,r}(F,F) = N_{l,r}(F, QF) + l (l+1) N_{l,r}(F,F) (Nform_succ): adjointness of the ladder operators on [a, B] (ladder_adjoint_boundary), the Casimir factorisation ladDown (l+1) r (ladUp l r F) = Cas + l (l+1) (ladDown_ladUp_local), the Casimir on the ladder images of a radial function is the radial Laplacian of the generator (radialCasimir_hLR), the boundary term at a to 0 vanishing since the closed form sinh^(l+r) u_l(cosh) is continuous on all of R (the ladder images vanish to order l + r at xi = 0) and the one beyond the support vanishing, then polarisation with (QF)^ = (1/4 + rho^2) F^ as in the K-types (l, 0). The weight is multiplied by (l+1/2)^2 + rho^2. No source states the formula in this form; the ladder factors are those of Kitaev arXiv:1711.08169 eq. (60) (read, as in the entry on the K-types (l, 0)); comparison with Lang or Knapp pending. NOT proved: the sum over all K-types (l, r) to the Plancherel formula on L2(SL(2,R)) (layer 2) and the discrete series terms (layer 3), so the full Plancherel formula is still open."
+  note: "Library route lemma (of LL-0606, the cited result it serves); no published source states it in this form. PARTIAL step toward the Plancherel formula of SL(2,R) (layer 1 of three): only the K-types (l, r) of radial generators G (functions of the hyperbolic distance, G o cosh), by induction on l from the K-types (r, 0) (the earlier entry on the K-types (l, 0), base l = 0 through the change of variables v = cosh xi, Nform_zero). The step is N_{l+1,r}(F,F) = N_{l,r}(F, QF) + l (l+1) N_{l,r}(F,F) (Nform_succ): adjointness of the ladder operators on [a, B] (ladder_adjoint_boundary), the Casimir factorisation ladDown (l+1) r (ladUp l r F) = Cas + l (l+1) (ladDown_ladUp_local), the Casimir on the ladder images of a radial function is the radial Laplacian of the generator (radialCasimir_hLR), the boundary term at a to 0 vanishing since the closed form sinh^(l+r) u_l(cosh) is continuous on all of R (the ladder images vanish to order l + r at xi = 0) and the one beyond the support vanishing, then polarisation with (QF)^ = (1/4 + rho^2) F^ as in the K-types (l, 0). The weight is multiplied by (l+1/2)^2 + rho^2. No source states the formula in this form; the ladder factors are those of Kitaev arXiv:1711.08169 eq. (60) (read, as in the entry on the K-types (l, 0)); comparison with Lang or Knapp pending. NOT proved: the sum over all K-types (l, r) to the Plancherel formula on L2(SL(2,R)) (layer 2) and the discrete series terms (layer 3), so the full Plancherel formula is still open."
   since: unreleased
 - id: LL-0530
   title: "Racah's alternating 6j sum is the imaginary part of a contour integral: for Racah's kernel f(z) = πT(z)/sin(πz), with T entire and built from 1/Γ, real x₁ left of a face sum and x₂ right of a quadrilateral sum, f has a primitive Φ on the closed upper half-plane minus the integers, continuous at x₁ and x₂, and racahSum = −Im(Φ(x₂) − Φ(x₁))/π"
@@ -10315,4 +10326,71 @@
   source: pending
   review: kernel-checked
   note: "Built by the reconstruction theorem (vReconstruction, Lightlike/CFT/VOAReconstruction.lean, locality in place of the Borcherds identity) from the single generating field a(z), local of order 2 with itself; heisY_ω identifies Y(ω, z) with the free-boson Virasoro operators. The axioms are those of Lightlike.CFT.VertexOperatorAlgebra. The field K is any field of characteristic zero."
+  since: unreleased
+- id: LL-0781
+  title: "Schur orthogonality of the holomorphic discrete series of SL(2,R) for all K-weight vectors: for n >= 2 and all j, l >= 0, the integral over SL(2,R) of |<e_j, D_n(g) e_l>|^2 equals (2 pi |c_0|^2/||e_0||^2) ||e_j||^2 ||e_l||^2"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurKfinal.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_kvec, Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_coh_eq]
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "Kitaev (76), the diagonal case j = j', k = k' at one λ = n/2: with the orthonormal K-weight vectors ê_j = e_j/||e_j||, the integral of |<ê_j, D_n(g) ê_l>|^2 is schurRatio = 8 π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean), Kitaev's 8π²/(2λ-1). Differences: integer n on SL(2,R) (Kitaev: real λ > 1/2 on the universal cover); the Haar measure is haarR with the radial formula ∫ Φ(cosh d(g)) dg = 4π² ∫_{t>1} Φ(t) dt (RadialHaar.lean), not compared with Kitaev's; the δ(λ - λ') across representations is not stated. The off-diagonal orthogonality is DiscreteSchurOrth.lean (integral_mcoef_orth), all vectors DiscreteSchurAll.lean (lintegral_norm_sq_mcoef_eq). Proof: the K×K-Plancherel identity of the coherent coefficient of D_n(diag(A, 1/A)) e_0 and a comparison of power-series coefficients with (1 - x)^(-n)."
+  since: unreleased
+- id: LL-0782
+  title: "Orthogonality of distinct matrix coefficients of the holomorphic discrete series of SL(2,R): for n >= 2 and (j, l) != (j', l'), the matrix coefficients <e_j, D_n(g) e_l> and <e_j', D_n(g) e_l'> are orthogonal in L^2(SL(2,R))"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurOrth.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.integral_mcoef_orth]
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "Kitaev (76), the factor δ_jj' δ_kk' at one λ = n/2 (integer n on SL(2,R); the δ(λ - λ') across representations is not stated). Proof: the left and right rotation invariance of haarR multiplies the integral of the product by the phase e^{-2i(j-j')α} e^{-2i(l-l')θ}. The diagonal values are DiscreteSchurKfinal.lean (lintegral_norm_sq_mcoef_kvec)."
+  since: unreleased
+- id: LL-0783
+  title: "Schur orthogonality of the holomorphic discrete series of SL(2,R) for all vectors: for n >= 2 and v, w in the weighted Bergman space A^2_n, the integral over SL(2,R) of |<v, D_n(g) w>|^2 equals (2 pi |c_0|^2/||e_0||^2) ||v||^2 ||w||^2"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscreteSchurAll.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_eq, Lightlike.Lorentz.SL2RPlancherel.lintegral_norm_sq_mcoef_finite]
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2 and both D^±, with δ(λ - λ') across representations; here D_n^+ of SL(2,R), integer n ≥ 2, one representation at a time"
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "The extension of Kitaev (76) from the basis to all vectors of one representation (λ = n/2, integer n on SL(2,R)), with the constant schurRatio = 8π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean); the Haar measure is haarR (RadialHaar.lean), not compared with Kitaev's. Proof: finite combinations of K-weight vectors from the diagonal values (DiscreteSchurKfinal.lean) and the orthogonality of distinct pairs (DiscreteSchurOrth.lean), then the K-weight truncations, which converge in A^2_n, with an ε-argument for the limit."
+  since: unreleased
+- id: LL-0784
+  title: "The target of the Plancherel transform of SL(2,R) carries two unitary representations: planU and planUR, acting by the principal series at -2 rho and by the discrete series D_n^+ and D_n^- on the blocks, satisfy planU (g h) = planU g ∘ planU h and planUR (g h) = planUR g ∘ planUR h"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2ROddPlancherel/PlancherelRep.lean
+  decls: [Lightlike.Lorentz.SL2ROddPlancherel.planU_mul, Lightlike.Lorentz.SL2ROddPlancherel.planUR_mul]
+  status: proven
+  tier: established
+  source: structural
+  review: kernel-checked
+  note: "Library route lemma (of LL-0650, the cited result it serves); no published source states it in this form. The representations of the intertwining of the regular representations by the Plancherel transform (PlancherelRegular.lean: planT_regRep, planT_regRepR); Kitaev eq. (36) and eqs. (73)-(74) state the intertwining in matrix-element form. planU g and planUR g are unitary by type (linear isometric equivalences of planH); the multiplicativity is componentwise, from princOp_mul and princREquiv_mul on the principal blocks and discEquiv_mul, discREquiv_mul on the discrete blocks."
+  since: unreleased
+- id: LL-0785
+  title: "The normalised matrix coefficients of all holomorphic and antiholomorphic discrete series D_n^+ and D_n^- of SL(2,R), n >= 2, form an orthonormal system of L^2(SL(2,R))"
+  area: Lorentz
+  file: Lightlike/Lorentz/SL2RPlancherel/DiscretePlancherelTotal.lean
+  decls: [Lightlike.Lorentz.SL2RPlancherel.discFam_orthonormal]
+  status: partial
+  gap: "Kitaev states (76) on the universal cover for real λ > 1/2; here the discrete series of SL(2,R), integer n ≥ 2 (λ = n/2)"
+  tier: established
+  source:
+    refs:
+      - {ref: kitaev-2017, location: "eq. (76)", check: "orthogonality relation"}
+  review: kernel-checked
+  note: "Kitaev (76) for both D^± and across representations (his δ(λ - λ') is a Kronecker delta between the discrete series n ≠ n'), at λ = n/2 with n ≥ 2 an integer, on SL(2,R): within one series by Schur orthogonality, for n ≠ n' by inner_uLp_uLp_ne and for D^+ against D^- by inner_uLp_uLpBar (DiscreteMinus.lean). The normalisation uses the formal degree 8π²/(n-1) (schurRatio_eq, DiscretePlancherelTerm.lean); haarR is Kitaev's measure on the PSL(2,R) fundamental domain."
   since: unreleased
