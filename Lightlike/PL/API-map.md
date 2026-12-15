@@ -23,7 +23,9 @@ spheres or balls [4]. The boundary of a simplex is a PL sphere and a simplex is 
 Pachner's theorem, stellar version: two closed combinatorial manifolds are stellar equivalent
 exactly when they are related by bistellar moves {2} [5], [69]. This is the formulation of Friedl and
 Hannes, who state the theorem as "closed combinatorial n-manifolds are bistellar equivalent if and
-only if they are stellar equivalent" and prove it without topology {3}. Newman's theorem
+only if they are stellar equivalent" and prove it without topology {3}. On a combinatorial manifold, closed or with
+boundary, a stellar move at any interior face is a composite of bistellar moves, with no shellability
+hypothesis on the link (Lickorish's Corollary 5.8) [77]. Newman's theorem
 gives the version with PL homeomorphism in place of stellar equivalence: PL homeomorphic complexes
 are stellar equivalent [21]. Combined with the stellar version, closed combinatorial manifolds are
 PL homeomorphic exactly when they are related by bistellar moves, for complexes with the empty
@@ -245,6 +247,8 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
     `PL.SComplex.LickorishEquiv.stellarEquiv`, `PL.SComplex.lickorishEquiv_iff_bistellarEquiv`,
     `PL.SComplex.pachner_lickorish`, `PL.SComplex.lickorishEquiv_iff_plHomeomorphic`
 76. Lightlike/PL/CycleEnum.lean - `PL.CycleGraph.exists_enum`
+77. Lightlike/PL/PachnerBoundary.lean - `PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd`,
+   `PL.SComplex.bistellarEquivIn_starAt_of_link`
 
 ## References
 

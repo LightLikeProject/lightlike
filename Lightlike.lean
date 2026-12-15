@@ -1445,6 +1445,7 @@ import Lightlike.PL.Manifold
 import Lightlike.PL.MathlibBridge
 import Lightlike.PL.Pachner
 import Lightlike.PL.PachnerMain
+import Lightlike.PL.PachnerBoundary
 import Lightlike.PL.PachnerMoves
 import Lightlike.PL.PachnerPL
 import Lightlike.PL.MoveDimension
