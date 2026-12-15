@@ -26,7 +26,8 @@ sphere have target all of `ℝ³` (so `k = 1` is covered with no missing point, 
 `docs/notes/co30-carroll-comparison.md`): the equations match; the metric is `-dt² + a² h` with `h` of unit radius (`k = 1`), on the whole of `S³`; the fluid is
 comoving with `ρ, p` depending on `t` only; units `c = 1`; `J` is an open subset of `ℝ` (an interval for the physical case).
 
-**Every spatial curvature** (`Cosmology.flrwManifold_einstein_iff_friedmann`, `FLRWManifold.lean`): for every `k ∈ ℝ` the same
+**Every spatial curvature** (`Lightlike.Cosmology.flrwManifold_einstein_iff_friedmann`,
+`Lightlike/Spacetime/FLRWManifold.lean`, imported by this file): for every `k ∈ ℝ` the same
 equivalence holds on the chart domain of the isotropic coordinates (`1 + k |x|²/4 > 0`), which for `k > 0` misses one point of the
 3-sphere; the statement above is the `k = 1` case on the whole of `S³`.
 
