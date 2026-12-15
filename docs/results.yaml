@@ -3278,19 +3278,19 @@
   note: "For a metric g of any signature on a manifold, X is conformal Killing at x with factor sigma when the Lie derivative of g along X is 2 sigma g at x on all fields differentiable at x (lieDerivMetric, LieMetric.lean): Gourgoulhon's (B.8), every Killing vector is a conformal Killing vector (for the Levi-Civita connection, sigma = 0), and conformal Killing fields at x form a vector space (the factors add). Limits: the bridge to the flat-space statements of ConformalKilling.lean in a flat chart is not stated."
   since: unreleased
 - id: LL-0241
-  title: Einstein's equations for the Robertson-Walker metric with spatial curvature one on an open interval times the 3-sphere, with a comoving perfect fluid, are equivalent to Friedmann's two equations
+  title: Einstein's equations for the Robertson-Walker metric with a comoving perfect fluid are equivalent to Friedmann's two equations, for spatial curvature one on an open interval times the whole 3-sphere and for every spatial curvature k on the chart domain of the isotropic coordinates
   area: Spacetime
   file: Lightlike/Spacetime/FLRWSphereEinstein.lean
-  decls: [Lightlike.flrwSphere_einsteinEq_leviCivita_iff_friedmann, Lightlike.closedDeSitter_einsteinEq, Lightlike.closedDeSitter_wrong_sign]
+  decls: [Lightlike.flrwSphere_einsteinEq_leviCivita_iff_friedmann, Lightlike.closedDeSitter_einsteinEq, Lightlike.closedDeSitter_wrong_sign, Lightlike.Cosmology.flrwManifold_einstein_iff_friedmann]
   status: partial
-  gap: "Carroll (1997), eq. (8.36), gives Friedmann's equations for spatial curvature k = +1, 0 and −1; the Lean proves the equivalence for k = 1 only (an open interval times the 3-sphere), with a comoving perfect fluid whose ρ and p depend on t only by assumption."
+  gap: "Carroll (1997), eq. (8.36), gives Friedmann's equations for spatial curvature k = +1, 0 and −1; the Lean proves the equivalence on the whole of I × S³ for k = 1 and, for every k, on the chart domain {1 + k|x|²/4 > 0} of isotropic coordinates (for k > 0 a 3-sphere of radius 1/√k with a point missing); Σ is a simply connected model space (no quotients such as the 3-torus), and the fluid is comoving with ρ and p functions of t by assumption."
   tier: established
   source:
     refs:
       - {ref: carroll-1997, location: "eq. (8.36)", check: "Friedmann"}
       - {ref: carroll-1997, location: "eq. (8.59)", check: "closed universe must also have"}
   review: kernel-checked
-  note: "For a smooth positive on an open J of the reals, the metric -dt² + a(t)² h on the manifold J × S³, with h the round metric of the unit 3-sphere (Mathlib's manifold structure), is a Lorentzian metric; for its Levi-Civita connection and the perfect fluid (ρ + p) u u + p g with u = ∂_t, ρ and p functions of t, G + Λ g = 8πG T holds iff Friedmann's first and second equations with spatial curvature k = 1 hold at every t in J (units c = 1). The proof is chartwise: in Mathlib's stereographic charts the round metric is |du|²/(1+|u|²/4)², so the coordinate metric is the coordinate FLRW metric with k = 1 on the whole chart target (all of R³ for the sphere factor), and the coordinate theorem flrw_einstein_iff_friedmann applies. Trust checks: closed de Sitter space (a = cosh(Ht)/H, rho = p = 0, Lambda = 3H^2) is a solution (closedDeSitter_einsteinEq) and is not a solution with the opposite sign Lambda = -3H^2 (closedDeSitter_wrong_sign); Carroll (8.59): the closed vacuum universe \"must also have Λ > 0\", with a = √(3/Λ) cosh(√(Λ/3) t). Limits: the fluid is comoving with ρ, p depending on t only, by assumption; J is an open subset of the reals. Compared with Carroll ch. 8 at (8.3), (8.7), (8.17), (8.29), (8.35) and (8.36), see docs/notes/co30-carroll-comparison.md."
+  note: "For a smooth positive on an open J of the reals, the metric -dt² + a(t)² h on the manifold J × S³, with h the round metric of the unit 3-sphere (Mathlib's manifold structure), is a Lorentzian metric; for its Levi-Civita connection and the perfect fluid (ρ + p) u u + p g with u = ∂_t, ρ and p functions of t, G + Λ g = 8πG T holds iff Friedmann's first and second equations with spatial curvature k = 1 hold at every t in J (units c = 1). The proof is chartwise: in Mathlib's stereographic charts the round metric is |du|²/(1+|u|²/4)², so the coordinate metric is the coordinate FLRW metric with k = 1 on the whole chart target (all of R³ for the sphere factor), and the coordinate theorem flrw_einstein_iff_friedmann applies. Trust checks: closed de Sitter space (a = cosh(Ht)/H, rho = p = 0, Lambda = 3H^2) is a solution (closedDeSitter_einsteinEq) and is not a solution with the opposite sign Lambda = -3H^2 (closedDeSitter_wrong_sign); Carroll (8.59): the closed vacuum universe \"must also have Λ > 0\", with a = √(3/Λ) cosh(√(Λ/3) t). For every spatial curvature k (flrwManifold_einstein_iff_friedmann, Lightlike/Spacetime/FLRWManifold.lean, imported by this entry's file) the same equivalence holds on the chart domain of the isotropic coordinates, 1 + k|x|²/4 > 0, which for k > 0 misses one point of the 3-sphere; the k = 1 statement on the whole of S³ is the one above. Limits: the fluid is comoving with ρ, p depending on t only, by assumption; J is an open subset of the reals. Compared with Carroll ch. 8 at (8.3), (8.7), (8.17), (8.29), (8.35) and (8.36), see docs/notes/co30-carroll-comparison.md."
   since: unreleased
 - id: LL-0242
   title: The null cone of complexified Minkowski space is the set of rank-one spinor matrices; a point is a twistor line, determined by the point, every line off the plane at infinity is one, and two lines meet iff their points are null separated; the Plücker coordinates of a line lie on the Klein quadric and every point of the quadric is a line
@@ -4668,34 +4668,32 @@
   note: "Source check (27 Nov 2026): Kar and SenGupta (2007) eq. (17) is the null focusing equation, not the identity between the expansion of a null geodesic field and the frame trace. Their Section D, just before eq. (17), constructs the transverse metric h_ab = g_ab + k_a N_b + k_b N_a from an auxiliary null vector N with k.N = -1 (so that k^a h_ab = 0 and N^a h_ab = 0, two-dimensional), takes B_ab = nabla_b k_a, and calls the hatted trace the expansion (read); the identity of this entry, with an orthonormal frame, is the library's own formulation of that construction. G1-012 (closed trapped surfaces), the link between the expansion of the null normals of a surface and the Θ of raychaudhuri_null_focusing_manifold (LL for G1-009). Linear algebra first: in a nondegenerate symmetric form on a space of dimension m + 2 with an orthonormal m-frame orthogonal to a null pair (V, N), g(V, N) = -1, tr A = Σᵢ B(A eᵢ, eᵢ) − B(A V, N) − B(A N, V) (NullFrame.trace_eq); then g(∇_u V, V) = 0 for a null field (trappedExp_cov_null, from the chart statement covD_orthogonal_of_const) and ∇_V V = 0 kill the two correction terms. Hypotheses: V smooth, g(V, V) = 0 near x, ∇_V V = 0 at x, n ≥ 2. It does not say that the frame spans the tangent space of a surface: that, and that V is a null normal of the surface, belong to the definition of the trapped surface. The comparison with Kar and SenGupta is pending (only eq. (17) is a recorded verified location)."
   since: unreleased
 - id: LL-0342
-  title: "The fusion ring of SU(2) at level r - 2: the coefficients N_ab^c = 1 for admissible triples are symmetric, 0 is the unit, the quantum dimension [a+1] is multiplicative, and the ring is associative for r = 3, 4, 5, 6"
+  title: "The fusion ring of SU(2) at level r - 2: the coefficients N_ab^c = 1 for admissible triples are symmetric, 0 is the unit, the quantum dimension [a+1] is multiplicative, and the ring is associative at every level"
   area: TuraevViro
-  file: Lightlike/TuraevViro/FusionRing.lean
-  decls: [Lightlike.TV.fusionN, Lightlike.TV.fusionN_comm₁₂, Lightlike.TV.fusionN_comm₂₃, Lightlike.TV.fusionN_zero_left, Lightlike.TV.fusion_dim, Lightlike.TV.fusion_assoc_small]
-  status: partial
-  gap: "the general form is LL-0769 (fusion_assoc)"
+  file: Lightlike/TuraevViro/Verlinde.lean
+  decls: [Lightlike.TV.fusionN, Lightlike.TV.fusionN_comm₁₂, Lightlike.TV.fusionN_comm₂₃, Lightlike.TV.fusionN_zero_left, Lightlike.TV.fusion_dim, Lightlike.TV.fusion_assoc_small, Lightlike.TV.fusion_assoc]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: ginsparg-1988, location: "eq. (5.15), pp. 67-68", check: "associative"}
       - {ref: ginsparg-1988, location: "§9.8, p. 165", check: "fusion rules"}
   review: kernel-checked
-  note: "Compared with Ginsparg (ginsparg-1988, eq. (5.15), pp. 67-68, and §9.8 after eq. (9.57), p. 165), read: the SU(2)_k fusion rules (qAdm), the symmetries of N_ab^c, the unit N_0b^c = δ_bc and the one-dimensional representation [a+1] match, but the source's associativity holds at every level and fusion_assoc_small proves it only for r = 3, 4, 5, 6. The coefficients are the admissibility qAdm already used by the Turaev-Viro code; the multiplicativity of the quantum dimension is sum_qAdm_qnum. This entry checks associativity at the levels r = 3, 4, 5, 6 (all colour quadruples by decide); associativity at every level is fusion_assoc, in the entry of Lightlike/TuraevViro/Verlinde.lean. Not built: the F-matrices as isomorphisms of a monoidal category, the pentagon (it is the q-Biedenharn-Elliott identity, a hypothesis of this library), the braiding, the modular tensor category."
+  note: "Compared with Ginsparg (ginsparg-1988, eq. (5.15), pp. 67-68, and §9.8 after eq. (9.57), p. 165), read: the SU(2)_k fusion rules (qAdm), the symmetries of N_ab^c, the unit N_0b^c = δ_bc and the one-dimensional representation [a+1] match, and the source's associativity at every level is fusion_assoc (Σ_e N_ab^e N_ec^d = Σ_f N_bc^f N_af^d for every r ≥ 2 and all colours, from the Verlinde formula and S² = 1). The coefficients are the admissibility qAdm already used by the Turaev-Viro code; the multiplicativity of the quantum dimension is sum_qAdm_qnum. fusion_assoc_small is the independent check at the levels r = 3, 4, 5, 6 (all colour quadruples by decide). The entry's file is Lightlike/TuraevViro/Verlinde.lean, which imports FusionRing.lean and names its declarations. Not built: the F-matrices as isomorphisms of a monoidal category, the pentagon (it is the q-Biedenharn-Elliott identity, a hypothesis of this library), the braiding, the modular tensor category."
   since: unreleased
 - id: LL-0343
-  title: "The S matrix of SU(2) at level r - 2, S_ab = sqrt(2/r) sin(pi (a+1)(b+1)/r): symmetric, its unit row is the quantum dimension, and the Verlinde formula holds for the unit-object row"
+  title: "The S matrix of SU(2) at level r - 2, S_ab = sqrt(2/r) sin(pi (a+1)(b+1)/r): symmetric, its unit row is the quantum dimension, and the Verlinde formula N_ab^c = Σ_n S_an S_bn S_cn / S_0n holds for every triple of colours"
   area: TuraevViro
-  file: Lightlike/TuraevViro/SMatrix.lean
-  decls: [Lightlike.TV.sMat, Lightlike.TV.sMat_comm, Lightlike.TV.sMat_zero_left, Lightlike.TV.sMat_zero_zero_pos, Lightlike.TV.verlinde_zero]
-  status: partial
-  gap: "the general form is LL-0769 (verlinde)"
+  file: Lightlike/TuraevViro/Verlinde.lean
+  decls: [Lightlike.TV.sMat, Lightlike.TV.sMat_comm, Lightlike.TV.sMat_zero_left, Lightlike.TV.sMat_zero_zero_pos, Lightlike.TV.verlinde_zero, Lightlike.TV.verlinde]
+  status: proven
   tier: established
   source:
     refs:
       - {ref: ginsparg-1988, location: "eq. (9.50a), p. 158", check: "SU(2)"}
       - {ref: ginsparg-1988, location: "eq. (9.57), p. 165", check: "fusion rules"}
   review: kernel-checked
-  note: "Compared with Ginsparg (ginsparg-1988, eq. (9.50a), p. 158, and eq. (9.57), p. 165), read: sMat is (9.50a) with k = r - 2 and doubled spins, symmetric, with unit row S_00 [b+1], but verlinde_zero is only the unit-object row of the Verlinde formula (9.57), not the formula for all rows. verlinde_zero is S_0a S_0b = S_00 sum_c N_ab^c S_0c, the multiplicativity of the quantum dimension fusion_dim. The formula for every row is verlinde, in the entry of Lightlike/TuraevViro/Verlinde.lean, and S^2 = 1 is LL-0344; unitarity and the relation with the T matrix are not stated."
+  note: "Compared with Ginsparg (ginsparg-1988, eq. (9.50a), p. 158, and eq. (9.57), p. 165), read: sMat is (9.50a) with k = r - 2 and doubled spins, symmetric, with unit row S_00 [b+1], and verlinde is the Verlinde formula (9.57) for every triple of colours, N_ab^c = Σ_n S_an S_bn S_cn / S_0n. verlinde_zero is S_0a S_0b = S_00 sum_c N_ab^c S_0c, the multiplicativity of the quantum dimension fusion_dim. The entry's file is Lightlike/TuraevViro/Verlinde.lean, which imports SMatrix.lean and names its declarations; S^2 = 1 is LL-0344; unitarity and the relation with the T matrix are not stated."
   since: unreleased
 - id: LL-0344
   title: "Discrete sine orthogonality, sum over x < r of sin(a pi x/r) sin(b pi x/r) = (r/2) delta_ab for 0 < a, b < r, and S^2 = 1 for the S matrix of SU(2) at level r - 2"
@@ -5007,15 +5005,15 @@
   note: "GE3 (G1-005), the FLRW check: on the open FLRW manifold an integral curve of ∂_t with Ric(∂_t,∂_t) ≥ 0 along it and ȧ/a ≤ -h < 0 at the start has L ≤ 1/h (hawking_bound_flrw, Hubble-time bound). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
 - id: LL-0367
-  title: "Focusing with twist: if the expansion obeys Θ' ≤ −(Θ² − b²)/m on [0, L) and Θ(0) < −b then L ≤ m/(−b − Θ(0))"
+  title: "Focusing with twist: for m > 0 and b ≥ 0, if the expansion obeys Θ' ≤ −(Θ² − b²)/m on [0, L) and Θ(0) < −b then L ≤ m/(−b − Θ(0))"
   area: Spacetime
   file: Lightlike/Spacetime/Raychaudhuri/TwistFocusing.lean
-  decls: [Lightlike.focusing_twisted]
+  decls: [Lightlike.focusing_twisted, Lightlike.focusing_twisted_fails_of_neg_b, Lightlike.focusing_twisted_fails_of_nonpos_m]
   status: proven
   tier: established
   source: structural
   review: kernel-checked
-  note: "GE3 (G1-005), the twisted Raychaudhuri inequality: for m > 0 and b ≥ 0, if Θ' ≤ -(Θ² - b²)/m on [0,L) and Θ(0) < -b then L ≤ m/(-b - Θ(0)); with b = √m ω this is the inequality with rotation. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
+  note: "GE3 (G1-005), the twisted Raychaudhuri inequality: for m > 0 and b ≥ 0, if Θ' ≤ -(Θ² - b²)/m on [0,L) and Θ(0) < -b then L ≤ m/(-b - Θ(0)); with b = √m ω this is the inequality with rotation. Both conditions are needed, at every excluded (m, b): for every m > 0 and b < 0 the statement fails with Θ ≡ 0 and L = m/(-b) + 1 (focusing_twisted_fails_of_neg_b), and for every m ≤ 0 and every b it fails with Θ ≡ -|b| - 1 and L = 1 (focusing_twisted_fails_of_nonpos_m). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
 - id: LL-0368
   title: "The Klein–Gordon field satisfies the null energy condition for every potential, while a constant field with negative potential violates the weak energy condition although it satisfies the null condition"
@@ -8435,12 +8433,11 @@
   note: "craneYetter r K o sums craneYetterWeight over the colourings of the triangles and tetrahedra of a Complex4 K: the signed quantum dimensions tlDelta of the triangles, the tetrahedron weights cyTetWeight (theta-graph factors), the braided vertex cyVertexAt of every 4-simplex with orientation o, and a power of N = cyN r = r/(2 sin²(π/r)). craneYetterWeight_zero (r ≥ 2): the zero colouring has weight 1 on every complex and orientation. cyVertexAt_neg: the vertex of orientation -1 is the complex conjugate of that of orientation 1. This is QU2's piece p1; the closed form of the vertex is checked numerically only. Compared with Crane–Kauffman–Yetter (cky-1997, Theorem 3.2, p. 20, and §5.1, p. 34) and Crane–Yetter (crane-yetter-1993, §3, formula (*), p. 5), read: craneYetter has the source's structure N^{n₀ - n₁} Π_triangles dim Π_tetrahedra weight Π_4-simplices vertex, the vertex of the reversed orientation being the mirror image (or its reflection, in Crane–Yetter), but the closed form of the vertex is checked only numerically against the network of Fig. 23 of cky-1997, and the tetrahedron factor Δ/(θθ) follows Fig. 19 and the text of p. 36 while the display on p. 34 puts the θ's in the numerator."
   since: unreleased
 - id: LL-0636
-  title: "The ω-loop of the Crane–Yetter sum kills every colour but 0: Σ_i Δ_i (−1)^{i+j} [(i+1)(j+1)] = N δ_{j0}, and Σ_i Δ_i² = N, at q = e^{iπ/r}"
+  title: "The ω-loop of the Crane–Yetter sum kills every colour but 0: Σ_i Δ_i (−1)^{i+j} [(i+1)(j+1)] = N δ_{j0}, Σ_i Δ_i² = N, and the Hopf-link matrix H_jk = (−1)^{j+k} [(j+1)(k+1)] squares to N·1, at q = e^{iπ/r}"
   area: TuraevViro
-  file: Lightlike/TuraevViro/CraneYetterDims.lean
-  decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq]
-  status: partial
-  gap: "the general form is LL-0769 (sum_hopf_mul_hopf)"
+  file: Lightlike/TuraevViro/Verlinde.lean
+  decls: [Lightlike.TV.sum_tlDelta_hopf, Lightlike.TV.sum_tlDelta_sq, Lightlike.TV.sum_hopf_mul_hopf]
+  status: proven
   tier: established
   source:
     refs:
@@ -8448,7 +8445,7 @@
       - {ref: barrett-garcia-islas-martins-2007, location: "§4.4, p. 18", check: "orthogonality"}
       - {ref: cky-1997, location: "§5.1, p. 34", check: "Roberts"}
   review: kernel-checked
-  note: "For r ≥ 2 and a colour j ≤ r - 2, the sum over i ≤ r - 2 of tlDelta r i times the Hopf-link value (-1)^{i+j} [(i+1)(j+1)] is cyN r if j = 0 and 0 otherwise (sum_tlDelta_hopf, the encircling lemma), and Σ_{i ≤ r-2} tlDelta r i ² = cyN r (sum_tlDelta_sq, the total quantum dimension). These are the identities behind the powers of N in the 2-4 and 1-5 moves. Compared with Barrett, García-Islas and Faria Martins (barrett-garcia-islas-martins-2007, H_jk and dim_q j, p. 3, and the orthogonality Σ_k H_jk H_kl = N δ_jl, §4.4, p. 18) and with N in Crane–Kauffman–Yetter (cky-1997, §5.1, p. 34), read: the summand is H_0i H_ij in doubled spins and cyN r is N = Σ dim², but sum_tlDelta_hopf is only the row j = 0 of the orthogonality H² = N·1, and sum_tlDelta_sq its 00 entry. The orthogonality for all rows is sum_hopf_mul_hopf, in the entry of Lightlike/TuraevViro/Verlinde.lean."
+  note: "For r ≥ 2 and a colour j ≤ r - 2, the sum over i ≤ r - 2 of tlDelta r i times the Hopf-link value (-1)^{i+j} [(i+1)(j+1)] is cyN r if j = 0 and 0 otherwise (sum_tlDelta_hopf, the encircling lemma), and Σ_{i ≤ r-2} tlDelta r i ² = cyN r (sum_tlDelta_sq, the total quantum dimension). These are the identities behind the powers of N in the 2-4 and 1-5 moves. Compared with Barrett, García-Islas and Faria Martins (barrett-garcia-islas-martins-2007, H_jk and dim_q j, p. 3, and the orthogonality Σ_k H_jk H_kl = N δ_jl, §4.4, p. 18) and with N in Crane–Kauffman–Yetter (cky-1997, §5.1, p. 34), read: the summand is H_0i H_ij in doubled spins and cyN r is N = Σ dim², sum_tlDelta_hopf is the row j = 0 of the orthogonality H² = N·1 and sum_tlDelta_sq its 00 entry, and sum_hopf_mul_hopf is the orthogonality for all rows j, l ≤ r - 2. The entry's file is Lightlike/TuraevViro/Verlinde.lean, which imports CraneYetterDims.lean and names its declarations."
   since: unreleased
 - id: LL-0637
   title: The Crane–Yetter state sum is invariant under each 4D Pachner move once the local sums of the star agree, with the powers of N the move changes

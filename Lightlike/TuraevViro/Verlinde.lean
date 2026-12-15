@@ -16,6 +16,15 @@ For SU(2) at level `r - 2` (doubled spins, colours `0, …, r - 2`):
   (Barrett–García-Islas–Martins, §4.4); `sum_tlDelta_hopf` is its row `j = 0`.
 
 They are in their own file, downstream of the Crane–Yetter computations, so that those are not rebuilt.
+The entries of the fusion ring, the S matrix and the Crane–Yetter ω-loop point here, together with the statements
+they rest on upstream, all imported by this file: `Lightlike.TV.fusionN`, `Lightlike.TV.fusionN_comm₁₂`,
+`Lightlike.TV.fusionN_comm₂₃`, `Lightlike.TV.fusionN_zero_left`, `Lightlike.TV.fusion_dim` and
+`Lightlike.TV.fusion_assoc_small`
+(`Lightlike/TuraevViro/FusionRing.lean`); `Lightlike.TV.sMat`, `Lightlike.TV.sMat_comm`, `Lightlike.TV.sMat_zero_left`,
+`Lightlike.TV.sMat_zero_zero_pos` and `Lightlike.TV.verlinde_zero` (the Verlinde formula on the unit-object row,
+`Lightlike/TuraevViro/SMatrix.lean`); `Lightlike.TV.sum_tlDelta_hopf` (the encircling lemma) and
+`Lightlike.TV.sum_tlDelta_sq` (`Σ_i Δ_i² = N`,
+`Lightlike/TuraevViro/CraneYetterDims.lean`).
 -/
 
 open Finset Real Lightlike.Pentagon
