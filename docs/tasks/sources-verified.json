@@ -4976,6 +4976,11 @@
   "via": "arXiv API",
   "fetched_title": "From Monge to Higgs: a survey of distance computations in noncommutative geometry",
   "locations": {
+   "Lemma 2.2": {
+    "verified": true,
+    "snippet": "Lemma 2.2. [34, Lem. 1] The supremum in (2.7) can be searched equivalently on selfadjoint elements of A. In case A is unital, the supremum can be equivalently searched on positive elements. We call isometry of the state",
+    "why": null
+   },
    "eq. (2.10)": {
     "verified": true,
     "snippet": "(2.10) d(δx , δy ) = dgeo (x, y). A similar result is obtained, in case M is a spin manifold, with H = L2 (M, S) the Hilbert space of square integrable spinors and (2.11) D = ∂/ := −iγ µ (∂µ + ωµ ) the usual Dirac operat",

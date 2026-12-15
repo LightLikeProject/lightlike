@@ -4027,15 +4027,16 @@
   title: "The Connes distance of the flat Dirac operator on R^n between two points is the Euclidean distance, for every skew Clifford representation on a nontrivial space"
   area: GR
   file: Lightlike/Dirac/ConnesDistance2.lean
-  decls: [Lightlike.Dirac.connesDist_eq_norm]
-  status: partial
-  gap: "Martinetti (2016), eqs. (2.7)-(2.10), defines the spectral distance as a supremum over the ball ‖[D, a]‖ ≤ 1 in the operator norm on L² spinors; the Lean distance is a supremum over C¹ functions with ‖cliff(grad f)‖ ≤ 1 pointwise, and the equality of the two (stated in the source, citing Rieffel) is not proved."
+  decls: [Lightlike.Dirac.connesDist_eq_norm, Lightlike.Dirac.commLe1_iff, Lightlike.Dirac.specDist_eq_norm]
+  status: proven
   tier: established
   source:
     refs:
+      - {ref: martinetti-2016, location: "eq. (2.7)", check: "operator norm"}
       - {ref: martinetti-2016, location: "eq. (2.10)", check: "geodesic"}
+      - {ref: martinetti-2016, location: "Lemma 2.2", check: "selfadjoint"}
   review: kernel-checked
-  note: "Compared with Martinetti, arXiv:1604.00499, Section 2, eqs. (2.10) and (2.11), p. 6 (read): for a complete Riemannian (spin) manifold, with D the signature operator or the Dirac operator, the spectral distance between pure states equals the geodesic distance; the norm of the commutator [D, f] is the Lipschitz norm of f (p. 6, citing Rieffel and [22]). Differences: REPRESENTATION, our D is the flat Dirac operator on R^n for an arbitrary skew Clifford representation on a nontrivial normed space (not L^2 spinors), the test functions are C^1 with sup norm of the gradient at most 1 (Lip1), and only the flat case is proved, with Leibniz rule D(f psi) = f D psi + cliff(grad f) psi; no general spin manifold. Lemmas it uses from other files: Lightlike.Dirac.dirac_smul, Lightlike.Dirac.opNorm_cliff (Lightlike/Dirac/ConnesDistance.lean)."
+  note: "Compared with Martinetti, arXiv:1604.00499, Section 2, eqs. (2.7), (2.10), (2.11) and Lemma 2.2 (read): the spectral distance, the supremum of |f(p) - f(q)| over the algebra C_0^infinity with operator norm of [D, f] at most 1 on the Hilbert space of square integrable spinors, between pure states is the geodesic distance. specDist_eq_norm is (2.7) on flat R^n: the real functions of C_0^infinity(R^n) (the selfadjoint elements, which suffice by Lemma 2.2), the Hilbert space L^2(R^n, V) of a real Clifford module with skew generators (the real form of (2.11) with zero spin connection), D the flat Dirac operator on its dense domain of smooth compactly supported spinors, and the bound on [D, f] stated as the operator bound on that domain (CommLe1), which is the bound of the closure. commLe1_iff: that bound holds exactly when the gradient of f has norm at most 1 everywhere. connesDist_eq_norm is the earlier form, a supremum over C^1 functions with the pointwise bound. Non-vacuity: specDist_repC (SelfAdjointTests.lean), the module repC on C."
   since: unreleased
 - id: LL-0295
   title: "The Connes distance on the circle R/LZ for the Dirac operator -i d/dx is the geodesic distance, the infimum over integers m of |p - q - m L|"
