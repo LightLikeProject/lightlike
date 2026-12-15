@@ -5907,6 +5907,38 @@
   "citations": 79,
   "citations_via": "OpenAlex"
  },
+ "robbin-salamon-2013": {
+  "checked": "2026-12-14",
+  "exists": true,
+  "via": "Open Library",
+  "fetched_title": "Introduction to Differential Geometry",
+  "locations": {
+   "Theorem 1.36, p. 18": {
+    "verified": true,
+    "snippet": "Theorem 1.36 (Implicit function theorem). Let f : M → N be as in Definition 1.35 and let q ∈ N be a regular value of f . Then the set P := f −1 (q) = {p ∈ M | f (p) = q} is a manifold of dimensi",
+    "why": null,
+    "page": 18
+   },
+   "Theorem 1.40, p. 20": {
+    "verified": true,
+    "snippet": "Theorem 1.40 (Submanifolds). Let M ⊂ Rk be an m-dimensional man- ifold and N ⊂ R` be an n-dimensional manifold. (i) If f : N → M is an embedding then f (N ) is a submanifold of M . (ii) If P ⊂ M is a submanifold then the",
+    "why": null,
+    "page": 20
+   }
+  },
+  "citations": null,
+  "citations_via": "unavailable",
+  "fulltext": {
+   "url": "https://people.math.wisc.edu/~jwrobbin/Do_Carmo/diffgeo.pdf",
+   "edition": "the authors' lecture notes of 18 March 2013, posted by the first author; its theorem and page numbers are not those of the 2022 book",
+   "sha256": "64e617617ff79776f3cc5d7f15f16f7c041b6ceef3de4772eab0bee9ca09660c",
+   "md5": "f862040c45645fd8f45fcc1e1694fbdd",
+   "bytes": 1129355,
+   "page_offset": 8,
+   "pages_from": "page_offset in sources.yaml",
+   "why": null
+  }
+ },
  "roberts-1999": {
   "checked": "2026-11-10",
   "exists": true,

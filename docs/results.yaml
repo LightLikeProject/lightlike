@@ -10428,3 +10428,17 @@
   review: kernel-checked
   note: "The independence is the library's own statement; the source (Engle, Pereira, Rovelli and Livine 2008) fixes no order or sign convention. The range |γ| ≤ 1 contains the Euclidean model 0 < γ < 1 of the source, with spins j± = (1 ± γ) j / 2; the source's γ > 1 branch (lowest component j+ − j−) is a different vertex, not implemented by amplitudeI, and not covered. The hypothesis is a closed 4-complex (IsClosed4); a complex with boundary is not covered. At γ = 1 the statement is LL-0600. Proof: for |γ| ≤ 1 the two labels of an EPRL-admissible spin add up to it (eprlN_add_eprlM_of_abs_le), so a node of the vertex is the EPRL image Φ(ι) = (P⁺ ⊗ P⁻) ∘ Y of its intertwiner (eprlNode_eq_phiT, Spin4/NodeProjector.lean) and the change from the sorted to the positional tetrahedron label is linear in ι (sum_nodeT_simpEL, EPRLStateSum/VertexProjector.lean); the state sum is then a network with the kernel Σ_k Φ(ι_k) ⊗ Φ(ι_k) on every tetrahedron (amplitudeI_eq_sum_ZnetG, EPRLStateSum/PairedNetwork.lean). The kernel does not depend on the order of the legs (kernel_perm, Spin4/NodeProjector.lean); a reversed link multiplies the network by (-1)^(n + m) = (-1)^J, and the total sign is even on a closed complex as at γ = 1 (LL-0601). Non-vacuity: γ = 1/2 on the boundary of the 5-simplex (amplitudeI_relabel_sphere)."
   since: unreleased
+- id: LL-0789
+  title: "The regular value theorem: a level set of a regular value of a smooth map between finite-dimensional manifolds is a closed embedded submanifold, of codimension dim N when nonempty, with tangent space the kernel of the differential"
+  area: Gauge
+  file: Lightlike/Gauge/Reduction/LevelSet.lean
+  decls: [Lightlike.Gauge.Reduction.regularLevelSet_isSubmanifold, Lightlike.Gauge.Reduction.regularLevelSet_isSubmanifold_vector]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: robbin-salamon-2013, location: "Theorem 1.36, p. 18"}
+      - {ref: robbin-salamon-2013, location: "Theorem 1.40, p. 20"}
+  review: kernel-checked
+  note: "The locked statement of a proof task (T-GC4-P2), proven there and promoted into the library. Compared by a reviewer other than its author with Robbin and Salamon, Introduction to Differential Geometry (notes of 18 March 2013), Theorem 1.36 (the preimage of a regular value is a manifold of dimension m − n with tangent space ker df) and Theorem 1.40 (ii) (the inclusion of a submanifold is an embedding): a match, the dimension count being stated for a nonempty level set, where the source's statement is vacuous otherwise. The construction is in Lightlike/Geometry/Submanifold/RegularValue.lean: the submersion normal form from the C^∞ inverse function theorem, slice charts making the level set a smooth manifold, the inclusion reading b ↦ (b, 0) in them, and the tangent space by a dimension count."
+  since: unreleased

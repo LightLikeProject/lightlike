@@ -436,6 +436,14 @@ references:
     cite: "A. Cannas da Silva, Lectures on Symplectic Geometry, Lecture Notes in Math. 1764, Springer (2001)"
     title: "Lectures on Symplectic Geometry"
     doi: 10.1007/978-3-540-45330-7
+  robbin-salamon-2013:
+    cite: "J. W. Robbin and D. A. Salamon, Introduction to Differential Geometry, lecture notes, ETH Zürich (version of 18 March 2013); published as Springer Studium Mathematik (2022)"
+    title: "Introduction to Differential Geometry"
+    isbn: "9783662643396"
+    fulltext: https://people.math.wisc.edu/~jwrobbin/Do_Carmo/diffgeo.pdf
+    edition: "the authors' lecture notes of 18 March 2013, posted by the first author; its theorem and page numbers are not those of the 2022 book"
+    sha256: 64e617617ff79776f3cc5d7f15f16f7c041b6ceef3de4772eab0bee9ca09660c
+    page_offset: 8
   holst-1996:
     cite: "S. Holst, Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action, Phys. Rev. D 53 (1996) 5966"
     title: "Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action"
@@ -1664,6 +1672,8 @@ milestones:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
       - {ref: cannas-da-silva-2001, location: "Chapter: The Marsden-Weinstein-Meyer Theorem|10.1007/978-3-540-45330-7_23"}
+      - {ref: robbin-salamon-2013, location: "Theorem 1.36, p. 18"}
+      - {ref: robbin-salamon-2013, location: "Theorem 1.40, p. 20"}
   GC5:
     class: sourced
     refs:
