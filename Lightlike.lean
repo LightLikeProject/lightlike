@@ -3162,6 +3162,7 @@ import Lightlike.FieldTheory.RootedTrees.MinimalSubtraction
 import Lightlike.FieldTheory.RootedTrees.SmallTrees
 import Lightlike.FieldTheory.RootedTrees.Tests
 import Lightlike.FieldTheory.DimReg.OneLoop
+import Lightlike.FieldTheory.DimReg.OneLoopGeneral
 import Lightlike.FieldTheory.DimReg.Continuation
 import Lightlike.FieldTheory.DimReg.Tadpole
 import Lightlike.GFT.Borel.Deriv
@@ -3616,6 +3617,9 @@ import Lightlike.CFT.WittUniversal
 import Lightlike.CFT.FreeBoson
 import Lightlike.CFT.VOA
 import Lightlike.CFT.VOAFields
+import Lightlike.CFT.VOAReconstruction
+import Lightlike.CFT.VOAHeisenberg
+import Lightlike.CFT.VOAHeisenbergChecks
 import Lightlike.CFT.BcSystem
 import Lightlike.CFT.Majorana
 import Lightlike.CFT.BetaGamma
