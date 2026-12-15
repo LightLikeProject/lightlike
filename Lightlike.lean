@@ -168,6 +168,7 @@ import Lightlike.Asymptotics.Tauberian.BoxConv
 import Lightlike.Asymptotics.Tauberian.FourierBound
 import Lightlike.Asymptotics.Tauberian.Functional
 import Lightlike.Asymptotics.Tauberian.Ingham
+import Lightlike.Asymptotics.Tauberian.Kohlbecker
 import Lightlike.Asymptotics.Tauberian.LocalBound
 import Lightlike.Asymptotics.Tauberian.LocalAssembly
 import Lightlike.Asymptotics.Tauberian.Karamata
