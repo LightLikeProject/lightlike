@@ -707,10 +707,545 @@ lemma sum_asgn_treeE (n : ℕ) (φ : (Fin #star45 × Fin 5 → ℕ) → ℂ) :
 
 end glueSlots
 
+/-! ### The geometry of the glued tree of `45` -/
+
+section geom
+
+lemma hpm45 : ∀ t : Finset (Fin 6), ∀ a ∈ star45, ∀ b ∈ star45, ∀ c ∈ star45, t ⊆ a → t ⊆ b → t ⊆ c → #t = 4 →
+    a = b ∨ a = c ∨ b = c := by
+  intro t a ha b hb c hc hta htb htc ht
+  simp only [star45, Finset.mem_insert, Finset.mem_singleton] at ha hb hc
+  rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;>
+    rcases hc with rfl | rfl | rfl | rfl <;>
+    first | (left; rfl) | (right; left; rfl) | (right; right; rfl) | (exfalso; revert hta htb htc ht; revert t; decide)
+
+lemma update_le {f : Finset (Fin 6) → ℕ} {B : ℕ} {x : Finset (Fin 6)} {v : ℕ} (hf : ∀ F, f F ≤ B) (hv : v ≤ B) :
+    ∀ F, Function.update f x v F ≤ B := by
+  intro F
+  rw [Function.update_apply]
+  split_ifs
+  · exact hv
+  · exact hf F
+
+lemma star24Col_le {r : ℕ} {c : Finset (Fin 6) → ℕ} (hc : ∀ F, c F ≤ r - 2) {a b d e t₁ t₂ t₃ t₄ t₅ t₆ : ℕ}
+    (ha : a ≤ r - 2) (hb : b ≤ r - 2) (hd : d ≤ r - 2) (he : e ≤ r - 2) (ht₁ : t₁ ≤ r - 2) (ht₂ : t₂ ≤ r - 2)
+    (ht₃ : t₃ ≤ r - 2) (ht₄ : t₄ ≤ r - 2) (ht₅ : t₅ ≤ r - 2) (ht₆ : t₆ ≤ r - 2) :
+    ∀ F, star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆ F ≤ r - 2 := by
+  unfold star24Col
+  exact update_le (update_le (update_le (update_le (update_le (update_le (update_le (update_le (update_le
+    (update_le hc ht₆) ht₅) ht₄) ht₃) ht₂) ht₁) he) hd) hb) ha
+
+lemma parentIdx_tree45 {c : Fin #star45} (hc : starNode star45 c ≠ {1, 2, 3, 4, 5}) :
+    tree45.parentIdx c = root45 := by
+  apply root45_unique
+  exact (tree45.starNode_parentIdx hc).trans rfl
+
+lemma upTet_tree45 (c : Fin #star45) : tree45.upTet c = starNode star45 c ∩ {1, 2, 3, 4, 5} := rfl
+
+lemma cslot_tree45 {c : Fin #star45} (hc : starNode star45 c ≠ {1, 2, 3, 4, 5}) :
+    tree45.cslot star45_card c = 4 := by
+  have hcard : #(tree45.upTet c) = 4 := tree45.parent_tet _ (starNode_mem _ c) hc
+  have h := slotTet_slotOf (starNode star45 c) (star45_card _ (starNode_mem _ c)) (t := tree45.upTet c)
+    (by rw [upTet_tree45]; exact Finset.inter_subset_left) hcard
+  apply StarTree.slotTet_injective (star45_card _ (starNode_mem _ c))
+  refine h.trans ?_
+  rw [upTet_tree45]
+  rcases node_cases c with e | e | e | e
+  · exact absurd e hc
+  · rw [slotTet_eq_of_eq e _ (by decide) 4, slotTet_n2, e]; decide
+  · rw [slotTet_eq_of_eq e _ (by decide) 4, slotTet_n3, e]; decide
+  · rw [slotTet_eq_of_eq e _ (by decide) 4, slotTet_n4, e]; decide
+
+lemma pslot_tree45 {c : Fin #star45} (hc : starNode star45 c ≠ {1, 2, 3, 4, 5}) :
+    ((tree45.pslot star45_card c : Fin 5) : ℕ) =
+      if starNode star45 c = {0, 1, 2, 4, 5} then 2 else if starNode star45 c = {0, 1, 3, 4, 5} then 3 else 4 := by
+  have hk := tree45.isKid_parent star45_card hc
+  rw [parentIdx_tree45 hc, isKid_root45] at hk
+  generalize tree45.pslot star45_card c = k at hk ⊢
+  obtain ⟨-, hk⟩ := hk
+  rcases node_cases c with e | e | e | e
+  · exact absurd e hc
+  · rw [e] at hk ⊢; fin_cases k <;> revert hk <;> decide
+  · rw [e] at hk ⊢; fin_cases k <;> revert hk <;> decide
+  · rw [e] at hk ⊢; fin_cases k <;> revert hk <;> decide
+
+lemma xUp_tree45 {c : Fin #star45} (hc : starNode star45 c ≠ {1, 2, 3, 4, 5}) :
+    tree45.xUp star45_card c = decide (starNode star45 c = {0, 1, 3, 4, 5}) := by
+  unfold StarTree.xUp
+  rw [pslot_tree45 hc, cslot_tree45 hc]
+  rcases node_cases c with e | e | e | e
+  · exact absurd e hc
+  · simp only [e]; decide
+  · simp only [e]; decide
+  · simp only [e]; decide
+
+lemma depth_root45 : tree45.depth (starNode star45 root45) = 0 := by
+  rw [starNode_root45, StarTree.depth]
+  have : ¬ (({1, 2, 3, 4, 5} : Finset (Fin 6)) ∈ star45 ∧ ({1, 2, 3, 4, 5} : Finset (Fin 6)) ≠ tree45.root) :=
+    fun h => h.2 rfl
+  rw [dif_neg this]
+
+lemma depth_child {c : Fin #star45} (hc : starNode star45 c ≠ {1, 2, 3, 4, 5}) :
+    tree45.depth (starNode star45 c) = 1 := by
+  rw [tree45.depth_of_ne_root (starNode_mem _ c) hc]
+  show tree45.depth ({1, 2, 3, 4, 5} : Finset (Fin 6)) + 1 = 1
+  rw [← starNode_root45, depth_root45]
+
+variable (col : Finset (Fin 6) → ℕ) (o : Finset (Fin 6) → ℤ)
+
+lemma refl_root45 : ((tree45.toGlue star45_card col o).kind root45).refl = false := by
+  show decide (tree45.depth (starNode star45 root45) % 2 = 1) = false
+  rw [depth_root45]; rfl
+
+lemma refl_child {c : Fin #star45} (hc : starNode star45 c ≠ {1, 2, 3, 4, 5}) :
+    ((tree45.toGlue star45_card col o).kind c).refl = true := by
+  show decide (tree45.depth (starNode star45 c) % 2 = 1) = true
+  rw [depth_child hc]; rfl
+
+lemma revJ_vertJ_eq {s : Finset (Fin 6)} (h : #s = 5) (f : Fin 5 → Fin 6) (hf : StrictMono f) (hs : ∀ i, f i ∈ s)
+    (F : Finset (Fin 5)) :
+    revJ (vertJ col s h) F = col (F.image fun k => f (Fin.rev k)) := by
+  rw [revJ_vertJ_apply, Finset.map_map, Finset.map_eq_image]
+  congr 1
+  apply Finset.image_congr
+  intro k _
+  simp only [Function.Embedding.trans_apply, Equiv.coe_toEmbedding, Fin.revPerm_apply, RelEmbedding.coe_toEmbedding]
+  exact (congrFun (Finset.orderEmbOfFin_unique h hs hf) (Fin.rev k)).symm
+
+lemma src_root45_3 : (tree45.toGlue star45_card col o).src root45 3 = (col {1, 3, 4}, col {1, 4, 5}) := by
+  have hJ : ∀ F G, (F.image fun k => ![1, 2, 3, 4, 5] (Fin.rev k)) = G →
+      (tree45.toGlue star45_card col o).J root45 F = col G := by
+    intro F G hFG
+    rw [← hFG]
+    exact revJ_vertJ_eq col (star45_card _ (starNode_mem _ root45)) ![1, 2, 3, 4, 5]
+      (Fin.strictMono_iff_lt_succ.2 fun i => by fin_cases i <;> decide)
+      (fun i => by rw [starNode_root45]; fin_cases i <;> decide) F
+  show ((tree45.toGlue star45_card col o).kind root45).slotSrc _ 3 = _
+  unfold NodeKind.slotSrc
+  rw [refl_root45 col o]
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  show ((tree45.toGlue star45_card col o).J root45 {1, 2, 4}, (tree45.toGlue star45_card col o).J root45 {0, 1, 4}) = _
+  rw [hJ _ {1, 3, 4} (by decide), hJ _ {1, 4, 5} (by decide)]
+
+lemma src_child_4 {c : Fin #star45} (hc : starNode star45 c = {0, 1, 3, 4, 5}) :
+    (tree45.toGlue star45_card col o).src c 4 = (col {3, 4, 5}, col {1, 3, 5}) := by
+  have hne : starNode star45 c ≠ {1, 2, 3, 4, 5} := by rw [hc]; decide
+  have hJ : ∀ F G, (F.image fun k => ![0, 1, 3, 4, 5] (Fin.rev k)) = G →
+      (tree45.toGlue star45_card col o).J c F = col G := by
+    intro F G hFG
+    rw [← hFG]
+    exact revJ_vertJ_eq col (star45_card _ (starNode_mem _ c)) ![0, 1, 3, 4, 5]
+      (Fin.strictMono_iff_lt_succ.2 fun i => by fin_cases i <;> decide)
+      (fun i => by rw [hc]; fin_cases i <;> decide) F
+  show ((tree45.toGlue star45_card col o).kind c).slotSrc _ 4 = _
+  unfold NodeKind.slotSrc
+  rw [refl_child col o hne]
+  simp only [↓reduceIte]
+  show ((tree45.toGlue star45_card col o).J c {0, 1, 2}, (tree45.toGlue star45_card col o).J c {0, 2, 3}) = _
+  rw [hJ _ {3, 4, 5} (by decide), hJ _ {1, 3, 5} (by decide)]
+
+end geom
+
+
+/-! ### The vertex values of the glued tree of `45` -/
+
+section nodeVal
+
+lemma crossPhase_eq_phase45 (θ : ℝ) (C : Finset (Fin 6) → ℕ) :
+    crossPhase (aHalf θ) (C {1, 3, 4}) (C {1, 4, 5}) (C {3, 4, 5}) (C {1, 3, 5}) = phase45 θ C := by
+  unfold crossPhase phase45
+  rw [Nat.add_comm (C {3, 4, 5}) (C {1, 3, 5}),
+    Nat.add_comm (C {3, 4, 5} * (C {3, 4, 5} + 2)) (C {1, 3, 5} * (C {1, 3, 5} + 2))]
+
+lemma phase45_congr (θ : ℝ) {C C' : Finset (Fin 6) → ℕ} (h : ∀ F : Finset (Fin 6), #F ≤ 3 → C' F = C F) :
+    phase45 θ C' = phase45 θ C := by
+  unfold phase45
+  rw [h {1, 3, 4} (by decide), h {1, 4, 5} (by decide), h {1, 3, 5} (by decide), h {3, 4, 5} (by decide)]
+
+variable {r : ℕ}
+
+lemma hagree45 (Cw Ct : Finset (Fin 6) → ℕ)
+    (hag : ∀ F, F ≠ {1, 2, 4, 5} → F ≠ {1, 3, 4, 5} → F ≠ {2, 3, 4, 5} → Ct F = Cw F)
+    (o : Finset (Fin 6) → ℤ) (n : Fin #star45) (m : Fin 5) :
+    Ct (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) =
+      Cw (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) ∨
+      m ∈ (tree45.toGlue star45_card Cw o).kidSet n ∨
+        (starNode star45 n ≠ tree45.root ∧ m = tree45.cslot star45_card n) := by
+  by_cases ht : treeTet (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m)
+  · right
+    rcases (treeTet_slot n m).1 ht with ⟨hn, hm⟩ | ⟨hn, hm⟩
+    · left
+      subst hn
+      rw [kidSet_root45]
+      have h5 := m.isLt
+      have : m = 2 ∨ m = 3 ∨ m = 4 := by
+        rcases (by omega : (m : ℕ) = 2 ∨ (m : ℕ) = 3 ∨ (m : ℕ) = 4) with h | h | h
+        · left; exact Fin.ext h
+        · right; left; exact Fin.ext h
+        · right; right; exact Fin.ext h
+      simpa using this
+    · right
+      refine ⟨ne_root45 hn, ?_⟩
+      rw [cslot_tree45 (ne_root45 hn)]
+      exact hm
+  · left
+    exact tree45_agree_slot Cw Ct hag n m ht
+
+/-- **The closed node of the glued tree of `45` on the assignment of a colouring** is its Crane–Yetter vertex, times the
+phase of the crossing at the one crossed node. -/
+lemma vVal_node45 (hr : 2 ≤ r) {c : Finset (Fin 6) → ℕ} (hout : star45OutAdm r c) (Cw Ct : Finset (Fin 6) → ℕ)
+    (o : Finset (Fin 6) → ℤ)
+    (hag : ∀ F, F ≠ {1, 2, 4, 5} → F ≠ {1, 3, 4, 5} → F ≠ {2, 3, 4, 5} → Ct F = Cw F)
+    (hCw : ∀ F, Cw F ≤ r - 2) (hCt : ∀ F, Ct F ≤ r - 2)
+    (hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → Ct F = c F) (h6 : sixW r Ct) (n : Fin #star45) :
+    tree45.vVal star45_card Cw o (-(Real.pi / r)) (tree45.gOf star45_card Cw o Ct) n =
+      (if starNode star45 n = {0, 1, 3, 4, 5} then phase45 (-(Real.pi / r)) Cw else 1) *
+        cyVertexAt r Ct (starNode star45 n) (o (starNode star45 n)) := by
+  have hQ := nodeQAdm hout hcol h6
+  have htri := tree45_agree_tri Cw Ct hag
+  have hadm : ∀ n : Fin #star45, Net15jAdmissible ((tree45.toGlue star45_card Cw o).J n)
+      (revI (vertI Ct (starNode star45 n) (star45_card _ (starNode_mem _ n)))) := fun n =>
+    (StarTree.net15jAdmissible_congr (StarTree.revJ_vertJ_congr Cw htri (starNode star45 n)
+      (star45_card _ (starNode_mem _ n)))).2 (net15jAdmissible_of_qAdm (hQ n))
+  have hinv : ((tree45.toGlue star45_card Cw o).kind n).inv = true ↔ o (starNode star45 n) ≠ 1 := by
+    show decide (o (starNode star45 n) ≠ 1) = true ↔ _
+    exact decide_eq_true_iff
+  have hJ : ∀ F, revJ (vertJ Ct (starNode star45 n) (star45_card _ (starNode_mem _ n))) F ≤ r - 2 := fun F => by
+    rw [revJ_vertJ_apply]; exact hCt _
+  have hI : ∀ m, revI (vertI Ct (starNode star45 n) (star45_card _ (starNode_mem _ n))) m ≤ r - 2 := fun m => by
+    rw [revI_vertI_apply]; exact hCt _
+  rcases node_cases n with e | e | e | e
+  · have hx : starNode star45 n = tree45.root ∨ tree45.xUp star45_card n = false := Or.inl e
+    rw [tree45.vVal_gOf' star45_card Cw o hpm45 hr Ct n hx htri (hagree45 Cw Ct hag o n) hadm hinv hJ hI (hQ n),
+      if_neg (by rw [e]; decide), one_mul]
+  · have hne : starNode star45 n ≠ {1, 2, 3, 4, 5} := by rw [e]; decide
+    have hx : starNode star45 n = tree45.root ∨ tree45.xUp star45_card n = false :=
+      Or.inr (by rw [xUp_tree45 hne, e]; decide)
+    rw [tree45.vVal_gOf' star45_card Cw o hpm45 hr Ct n hx htri (hagree45 Cw Ct hag o n) hadm hinv hJ hI (hQ n),
+      if_neg (by rw [e]; decide), one_mul]
+  · have hne : starNode star45 n ≠ {1, 2, 3, 4, 5} := by rw [e]; decide
+    have hxc : tree45.xUp star45_card n = true := by rw [xUp_tree45 hne, e]; decide
+    have hcr : starNode star45 n ≠ tree45.root := hne
+    have hag' : ∀ m, m ≠ tree45.cslot star45_card n →
+        Ct (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) =
+          Cw (slotTet (starNode star45 n) (star45_card _ (starNode_mem _ n)) m) ∨
+        m ∈ (tree45.toGlue star45_card Cw o).kidSet n := fun m hm => by
+      rcases hagree45 Cw Ct hag o n m with h | h | h
+      · exact Or.inl h
+      · exact Or.inr h
+      · exact absurd h.2 hm
+    have hJG : ∀ s, (tree45.toGlue star45_card Cw o).J n s ≤ r - 2 := fun s => by
+      show revJ (vertJ Cw (starNode star45 n) (star45_card _ (starNode_mem _ n))) s ≤ r - 2
+      rw [revJ_vertJ_apply]; exact hCw _
+    rw [tree45.vVal_gOf_crossed' star45_card Cw o hpm45 hr Ct n hcr hxc htri hag' hadm hJG hinv hJ hI (hQ n)]
+    rw [parentIdx_tree45 hne,
+      show tree45.pslot star45_card n = 3 from
+        Fin.ext (by rw [pslot_tree45 hne, if_neg (by rw [e]; decide), if_pos e]; rfl),
+      cslot_tree45 hne, src_root45_3 Cw o, src_child_4 Cw o e, if_pos e]
+    dsimp only
+    rw [crossPhase_eq_phase45]
+  · have hne : starNode star45 n ≠ {1, 2, 3, 4, 5} := by rw [e]; decide
+    have hx : starNode star45 n = tree45.root ∨ tree45.xUp star45_card n = false :=
+      Or.inr (by rw [xUp_tree45 hne, e]; decide)
+    rw [tree45.vVal_gOf' star45_card Cw o hpm45 hr Ct n hx htri (hagree45 Cw Ct hag o n) hadm hinv hJ hI (hQ n),
+      if_neg (by rw [e]; decide), one_mul]
+
+end nodeVal
+
+
+/-! ### The sum over the colours of the glued tetrahedra -/
+
+section heart
+
+variable {r : ℕ}
+
+lemma cot_agree {F G : Finset (Fin 6)} (hG : G ⊆ F)
+    (hF : F = {0, 1, 4, 5} ∨ F = {0, 2, 4, 5} ∨ F = {0, 3, 4, 5}) :
+    G ≠ {1, 2, 4, 5} ∧ G ≠ {1, 3, 4, 5} ∧ G ≠ {2, 3, 4, 5} := by
+  rcases hF with rfl | rfl | rfl <;> refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> (subst h; revert hG; decide)
+
+lemma star24Col_cot (c : Finset (Fin 6) → ℕ) (a b d e t₁ t₂ t₃ t₄ t₅ t₆ t₄' t₅' t₆' : ℕ) {F : Finset (Fin 6)}
+    (hF : F = {0, 1, 4, 5} ∨ F = {0, 2, 4, 5} ∨ F = {0, 3, 4, 5}) :
+    cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) F =
+      cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ t₄' t₅' t₆') F :=
+  cyTetWeight_congr r fun G hG => star24Col_congr_tree c a b d e t₁ t₂ t₃ t₄ t₅ t₆ t₄' t₅' t₆' (cot_agree hG hF)
+
+lemma prod_starNode (f : Finset (Fin 6) → ℂ) :
+    ∏ n : Fin #star45, f (starNode star45 n) = ∏ s ∈ star45, f s := by
+  rw [← Finset.prod_coe_sort star45 f]
+  exact Fintype.prod_equiv star45.equivFin.symm _ _ (fun n => rfl)
+
+/-- The tree weights and the four vertices of the star of `45`, in a colouring. -/
+noncomputable def treeTerm (r : ℕ) (o : Finset (Fin 6) → ℤ) (C : Finset (Fin 6) → ℕ) : ℂ :=
+  ((cyTetWeight r C {1, 2, 4, 5} : ℂ) * (cyTetWeight r C {1, 3, 4, 5} : ℂ) * (cyTetWeight r C {2, 3, 4, 5} : ℂ)) *
+    (cyVertexAt r C {1, 2, 3, 4, 5} (o {1, 2, 3, 4, 5}) * cyVertexAt r C {0, 2, 3, 4, 5} (o {0, 2, 3, 4, 5}) *
+      cyVertexAt r C {0, 1, 3, 4, 5} (o {0, 1, 3, 4, 5}) * cyVertexAt r C {0, 1, 2, 4, 5} (o {0, 1, 2, 4, 5}))
+
+lemma gE_starTet (c : Finset (Fin 6) → ℕ) (a b d e t₁ t₂ t₃ t₄ t₅ t₆ : ℕ) :
+    ∀ x ∈ treeE, gE t₄ t₅ t₆ x = star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆ (starTet star45_card x) := by
+  intro x hx
+  obtain ⟨n, m⟩ := x
+  obtain ⟨hn, hm⟩ := mem_treeE.1 hx
+  simp only at hn hm
+  subst hn
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+  rcases hm with rfl | rfl | rfl
+  · rw [gE_2, starTet_root45_2, star24Col_1245]
+  · rw [gE_3, starTet_root45_3, star24Col_1345]
+  · rw [gE_4, starTet_root45_4, star24Col_2345]
+
+lemma glueD_ite {N : ℕ} (G : GlueTree N) (θ : ℝ) (n : Fin N) :
+    (fun m => if m ∈ G.kidSet n then G.glueD θ 2 n m else G.nodeDumb θ n m) = G.glueD θ 2 n := by
+  funext m
+  by_cases hm : m ∈ G.kidSet n
+  · simp only [hm, ↓reduceIte]
+  · simp only [hm, ↓reduceIte]
+    have hk : G.kid n m = none := by
+      cases hkm : G.kid n m with
+      | none => rfl
+      | some x => exact absurd (by simp [GlueTree.kidSet, hkm]) hm
+    exact (G.glueD_of_kid_none θ hk 2).symm
+
+/-- **One term of the sum of the glued word**: the weights of the three glued tetrahedra at the colours of an
+assignment times the closed nodes on its channels are the phase of the crossing times the weight of the colouring. -/
+lemma term_eq (hr : 2 ≤ r) {c : Finset (Fin 6) → ℕ} (hout : star45OutAdm r c) (Cw Ct : Finset (Fin 6) → ℕ)
+    (o : Finset (Fin 6) → ℤ) (g : Fin #star45 × Fin 5 → ℕ)
+    (hag : ∀ F, F ≠ {1, 2, 4, 5} → F ≠ {1, 3, 4, 5} → F ≠ {2, 3, 4, 5} → Ct F = Cw F)
+    (hCw : ∀ F, Cw F ≤ r - 2) (hCt : ∀ F, Ct F ≤ r - 2)
+    (hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → Ct F = c F)
+    (hcot : cyTetWeight r Ct {0, 1, 4, 5} ≠ 0 ∧ cyTetWeight r Ct {0, 2, 4, 5} ≠ 0 ∧
+      cyTetWeight r Ct {0, 3, 4, 5} ≠ 0)
+    (hcolE : colE star45_card Cw treeE g = Ct) (hgE : ∀ x ∈ treeE, g x = Ct (starTet star45_card x)) :
+    (∏ x ∈ treeE, (cyTetWeight r (colE star45_card Cw treeE g) (starTet star45_card x) : ℂ)) *
+      ∏ n : Fin #star45, tree45.vVal star45_card Cw o (-(Real.pi / r))
+        (fun x => if x ∈ treeE then (tree45.toGlue star45_card Cw o).pairOf x (g x) else (0, 0)) n =
+    phase45 (-(Real.pi / r)) Cw * treeTerm r o Ct := by
+  have hg : (fun x => if x ∈ treeE then (tree45.toGlue star45_card Cw o).pairOf x (g x) else (0, 0)) =
+      tree45.gOf star45_card Cw o Ct := by
+    funext x
+    by_cases hx : x ∈ treeE
+    · have hk : x.2 ∈ (tree45.toGlue star45_card Cw o).kidSet x.1 := by
+        obtain ⟨hn, hm⟩ := mem_treeE.1 hx
+        rw [kidSet_tree45, if_pos hn]; exact hm
+      simp only [StarTree.gOf, hx, hk, ↓reduceIte, GlueTree.pairOf, hgE x hx]
+      rfl
+    · have hk : ¬ x.2 ∈ (tree45.toGlue star45_card Cw o).kidSet x.1 := by
+        intro hk
+        apply hx
+        rw [kidSet_tree45] at hk
+        by_cases hn : x.1 = root45
+        · rw [if_pos hn] at hk; exact mem_treeE.2 ⟨hn, hk⟩
+        · rw [if_neg hn] at hk; simp at hk
+      simp only [StarTree.gOf, hx, hk, ↓reduceIte]
+  have hprodE : ∏ x ∈ treeE, (cyTetWeight r Ct (starTet star45_card x) : ℂ) =
+      (cyTetWeight r Ct {1, 2, 4, 5} : ℂ) * (cyTetWeight r Ct {1, 3, 4, 5} : ℂ) *
+        (cyTetWeight r Ct {2, 3, 4, 5} : ℂ) := by
+    unfold treeE
+    rw [Finset.prod_insert (by simp), Finset.prod_insert (by simp), Finset.prod_singleton, starTet_root45_2,
+      starTet_root45_3, starTet_root45_4]
+    ring
+  rw [hcolE, hg, hprodE]
+  by_cases hW : cyTetWeight r Ct {1, 2, 4, 5} ≠ 0 ∧ cyTetWeight r Ct {1, 3, 4, 5} ≠ 0 ∧
+      cyTetWeight r Ct {2, 3, 4, 5} ≠ 0
+  · have h6 : sixW r Ct := by
+      intro F hF
+      simp only [sixTets, Finset.mem_insert, Finset.mem_singleton] at hF
+      rcases hF with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact hcot.1
+      · exact hcot.2.1
+      · exact hcot.2.2
+      · exact hW.1
+      · exact hW.2.1
+      · exact hW.2.2
+    have hv : ∀ n ∈ (Finset.univ : Finset (Fin #star45)), tree45.vVal star45_card Cw o (-(Real.pi / r))
+        (tree45.gOf star45_card Cw o Ct) n =
+        (if starNode star45 n = {0, 1, 3, 4, 5} then phase45 (-(Real.pi / r)) Cw else 1) *
+          cyVertexAt r Ct (starNode star45 n) (o (starNode star45 n)) :=
+      fun n _ => vVal_node45 hr hout Cw Ct o hag hCw hCt hcol h6 n
+    have hI : ∏ n : Fin #star45, (if starNode star45 n = {0, 1, 3, 4, 5} then phase45 (-(Real.pi / r)) Cw else 1) =
+        phase45 (-(Real.pi / r)) Cw := by
+      refine (prod_starNode (fun s => if s = {0, 1, 3, 4, 5} then phase45 (-(Real.pi / r)) Cw else 1)).trans ?_
+      rw [Finset.prod_ite_eq']
+      exact if_pos (by decide)
+    have hV : ∏ n : Fin #star45, cyVertexAt r Ct (starNode star45 n) (o (starNode star45 n)) =
+        cyVertexAt r Ct {1, 2, 3, 4, 5} (o {1, 2, 3, 4, 5}) * cyVertexAt r Ct {0, 2, 3, 4, 5} (o {0, 2, 3, 4, 5}) *
+          cyVertexAt r Ct {0, 1, 3, 4, 5} (o {0, 1, 3, 4, 5}) * cyVertexAt r Ct {0, 1, 2, 4, 5} (o {0, 1, 2, 4, 5}) := by
+      refine (prod_starNode (fun s => cyVertexAt r Ct s (o s))).trans ?_
+      unfold star45
+      rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+        Finset.prod_singleton]
+      ring
+    rw [Finset.prod_congr rfl hv, Finset.prod_mul_distrib, hI, hV]
+    unfold treeTerm
+    ring
+  · have hz : (cyTetWeight r Ct {1, 2, 4, 5} : ℂ) * (cyTetWeight r Ct {1, 3, 4, 5} : ℂ) *
+        (cyTetWeight r Ct {2, 3, 4, 5} : ℂ) = 0 := by
+      by_contra hne
+      apply hW
+      refine ⟨fun h => hne ?_, fun h => hne ?_, fun h => hne ?_⟩ <;> (rw [h]; simp)
+    rw [hz, zero_mul]
+    unfold treeTerm
+    rw [hz, zero_mul, mul_zero]
+
+/-- A colouring with all three tree weights nonzero and the cotree weights nonzero is admissible at every node. -/
+lemma hT_of_weights (hr : 2 ≤ r) {c : Finset (Fin 6) → ℕ} (hout : star45OutAdm r c) (Ct : Finset (Fin 6) → ℕ)
+    (o : Finset (Fin 6) → ℤ) (hcol : ∀ F, ¬ ({4, 5} : Finset (Fin 6)) ⊆ F → Ct F = c F)
+    (hcot : cyTetWeight r Ct {0, 1, 4, 5} ≠ 0 ∧ cyTetWeight r Ct {0, 2, 4, 5} ≠ 0 ∧
+      cyTetWeight r Ct {0, 3, 4, 5} ≠ 0)
+    (hne : treeTerm r o Ct ≠ 0) (n : Fin #star45) :
+    Net15jAdmissible ((tree45.toGlue star45_card Ct o).J n) ((tree45.toGlue star45_card Ct o).I n) := by
+  unfold treeTerm at hne
+  have hW := left_ne_zero_of_mul hne
+  obtain ⟨hW12, hW3⟩ := mul_ne_zero_iff.1 hW
+  obtain ⟨hW1, hW2⟩ := mul_ne_zero_iff.1 hW12
+  have h6 : sixW r Ct := by
+    intro F hF
+    simp only [sixTets, Finset.mem_insert, Finset.mem_singleton] at hF
+    rcases hF with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hcot.1
+    · exact hcot.2.1
+    · exact hcot.2.2
+    · exact_mod_cast hW1
+    · exact_mod_cast hW2
+    · exact_mod_cast hW3
+  exact net15jAdmissible_of_qAdm (nodeQAdm hout hcol h6 n)
+
+end heart
+
+
+/-! ### The core identity -/
+
+section core
+
+variable {r : ℕ}
+
+/-- The hypotheses on the colours of the local sum of the star of `45`. -/
+structure S45 (r : ℕ) (c : Finset (Fin 6) → ℕ) (a b d e t₁ t₂ t₃ : ℕ) : Prop where
+  hr3 : 3 ≤ r
+  hc : ∀ F, c F ≤ r - 2
+  hout : star45OutAdm r c
+  ha : a ≤ r - 2
+  hb : b ≤ r - 2
+  hd : d ≤ r - 2
+  he : e ≤ r - 2
+  ht₁ : t₁ ≤ r - 2
+  ht₂ : t₂ ≤ r - 2
+  ht₃ : t₃ ≤ r - 2
+
+lemma S45.le {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃) {t₄ t₅ t₆ : ℕ}
+    (h4 : t₄ ≤ r - 2) (h5 : t₅ ≤ r - 2) (h6 : t₆ ≤ r - 2) :
+    ∀ F, star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆ F ≤ r - 2 :=
+  star24Col_le h.hc h.ha h.hb h.hd h.he h.ht₁ h.ht₂ h.ht₃ h4 h5 h6
+
+/-- The three cotree tetrahedra have nonzero weight. -/
+def CotW (r : ℕ) (C : Finset (Fin 6) → ℕ) : Prop :=
+  cyTetWeight r C {0, 1, 4, 5} ≠ 0 ∧ cyTetWeight r C {0, 2, 4, 5} ≠ 0 ∧ cyTetWeight r C {0, 3, 4, 5} ≠ 0
+
+lemma CotW_star24Col {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (hc : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0))
+    (t₄ t₅ t₆ : ℕ) : CotW r (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) := by
+  obtain ⟨h1, h2, h3⟩ := hc
+  refine ⟨?_, ?_, ?_⟩
+  · rw [star24Col_cot c a b d e t₁ t₂ t₃ t₄ t₅ t₆ 0 0 0 (Or.inl rfl)]; exact h1
+  · rw [star24Col_cot c a b d e t₁ t₂ t₃ t₄ t₅ t₆ 0 0 0 (Or.inr (Or.inl rfl))]; exact h2
+  · rw [star24Col_cot c a b d e t₁ t₂ t₃ t₄ t₅ t₆ 0 0 0 (Or.inr (Or.inr rfl))]; exact h3
+
+lemma phase45_ne_zero (θ : ℝ) (C : Finset (Fin 6) → ℕ) : phase45 θ C ≠ 0 := by
+  unfold phase45
+  exact mul_ne_zero (zpow_ne_zero _ (by norm_num)) (zpow_ne_zero _ (Units.ne_zero _))
+
+lemma cyStarW_45_eq (o : Finset (Fin 6) → ℤ) (col : Finset (Fin 6) → ℕ) :
+    cyStarW r {4, 5} {4, 5}ᶜ o col =
+      ((tlDelta r (col {0, 4, 5}) : ℂ) * (tlDelta r (col {1, 4, 5}) : ℂ) * (tlDelta r (col {2, 4, 5}) : ℂ) *
+        (tlDelta r (col {3, 4, 5}) : ℂ)) *
+      ((cyTetWeight r col {0, 1, 4, 5} : ℂ) * (cyTetWeight r col {0, 2, 4, 5} : ℂ) *
+        (cyTetWeight r col {0, 3, 4, 5} : ℂ)) * treeTerm r o col := by
+  rw [cyStarW_45]; rfl
+
+/-- **The glued word as a sum over the colours of the glued tetrahedra**, when some colouring of them is admissible at
+every node. -/
+lemma closedVal_glue_pos {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
+    (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0)) {w₄ w₅ w₆ : ℕ} (hw4 : w₄ ≤ r - 2) (hw5 : w₅ ≤ r - 2)
+    (hw6 : w₆ ≤ r - 2)
+    (hT : ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
+      ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n)) :
+    closedVal ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1))).glueWord
+        (-(Real.pi / r)) 2 root45) =
+      phase45 (-(Real.pi / r)) (star24Col c a b d e t₁ t₂ t₃ 0 0 0) *
+        ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
+          treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) := by
+  have hr : 2 ≤ r := by have := h.hr3; omega
+  have hCw := h.le hw4 hw5 hw6
+  have hag0 : ∀ F, F ≠ {1, 2, 4, 5} → F ≠ {1, 3, 4, 5} → F ≠ {2, 3, 4, 5} →
+      star24Col c a b d e t₁ t₂ t₃ 0 0 0 F = star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆ F :=
+    fun F h1 h2 h3 => star24Col_congr_tree c a b d e t₁ t₂ t₃ 0 0 0 w₄ w₅ w₆ ⟨h1, h2, h3⟩
+  set Cw := star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆ with hCwd
+  rw [glueWord_tree45_indep Cw (star24Col c a b d e t₁ t₂ t₃ 0 0 0) hag0 (o33 (-1)) (-(Real.pi / r))]
+  have h2 : (tree45.toGlue star45_card Cw (o33 (-1))).glueWord (-(Real.pi / r)) 2 root45 =
+      ((tree45.toGlue star45_card Cw (o33 (-1))).kind root45).word
+        ((tree45.toGlue star45_card Cw (o33 (-1))).J root45) (-(Real.pi / r))
+        (fun m => if m ∈ (tree45.toGlue star45_card Cw (o33 (-1))).kidSet root45 then
+          (tree45.toGlue star45_card Cw (o33 (-1))).glueD (-(Real.pi / r)) 2 root45 m
+          else (tree45.toGlue star45_card Cw (o33 (-1))).nodeDumb (-(Real.pi / r)) root45 m) := by
+    unfold GlueTree.glueWord
+    rw [glueD_ite]
+  rw [h2]
+  have hJ : ∀ n s, (tree45.toGlue star45_card Cw (o33 (-1))).J n s ≤ r - 2 := fun n s => by
+    show revJ (vertJ Cw (starNode star45 n) (star45_card _ (starNode_mem _ n))) s ≤ r - 2
+    rw [revJ_vertJ_apply]; exact hCw _
+  have hI : ∀ n m, (tree45.toGlue star45_card Cw (o33 (-1))).I n m ≤ r - 2 := fun n m => by
+    show revI (vertI Cw (starNode star45 n) (star45_card _ (starNode_mem _ n))) m ≤ r - 2
+    rw [revI_vertI_apply]; exact hCw _
+  have hd : ∀ n : Fin #star45, tree45.depth (starNode star45 n) < 2 := fun n => by
+    by_cases hn : starNode star45 n = {1, 2, 3, 4, 5}
+    · rw [root45_unique hn, depth_root45]; norm_num
+    · rw [depth_child hn]; norm_num
+  rw [tree45.toGlue_closedVal_eq_rangeSum star45_card Cw (o33 (-1)) hpm45 hT h.hr3 hJ hI root45 starNode_root45 2 hd,
+    subE_tree45 Cw (o33 (-1))]
+  refine (sum_asgn_treeE (r - 1) _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun t₆ ht₆ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun t₅ ht₅ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun t₄ ht₄ => ?_
+  rw [Finset.mem_range] at ht₄ ht₅ ht₆
+  have hCt := h.le (by omega : t₄ ≤ r - 2) (by omega : t₅ ≤ r - 2) (by omega : t₆ ≤ r - 2)
+  rw [phase45_congr (-(Real.pi / r)) (tree45_agree_tri Cw (star24Col c a b d e t₁ t₂ t₃ 0 0 0) hag0)]
+  exact term_eq hr h.hout Cw (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) (o33 (-1)) (gE t₄ t₅ t₆)
+    (fun F h1 h2 h3 => star24Col_congr_tree c a b d e t₁ t₂ t₃ t₄ t₅ t₆ w₄ w₅ w₆ ⟨h1, h2, h3⟩) hCw hCt
+    (fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ t₄ t₅ t₆ hF) (CotW_star24Col hcot t₄ t₅ t₆)
+    (by rw [hCwd, colE_treeE_star24Col, gE_2, gE_3, gE_4]) (gE_starTet c a b d e t₁ t₂ t₃ t₄ t₅ t₆)
+
+/-- **When no colouring of the glued tetrahedra is admissible at every node, the glued word is `0`** (not proved here:
+`ASSUMPTION`). -/
+lemma closedVal_glue_zero {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
+    (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0))
+    (hno : ¬ ∃ w₄ w₅ w₆ : ℕ, w₄ ≤ r - 2 ∧ w₅ ≤ r - 2 ∧ w₆ ≤ r - 2 ∧
+      ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
+        ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n)) :
+    closedVal ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1))).glueWord
+        (-(Real.pi / r)) 2 root45) = 0 := by
+  sorry
+
+lemma treeTerm_zero {c : Finset (Fin 6) → ℕ} {a b d e t₁ t₂ t₃ : ℕ} (h : S45 r c a b d e t₁ t₂ t₃)
+    (hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0))
+    (hno : ¬ ∃ w₄ w₅ w₆ : ℕ, w₄ ≤ r - 2 ∧ w₅ ≤ r - 2 ∧ w₆ ≤ r - 2 ∧
+      ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
+        ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n))
+    {t₄ t₅ t₆ : ℕ} (h4 : t₄ ≤ r - 2) (h5 : t₅ ≤ r - 2) (h6 : t₆ ≤ r - 2) :
+    treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) = 0 := by
+  by_contra hne
+  have hr : 2 ≤ r := by have := h.hr3; omega
+  exact hno ⟨t₄, t₅, t₆, h4, h5, h6, hT_of_weights hr h.hout _ (o33 (-1))
+    (fun F hF => star24Col_of_not_subset c a b d e t₁ t₂ t₃ t₄ t₅ t₆ hF) (CotW_star24Col hcot t₄ t₅ t₆) hne⟩
+
+lemma cancel_phase {P S Q : ℂ} (hP : P ≠ 0) (Y : ℂ) (hY : Y = Q) : Y * S = Q * P⁻¹ * (P * S) := by
+  subst hY; field_simp
+
 /-- **Core of the identity.** For fixed colours of the four inner triangles and the three cotree tetrahedra, the sum
 over the colours of the three glued tetrahedra of the weight of the star is the weight of the cotree times the inverse
 phase times the closed value of the glued word. -/
-lemma star45_core {r : ℕ} (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2) (hout : star45OutAdm r c)
+lemma star45_core (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2) (hout : star45OutAdm r c)
     (a b d e t₁ t₂ t₃ : ℕ) (ha : a ≤ r - 2) (hb : b ≤ r - 2) (hd : d ≤ r - 2) (he : e ≤ r - 2) (ht₁ : t₁ ≤ r - 2)
     (ht₂ : t₂ ≤ r - 2) (ht₃ : t₃ ≤ r - 2) :
     ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
@@ -723,7 +1258,58 @@ lemma star45_core {r : ℕ} (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : �
           closedVal (BWord.eval (aHalf (-(Real.pi / r))) (star24Col c a b d e t₁ t₂ t₃ 0 0 0)
             ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1))).glueBand
               (StarTree.faceLabs star45_card) (StarTree.tetLabs star45_card) 2 root45)) := by
-  sorry
+  have h : S45 r c a b d e t₁ t₂ t₃ := ⟨hr3, hc, hout, ha, hb, hd, he, ht₁, ht₂, ht₃⟩
+  rw [tree45.eval_glueBand_toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ 0 0 0) (o33 (-1))]
+  have hL : ∀ t₄ t₅ t₆ : ℕ, cyStarW r {4, 5} {4, 5}ᶜ (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) =
+      ((tlDelta r a : ℂ) * (tlDelta r b : ℂ) * (tlDelta r d : ℂ) * (tlDelta r e : ℂ)) *
+        ((cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 1, 4, 5} : ℂ) *
+          (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 2, 4, 5} : ℂ) *
+          (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 3, 4, 5} : ℂ)) *
+        treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) := by
+    intro t₄ t₅ t₆
+    rw [cyStarW_45_eq, star24Col_045, star24Col_145, star24Col_245, star24Col_345,
+      star24Col_cot c a b d e t₁ t₂ t₃ t₄ t₅ t₆ 0 0 0 (Or.inl rfl),
+      star24Col_cot c a b d e t₁ t₂ t₃ t₄ t₅ t₆ 0 0 0 (Or.inr (Or.inl rfl)),
+      star24Col_cot c a b d e t₁ t₂ t₃ t₄ t₅ t₆ 0 0 0 (Or.inr (Or.inr rfl))]
+  have hLHS : ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
+      cyStarW r {4, 5} {4, 5}ᶜ (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) =
+      (((tlDelta r a : ℂ) * (tlDelta r b : ℂ) * (tlDelta r d : ℂ) * (tlDelta r e : ℂ)) *
+        ((cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 1, 4, 5} : ℂ) *
+          (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 2, 4, 5} : ℂ) *
+          (cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 3, 4, 5} : ℂ))) *
+        ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
+          treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) := by
+    simp only [hL]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun t₆ _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun t₅ _ => ?_
+    rw [Finset.mul_sum]
+  rw [hLHS]
+  by_cases hcot : CotW r (star24Col c a b d e t₁ t₂ t₃ 0 0 0)
+  · by_cases hw : ∃ w₄ w₅ w₆ : ℕ, w₄ ≤ r - 2 ∧ w₅ ≤ r - 2 ∧ w₆ ≤ r - 2 ∧
+        ∀ n, Net15jAdmissible ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).J n)
+          ((tree45.toGlue star45_card (star24Col c a b d e t₁ t₂ t₃ w₄ w₅ w₆) (o33 (-1))).I n)
+    · obtain ⟨w₄, w₅, w₆, hw4, hw5, hw6, hT⟩ := hw
+      rw [closedVal_glue_pos h hcot hw4 hw5 hw6 hT]
+      exact cancel_phase (phase45_ne_zero _ _) _ (by ring)
+    · rw [closedVal_glue_zero h hcot hw, mul_zero]
+      have hS : ∑ t₆ ∈ range (r - 1), ∑ t₅ ∈ range (r - 1), ∑ t₄ ∈ range (r - 1),
+          treeTerm r (o33 (-1)) (star24Col c a b d e t₁ t₂ t₃ t₄ t₅ t₆) = 0 :=
+        Finset.sum_eq_zero fun t₆ ht₆ => Finset.sum_eq_zero fun t₅ ht₅ => Finset.sum_eq_zero fun t₄ ht₄ =>
+          treeTerm_zero h hcot hw (by have := Finset.mem_range.1 ht₄; omega)
+            (by have := Finset.mem_range.1 ht₅; omega) (by have := Finset.mem_range.1 ht₆; omega)
+      rw [hS, mul_zero]
+  · have hz : cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 1, 4, 5} = 0 ∨
+        cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 2, 4, 5} = 0 ∨
+        cyTetWeight r (star24Col c a b d e t₁ t₂ t₃ 0 0 0) {0, 3, 4, 5} = 0 := by
+      by_contra hall
+      push_neg at hall
+      exact hcot ⟨hall.1, hall.2.1, hall.2.2⟩
+    rcases hz with hz | hz | hz <;> simp [hz]
+
+end core
+
 
 /-- **The after side of case 0123 as a glued band word** (statement; proof pending): the local sum of the star of `45`
 is the sum over the colours `a, b, d, e` of the inner triangles `045, 145, 245, 345` and `t₁, t₂, t₃` of the cotree

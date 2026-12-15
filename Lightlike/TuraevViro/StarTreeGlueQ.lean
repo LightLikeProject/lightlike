@@ -1,5 +1,6 @@
 import Lightlike.TuraevViro.CraneYetterCrossRemove
 import Lightlike.TuraevViro.CraneYetterVertexZero
+import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 
 /-!
 # Glued trees: independence of the colours of the glued tetrahedra, and nodes on the assignment of a colouring
@@ -244,6 +245,50 @@ lemma net15jAdmissible_of_qAdm {r : ℕ} {J : Finset (Fin 5) → ℕ} {I : Fin 5
 
 end qadm
 
+section twistRatio
+
+/-- **The phase of a crossed slot**: `(-1)^((u + v - p₁ - p₂)/2) a^((p₁(p₁+2) + p₂(p₂+2) - u(u+2) - v(v+2))/2)`. -/
+noncomputable def crossPhase (a : ℂˣ) (u v p₁ p₂ : ℕ) : ℂ :=
+  (-1 : ℂ) ^ ((((u + v : ℕ) : ℤ) - ((p₁ + p₂ : ℕ) : ℤ)) / 2) *
+    ((a : ℂˣ) : ℂ) ^ ((((p₁ * (p₁ + 2) + p₂ * (p₂ + 2) : ℕ) : ℤ) - ((u * (u + 2) + v * (v + 2) : ℕ) : ℤ)) / 2)
+
+/-- **The ratio of the twist eigenvalues of the two ends of a crossed slot is a phase**: for the channels `arms15 u v e`
+and `arms15 p₁ p₂ e` of two triads with the same band `e`,
+`λ(u, v; i) λ(p₁, p₂; j)⁻¹ = (-1)^((u + v - p₁ - p₂)/2) a^((p₁(p₁+2) + p₂(p₂+2) - u(u+2) - v(v+2))/2)`. -/
+lemma twistRatio (a : ℂˣ) {u v p₁ p₂ e : ℕ} (h1 : IsTriad u v e) (h2 : IsTriad p₁ p₂ e) :
+    twistEig a u v (arms15 u v e) * (twistEig a p₁ p₂ (arms15 p₁ p₂ e))⁻¹ = crossPhase a u v p₁ p₂ := by
+  unfold crossPhase
+  obtain ⟨i, hi⟩ : ∃ i, i = arms15 u v e := ⟨_, rfl⟩
+  obtain ⟨j, hj⟩ : ∃ j, j = arms15 p₁ p₂ e := ⟨_, rfl⟩
+  unfold IsTriad at h1 h2
+  unfold arms15 at hi hj
+  have hi2 : 2 * i + e = u + v := by omega
+  have hj2 : 2 * j + e = p₁ + p₂ := by omega
+  rw [show arms15 u v e = i from hi.symm, show arms15 p₁ p₂ e = j from hj.symm,
+    twistEig_eq_zpow a (by omega : i ≤ u) (by omega : i ≤ v),
+    twistEig_eq_zpow a (by omega : j ≤ p₁) (by omega : j ≤ p₂)]
+  have e1 : (((u + v : ℕ) : ℤ) - ((p₁ + p₂ : ℕ) : ℤ)) / 2 = (i : ℤ) - j := by
+    have : (((u + v : ℕ) : ℤ) - ((p₁ + p₂ : ℕ) : ℤ)) = 2 * ((i : ℤ) - j) := by push_cast; omega
+    rw [this]; omega
+  have hp2 : (p₂ : ℤ) = 2 * j + u + v - 2 * i - p₁ := by omega
+  have e2 : (((p₁ * (p₁ + 2) + p₂ * (p₂ + 2) : ℕ) : ℤ) - ((u * (u + 2) + v * (v + 2) : ℕ) : ℤ)) / 2 =
+      ((((p₁ : ℤ) + 2) * j - ((p₁ : ℤ) - 2 * j) * ((p₂ : ℤ) - j))) -
+        ((((u : ℤ) + 2) * i - ((u : ℤ) - 2 * i) * ((v : ℤ) - i))) := by
+    have : (((p₁ * (p₁ + 2) + p₂ * (p₂ + 2) : ℕ) : ℤ) - ((u * (u + 2) + v * (v + 2) : ℕ) : ℤ)) =
+        2 * (((((p₁ : ℤ) + 2) * j - ((p₁ : ℤ) - 2 * j) * ((p₂ : ℤ) - j))) -
+          ((((u : ℤ) + 2) * i - ((u : ℤ) - 2 * i) * ((v : ℤ) - i)))) := by
+      push_cast
+      rw [hp2]
+      ring
+    rw [this]; omega
+  rw [e1, e2]
+  have ha : (a : ℂ) ≠ 0 := a.ne_zero
+  have hm : (-1 : ℂ) ≠ 0 := by norm_num
+  rw [zpow_sub₀ hm, zpow_sub₀ ha, inv_zpow, inv_zpow]
+  field_simp
+
+end twistRatio
+
 namespace StarTree
 
 variable {V : Type*} [LinearOrder V] {S : Finset (Finset V)} (T : StarTree S) (hS : ∀ s ∈ S, #s = 5)
@@ -314,13 +359,9 @@ theorem vVal_gOf_crossed' (hpm : ∀ t : Finset V, ∀ a ∈ S, ∀ b ∈ S, ∀
     (hQ : Net15jQAdm r (revJ (vertJ col' (starNode S c) (hS _ (starNode_mem S c))))
       (revI (vertI col' (starNode S c) (hS _ (starNode_mem S c))))) :
     T.vVal hS col o (-(Real.pi / r)) (T.gOf hS col o col') c =
-      twistEig (aHalf (-(Real.pi / r))) ((T.toGlue hS col o).src (T.parentIdx c) (T.pslot hS c)).1
-          ((T.toGlue hS col o).src (T.parentIdx c) (T.pslot hS c)).2
-          (T.gOf hS col o col' (T.parentIdx c, T.pslot hS c)).1 *
-        (twistEig (aHalf (-(Real.pi / r))) ((T.toGlue hS col o).src c (T.cslot hS c)).1
-          ((T.toGlue hS col o).src c (T.cslot hS c)).2
-          ((T.toGlue hS col o).endChan (T.parentIdx c) (T.pslot hS c)
-            (T.gOf hS col o col' (T.parentIdx c, T.pslot hS c)).1))⁻¹ *
+      crossPhase (aHalf (-(Real.pi / r))) ((T.toGlue hS col o).src (T.parentIdx c) (T.pslot hS c)).1
+          ((T.toGlue hS col o).src (T.parentIdx c) (T.pslot hS c)).2 ((T.toGlue hS col o).src c (T.cslot hS c)).1
+          ((T.toGlue hS col o).src c (T.cslot hS c)).2 *
         cyVertexAt r col' (starNode S c) (o (starNode S c)) := by
   set θ₀ := -(Real.pi / r) with hθdef
   have hθ₀ : IsRootAngle r θ₀ := Or.inr rfl
@@ -415,8 +456,14 @@ theorem vVal_gOf_crossed' (hpm : ∀ t : Finset V, ∀ a ∈ S, ∀ b ∈ S, ∀
         (revI (vertI col' (starNode S c) (hS _ (starNode_mem S c)))) θ₀ m)) =
       cyVertexAt r col' (starNode S c) (o (starNode S c)) :=
     T.closedVal_colDumb_eq_cyVertexAt' hS col o hr col' c htri (hadm c) hinv hJ hI hQ
+  have hfin : twistEig (aHalf θ₀) u v i * (twistEig (aHalf θ₀) p₁ p₂ (arms15 p₁ p₂ e))⁻¹ =
+      crossPhase (aHalf θ₀) u v p₁ p₂ := by
+    rw [hie]
+    refine twistRatio _ ?_ ?_
+    · unfold IsTriad at tT ⊢; omega
+    · exact tS
   unfold vVal
-  rw [hvw, key, hcd, Function.update_eq_self, hjj, hcv]
+  rw [hvw, key, hcd, Function.update_eq_self, hcv, hfin]
 
 end StarTree
 
