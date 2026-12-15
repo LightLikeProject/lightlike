@@ -8,7 +8,7 @@
   tier: frontier
   source:
     refs:
-      - {ref: bdfgh-2009, location: "eq. (21)", check: "vector geometry"}
+      - {ref: bdfgh-2009, location: "Section 4", check: "Asymptotic formula"}
   review: kernel-checked
   note: "Case 2 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann for 0 < γ < 1. IsVectorGeometry is the source's definition of a vector geometry; a vector geometry solves (45) (IsVectorGeometry.exists_solution, through the lift of SO(3) to SU(2)), and its data close. With the EPRL spins n, m positive multiples of the vector-geometry spins k, even node sums, one solution class c of (45) in the gauge c₄ = 1 and det(−H) ≠ 0 for both factors, | |f4(λ)| − (2π/λ)^12 N | = O(λ^{-13}) (eprlCoh_vectorGeometry), with N = 2^8 / ((4π)^16 √|det(−H_n) det(−H_m)|) (eprlCoh_vectorGeometry_det). N has the form of their eq. (69) with H in the chart of hessAmp; its equality with the source's N (the normalisation of H({X,X})) is not compared. Route: one solution class gives sixteen sign points as the maximum set of the gauge-fixed integrand, each a critical point by closure, and stationary phase over a finite maximum set (coh15j_oneClass). Differences from the source: (1) the uniqueness hypothesis above (narrower); (2) det H ≠ 0 is a hypothesis, which the source assumes for its stationary phase (section 5.1); (3) as in the source, only the modulus is stated. Non-vacuity: a concrete vector geometry with integer edge vectors and n = 4k, m = 2k (vg_hyps, with non-degenerate tetrahedra, vg_nondegenerate); its uniqueness and det H ≠ 0 are numerical evidence (scripts/asymptotics/vector_geometry_check.py, with a 4-simplex control that has two solution classes)."
   since: unreleased
