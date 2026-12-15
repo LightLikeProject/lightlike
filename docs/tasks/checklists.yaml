@@ -108,7 +108,7 @@ milestones:
         kind: piece
         text: "Future causal, future timelike and inextendible future timelike curves are defined"
         decls: [Lightlike.Causal.IsFutureCausalCurve, Lightlike.Causal.IsFutureTimelikeCurve, Lightlike.Causal.IsInextendibleFutureTimelike]
-        gap: "IsFutureTimelikeCurve adds an ε-margin on every compact subinterval to the a.e. timelike velocity, and equality of the resulting I⁺ with the plain definition is open (T-GE2-P19)"
+        gap: "IsFutureTimelikeCurve adds an ε-margin on every compact subinterval to the a.e. timelike velocity; that the resulting I⁺ equals the I⁺ of piecewise smooth future timelike curves, the definition of Minguzzi–Sánchez (gr-qc/0609119, §2), is not proved"
       - id: p3
         kind: piece
         text: "The chronological and causal futures are defined"
