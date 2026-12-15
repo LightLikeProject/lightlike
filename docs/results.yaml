@@ -4997,15 +4997,15 @@
   note: "GE3 (G1-005), the FLRW check: on the open FLRW manifold an integral curve of ∂_t with Ric(∂_t,∂_t) ≥ 0 along it and ȧ/a ≤ -h < 0 at the start has L ≤ 1/h (hawking_bound_flrw, Hubble-time bound). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
 - id: LL-0367
-  title: "Focusing with twist: if the expansion obeys Θ' ≤ −(Θ² − b²)/m on [0, L) and Θ(0) < −b then L ≤ m/(−b − Θ(0))"
+  title: "Focusing with twist: for m > 0 and b ≥ 0, if the expansion obeys Θ' ≤ −(Θ² − b²)/m on [0, L) and Θ(0) < −b then L ≤ m/(−b − Θ(0))"
   area: Spacetime
   file: Lightlike/Spacetime/Raychaudhuri/TwistFocusing.lean
-  decls: [Lightlike.focusing_twisted]
+  decls: [Lightlike.focusing_twisted, Lightlike.focusing_twisted_fails_of_neg_b, Lightlike.focusing_twisted_fails_of_nonpos_m]
   status: proven
   tier: established
   source: structural
   review: kernel-checked
-  note: "GE3 (G1-005), the twisted Raychaudhuri inequality: for m > 0 and b ≥ 0, if Θ' ≤ -(Θ² - b²)/m on [0,L) and Θ(0) < -b then L ≤ m/(-b - Θ(0)); with b = √m ω this is the inequality with rotation. The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
+  note: "GE3 (G1-005), the twisted Raychaudhuri inequality: for m > 0 and b ≥ 0, if Θ' ≤ -(Θ² - b²)/m on [0,L) and Θ(0) < -b then L ≤ m/(-b - Θ(0)); with b = √m ω this is the inequality with rotation. Both conditions are needed, at every excluded (m, b): for every m > 0 and b < 0 the statement fails with Θ ≡ 0 and L = m/(-b) + 1 (focusing_twisted_fails_of_neg_b), and for every m ≤ 0 and every b it fails with Θ ≡ -|b| - 1 and L = 1 (focusing_twisted_fails_of_nonpos_m). The comparison with the source is pending in the registry (the location cited is the only recorded verified one; the docstring of the Lean file claims no equation number)."
   since: unreleased
 - id: LL-0368
   title: "The Klein–Gordon field satisfies the null energy condition for every potential, while a constant field with negative potential violates the weak energy condition although it satisfies the null condition"
