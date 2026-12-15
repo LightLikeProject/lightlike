@@ -2460,6 +2460,7 @@ import Lightlike.Spacetime.EHManifold.Retraction
 import Lightlike.Spacetime.EHManifold.ShearCalculus
 import Lightlike.Spacetime.EHManifold.ShearMap
 import Lightlike.Spacetime.EHManifold.SmallT
+import Lightlike.Spacetime.EHManifold.SurfaceCritical
 import Lightlike.Spacetime.EHManifold.TensorVariation
 import Lightlike.Spacetime.EHManifold.TestField
 import Lightlike.Spacetime.EHManifold.Tests

@@ -619,8 +619,8 @@ milestones:
       - id: t2
         kind: trust
         text: "In two dimensions the variation of ∫√g R vanishes (Gauss-Bonnet)"
-        decls: [Lightlike.isEHCritical_two_dim, Lightlike.einsteinUp_two_dim]
-        gap: "the Lean result is the vanishing of the variation for Λ = 0 on coordinate ℝ² with compactly supported variations; the Gauss–Bonnet form (∫√g R = 4πχ on a closed surface) is not proved"
+        decls: [Lightlike.isEHCritical_two_dim, Lightlike.einsteinUp_two_dim, Lightlike.eh_first_variation_surface, Lightlike.eh_first_variation_closed_surface]
+        gap: "the Gauss–Bonnet value ∫√g R = 4πχ on a closed orientable surface (Grumiller–Kummer–Vassilevich (1.50): 8π(1 − γ)) is not proved; the vanishing of the variation is proved on every 2-manifold (eh_first_variation_surface, eh_first_variation_closed_surface)"
         hint: "Λ = 0, coordinate ℝ²."
       - id: t3
         kind: trust
