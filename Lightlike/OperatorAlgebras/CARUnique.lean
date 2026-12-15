@@ -716,6 +716,32 @@ theorem nontrivial_and_isIrreducibleCAR_iff (h : IsCAROn φ) :
     have hE : Nontrivial E := ⟨⟨(v : E), 0, fun h0 => hv (Subtype.ext h0)⟩⟩
     exact ⟨hE, (isIrreducibleCAR_iff h).2 h1⟩
 
+/-- On the zero space every family of operators is a representation of the CAR: both conditions are equations
+between vectors of `E = {0}`. -/
+theorem isCAROn_of_subsingleton [Subsingleton E] {m : ℕ} (ψ : Fin m → (E →L[ℂ] E)) : IsCAROn ψ where
+  symm b v w := by rw [Subsingleton.elim v 0, Subsingleton.elim w 0]; simp
+  anticomm a b := by ext v; exact Subsingleton.elim _ _
+
+/-- **Theorem 10 (1) as written fails at `E = {0}`** (Dereziński, p. 17, "irreducible iff `K = ℂ`"): on the zero
+space every family is a representation of the CAR and irreducible (`isIrreducibleCAR_of_subsingleton`), but its
+multiplicity space `K` is `{0}`, of dimension `0`. So the iff of `isIrreducibleCAR_iff` needs `E ≠ {0}`, and the
+strongest form for every `E` is `nontrivial_and_isIrreducibleCAR_iff`. -/
+theorem not_isIrreducibleCAR_iff_finrank_one_of_subsingleton [Subsingleton E] (ψ : Fin (2 * n) → (E →L[ℂ] E)) :
+    IsCAROn ψ ∧ IsIrreducibleCAR ψ ∧ Module.finrank ℂ (carVacuum ψ) = 0 ∧
+      ¬ (IsIrreducibleCAR ψ ↔ Module.finrank ℂ (carVacuum ψ) = 1) := by
+  have : Subsingleton (carVacuum ψ) := ⟨fun x y => Subtype.ext (Subsingleton.elim _ _)⟩
+  have h0 : Module.finrank ℂ (carVacuum ψ) = 0 := Module.finrank_zero_of_subsingleton
+  refine ⟨isCAROn_of_subsingleton ψ, isIrreducibleCAR_of_subsingleton ψ, h0, fun h => ?_⟩
+  have := h.1 (isIrreducibleCAR_of_subsingleton ψ)
+  omega
+
+/-- The counterexample is not vacuous: the zero family on `ℂ⁰` over `ℝ²`. -/
+example : ∃ ψ : Fin (2 * 1) → (EuclideanSpace ℂ (Fin 0) →L[ℂ] EuclideanSpace ℂ (Fin 0)),
+    IsCAROn ψ ∧ IsIrreducibleCAR ψ ∧ ¬ (IsIrreducibleCAR ψ ↔ Module.finrank ℂ (carVacuum ψ) = 1) :=
+  ⟨0, (not_isIrreducibleCAR_iff_finrank_one_of_subsingleton 0).1,
+    (not_isIrreducibleCAR_iff_finrank_one_of_subsingleton 0).2.1,
+    (not_isIrreducibleCAR_iff_finrank_one_of_subsingleton 0).2.2.2⟩
+
 end Hilbert
 
 open scoped InnerProductSpace Kronecker
