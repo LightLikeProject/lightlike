@@ -51,12 +51,30 @@ noncomputable def phase45 (θ : ℝ) (col : Finset (Fin 6) → ℕ) : ℂ :=
     ((aHalf θ : ℂˣ) : ℂ) ^ ((((col {1, 3, 5} * (col {1, 3, 5} + 2) + col {3, 4, 5} * (col {3, 4, 5} + 2) : ℕ) : ℤ) -
       ((col {1, 3, 4} * (col {1, 3, 4} + 2) + col {1, 4, 5} * (col {1, 4, 5} + 2) : ℕ) : ℤ)) / 2)
 
+/-- **The outer triads of the star of `45`**: at every 4-simplex `s` of `star45`, in the reversed local frame of the
+glued tree (`revJ`, `revI`, as `StarTree.toGlue`), the four triads at the slots `0` and `1`, the tetrahedra of `s` that
+omit `5` or `4`. These are the eight tetrahedra `1234, 1235, 0234, 0235, 0134, 0135, 0124, 0125` and their outer
+triangles, all coloured by `c` and outside the sums of the star. -/
+def star45OutAdm (r : ℕ) (c : Finset (Fin 6) → ℕ) : Prop :=
+  ∀ s (hs : s ∈ star45),
+    qAdm r (revJ (vertJ c s (star45_card s hs)) {1, 2, 4}) (revJ (vertJ c s (star45_card s hs)) {2, 3, 4})
+        (revI (vertI c s (star45_card s hs)) 0) ∧
+      qAdm r (revJ (vertJ c s (star45_card s hs)) {1, 2, 3}) (revJ (vertJ c s (star45_card s hs)) {1, 3, 4})
+        (revI (vertI c s (star45_card s hs)) 0) ∧
+      qAdm r (revJ (vertJ c s (star45_card s hs)) {2, 3, 4}) (revJ (vertJ c s (star45_card s hs)) {0, 2, 4})
+        (revI (vertI c s (star45_card s hs)) 1) ∧
+      qAdm r (revJ (vertJ c s (star45_card s hs)) {0, 3, 4}) (revJ (vertJ c s (star45_card s hs)) {0, 2, 3})
+        (revI (vertI c s (star45_card s hs)) 1)
+
 /-- **The after side of case 0123 as a glued band word** (statement; proof pending): the local sum of the star of `45`
 is the sum over the colours `a, b, d, e` of the inner triangles `045, 145, 245, 345` and `t₁, t₂, t₃` of the cotree
 tetrahedra `0145, 0245, 0345` of their loop values and weights, the inverse phase of the crossed slot, and the closed
 value of the glued band word of `tree45` at `θ₀ = -π/r`. The tree tetrahedra `1245, 1345, 2345` are summed inside the
-glued word; their entries in the colouring are not read. -/
-theorem star24Sum_after_eq_glueBand {r : ℕ} (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2) :
+glued word; their entries in the colouring are not read. The outer triads are admissible (`star45OutAdm`); where
+they are not, every Crane–Yetter vertex of the star vanishes while the glued word need not (its arms use truncated
+subtraction), so that case is handled apart. -/
+theorem star24Sum_after_eq_glueBand {r : ℕ} (hr3 : 3 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2)
+    (hout : star45OutAdm r c) :
     star33Sum r {4, 5} (-1) c =
       ∑ t₃ ∈ range (r - 1), ∑ t₂ ∈ range (r - 1), ∑ t₁ ∈ range (r - 1),
       ∑ e ∈ range (r - 1), ∑ d ∈ range (r - 1), ∑ b ∈ range (r - 1), ∑ a ∈ range (r - 1),
