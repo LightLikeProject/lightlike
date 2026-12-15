@@ -64,4 +64,49 @@ theorem circConnesDist_le_half {L : ℝ} (hL : 0 < L) (p q : ℝ) :
   obtain ⟨m, hm⟩ := exists_int_abs_le_half hL p q
   exact (circConnesDist_le p q m).trans hm
 
+/-! ## The spectral distance with the commutator norm on `L²(ℝ/Lℤ)`
+
+Martinetti (arXiv:1604.00499, eqs. (2.7)-(2.10)) defines the spectral distance as the supremum of
+`|f(p) - f(q)|` over the ball `‖[D, f]‖ ≤ 1`, in the operator norm on the Hilbert space. Here the Hilbert space is
+`L²(ℝ/Lℤ)` (`circL2`: the `L²` norm over one period) and `D = -i d/dx` (`circDirac`) on its dense domain of smooth
+`L`-periodic functions (`CircDom`). `[D, f]` is multiplication by `-i f'`, a bounded operator, so its operator
+norm is the supremum of `‖[D, f] ψ‖` over the unit ball of the domain (`circCommNorm`). That norm is
+`sup |f'|` (`circCommNorm_eq`), so the two balls coincide and the spectral distance is the geodesic distance
+(`circSpecDist_eq_iInf`).
+-/
+
+/-- The `L²` norm over one period `[0, L]`. -/
+noncomputable def circL2 (L : ℝ) (ψ : ℝ → ℂ) : ℝ := √(∫ x in (0 : ℝ)..L, ‖ψ x‖ ^ 2)
+
+/-- The dense domain of `D`: smooth `L`-periodic functions. -/
+def CircDom (L : ℝ) (ψ : ℝ → ℂ) : Prop := Function.Periodic ψ L ∧ ContDiff ℝ ⊤ ψ
+
+/-- The Dirac operator `D = -i d/dx` of the circle. -/
+noncomputable def circDirac (ψ : ℝ → ℂ) : ℝ → ℂ := fun x => -Complex.I * deriv ψ x
+
+/-- The commutator `[D, f] ψ = D (f ψ) - f D ψ`. -/
+noncomputable def circComm (f : ℝ → ℝ) (ψ : ℝ → ℂ) : ℝ → ℂ :=
+  fun x => circDirac (fun y => (f y : ℂ) * ψ y) x - (f x : ℂ) * circDirac ψ x
+
+/-- The operator norm of `[D, f]` on `L²(ℝ/Lℤ)`: the supremum of `‖[D, f] ψ‖` over the unit ball of the dense
+domain. -/
+noncomputable def circCommNorm (L : ℝ) (f : ℝ → ℝ) : ℝ :=
+  sSup {r | ∃ ψ, CircDom L ψ ∧ circL2 L ψ ≤ 1 ∧ r = circL2 L (circComm f ψ)}
+
+/-- Martinetti's spectral distance (2.7) on the circle: the supremum of `|f p - f q|` over the periodic `C¹`
+functions with `‖[D, f]‖ ≤ 1`. -/
+noncomputable def circSpecDist (L p q : ℝ) : ℝ :=
+  sSup {r | ∃ f : ℝ → ℝ, Function.Periodic f L ∧ ContDiff ℝ 1 f ∧ circCommNorm L f ≤ 1 ∧ r = |f p - f q|}
+
+/-- **The commutator norm is the supremum of `|f'|`.** -/
+theorem circCommNorm_eq {L : ℝ} (hL : 0 < L) {f : ℝ → ℝ} (hf : Function.Periodic f L)
+    (hf1 : ContDiff ℝ 1 f) : circCommNorm L f = ⨆ x, |deriv f x| := by
+  sorry
+
+/-- **Connes' distance on the circle with the commutator norm** (Martinetti (2.7), (2.10)): the spectral
+distance on `L²(ℝ/Lℤ)` with `D = -i d/dx` is the geodesic distance `⨅ m : ℤ, |p - q - m L|`. -/
+theorem circSpecDist_eq_iInf {L : ℝ} (hL : 0 < L) (p q : ℝ) :
+    circSpecDist L p q = ⨅ m : ℤ, |p - q - m * L| := by
+  sorry
+
 end Lightlike.Dirac
