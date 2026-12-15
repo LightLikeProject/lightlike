@@ -1431,9 +1431,12 @@ import Lightlike.Oscillatory.Localisation
 import Lightlike.Oscillatory.LocalisationTests
 import Lightlike.Oscillatory.PhaseReduction
 import Lightlike.Oscillatory.PhaseReductionTests
+import Lightlike.Oscillatory.QuadraticExpansion
 import Lightlike.Oscillatory.QuadraticPhase
 import Lightlike.Oscillatory.QuadraticPhaseTests
 import Lightlike.Oscillatory.StationaryPhase
+import Lightlike.Oscillatory.StationaryPhaseExpansion
+import Lightlike.Oscillatory.StationaryPhaseExpansionTests
 import Lightlike.Oscillatory.StationaryPhaseTests
 import Lightlike.Oscillatory.Vanishing
 import Lightlike.PL.ArcApprox
@@ -1829,6 +1832,7 @@ import Lightlike.Regge.Gradient
 import Lightlike.Regge.Manifold
 import Lightlike.Regge.ReggeEquations
 import Lightlike.Regge.Schlaefli
+import Lightlike.Regge.SchlaefliSimplex
 import Lightlike.Regge.Tests
 import Lightlike.Regge.Winding
 import Lightlike.GR.KerrFirstLaw.Focusing
