@@ -14,6 +14,8 @@ Johnston (arXiv:0909.0944, read: eqs. (10), (16)) writes the retarded propagator
   `K_R (1 - a b M) = a M` (`retardedMatrix_mul`);
 * `isPureState_retarded`: **the quasi-free state of `(pjRetarded a b M, |i pjRetarded a b M|)` is pure** for every
   coefficient and every matrix `M` (the purity does not depend on the particular retarded matrix).
+  The positive semidefinite square root of `-Δ²` is unique (`PJData.unique`, `PJData.eq_sqrt` in `PJUnique`), so this is
+  the state of the specific `|iΔ|`.
 
 Not claimed: no comparison with the Afshordi-Aslanbeigi-Sorkin paper (arXiv:1205.1296, not read); the mass and dimension enter
 only through the values of `b` and the choice `M = L` or `M = C`.
