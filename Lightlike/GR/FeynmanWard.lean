@@ -806,8 +806,6 @@ theorem bgAmplitude_eq_of_gauge (m : ℕ) (p e e' : ℕ → Fin 4 → ℂ)
     | zero =>
       intro _
       congr 1
-      funext t
-      simp [hE]
     | succ k ih => intro hk; rw [hstep k (by omega), ih (by omega)]
   have hEe : E (m + 3) = e := by
     funext t
@@ -954,7 +952,7 @@ lemma bcfwMom_eq (l lt : ℕ → Fin 2 → ℂ) {i j : ℕ} (hij : i ≠ j) (z :
   · by_cases h2 : t = j
     · subst h2
       simp only [eq_self_iff_true, if_true, if_neg h1, smul_zero, add_zero, nullMom_sub_smul_snd]
-      simp only [zero_sub, smul_neg, sub_eq_add_neg]
+      simp only [zero_sub, smul_neg, sub_eq_add_neg, zero_add]
     · simp only [if_neg h1, if_neg h2, smul_zero, add_zero, sub_zero, sub_self]
 
 /-- **The shift preserves momentum conservation**: the total momentum of the shifted gluons `0, …, N` is unchanged. -/
@@ -1008,8 +1006,11 @@ lemma bcfwPol_eq (neg : ℕ → Prop) [DecidablePred neg] (l lt qS qA : ℕ → 
 /-- `z ↦ (k/(α + zβ)) • (A + z B)` is differentiable where `α + zβ ≠ 0`. -/
 lemma differentiableAt_div_affine_smul (k α β : ℂ) (A B : Fin 4 → ℂ) {z₀ : ℂ} (h : α + z₀ * β ≠ 0) :
     DifferentiableAt ℂ (fun z : ℂ => (k / (α + z * β)) • (A + z • B)) z₀ := by
-  refine DifferentiableAt.smul ?_ (by fun_prop)
-  exact (differentiableAt_const k).div (by fun_prop) h
+  have h1 : DifferentiableAt ℂ (fun z : ℂ => k / (α + z * β)) z₀ := by
+    refine (differentiableAt_const k).div ?_ h
+    fun_prop
+  have h2 : DifferentiableAt ℂ (fun z : ℂ => A + z • B) z₀ := by fun_prop
+  exact h1.smul h2
 
 /-- `z ↦ (k/(α + z·0)) • (A + z B)` is entire. -/
 lemma differentiable_div_const_smul (k α : ℂ) (A B : Fin 4 → ℂ) :
@@ -1091,7 +1092,7 @@ theorem bgAmplitude_eq_sum_channels_refs (m : ℕ) (neg : ℕ → Prop) [Decidab
   have hec : ∀ x ∈ C, ∀ t, ContinuousAt (fun z => bcfwPol neg l lt qS qA i j z t) (zI x) := by
     intro x hx t
     by_cases ht : t ≤ m + 2
-    · refine DifferentiableAt.continuousAt ?_
+    · refine DifferentiableAt.continuousAt (𝕜 := ℂ) ?_
       by_cases hn : neg t
       · simp only [bcfwPol_eq, hn, if_true]
         apply differentiableAt_div_affine_smul
@@ -1136,7 +1137,8 @@ theorem bgAmplitude_eq_sum_channels_refs (m : ℕ) (neg : ℕ → Prop) [Decidab
             rw [show squareBr (l j) (l j) = 0 by rw [squareBr_eq]; ring, mul_zero, add_zero]
             exact hgen.1 hn
           have hc := epsMinus_sub_epsMinus (bcfwL l i j z i) (bcfwLt lt i j z i) (l j) (qS i) h1 (hbi hn)
-          refine ⟨_, ?_⟩
+          refine ⟨-((Real.sqrt 2 : ℝ) : ℂ) * squareBr (l j) (qS i) /
+            (squareBr (l j) (bcfwL l i j z i) * squareBr (qS i) (bcfwL l i j z i)), ?_⟩
           simp only [bcfwPol, bcfwMom, hn, if_true, hqS', eq_self_iff_true]
           exact sub_eq_iff_eq_add'.1 hc
         · refine ⟨0, ?_⟩
@@ -1151,7 +1153,8 @@ theorem bgAmplitude_eq_sum_channels_refs (m : ℕ) (neg : ℕ → Prop) [Decidab
               rw [show angleBr (lt i) (lt i) = 0 by rw [angleBr_eq]; ring, neg_zero, mul_zero, add_zero]
               exact hgen.2 hn
             have hc := epsPlus_sub_epsPlus (bcfwL l i j z j) (bcfwLt lt i j z j) (lt i) (qA j) h1 (hbj hn)
-            refine ⟨_, ?_⟩
+            refine ⟨-((Real.sqrt 2 : ℝ) : ℂ) * angleBr (lt i) (qA j) /
+              (angleBr (lt i) (bcfwLt lt i j z j) * angleBr (qA j) (bcfwLt lt i j z j)), ?_⟩
             simp only [bcfwPol, bcfwMom, hn, if_false, hqA', eq_self_iff_true, if_true]
             exact sub_eq_iff_eq_add'.1 hc
         · refine ⟨0, ?_⟩
