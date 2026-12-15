@@ -4658,7 +4658,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/NullHatExpansion.lean
   decls: [Lightlike.trappedExp_expansionM_eq, Lightlike.trappedExp_cov_null, Lightlike.Penrose.NullFrame.trace_eq, Lightlike.expansionM_eq_hatExpansion, Lightlike.Penrose.hatTrace_eq]
-  status: proven
+  status: partial
+  gap: "Kar and SenGupta §D call the hatted trace the expansion but write no formula for Θ̂ and no identity Θ̂ = ∇·k; the Lean reads their hatted expansion as h^{ab}B̂_ab and proves it equals tr ∇V. The re-cite, Poisson (2004) §2.4, has no open copy."
   tier: established
   source:
     refs:
