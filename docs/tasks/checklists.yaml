@@ -732,11 +732,13 @@ milestones:
       - id: p3
         kind: piece
         text: "The spherical Plancherel transform is an isometry onto its image on K-biinvariant functions"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph]
+        decls: [Lightlike.Lorentz.SL2RPlancherel.sphericalL2Equiv, Lightlike.Lorentz.SL2RPlancherel.norm_sq_eq_sph, Lightlike.Lorentz.SL2RPlancherel.lintegral_haarR_coshRadius, Lightlike.Lorentz.SL2RPlancherel.biLift, Lightlike.Lorentz.SL2RPlancherel.norm_biLift_eq_norm_sphericalL2Equiv]
+        gap: "converse: every K-biinvariant L² class on SL(2,R) is a lift (2π)⁻¹F(v(g)) of some F in L²(1,∞); only the lift direction is proved"
       - id: t1
         kind: trust
         text: "The Casimir values of the principal and discrete series"
-        decls: [Lightlike.Lorentz.SL2R.casimir_principal, Lightlike.Lorentz.SL2R.casimir_discrete, Lightlike.Lorentz.SL2RPlancherel.casimir_complementary]
+        decls: [Lightlike.Lorentz.SL2R.casimir_principal, Lightlike.Lorentz.SL2R.casimir_discrete, Lightlike.Lorentz.SL2RPlancherel.casimir_complementary, Lightlike.Lorentz.SL2R.generator_toL2, Lightlike.Lorentz.SL2R.casimir_principal_L2]
+        gap: "the discrete series: casimir_discrete is a pointwise identity for holomorphic functions on the upper half-plane, not a statement about the Stone generators of discreteSeries on the Bergman space; the principal-series L² statement covers the smooth compactly supported vectors"
       - id: t2
         kind: trust
         text: "The Plancherel density of the principal series is proportional to rho tanh(pi rho)"
@@ -745,8 +747,9 @@ milestones:
       - id: t3
         kind: trust
         text: "A complementary-series parameter outside (0, 1/2) gives a non-unitary representation"
-        decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary]
-        hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation. Missing: the statement on the smooth vectors, the boundary and sigma < 0 cases, and a statement about unitarity of the group representation."
+        decls: [Lightlike.Lorentz.SL2RPlancherel.no_invariant_form, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_smooth_boundary, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_one, Lightlike.Lorentz.SL2RPlancherel.no_invariant_form_kFinite_neg_one]
+        hint: "Not this: no_invariant_form_smooth and no_invariant_form_smooth_boundary take the form on all smooth functions, where no positive definite form makes F = d/dx skew for any tau (u = x, w = 1 give B(1, 1) = 0), so they hold inside the complementary series too and do not separate unitary from non-unitary parameters. no_invariant_form, on a submodule S containing the spherical vector, is the Casimir argument for |tau| > 1 and is meaningful only for an S that is the space of smooth vectors of the representation."
+        gap: "the result is about the (g, K)-module (no positive invariant Hermitian form on the K-finite vectors with E, F, H skew); that a unitary structure on the group representation gives such a form (Harish-Chandra's criterion) is not stated, so non-unitarity of the group representation is not reached"
       - id: c1
         kind: catalogue
         text: "The theorems of the main theorem and the pieces are entries of docs/results.yaml with status proven, and are cited in the API map"
