@@ -599,15 +599,16 @@
   area: Regge
   file: Lightlike/Regge/D4/ReggeEquations.lean
   decls: [Lightlike.Regge4.reggeAction4_stationary_iff]
-  status: partial
-  gap: "No cited location states the 4D Regge equations as titled: Dittrich, Freidel and Speziale (2007), eq. (1), define the action, their eq. (7) is the derivative of one simplex's action in hinge-volume variables, and Barrett, Roček and Williams (1999), eq. (6), is Schläfli's identity; the comparison with a source stating the equations is pending."
+  status: proven
   tier: established
   source:
     refs:
+      - {ref: gentle-2004, location: "eq. (4)", check: "Regge equations"}
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (7)", check: "dihedral angles"}
       - {ref: brw-1999, location: "eq. (6)", check: "Jacobian"}
   review: kernel-checked
+  note: "Gentle (2004), Section II, eq. (4), states the vacuum Regge equations 0 = δI_R/δl_j = 2 Σ_i (δA_i/δl_j) ε_i for the action (3), 2 Σ_i ε_i A_i over all triangles, implied by the Regge identity (5). reggeAction4_stationary_iff proves the equivalence of stationarity and these equations (the Schläfli step proved, not assumed): for a closed complex (no boundary tetrahedra) every edge is interior and the action is (3) up to the factor 2; with a boundary, the lengths of the boundary edges are held fixed and the equations hold at the interior edges, where only interior triangles contain the edge. Dittrich, Freidel and Speziale (2007), eqs. (1) and (7), and Barrett, Roček and Williams (1999), eq. (6), are context: the action, the one-simplex derivative and Schläfli's identity."
   since: 0.1.0
 - id: LL-0045
   title: Expansion of the squared geodesic distance to fifth order, uniformly on compact sets
@@ -2694,10 +2695,9 @@
 - id: LL-0198
   title: The Stone-von Neumann theorem - a regular representation of the Weyl relations of a finite-dimensional symplectic space is a Hilbert sum of copies of the Fock (Schrodinger) representation, and it is irreducible iff the multiplicity space is one-dimensional
   area: OperatorAlgebras
-  file: Lightlike/OperatorAlgebras/StoneVNSymplectic.lean
-  decls: [Lightlike.OperatorAlgebras.stone_von_neumann, Lightlike.OperatorAlgebras.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic, Lightlike.OperatorAlgebras.SympCCRRep.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.exists_linearEquiv_symp, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic_of_equiv]
-  status: partial
-  gap: "Theorem 4 gives the decomposition with the Schrödinger representation e^{i(ηx + qD)} on L²(X) as the reference representation; the Lean statement uses the Fock representation, and the unitary equivalence of the Fock and Schrödinger representations (Derezinski, Theorem 3, p. 11) is not formalized."
+  file: Lightlike/OperatorAlgebras/StoneVNSchrodinger.lean
+  decls: [Lightlike.OperatorAlgebras.stone_von_neumann, Lightlike.OperatorAlgebras.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic, Lightlike.OperatorAlgebras.SympCCRRep.isIrreducible_iff_finrank_vnRange, Lightlike.OperatorAlgebras.exists_linearEquiv_symp, Lightlike.OperatorAlgebras.stone_von_neumann_symplectic_of_equiv, Lightlike.OperatorAlgebras.Schrodinger.stone_von_neumann_schrodinger, Lightlike.OperatorAlgebras.Schrodinger.isIrreducible_iff_schrodinger, Lightlike.OperatorAlgebras.Schrodinger.stone_von_neumann_schrodinger_of_equiv, Lightlike.OperatorAlgebras.Schrodinger.isIrreducible_iff_schrodinger_of_equiv, Lightlike.OperatorAlgebras.Schrodinger.schrodingerRep_isIrreducible]
+  status: proven
   tier: established
   main: true
   source:
@@ -2705,7 +2705,7 @@
       - {ref: derezinski-2006, location: "Theorem 4, p. 12", check: "Stone"}
       - {ref: faulhuber-2022, location: "Theorems 7.32 and 7.35, pp. 90-94", check: "Stone-von Neumann"}
   review: kernel-checked
-  note: "Compared with Derezinski, Theorem 4, p. 12 (statement) and Faulhuber, Section 7.3.1, pp. 90-94 (von Neumann's proof), read. The symplectic space is an arbitrary finite-dimensional real symplectic space (V, omega) (stone_von_neumann_symplectic, SympCCRRep.isIrreducible_iff_finrank_vnRange in StoneVNSymplectic.lean; for a fixed identification T, as in Theorem 4, stone_von_neumann_symplectic_of_equiv): the linear Darboux theorem exists_linearEquiv_symp gives a real isomorphism T : V = C^d with omega = Im<T.,T.>, the representation is transported along T to the repository's CCRRep of h = C^d (sigma = Im<.,.>, regular by definition), and stone_von_neumann, isIrreducible_iff_finrank_vnRange are the case (h, Im<.,.>); the reference representation is the repository's Fock representation fockRepOf h (cyclic vacuum with <Omega, W f Omega> = exp(-|f|^2/4)), not the Schrodinger representation on L^2(X), to which it is unitarily equivalent by the Bargmann transform (not formalized); L^2(X) tensor K is the Hilbert sum over an orthonormal basis of the range of the Gaussian projection P0 = (2 pi)^{-d} int exp(-|z|^2/4) W z dz of the closed invariant subspaces generated by the basis vectors, each a Fock representation. 'Irreducible iff K = C' is proved for nonzero spaces (as printed it fails for H = {0}, irreducible by the p. 10 definition)."
+  note: "Compared with Derezinski, Theorem 4, p. 12 (statement) and Faulhuber, Section 7.3.1, pp. 90-94 (von Neumann's proof), read. The symplectic space is an arbitrary finite-dimensional real symplectic space (V, omega) (stone_von_neumann_symplectic, SympCCRRep.isIrreducible_iff_finrank_vnRange in StoneVNSymplectic.lean; for a fixed identification T, as in Theorem 4, stone_von_neumann_symplectic_of_equiv): the linear Darboux theorem exists_linearEquiv_symp gives a real isomorphism T : V = C^d with omega = Im<T.,T.>, the representation is transported along T to the repository's CCRRep of h = C^d (sigma = Im<.,.>, regular by definition), and stone_von_neumann, isIrreducible_iff_finrank_vnRange are the case (h, Im<.,.>); the reference representation there is the repository's Fock representation fockRepOf h (cyclic vacuum with <Omega, W f Omega> = exp(-|f|^2/4)). The Schrodinger form of Theorem 4, with reference representation e^{i(eta x + qD)} on L^2(X), is stone_von_neumann_schrodinger, isIrreducible_iff_schrodinger in StoneVNSchrodinger.lean (for a symplectic isomorphism S : (V, omega) = (X^# + X, omega), the _of_equiv forms; X carries an inner product, which fixes only the normalisation of the Lebesgue measure): the Gaussian pi^{-d/4} e^{-|x|^2/2} is a cyclic vacuum with <Omega, W(eta, q) Omega> = exp(-(|eta|^2 + |q|^2)/4) (inner_gauss_schW, gauss_cyclic, cyclicity by the injectivity of the Fourier transform on L^1), so the Schrodinger representation is a Fock representation (schFock), irreducible (schrodingerRep_isIrreducible, Derezinski, Theorem 3, p. 11), and fockUnitary gives the unitary L^2(X) = F(C^d) that transports the Fock form; L^2(X) tensor K is the Hilbert sum over an orthonormal basis of the range of the Gaussian projection P0 = (2 pi)^{-d} int exp(-|z|^2/4) W z dz of the closed invariant subspaces generated by the basis vectors, each a Fock representation. 'Irreducible iff K = C' is proved for nonzero spaces (as printed it fails for H = {0}, irreducible by the p. 10 definition)."
   since: unreleased
 - id: LL-0199
   title: An irreducible regular representation of the Weyl relations of a finite-dimensional symplectic space on a nonzero Hilbert space is unitarily equivalent to the Fock representation
