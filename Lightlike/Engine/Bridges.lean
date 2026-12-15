@@ -300,6 +300,235 @@ theorem evalRaw_eq_bandEval [Inhabited L] (a : kˣ) (ν : L → ℕ) (D : S.C �
   rw [BWord.eval_eq_evalFrom]
   exact (evalRaw_eq_bandEvalFrom a ν D w hw h).2
 
+/-! ### Bridge (ii): the projector walk
+
+Below a projector-free word over the projectors of its source, the projector on a strand at the top is absorbed when
+the strand's component meets the source, a vertex, a projector or a coupon, and otherwise equals the projector on the
+other end of the strand's arc. `Walk` states this for the run state of `Word.loopRun` (each strand's component and
+whether it meets one of these); each slice steps it. The engine's evaluation then equals the projector-free one with
+the projectors of the strands at every level: the only projector a slice cannot pass is the one a cap leaves on its
+left leg, and the walk sends it to the other end of the leg's arc, where the projectors of the next level absorb it. -/
+
+section walk
+
+/-- The projector on the band of the strand at position `j` of a list of colours. -/
+noncomputable def jAt (a : kˣ) (c : List ℕ) (j : ℕ) : Module.End k (ModelSpace k) :=
+  jwAt (a ^ 2) (c.take j).sum (c.getD j 0)
+
+/-- The reindexing of the strands outside a slice with `m` source and `t` target strands after `p` strands. -/
+def phi (p m t j : ℕ) : ℕ := if j < p then j else j - t + m
+
+lemma getD_map_lt {α β : Type*} (f : α → β) (l : List α) {i : ℕ} (h : i < l.length) (d : β) (d' : α) :
+    (l.map f).getD i d = f (l.getD i d') := by
+  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]
+
+lemma exists_getD_of_mem {α : Type*} {l : List α} {x : α} (h : x ∈ l) (d : α) :
+    ∃ u < l.length, l.getD u d = x := by
+  obtain ⟨u, hu, rfl⟩ := List.mem_iff_getElem.mp h
+  exact ⟨u, hu, by simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hu]⟩
+
+lemma getD_mem {α : Type*} {l : List α} {u : ℕ} (hu : u < l.length) (d : α) : l.getD u d ∈ l := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hu]
+  exact List.getElem_mem hu
+
+lemma getD_mid {α : Type*} (sA sM sC : List α) (d : α) {u : ℕ} (hu : u < sM.length) :
+    (sA ++ (sM ++ sC)).getD (sA.length + u) d = sM.getD u d := by
+  rw [List.getD_append_right _ _ _ _ (by omega), Nat.add_sub_cancel_left, List.getD_append _ _ _ _ hu]
+
+lemma getD_out {α : Type*} (f : α → α) (sA sM sT sC : List α) (d : α) {j : ℕ}
+    (hj : j < sA.length ∨ sA.length + sT.length ≤ j) (hj' : j < sA.length + sT.length + sC.length) :
+    (sA.map f ++ (sT ++ sC.map f)).getD j d =
+      f ((sA ++ (sM ++ sC)).getD (phi sA.length sM.length sT.length j) d) := by
+  unfold phi
+  by_cases h : j < sA.length
+  · rw [if_pos h, List.getD_append _ _ _ _ (by simpa using h), List.getD_append _ _ _ _ h,
+      getD_map_lt f _ h d d]
+  · rw [if_neg h, List.getD_append_right _ _ _ _ (by simp; omega), List.length_map,
+      List.getD_append_right _ _ _ _ (by omega), List.getD_append_right _ _ _ _ (by omega),
+      List.getD_append_right _ _ _ _ (by omega), getD_map_lt f _ (by omega) d d,
+      show j - sT.length + sM.length - sA.length - sM.length = j - sA.length - sT.length by omega]
+
+lemma sum_split_at (A : List ℕ) {j : ℕ} (h : j < A.length) :
+    A.sum = (A.take j).sum + A.getD j 0 + (A.drop (j + 1)).sum := by
+  conv_lhs => rw [← List.take_append_drop j A, List.drop_eq_getElem_cons h]
+  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h, add_assoc]
+
+lemma jAt_append_left (a : kˣ) (A B : List ℕ) {j : ℕ} (h : j < A.length) :
+    jAt (k := k) a (A ++ B) j = jAt a A j := by
+  unfold jAt
+  rw [List.take_append, Nat.sub_eq_zero_of_le h.le, List.take_zero, List.append_nil, List.getD_append _ _ _ _ h]
+
+lemma jAt_append_right (a : kˣ) (A B : List ℕ) {j : ℕ} (h : A.length ≤ j) :
+    jAt (k := k) a (A ++ B) j = sh A.sum (jAt a B (j - A.length)) := by
+  unfold jAt
+  rw [List.take_append, List.take_of_length_le h, List.getD_append_right _ _ _ _ h, sh_jwAt, List.sum_append,
+    Nat.add_comm A.sum]
+
+/-- A leg of a slice: the projector at the position `A.length + u`. -/
+lemma jAt_mid (a : kˣ) (A M C : List ℕ) {u : ℕ} (hu : u < M.length) :
+    jAt (k := k) a (A ++ (M ++ C)) (A.length + u) = sh A.sum (jAt a M u) := by
+  rw [jAt_append_right a _ _ (by omega), Nat.add_sub_cancel_left, jAt_append_left a _ _ hu]
+
+/-- **A projector outside a slice passes it** (the slice's operator `O` acting only on its strands). -/
+lemma jAt_out (a : kˣ) (A M T C : List ℕ) {O : Module.End k (ModelSpace k)} (hO : IsLocal M.sum T.sum O) {j : ℕ}
+    (hj : j < A.length ∨ A.length + T.length ≤ j) (B : Module.End k (ModelSpace k)) :
+    jAt a (A ++ (T ++ C)) j * (sh A.sum O * B) =
+      sh A.sum O * (jAt a (A ++ (M ++ C)) (phi A.length M.length T.length j) * B) := by
+  unfold phi
+  by_cases h : j < A.length
+  · rw [if_pos h, jAt_append_left a _ _ h, jAt_append_left a _ _ h, ← mul_assoc, ← mul_assoc]
+    congr 1
+    unfold jAt
+    have := sum_split_at A h
+    exact jwAt_comm_sh (a ^ 2) (by omega) O
+  · have h1 : A.length ≤ j := by omega
+    have h2 : T.length ≤ j - A.length := by omega
+    rw [if_neg h, jAt_append_right a A (T ++ C) h1, jAt_append_right a T C h2,
+      jAt_append_right a A (M ++ C) (j := j - T.length + M.length) (by omega),
+      jAt_append_right a M C (j := j - T.length + M.length - A.length) (by omega), ← mul_assoc, ← mul_assoc,
+      ← sh_mul, ← sh_mul, hO,
+      show j - T.length + M.length - A.length - M.length = j - A.length - T.length by omega]
+
+omit [DecidableEq L] in
+/-- The projectors of `A ++ (T ++ B)` absorb those of `T` placed after `A`, on the right. -/
+lemma projOn_mul_sh_projOn (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) (A T B : List L) :
+    projOn (k := k) a ν (A ++ (T ++ B)) * sh (colSum ν A) (projOn a ν T) = projOn a ν (A ++ (T ++ B)) := by
+  rw [projOn_append a ν A, projOn_append a ν T, mul_assoc, projOn_local a ν A, ← mul_assoc, ← sh_mul, mul_assoc,
+    projOn_idem a ν hlev T]
+
+omit [DecidableEq L] in
+/-- The same on the left. -/
+lemma sh_projOn_mul_projOn (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) (A T B : List L) :
+    sh (colSum ν A) (projOn (k := k) a ν T) * projOn a ν (A ++ (T ++ B)) = projOn a ν (A ++ (T ++ B)) := by
+  rw [projOn_append a ν A, projOn_append a ν T, ← mul_assoc, ← sh_mul, ← mul_assoc, projOn_local a ν T, mul_assoc,
+    projOn_idem a ν hlev T]
+
+omit [DecidableEq L] in
+lemma split_at (X : List L) {j : ℕ} (h : j < X.length) : X = X.take j ++ ([X[j]] ++ X.drop (j + 1)) := by
+  conv_lhs => rw [← List.take_append_drop j X, List.drop_eq_getElem_cons h]
+  rfl
+
+omit [DecidableEq L] in
+lemma jAt_eq_sh (a : kˣ) (ν : L → ℕ) (X : List L) {j : ℕ} (h : j < X.length) :
+    jAt (k := k) a (X.map ν) j = sh (colSum ν (X.take j)) (projOn a ν [X[j]]) := by
+  rw [projOn_single, sh_jwAt, Nat.zero_add]
+  unfold jAt colSum
+  simp [List.getD_eq_getElem?_getD, h]
+
+omit [DecidableEq L] in
+/-- **The projectors of the strands absorb the projector of one of them**, on the right. -/
+lemma projOn_mul_jAt (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) (X : List L) {j : ℕ} (h : j < X.length) :
+    projOn (k := k) a ν X * jAt a (X.map ν) j = projOn a ν X := by
+  have e := projOn_mul_sh_projOn (k := k) a ν hlev (X.take j) [X[j]] (X.drop (j + 1))
+  rw [← split_at X h] at e
+  rw [jAt_eq_sh a ν X h, e]
+
+omit [DecidableEq L] in
+/-- The same on the left. -/
+lemma jAt_mul_projOn (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) (X : List L) {j : ℕ} (h : j < X.length) :
+    jAt (k := k) a (X.map ν) j * projOn a ν X = projOn a ν X := by
+  have e := sh_projOn_mul_projOn (k := k) a ν hlev (X.take j) [X[j]] (X.drop (j + 1))
+  rw [← split_at X h] at e
+  rw [jAt_eq_sh a ν X h, e]
+
+omit [DecidableEq L] in
+/-- **Outside projectors pass a slice into the projectors of the next level**: between the projectors of the strands
+before and after, a local operator `O` sees only the projectors of its own source. -/
+lemma out_split (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) (A B M T : List L)
+    {O : Module.End k (ModelSpace k)} (hO : IsLocal (colSum ν M) (colSum ν T) O) :
+    projOn a ν (A ++ (T ++ B)) * (sh (colSum ν A) O * projOn a ν (A ++ (M ++ B))) =
+      projOn a ν (A ++ (T ++ B)) * sh (colSum ν A) (O * projOn a ν M) := by
+  have h1 : ∀ Y R, projOn a ν A * (sh (colSum ν A) Y * R) = sh (colSum ν A) Y * (projOn a ν A * R) := by
+    intro Y R; rw [← mul_assoc, projOn_local a ν A Y, mul_assoc]
+  have h2 : ∀ R, sh (colSum ν A) (projOn a ν T) * (sh (colSum ν A) (sh (colSum ν T) (projOn a ν B)) * R) =
+      sh (colSum ν A) (sh (colSum ν T) (projOn a ν B)) * (sh (colSum ν A) (projOn a ν T) * R) := by
+    intro R
+    have e : sh (colSum ν A) (projOn a ν T) * sh (colSum ν A) (sh (colSum ν T) (projOn (k := k) a ν B)) =
+        sh (colSum ν A) (sh (colSum ν T) (projOn a ν B)) * sh (colSum ν A) (projOn a ν T) := by
+      rw [← sh_mul, ← sh_mul, projOn_local a ν T]
+    rw [← mul_assoc (sh (colSum ν A) (projOn a ν T)), e, mul_assoc]
+  have h3 : ∀ R, sh (colSum ν A) (sh (colSum ν T) (projOn (k := k) a ν B)) *
+      (sh (colSum ν A) (sh (colSum ν T) (projOn a ν B)) * R) = sh (colSum ν A) (sh (colSum ν T) (projOn a ν B)) * R := by
+    intro R; rw [← mul_assoc, ← sh_mul, ← sh_mul, projOn_idem a ν hlev B]
+  have h4 : sh (colSum ν A) O * (sh (colSum ν A) (sh (colSum ν M) (projOn a ν B) * projOn a ν M) * projOn a ν A) =
+      sh (colSum ν A) (sh (colSum ν T) (projOn a ν B)) * (sh (colSum ν A) O * (sh (colSum ν A) (projOn a ν M) *
+        projOn a ν A)) := by
+    rw [← mul_assoc, ← sh_mul, ← mul_assoc O, hO]
+    simp only [sh_mul, mul_assoc]
+  rw [projOn_append a ν A (M ++ B), projOn_append a ν M, h4, projOn_append a ν A (T ++ B), projOn_append a ν T]
+  have h0 : ∀ Y, projOn a ν A * sh (colSum ν A) Y = sh (colSum ν A) Y * projOn a ν A := projOn_local a ν A
+  simp only [sh_mul, mul_assoc, h1, h0, projOn_idem a ν hlev A]
+  simp only [h2, h3]
+
+omit [DecidableEq L] in
+/-- The projectors of the next level absorb those of a slice's target. -/
+lemma absorbT (a : kˣ) (ν : L → ℕ) (hlev : ∀ ℓ, Level a (ν ℓ)) (A B T : List L) (Z : Module.End k (ModelSpace k)) :
+    projOn a ν (A ++ (T ++ B)) * sh (colSum ν A) (projOn a ν T * Z) = projOn a ν (A ++ (T ++ B)) * sh (colSum ν A) Z := by
+  rw [sh_mul, ← mul_assoc, projOn_mul_sh_projOn a ν hlev]
+
+omit [DecidableEq L] in
+/-- The raw operator of a generator acts only on its strands (at an admissible vertex). -/
+lemma Gen.opRaw_local (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hloc : CouponLocal ν D)
+    (g : Gen L S) (hV : ∀ x y e, (g = .V x y e ∨ g = .W x y e) → Adm (ν x) (ν y) (ν e)) :
+    IsLocal (colSum ν g.src) (colSum ν g.tgt) (g.opRaw a ν D) := by
+  cases g with
+  | cup ℓ =>
+    intro Y
+    simp only [Gen.src, Gen.tgt, Gen.opRaw, colSum, List.map, List.sum_cons, List.sum_nil, add_zero]
+    rw [nestCup_comm_sh (a ^ 2) (s := 0) (l := 0) le_rfl Y, show 0 + 2 * ν ℓ = ν ℓ + ν ℓ by ring]
+  | coupon c => exact hloc c
+  | V x y e =>
+    have h := Gen.op_local a ν D hloc (.V x y e)
+    simp only [Gen.op, if_pos (hV x y e (Or.inl rfl))] at h
+    exact h
+  | W x y e =>
+    have h := Gen.op_local a ν D hloc (.W x y e)
+    simp only [Gen.op, if_pos (hV x y e (Or.inr rfl))] at h
+    exact h
+  | cap ℓ => exact Gen.op_local a ν D hloc _
+  | jw ℓ => exact Gen.op_local a ν D hloc _
+  | X ℓ m s => exact Gen.op_local a ν D hloc _
+  | tw ℓ s => exact Gen.op_local a ν D hloc _
+
+omit [DecidableEq L] in
+/-- **Between projectors, the engine's operator of a generator is the raw one.** -/
+lemma Gen.op_mul_projOn (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ))
+    (g : Gen L S) (hV : ∀ x y e, (g = .V x y e ∨ g = .W x y e) → Adm (ν x) (ν y) (ν e)) :
+    g.op a ν D * projOn a ν g.src = projOn a ν g.tgt * (g.opRaw a ν D * projOn a ν g.src) := by
+  cases g with
+  | cup ℓ =>
+    rw [← Gen.op_absorb a ν D hlev (.cup ℓ)]
+    simp only [Gen.op, Gen.opRaw, Gen.src, Gen.tgt, projOn_pair, projOn, mul_one]
+    rw [mul_assoc, mul_assoc, ← mul_assoc (jwAt _ 0 _) (jwAt _ 0 _), jwAt_idem_of_level (hlev ℓ)]
+  | coupon c =>
+    rw [← Gen.op_absorb a ν D hlev (.coupon c)]
+    simp only [Gen.op, Gen.opRaw, Gen.src, Gen.tgt]
+    rw [mul_assoc (projOn a ν (S.tgt c) * D c), projOn_idem a ν hlev, ← mul_assoc (projOn a ν (S.tgt c)),
+      ← mul_assoc (projOn a ν (S.tgt c)), projOn_idem a ν hlev, mul_assoc]
+  | V x y e =>
+    rw [← Gen.op_absorb a ν D hlev (.V x y e)]
+    simp only [Gen.op, Gen.opRaw, if_pos (hV x y e (Or.inl rfl))]
+  | W x y e =>
+    rw [← Gen.op_absorb a ν D hlev (.W x y e)]
+    simp only [Gen.op, Gen.opRaw, if_pos (hV x y e (Or.inr rfl))]
+  | cap ℓ => exact (Gen.op_absorb a ν D hlev _).symm
+  | jw ℓ => exact (Gen.op_absorb a ν D hlev _).symm
+  | X ℓ m s => exact (Gen.op_absorb a ν D hlev _).symm
+  | tw ℓ s => exact (Gen.op_absorb a ν D hlev _).symm
+
+omit [DecidableEq L] in
+/-- **One slice of bridge (ii)**: below the projectors of its source, the engine's slice is the projectors of the next
+level after the raw slice over the projectors of its own source. -/
+lemma step_eval (a : kˣ) (ν : L → ℕ) (D : S.C → Module.End k (ModelSpace k)) (hlev : ∀ ℓ, Level a (ν ℓ))
+    (hloc : CouponLocal ν D) (A C : List L) (g : Gen L S)
+    (hV : ∀ x y e, (g = .V x y e ∨ g = .W x y e) → Adm (ν x) (ν y) (ν e)) (B : Module.End k (ModelSpace k)) :
+    sh (colSum ν A) (g.op a ν D) * (projOn a ν (A ++ (g.src ++ C)) * B) =
+      projOn a ν (A ++ (g.tgt ++ C)) * (sh (colSum ν A) (g.opRaw a ν D * projOn a ν g.src) * B) := by
+  rw [← mul_assoc, ← absorb_split D hloc hlev A C g, out_split a ν hlev A C g.src g.tgt (Gen.op_local a ν D hloc g),
+    Gen.op_mul_projOn a ν D hlev g hV, absorbT a ν hlev, mul_assoc]
+
+end walk
+
 /-- **Bridge (ii)**: for a word typed `X → Y` with no free loop, admissible vertices and coupons that absorb the
 projectors of their legs and act only on their legs, the engine's evaluation is the projector-free one between the
 projectors of `Y` and `X`. Locality is needed: a coupon with no legs whose operator is `e₁` on the strands of a cup
