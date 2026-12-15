@@ -301,6 +301,60 @@ def free_loops(w):
     return n
 
 
+# ---- Lean-faithful values at inadmissible vertices ------------------------------------------------------------------
+# `evaluate` raises `Inadmissible` at a V/W whose triad fails. Lean's operators (BandWord.lean, `BGenB.op`) are defined
+# everywhere: the channel is i = (x + y ∸ c) / 2 with truncated subtraction and floor division, and the offsets are x ∸ i
+# (Kappa.lean, ChannelFusion.lean). `evaluate_junk` follows those definitions exactly and never raises; on admissible
+# words it agrees with `evaluate`. A V/W is identically 0 exactly when i > x.
+
+def tsub(a, b):
+    """truncated subtraction a ∸ b on ℕ"""
+    return a - b if a >= b else 0
+
+
+class TLJ(TL):
+    """the Temperley–Lieb operators with Lean's truncated-subtraction offsets at V and W"""
+    def Vop(self, v, s, a, b, i):
+        c = tsub(a + b, 2 * i)
+        v = self.jw(v, s, c)
+        v = self.nestCup(v, s + tsub(a, i), i)
+        return self.jw(self.jw(v, s, a), s + a, b)
+
+    def Wop(self, v, s, a, b, i):
+        c = tsub(a + b, 2 * i)
+        v = self.jw(self.jw(v, s, a), s + a, b)
+        v = self.nestCap(v, s + tsub(a, i), i)
+        return self.jw(v, s, c)
+
+
+def evaluate_junk(w, col, a, width_cap=None):
+    """closedVal of the closed band word w (apply order) at the colouring col with Lean's operators at every vertex,
+    admissible or not (no exception at a vertex; see the comment above); width_cap as in `evaluate`"""
+    tl = TLJ(a)
+    trace, final = bands_trace(w)
+    assert not final
+    v = {(): 1 + 0j}
+    for g, bs in zip(w, trace):
+        pos = sum(col[b] for b in bs[:g[1]])
+        k = g[0]
+        if k == 'cup': v = tl.nestCup(v, pos, col[g[2]])
+        elif k == 'cap': v = tl.nestCap(v, pos, col[bs[g[1]]])
+        elif k == 'jw': v = tl.jw(v, pos, col[bs[g[1]]])
+        elif k == 'V':
+            x, y, c = col[g[2]], col[g[3]], col[bs[g[1]]]
+            v = tl.Vop(v, pos, x, y, tsub(x + y, c) // 2)
+        elif k == 'W':
+            x, y, e = col[bs[g[1]]], col[bs[g[1] + 1]], col[g[2]]
+            v = tl.Wop(v, pos, x, y, tsub(x + y, e) // 2)
+        elif k == 'X':
+            v = tl.bundleX(v, pos, col[bs[g[1]]], col[bs[g[1] + 1]], inv=not g[2])
+        if width_cap is not None:
+            nb = gen_bands(g, bs)
+            if sum(col[b] for b in nb) > width_cap:
+                raise OverflowError('width')
+    return v.get((), 0)
+
+
 def self_test():
     """the non-vacuity examples of BandMap.lean (Lean order there; apply order here)"""
     w1 = to_lean_order([('cap', 0), ('jw', 0), ('cup', 0, 0)])
@@ -320,6 +374,38 @@ def self_test():
         # wrong input: the same band without the projector differs from Delta_c for c >= 2
         u = evaluate([('cup', 0, 'x'), ('cap', 0)], {'x': c}, a, width_cap=30)
         assert (abs(u - dc) > 1e-3) == (c >= 2), (c, u, dc)
+    # the Lean-faithful mode: the theta at an inadmissible triad need not vanish (x, y, c) = (1, 1, 3), r = 6
+    theta = [('cup', 0, 'c'), ('V', 0, 'x', 'y'), ('W', 0, 'c'), ('cap', 0)]
+    a6 = cmath.exp(-1j * math.pi / 12)
+    t = evaluate_junk(theta, {'x': 1, 'y': 1, 'c': 3}, a6)
+    assert abs(abs(t) - 3.4641) < 1e-3, t
+    # the counts of the inadmissible thetas with a nonzero value over (x, y, c) in 0..4 at a generic a: 34 with or without
+    # projectors on the outer band; those with every colour >= 1 all have c > x + y; every admissible theta is nonzero
+    import itertools
+    ag = cmath.exp(1j * math.pi / 7.3)
+    theta_jw = [('cup', 0, 'c'), ('jw', 0), ('V', 0, 'x', 'y'), ('W', 0, 'c'), ('jw', 0), ('cap', 0)]
+    def adm(x, y, c):
+        return (x + y + c) % 2 == 0 and abs(x - y) <= c <= x + y
+    for w in (theta, theta_jw):
+        nz = [(x, y, c) for x, y, c in itertools.product(range(5), repeat=3)
+              if not adm(x, y, c) and abs(evaluate_junk(w, {'x': x, 'y': y, 'c': c}, ag)) > 1e-9]
+        assert len(nz) == 34, len(nz)
+        pos = [t for t in nz if min(t) >= 1]
+        assert pos and all(c > x + y for x, y, c in pos), pos
+    adm_all = [t for t in itertools.product(range(5), repeat=3) if adm(*t)]
+    assert len(adm_all) == 42 and all(abs(evaluate_junk(theta, dict(zip('xyc', t)), ag)) > 1e-9 for t in adm_all)
+    # and on admissible thetas it agrees with `evaluate` (wrong-input control: `evaluate` raises at (1, 1, 3))
+    for x in range(4):
+        for y in range(4):
+            for c in range(abs(x - y), x + y + 1, 2):
+                col = {'x': x, 'y': y, 'c': c}
+                e, j = evaluate(theta, col, a6), evaluate_junk(theta, col, a6)
+                assert abs(e - j) <= 1e-9 * max(1.0, abs(e)), (x, y, c, e, j)
+    try:
+        evaluate(theta, {'x': 1, 'y': 1, 'c': 3}, a6)
+        raise AssertionError('evaluate did not raise at an inadmissible triad')
+    except Inadmissible:
+        pass
     return True
 
 
