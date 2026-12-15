@@ -2815,6 +2815,7 @@ import Lightlike.Regge.Lorentzian.Gradient
 import Lightlike.Regge.Lorentzian.ReggeEquations
 import Lightlike.Regge.Lorentzian.Schlaefli
 import Lightlike.Regge.Lorentzian.Tests
+import Lightlike.Regge.Lorentzian.Wedge
 import Lightlike.SpinFoam.EPRL
 import Lightlike.SpinFoam.EPRLTests
 import Lightlike.SpinFoam.EPRLStateSum.BFPoint
