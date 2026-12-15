@@ -769,8 +769,8 @@
 - id: LL-0056
   title: Expansion of the squared geodesic distance about the midpoint to sixth order, uniformly on compact sets, with the order sharp
   area: Regge
-  file: Lightlike/Regge/Geodesic/Sixth.lean
-  decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6]
+  file: Lightlike/Regge/Geodesic/Tests.lean
+  decls: [Lightlike.Geodesic.IsRiemMetric.dist_sq_expansion_midpoint6, Lightlike.Geodesic.dist_sq_expansion_midpoint6_sharp]
   status: proven
   tier: established
   source:
@@ -1312,7 +1312,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/Lorentzian/HessianNode.lean
   decls: [Lightlike.Asymptotics.Lorentzian.hessXX_block, Lightlike.Asymptotics.Lorentzian.re_hessRR_neg, Lightlike.Asymptotics.Lorentzian.hessZZ_line, Lightlike.Asymptotics.Lorentzian.hessZZ_block, Lightlike.Asymptotics.Lorentzian.hessXZ_block, Lightlike.Asymptotics.Lorentzian.endForm, Lightlike.Asymptotics.Lorentzian.hasDerivAt_srcCoeff, Lightlike.Asymptotics.Lorentzian.hasDerivAt_tgtCoeff]
-  status: proven
+  status: partial
+  gap: "the title omits the hypotheses of hessXX_block: a Lorentzian critical point (IsLorCritical) with unit spinors, p = γ j and overlaps in the slit plane; pending an owner retitle"
   tier: frontier
   source:
     refs:
@@ -1600,7 +1601,7 @@
   title: For γ < 1 the Euclidean EPRL vertex, contracted with the coherent boundary intertwiners, is the coherent EPRL integral, which is the product of two coherent 15j integrals
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/EprlCoherentVertex.lean
-  decls: [Lightlike.Asymptotics.EPRL.k5Contract4_eprlCohNode, Lightlike.Asymptotics.EPRL.eprlVertex_coherent]
+  decls: [Lightlike.Asymptotics.EPRL.k5Contract4_eprlCohNode, Lightlike.Asymptotics.EPRL.eprlVertex_coherent, Lightlike.Asymptotics.EPRL.eprlCoh_eq_mul]
   status: proven
   tier: frontier
   source:
@@ -3768,7 +3769,7 @@
   title: "The principal series of SL(2,R), |cx+d|^{iν-1} on L²(R), is a unitary representation"
   area: Lorentz
   file: Lightlike/Lorentz/SL2RPrincipal.lean
-  decls: [Lightlike.Lorentz.SL2R.principalSeries_mem_unitary]
+  decls: [Lightlike.Lorentz.SL2R.principalSeries_mem_unitary, Lightlike.Lorentz.SL2R.continuous_principalSeries_action]
   status: proven
   tier: established
   source:
@@ -4599,7 +4600,7 @@
       - {ref: bdfhp-2010, location: "eq. (56)", check: "suppressed"}
   review: kernel-checked
   hypotheses: [Lightlike.Asymptotics.Lorentzian.CriticalSetIs]
-  note: "Conditional (inventory, 25 Nov 2026) on CriticalSetIs (hypothesis hK): that every critical point of tsupport A with Re S = 0 lies in the finite set K is an open hypothesis of LL-0135, not proved on main. Source check (27 Nov 2026): BDFHP (2010) eq. (53) is the asymptotic formula, not the estimate of the compact part of the far remainder. The paper states, for boundary data without a Lorentzian 4-geometry or vector geometry solution, that the amplitude is suppressed, f4 = o(lambda^-K) for every K (eq. (56), Section 6.4, p. 30), and cites Hormander for the stationary phase method; the split into cutoffs chi <= psi and the estimate of the part (psi - chi) A e^{lambda S} is the library's own step of that argument (read; Hormander not read). SF10 (G2-028), task T-SF10-P5: the part ψ − χ of the split of T-SF10-P3, by expPhase_suppressed applied to the compactly supported amplitude (ψ − χ) A, which vanishes near K. Hypothesis hK is CriticalSetIs with the cutoff 1: every critical point of tsupport A with Re S = 0 lies in K. The non-compact part 1 − ψ (T-SF10-P6) is open, so FarRemainderBound is not discharged; a numerical test supports the needed gap Re S ≤ −δ outside a compact set (docs/notes/sf10-p6-numeric.md)."
+  note: "The title omits the hypotheses of lorVertex_farRemainder_compact_proof: the critical set is K (CriticalSetIs, the open hypothesis that makes the entry conditional), p = γ j, 0 < j, unit spinors, overlaps in the slit plane and an amplitude smooth on U (owner retitle requested). Conditional (inventory, 25 Nov 2026) on CriticalSetIs (hypothesis hK): that every critical point of tsupport A with Re S = 0 lies in the finite set K is an open hypothesis of LL-0135, not proved on main. Source check (27 Nov 2026): BDFHP (2010) eq. (53) is the asymptotic formula, not the estimate of the compact part of the far remainder. The paper states, for boundary data without a Lorentzian 4-geometry or vector geometry solution, that the amplitude is suppressed, f4 = o(lambda^-K) for every K (eq. (56), Section 6.4, p. 30), and cites Hormander for the stationary phase method; the split into cutoffs chi <= psi and the estimate of the part (psi - chi) A e^{lambda S} is the library's own step of that argument (read; Hormander not read). SF10 (G2-028), task T-SF10-P5: the part ψ − χ of the split of T-SF10-P3, by expPhase_suppressed applied to the compactly supported amplitude (ψ − χ) A, which vanishes near K. Hypothesis hK is CriticalSetIs with the cutoff 1: every critical point of tsupport A with Re S = 0 lies in K. The non-compact part 1 − ψ (T-SF10-P6) is open, so FarRemainderBound is not discharged; a numerical test supports the needed gap Re S ≤ −δ outside a compact set (docs/notes/sf10-p6-numeric.md)."
   since: unreleased
 - id: LL-0338
   title: "The Hessian of the Lorentzian vertex action at a point with Re S = 0 is invertible if and only if no nonzero real vector lies in the common kernel of the real and imaginary parts of its negative; the real part is positive semidefinite and the matrix is symmetric"
@@ -8771,7 +8772,8 @@
   area: Lorentz
   file: Lightlike/Poincare/PauliLubanskiMassless.lean
   decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless, Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_lorCurve]
-  status: proven
+  status: partial
+  gap: "the title omits the hypotheses of hasDerivAt_pauliLubanski_massless: the state is differentiable in the momentum chart and the momentum has P_00 > 0 (almost every momentum of the orbit); no published source was read; pending an owner retitle"
   tier: established
   source: pending
   review: kernel-checked
@@ -8782,7 +8784,8 @@
   area: Lorentz
   file: Lightlike/Poincare/PauliLubanskiMasslessSq.lean
   decls: [Lightlike.Poincare.hasDerivAt_pauliLubanski_massless_twice, Lightlike.Poincare.pauliLubanski_sq_massless]
-  status: proven
+  status: partial
+  gap: "the title omits the hypotheses of hasDerivAt_pauliLubanski_massless_twice: the state is differentiable in the momentum chart and the momentum has P_00 > 0 (almost every momentum of the orbit); pauliLubanski_sq_massless itself is unconditional; no published source was read; pending an owner retitle"
   tier: established
   source: pending
   review: kernel-checked
