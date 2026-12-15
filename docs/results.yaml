@@ -10439,3 +10439,16 @@
   review: kernel-checked
   note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here). The contour of a forest matches each step with the step that traverses the same edge back (forestChord), a non-crossing fixed-point-free involution of [0, 2e); the labels along the contour (forestLabel) start at the label l of the vertex above, change by at most 1 on each step down, and the matching step up returns to the label before it. Every such labelled chord diagram is the contour of exactly one labelled forest (exists_forest, forest_injective), so forestsEquivChords is an equivalence (in Lightlike/RandomGeometry/PlanarMaps/ChordForests.lean). Read as a map with darts the contour steps, edges the chords and the single face the contour, a chord diagram with m + 1 chords has m + 2 vertices if its chords do not cross (numCycles_chordσ, by removing a chord between neighbours, which deletes one vertex) and only then (nonCrossing_of_numCycles); so the contour map of a plane tree with e ≥ 1 edges is a planar map with one face (isPlanar_contourMap)."
   since: unreleased
+- id: LL-0790
+  title: "The Cori–Vauquelin–Schaeffer closure of a labelled plane tree with n edges is a planar quadrangulation with n faces"
+  area: RandomGeometry
+  file: Lightlike/RandomGeometry/PlanarMaps/CvsClosure.lean
+  decls: [Lightlike.RandomGeometry.PlanarMap.Closure.Data.isPlanar_closure, Lightlike.RandomGeometry.PlanarMap.Closure.Data.isQuadrangulation_closure, Lightlike.RandomGeometry.PlanarMap.Closure.Data.isConnected_closure, Lightlike.RandomGeometry.PlanarMap.Closure.Data.numCycles_σc, Lightlike.RandomGeometry.PlanarMap.Closure.Data.faceFun_four, Lightlike.RandomGeometry.PlanarMap.Closure.Data.key_up, Lightlike.RandomGeometry.PlanarMap.Closure.Data.key_down]
+  status: proven
+  tier: established
+  source:
+    refs:
+      - {ref: le-gall-miermont-2011, location: "§5.4", check: "Cori-Vauquelin-Schaeffer"}
+  review: kernel-checked
+  note: "Toward the Cori–Vauquelin–Schaeffer bijection (the hypothesis CvsBijection is not proven here). The tree is given by its contour read from a corner of least label (Closure.Data: chord function, labels with steps of at most 1, the label after a chord's return equal to the label before it). The closure joins each corner x to its successor, the first later corner with label L x − 1, or to an extra vertex when L x is least; its darts are the corners with a direction. The face permutation is defined from the tree edges: the edge {x, f x} lies in one face of four arcs determined by the label steps at x and f x (−1, 0 or +1). key_up and key_down are the two facts about successors that close these faces, so the face permutation has order 4 with no shorter cycles (faceFun_four, isQuadrangulation_closure). The closure is connected, by induction along the contour (isConnected_closure). The end vertex of a dart is constant along the vertex permutation, and it takes the n + 1 tree vertices and the extra vertex as values, so there are at least n + 2 vertices (numCycles_σc). With the Euler bound this gives Euler characteristic 2 (isPlanar_closure)."
+  since: unreleased
