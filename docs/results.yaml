@@ -7973,16 +7973,15 @@
 - id: LL-0602
   title: "The intrinsic EPRL vertex of a 4-simplex is the contraction of the intertwiners of the sorted legs of its five tetrahedra along the ten links of K5, each link read with the form (-1)^((J - m)/2) from its lower to its higher end, so the vertex does not depend on a basis of the tetrahedra"
   area: SpinFoam
-  file: Lightlike/SpinFoam/EPRLStateSum/SortedVertex.lean
-  decls: [Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_contract5]
-  status: partial
-  gap: "simpEIAux_eq_contract5 identifies the vertex with a contraction of the sorted spins for symmetric J; the title's consequence, that the vertex amplitude does not depend on a choice of basis of the tetrahedra, has no Lean statement"
+  file: Lightlike/SpinFoam/EPRLStateSum/BasisFree.lean
+  decls: [Lightlike.SpinFoam.EPRLStateSum.contract5_eq_sum_simpEIAux, Lightlike.SpinFoam.EPRLStateSum.amplitudeIB_eq_amplitudeI, Lightlike.SpinFoam.EPRLStateSum.simpEIAux_eq_contract5]
+  status: proven
   tier: frontier
   source:
     refs:
       - {ref: eprl-2008, location: "Section III", check: "EUCLIDEAN"}
   review: kernel-checked
-  note: "Comparison pending: the source (Engle, Pereira, Rovelli and Livine 2008) defines the vertex through 15j symbols and fixes no order of the five tetrahedra, no order of the legs of a tetrahedron and no sign convention; the contraction is the library's reading of that definition, which is basis-free up to the orientation of the links. tetSum_network is the sum over the labels of the tetrahedra of a complex as a network of projectors onto the invariants of the legs."
+  note: "Comparison pending: the source (Engle, Pereira, Rovelli and Livine 2008) defines the vertex through 15j symbols and fixes no order of the five tetrahedra, no order of the legs of a tetrahedron and no sign convention; the contraction is the library's reading of that definition, which is basis-free up to the orientation of the links. contract5_eq_sum_simpEIAux: the contraction of any node tensors in the span of the sorted intertwiners is the same combination of the sorted vertex, so the vertex read in any basis of the tetrahedra is one contraction. amplitudeIB_eq_amplitudeI: on a closed complex the state sum with the tetrahedra labelled in any family spanning their invariants (u = Σ_k ⟨ψ_k, u⟩ ψ_k) equals amplitudeI, since each tetrahedron has two incidences and its label sum is the Gram kernel of the sorted intertwiners; simpEIAux_eq_contract5 is in Lightlike/SpinFoam/EPRLStateSum/SortedVertex.lean. tetSum_network is the sum over the labels of the tetrahedra of a complex as a network of projectors onto the invariants of the legs."
   since: unreleased
 - id: LL-0603
   title: "On a closed 4-complex the sign of the link orientations of a colouring whose tetrahedra have an even leg sum is 1, so at γ = 1 the EPRL state sum equals the Ooguri state sum: the sum over the triangle colourings and the virtual spins of the triangle constraints times the Ooguri weight"
