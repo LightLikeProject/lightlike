@@ -1249,6 +1249,10 @@ references:
     cite: "P. Martinetti, From Monge to Higgs: a survey of distance computations in noncommutative geometry (2016)"
     title: "From Monge to Higgs: a survey of distance computations in noncommutative geometry"
     arxiv: "1604.00499"
+  gentle-2004:
+    cite: "Adrian P. Gentle, Regge calculus: a unique tool for numerical relativity, arXiv:gr-qc/0408006 (2004)"
+    title: "Regge calculus: a unique tool for numerical relativity"
+    arxiv: "gr-qc/0408006"
   gerard-2019:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
