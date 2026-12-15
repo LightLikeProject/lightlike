@@ -9,6 +9,15 @@ import Tasks.CS2.T_CS2_P1
 import Tasks.CS2.T_CS2_P2
 import Tasks.CS2.T_CS2_P3
 import Tasks.CS3.T_CS3_P1
+import Tasks.GC4.T_GC4_P1
+import Tasks.GC4.T_GC4_P2
+import Tasks.GC4.T_GC4_P3
+import Tasks.GC4.T_GC4_P4
+import Tasks.GC4.T_GC4_P5
+import Tasks.GC4.T_GC4_P6
+import Tasks.GC4.T_GC4_P7
+import Tasks.GC4.T_GC4_P8
+import Tasks.GC4.T_GC4_P9
 import Tasks.GE2.T_GE2_P1
 import Tasks.GE2.T_GE2_P2
 import Tasks.GE2.T_GE2_P3

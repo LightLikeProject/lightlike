@@ -150,12 +150,17 @@ theorem tendsto_saddleCoeff_lengthsDir {j : Fin 6 → ℕ} (h : IsEuclid fun e =
   ((continuousOn_saddleCoeff.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
     (tendsto_lengthsDir j)
 
+/-- `saddleDir m → saddleDir l` along the rescaled lengths `lengthsDirR l λ`. -/
+theorem tendsto_saddleDir_lengthsDirR {l : Fin 6 → ℝ} (h : IsEuclid l) :
+    Tendsto (fun lam => saddleDir (lengthsDirR l lam)) atTop (𝓝 (saddleDir l)) :=
+  ((continuousOn_saddleDir.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
+    (tendsto_lengthsDirR l)
+
 /-- `saddleDir m → saddleDir j` along the rescaled lengths `lengthsDir j λ`. -/
 theorem tendsto_saddleDir_lengthsDir {j : Fin 6 → ℕ} (h : IsEuclid fun e => (j e : ℝ)) :
     Tendsto (fun lam => saddleDir (lengthsDir j lam)) atTop
       (𝓝 (saddleDir fun e => (j e : ℝ))) :=
-  ((continuousOn_saddleDir.continuousAt (isOpen_isEuclid.mem_nhds h)).tendsto).comp
-    (tendsto_lengthsDir j)
+  tendsto_saddleDir_lengthsDirR h
 
 /-- **Uniform valleys near a Euclidean tetrahedron.** For a Euclidean `l` there are a radius
 `r > 0`, a constant `K` and `β > 0` such that every `m` close to `l` is Euclidean, has

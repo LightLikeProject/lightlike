@@ -22,6 +22,8 @@ is `conj(yⱼ₀₀)` times `J π(E₀₀) J`.
   vertices;
 * `projC`, `corner`, `corner_comp`, `projC_idem`, `trace_grading_projC`: `Tr(γ π(E^i_αα) J π(E^j_ββ) J) = cᵢⱼ rᵢⱼ`, the
   intersection form in the complex case;
+* `grading_projC`, `projH`, `grading_projH`, `grading_smul_of_mem_range_projH`: `γ = cᵢⱼ` on the whole block `Hᵢⱼ`,
+  with no nonvanishing hypothesis;
 * `trace_grading_sum`: the trace over sums of diagonal corners.
 -/
 
@@ -217,6 +219,48 @@ lemma corner_comp (i j : ι) (α γ ε : Fin (n i)) (β δ ζ : Fin (n j)) :
 lemma projC_idem (i j : ι) (α : Fin (n i)) (β : Fin (n j)) : IsIdempotentElem (projC R i j α β) := by
   show projC R i j α β ∘ₗ projC R i j α β = projC R i j α β
   exact corner_comp R i j α α α β β β
+
+/-- **The chirality is the scalar `cᵢⱼ` on the whole corner range** (no nonvanishing hypothesis): for every `w`, the
+vector `π(E^i_αα) J π(E^j_ββ) J w` is an eigenvector of `γ` with eigenvalue `cᵢⱼ`. A nonzero such vector is moved to
+`Vᵢⱼ` by `π(E^i_{0α}) J π(E^j_{0β}) J` and back by `π(E^i_{α0}) J π(E^j_{β0}) J`, so the corner scalar at `(α, β)`
+equals `cᵢⱼ`. -/
+theorem grading_projC (hℂ : IsComplexLinear T) (G : Grading T R) {m : ℕ} {x y : Fin m → MatSum n}
+    (hG : IsOrientable R G x y) (i j : ι) (α : Fin (n i)) (β : Fin (n j)) (w : H) :
+    G.γ (projC R i j α β w) = chiScalar x y i j • projC R i j α β w := by
+  have hu' : lU T i α α (rU R j β β (projC R i j α β w)) = projC R i j α β w :=
+    LinearMap.congr_fun (projC_idem R i j α β).eq w
+  by_cases h0 : projC R i j α β w = 0
+  · rw [h0, map_zero, smul_zero]
+  · set u := projC R i j α β w with hu
+    set v := lU T i 0 α (rU R j 0 β u) with hv
+    have hvmem : v ∈ Vsub R i j := mem_Vsub R i j α β u
+    have hback : lU T i α 0 (rU R j β 0 v) = u := by
+      rw [hv, ← lU_rU R i j 0 α β 0, rU_rU, if_pos rfl, lU_lU, if_pos rfl, hu']
+    have hv0 : v ≠ 0 := by
+      intro h
+      apply h0
+      rw [← hback, h, map_zero, map_zero]
+    rw [grading_smul_of_corner R hℂ G hG α β hu', chiScalarAt_eq R hℂ G hG hvmem hv0 α β]
+
+/-- **`π(1ᵢ) J π(1ⱼ) J⁻¹`**, the projection onto the block `Hᵢⱼ`: the sum of the corner projections
+`π(E^i_αα) J π(E^j_ββ) J⁻¹` over all `α, β`. -/
+def projH (i j : ι) : H →ₗ[ℂ] H := ∑ α : Fin (n i), ∑ β : Fin (n j), projC R i j α β
+
+/-- **The chirality is the scalar `cᵢⱼ` on the whole block `Hᵢⱼ`**: `γ π(1ᵢ) J π(1ⱼ) J⁻¹ w = cᵢⱼ π(1ᵢ) J π(1ⱼ) J⁻¹ w`
+for every `w`, by linearity from the corner statement. -/
+theorem grading_projH (hℂ : IsComplexLinear T) (G : Grading T R) {m : ℕ} {x y : Fin m → MatSum n}
+    (hG : IsOrientable R G x y) (i j : ι) (w : H) :
+    G.γ (projH R i j w) = chiScalar x y i j • projH R i j w := by
+  simp only [projH, LinearMap.sum_apply, map_sum, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => grading_projC R hℂ G hG i j α β w
+
+/-- **The chirality is the scalar `cᵢⱼ` on the range of `projH`**: every vector of the block `Hᵢⱼ` is an eigenvector of
+`γ` with eigenvalue `cᵢⱼ`. -/
+theorem grading_smul_of_mem_range_projH (hℂ : IsComplexLinear T) (G : Grading T R) {m : ℕ}
+    {x y : Fin m → MatSum n} (hG : IsOrientable R G x y) {i j : ι} {v : H}
+    (hv : v ∈ LinearMap.range (projH R i j)) : G.γ v = chiScalar x y i j • v := by
+  obtain ⟨w, rfl⟩ := hv
+  exact grading_projH R hℂ G hG i j w
 
 /-- **The trace of a corner of the chirality is `c r`** (Krajewski, Section 3.3, p. 14, in the complex case:
 "`∩ᵢⱼ = Tr[χ π(pᵢ) J π(pⱼ) J⁻¹] = sign(μᵢⱼ) Tr[pᵢ ⊗ I_{|μᵢⱼ|} ⊗ pⱼ] = μᵢⱼ`"): at the corner `(0, 0)` the projection has

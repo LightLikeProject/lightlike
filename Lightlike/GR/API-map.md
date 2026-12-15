@@ -140,7 +140,7 @@ point of retarded time `u` [59]. Global anti-de Sitter space with `r = tan ρ` h
 `cos⁻² ρ (-dt² + dρ² + sin² ρ dΩ²)` [60], and the compactified metric restricts on the boundary
 `ρ = π/2` to `-dt² + dθ² + sin² θ dφ²`, the metric of `ℝ × S²` [61].
 A Lorentz matrix with positive time-time entry sends the future null vector `(1, n)`, `|n| = 1`, to `K (1, n')`
-with `K > 0` and `|n'| = 1` [62].
+with `K > 0` and `|n'| = 1` [62], and the same in every dimension `ℝ^{1,d}` [90].
 The Poincaré transformations `x ↦ Λ x + a` act on the points `(u, n)` of null infinity by `(u / K + a₀ - n' · a⃗, n')`, with the group law [63].
 A Lorentz transformation acts conformally on the sphere of directions: the differential of `n ↦ n'` divides
 lengths by `K` [64].
@@ -153,7 +153,10 @@ with the factor `K⁻²` [67].
 The conformal boundary of anti-de Sitter space is the projectivised null cone of `ℝ^{2,3}` with `η' = diag(-1, -1, 1, 1, 1)`, the circle times the sphere (no universal cover); a boundary point is `(cos τ, sin τ, ω)` with `|ω| = 1`.
 A matrix `Λ` with `Λᵀ η' Λ = η'` sends it to `ρ (cos τ', sin τ', ω')` with `ρ > 0` and `|ω'| = 1` [68], and the action is compatible with the product of matrices, the angle read modulo `2π` [69].
 For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `(-a² + |v|²) / ρ²` [70].
-**The isometry group of anti-de Sitter space acts conformally on its conformal boundary**: the three statements together [71].
+**The isometry group of anti-de Sitter space acts conformally on its conformal boundary**: the three statements together [71], and the same for `AdS_{d+1}`, every `d ≥ 1`, on `S¹ × S^{d-1}` [91].
+**Anti-de Sitter space is not globally hyperbolic, in every dimension `d + 1 ≥ 2`**: the universal cover of global
+`AdS_{d+1}`, as `ℝ` times the Poincaré ball with its time orientation `∂_t`, has a causal diamond containing the
+points `(2, R e₁)` for every `|R| < 1`, which is not compact [92].
 
 ## Lean References
 
@@ -237,8 +240,8 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 32. Lightlike/GR/ParkeTaylorAll.lean - `SpinorHelicity.IsBCFWFamilyMHV`,
     `SpinorHelicity.parkeTaylor_bcfw_far`, `SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv`,
     `SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv'`
-33. Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean - `GR.KerrFirstLaw.kerr_first_law`
-34. Lightlike/GR/KerrFirstLaw/KerrArea.lean - `GR.KerrFirstLaw.kerr_smarr`
+33. Lightlike/GR/KerrFirstLaw/KerrFirstLaw.lean - `GR.KerrFirstLaw.kerr_first_law`, `GR.KerrFirstLaw.kn_first_law`, `GR.KerrFirstLaw.kn_first_law_of_le`
+34. Lightlike/GR/KerrFirstLaw/KerrArea.lean - `GR.KerrFirstLaw.kerr_smarr`, `GR.KerrFirstLaw.kn_smarr`
 35. Lightlike/Dirac/LichnerowiczGeneral.lean - `Dirac.lichnerowicz_general`
 36. Lightlike/Dirac/StereoFriedrich.lean - `Dirac.eigen_sq_ge_friedrich_stereo`
 37. Lightlike/Dirac/EigenGeneralK.lean - `Dirac.diracF_stereo_eigen_general`
@@ -271,7 +274,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
     `HeatKernel.abs_tsum_shift_sub_le`, `HeatKernel.gaussTail`
 53. Lightlike/GR/Kerr.lean - `kerrMetric`, `kerrU`, `isCoordMetric_kerr`
 54. Lightlike/GR/KerrRicci.lean - `kerr_isVacuumSolution`
-55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerrMetric_tt_eq`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
+55. Lightlike/GR/KerrHorizon.lean - `kerrKappa`, `kerrOmega`, `kerrKappa_eq`, `kerr_chi_null`, `kerr_chi_null_inner`, `kerrMetric_tt_eq`, `kerrMetric_tt_eq_of_ne`, `kerrMetric_tt_of_kerrD_eq_zero`, `kerrMetric_tt_of_kerrD_eq_zero_of_ne`, `kerrMetric_zero_mass`, `kerr_irreducibleMass_sq_eq`, `kerr_extremal_extractable_energy`
 56. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravity.lean - `kerrChiNorm_eq`
 57. Lightlike/Geometry/HeatKernel/Unique.lean - `HeatKernel.HasHeatExpansionTo.coeff_unique`,
     `HeatKernel.HasHeatExpansion.coeff_unique`,
@@ -297,7 +300,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 72. Lightlike/Dirac/SpinLichnerowicz.lean - `Dirac.SpinStructure.dirac_sq_eq_rough_add_scal_div_four`,
     `Dirac.SpinStructure.dirac_sq`
 73. Lightlike/Dirac/SpinorLichnerowicz.lean - `Dirac.SpinorSection.dirac_dirac`
-74. Lightlike/Dirac/SphereSpectrumSections.lean - `Dirac.sphere_dirac_spectrum_sections`, `Dirac.eigenSections`,
+74. Lightlike/Dirac/SphereSpectrumSections.lean - `Dirac.sphere_dirac_spectrum_sections`, `Dirac.sphere_half_operator_fails`, `Dirac.eigenSections`,
     `Dirac.mem_eigenSections`
 75. Lightlike/Geometry/Riemannian/HeatTrace.lean - `Riemannian.heatTrace_hasHeatExpansion`
 76. Lightlike/Geometry/Riemannian/HeatTraceGeneral.lean - `Riemannian.heatTrace_hasHeatExpansion_general`
@@ -312,7 +315,7 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 82. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityLimit.lean - `kerr_surfaceGravity`, `kerr_inv_rr`,
     `kerr_inv_θθ`, `kerrChiQ_rplus`, `schwarzschild_surfaceGravity_limit`
 83. Lightlike/GR/KerrHorizonKillingField/KerrKilling.lean - `kerrNondeg`, `kerr_coordField_killing`, `kerr_chi_isKilling`
-84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`,
+84. Lightlike/GR/KerrHorizonKillingField/KerrSurfaceGravityExtremal.lean - `kerr_surfaceGravity_of_le`, `kerr_surfaceGravity_of_le_ne`,
     `kerr_surfaceGravity_extremal`, `kerrChiNorm_ext`
 85. Lightlike/GR/TwistorTimelike.lean - `twistorLine_inf_eq_bot_of_timelike`, `qC_ofReal`,
     `twistorLine_inf_ne_bot_of_null`
@@ -324,6 +327,12 @@ For a tangent vector `(a, v)`, `v ⊥ ω`, the boundary metric of the image is `
 88. Lightlike/GR/MHVFiveAmplitude.lean - `SpinorHelicity.trueAmp_five`, `SpinorHelicity.trueAmp_five_point`
 89. Lightlike/GR/BCFWBadShift.lean - `SpinorHelicity.badShift_residue_misses`,
     `SpinorHelicity.goodShift_residue_recovers`, `SpinorHelicity.badAmp_eq`, `SpinorHelicity.goodAmp_eq`
+90. Lightlike/GR/AdSConformalBoundary/NullDirectionGeneral.lean - `NullDir.nullDirFactor_pos`, `NullDir.mulVec_nullVec_eq`,
+    `NullDir.sum_sq_nullDirMap`
+91. Lightlike/GR/AdSConformalBoundary/AdSBoundaryGeneral.lean - `AdSGen.ads_isometry_conformal_boundary`,
+    `AdSGen.bdyMetric_conformal`, `AdSGen.factor_mul`
+92. Lightlike/GR/AdSBall.lean - `adsBall_not_globallyHyperbolic`, `adsBallMetric`, `adsBallOrientation`,
+    `adsBall_isLorentzian`
 
 ## References
 

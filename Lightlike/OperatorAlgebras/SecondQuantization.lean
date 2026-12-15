@@ -137,6 +137,10 @@ theorem FockRep.eq_smul_secondQuant (U : h ≃ₗᵢ[ℂ] h) {V : K ≃ₗᵢ[�
   rw [LinearIsometryEquiv.norm_map, norm_smul, LinearIsometryEquiv.norm_map, R.norm_Ω, mul_one] at h2
   exact h2.symm
 
+/-- **`Γ(U)` is the normalized implementer**: `(Ω|Γ(U) Ω) = 1 > 0`, since `Γ(U)` fixes the vacuum. -/
+theorem FockRep.inner_secondQuant_vacuum_pos (U : h ≃ₗᵢ[ℂ] h) : 0 < ⟪R.Ω, R.secondQuant U R.Ω⟫_ℂ := by
+  rw [R.secondQuant_vacuum, inner_self_eq_norm_sq_to_K, R.norm_Ω]; norm_num
+
 /-- **The normalized implementer** (Dereziński, Theorem 24 (2), (47), for a unitary `U`): `Γ(U)` is the only unitary `V`
 with `V W(f) = W(U f) V` and `(Ω|V Ω) > 0`. -/
 theorem FockRep.eq_secondQuant_of_pos (U : h ≃ₗᵢ[ℂ] h) {V : K ≃ₗᵢ[ℂ] K}

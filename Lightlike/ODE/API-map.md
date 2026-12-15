@@ -28,6 +28,9 @@ For a complex linear map, the generalized eigenspaces whose eigenvalues have rea
 real part at most σ₋ < σ₊ give a splitting that commutes with e^{tB}, on which e^{tB} grows at least like e^{bt} and
 at most like e^{at} for any b < σ₊ and a > σ₋ [3]. Hence linearized instability: if some eigenvalue of Df(x₀) has
 positive real part, x₀ is not Lyapunov stable, whatever the other eigenvalues are, imaginary ones included [3] {2}.
+At a hyperbolic fixed point of ẋ = Ax + N(x), N C¹ with N(0) = 0 and DN(0) = 0, the orbits that stay near it in the
+past (future) decay exponentially, ‖γ(τ)‖ ≤ C e^{βτ} ‖γ(0)‖ for τ ≤ 0 (‖γ(t)‖ ≤ C e^{−βt} ‖γ(0)‖ for t ≥ 0), for every
+rate β below the rate of an exponential dichotomy of A, the estimate (9.21) of Teschl's Theorem 9.4 [6] {1}.
 
 Both theorems hold for f of class C¹ only on an open set containing x₀, as Teschl and Berglund state them: stability
 of an equilibrium depends only on the field near it, since solutions that start close enough stay in a small ball,
@@ -53,6 +56,8 @@ exponentially stable at 0 by the open-set form [5].
 5. Lightlike/ODE/TestsStability.lean - `ODE.neg_isAsymptoticallyStable`, `ODE.id_not_isLyapunovStable`,
    `ODE.centre_not_re_neg`, `ODE.centre_not_re_pos`, `ODE.jordan_symm_not_negDef`,
    `ODE.jordan_isAsymptoticallyStable`, `ODE.cutoffNeg_isExponentiallyStable`
+6. Lightlike/ODE/StableManifold/Decay.lean - `ODE.ExpDichotomy.norm_lpSol_le_exp_Pu`,
+   `ODE.exists_local_unstable_graph_decay`, `ODE.exists_local_stable_graph_decay`, `ODE.hyperbolic_local_manifolds_decay`
 
 ## References
 

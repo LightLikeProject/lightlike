@@ -690,6 +690,28 @@ _data6["issues"][0]["comments"].append(_c("bot", tk.MARK.format("proven"), "2026
 expect("tasks sync: a proof task proven on main has its issue closed, once",
        len(_on(_s6, "T-X1-P1", "close")) == 1 and "has no `sorry`" in _on(_s6, "T-X1-P1", "close")[0]["body"]
        and not _on(_sync(_ts6, _cfg2, _data6, _card)[1], "T-X1-P1", "close"))
+_ts7 = json.loads(json.dumps(_ts6))
+for _t in _ts7:
+    if _t["id"] == "T-X1-P1":
+        _t["partial"] = "LL-0001"  # proven, but rests on a partial entry
+_data7 = json.loads(json.dumps(_data))
+_data7["issues"][0].update(state="closed", reason="completed")
+_data7["issues"][0]["comments"].append(_c("bot", "Done.\n\n" + tk.MARK.format("proven"), "2026-11-06T00:00:00Z"))
+_s7 = _sync(_ts7, _cfg2, _data7, _card)[1]
+_r7 = _on(_s7, "T-X1-P1", "reopen")
+_data7b = json.loads(json.dumps(_data7))  # after the run: reopened, with its one comment
+_data7b["issues"][0].update(state="open", reason="")
+_data7b["issues"][0]["comments"].append(_c("bot", _r7[0]["body"] if _r7 else "", "2026-11-07T00:00:00Z"))
+_s7b = _sync(_ts7, _cfg2, _data7b, _card)[1]
+_data7c = json.loads(json.dumps(_data7b))  # closed again by hand afterwards
+_data7c["issues"][0].update(state="closed", reason="completed")
+_s7c = _sync(_ts7, _cfg2, _data7c, _card)[1]
+expect("tasks sync: a closed issue of a task resting on a partial entry is reopened once, with one comment",
+       len(_r7) == 1 and _r7[0]["body"].startswith("partial: rests on LL-0001, which is narrower than its cited source")
+       and tk.MARK.format("partial") in _r7[0]["body"]
+       and not [x for x in _s7 if x.get("task") == "T-X1-P1" and x["op"] in ("close", "comment")])
+expect("tasks sync: a second run on a reopened partial task does nothing to it, and never closes it",
+       not [x for x in _s7b + _s7c if x.get("task") == "T-X1-P1" and x["op"] in ("reopen", "close", "comment")])
 _kind = {t["id"]: t["kind"] for t in _ts2 + _ts6}
 expect("tasks sync: a milestone's issue is never opened or closed by `sync`, even when all its proof tasks are proven",
        not [a for a in _acts + _s1 + _s6 if a["op"] in ("create", "close") and _kind.get(a.get("task")) == "milestone"])
@@ -1013,6 +1035,79 @@ try:
     expect("sources check planted: edition without fulltext is refused", "planted-book: edition belongs to a fulltext" in _o7)
 finally:
     for _k, _v in _bsaved.items():
+        setattr(src, _k, _v)
+
+# A Library of Congress control number (`lccn:`) as the identifier of a book or translation with no DOI
+# or ISBN: the LC record's title and year must be the cited edition's; an unreachable record is a
+# warning, not a pass.
+_lsaved = {k: getattr(src, k) for k in ("get", "citations", "arxiv_meta", "location_uses", "SOURCES", "VERIFIED", "ROOT")}
+_lnet = {}
+
+
+def _marc(title, year):
+    return ('<?xml version="1.0" encoding="UTF-8"?><record xmlns="http://www.loc.gov/MARC21/slim">'
+            '<controlfield tag="008">840206s' + year + '    is a     b   f000 0 eng  </controlfield>'
+            '<datafield tag="245" ind1="1" ind2="0"><subfield code="a">' + title + '.</subfield>'
+            '<subfield code="b">(A Transliterated Original Title)</subfield></datafield>'
+            '<datafield tag="260" ind1=" " ind2=" "><subfield code="a">Jerusalem,</subfield>'
+            '<subfield code="c">' + year + '.</subfield></datafield></record>').encode()
+
+
+def _lccn_get(url, *a, **k):
+    _lnet.setdefault("urls", []).append(url)
+    if _lnet.get("down"):
+        raise src.urllib.error.URLError("planted: unreachable")
+    return _lnet.get("rec", _marc("A planted apparatus of the theory of angular momentum", "1962")) \
+        if url == "https://lccn.loc.gov/63060331/marcxml" else None
+
+
+def _lccn_run(ref, cmd):
+    (_bt / "docs/tasks/sources.yaml").write_text(_json.dumps({"references": {"planted-translation": ref}}))
+    if cmd == "verify" and src.VERIFIED.exists():
+        src.VERIFIED.unlink()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = src.cmd_verify({"planted-translation"}) if cmd == "verify" else src.cmd_check()
+    return rc, out.getvalue(), (_json.loads(src.VERIFIED.read_text()).get("planted-translation")
+                                if src.VERIFIED.exists() else None)
+
+
+try:
+    src.get, src.citations, src.arxiv_meta = _lccn_get, (lambda ref: (None, "stub")), (lambda ids: {})
+    src.location_uses = lambda: {}
+    src.SOURCES, src.VERIFIED, src.ROOT = _bt / "docs/tasks/sources.yaml", _bt / "docs/tasks/sources-verified.json", _bt
+    _lref = {"cite": "A. Author, A Planted Apparatus of the Theory of Angular Momentum, translated from Russian (1962)",
+             "title": "A Planted Apparatus of the Theory of Angular Momentum", "lccn": 63060331}
+    _lrc, _lo, _lr = _lccn_run(_lref, "verify")
+    expect("sources lccn control: the LC record (MARCXML) with the cited edition's title and year verifies the "
+           "reference, fetched from lccn.loc.gov/<lccn>/marcxml",
+           _lrc == 0 and _lr["exists"] and _lr["via"] == "Library of Congress"
+           and _lnet["urls"] == ["https://lccn.loc.gov/63060331/marcxml"])
+    _lrc2, _lo2, _ = _lccn_run(_lref, "check")
+    expect("sources lccn control: check passes a verified LCCN-only reference (no arXiv ID, DOI or ISBN needed)",
+           _lrc2 == 0 and "planted-translation" not in _lo2)
+    _lnet["rec"] = _marc("A planted apparatus of the theory of angular momentum", "1960")
+    _lrc3, _lo3, _lr3 = _lccn_run(_lref, "verify")
+    expect("sources lccn planted: the LC record of another edition's year (the 1960 original) does not verify the "
+           "1962 translation", not _lr3["exists"] and "LC record year 1960 is not the cited edition's 1962" in (_lr3.get("why") or ""))
+    _lnet.pop("rec")
+    _lrc4, _lo4, _lr4 = _lccn_run({**_lref, "title": "A Planted Treatise on Something Else Entirely"}, "verify")
+    expect("sources lccn planted: an LC record with another title does not verify the reference", not _lr4["exists"])
+    _lrc5, _lo5, _lr5 = _lccn_run({**_lref, "lccn": 63099999}, "verify")
+    expect("sources lccn planted: an LCCN with no record does not verify the reference", not _lr5["exists"])
+    _lnet["down"] = True
+    _lrc6, _lo6, _lr6 = _lccn_run(_lref, "verify")
+    expect("sources lccn planted: an unreachable LC record is a warning and the reference stays unverified",
+           not _lr6["exists"] and "warning: planted-translation: LC record 63060331 not reachable" in _lo6)
+    _lnet["down"] = False
+    _lrc7, _lo7, _ = _lccn_run({**_lref, "lccn": "63-60331"}, "check")
+    expect("sources check planted: an lccn that is not a normalised LCCN is refused offline",
+           _lrc7 == 1 and "planted-translation: lccn must be a normalised Library of Congress control number" in _lo7)
+    _lrc8, _lo8, _ = _lccn_run({k: v for k, v in _lref.items() if k != "lccn"}, "check")
+    expect("sources check planted: a reference with no identifier at all is still refused",
+           "planted-translation: needs an arXiv ID, DOI, ISBN or LCCN to be verifiable" in _lo8)
+finally:
+    for _k, _v in _lsaved.items():
         setattr(src, _k, _v)
 
 # The same check on a real book, only with LIGHTLIKE_NET=1 (it downloads 1.5 MB): G. Teschl,

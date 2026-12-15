@@ -87,9 +87,21 @@ yet: its first definitions follow its sources and record their choices here.
 - **Harmonic analysis on Lie groups.** SU(2) and SL(2,ℂ) are Mathlib's matrix groups; spins are
   doubled (spin `j` is the natural number `2j`); Condon–Shortley phases.
 - **Operator algebras and quantum information.** Hilbert spaces and operators are Mathlib's;
-  finite-dimensional quantum mechanics is in `Lightlike/QM/`.
+  finite-dimensional quantum mechanics is in `Lightlike/QM/`. The momentum on an interval is
+  `P = -i d/dx` on `L²(0, 1)` (`Lightlike/OperatorAlgebras/MomentumTheta.lean`), so `ħ = 1` and
+  `L = 1`. The general case is unitarily equivalent: `(Uψ)(y) = √L ψ(L y)` maps `L²(0, L)` onto
+  `L²(0, 1)`, carries `-iħ d/dx` with `ψ(L) = e^{iθ} ψ(0)` to `(ħ/L)(-i d/dy)` with
+  `φ(1) = e^{iθ} φ(0)`, and so turns the spectrum `θ + 2πℤ` and the eigenfunctions `e^{i(θ+2πn)y}`
+  into `(ħ/L)(θ + 2πn) = (2πħ/L) ν`, `ν = n + θ/2π`, and `L^{-1/2} e^{2πiνx/L}`.
 - **PL topology, dynamical triangulations.** Simplicial complexes are finite sets of finite vertex
   sets closed under subsets (`Lightlike/PL/`); a face with `n + 1` vertices is `n`-dimensional.
+- **Colored graphs and their duals (group field theory).** The dual `Δ_G` of a colored graph is a graded poset of
+  pairs `(S, B)`, a set of colors and a bubble of the other colors (`Lightlike/GFT/Dual.lean`), not a simplicial
+  complex on a vertex set: Gurau's `Δ_G` is a multiset, and two simplices may have the same vertices (two vertices
+  joined by three lines). Faces are `S' ⊆ S`, `B ⊆ B'`, and every lower interval is a Boolean lattice (a simplicial
+  poset). A normal pseudo-manifold of top rank `n` is pure, non-branching and strongly connected, with the link of
+  every simplex of rank at most `n - 2` a pseudo-manifold; the links of rank `n - 1` simplices are two points
+  (`Lightlike/GFT/PseudoComplex.lean`).
 - **Regge calculus.** Edge lengths `ℓ` are the variables; the deficit angle at an interior edge is
   `2π` minus the sum of the dihedral angles around it (`Lightlike/Regge/Complex.lean`).
 - **Spin foams.** Spins are doubled; Spin(4) = SU(2) × SU(2), with irreducible representations

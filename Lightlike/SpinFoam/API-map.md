@@ -14,7 +14,8 @@ amplitude and proves that it is a sum of squared 15j symbols, hence real and non
 The Ooguri model is the SU(2) BF spin foam model in four dimensions {1} {2}. A colouring gives a
 spin to every triangle and a virtual spin, in the canonical intertwiner basis, to every
 tetrahedron. The vertex amplitude of a 4-simplex is the evaluation of the spin network on its
-boundary, the 15j symbol; it does not depend on the orientation of the 4-simplex [1]. The weight
+boundary, the 15j symbol; it does not depend on the orientation of the 4-simplex [1]. Exactly, it is
+the 15j symbol of the first kind times a sign and the intertwiner normalisation √(Π(2k_a + 1)) [53]. The weight
 of a colouring is the product of the dimensions of the triangle spins and of the vertex
 amplitudes. The state sum is regularised by a cutoff on every coloured face and by a gauge set
 of triangles whose spin is fixed to zero [2].
@@ -303,6 +304,8 @@ contraction of the definition in the source.
 51. Lightlike/SpinFoam/EPRLStateSum/LinkSignEven.lean - `SpinFoam.EPRLStateSum.linkSign_of_tetPar`, `SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum`
 52. Lightlike/SpinFoam/EPRLStateSum/RelabelAmplitude.lean - `SpinFoam.EPRLStateSum.Znet_relabel_eq`, `SpinFoam.EPRLStateSum.amplitudeI_one_relabel`,
     `SpinFoam.EPRLStateSum.amplitudeIeps_relabel`
+53. Lightlike/SpinFoam/VertexFifteenJ.lean - `SpinFoam.ampP_eq_fifteenJ`, `SpinFoam.ampSign`,
+    `SpinFoam.abs_ampSign`
 
 ## References
 
