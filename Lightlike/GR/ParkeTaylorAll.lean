@@ -261,25 +261,50 @@ lemma ptCounterFamily_three_two (lt : Fin 3 → Fin 2 → ℂ) :
 lemma ptCounterFamily_succ (m : ℕ) (j : Fin (m + 4)) (lt : Fin (m + 4) → Fin 2 → ℂ) :
     ptCounterFamily (m + 1) j lt = 0 := rfl
 
-/-- **The three-point amplitudes and the large-z falloff do not give the BCFW recursions**: the counter-family has
-the three-point amplitudes (2.77) and vanishes identically from four gluons on, yet it is not a family satisfying the
-single-diagram BCFW recursions (at four gluons the recursions would force the Parke-Taylor amplitude, which is
-nonzero at generic kinematics). -/
-theorem not_isBCFWFamilyMHV_ptCounterFamily : ¬ IsBCFWFamilyMHV ptCounterFamily := by
-  intro hA
-  let lt : Fin 4 → Fin 2 → ℂ := fun k => ![1, ((k : ℕ) : ℂ)]
-  have hg : GenericAngles lt := fun a b hab => by
-    simp only [lt, angleBr_eq, Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, mul_one]
-    intro h
-    apply hab
-    apply Fin.ext
-    have : ((b : ℕ) : ℂ) = ((a : ℕ) : ℂ) := by linear_combination h
-    exact_mod_cast this.symm
-  have h := eq_parkeTaylor_of_bcfw_mhv hA 1 1 lt (by decide) hg
-  rw [ptCounterFamily_succ] at h
+/-- **The large-z falloff of a family of MHV amplitudes** (Elvang-Huang (3.11), in the strongest form for functions of
+the angle spinors): from four gluons on, under every affine shift `|t⟩ ↦ |t⟩ + z|v_t⟩` of the angle spinors (this
+contains the angle-spinor side of every BCFW shift (3.9) and of every multi-line shift), the shifted amplitude tends to
+`0` as `z → ∞`. Not imposed at three gluons, where the amplitudes are the seeds (2.77) of the recursion. -/
+def FamilyLargeZFalloff (A : ∀ m : ℕ, Fin (m + 3) → (Fin (m + 3) → Fin 2 → ℂ) → ℂ) : Prop :=
+  ∀ (m : ℕ) (j : Fin (m + 4)) (lt v : Fin (m + 4) → Fin 2 → ℂ),
+    Filter.Tendsto (fun z : ℂ => A (m + 1) j (lt + z • v)) (Filter.cocompact ℂ) (nhds 0)
+
+/-- The angle spinors `|k⟩ = (1, k)` of four gluons. -/
+def ptLt4 : Fin 4 → Fin 2 → ℂ := fun k => ![1, ((k : ℕ) : ℂ)]
+
+lemma genericAngles_ptLt4 : GenericAngles ptLt4 := fun a b hab => by
+  simp only [ptLt4, angleBr_eq, Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, mul_one]
+  intro h
+  apply hab
+  apply Fin.ext
+  have : ((b : ℕ) : ℂ) = ((a : ℕ) : ℂ) := by linear_combination h
+  exact_mod_cast this.symm
+
+lemma parkeTaylor_ptLt4_ne : parkeTaylor (ptLt4 0) (ptLt4 1) ptLt4 ≠ 0 := by
   have hrot : ∀ k : Fin 4, finRotate 4 k ≠ k := by decide
-  have hden : cycDen lt ≠ 0 :=
-    Finset.prod_ne_zero_iff.2 fun k _ => hg _ _ (hrot k).symm
-  exact div_ne_zero (pow_ne_zero 4 (hg 0 1 (by decide))) hden h.symm
+  have hden : cycDen ptLt4 ≠ 0 :=
+    Finset.prod_ne_zero_iff.2 fun k _ => genericAngles_ptLt4 _ _ (hrot k).symm
+  exact div_ne_zero (pow_ne_zero 4 (genericAngles_ptLt4 0 1 (by decide))) hden
+
+/-- **The large-z falloff (3.11) and the three-point amplitudes do not give the Parke-Taylor amplitudes**: the
+counter-family has the three-point amplitudes (2.77), satisfies the large-z falloff `FamilyLargeZFalloff` under every
+shift from four gluons on, and is not the Parke-Taylor amplitude at four gluons (at the generic point `|k⟩ = (1, k)`). -/
+theorem ptCounterFamily_falloff_ne_parkeTaylor :
+    (∀ lt : Fin 3 → Fin 2 → ℂ, ptCounterFamily 0 1 lt =
+      angleBr (lt 0) (lt 1) ^ 3 / (angleBr (lt 1) (lt 2) * angleBr (lt 2) (lt 0))) ∧
+    (∀ lt : Fin 3 → Fin 2 → ℂ, ptCounterFamily 0 2 lt =
+      angleBr (lt 2) (lt 0) ^ 3 / (angleBr (lt 0) (lt 1) * angleBr (lt 1) (lt 2))) ∧
+    FamilyLargeZFalloff ptCounterFamily ∧
+    GenericAngles ptLt4 ∧ ptCounterFamily 1 1 ptLt4 ≠ parkeTaylor (ptLt4 0) (ptLt4 1) ptLt4 :=
+  ⟨ptCounterFamily_three_one, ptCounterFamily_three_two, fun _ _ _ _ => tendsto_const_nhds,
+    genericAngles_ptLt4, fun h => parkeTaylor_ptLt4_ne (by rw [← h]; rfl)⟩
+
+/-- **The three-point amplitudes and the large-z falloff do not give the BCFW recursions**: the counter-family has
+the three-point amplitudes (2.77) and satisfies the large-z falloff (`ptCounterFamily_falloff_ne_parkeTaylor`), yet it
+is not a family satisfying the single-diagram BCFW recursions (at four gluons the recursions would force the
+Parke-Taylor amplitude, which is nonzero at generic kinematics). -/
+theorem not_isBCFWFamilyMHV_ptCounterFamily : ¬ IsBCFWFamilyMHV ptCounterFamily := fun hA =>
+  ptCounterFamily_falloff_ne_parkeTaylor.2.2.2.2
+    (eq_parkeTaylor_of_bcfw_mhv hA 1 1 ptLt4 (by decide) genericAngles_ptLt4)
 
 end Lightlike.SpinorHelicity
