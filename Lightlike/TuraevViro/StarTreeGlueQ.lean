@@ -1,6 +1,7 @@
 import Lightlike.TuraevViro.CraneYetterCrossRemove
 import Lightlike.TuraevViro.CraneYetterVertexZero
 import Lightlike.TuraevViro.CraneYetterPrefactorTwist
+import Lightlike.TuraevViro.CraneYetterVertexReversal
 
 /-!
 # Glued trees: independence of the colours of the glued tetrahedra, and nodes on the assignment of a colouring
@@ -220,28 +221,10 @@ section qadm
 lemma isTriad_of_qAdm {r a b c : ℕ} (h : qAdm r a b c) : IsTriad a b c := by
   unfold qAdm Lightlike.Pentagon.Tri at h; unfold IsTriad; omega
 
-lemma revJ_revJ (J : Finset (Fin 5) → ℕ) : revJ (revJ J) = J := by
-  funext F
-  unfold revJ
-  rw [Finset.map_map]
-  have : Fin.revPerm.toEmbedding.trans Fin.revPerm.toEmbedding = Function.Embedding.refl (Fin 5) := by
-    ext i; simp
-  rw [this, Finset.map_refl]
-
-lemma revI_revI (I : Fin 5 → ℕ) : revI (revI I) = I := by
-  funext k; simp [revI]
-
 lemma net15jAdmissible_of_rev {J : Finset (Fin 5) → ℕ} {I : Fin 5 → ℕ}
     (h : Net15jAdmissible (revJ J) (revI I)) : Net15jAdmissible J I := by
   have := net15jAdmissible_rev _ _ h
   rwa [revJ_revJ, revI_revI] at this
-
-lemma net15jAdmissible_of_qAdm {r : ℕ} {J : Finset (Fin 5) → ℕ} {I : Fin 5 → ℕ} (h : Net15jQAdm r J I) :
-    Net15jAdmissible J I := by
-  obtain ⟨q3b, q0b, q1b, q3t, q0t, q1t, q2b, q2t, q4b, q4t⟩ := h
-  exact ⟨isTriad_of_qAdm q4t, isTriad_of_qAdm q2t, isTriad_of_qAdm q4b, isTriad_of_qAdm q2b,
-    isTriad_of_qAdm q1t, isTriad_of_qAdm q0t, isTriad_of_qAdm q3t, isTriad_of_qAdm q1b, isTriad_of_qAdm q0b,
-    isTriad_of_qAdm q3b⟩
 
 end qadm
 
