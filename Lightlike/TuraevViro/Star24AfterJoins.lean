@@ -545,10 +545,258 @@ theorem chain_stopCol (r : ℕ) (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, ν
   obtain ⟨n, -, hn⟩ := hch
   exact stopCol_of_check hlev (chain_check k) hn.1
 
+/-! ### The zero-leg step -/
+
+section zeroLegStop
+
+variable {L : Type*} [Inhabited L] [DecidableEq L]
+
+/-- **With an empty leg the channel idempotent is the pair projector, the dual vertex reading the legs reversed**:
+`V(a, b; 0) W(b, a; 0) = Q(a, b)` when `a = 0` or `b = 0`. -/
+theorem Vop_mul_Wop_zero_leg_swap {k : Type*} [Field k] (q : kˣ) {a b : ℕ} (h0 : a = 0 ∨ b = 0)
+    (hd : ∀ j, j < a + b → chebD (loopVal q) j ≠ 0) :
+    (Vop q a b 0 * Wop q b a 0 : Module.End k (ModelSpace k)) = Qab q a b := by
+  have hQ : (Qab q a b : Module.End k (ModelSpace k)) = jwAt q 0 (a + b) := by
+    unfold Qab
+    rcases h0 with rfl | rfl
+    · rw [jwAt_zero_len, one_mul, Nat.zero_add]
+    · rw [jwAt_zero_len, mul_one, Nat.add_zero]
+  have hQ' : (Qab q b a : Module.End k (ModelSpace k)) = jwAt q 0 (b + a) := by
+    unfold Qab
+    rcases h0 with rfl | rfl
+    · rw [jwAt_zero_len, mul_one, Nat.add_zero]
+    · rw [jwAt_zero_len, one_mul, Nat.zero_add]
+  have hW : (Wop q b a 0 : Module.End k (ModelSpace k)) = jwAt q 0 (a + b) := by
+    unfold Wop
+    simp only [nestCap, Nat.mul_zero, Nat.sub_zero, mul_one, hQ', add_comm b a]
+    exact jwAt_idem q le_rfl hd
+  rw [Vop_zero_arc q a b hd, hW, jwAt_idem q le_rfl hd, hQ]
+
+/-- **The stop pair of a join at a zero-leg colouring is the projector pair** (the matched stop): with `ν x = 0` or
+`ν y = 0`, the word `T ++ [V p x y, W p e₀] ++ B` at the one channel colour `ν x + ν y` of the run `e₀` has the same
+operator as `T ++ [jw p, jw (p + 1)] ++ B`; the run is fresh, so `T`, `B` do not see its colour. -/
+theorem BWord.eval_stop_zero_leg {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (ν : L → ℕ) {e₀ x y : L}
+    {p : ℕ} (T B : BWord L) (hfresh : BWord.FreshRun e₀ T B) (h0 : ν x = 0 ∨ ν y = 0)
+    (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) {bs : List L} (hB : BWord.bands B = some bs)
+    (hpx : bs.getD p default = x) (hpy : bs.getD (p + 1) default = y)
+    (hclosed : BWord.bands (T ++ [.jw p, .jw (p + 1)] ++ B) = some []) :
+    BWord.eval (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) (T ++ [.V p x y, .W p e₀] ++ B) =
+      BWord.eval (aHalf θ₀) ν (T ++ [.jw p, .jw (p + 1)] ++ B) := by
+  classical
+  set s := strandsBelow ν bs p with hs
+  have hB0 : BWord.bandsFrom [] B = some bs := by rw [← BWord.bands_eq_bandsFrom]; exact hB
+  have hp1 : p + 1 < bs.length := by
+    by_contra hn
+    rw [BWord.bands_eq_bandsFrom, BWord.bandsFrom_append, hB0, Option.bind_some, BWord.bandsFrom_append] at hclosed
+    simp [BWord.bandsFrom, BGenB.bands, hn] at hclosed
+  have hPj : BWord.bandsFrom bs [.jw p, .jw (p + 1)] = some bs := by
+    simp [BWord.bandsFrom, BGenB.bands, hp1, show p < bs.length by omega]
+  have hS : BWord.bandsFrom bs [.V p x y, .W p e₀] = some bs := (BWord.bandsFrom_stop_eq_jw hp1 hpx hpy).trans hPj
+  have he₀ : e₀ ∉ bs := hfresh.2.2 bs hB
+  have hp0 : p < bs.length := by omega
+  have hd : ∀ j, j < ν x + ν y → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  have hsb1 : strandsBelow ν bs (p + 1) = ν x + s := by
+    have h1 := bandStrands_eq ν bs p
+    have h2 := bandStrands_eq ν bs (p + 1)
+    have h3 := sum_drop_eq ν bs hp0
+    rw [hpx] at h3
+    omega
+  have hxm : x ∈ bs := by rw [← hpx, List.getD_eq_getElem _ _ hp0]; exact List.getElem_mem hp0
+  have hym : y ∈ bs := by rw [← hpy, List.getD_eq_getElem _ _ hp1]; exact List.getElem_mem hp1
+  have hxe : x ≠ e₀ := fun h => he₀ (h ▸ hxm)
+  have hye : y ≠ e₀ := fun h => he₀ (h ▸ hym)
+  have hpair : BWord.evalFrom (aHalf θ₀) ν bs [.jw p, .jw (p + 1)] = sh s (Qab (qE θ₀) (ν x) (ν y)) := by
+    simp only [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, Option.bind_some, hp1, ↓reduceIte, Option.map_some,
+      Option.getD_some, mul_one, BGenB.op, hpx, hpy, aHalf_sq, Qab, sh_mul, sh_jwAt, ← hs, hsb1, zero_add]
+  have hstop : BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) bs [.V p x y, .W p e₀] =
+      sh s (Qab (qE θ₀) (ν x) (ν y)) := by
+    obtain ⟨-, htk, -, hget⟩ := fuse_bands_facts hp1 e₀
+    have hsb0 : strandsBelow (Function.update ν e₀ (ν x + ν y)) bs p = s := by
+      rw [strandsBelow_update_fresh ν _ he₀ p, hs]
+    have hsbW : strandsBelow (Function.update ν e₀ (ν x + ν y)) (bs.take p ++ [e₀] ++ bs.drop (p + 2)) p = s := by
+      rw [← hsb0]
+      unfold strandsBelow
+      rw [htk]
+    have hch : (ν x + ν y - (ν x + ν y)) / 2 = 0 := by omega
+    have := Vop_mul_Wop_zero_leg (k := ℂ) (qE θ₀) h0 hd
+    simp only [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, Option.bind_some, hp1, ↓reduceIte, Option.map_some,
+      Option.getD_some, mul_one, BGenB.op, hsb0, hsbW, hget, hpx, hpy, Function.update_of_ne hxe,
+      Function.update_of_ne hye, Function.update_self, aHalf_sq, hch]
+    rw [← sh_mul, this]
+  have hT0 : BWord.bandsFrom bs T = some [] := by
+    rw [BWord.bands_eq_bandsFrom, BWord.bandsFrom_append, hB0, Option.bind_some, BWord.bandsFrom_append, hPj,
+      Option.bind_some] at hclosed
+    exact hclosed
+  have hTf : BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) bs T = BWord.evalFrom (aHalf θ₀) ν bs T :=
+    (BWord.evalFrom_update_fresh (aHalf θ₀) ν _ bs he₀ T hT0 hfresh.1).2
+  have hBf : BWord.eval (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) B = BWord.eval (aHalf θ₀) ν B := by
+    rw [BWord.eval_eq_evalFrom, BWord.eval_eq_evalFrom]
+    exact (BWord.evalFrom_update_fresh (aHalf θ₀) ν _ [] (List.not_mem_nil) B hB0 hfresh.2.1).2
+  rw [BWord.eval_append _ _ _ hB, BWord.evalFrom_append _ _ _ hS, BWord.eval_append _ _ _ hB,
+    BWord.evalFrom_append _ _ _ hPj, hstop, hpair, hTf, hBf]
+
+/-- **The stop pair of a join at a zero-leg colouring, the legs met in reversed order**: with `ν x = 0` or `ν y = 0` and
+the bands `B` delivering `y`, `x` at `p`, `p + 1`, the word `T ++ [V p x y, W p e₀] ++ B` at the one channel colour
+`ν x + ν y` of the run `e₀` has the same operator as `T ++ [jw p, jw (p + 1), X p d] ++ B`, either sense `d` of the
+crossing: the crossing of a band with an empty band is the identity. -/
+theorem BWord.eval_stop_zero_leg_twisted {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (ν : L → ℕ)
+    {e₀ x y : L} {p : ℕ} (T B : BWord L) (hfresh : BWord.FreshRun e₀ T B) (h0 : ν x = 0 ∨ ν y = 0)
+    {bs : List L} (hB : BWord.bands B = some bs) (hpy : bs.getD p default = y) (hpx : bs.getD (p + 1) default = x)
+    (hx' : ν x ≤ r - 2) (hy' : ν y ≤ r - 2) (d : Bool)
+    (hclosed : BWord.bands (T ++ [.jw p, .jw (p + 1), .X p d] ++ B) = some []) :
+    BWord.eval (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) (T ++ [.V p x y, .W p e₀] ++ B) =
+      BWord.eval (aHalf θ₀) ν (T ++ [.jw p, .jw (p + 1), .X p d] ++ B) := by
+  classical
+  set bs' := bs.take p ++ [x, y] ++ bs.drop (p + 2) with hbs'
+  set s := strandsBelow ν bs p with hs
+  have hB0 : BWord.bandsFrom [] B = some bs := by rw [← BWord.bands_eq_bandsFrom]; exact hB
+  have hp1 : p + 1 < bs.length := by
+    by_contra hn
+    rw [BWord.bands_eq_bandsFrom, BWord.bandsFrom_append, hB0, Option.bind_some, BWord.bandsFrom_append] at hclosed
+    simp [BWord.bandsFrom, BGenB.bands, hn] at hclosed
+  have hp0 : p < bs.length := by omega
+  have hl : (bs.take p).length = p := List.length_take_of_le (by omega)
+  have hsplit := eq_take_pair_drop hp1
+  rw [hpy, hpx] at hsplit
+  have e1 : bs.getD (p + 1) (bs.getD p default) = x := by
+    rw [List.getD_eq_getElem _ _ hp1, ← List.getD_eq_getElem _ default hp1]; exact hpx
+  have hXb : (BGenB.X p d : BGenB L).bands bs = some bs' := by
+    simp only [BGenB.bands, hp1, ↓reduceIte]
+    rw [e1, hpy]
+  have hB' : BWord.bands (.X p d :: B) = some bs' := by
+    simp only [BWord.bands, hB, Option.bind_some, hXb]
+  have hbs'eq : bs' = bs.take p ++ (x :: y :: bs.drop (p + 2)) := by simp [hbs']
+  have hlen' : p + 1 < bs'.length := by simp [hbs', hl]
+  have hpx' : bs'.getD p default = x := by
+    rw [hbs'eq, List.getD_eq_getElem?_getD, List.getElem?_append_right (by omega), hl]; simp
+  have hpy' : bs'.getD (p + 1) default = y := by
+    rw [hbs'eq, List.getD_eq_getElem?_getD, List.getElem?_append_right (by omega), hl]; simp
+  have hsub : ∀ ℓ ∈ bs', ℓ ∈ bs := by
+    intro ℓ hℓ
+    rw [hsplit]
+    rw [hbs'eq] at hℓ
+    simp only [List.mem_append, List.mem_cons] at hℓ ⊢
+    tauto
+  have he₀ : e₀ ∉ bs := hfresh.2.2 bs hB
+  have he₀' : e₀ ∉ bs' := fun h => he₀ (hsub _ h)
+  have hxm : x ∈ bs := by rw [hsplit]; simp
+  have hym : y ∈ bs := by rw [hsplit]; simp
+  have hxe : x ≠ e₀ := fun h => he₀ (h ▸ hxm)
+  have hye : y ≠ e₀ := fun h => he₀ (h ▸ hym)
+  have hd : ∀ j, j < ν x + ν y → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  have hss : strandsBelow ν bs' p = s := by
+    rw [hs]; unfold strandsBelow; rw [hbs'eq, List.take_left' hl]
+  have hsb1 : strandsBelow ν bs' (p + 1) = ν x + s := by
+    have h1 := bandStrands_eq ν bs' p
+    have h2 := bandStrands_eq ν bs' (p + 1)
+    have h3 := sum_drop_eq ν bs' (show p < bs'.length by omega)
+    rw [hpx'] at h3
+    omega
+  have hVW : BWord.bandsFrom bs [.V p x y, .W p e₀] = some bs' := by
+    obtain ⟨hlen, htk, hdr, -⟩ := fuse_bands_facts hp1 e₀
+    simp only [BWord.bandsFrom, BGenB.bands, Option.bind_some, hp1, ↓reduceIte, hlen, htk, hdr, hbs']
+  have hPj : BWord.bandsFrom bs' [.jw p, .jw (p + 1)] = some bs' := by
+    simp only [BWord.bandsFrom, BGenB.bands, Option.bind_some, hlen', show p < bs'.length by omega, ↓reduceIte]
+  have hB'0 : BWord.bandsFrom [] (.X p d :: B) = some bs' := by rw [← BWord.bands_eq_bandsFrom]; exact hB'
+  have hRHS : T ++ [.jw p, .jw (p + 1), .X p d] ++ B = T ++ [.jw p, .jw (p + 1)] ++ (.X p d :: B) := by simp
+  have hT0 : BWord.bandsFrom bs' T = some [] := by
+    have h := hclosed
+    rw [hRHS, BWord.bands_eq_bandsFrom, BWord.bandsFrom_append, hB'0, Option.bind_some, BWord.bandsFrom_append, hPj,
+      Option.bind_some] at h
+    exact h
+  -- the pair of the projectors on `bs'`, the stop pair on `bs`
+  have hpair : BWord.evalFrom (aHalf θ₀) ν bs' [.jw p, .jw (p + 1)] = sh s (Qab (qE θ₀) (ν x) (ν y)) := by
+    simp only [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, Option.bind_some, hlen', ↓reduceIte, Option.map_some,
+      Option.getD_some, mul_one, BGenB.op, hpx', hpy', aHalf_sq, Qab, sh_mul, sh_jwAt, hss, hsb1, zero_add]
+  have hstop : BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) bs [.V p x y, .W p e₀] =
+      sh s (Qab (qE θ₀) (ν x) (ν y)) := by
+    obtain ⟨-, htk, -, hget⟩ := fuse_bands_facts hp1 e₀
+    have hsb0 : strandsBelow (Function.update ν e₀ (ν x + ν y)) bs p = s := by
+      rw [strandsBelow_update_fresh ν _ he₀ p, hs]
+    have hsbW : strandsBelow (Function.update ν e₀ (ν x + ν y)) (bs.take p ++ [e₀] ++ bs.drop (p + 2)) p = s := by
+      rw [← hsb0]
+      unfold strandsBelow
+      rw [htk]
+    have hch : (ν x + ν y - (ν x + ν y)) / 2 = 0 := by omega
+    have hch' : (ν y + ν x - (ν x + ν y)) / 2 = 0 := by omega
+    have := Vop_mul_Wop_zero_leg_swap (k := ℂ) (qE θ₀) h0 hd
+    simp only [BWord.evalFrom, BWord.bandsFrom, BGenB.bands, Option.bind_some, hp1, ↓reduceIte, Option.map_some,
+      Option.getD_some, mul_one, BGenB.op, hsb0, hsbW, hget, hpx, hpy, Function.update_of_ne hxe,
+      Function.update_of_ne hye, Function.update_self, aHalf_sq, hch, hch']
+    rw [← sh_mul, this]
+  have hTf : BWord.evalFrom (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) bs' T = BWord.evalFrom (aHalf θ₀) ν bs' T :=
+    (BWord.evalFrom_update_fresh (aHalf θ₀) ν _ bs' he₀' T hT0 hfresh.1).2
+  have hBf : BWord.eval (aHalf θ₀) (Function.update ν e₀ (ν x + ν y)) B = BWord.eval (aHalf θ₀) ν B := by
+    rw [BWord.eval_eq_evalFrom, BWord.eval_eq_evalFrom]
+    exact (BWord.evalFrom_update_fresh (aHalf θ₀) ν _ [] List.not_mem_nil B hB0 hfresh.2.1).2
+  -- the crossing of a band with an empty band is the identity
+  have hXop : BWord.eval (aHalf θ₀) ν (.X p d :: B) = BWord.eval (aHalf θ₀) ν B := by
+    simp only [BWord.eval, hB, Option.map_some, Option.getD_some, BGenB.op, hpy, hpx]
+    rcases h0 with h | h
+    · rw [h]; simp [bundleX]
+    · rw [h, bundleX_zero_block_gen]; simp
+  rw [BWord.eval_append _ _ _ hB, BWord.evalFrom_append _ _ _ hVW, hstop, hTf, hBf, hRHS,
+    BWord.eval_append _ _ _ hB', BWord.evalFrom_append _ _ _ hPj, hpair, hXop]
+
+end zeroLegStop
+
+/-- **The stop of a zero-leg step is its joined word**: when a leg of the stop has colour `0`, the stop word at the one
+channel colour `ν x + ν y` of the run has the operator of the joined word (the pair projector, the crossing of the
+reversed stop being the identity on an empty band); `T`, `B` do not see the run. -/
+theorem stop_eval_eq_out_zero_leg {r : ℕ} (hr : 2 ≤ r) (ν : Lab → ℕ) (hlev : ∀ F, ν F ≤ r - 2) (s : StepData)
+    (hst : s.Static) (h0 : ν s.x = 0 ∨ ν s.y = 0) :
+    BWord.eval (aHalf (-(Real.pi / r))) (Function.update ν s.e₀ (ν s.x + ν s.y)) s.stop =
+      BWord.eval (aHalf (-(Real.pi / r))) ν s.out := by
+  obtain ⟨hfresh, hB, hm, hrv, hcl⟩ := hst
+  rcases htw : s.tw with _ | d
+  · obtain ⟨hpx, hpy⟩ := hm htw
+    simp only [StepData.out, StepData.stop, joinedWord, htw] at hcl ⊢
+    exact BWord.eval_stop_zero_leg (Or.inr rfl) hr ν s.T s.B hfresh h0 (hlev _) (hlev _) hB hpx hpy hcl
+  · obtain ⟨hpy, hpx⟩ := hrv (by simp [htw])
+    simp only [StepData.out, StepData.stop, joinedWord, htw] at hcl ⊢
+    exact BWord.eval_stop_zero_leg_twisted (Or.inr rfl) hr ν s.T s.B hfresh h0 hB hpy hpx (hlev _) (hlev _) d hcl
+
+/-- **The zero-leg step at a stop**: with a leg of colour `0` there is the one channel `0`, with weight `1`
+(`kapRec .. 0 = 1`, `twistEig .. 0 = 1` on an empty leg), so the weighted channel sum is the closed value of the input
+word at that channel; with the walk (`hw`) and the admissibility of the input word at it (`hok`) it is that of the stop,
+which is the joined word. -/
+theorem step_zero_leg {r : ℕ} (hr : 2 ≤ r) (ν : Lab → ℕ) (hlev : ∀ F, ν F ≤ r - 2) (w : BWord Lab) (s : StepData)
+    (hst : s.Static) (h0 : ν s.x = 0 ∨ ν s.y = 0)
+    (hw : ∀ n ∈ joinChans r (ν s.x) (ν s.y),
+      ChanOK r (Function.update ν s.e₀ (ν s.x + ν s.y - 2 * n)) w →
+      closedVal (BWord.eval (aHalf (-(Real.pi / r))) (Function.update ν s.e₀ (ν s.x + ν s.y - 2 * n)) w) =
+        closedVal (BWord.eval (aHalf (-(Real.pi / r))) (Function.update ν s.e₀ (ν s.x + ν s.y - 2 * n)) s.stop))
+    (hok : ∀ n ∈ joinChans r (ν s.x) (ν s.y),
+      ChanOK r (Function.update ν s.e₀ (ν s.x + ν s.y - 2 * n)) w) :
+    ∑ n ∈ joinChans r (ν s.x) (ν s.y),
+        (kapRec (Lightlike.TV.qE (-(Real.pi / r))) (ν s.x) (ν s.y) n)⁻¹ *
+          stepWt (-(Real.pi / r)) (ν s.x) (ν s.y) n s.tw *
+          closedVal (BWord.eval (aHalf (-(Real.pi / r))) (Function.update ν s.e₀ (ν s.x + ν s.y - 2 * n)) w) =
+      closedVal (BWord.eval (aHalf (-(Real.pi / r))) ν s.out) := by
+  have hmin : min (ν s.x) (ν s.y) = 0 := by omega
+  have hset : joinChans r (ν s.x) (ν s.y) = {0} := by
+    have h1 := hlev s.x
+    have h2 := hlev s.y
+    ext i
+    simp only [joinChans, hmin, mem_filter, mem_range, mem_singleton]
+    constructor <;> intro h <;> omega
+  have hmem : (0 : ℕ) ∈ joinChans r (ν s.x) (ν s.y) := by rw [hset]; exact mem_singleton_self 0
+  have hw0 := hw 0 hmem (hok 0 hmem)
+  have htw0 : twistEig (aHalf (-(Real.pi / r))) (ν s.x) (ν s.y) 0 = 1 := by
+    unfold twistEig
+    rcases h0 with h | h <;> simp [h]
+  have hstw : stepWt (-(Real.pi / r)) (ν s.x) (ν s.y) 0 s.tw = 1 := by
+    rcases htw : s.tw with _ | _ | _ <;> simp [stepWt, htw0]
+  have hk : kapRec (Lightlike.TV.qE (-(Real.pi / r))) (ν s.x) (ν s.y) 0 = 1 := by simp [kapRec]
+  rw [hset, sum_singleton]
+  simp only [Nat.mul_zero, Nat.sub_zero] at hw0 ⊢
+  rw [hk, hstw, inv_one, one_mul, one_mul, hw0, stop_eval_eq_out_zero_leg hr ν hlev s hst h0]
+
 /-- **The zero-leg step** (cf. `closedVal_mid_band_Qab_zero_leg`): when a leg of
 the stop has colour `0` the stop has one channel and the channel idempotent is the pair projector, so the channel sum is
 the closed value of the joined word. The walk equality at the one channel is the hypothesis `hw` (an instance of
-`JoinStep.hwalk`); the sum is not restricted. -/
+`JoinStep.hwalk`); `hok` is the admissibility of the input word at the channels (here the one channel), which comes from
+the hypothesis `hH` of `chain_sum_eq_supp` on the support. -/
 theorem chain_zero_leg {r : ℕ} (hr : 2 ≤ r) (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, ν F ≤ r - 2)
     (h0 : ν (chainData k).x = 0 ∨ ν (chainData k).y = 0)
     (hw : ∀ n ∈ joinChans r (ν (chainData k).x) (ν (chainData k).y),
@@ -556,14 +804,16 @@ theorem chain_zero_leg {r : ℕ} (hr : 2 ≤ r) (k : Fin 6) (ν : Lab → ℕ) (
       closedVal (BWord.eval (aHalf (-(Real.pi / r)))
           (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainIn k)) =
         closedVal (BWord.eval (aHalf (-(Real.pi / r)))
-          (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainData k).stop)) :
+          (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainData k).stop))
+    (hok : ∀ n ∈ joinChans r (ν (chainData k).x) (ν (chainData k).y),
+      ChanOK r (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainIn k)) :
     ∑ n ∈ joinChans r (ν (chainData k).x) (ν (chainData k).y),
         (kapRec (Lightlike.TV.qE (-(Real.pi / r))) (ν (chainData k).x) (ν (chainData k).y) n)⁻¹ *
           stepWt (-(Real.pi / r)) (ν (chainData k).x) (ν (chainData k).y) n (chainData k).tw *
           closedVal (BWord.eval (aHalf (-(Real.pi / r)))
             (Function.update ν (chainData k).e₀ (ν (chainData k).x + ν (chainData k).y - 2 * n)) (chainIn k)) =
-      closedVal (BWord.eval (aHalf (-(Real.pi / r))) ν (chainData k).out) := by
-  sorry
+      closedVal (BWord.eval (aHalf (-(Real.pi / r))) ν (chainData k).out) :=
+  step_zero_leg hr ν hlev (chainIn k) (chainData k) (chain_static k) h0 hw hok
 
 /-- **The core at a stop**: at a colouring within the level, with legs of colour at least `1`, the static facts of the stop
 and its colouring side conditions, and the walk at every channel, the weighted channel sum is the closed value of the joined
@@ -630,7 +880,7 @@ theorem chain_sum_eq_supp {r : ℕ} (hr : 2 ≤ r) (k : Fin 6) {ι : Type} {dom 
     exact Finset.sum_eq_zero fun n hn => by rw [hin i hi hS n hn, mul_zero]
   have hw := js.hwalk i hi hlev
   by_cases h0 : ν i (chainData k).x = 0 ∨ ν i (chainData k).y = 0
-  · exact chain_zero_leg hr k (ν i) hlev h0 hw
+  · exact chain_zero_leg hr k (ν i) hlev h0 hw (hH i hi hS)
   push Not at h0
   have hx : 1 ≤ ν i (chainData k).x := Nat.one_le_iff_ne_zero.2 h0.1
   have hy : 1 ≤ ν i (chainData k).y := Nat.one_le_iff_ne_zero.2 h0.2
