@@ -16,6 +16,8 @@ is the quasi-free state with `ω = Δ`, `η = |iΔ|` in the conventions of `Quas
 Results: `|iΔ|` exists for every real antisymmetric matrix (`exists_pjData`, the positive square root of `-D²` by the
 continuous functional calculus, which commutes with `D`), and the Sorkin-Johnston state of every finite causal set is
 pure (`isPureState_causalSet`), by `isPureState_pauliJordan`.
+The positive semidefinite square root `H` of `-D²` is unique (`PJData.unique`, `PJData.eq_sqrt` in `PJUnique`), so
+this is the state of the specific `|iD|`.
 
 Not claimed: the coefficient `a` of the four-dimensional retarded matrix `K_R = a L (1 - a b L)⁻¹` (with the link
 matrix `L`) and the massive two-dimensional case, which are other antisymmetric matrices and are covered by

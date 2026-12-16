@@ -35,7 +35,7 @@ are not yet formalized. [TODO]
    `FourD.Complex4.euler4_move`, `FourD.Complex4.isPseudo4_move_iff`,
    `FourD.Complex4.isClosed4_move_iff`, `FourD.Complex4.bdryTets_move`
 3. Lightlike/FourD/Orientation.lean - `FourD.Complex4.isOrientable_move_iff`,
-   `FourD.Complex4.isOrientation_sphere`
+   `FourD.Complex4.isOrientation_sphere`, `FourD.Complex4.fundChain_sphere`
 4. Lightlike/FourD/Boundary.lean - `FourD.Complex4.isClosed4_iff`,
    `FourD.Complex4.even_card_bdryTets`, `FourD.Complex4.boundary_simplex_closed`,
    `FourD.Complex4.isClosed4_sphere`

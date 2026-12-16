@@ -17,6 +17,8 @@ its linearization (`flow_near_hyperbolic_fixedPoint`):
 
 The deviation `x = g − g₀` solves `ẋ = A x + N(x)` with `N(x) = β(g₀ + x) − A x`, which is `C¹` with `N(0) = 0` and
 `DN(0) = 0`; the statements are those of `hyperbolic_local_manifolds` for this equation.
+The orbits that stay near the fixed point decay exponentially, at every rate below that of the exponential
+dichotomy (Teschl's estimate (9.21)): hyperbolic_local_manifolds_decay, in Lightlike/ODE/StableManifold/Decay.lean.
 
 ## References
 

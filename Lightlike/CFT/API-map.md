@@ -38,7 +38,13 @@ for every `λ`, `-26` at `λ = 2` [6] {1}, and the Neveu–Schwarz Majorana ferm
 modules (multisets of modes) the βγ system with `[γ_m, βₙ] = δ_{m+n,0}` satisfies them with `c = 2(6λ² - 6λ + 1)`,
 `11` at `λ = 3/2` [8] {1}. The modes are integer for every `λ`; the central charge does not depend on the sector. The
 central charge of a nontrivial module is unique, and the ghost central charges cancel against free fields:
-`-26 + 26 · 1 = 0` and `-26 + 11 + 10 · 1 + 10 · ½ = 0`, as sums of central charges of separate modules [9]. The Kac
+`-26 + 26 · 1 = 0` and `-26 + 11 + 10 · 1 + 10 · ½ = 0`, as sums of central charges of separate modules [9]. Vertex
+algebras: fields in modes that are pairwise local and translation covariant, regular on a vacuum killed by the
+translation, and whose monomials span the space, extend to a state-field correspondence satisfying the vertex algebra
+axioms with locality (the reconstruction theorem) [11], and the free boson at momentum `0` with `ω = ½ a₋₁² |0⟩`,
+central charge `1` and the grading by degree is a vertex operator algebra (the Heisenberg vertex operator algebra)
+[12]; no source location has been compared with either yet. Its weight spaces have dimension `p(n)`, so its
+character is `∏_{n ≥ 1} (1 - qⁿ)⁻¹`, and the field `a(z)` is local with itself of order `2` but not of order `1` [13]. The Kac
 determinant at higher levels and tensor products of modules are not covered yet. [TODO]
 
 ## Lean References
@@ -59,8 +65,10 @@ determinant at higher levels and tensor products of modules are not covered yet.
 4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,
    `Lightlike.CFT.witt_twoCocycle_complex`, `Lightlike.CFT.virasoroCocycle_not_coboundary_complex`,
    `Lightlike.CFT.cv_diag`, `Lightlike.CFT.normalize_L0`, `Lightlike.CFT.symmDelta_not_twoCochain`,
-   `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`
+   `Lightlike.CFT.shiftCocycle_split`, `Lightlike.CFT.shiftCocycle_section`,
+   `Lightlike.CFT.deltaCochain_mem_twoCocycle_iff`, `Lightlike.CFT.deltaCochain_coboundary_iff`
 5. Lightlike/CFT/FreeBoson.lean - `Lightlike.CFT.bosonA`, `Lightlike.CFT.bosonA_comm`, `Lightlike.CFT.bosonNord`,
+   `Lightlike.CFT.bosonNordSrc`, `Lightlike.CFT.bosonNord_eq_src`,
    `Lightlike.CFT.bosonL`, `Lightlike.CFT.bosonL_comm_bosonA`, `Lightlike.CFT.bosonL_zero_vac`,
    `Lightlike.CFT.bosonL_comm`, `Lightlike.CFT.IsVirasoroRel`, `Lightlike.CFT.virasoroRep`, `Lightlike.CFT.bosonRep`,
    `Lightlike.CFT.bosonLShift_comm`, `Lightlike.CFT.bosonLShift_not_virasoro`
@@ -70,17 +78,25 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.bcL_comm_bcB`, `Lightlike.CFT.bcL_comm_bcC`, `Lightlike.CFT.bcL_isVirasoroRel`,
    `Lightlike.CFT.bcL_two_isVirasoroRel`
 7. Lightlike/CFT/Majorana.lean - `Lightlike.CFT.majPsi`, `Lightlike.CFT.majPsi_anticomm`, `Lightlike.CFT.majL`,
-   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`
+   `Lightlike.CFT.majL_comm_majPsi`, `Lightlike.CFT.majL_isVirasoroRel`, `Lightlike.CFT.majRep`, `Lightlike.CFT.majLSrc`,
+   `Lightlike.CFT.majL_eq_src`
 8. Lightlike/CFT/BetaGamma.lean - `Lightlike.CFT.ccrCre`, `Lightlike.CFT.ccrAnn`, `Lightlike.CFT.ccrAnn_cre`,
    `Lightlike.CFT.bgB`, `Lightlike.CFT.bgG`, `Lightlike.CFT.bgG_bgB`, `Lightlike.CFT.bgNord`, `Lightlike.CFT.bgL`,
    `Lightlike.CFT.bgL_isVirasoroRel`, `Lightlike.CFT.bgL_three_halves_isVirasoroRel`
-9. Lightlike/CFT/FreeFieldCentralCharges.lean - `Lightlike.CFT.IsVirasoroRel.unique`,
+9. Lightlike/CFT/FreeFieldCentralCharges.lean - `Lightlike.CFT.bosonicStringSystem_isVirasoroRel`,
+   `Lightlike.CFT.superStringSystem_isVirasoroRel`, `Lightlike.CFT.IsVirasoroRel.tensor`, `Lightlike.CFT.IsVirasoroRel.unique`,
    `Lightlike.CFT.free_field_ghost_cancellation`, `Lightlike.CFT.bcL_centralCharge_unique`,
    `Lightlike.CFT.bgL_centralCharge_unique`
 10. Lightlike/CFT/WittUniversal.lean - `Lightlike.CFT.virProj`, `Lightlike.CFT.witt_perfect`,
    `Lightlike.CFT.virasoro_perfect`, `Lightlike.CFT.virasoroCocycleVec`, `Lightlike.CFT.witt_twoCocycle_eq_vec`,
    `Lightlike.CFT.witt_twoCocycle_unique_vec`, `Lightlike.CFT.virasoro_isCentralExtension`,
    `Lightlike.CFT.virasoro_universal`
+11. Lightlike/CFT/VOAReconstruction.lean - `Lightlike.CFT.vfield_eq_zero`, `Lightlike.CFT.vRecY`,
+   `Lightlike.CFT.vReconstruction`, `Lightlike.CFT.vRecY_mode_mem`, `Lightlike.CFT.vToVO`
+12. Lightlike/CFT/VOAHeisenberg.lean - `Lightlike.CFT.heisω`, `Lightlike.CFT.heisY_ω`, `Lightlike.CFT.heisenbergVOA`,
+   `Lightlike.CFT.heisenberg_isVOA`
+13. Lightlike/CFT/VOAHeisenbergChecks.lean - `Lightlike.CFT.finrank_heisenbergVOA_wt`, `Lightlike.CFT.heisenberg_character`,
+   `Lightlike.CFT.not_vlocal_bosonA_one`
 
 ## References
 

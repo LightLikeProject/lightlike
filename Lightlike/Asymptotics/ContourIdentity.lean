@@ -437,19 +437,27 @@ theorem tendsto_mul_racahKernel (a : Fin 4 → ℕ) (b : Fin 3 → ℕ) (n : ℤ
 
 /-! ### The contour identity -/
 
-/-- **The contour identity for Racah's sum.** For real `x₁` left of some face sum and `x₂` right
-of some quadrilateral sum, Racah's kernel has a primitive `Φ` on the closed upper half-plane
-minus the integers, continuous at `x₁` and `x₂` (which may be integers), with
-`racahSum J = −Im (Φ(x₂) − Φ(x₁)) / π`. Hence
-`racahSum J = −(1/π) Im ∫_P f` along every path `P` from `x₁` to `x₂` in the upper half-plane. -/
-theorem racahSum_eq_im_primitive (J : Fin 6 → ℕ) {x₁ x₂ : ℝ} (h₁ : ∃ i, x₁ < faceN J i)
-    (h₂ : ∃ k, (quadN J k : ℝ) < x₂) :
+/-- **Racah's alternating sum** for face sums `a` and quadrilateral sums `b`:
+`Σ_t (−1)^t (t+1)! / (∏ᵢ (t − aᵢ)! ∏ₖ (bₖ − t)!)`, with `1/n! = 0` for negative `n`. It is
+`racahSum J` for `a = faceN J`, `b = quadN J` (`racahSum_eq_racahSumAB`). -/
+noncomputable def racahSumAB (a : Fin 4 → ℕ) (b : Fin 3 → ℕ) : ℝ :=
+  ∑ t ∈ Finset.range (b 0 + 1), (-1 : ℝ) ^ t * ((t + 1).factorial : ℝ) *
+    (∏ i, invFact ((t : ℤ) - a i)) * ∏ k, invFact ((b k : ℤ) - t)
+
+/-- Racah's sum of the integer spins `J` is `racahSumAB` of their face and quadrilateral sums. -/
+lemma racahSum_eq_racahSumAB (J : Fin 6 → ℕ) :
+    racahSum J = racahSumAB (faceN J) (quadN J) := rfl
+
+/-- **The contour identity for Racah's sum, for any face and quadrilateral sums.** For real `x₁`
+left of some `aᵢ` and `x₂` right of some `bₖ`, Racah's kernel has a primitive `Φ` on the closed
+upper half-plane minus the integers, continuous at `x₁` and `x₂` (which may be integers), with
+`racahSumAB a b = −Im (Φ(x₂) − Φ(x₁)) / π`. -/
+theorem racahSumAB_eq_im_primitive (a : Fin 4 → ℕ) (b : Fin 3 → ℕ) {x₁ x₂ : ℝ}
+    (h₁ : ∃ i, x₁ < a i) (h₂ : ∃ k, (b k : ℝ) < x₂) :
     ∃ Φ : ℂ → ℂ, (∀ z : ℂ, 0 ≤ z.im → (∀ n : ℤ, z ≠ n) →
-        HasDerivAt Φ (racahKernel (faceN J) (quadN J) z) z) ∧
-      ContinuousAt Φ x₁ ∧ ContinuousAt Φ x₂ ∧ racahSum J = -(Φ x₂ - Φ x₁).im / π := by
+        HasDerivAt Φ (racahKernel a b z) z) ∧
+      ContinuousAt Φ x₁ ∧ ContinuousAt Φ x₂ ∧ racahSumAB a b = -(Φ x₂ - Φ x₁).im / π := by
   classical
-  set a := faceN J with ha
-  set b := quadN J with hb
   obtain ⟨i₀, hi₀⟩ := h₁
   obtain ⟨k₀, hk₀⟩ := h₂
   set M : Finset ℤ :=
@@ -512,6 +520,18 @@ theorem racahSum_eq_im_primitive (J : Fin 6 → ℕ) {x₁ x₂ : ℝ} (h₁ : �
     hΦc _ (by simp) fun n hn e => (h2 n hn).ne' (by exact_mod_cast e), ?_⟩
   rw [him, neg_mul, neg_neg, mul_div_cancel_left₀ _ Real.pi_ne_zero, hM, sum_map]
   simp only [Nat.castEmbedding_apply, hval, ofReal_re]
-  rw [sum_filter_of_ne fun t _ ht => by_contra fun hp => ht (hzero t hp), racahSum]
+  rw [sum_filter_of_ne fun t _ ht => by_contra fun hp => ht (hzero t hp), racahSumAB]
+
+/-- **The contour identity for Racah's sum.** For real `x₁` left of some face sum and `x₂` right
+of some quadrilateral sum, Racah's kernel has a primitive `Φ` on the closed upper half-plane
+minus the integers, continuous at `x₁` and `x₂` (which may be integers), with
+`racahSum J = −Im (Φ(x₂) − Φ(x₁)) / π`. Hence
+`racahSum J = −(1/π) Im ∫_P f` along every path `P` from `x₁` to `x₂` in the upper half-plane. -/
+theorem racahSum_eq_im_primitive (J : Fin 6 → ℕ) {x₁ x₂ : ℝ} (h₁ : ∃ i, x₁ < faceN J i)
+    (h₂ : ∃ k, (quadN J k : ℝ) < x₂) :
+    ∃ Φ : ℂ → ℂ, (∀ z : ℂ, 0 ≤ z.im → (∀ n : ℤ, z ≠ n) →
+        HasDerivAt Φ (racahKernel (faceN J) (quadN J) z) z) ∧
+      ContinuousAt Φ x₁ ∧ ContinuousAt Φ x₂ ∧ racahSum J = -(Φ x₂ - Φ x₁).im / π :=
+  racahSumAB_eq_im_primitive (faceN J) (quadN J) h₁ h₂
 
 end Lightlike.Asymptotics

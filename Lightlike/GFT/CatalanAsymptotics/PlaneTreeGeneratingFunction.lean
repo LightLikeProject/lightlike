@@ -369,4 +369,93 @@ theorem planeTree_generatingFunction :
     fun z hz hz0 => gf_eq hz hz0, gf_sqrt_form, not_analyticExtension_gf, count_eq_catalan, ?_⟩
   simpa only [count_eq_catalan] using catalan_isEquivalent
 
+/-! ### Plane trees counted by nodes
+
+Flajolet–Sedgewick (Section I.5.1, (66), (67)) count general plane trees by nodes: `G(z) = z/(1 − G(z))`,
+`G(z) = (1 − √(1 − 4z))/2` and `G_n = C_{n−1}`. A tree with `n + 1` nodes has `n` edges (`OrderedTree.nodes_eq`), so
+`G = z T` (`nodeSeries_eq`). -/
+
+namespace OrderedTree
+
+mutual
+/-- The number of nodes of a plane tree. -/
+def nodes : OrderedTree → ℕ
+  | node cs => 1 + forestNodes cs
+
+/-- The number of nodes of an ordered forest. -/
+def forestNodes : List OrderedTree → ℕ
+  | [] => 0
+  | t :: ts => nodes t + forestNodes ts
+end
+
+mutual
+/-- A plane tree has one more node than edges. -/
+theorem nodes_eq : ∀ t : OrderedTree, t.nodes = t.edges + 1
+  | node cs => by rw [nodes, edges, forestNodes_eq cs]; ring
+
+/-- An ordered forest hung from a common root has as many nodes as edges. -/
+theorem forestNodes_eq : ∀ f : List OrderedTree, forestNodes f = forestEdges f
+  | [] => by rw [forestNodes, forestEdges]
+  | t :: ts => by rw [forestNodes, forestEdges, nodes_eq t, forestNodes_eq ts]
+end
+
+end OrderedTree
+
+/-- The number of plane trees with `n` nodes. -/
+noncomputable def nodeCount (n : ℕ) : ℕ := Nat.card {t : OrderedTree // t.nodes = n}
+
+/-- **`G_{n+1} = C_n`** (Flajolet–Sedgewick (67)): there are `catalan n` plane trees with `n + 1` nodes, and none with
+`0` nodes. -/
+theorem nodeCount_succ (n : ℕ) : nodeCount (n + 1) = catalan n := by
+  rw [nodeCount, ← count_eq_catalan, count]
+  exact Nat.card_congr (Equiv.subtypeEquivRight fun t => by rw [OrderedTree.nodes_eq]; omega)
+
+/-- No plane tree has `0` nodes: `G₀ = 0`. -/
+theorem nodeCount_zero : nodeCount 0 = 0 := by
+  rw [nodeCount, Nat.card_eq_zero]
+  left
+  exact ⟨fun ⟨t, ht⟩ => by rw [OrderedTree.nodes_eq] at ht; omega⟩
+
+/-- The generating function of plane trees counted by nodes, `G(z) = Σ G_n zⁿ`. -/
+noncomputable def nodeSeries : PowerSeries ℕ := PowerSeries.mk nodeCount
+
+/-- `G = z T`: counting by nodes shifts the count by edges by one. -/
+theorem nodeSeries_eq : nodeSeries = PowerSeries.X * genSeries := by
+  ext n
+  rcases n with _ | n
+  · simp [nodeSeries, nodeCount_zero]
+  · rw [nodeSeries, PowerSeries.coeff_mk, PowerSeries.coeff_succ_X_mul, genSeries, PowerSeries.coeff_mk,
+      nodeCount_succ, count_eq_catalan]
+
+/-- **`G = z + G²`**, that is `G = z/(1 − G)` (Flajolet–Sedgewick (66)), as formal power series. -/
+theorem nodeSeries_sq_add_X : nodeSeries ^ 2 + PowerSeries.X = nodeSeries := by
+  have h := genSeries_sq_mul_X_add_one
+  rw [nodeSeries_eq]
+  calc (PowerSeries.X * genSeries) ^ 2 + PowerSeries.X
+      = PowerSeries.X * (genSeries ^ 2 * PowerSeries.X + 1) := by ring
+    _ = PowerSeries.X * genSeries := by rw [h]
+
+/-- The node generating function as a complex function, `G(z) = z T(z)`. -/
+noncomputable def nodeGf (z : ℂ) : ℂ := z * gf z
+
+/-- **`G(z) = (1 − √(1 − 4z))/2` and `G(z) = z/(1 − G(z))`** on the disc `‖z‖ < 1/4` (Flajolet–Sedgewick (66)), with the
+principal square root. -/
+theorem nodeGf_eq {z : ℂ} (hz : z ∈ ball (0 : ℂ) (1 / 4)) :
+    nodeGf z = (1 - (1 - 4 * z) ^ (1 / 2 : ℂ)) / 2 ∧ nodeGf z = z / (1 - nodeGf z) := by
+  have hq : z * gf z ^ 2 - gf z + 1 = 0 := gf_quadratic (by simpa using hz)
+  have hG : nodeGf z - nodeGf z ^ 2 = z := by
+    simp only [nodeGf]; linear_combination (-z) * hq
+  refine ⟨?_, ?_⟩
+  · by_cases hz0 : z = 0
+    · simp [nodeGf, hz0]
+    · rw [nodeGf, gf_eq hz hz0]
+      field_simp
+  · have h1 : 1 - nodeGf z ≠ 0 := by
+      intro h
+      have hG1 : nodeGf z = 1 := by linear_combination -h
+      have hz0 : z = 0 := by rw [← hG, hG1]; ring
+      simp [nodeGf, hz0] at hG1
+    rw [eq_div_iff h1]
+    linear_combination hG
+
 end Lightlike.PlaneTree

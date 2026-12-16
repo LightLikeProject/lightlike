@@ -285,6 +285,21 @@ theorem interForm_real_quat (hG : IsOrientableA R' G x y) (i : ι₁) (j : ι₃
   push_cast
   ring
 
+/-- **Table 1, quaternionic against real** (Krajewski, Section 3.3, p. 14: `∩ᵢⱼ = 2 μᵢⱼ`). -/
+theorem interForm_quat_real (hG : IsOrientableA R' G x y) (i : ι₃) (j : ι₁) :
+    interForm R' G (pH i) (pR j) =
+      2 * (chiScalar (Xm (T' := T') x) (Xm (T' := T') y) (.inr (.inr i)) (.inl j) * multiplicity (Rm R') (.inr (.inr i)) (.inl j)) := by
+  have h : interForm R' G (pH i) (pR j) = ∑ _t : Fin 2, ∑ _u : Unit, chiScalar (Xm (T' := T') x) (Xm (T' := T') y)
+      (Sum.inr (Sum.inr i)) (Sum.inl j) * (multiplicity (Rm R') (Sum.inr (Sum.inr i)) (Sum.inl j) : ℂ) :=
+    trace_grading_of_phi R' (mixedComplexification T') G hG (pH i) (pR j)
+    (fun _ : Fin 2 => (Sum.inr (Sum.inr i) : ι₁ ⊕ (BlocksP (psi₂ T') ⊕ ι₃))) (eH i)
+    (fun _ : Unit => (Sum.inl j : ι₁ ⊕ (BlocksP (psi₂ T') ⊕ ι₃))) (fun _ => (0 : Fin (n₁ j)))
+    (phiMixed_pH i) (by rw [Fintype.sum_unique]; exact phiMixed_pR j)
+  rw [h]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, Fintype.card_unit, nsmul_eq_mul]
+  push_cast
+  ring
+
 /-- The minimal projection `E^i_{00}` of a complex summand. -/
 def pC (i : ι₂) : MatSumMixed n₁ n₂ n₃ := (0, Pi.single i (Matrix.single 0 0 1), 0)
 

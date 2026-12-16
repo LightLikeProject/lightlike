@@ -455,7 +455,7 @@ theorem hd_g33_TT (M a r0 t0 : ℝ) (hS : ((r0 ^ 2) + ((a ^ 2) * (Real.cos t0 ^ 
 theorem pd_kgg00 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg00 M a (z 1) (z 2)) y =
       if k = 1 then kgg00R M a (y 1) (y 2) else if k = 2 then kgg00T M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg00 M a) ?_ (hd_g00_R M a (y 1) (y 2) hS hD) (hd_g00_T M a (y 1) (y 2) hS hD) k
   unfold kgg00
@@ -464,7 +464,7 @@ theorem pd_kgg00 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin
 theorem pd_kgg00R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg00R M a (z 1) (z 2)) y =
       if k = 1 then kgg00RR M a (y 1) (y 2) else if k = 2 then kgg00RT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg00R M a) ?_ (hd_g00_RR M a (y 1) (y 2) hS hD) (hd_g00_RT M a (y 1) (y 2) hS hD) k
   unfold kgg00R
@@ -473,7 +473,7 @@ theorem pd_kgg00R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg00T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg00T M a (z 1) (z 2)) y =
       if k = 1 then kgg00TR M a (y 1) (y 2) else if k = 2 then kgg00TT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg00T M a) ?_ (hd_g00_TR M a (y 1) (y 2) hS hD) (hd_g00_TT M a (y 1) (y 2) hS hD) k
   unfold kgg00T
@@ -482,7 +482,7 @@ theorem pd_kgg00T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg03 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg03 M a (z 1) (z 2)) y =
       if k = 1 then kgg03R M a (y 1) (y 2) else if k = 2 then kgg03T M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg03 M a) ?_ (hd_g03_R M a (y 1) (y 2) hS hD) (hd_g03_T M a (y 1) (y 2) hS hD) k
   unfold kgg03
@@ -491,7 +491,7 @@ theorem pd_kgg03 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin
 theorem pd_kgg03R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg03R M a (z 1) (z 2)) y =
       if k = 1 then kgg03RR M a (y 1) (y 2) else if k = 2 then kgg03RT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg03R M a) ?_ (hd_g03_RR M a (y 1) (y 2) hS hD) (hd_g03_RT M a (y 1) (y 2) hS hD) k
   unfold kgg03R
@@ -500,7 +500,7 @@ theorem pd_kgg03R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg03T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg03T M a (z 1) (z 2)) y =
       if k = 1 then kgg03TR M a (y 1) (y 2) else if k = 2 then kgg03TT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg03T M a) ?_ (hd_g03_TR M a (y 1) (y 2) hS hD) (hd_g03_TT M a (y 1) (y 2) hS hD) k
   unfold kgg03T
@@ -509,7 +509,7 @@ theorem pd_kgg03T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg11 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg11 M a (z 1) (z 2)) y =
       if k = 1 then kgg11R M a (y 1) (y 2) else if k = 2 then kgg11T M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg11 M a) ?_ (hd_g11_R M a (y 1) (y 2) hS hD) (hd_g11_T M a (y 1) (y 2) hS hD) k
   unfold kgg11
@@ -518,7 +518,7 @@ theorem pd_kgg11 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin
 theorem pd_kgg11R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg11R M a (z 1) (z 2)) y =
       if k = 1 then kgg11RR M a (y 1) (y 2) else if k = 2 then kgg11RT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg11R M a) ?_ (hd_g11_RR M a (y 1) (y 2) hS hD) (hd_g11_RT M a (y 1) (y 2) hS hD) k
   unfold kgg11R
@@ -527,7 +527,7 @@ theorem pd_kgg11R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg11T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg11T M a (z 1) (z 2)) y =
       if k = 1 then kgg11TR M a (y 1) (y 2) else if k = 2 then kgg11TT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg11T M a) ?_ (hd_g11_TR M a (y 1) (y 2) hS hD) (hd_g11_TT M a (y 1) (y 2) hS hD) k
   unfold kgg11T
@@ -536,7 +536,7 @@ theorem pd_kgg11T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg22 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg22 M a (z 1) (z 2)) y =
       if k = 1 then kgg22R M a (y 1) (y 2) else if k = 2 then kgg22T M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg22 M a) ?_ (hd_g22_R M a (y 1) (y 2) hS hD) (hd_g22_T M a (y 1) (y 2) hS hD) k
   unfold kgg22
@@ -545,7 +545,7 @@ theorem pd_kgg22 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin
 theorem pd_kgg22R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg22R M a (z 1) (z 2)) y =
       if k = 1 then kgg22RR M a (y 1) (y 2) else if k = 2 then kgg22RT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg22R M a) ?_ (hd_g22_RR M a (y 1) (y 2) hS hD) (hd_g22_RT M a (y 1) (y 2) hS hD) k
   unfold kgg22R
@@ -554,7 +554,7 @@ theorem pd_kgg22R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg22T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg22T M a (z 1) (z 2)) y =
       if k = 1 then kgg22TR M a (y 1) (y 2) else if k = 2 then kgg22TT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg22T M a) ?_ (hd_g22_TR M a (y 1) (y 2) hS hD) (hd_g22_TT M a (y 1) (y 2) hS hD) k
   unfold kgg22T
@@ -563,7 +563,7 @@ theorem pd_kgg22T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg33 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg33 M a (z 1) (z 2)) y =
       if k = 1 then kgg33R M a (y 1) (y 2) else if k = 2 then kgg33T M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg33 M a) ?_ (hd_g33_R M a (y 1) (y 2) hS hD) (hd_g33_T M a (y 1) (y 2) hS hD) k
   unfold kgg33
@@ -572,7 +572,7 @@ theorem pd_kgg33 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin
 theorem pd_kgg33R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg33R M a (z 1) (z 2)) y =
       if k = 1 then kgg33RR M a (y 1) (y 2) else if k = 2 then kgg33RT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg33R M a) ?_ (hd_g33_RR M a (y 1) (y 2) hS hD) (hd_g33_RT M a (y 1) (y 2) hS hD) k
   unfold kgg33R
@@ -581,7 +581,7 @@ theorem pd_kgg33R (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fi
 theorem pd_kgg33T (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (k : Fin 4) :
     pd k (fun z => kgg33T M a (z 1) (z 2)) y =
       if k = 1 then kgg33TR M a (y 1) (y 2) else if k = 2 then kgg33TT M a (y 1) (y 2) else 0 := by
-  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : (((y 1) ^ 2) + ((a ^ 2) * (Real.cos (y 2) ^ 2))) ≠ 0 := hy.1
   have hD : ((((y 1) ^ 2) - ((2 * M) * (y 1))) + (a ^ 2)) ≠ 0 := hy.2.1
   refine pd_rθ (kgg33T M a) ?_ (hd_g33_TR M a (y 1) (y 2) hS hD) (hd_g33_TT M a (y 1) (y 2) hS hD) k
   unfold kgg33T

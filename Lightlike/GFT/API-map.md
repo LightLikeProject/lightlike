@@ -27,7 +27,8 @@ a form that keeps repeated simplices distinct [3]. The dual of a colored graph, 
 complementary colors, is pure and non-branching, strongly connected when the graph is connected, and
 normal, so the dual of a connected colored graph is a normal pseudo-manifold, and every lower interval of the
 dual is a Boolean lattice [4]. The link of a simplex of the dual is the dual of the bubble, as a colored graph, with the rank lowered
-by that of the simplex [5]. In dimension two twice the Euler characteristic of the dual pseudo-complex is the count
+by that of the simplex [5]; the bubble is Gurau's link graph, built from the descendant vertices (the vertices of the
+bubble with the half lines of the simplex's colors deleted) joined by the lines of the other colors [11]. In dimension two twice the Euler characteristic of the dual pseudo-complex is the count
 from the faces [6], and it is an integer for every colored graph [7]. The vertex sets of the simplices give the set-of-faces
 reading, with the face order as inclusion when no two simplices repeat [8]. In dimension two the barycentric
 subdivision of the dual of a connected colored graph is a closed surface of the surface classification, with the
@@ -73,7 +74,9 @@ The generating function of plane trees counted by edges satisfies T = 1 + zT², 
 9. Lightlike/GFT/DualSurface.lean - `GFT.ColoredGraph.face`, `GFT.ColoredGraph.flag`,
    `GFT.ColoredGraph.surf`, `GFT.ColoredGraph.isSurface_surf`, `GFT.ColoredGraph.euler2_surf`,
    `GFT.ColoredGraph.euler_le_two`
-10. Lightlike/GFT/CatalanAsymptotics/PlaneTreeGeneratingFunction.lean - `PlaneTree.planeTree_generatingFunction`, `PlaneTree.count_eq_catalan`, `PlaneTree.genSeries_sq_mul_X_add_one`, `PlaneTree.summable_norm_gf`, `PlaneTree.not_summable_gf`, `PlaneTree.gf_eq`, `PlaneTree.gf_sqrt_form`, `PlaneTree.not_analyticExtension_gf`, `PlaneTree.count_small`
+10. Lightlike/GFT/CatalanAsymptotics/PlaneTreeGeneratingFunction.lean - `PlaneTree.planeTree_generatingFunction`, `PlaneTree.count_eq_catalan`, `PlaneTree.genSeries_sq_mul_X_add_one`, `PlaneTree.summable_norm_gf`, `PlaneTree.not_summable_gf`, `PlaneTree.gf_eq`, `PlaneTree.gf_sqrt_form`, `PlaneTree.not_analyticExtension_gf`, `PlaneTree.count_small`, `PlaneTree.nodeCount_succ`, `PlaneTree.nodeSeries_sq_add_X`, `PlaneTree.nodeGf_eq`
+11. Lightlike/GFT/LinkGraph.lean - `GFT.ColoredGraph.linkGraph`, `GFT.ColoredGraph.linkGraphIso`,
+    `GFT.ColoredGraph.link_isDual_linkGraph`, `GFT.ColoredGraph.exists_link_isDual_linkGraph`, `GFT.ColoredGraph.Iso`
 
 ## References
 

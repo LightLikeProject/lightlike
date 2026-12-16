@@ -23,7 +23,9 @@ spheres or balls [4]. The boundary of a simplex is a PL sphere and a simplex is 
 Pachner's theorem, stellar version: two closed combinatorial manifolds are stellar equivalent
 exactly when they are related by bistellar moves {2} [5], [69]. This is the formulation of Friedl and
 Hannes, who state the theorem as "closed combinatorial n-manifolds are bistellar equivalent if and
-only if they are stellar equivalent" and prove it without topology {3}. Newman's theorem
+only if they are stellar equivalent" and prove it without topology {3}. On a combinatorial manifold, closed or with
+boundary, a stellar move at any interior face is a composite of bistellar moves, with no shellability
+hypothesis on the link (Lickorish's Corollary 5.8) [77]. Newman's theorem
 gives the version with PL homeomorphism in place of stellar equivalence: PL homeomorphic complexes
 are stellar equivalent [21]. Combined with the stellar version, closed combinatorial manifolds are
 PL homeomorphic exactly when they are related by bistellar moves, for complexes with the empty
@@ -138,7 +140,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 20. Lightlike/PL/SubdivCells.lean - `PL.SComplex.exists_cutting`,
     `PL.SComplex.cell_le_iff_segments`, `PL.SComplex.stellarEquiv_of_cutting`,
     `PL.SComplex.subdivStellar`
-21. Lightlike/PL/Newman.lean - `PL.SComplex.StellarEquiv.of_plHomeomorphic`,
+21. Lightlike/PL/Newman.lean - `PL.SComplex.StellarEquiv.of_plHomeomorphic`, `PL.SComplex.plHomeomorphic_iff_stellarEquiv`,
     `PL.SComplex.not_plHomeomorphic_of_euler_ne`,
     `PL.SComplex.derivedBoundary_isSphere_of_infinite`, `PL.SComplex.cutSpheres_of_infinite`,
     `PL.SComplex.isSB_of_polytope_boundary_of_infinite`
@@ -201,7 +203,7 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
 53. Lightlike/PL/JordanComponents.lean - `PL.jordan_components`
 54. Lightlike/PL/Cycle.lean - `PL.CycleGraph`, `PL.CycleGraph.isSphere1`,
     `PL.CycleGraph.isPLSphere`, `PL.isPLSphere_closure_of_isSphere1`
-55. Lightlike/PL/StellarHomeo.lean - `PL.SComplex.PLHomeomorphic.starAt`,
+55. Lightlike/PL/StellarHomeo.lean - `PL.SComplex.PLHomeomorphic.starAt`, `PL.SComplex.plHomeomorphic_starAt_and_euler_eq`,
     `PL.SComplex.PLHomeomorphic.of_stellarEquivIn`,
     `PL.SComplex.PLHomeomorphic.of_stellarEquiv`
 56. Lightlike/PL/Euler.lean - `PL.SComplex.StellarEquiv.euler_eq`,
@@ -223,7 +225,8 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
     `PL.joinedIn_compl_range`
 66. Lightlike/PL/IndexTriangle.lean - `PL.logInc_segPath`, `PL.triangle_log_sum`,
     `PL.loopIndex_triangle`, `PL.loopIndex_eq_zero_of_above`, `PL.loopIndex_eq_zero_of_below`,
-    `PL.loopIndex_eq_zero_of_far`
+    `PL.loopIndex_eq_zero_of_far`, `PL.loopIndex_triangle_neg`, `PL.triangle_log_sum_neg`,
+    `PL.loopIndex_eq_zero_of_joinedIn_far`
 67. Lightlike/PL/JordanCurve.lean - `PL.jordan_at_most_two`, `PL.jordan_at_most_two_prod`,
     `PL.jordan_curve_theorem`
 68. Lightlike/PL/PachnerMoves.lean - `PL.pachner3`, `PL.pachner4`
@@ -244,6 +247,8 @@ interior point, and of loops about points outside them [66]. The Jordan curve th
     `PL.SComplex.LickorishEquiv.stellarEquiv`, `PL.SComplex.lickorishEquiv_iff_bistellarEquiv`,
     `PL.SComplex.pachner_lickorish`, `PL.SComplex.lickorishEquiv_iff_plHomeomorphic`
 76. Lightlike/PL/CycleEnum.lean - `PL.CycleGraph.exists_enum`
+77. Lightlike/PL/PachnerBoundary.lean - `PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd`,
+   `PL.SComplex.bistellarEquivIn_starAt_of_link`
 
 ## References
 

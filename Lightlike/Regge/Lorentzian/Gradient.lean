@@ -123,8 +123,8 @@ theorem differentiableAt_sorkinAngle (ha : DifferentiableAt ℝ a x) (hb : Diffe
   have hB := Complex.ofRealCLM.differentiableAt.comp x (differentiableAt_boostPart ha hb hm hP hgap)
   refine (hB.sub_const (((π / 2 * (lightRays (a x) (b x) (m x) : ℝ) : ℝ) : ℂ) *
     Complex.I)).congr_of_eventuallyEq ?_
-  filter_upwards [hL] with y hy
-  simp only [sorkinAngle, hy, Function.comp, Complex.ofRealCLM_apply]
+  filter_upwards [hL, (ha.continuousAt.mul hb.continuousAt).eventually_ne hP] with y hy hy0
+  simp only [sorkinAngle_of_ne hy0, hy, Function.comp, Complex.ofRealCLM_apply]
 
 end Calculus
 

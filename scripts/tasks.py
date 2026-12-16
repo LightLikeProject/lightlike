@@ -66,6 +66,7 @@ LIVE = ["ready", "blocked", "claimed", "attempting", "in review"]
 # label family). Neither touches the other's labels, and neither closes a milestone's issue.
 CLAIM_LABELS = ["claimed", "attempting"]
 MARK = "<!-- tasks.py sync: {} -->"  # hidden marker of each comment `sync` posts, so it posts once
+PARTIAL_TEXT = "partial: rests on {}, which is narrower than its cited source; not done"  # the comment `sync` posts when it reopens a partial task's issue
 CONVENTIONS = "docs/CONVENTIONS.md"
 CLAIM_HOURS = 48  # a claim lasts this long, or while a pull request naming the task is open
 MAX_CLAIMS = 3  # open claims per person
@@ -1630,7 +1631,7 @@ def sync_plan(tasks, cfg, data, card, seed=None, now=None):
     holds = OrderedDict()
     for tid, t in by.items():
         iss = issues.get(tid)
-        if iss is None or iss["state"] == "closed" or states[tid][0] == "done":
+        if iss is None or iss["state"] == "closed" or states[tid][0] in ("done", "partial"):
             continue
         live = activity(iss, prs.get(tid, []), now)[0]
         started = claim_log(iss)[0]
@@ -1655,6 +1656,14 @@ def sync_plan(tasks, cfg, data, card, seed=None, now=None):
             acts.append(dict(op="create", task=tid, issue=None, title=title, body=body, labels=labels))
             iss = dict(number=None, state="open", labels=labels, assignees=[], comments=[])
         num = iss["number"]
+        partial_mark = MARK.format("partial")
+        if iss["state"] == "closed" and state == "partial":
+            # rests on a partial entry: not done. Reopen once, with one comment; never close it here
+            done_before = "\n".join(c.get("body") or "" for c in iss.get("comments") or [])
+            if partial_mark not in done_before:
+                acts.append(dict(op="reopen", task=tid, issue=num, body=PARTIAL_TEXT.format(t["partial"])
+                                 + "\n\n" + partial_mark))
+            continue
         if iss["state"] == "closed":
             stale = [x for x in iss["labels"] if x in ours]
             if stale:
@@ -1671,13 +1680,13 @@ def sync_plan(tasks, cfg, data, card, seed=None, now=None):
         add = [x for x in want if x not in iss["labels"]]
         remove = [x for x in iss["labels"] if x in ours and x not in want]
         assign, unassign = [], []
-        if state != "done":
+        if state not in ("done", "partial"):
             assign = [a for a in live if a not in iss["assignees"]]
             unassign = [a for a in iss["assignees"] if a in ever and a not in live]
         if add or remove or assign or unassign:
             acts.append(dict(op="edit", task=tid, issue=num, add=add, remove=remove, assign=assign,
                              unassign=unassign))
-        if state != "done":
+        if state not in ("done", "partial"):
             acts += [dict(op="comment", task=tid, issue=num,
                           body=LAPSE_TEXT.format(a) + "\n\n" + MARK.format(f"lapse {a} {stamp(when)}"))
                      for a, when in lapsed]
@@ -1693,6 +1702,8 @@ def sync_plan(tasks, cfg, data, card, seed=None, now=None):
                          for a, when in taken]
         if t["kind"] == "milestone":
             continue  # closed by scripts/sync_github.py once fully ticked, never here
+        if state == "partial":
+            continue  # never closed while it rests on a partial entry
         if tid in seeded["closed"]:
             if seed_mark not in posted:
                 more = re.sub(r"^done\b\s*", "", seeded["closed"][tid]).strip()
@@ -1760,6 +1771,8 @@ def apply_actions(acts, repo, specs):
                     args += [flag, ",".join(a[key])] if a[key] else []
             elif a["op"] == "close":
                 args = ["issue", "close", str(num), "--repo", repo, "--reason", "completed", "--comment", a["body"]]
+            elif a["op"] == "reopen":
+                args = ["issue", "reopen", str(num), "--repo", repo, "--comment", a["body"]]
             else:
                 args = ["issue", "comment", str(num), "--repo", repo, "--body", a["body"]]
             ok = gh(args, fatal=False) is not None

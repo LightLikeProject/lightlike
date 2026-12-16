@@ -441,6 +441,14 @@ lemma isCAROn_iff [CompleteSpace E] {m : ℕ} (φ : Fin m → (E →L[ℂ] E)) :
 def IsIrreducibleCAR {m : ℕ} (φ : Fin m → (E →L[ℂ] E)) : Prop :=
   ∀ W : Submodule ℂ E, IsClosed (W : Set E) → (∀ b, ∀ w ∈ W, φ b w ∈ W) → W = ⊥ ∨ W = ⊤
 
+/-- **On the zero space every family is irreducible**: with `E = {0}` the only closed subspace is `{0} = E`, so
+Dereziński's definition (p. 15) holds vacuously. The zero representation is not equivalent to a nonzero one, so the
+nonzero-space hypotheses of `isIrreducibleCAR_iff` and `car_irreducible_unitarily_equivalent` (two spaces `E`, `F`)
+cannot be dropped. Corollary 2, p. 17, compares two representations on one space and holds trivially for `H = {0}`;
+the degenerate case of the source is Theorem 10 (1), "irreducible iff `K = ℂ`", which fails literally at `H = {0}`. -/
+theorem isIrreducibleCAR_of_subsingleton [Subsingleton E] {m : ℕ} (φ : Fin m → (E →L[ℂ] E)) : IsIrreducibleCAR φ :=
+  fun W _ _ => Or.inl (Submodule.eq_bot_of_subsingleton)
+
 /-- **The vacuum space** `K = ⋂ⱼ ker aⱼ`. -/
 noncomputable def carVacuum {n : ℕ} (φ : Fin (2 * n) → (E →L[ℂ] E)) : Submodule ℂ E :=
   ⨅ j, LinearMap.ker ((carAnnihilation φ j : E →L[ℂ] E) : E →ₗ[ℂ] E)
@@ -693,6 +701,46 @@ theorem isIrreducibleCAR_iff [Nontrivial E] (h : IsCAROn φ) :
     obtain ⟨g, rfl⟩ := carFockMap_surjective h e
     rw [carFockMap_apply]
     exact W.sum_mem fun x _ => invariant_cWord hWc x _ (hKW _ (g x).2)
+
+/-- **Dereziński, Theorem 10, part 1, for every `E`**: an irreducible representation acts on a nonzero space, and
+`E ≠ {0}` together with irreducibility holds iff the multiplicity space `K` is one-dimensional. At `E = {0}` both sides
+fail (`K = {0}`). -/
+theorem nontrivial_and_isIrreducibleCAR_iff (h : IsCAROn φ) :
+    (Nontrivial E ∧ IsIrreducibleCAR φ) ↔ Module.finrank ℂ (carVacuum φ) = 1 := by
+  constructor
+  · rintro ⟨hE, hirr⟩
+    exact (isIrreducibleCAR_iff h).1 hirr
+  · intro h1
+    have hK : Nontrivial (carVacuum φ) := Module.nontrivial_of_finrank_eq_succ h1
+    obtain ⟨v, hv⟩ := exists_ne (0 : carVacuum φ)
+    have hE : Nontrivial E := ⟨⟨(v : E), 0, fun h0 => hv (Subtype.ext h0)⟩⟩
+    exact ⟨hE, (isIrreducibleCAR_iff h).2 h1⟩
+
+/-- On the zero space every family of operators is a representation of the CAR: both conditions are equations
+between vectors of `E = {0}`. -/
+theorem isCAROn_of_subsingleton [Subsingleton E] {m : ℕ} (ψ : Fin m → (E →L[ℂ] E)) : IsCAROn ψ where
+  symm b v w := by rw [Subsingleton.elim v 0, Subsingleton.elim w 0]; simp
+  anticomm a b := by ext v; exact Subsingleton.elim _ _
+
+/-- **Theorem 10 (1) as written fails at `E = {0}`** (Dereziński, p. 17, "irreducible iff `K = ℂ`"): on the zero
+space every family is a representation of the CAR and irreducible (`isIrreducibleCAR_of_subsingleton`), but its
+multiplicity space `K` is `{0}`, of dimension `0`. So the iff of `isIrreducibleCAR_iff` needs `E ≠ {0}`, and the
+strongest form for every `E` is `nontrivial_and_isIrreducibleCAR_iff`. -/
+theorem not_isIrreducibleCAR_iff_finrank_one_of_subsingleton [Subsingleton E] (ψ : Fin (2 * n) → (E →L[ℂ] E)) :
+    IsCAROn ψ ∧ IsIrreducibleCAR ψ ∧ Module.finrank ℂ (carVacuum ψ) = 0 ∧
+      ¬ (IsIrreducibleCAR ψ ↔ Module.finrank ℂ (carVacuum ψ) = 1) := by
+  have : Subsingleton (carVacuum ψ) := ⟨fun x y => Subtype.ext (Subsingleton.elim _ _)⟩
+  have h0 : Module.finrank ℂ (carVacuum ψ) = 0 := Module.finrank_zero_of_subsingleton
+  refine ⟨isCAROn_of_subsingleton ψ, isIrreducibleCAR_of_subsingleton ψ, h0, fun h => ?_⟩
+  have := h.1 (isIrreducibleCAR_of_subsingleton ψ)
+  omega
+
+/-- The counterexample is not vacuous: the zero family on `ℂ⁰` over `ℝ²`. -/
+example : ∃ ψ : Fin (2 * 1) → (EuclideanSpace ℂ (Fin 0) →L[ℂ] EuclideanSpace ℂ (Fin 0)),
+    IsCAROn ψ ∧ IsIrreducibleCAR ψ ∧ ¬ (IsIrreducibleCAR ψ ↔ Module.finrank ℂ (carVacuum ψ) = 1) :=
+  ⟨0, (not_isIrreducibleCAR_iff_finrank_one_of_subsingleton 0).1,
+    (not_isIrreducibleCAR_iff_finrank_one_of_subsingleton 0).2.1,
+    (not_isIrreducibleCAR_iff_finrank_one_of_subsingleton 0).2.2.2⟩
 
 end Hilbert
 

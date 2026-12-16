@@ -144,6 +144,21 @@ variable (K : Type*) [Field K] (p : K)
 noncomputable def bosonNord (i j : ℤ) : (Multiset ℕ+ →₀ K) →ₗ[K] (Multiset ℕ+ →₀ K) :=
   if 0 < i then bosonA K p j ∘ₗ bosonA K p i else bosonA K p i ∘ₗ bosonA K p j
 
+/-- The normal ordering of Gaberdiel's (135): `:a_i a_j: = a_i a_j` if `i < 0`, `a_j a_i` if `i ≥ 0`. -/
+noncomputable def bosonNordSrc (i j : ℤ) : (Multiset ℕ+ →₀ K) →ₗ[K] (Multiset ℕ+ →₀ K) :=
+  if 0 ≤ i then bosonA K p j ∘ₗ bosonA K p i else bosonA K p i ∘ₗ bosonA K p j
+
+/-- **The two normal orderings agree**: they differ only at `i = 0`, and `a₀ = p` commutes with every mode. -/
+theorem bosonNord_eq_src (i j : ℤ) : bosonNord K p i j = bosonNordSrc K p i j := by
+  unfold bosonNord bosonNordSrc
+  rcases lt_trichotomy i 0 with hi | rfl | hi
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+  · rw [ite_eq_right (lt_irrefl 0), ite_eq_left le_rfl]
+    have h := bosonA_comm (K := K) (p := p) 0 j
+    simp only [Int.cast_zero, ite_self, zero_smul] at h
+    exact sub_eq_zero.1 h
+  · rw [ite_eq_left hi, ite_eq_left hi.le]
+
 /-- The normal-ordered sum `½ Σ_{|k| ≤ B} :a_{n-k} a_k:` over a window. -/
 noncomputable def bosonLs (n : ℤ) (B : ℕ) : (Multiset ℕ+ →₀ K) →ₗ[K] (Multiset ℕ+ →₀ K) :=
   (1 / 2 : K) • ∑ k ∈ Finset.Icc (-(B : ℤ)) B, bosonNord K p (n - k) k

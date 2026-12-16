@@ -244,7 +244,7 @@ tasks:
     title: "On L²[0,1], -i d/dx without boundary conditions has deficiency indices (1,1)"
     file: Tasks/OP/T_OP1_P5.lean
     decl: Lightlike.OperatorAlgebras.momentumMin_deficiency
-    duplicate_of: Lightlike.OperatorAlgebras.deficiency_indices_momentumMin
+    duplicate_of: LL-0166
     size: M
     difficulty: intermediate
     routes:
@@ -256,7 +256,7 @@ tasks:
     title: "On L²(0,1), the closure of -i d/dx on C² functions supported inside (0,1) equals its closure on C_c^∞(0,1)"
     file: Tasks/OP/T_OP1_P6.lean
     decl: Lightlike.OperatorAlgebras.momentumGraph_closure_eq
-    duplicate_of: Lightlike.OperatorAlgebras.closure_momentumGraphSmooth_eq
+    duplicate_of: LL-0167
     size: M
     difficulty: intermediate
     routes:
@@ -775,6 +775,96 @@ tasks:
     difficulty: intermediate
     routes:
       - "Differentiate `r₊ = M + √(M² - a²)` (differentiable since `M² - a² > 0`); use `kerrKappa_eq` and `rplus_sq_add`."
+  - id: T-GC4-P1
+    milestone: GC4
+    kind: proof
+    title: "The quotient of a manifold by a free proper smooth Lie group action is a manifold of dimension dim M − dim G, and the projection is a principal bundle"
+    file: Tasks/GC4/T_GC4_P1.lean
+    decl: Lightlike.Gauge.Reduction.quotient_isPrincipalBundle
+    size: L
+    difficulty: research-level
+    routes:
+      - "Slice theorem: for each p, the orbit map g ↦ g • p is an injective immersion (freeness), proper (properness), hence an embedding; a transverse slice S through p gives the chart G × S → M; properness makes the quotient Hausdorff (Cannas da Silva, proof of Theorem 23.4, with properness in place of compactness)."
+  - id: T-GC4-P2
+    milestone: GC4
+    kind: proof
+    title: "A level set of a regular value of a smooth map between manifolds is a closed embedded submanifold whose tangent space is the kernel of the differential"
+    file: Tasks/GC4/T_GC4_P2.lean
+    decl: Lightlike.Gauge.Reduction.levelSet_isSubmanifold
+    size: L
+    difficulty: advanced
+    routes:
+      - "Near a point of the level set, compose f with the chart of N at c: on the open preimage of the chart's source the level set is the level set of a map into the model space EN. The submersion normal form (`Lightlike.Geometry.Submanifold.exists_submersionChart`, from the C^∞ inverse function theorem) straightens that map near each point; the straightening charts form an atlas of f⁻¹{c} modelled on ker df_x."
+  - id: T-GC4-P3
+    milestone: GC4
+    kind: proof
+    title: "The kernel of the differential of a moment map is the symplectic orthogonal of the tangent space of the orbit"
+    file: Tasks/GC4/T_GC4_P3.lean
+    decl: Lightlike.Gauge.Reduction.ker_mfderiv_moment
+    size: S
+    difficulty: intermediate
+    routes:
+      - "dμ_x(v)(X) = d⟨μ, X⟩_x(v) = Ω_x(X#_x, v) (the `hamiltonian` field of `IsMomentMap`, with the derivative of evaluation at X), so dμ_x(v) = 0 iff Ω_x(X#_x, v) = 0 for every X."
+  - id: T-GC4-P4
+    milestone: GC4
+    kind: proof
+    title: "Marsden–Weinstein reduction at 0: μ⁻¹(0)/G is a manifold of dimension dim M − 2 dim G with a unique symplectic form pulling back to i*Ω"
+    file: Tasks/GC4/T_GC4_P4.lean
+    decl: Lightlike.Gauge.Reduction.marsden_weinstein_zero
+    size: XL
+    difficulty: research-level
+    routes:
+      - "T-GC4-P2 for μ⁻¹(0), T-GC4-P1 for the free proper action on it, T-GC4-P3 with the linear reduction `reducedForm` (Lightlike/Gauge/ReducedForm.lean) at each point for the form on T_[p] = T_p μ⁻¹(0) / T_p O_p; smoothness and closedness through local sections of the principal bundle (Cannas da Silva, §23.3)."
+  - id: T-GC4-P5
+    milestone: GC4
+    kind: proof
+    title: "The particle on a circle: the constraint surface |q|² = 1, ⟨p, q⟩ = 0 in T*ℝ² is a 2-dimensional submanifold on which the symplectic form is nondegenerate"
+    file: Tasks/GC4/T_GC4_P5.lean
+    decl: Lightlike.Gauge.Reduction.circle_reducedSpace
+    size: M
+    difficulty: intermediate
+    routes:
+      - "T-GC4-P2 for the constraint map (φ₀, φ₁) : ℝ² × ℝ² → ℝ², regular on the surface (`circle_bracketMatrix`: the gradients are independent); nondegeneracy from `circle_bracketMatrix` (the bracket {φ₀, φ₁} = 2|q|² ≠ 0) and `tangentSub_orthogonal`."
+  - id: T-GC4-P6
+    milestone: GC4
+    kind: proof
+    title: "Counting the circle's second-class constraints as first class gives 2 − 2 = 0 degrees of freedom instead of 2"
+    file: Tasks/GC4/T_GC4_P6.lean
+    decl: Lightlike.Gauge.Reduction.circle_firstClass_wrongCount
+    size: S
+    difficulty: intermediate
+    routes:
+      - "`finrank_tangentSub`, `finrank_hamSpan` (independent gradients, `circle_bracketMatrix`) and `tangentSub_inf_hamSpan` with the nonzero bracket; `reducedDimAllFirstClass 2 2 = 0` by `decide`."
+  - id: T-GC4-P7
+    milestone: GC4
+    kind: proof
+    title: "Marsden–Weinstein reduction: for a moment of a symplectic action on a connected manifold and a weakly regular value ν with G_ν acting freely and properly on μ⁻¹(ν), μ⁻¹(ν)/G_ν carries a unique symplectic form pulling back to i*Ω"
+    file: Tasks/GC4/T_GC4_P7.lean
+    decl: Lightlike.Gauge.Reduction.marsden_weinstein
+    size: XL
+    difficulty: research-level
+    routes:
+      - "As T-GC4-P4 at a general value (Marsden–Weinstein 1974, proof of Theorem 1): T-GC4-P1 for G_ν on μ⁻¹(ν); T-GC4-P8 for G_ν as the affine isotropy group, whence T_p(G_ν·p) = T_p(G·p) ∩ T_p μ⁻¹(ν); T-GC4-P3 (ker dμ is the Ω-orthogonal of the orbit) and finite-dimensional double orthogonality for the well-defined nondegenerate Ω_ν; closedness from π^*dΩ_ν = 0 and dπ onto."
+  - id: T-GC4-P8
+    milestone: GC4
+    kind: proof
+    title: "Souriau: a moment of a symplectic action on a connected manifold is equivariant for an affine action with linear part Ad*, and the stabilizer of a nonempty level set is the isotropy group of its value"
+    file: Tasks/GC4/T_GC4_P8.lean
+    decl: Lightlike.Gauge.Reduction.levelStabilizer_eq_affineIsotropy
+    size: M
+    difficulty: intermediate
+    routes:
+      - "For fixed g, x ↦ ⟨μ(g•x), X⟩ − ⟨μ(x), Ad_{g⁻¹}X⟩ has zero differential (the moment property, Ω-invariance of the action, and g_*(Ad_{g⁻¹}X)# = X#), so it is constant on the connected M; call the constant σ(g). For the isotropy, take x₀ ∈ μ⁻¹(ν): g•x₀ ∈ μ⁻¹(ν) gives one direction, and the relation at g⁻¹ the other."
+  - id: T-GC4-P9
+    milestone: GC4
+    kind: proof
+    title: "The particle on a circle: the constraint map (φ₀, φ₁) : ℝ² × ℝ² → ℝ² is smooth, its zero set is the constraint surface, and 0 is a regular value"
+    file: Tasks/GC4/T_GC4_P9.lean
+    decl: Lightlike.Gauge.Reduction.circle_constraintMap_regular
+    size: S
+    difficulty: intermediate
+    routes:
+      - "Smoothness: each coordinate is a polynomial in (p, q) (inner products of continuous linear projections). Zero set: unfold constraintSet and funext over Fin 2. Regularity: the derivative at x is v ↦ (⟨grad φ₀, v⟩, ⟨grad φ₁, v⟩); on the surface the gradients are independent (circle_bracketMatrix, the bracket 2|q|² ≠ 0), so its range has dimension 2 = dim ℝ²."
 
 upstream:
   - id: T-UP-1
@@ -979,6 +1069,15 @@ upstream:
 # statement is fixed: the proof-task check rejects pull requests that change it. Keep this section
 # last; `lock` rewrites it.
 locked:
+  T-GC4-P1: "117304b2396ca256"
+  T-GC4-P2: "2fce46fa5a253c82"
+  T-GC4-P3: "29a988dc75dc51cb"
+  T-GC4-P4: "29543417eb7db292"
+  T-GC4-P5: "bc7b285f2c2daeb7"
+  T-GC4-P6: "f6a3f82ea8904d6d"
+  T-GC4-P7: "9dc0e497ca6520cc"
+  T-GC4-P8: "b28d0b06be70412a"
+  T-GC4-P9: "1b901db30f54e1be"
   T-GE2-P11: "7f3818d52455ebb3"
   T-GE6-P1: "d1781fa563d729b6"
   T-GE6-P2: "79bfc220bf89f144"

@@ -72,6 +72,16 @@ theorem schattenSum_one_mul_le {A B : H →L[ℂ] H} (hA : IsHilbertSchmidt A) (
         · exact sum_norm_sq_le_tsum_of_isHilbertSchmidt hA' hψ b
         · exact sum_norm_sq_le_tsum_of_isHilbertSchmidt hB hϕ b
 
+/-- **Lemma 6.13, (6.24), in the Hilbert–Schmidt norms of `A` and `B`**: `‖AB‖₁ ≤ ‖A‖₂ ‖B‖₂`. The Hilbert–Schmidt
+square sum of `A*` equals that of `A` (`hasSum_norm_sq_apply_eq_adjoint`), so the bound of
+`schattenSum_one_mul_le` holds with `Σ ‖A bᵢ‖²` in place of `Σ ‖A* bᵢ‖²`. -/
+theorem schattenSum_one_mul_le_hs {A B : H →L[ℂ] H} (hA : IsHilbertSchmidt A) (hB : IsHilbertSchmidt B)
+    {w : Set H} (b : HilbertBasis w ℂ H) :
+    schattenSum 1 (A * B) ≤ ENNReal.ofReal
+      (Real.sqrt (∑' i, ‖A (b i)‖ ^ 2) * Real.sqrt (∑' i, ‖B (b i)‖ ^ 2)) := by
+  rw [← (hasSum_norm_sq_apply_eq_adjoint b b (summable_norm_sq_apply_of_hilbertBasis w b hA)).tsum_eq]
+  exact schattenSum_one_mul_le hA hB b
+
 /-- **`|K| v = √μ v` when `K*K v = μ v`**: `|K|² = K*K` and `|K| ≥ 0`, so `|K| + √μ` is injective for `μ > 0`, and
 `‖|K| v‖² = ⟪v, K*K v⟫ = 0` for `μ = 0`. -/
 lemma abs_apply_of_adjoint_apply_apply {K : H →L[ℂ] H} {v : H} {μ : ℝ} (hμ0 : 0 ≤ μ)
