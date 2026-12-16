@@ -21,6 +21,10 @@ every triangle and every edge of such a complex:
 The link of the edge `AB` is the link of `B` in the link of `A`. In a combinatorial 2-sphere this vertex link is
 2-regular (`IsSphere2.closed`: every edge lies in exactly two triangles) and connected (`IsSurfaceSphere.link`), so it
 is a single cycle (`CycleGraph.exists_enum`); that cycle is the `EdgeData` of the edge.
+In every dimension, and for manifolds with boundary, the bistellar equivalence of a combinatorial manifold with
+its stellar subdivision at any interior face (Lickorish 1999, Corollary 5.8, without the shellability hypothesis) is
+`Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd` in `Lightlike/PL/PachnerBoundary.lean`; the forward
+moves of this file are a finer, three-dimensional statement.
 -/
 
 open Finset Lightlike.PL Lightlike.PL.SComplex

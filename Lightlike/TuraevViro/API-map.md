@@ -79,6 +79,8 @@ is multiplicative, and the ring is associative for r = 3, 4, 5, 6 [33]. The S ma
 Verlinde formula holds for the unit-object row [34]. Discrete sine orthogonality, sum over x < r of
 sin(a pi x/r) sin(b pi x/r) = (r/2) delta_ab for 0 < a, b < r, and S^2 = 1 for the S matrix of SU(2) at
 level r - 2 [35].
+The fusion count holds at every angle (n+1) pi/r, which gives the Verlinde formula for every row, the
+associativity of the fusion ring at every level, and the square H^2 = N of the Hopf-link matrix [120].
 
 The Crane–Yetter state sum of a 4-complex at q = e^{iπ/r} {2} is defined: a colour on every triangle and every
 tetrahedron, the signed dimensions (-1)^n [n+1], the theta-graph factors of the tetrahedra, and for every 4-simplex the
@@ -374,6 +376,7 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 118. Lightlike/TuraevViro/Star33AfterMirror.lean - `TV.star33Mirror`, `TV.star33JoinAfter`, `TV.star33After_join`,
     `TV.star33Sum_345_eq_mirror`
 119. Lightlike/TuraevViro/Star33BeforeGateVanish.lean - `TV.star33JoinWord_eq_zero`
+120. Lightlike/TuraevViro/Verlinde.lean - `TV.verlinde`, `TV.fusion_assoc`, `TV.sum_hopf_mul_hopf`, `TV.fusion_chi`
 
 ## References
 

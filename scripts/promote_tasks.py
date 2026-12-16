@@ -95,6 +95,8 @@ def cmd_status(root=ROOT, only_pending=False):
         if only_pending and st != "pending":
             continue
         what = t.get("duplicate_of") if st == "duplicate" else t.get("promoted_to") if st == "promoted" else ""
+        if t.get("partial"):
+            what += f" (partial: {t['partial']} is narrower than its source; the task is not done)"
         print(f"{tid:12} {st:9} {what}")
     return state, cfg["promotion_problems"]
 
@@ -157,7 +159,7 @@ def cmd_duplicate(tid, mark, catalogue=False, contributor=None, root=ROOT):
     t = by.get(tid)
     if t is None or t["kind"] != "proof":
         raise SystemExit(f"promote: {tid} is not a proof task")
-    ids, decls = T.registry_index(root)
+    ids, decls, part = T.registry_index(root, partial=True)
     if catalogue and mark not in decls:
         import api_map
         th = [x for x in T.library_theorems(root) if x["name"] == mark and x["proven"]]
@@ -181,10 +183,10 @@ def cmd_duplicate(tid, mark, catalogue=False, contributor=None, root=ROOT):
     r = T.resolve_duplicate(mark, ids, decls)
     if r is None:
         raise SystemExit(f"promote: {mark} is neither an LL ID of the registry nor a declaration of a "
-                         f"proven entry; catalogue the library result first")
+                         f"proven or partial entry; catalogue the library result first")
     p = root / DECOMP
     p.write_text(mark_duplicate(p.read_text(), tid, mark))
-    print(f"{tid}: duplicate_of {mark} ({r}) in {DECOMP}")
+    print(f"{tid}: duplicate_of {mark} ({r}{', partial: the task stays not done' if r in part else ''}) in {DECOMP}")
     return 0
 
 
@@ -558,7 +560,13 @@ def selftest():
                   reg.replace("decls: [Lightlike.toy_lib]", "decls: [Lightlike.toy_lib, Lightlike.toy_promoted]"), 0),
                  ("planted: same statement in the library but not catalogued", base,
                   lib + "\nnamespace Lightlike\n\ntheorem toy_promoted (n : ℕ) : n + 0 = n := by\n  simp\n\nend Lightlike\n",
-                  reg, 1)]
+                  reg, 1),
+                 ("marked duplicate of a declaration of a partial entry",
+                  base.replace("    size: XS", "    duplicate_of: Lightlike.toy_lib\n    size: XS"), lib,
+                  reg.replace("status: proven", "status: partial\n  gap: toy gap"), 0),
+                 ("promoted onto a partial entry",
+                  base, lib + "\nnamespace Lightlike\n\n/-- Toy. -/\ntheorem toy_promoted (n : ℕ) : n + 0 = n := by\n  simp\n\nend Lightlike\n",
+                  reg.replace("status: proven", "status: partial\n  gap: toy gap").replace("decls: [Lightlike.toy_lib]", "decls: [Lightlike.toy_lib, Lightlike.toy_promoted]"), 0)]
         for label, dec, lean, rg, want in cases:
             (r / DECOMP).write_text(dec)
             (r / ("Lightlike/Toy/Basic" + LEAN)).write_text(lean)
@@ -574,6 +582,17 @@ def selftest():
             ok = got == want
             fails += not ok
             print(f"  {'ok  ' if ok else 'FAIL'} {label} (exit {got}, want {want})")
+            if "partial entry" in label:
+                # resting on a partial entry: a duplicate (or promoted) for the check, never done
+                try:
+                    cfg, _, ts = T.build(r)
+                    st = T.progress(ts, dict(cfg, stated=["TY1"]))
+                    ok = (st["T-TY1-P1"][0] == "partial" and st["T-TY1"][0] != "done"
+                          and next(t for t in ts if t["id"] == "T-TY1-P1").get("partial") == "LL-0001")
+                except Exception as ex:
+                    ok, st = False, ex
+                fails += not ok
+                print(f"  {'ok  ' if ok else 'FAIL'} {label}: the task is partial, its milestone not done")
     # where a pending task fails: the gate and batches, not a proof-task pull request
     gh = {"GITHUB_ACTIONS": "true"}
     want = [({}, True), ({**gh, "GITHUB_EVENT_NAME": "push"}, True),

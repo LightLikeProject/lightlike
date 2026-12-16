@@ -65,6 +65,7 @@ CHECKS = [
     ("scripts/asymptotics/racah_sum_asymptotics.py", False),
     ("scripts/asymptotics/stirling_check.py", False),
     ("scripts/asymptotics/valley_check.py", False),
+    ("scripts/asymptotics/vector_geometry_check.py", False),
     ("scripts/lorentz/eprl_check.py", False),
     ("scripts/lorentz/limit_formula_check.py", False),
     ("scripts/lorentz/plancherel_check.py", True),

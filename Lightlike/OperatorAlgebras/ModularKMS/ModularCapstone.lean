@@ -7,9 +7,10 @@ import Lightlike.OperatorAlgebras.ModularFinite
 `ModularFinite.lean` treats a state `Tr (e^{-H} ·)` with its modular flow `σ_z(a) = e^{-izH} a e^{izH}`, and `FiniteModular.lean`
 treats a positive definite `ρ` with `log ρ` built from the spectral decomposition.  This file joins the two: for a faithful state
 `ρ` (positive definite, trace `1`) the Hamiltonian `H = -log ρ` gives `e^{-H} = ρ`, the flow of `H` is the modular dynamics `modGroup`,
-and `ρ` is KMS at inverse temperature `1` for it (`isKMS_modular_one`, `modular_flow_eq_modGroup`).  It also gives the qubit
-trust check in one statement: a diagonal qubit state of trace `1` is `β`-KMS for `H = diag (0, E)` iff it is the Gibbs state
-(`qubit_isKMS_iff`).
+and `ρ` is KMS at inverse temperature `1` for it (`isKMS_modular_one`, `modular_flow_eq_modGroup`); the modular
+operator `e^{-H} ξ e^{H}` of `H` is `Δ_ρ ξ = ρ ξ ρ⁻¹`, the square of `Δ_ρ^{1/2}` (`modOp_neg_logPosDef`,
+`modOp_neg_logPosDef_eq_modOpSqrt`).  It also gives the qubit trust check in one statement: a diagonal qubit state of
+trace `1` is `β`-KMS for `H = diag (0, E)` iff it is the Gibbs state (`qubit_isKMS_iff`).
 -/
 
 open Matrix NormedSpace
@@ -23,6 +24,20 @@ namespace Lightlike.OperatorAlgebras
 lemma boltz_neg_logPosDef {n : ℕ} {ρ : Matrix (Fin n) (Fin n) ℂ} (hρ : ρ.PosDef) :
     boltz (-logPosDef hρ) (-1) = ρ := by
   simp [boltz, exp_logPosDef hρ]
+
+/-- **The modular operator of `H = -log ρ` is `Δ_ρ`**: `modOp (-log ρ) ξ = ρ ξ ρ⁻¹` (Jakšić-Ogata-Pautrat-Pillet,
+Section 2.12.1, p. 63), so the `e^{-H}` form of `ModularFinite.lean` and the `ρ` form of `FiniteModular.lean` agree. -/
+theorem modOp_neg_logPosDef {n : ℕ} {ρ : Matrix (Fin n) (Fin n) ℂ} (hρ : ρ.PosDef) (ξ : Matrix (Fin n) (Fin n) ℂ) :
+    modOp (-logPosDef hρ) ξ = ρ * ξ * ρ⁻¹ := by
+  have h1 : boltz (-logPosDef hρ) 1 * ρ = 1 := by
+    have h := boltz_mul_neg (-logPosDef hρ) 1
+    rwa [boltz_neg_logPosDef hρ] at h
+  rw [modOp, boltz_neg_logPosDef hρ, Matrix.inv_eq_left_inv h1]
+
+/-- `modOp (-log ρ)` is the square of `Δ_ρ^{1/2}` (`modOpSqrt`). -/
+theorem modOp_neg_logPosDef_eq_modOpSqrt {n : ℕ} {ρ : Matrix (Fin n) (Fin n) ℂ} (hρ : ρ.PosDef)
+    (ξ : Matrix (Fin n) (Fin n) ℂ) : modOp (-logPosDef hρ) ξ = modOpSqrt hρ (modOpSqrt hρ ξ) := by
+  rw [modOp_neg_logPosDef, modOpSqrt_modOpSqrt]
 
 /-- **The modular state is KMS at `β = 1`** for the flow of `H = -log ρ`: a faithful state `ρ` of a matrix algebra
 satisfies `IsKMS (-log ρ) ρ 1` (the form of `FiniteKMS.lean`). -/

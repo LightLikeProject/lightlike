@@ -11,7 +11,9 @@ critical points the integral is of order `τ^{−k}` for every `k`. The proof is
 Gaussian model integral and its Fourier transform, the quadratic-phase lemma, the reduction of a
 general phase to its quadratic part by Hadamard's lemma and integration by parts, amplitudes that
 vanish to high order, and a localisation by a partition of unity. A one-dimensional Laplace estimate
-with an explicit uniform constant is included. Higher-order terms of the expansion are not stated.
+with an explicit uniform constant is included. The expansion to every order, with Hörmander's
+operators `L_j`, is proved for smooth data, with a remainder whose constant depends on the
+amplitude.
 
 ## Content (Alpha)
 
@@ -38,6 +40,16 @@ Maslov phase [15]. The quadratic-phase lemma (Lemma 7.7.3 of {1}) gives the lead
 quadratic phase [4]. A one-dimensional Laplace estimate with an explicit constant uniform in the
 phase and the amplitude is proved for use by consumers whose phase depends on further parameters {2} [10].
 
+To every order, `∫ a e^{iτφ} = Σ_{x₀ ∈ K} e^{iτφ(x₀)} (2π/τ)^{n/2} invSqrtDet(−iH(x₀)) Σ_{j ≤ k}
+τ^{−j} L_j a(x₀) + O(τ^{−n/2−k−1})` for every `k`, with Hörmander's operators
+`L_j u = Σ_{μ ≤ 2j} i^μ/μ! (i/2)^{j+μ}/(j+μ)! Δ_A^{j+μ}(g^μ u)(x₀)`, `g` the phase minus its
+quadratic part ((7.7.13) of {1}) [16]. The proof expands the quadratic-phase lemma to every order
+by an ODE in `τ` [17] (for the quadratic phase alone, with a constant uniform in the amplitude
+in the Fourier norm of `quadratic_phase_uniform`, applied to `Δ_A^j u` for `j ≤ k` [17]), expands `e^{iτg}` by Taylor's formula, and collects powers of `τ`, using
+that `g^μ u` vanishes to order `3μ` [16]. The constant of the remainder depends on `a`, and the data
+are smooth where Theorem 7.7.5 needs only finitely many derivatives. `L_0 a = a(x₀)`, and `L_1`,
+`L_2` written out term by term are checked, as is a phase with two critical points [18].
+
 Trust checks: a test phase `x²/2 + x³ + i x⁴` with one critical point reproduces the leading term
 `(2π/τ)^{1/2} e^{iπ/4}` [11]; the hypothesis `dF ≠ 0` of the non-stationary estimate cannot be
 dropped [12]; wrong constants in the Fourier transform of a Gaussian and in the Laplace estimate are
@@ -52,7 +64,8 @@ refuted [13] [14].
 2. Lightlike/Oscillatory/PhaseReduction.lean - `Oscillatory.stationary_phase_local`,
    `Oscillatory.hessMat`, `Oscillatory.hessMat_eq`
 3. Lightlike/Oscillatory/Localisation.lean - `Oscillatory.nonstationary_phase`,
-   `Oscillatory.exists_bound_noncritical`, `Oscillatory.integral_localise`
+   `Oscillatory.exists_bound_noncritical`, `Oscillatory.integral_localise`,
+   `Oscillatory.integral_localise_nhds`
 4. Lightlike/Oscillatory/QuadraticPhase.lean - `Oscillatory.quadratic_phase`,
    `Oscillatory.quadratic_phase_base`, `Oscillatory.quadratic_phase_uniform`
 5. Lightlike/Oscillatory/Gaussian.lean - `Oscillatory.integral_gauss_sq_mul_det`,
@@ -70,6 +83,14 @@ refuted [13] [14].
 13. Lightlike/Oscillatory/GaussFourierTests.lean - `Oscillatory.integral_gaussLin_wrong_constant`
 14. Lightlike/Oscillatory/LaplaceRayTests.lean - `Oscillatory.laplace_ray_gaussian_wrong_constant`
 15. Lightlike/Oscillatory/QuadraticPhaseTests.lean - `Oscillatory.invSqrtDet_neg_I_real_diagonal`
+16. Lightlike/Oscillatory/StationaryPhaseExpansion.lean - `Oscillatory.stationary_phase_expansion`,
+    `Oscillatory.stationary_phase_pi_expansion`, `Oscillatory.stationary_phase_local_expansion`,
+    `Oscillatory.statL`
+17. Lightlike/Oscillatory/QuadraticExpansion.lean - `Oscillatory.quadratic_phase_expansion`,
+    `Oscillatory.quadratic_phase_expansion_uniform`
+18. Lightlike/Oscillatory/StationaryPhaseExpansionTests.lean - `Oscillatory.statL_zero`,
+    `Oscillatory.statL_one`, `Oscillatory.statL_two`,
+    `Oscillatory.stationary_phase_twoPhase_expansion`
 
 ## References
 

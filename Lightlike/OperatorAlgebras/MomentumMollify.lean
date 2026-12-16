@@ -139,4 +139,12 @@ theorem closure_momentumGraphSmooth_eq :
     (Submodule.topologicalClosure_minimal _ momentumGraph_le_closure
       (Submodule.isClosed_topologicalClosure _))
 
+/-- **Every class of test functions between `C_c^∞` and `C²` gives the same closure**: a graph `G` of `-i d/dx` with
+`momentumGraphSmooth ≤ G ≤ momentumGraph` (smooth compactly supported functions inside, `C²` functions supported in
+`(0, 1)` outside, `C_c^k` for every `k ≥ 2` among them) has the closure of `momentumGraph`. -/
+theorem closure_eq_of_smooth_le_of_le {G : Submodule ℂ (L2I × L2I)} (h₁ : momentumGraphSmooth ≤ G)
+    (h₂ : G ≤ momentumGraph) : G.topologicalClosure = momentumGraph.topologicalClosure :=
+  le_antisymm (Submodule.topologicalClosure_mono h₂)
+    (closure_momentumGraphSmooth_eq ▸ Submodule.topologicalClosure_mono h₁)
+
 end Lightlike.OperatorAlgebras

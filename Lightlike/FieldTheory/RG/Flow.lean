@@ -156,18 +156,23 @@ theorem criticalExponents_gaussian (N : ℕ) (ε : ℝ) :
   simp only [Prod.snd_zero, Prod.fst_zero, mul_zero, sub_zero, mul_one]
   exact spectrum_triangular _ _ _
 
-/-- **`ν` from the linearization at the Gaussian point is `1/2`**, for `0 < ε < 2`. -/
-theorem nuExponent_gaussian (N : ℕ) {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 2) :
+/-- **`ν` from the linearization at the Gaussian point is `1/2`**, for every `ε < 2` (for `ε ≤ 0` the only positive
+exponent is `2`). -/
+theorem nuExponent_gaussian (N : ℕ) {ε : ℝ} (hε2 : ε < 2) :
     nuExponent (oneLoopFlowFin N ε) 0 = 1 / 2 := by
-  have hset : {μ : ℝ | (μ : ℂ) ∈ criticalExponents (oneLoopFlowFin N ε) 0 ∧ 0 < μ} = {2, ε} := by
-    ext μ
+  have hmem : ∀ μ : ℝ, (μ : ℂ) ∈ criticalExponents (oneLoopFlowFin N ε) 0 ↔ μ = 2 ∨ μ = ε := by
+    intro μ
     rw [criticalExponents_gaussian]
-    simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff, Complex.ofReal_inj]
-    constructor
-    · rintro ⟨h, -⟩; exact h
-    · rintro (rfl | rfl)
-      · exact ⟨Or.inl rfl, two_pos⟩
-      · exact ⟨Or.inr rfl, hε⟩
-  rw [nuExponent, hset, csSup_pair, max_eq_left hε2.le, one_div]
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Complex.ofReal_inj]
+  have hG : IsGreatest {μ : ℝ | (μ : ℂ) ∈ criticalExponents (oneLoopFlowFin N ε) 0 ∧ 0 < μ} 2 := by
+    refine ⟨?_, ?_⟩
+    · simp only [Set.mem_setOf_eq]
+      exact ⟨(hmem 2).2 (Or.inl rfl), two_pos⟩
+    · intro μ hμ
+      simp only [Set.mem_setOf_eq] at hμ
+      rcases (hmem μ).1 hμ.1 with rfl | rfl
+      · exact le_rfl
+      · exact hε2.le
+  rw [nuExponent, hG.csSup_eq, one_div]
 
 end Lightlike.FieldTheory.RG

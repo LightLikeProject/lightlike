@@ -14,7 +14,8 @@ amplitude and proves that it is a sum of squared 15j symbols, hence real and non
 The Ooguri model is the SU(2) BF spin foam model in four dimensions {1} {2}. A colouring gives a
 spin to every triangle and a virtual spin, in the canonical intertwiner basis, to every
 tetrahedron. The vertex amplitude of a 4-simplex is the evaluation of the spin network on its
-boundary, the 15j symbol; it does not depend on the orientation of the 4-simplex [1]. The weight
+boundary, the 15j symbol; it does not depend on the orientation of the 4-simplex [1]. Exactly, it is
+the 15j symbol of the first kind times a sign and the intertwiner normalisation √(Π(2k_a + 1)) [53]. The weight
 of a colouring is the product of the dimensions of the triangle spins and of the vertex
 amplitudes. The state sum is regularised by a cutoff on every coloured face and by a gauge set
 of triangles whose spin is fixed to zero [2].
@@ -151,7 +152,11 @@ the ten links of `K₅` [43], [44], and on a closed complex the sum over the lab
 projectors [46]. Relabelling the vertices by a permutation `σ` reverses the orientation of the links of the pairs of
 vertices that `σ` inverts [45], [47], [48], and the sign `(-1)` to the number of reversed links is even on a closed complex
 because the sum of the colours of the link of an edge is even [49], [50]; so the state sum is the same for every order of the
-vertices, also with the tetrahedra glued through `ε` [52]. Exchanging the two factors of Spin(4), the opposite orientation of
+vertices, also with the tetrahedra glued through `ε` [52]. The contraction of any node tensors in the span of the sorted
+intertwiners is the same combination of the sorted vertex, so the vertex is one contraction in every basis of the
+tetrahedra [54]. Since every tetrahedron of a closed complex has two incidences,
+its label sum is a Gram kernel of the sorted intertwiners, and the state sum is the same with the tetrahedra labelled in
+any family spanning their invariants [54]. Exchanging the two factors of Spin(4), the opposite orientation of
 ℝ⁴ (γ ↦ -γ), leaves the vertex and the state sum unchanged [38]. On the boundary of the 5-simplex with the cutoff of the bone
 colouring of the edge {0, 1} the γ = 1 state sum is 1 + 4 = 5, and with the face amplitude (J + 1)² in place of J + 1 the
 same sum is 65 [39]; the bone cutoff of any edge gives 5, for every relabelling of the vertices [40]. The source
@@ -303,6 +308,10 @@ contraction of the definition in the source.
 51. Lightlike/SpinFoam/EPRLStateSum/LinkSignEven.lean - `SpinFoam.EPRLStateSum.linkSign_of_tetPar`, `SpinFoam.EPRLStateSum.amplitudeI_one_eq_ooguriSum`
 52. Lightlike/SpinFoam/EPRLStateSum/RelabelAmplitude.lean - `SpinFoam.EPRLStateSum.Znet_relabel_eq`, `SpinFoam.EPRLStateSum.amplitudeI_one_relabel`,
     `SpinFoam.EPRLStateSum.amplitudeIeps_relabel`
+53. Lightlike/SpinFoam/VertexFifteenJ.lean - `SpinFoam.ampP_eq_fifteenJ`, `SpinFoam.ampSign`,
+    `SpinFoam.abs_ampSign`
+54. Lightlike/SpinFoam/EPRLStateSum/BasisFree.lean - `SpinFoam.EPRLStateSum.contract5_eq_sum_simpEIAux`,
+    `SpinFoam.EPRLStateSum.amplitudeIB_eq_amplitudeI`, `SpinFoam.EPRLStateSum.Trust.amplitudeIB_drop_tet`
 
 ## References
 

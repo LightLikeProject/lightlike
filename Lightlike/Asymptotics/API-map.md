@@ -86,6 +86,9 @@ landing points, are `O(λ e^{λ(D_λ − δ)})`, exponentially below the saddle 
 of Racah's sum, `V^{1/4} e^{−λ c} R(λj) − cos(S_R(ℓ) + π/4)/(√(12π) (2π)²) → 0` for every
 Euclidean tetrahedron with integer edges `j` and `ℓ = λj + ½`, and with it the Ponzano–Regge
 formula `√(12π √V²(ℓ)) {λj} − cos(S_R(ℓ) + π/4) → 0` without hypotheses [36].
+The same formula holds at half-integer base spins: for base spins `k/2` given in doubled units with admissible
+faces, the 6j symbol at the doubled spins `λk` and the lengths `λk/2 + ½` [66]; its non-vacuity at a half-integer
+base and its agreement with the integer form are checked in [67].
 Trust checks are in [6], [7], [9], [11], [13], [15], [17], [19], [21], [23], [25], [27], [29],
 [31], [33], [35] and [37].
 
@@ -97,7 +100,7 @@ A positive measure on the half line whose Laplace transform grows like `e^{a/β}
 
 Karamata's Tauberian theorem for a regularly varying Laplace transform is proved: if `L(β) ~ β^{-α} ℓ(1/β)` as `β → 0⁺` with `α > 0` and `ℓ` slowly varying (eventually positive, `ℓ(c t)/ℓ(t) → 1` for every `c > 0`), then the counting function `F(t)` satisfies `F(t) / (t^α ℓ(t)) → 1/Γ(α+1)` [42]. The proof scales the Laplace transform [42], evaluates polynomials in `exp(-x/t)` against the measure [43], extends to continuous functions by Weierstrass approximation, with limit functional `∫ e^{-x} k(e^{-x}) x^{α-1}/Γ(α) dx` [44], and sandwiches the indicator of the interval from `0` to `t` between two continuous ramp functions [45], whose limit values tend to `1/Γ(α+1)` [46]. Lebesgue measure (`α = 1`, `ℓ = 1`) returns the exact value `1`. The comparison of the statement with the literature is pending: no source was opened at a cited location.
 
-Under the hypotheses of Mukhametzhanov and Zhiboedov (a positive spectrum whose partition function is invariant under `β ↦ 4π²/β` for `Re β > 0` and is `e^{a/β}(1 + O(e^{-g/β}))` at high temperature), the integrated spectral density has the Cardy asymptotics `F(Δ) = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)} (1 + O(Δ^{-1/2}))` [47] {3}. The intermediate form compares the counting function with `I₀(2√(aΔ))` up to `O(Δ^{-3/4} e^{2√(aΔ)})` [48]; it rests on a pole-free smoothing of the step function, whose Fourier representation needs no inversion theorem [52], and on a comparison of a measure with its smoothing by unit windows against the local bound [53]. The distribution function of the crossing measure is `I₀(2√(ax))` [51], and `I₀` has an effective asymptotic expansion with relative error `O(1/s)` [50]. The spectrum `δ_{-v} + ρ₀` satisfies the hypotheses [49].
+Under the hypotheses of Mukhametzhanov and Zhiboedov (a positive spectrum whose partition function is invariant under `β ↦ 4π²/β` for `Re β > 0` and is `e^{a/β}(1 + O(e^{-g/β}))` at high temperature), the integrated spectral density has the Cardy asymptotics `F(Δ) = (1/2π)(3/(cΔ))^{1/4} e^{2π√(cΔ/3)} (1 + O(Δ^{-1/2}))` [47] {3}. The intermediate form compares the counting function with `I₀(2√(aΔ))` up to `O(Δ^{-3/4} e^{2√(aΔ)})` [48]; it rests on a pole-free smoothing of the step function, whose Fourier representation needs no inversion theorem [52], and on a comparison of a measure with its smoothing by unit windows against the local bound [53]. The distribution function of the crossing measure is `I₀(2√(ax))` [51], and `I₀` has an effective asymptotic expansion with relative error `O(1/s)` [50]. The spectrum `δ_{-v} + ρ₀` satisfies the hypotheses [49]. Conversely, a modular invariant spectrum with the vacuum at `-v` and a gap `Δ₁` above it has `Z(β) e^{-4π² v/β} = 1 + O(e^{-4π² Δ₁/β})` for `Re(4π²/β) ≥ 1`, so it satisfies the high-temperature hypothesis; the vacuum alone is not modular invariant and violates the Cardy bound [65].
 
 Further results of this area in the results catalogue:
 The mixed second derivatives of the Lorentzian vertex action along two different nodes, or two different
@@ -112,6 +115,10 @@ no nonzero real vector lies in the common kernel of the real and imaginary parts
 real part is positive semidefinite and the matrix is symmetric [57]. Racah's sum with a zero spin has a single nonzero term, whose closed value agrees with the 6j symbol [59]. As a trust check of the method on a sum with independently known asymptotics, Kummer's sum Σ_t (−1)^t C(m,t)² is run through the same chain (contour identity, complex Stirling, Laplace's method at the complex saddle α₀ = (1+i)/2 of its own phase, ψ''(α₀) = −4): its leading term 2^{2n+1}(−1)^n √(π/(2(2n+1)))/π at m = 2n agrees with the asymptotics (−1)^n 4^n/√(πn) of the closed form (−1)^n C(2n,n) obtained from the real Stirling formula [61].
 
 The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64].
+
+For γ > 1, the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^{-M}) for every M when the data admit no SU(2) gluing solution for the spins k = n − m. There is also an explicit bound C (λ+1)^20 q^λ with q < 1 [68].
+
+For 0 < γ < 1 and boundary data that form a vector geometry, |f4| = (2π/λ)^12 N + O(λ^{-13}), with N = 2^8 / ((4π)^16 √|det H|) in the form of Barrett, Dowdall, Fairbairn, Gomes and Hellmann (69) (H in the chart of hessAmp; the normalisation is not compared with theirs), when the orientation equations (45) have one solution class (the conclusion of their Lemma 4, here a hypothesis) and det H ≠ 0. A concrete vector geometry with integer edge vectors satisfies the Lean hypotheses; its uniqueness and det H ≠ 0 are checked numerically [69].
 
 ## Lean References
 
@@ -262,7 +269,8 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
    `Asymptotics.scaledKernel`, `Asymptotics.exists_norm_scaledKernel_le`,
    `Asymptotics.IsEuclid.prefactorRate_smul`, `Asymptotics.IsEuclid.reggeAction_smul`,
    `Asymptotics.abs_lead_sub_le`, `Asymptotics.IsEuclid.outer_side`,
-   `Asymptotics.racahSumAsymptotics`, `Asymptotics.ponzanoReggeFormula`
+   `Asymptotics.racahSumAsymptotics`, `Asymptotics.ponzanoReggeFormula`,
+   `Asymptotics.racahSumAB_asymptotics`
 37. Lightlike/Asymptotics/SaddleAssemblyTests.lean -
    `Asymptotics.racahSumAsymptotics_regular`, `Asymptotics.not_ponzanoReggeFormulaWith_zero`,
    `Asymptotics.not_ponzanoReggeFormulaWith_neg_quarter`, `Asymptotics.ponzanoReggeFormula_regular`,
@@ -309,6 +317,20 @@ The coherent 15j integral with SU(2) boundary data decays faster than every powe
 62. Lightlike/Asymptotics/EulerPrimitive.lean - `eulerPrimitive`, `fderiv_eulerPrimitive_apply_self`, `radialAverage`, `fderiv_radialAverage_apply_self`, `fderiv_transportSolution_apply_self`: smooth solutions of the radial (Euler) transport equations DU(v) v + (k − H(v)) U(v) = F(v) on ℝⁿ for H(0) = 0.
 63. Lightlike/Asymptotics/EulerPrimitiveTests.lean - `EulerPrimitiveTests.radialAverage_two_coord`: the order-2 radial average of v₀ is v₀/3.
 64. Lightlike/Asymptotics/EPRL/Suppression15j.lean - `Asymptotics.EPRL.coh15j_suppression`, `Asymptotics.EPRL.coh15j_smul_eq_integral`, `Asymptotics.EPRL.contDiff_gaugeF_chartMap`
+65. Lightlike/Asymptotics/Tauberian/VacuumDominance.lean - `Tauberian.vacuum_dominance_complex`, `Tauberian.vacuum_dominance`, `Tauberian.spectralHyp_of_gap`,
+    `Tauberian.dirac_not_modular`, `Tauberian.dirac_not_cardy`
+66. Lightlike/Asymptotics/PonzanoReggeHalf.lean - `Asymptotics.sixJSym_scaled_eq`,
+   `Asymptotics.tendsto_racahDeltaD_mul_exp`, `Asymptotics.ponzanoReggeFormulaD`, `PR.lengthsD`,
+   `PR.PonzanoReggeFormulaD` (half-integer base spins)
+67. Lightlike/Asymptotics/PonzanoReggeHalfTests.lean - `Asymptotics.ponzanoReggeFormulaD_half`,
+   `Asymptotics.ponzanoReggeFormulaD_regular`
+68. Lightlike/Asymptotics/EPRL/EprlHighDecay.lean - `Asymptotics.EPRL.eprlVertexHigh_coh_decay_of_no_gluing`,
+    `Asymptotics.EPRL.eprlCohHigh_exp_decay_of_no_gluing`, `Asymptotics.EPRL.eprlCohHigh`,
+    `Asymptotics.EPRL.prod_edgePsi_lt_one`, `Asymptotics.EPRL.edgeForm_eq_integral`,
+    `Asymptotics.EPRL.eprlCohHigh_oneData_decay`
+69. Lightlike/Asymptotics/EPRL/VectorGeometry.lean - `Asymptotics.EPRL.eprlCoh_vectorGeometry`,
+    `Asymptotics.EPRL.eprlCoh_vectorGeometry_det`, `Asymptotics.EPRL.IsVectorGeometry`,
+    `Asymptotics.EPRL.OneSolutionClass`, `Asymptotics.EPRL.coh15j_oneClass`, `Asymptotics.EPRL.vg_hyps`
 
 ## References
 

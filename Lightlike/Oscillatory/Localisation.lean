@@ -331,13 +331,15 @@ theorem exists_sep_radius (K : Finset (Fin n → ℝ)) (x₀ : Fin n → ℝ) :
 smooth, compactly supported `a`, and let every critical point of the support (`Im F = 0`,
 `dF = 0`) lie in the finite set `K ⊆ tsupport a`. For any radii `δ x₀ > 0` there are smooth cutoffs
 `χ x₀`, supported in `ball x₀ (δ x₀)` with `χ x₀ x₀ = 1`, such that
-`∫ a e^{iτF} - ∑_{x₀ ∈ K} ∫ χ_{x₀} a e^{iτF} = O(τ^{-k})` for every `k`. -/
-theorem integral_localise {F a : (Fin n → ℝ) → ℂ} (hF : ContDiff ℝ ∞ F)
+`∫ a e^{iτF} - ∑_{x₀ ∈ K} ∫ χ_{x₀} a e^{iτF} = O(τ^{-k})` for every `k`. Moreover `χ_{x₀} a = a`
+on a neighbourhood of `x₀`, so the jets of `χ_{x₀} a` and `a` at `x₀` agree. -/
+theorem integral_localise_nhds {F a : (Fin n → ℝ) → ℂ} (hF : ContDiff ℝ ∞ F)
     (ha : ContDiff ℝ ∞ a) (hc : HasCompactSupport a) (hIm : ∀ x ∈ tsupport a, 0 ≤ (F x).im)
     (K : Finset (Fin n → ℝ)) (hK : ∀ x ∈ tsupport a, (F x).im = 0 → fderiv ℝ F x = 0 → x ∈ K)
     (hKs : ∀ x ∈ K, x ∈ tsupport a) (δ : (Fin n → ℝ) → ℝ) (hδ : ∀ x ∈ K, 0 < δ x) :
     ∃ χ : (Fin n → ℝ) → (Fin n → ℝ) → ℝ, (∀ x₀ ∈ K, ContDiff ℝ ∞ (χ x₀)) ∧
       (∀ x₀ ∈ K, tsupport (χ x₀) ⊆ Metric.ball x₀ (δ x₀)) ∧ (∀ x₀ ∈ K, χ x₀ x₀ = 1) ∧
+      (∀ x₀ ∈ K, ∀ᶠ x in 𝓝 x₀, (χ x₀ x : ℂ) * a x = a x) ∧
       ∀ k : ℕ, ∃ C, ∀ τ : ℝ, 1 ≤ τ →
         ‖(∫ x, a x * cexp (I * τ * F x)) -
           ∑ x₀ ∈ K, ∫ x, ((χ x₀ x : ℂ) * a x) * cexp (I * τ * F x)‖ ≤ C * (τ ^ k)⁻¹ := by
@@ -363,7 +365,8 @@ theorem integral_localise {F a : (Fin n → ℝ) → ℂ} (hF : ContDiff ℝ ∞
     if h : x₀ ∈ K then ρ (some ⟨x₀, h⟩) else 0 with hχ
   have hχK : ∀ x₀ (h : x₀ ∈ K), χ x₀ = ρ (some ⟨x₀, h⟩) := fun x₀ h => by
     simp only [hχ, h, ↓reduceDIte]
-  refine ⟨χ, fun x₀ h => by rw [hχK x₀ h]; exact hρc _, fun x₀ h => ?_, fun x₀ h => ?_, ?_⟩
+  refine ⟨χ, fun x₀ h => by rw [hχK x₀ h]; exact hρc _, fun x₀ h => ?_, fun x₀ h => ?_,
+    fun x₀ h => ?_, ?_⟩
   · rw [hχK x₀ h]
     exact (hρU _).trans (Metric.ball_subset_ball (min_le_left _ _))
   · rw [hχK x₀ h]
@@ -379,6 +382,34 @@ theorem integral_localise {F a : (Fin n → ℝ) → ℂ} (hF : ContDiff ℝ ∞
       rw [dist_comm] at h2
       linarith [min_le_right (δ x₁) (ε x₁)]
     · simp
+  · have hn : ∀ᶠ x in 𝓝 x₀, ρ none x = 0 := by
+      have hx₀ : x₀ ∉ tsupport (ρ none) := fun hx => by
+        have := hρU none hx
+        simp only [hU, Set.mem_compl_iff, Finset.mem_coe] at this
+        exact this h
+      exact notMem_tsupport_iff_eventuallyEq.mp hx₀
+    have hs : ∀ x₁ : K, (x₁ : Fin n → ℝ) ≠ x₀ → ∀ᶠ x in 𝓝 x₀, ρ (some x₁) x = 0 := by
+      intro x₁ hne
+      have hx₀ : x₀ ∉ tsupport (ρ (some x₁)) := fun hb => by
+        have h1 := hεs x₁ x₀ h hne.symm
+        have h2 : dist x₀ x₁ < r x₁ := hρU (some x₁) hb
+        rw [dist_comm] at h2
+        linarith [min_le_right (δ x₁) (ε x₁)]
+      exact notMem_tsupport_iff_eventuallyEq.mp hx₀
+    have hall : ∀ᶠ x in 𝓝 x₀, ∀ x₁ : K, (x₁ : Fin n → ℝ) ≠ x₀ → ρ (some x₁) x = 0 := by
+      refine eventually_all.mpr fun x₁ => ?_
+      by_cases hne : (x₁ : Fin n → ℝ) = x₀
+      · exact Eventually.of_forall fun _ h' => absurd hne h'
+      · exact (hs x₁ hne).mono fun x hx _ => hx
+    filter_upwards [hn, hall] with x hx1 hx2
+    by_cases hxa : x ∈ tsupport a
+    · have hsum := hρs x hxa
+      rw [Fintype.sum_option, hx1, zero_add, Finset.sum_eq_single (⟨x₀, h⟩ : K)] at hsum
+      · rw [hχK x₀ h, hsum, ofReal_one, one_mul]
+      · intro x₁ _ hne
+        exact hx2 x₁ fun he => hne (Subtype.ext he)
+      · simp
+    · rw [image_eq_zero_of_notMem_tsupport hxa, mul_zero]
   · intro k
     set w : (Fin n → ℝ) → ℂ := fun x => (ρ none x : ℂ) * a x with hw
     have hwc : ContDiff ℝ ∞ w := (ofRealCLM.contDiff.comp (hρc none)).mul ha
@@ -402,5 +433,23 @@ theorem integral_localise {F a : (Fin n → ℝ) → ℂ} (hF : ContDiff ℝ ∞
       rw [hχK x₀ x₀.2]
     rw [hsplit, hsum, add_sub_cancel_right]
     exact hC τ hτ
+
+
+/-- **Localisation at finitely many critical points.** Let `Im F ≥ 0` on the support of the
+smooth, compactly supported `a`, and let every critical point of the support (`Im F = 0`,
+`dF = 0`) lie in the finite set `K ⊆ tsupport a`. For any radii `δ x₀ > 0` there are smooth cutoffs
+`χ x₀`, supported in `ball x₀ (δ x₀)` with `χ x₀ x₀ = 1`, such that
+`∫ a e^{iτF} - ∑_{x₀ ∈ K} ∫ χ_{x₀} a e^{iτF} = O(τ^{-k})` for every `k`. -/
+theorem integral_localise {F a : (Fin n → ℝ) → ℂ} (hF : ContDiff ℝ ∞ F)
+    (ha : ContDiff ℝ ∞ a) (hc : HasCompactSupport a) (hIm : ∀ x ∈ tsupport a, 0 ≤ (F x).im)
+    (K : Finset (Fin n → ℝ)) (hK : ∀ x ∈ tsupport a, (F x).im = 0 → fderiv ℝ F x = 0 → x ∈ K)
+    (hKs : ∀ x ∈ K, x ∈ tsupport a) (δ : (Fin n → ℝ) → ℝ) (hδ : ∀ x ∈ K, 0 < δ x) :
+    ∃ χ : (Fin n → ℝ) → (Fin n → ℝ) → ℝ, (∀ x₀ ∈ K, ContDiff ℝ ∞ (χ x₀)) ∧
+      (∀ x₀ ∈ K, tsupport (χ x₀) ⊆ Metric.ball x₀ (δ x₀)) ∧ (∀ x₀ ∈ K, χ x₀ x₀ = 1) ∧
+      ∀ k : ℕ, ∃ C, ∀ τ : ℝ, 1 ≤ τ →
+        ‖(∫ x, a x * cexp (I * τ * F x)) -
+          ∑ x₀ ∈ K, ∫ x, ((χ x₀ x : ℂ) * a x) * cexp (I * τ * F x)‖ ≤ C * (τ ^ k)⁻¹ := by
+  obtain ⟨χ, h1, h2, h3, -, h5⟩ := integral_localise_nhds hF ha hc hIm K hK hKs δ hδ
+  exact ⟨χ, h1, h2, h3, h5⟩
 
 end Lightlike.Oscillatory

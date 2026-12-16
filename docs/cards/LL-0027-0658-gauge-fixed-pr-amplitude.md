@@ -42,7 +42,7 @@ theorem amplitudeGF_eqvGen_tree {x y : Complex3 V × Finset (Finset V) × (Finse
 
 theorem amplitudeGF_forward_chain {K K' : Complex3 V} (hKK' : ForwardMoves K K')
     (T : Finset (Finset V)) (hT : T ⊆ K.edges) (cut : Finset V → ℕ) :
-    ∃ T' cut', T ⊆ T' ∧ (∀ e ∈ K.edges \ T, cut' e = cut e) ∧
+    ∃ T' cut', T ⊆ T' ∧ (∀ e ∈ K.edges, cut' e = cut e) ∧
       amplitudeGF K' T' cut' = amplitudeGF K T cut
 ```
 

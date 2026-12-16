@@ -19,6 +19,8 @@ projections `mᵢ, μ ∈ ℤ`: the normalisation is `√(k + 1)` and the phase 
 - `sum_fourJ_mul_fourJ`: **orthonormality**,
   `Σ_{m₁ m₂ m₃ m₄} ι^{(k)} ι^{(k')} = δ_{kk'}` for `k` admissible (`(j₁ j₂ k)` and `(k j₃ j₄)`
   admissible triads), and `0` otherwise.
+- `sum_fourJ_mul_fourJ_general`: the same orthogonality with only `m₁ m₂ m₃` summed and the fourth spin
+  and projection free, `Σ_{m₁ m₂ m₃} ι^{(k)} ι^{(k')} = δ_{kk'} δ_{j₄ l₄} δ_{m₄ n₄}/(j₄ + 1)` (eq. (49)).
 
 All 3j symbols are real, so the Hermitian inner product of two such tensors is the plain sum of
 products used here.
@@ -133,6 +135,102 @@ theorem sum_fourJ_mul_fourJ (j₁ j₂ j₃ j₄ k k' : ℕ) :
   have hcc : c = (k : ℝ) + 1 := by rw [hc, Real.mul_self_sqrt hpos.le]
   rw [hcc]
   by_cases ht : Tri j₁ j₂ k <;> by_cases ht' : Tri k j₃ j₄ <;> simp [ht, ht', hpos.ne']
+
+/-- Reordering a contraction of two tensors that are each a sum over one internal index, with only three
+external indices summed: the internal sums move outside, and the sums over the external indices split into the
+pair `(m₁ m₂)` and the single index `m₃`. -/
+lemma sum_contract_reorder₃ {I₁ I₂ I₃ J J' : Finset ℤ} (A A' : ℤ → ℤ → ℤ → ℝ) (B B' : ℤ → ℤ → ℝ) :
+    ∑ m₁ ∈ I₁, ∑ m₂ ∈ I₂, ∑ m₃ ∈ I₃,
+      (∑ μ ∈ J, A m₁ m₂ μ * B μ m₃) * (∑ μ' ∈ J', A' m₁ m₂ μ' * B' μ' m₃) =
+    ∑ μ ∈ J, ∑ μ' ∈ J', (∑ m₁ ∈ I₁, ∑ m₂ ∈ I₂, A m₁ m₂ μ * A' m₁ m₂ μ') *
+      (∑ m₃ ∈ I₃, B μ m₃ * B' μ' m₃) := by
+  simp only [sum_mul_sum]
+  simp only [sum_comm (s := I₃) (t := J), sum_comm (s := I₂) (t := J), sum_comm (s := I₁) (t := J),
+    sum_comm (s := I₃) (t := J'), sum_comm (s := I₂) (t := J'), sum_comm (s := I₁) (t := J')]
+  refine sum_congr rfl fun μ _ => sum_congr rfl fun μ' _ => ?_
+  refine sum_congr rfl fun m₁ _ => ?_
+  simp only [sum_mul]
+  rw [sum_comm]
+  refine sum_congr rfl fun m₂ _ => sum_congr rfl fun m₃ _ => ?_
+  ring
+
+/-- **Orthogonality of the 4jm symbols** (Martin-Dussaud, eq. (49)): summing over `m₁, m₂, m₃` only, with the
+fourth spins `j₄, l₄` and projections `m₄, n₄` free,
+`Σ_{m₁ m₂ m₃} ι^{(k)}_{j₁ j₂ j₃ j₄; m₁ m₂ m₃ m₄} ι^{(k')}_{j₁ j₂ j₃ l₄; m₁ m₂ m₃ n₄}
+  = δ_{kk'} δ_{j₄ l₄} δ_{m₄ n₄}/(j₄ + 1)`
+for admissible `(j₁ j₂ k)`, `(k j₃ j₄)` and `m₄`, and `0` otherwise (doubled spins; `fourJ` carries the
+normalisation `√(k + 1)`, so Martin-Dussaud's `1/((2j₁₂ + 1)(2j₄ + 1))` becomes `1/(j₄ + 1)`). -/
+theorem sum_fourJ_mul_fourJ_general (j₁ j₂ j₃ j₄ l₄ k k' : ℕ) (m₄ n₄ : ℤ) :
+    ∑ m₁ ∈ Icc (-(j₁ : ℤ)) j₁, ∑ m₂ ∈ Icc (-(j₂ : ℤ)) j₂, ∑ m₃ ∈ Icc (-(j₃ : ℤ)) j₃,
+        fourJ j₁ j₂ j₃ j₄ k m₁ m₂ m₃ m₄ * fourJ j₁ j₂ j₃ l₄ k' m₁ m₂ m₃ n₄ =
+      if k = k' ∧ j₄ = l₄ ∧ m₄ = n₄ ∧ Tri j₁ j₂ k ∧ Tri k j₃ j₄ ∧ AdmProj j₄ m₄ then 1 / ((j₄ : ℝ) + 1)
+        else 0 := by
+  set c : ℝ := Real.sqrt ((k : ℝ) + 1) * Real.sqrt ((k' : ℝ) + 1) with hc
+  -- pull out the normalisations and reorder the sums
+  have h1 : ∀ m₁ m₂ m₃ : ℤ,
+      fourJ j₁ j₂ j₃ j₄ k m₁ m₂ m₃ m₄ * fourJ j₁ j₂ j₃ l₄ k' m₁ m₂ m₃ n₄ =
+        c * ((∑ μ ∈ Icc (-(k : ℤ)) k,
+          ((-1 : ℝ) ^ (((k : ℤ) - μ) / 2) * threeJ j₁ j₂ k m₁ m₂ μ) *
+            threeJ k j₃ j₄ (-μ) m₃ m₄) *
+          (∑ μ' ∈ Icc (-(k' : ℤ)) k',
+          ((-1 : ℝ) ^ (((k' : ℤ) - μ') / 2) * threeJ j₁ j₂ k' m₁ m₂ μ') *
+            threeJ k' j₃ l₄ (-μ') m₃ n₄)) := fun _ _ _ => by
+    unfold fourJ; rw [hc]; ring
+  simp only [h1, ← mul_sum]
+  rw [sum_contract_reorder₃]
+  -- the sums over `m₁, m₂` are 3j orthogonality
+  have h2 : ∀ μ μ' : ℤ, ∑ m₁ ∈ Icc (-(j₁ : ℤ)) j₁, ∑ m₂ ∈ Icc (-(j₂ : ℤ)) j₂,
+      (-1 : ℝ) ^ (((k : ℤ) - μ) / 2) * threeJ j₁ j₂ k m₁ m₂ μ *
+        ((-1 : ℝ) ^ (((k' : ℤ) - μ') / 2) * threeJ j₁ j₂ k' m₁ m₂ μ') =
+      (-1 : ℝ) ^ (((k : ℤ) - μ) / 2) * (-1 : ℝ) ^ (((k' : ℤ) - μ') / 2) *
+        (if k = k' ∧ μ = μ' ∧ Tri j₁ j₂ k ∧ AdmProj k μ then 1 / ((k : ℝ) + 1) else 0) := by
+    intro μ μ'
+    rw [← sum_threeJ_mul_threeJ, mul_sum]
+    refine sum_congr rfl fun _ _ => ?_
+    rw [mul_sum]
+    refine sum_congr rfl fun _ _ => ?_
+    ring
+  simp only [h2]
+  by_cases hk : k = k'
+  swap
+  · simp [hk]
+  subst hk
+  -- `k = k'`: the sum over `μ'` collapses to `μ' = μ`
+  have hs : ∀ μ : ℤ, (-1 : ℝ) ^ (((k : ℤ) - μ) / 2) * (-1 : ℝ) ^ (((k : ℤ) - μ) / 2) = 1 :=
+    fun μ => by rw [← mul_zpow]; norm_num
+  have h3 : ∀ μ ∈ Icc (-(k : ℤ)) k, ∑ μ' ∈ Icc (-(k : ℤ)) k,
+      (-1 : ℝ) ^ (((k : ℤ) - μ) / 2) * (-1 : ℝ) ^ (((k : ℤ) - μ') / 2) *
+        (if k = k ∧ μ = μ' ∧ Tri j₁ j₂ k ∧ AdmProj k μ then 1 / ((k : ℝ) + 1) else 0) *
+        (∑ m₃ ∈ Icc (-(j₃ : ℤ)) j₃,
+          threeJ k j₃ j₄ (-μ) m₃ m₄ * threeJ k j₃ l₄ (-μ') m₃ n₄) =
+      (if Tri j₁ j₂ k then 1 / ((k : ℝ) + 1) else 0) *
+        ∑ m₃ ∈ Icc (-(j₃ : ℤ)) j₃, threeJ k j₃ j₄ (-μ) m₃ m₄ * threeJ k j₃ l₄ (-μ) m₃ n₄ := by
+    intro μ hμ
+    rw [sum_eq_single μ (fun μ' _ hne => by rw [ite_eq_right (fun h => hne h.2.1.symm)]; ring)
+      (fun h => absurd hμ h), hs, one_mul]
+    by_cases hadm : AdmProj k μ
+    · by_cases ht : Tri j₁ j₂ k
+      · rw [ite_eq_left ⟨rfl, rfl, ht, hadm⟩, ite_eq_left ht]
+      · rw [ite_eq_right (fun h => ht h.2.2.1), ite_eq_right ht]
+    · -- an inadmissible `μ` kills the 3j symbols `(k j₃ j₄; -μ m₃ m₄)`
+      have h0 : ∀ m₃ m₄ : ℤ, threeJ k j₃ j₄ (-μ) m₃ m₄ = 0 := fun m₃ m₄ =>
+        threeJ_of_not fun h => hadm (by
+          obtain ⟨-, h1, h2, -, -, -, -, h7, -⟩ := h
+          exact ⟨by omega, by omega, by omega⟩)
+      simp [h0]
+  -- reflect `μ ↦ -μ` and use 3j orthogonality in the last three slots
+  have h4 : ∑ μ ∈ Icc (-(k : ℤ)) k, ∑ m₃ ∈ Icc (-(j₃ : ℤ)) j₃,
+      threeJ k j₃ j₄ (-μ) m₃ m₄ * threeJ k j₃ l₄ (-μ) m₃ n₄ =
+      if j₄ = l₄ ∧ m₄ = n₄ ∧ Tri k j₃ j₄ ∧ AdmProj j₄ m₄ then 1 / ((j₄ : ℝ) + 1) else 0 :=
+    (sum_Icc_neg k (fun μ => ∑ m₃ ∈ Icc (-(j₃ : ℤ)) j₃,
+      threeJ k j₃ j₄ μ m₃ m₄ * threeJ k j₃ l₄ μ m₃ n₄)).symm.trans
+      (sum_threeJ_mul_threeJ k j₃ j₄ l₄ m₄ n₄)
+  rw [sum_congr rfl h3, ← mul_sum, h4]
+  have hpos : (0 : ℝ) < (k : ℝ) + 1 := by positivity
+  have hcc : c = (k : ℝ) + 1 := by rw [hc, Real.mul_self_sqrt hpos.le]
+  rw [hcc]
+  by_cases ht : Tri j₁ j₂ k <;> by_cases ht' : Tri k j₃ j₄ <;> by_cases hj : j₄ = l₄ <;>
+    by_cases hm : m₄ = n₄ <;> by_cases ha : AdmProj j₄ m₄ <;> simp [ht, ht', hj, hm, ha, hpos.ne']
 
 /-! ## Change of channel: the overlap is a 6j symbol -/
 

@@ -32,6 +32,10 @@ Checks of `Lightlike/Regge/Lorentzian/` on a concrete triangulation: M12's flat 
   equations hold at all five interior edges (`cone5_lorReggeEquations`), and the Lorentzian
   Schläfli identity applies to its 4-simplex `{1, 2, 3, 4, 5}` (`cone5_lorNondeg4`,
   `cone5_lorSchlaefli`).
+* **A null tetrahedron.** In the frame `frameN` the triangle `{0, 1, 2}` is spacelike and the
+  tetrahedron `{0, 1, 2, 3}` is null (`values_N`, `not_nonNull_N`); the general theorem still gives
+  deficit `0` (`flatRing_lorDeficit_N`). Twice Sorkin's `−iπ/4` per null edge, or none, gives the
+  deficits `iπ/2` and `−iπ/2` (`wrong_doubledNull_N`, `wrong_noNullTerm_N`).
 * **Wrong models.** M12's Euclidean formula `arccos(+M/√(G_s G_u))` on the same Lorentzian data
   gives the deficit `π`, not `0` (`wrong_eucAngle_T`); the Euclidean flat value `2π` at a
   spacelike triangle gives `2π + 2πi` (`wrong_causalZ_S`); and no choice of real angles can
@@ -350,26 +354,135 @@ theorem lorDeficit_S : lorDeficit flatRing LS {0, 1, 2} = 0 := by
 deficit `0` in the frame `frameT`, with all its hypotheses met. -/
 theorem flatRing_lorDeficit_T {t : Finset (Fin 6)} (ht : t ∈ intTris4 flatRing) :
     lorDeficit flatRing LT t = 0 :=
-  IsGeometric4.lorDeficit_eq_zero frameT flatRing_geometric flatRing_isTriManifold nonNull_T ht
+  IsGeometric4.lorDeficit_eq_zero frameT flatRing_geometric flatRing_isTriManifold ht
+    (nonNull_T.tri _ (mem_filter.mp ht).1)
 
 /-- **`IsGeometric4.lorDeficit_eq_zero` applies** in the frame `frameS`, where the interior
 triangle is spacelike. -/
 theorem flatRing_lorDeficit_S {t : Finset (Fin 6)} (ht : t ∈ intTris4 flatRing) :
     lorDeficit flatRing LS t = 0 :=
-  IsGeometric4.lorDeficit_eq_zero frameS flatRing_geometric flatRing_isTriManifold nonNull_S ht
+  IsGeometric4.lorDeficit_eq_zero frameS flatRing_geometric flatRing_isTriManifold ht
+    (nonNull_S.tri _ (mem_filter.mp ht).1)
 
 /-- **`IsGeometric4.lorReggeAction_eq` applies**: the Lorentzian action of the flat ring is its
 boundary term. -/
 theorem flatRing_lorReggeAction_T :
     lorReggeAction flatRing LT =
       ∑ t ∈ bdryTris4 flatRing, (lorArea LT t : ℂ) * lorBdryAngle flatRing LT t :=
-  IsGeometric4.lorReggeAction_eq frameT flatRing_geometric flatRing_isTriManifold nonNull_T
+  IsGeometric4.lorReggeAction_eq frameT flatRing_geometric flatRing_isTriManifold
 
 /-- The same in the frame `frameS`. -/
 theorem flatRing_lorReggeAction_S :
     lorReggeAction flatRing LS =
       ∑ t ∈ bdryTris4 flatRing, (lorArea LS t : ℂ) * lorBdryAngle flatRing LS t :=
-  IsGeometric4.lorReggeAction_eq frameS flatRing_geometric flatRing_isTriManifold nonNull_S
+  IsGeometric4.lorReggeAction_eq frameS flatRing_geometric flatRing_isTriManifold
+
+/-! ## A null tetrahedron at a spacelike hinge: the frame `frameN`
+
+In the coordinates `frameN` the triangle `{0, 1, 2}` is spacelike and the tetrahedron
+`{0, 1, 2, 3}` is null (`values_N`): the component of `3 − 0` normal to the triangle is a null
+vector. The flat ring is then outside `IsNonNull4` (`not_nonNull_N`), and the general theorem still
+gives deficit `0` (`flatRing_lorDeficit_N`): each of the two wedges bounded by the null edge takes
+Sorkin's `−iπ/4`. Doubling that to `−iπ/2` per wedge, or dropping it, leaves a nonzero deficit
+(`wrong_doubledNull_N`, `wrong_noNullTerm_N`). -/
+
+/-- Inertial coordinates `(y₂, y₀, y₁, y₃ + y₂)` on `ℝ⁴`. -/
+noncomputable def frameN : EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] (Fin 4 → ℝ) :=
+  (WithLp.linearEquiv 2 ℝ (Fin 4 → ℝ)).trans
+    { toFun := fun y => ![y 2, y 0, y 1, y 3 + y 2]
+      invFun := fun z => ![z 1, z 2, z 0, z 3 - z 0]
+      map_add' := fun y z => by ext k; fin_cases k <;> simp; ring
+      map_smul' := fun c y => by ext k; fin_cases k <;> simp; ring
+      left_inv := fun y => by ext k; fin_cases k <;> simp
+      right_inv := fun z => by ext k; fin_cases k <;> simp }
+
+/-- The vertices of the flat ring in the coordinates `frameN`. -/
+def posN : Fin 6 → Fin 4 → ℤ :=
+  ![![0, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![1, 1, 0, 1], ![0, 1, 0, 1], ![-1, 1, 0, -2]]
+
+/-- The vertices of the flat ring are at the integer points `posN` in the coordinates `frameN`. -/
+theorem frameN_pos (v : Fin 6) (k : Fin 4) : frameN (ringPos v) k = posN v k := by
+  fin_cases v <;> fin_cases k <;> simp [frameN, ringPos, posN] <;> norm_num
+
+/-- The signed squared lengths of the flat ring in the coordinates `frameN`. -/
+local notation "LN" => lorLen frameN ringPos
+
+/-- The Gram determinants of the ring in `frameN` at `{0, 1, 2}`: the tetrahedron `{0, 1, 2, 3}`
+is null. -/
+theorem values_N :
+    gram2L LN 0 1 2 = 1 ∧ gram3L LN 0 1 2 3 = 0 ∧ gram3L LN 0 1 2 4 = 1 ∧
+      gram3L LN 0 1 2 5 = 3 ∧ mixedL LN 0 1 2 3 4 = 1 ∧ mixedL LN 0 1 2 4 5 = -2 ∧
+      mixedL LN 0 1 2 5 3 = -1 := by
+  simp only [gram2L_eq frameN frameN_pos, gram3L_eq frameN frameN_pos,
+    mixedL_eq frameN frameN_pos]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [gram2Z, gram3Z, mixedZ, det3Z, ipZ, etaZ, posN]
+
+/-- In `frameN` the flat ring has a null tetrahedron, so it is not `IsNonNull4`. -/
+theorem not_nonNull_N : ¬ IsNonNull4 flatRing LN := fun h =>
+  h.tet 0 1 2 3 (mem_faces.mpr ⟨{0, 1, 2, 3, 4}, by decide, by decide, by decide⟩) values_N.2.1
+
+/-- **Non-vacuity with a null edge (R2)**: in `frameN`, where the tetrahedron `{0, 1, 2, 3}` is
+null, `IsGeometric4.lorDeficit_eq_zero` gives the interior triangle deficit `0`. -/
+theorem flatRing_lorDeficit_N {t : Finset (Fin 6)} (ht : t ∈ intTris4 flatRing) :
+    lorDeficit flatRing LN t = 0 := by
+  refine IsGeometric4.lorDeficit_eq_zero frameN flatRing_geometric flatRing_isTriManifold ht ?_
+  rw [flatRing_intTris, mem_singleton] at ht
+  subst ht
+  rw [triHL_eq _ (by decide) (by decide) (by decide), values_N.1]
+  norm_num
+
+/-- The triangle `{0, 1, 2}` is spacelike in `frameN`: `Z = −i`. -/
+theorem causalZ_N : causalZ LN {0, 1, 2} = -Complex.I := by
+  rw [causalZ, triHL_eq _ (by decide) (by decide) (by decide), values_N.1]
+  norm_num
+
+/-- The null-edge count `nullQuarter` of the three wedges at `{0, 1, 2}` in `frameN`: the null
+edge `P₃` bounds the wedges `(3, 4)` and `(5, 3)`. -/
+theorem nullQuarter_N :
+    nullQuarter (gram3L LN 0 1 2 3) (gram3L LN 0 1 2 4) (mixedL LN 0 1 2 3 4) = 1 ∧
+      nullQuarter (gram3L LN 0 1 2 4) (gram3L LN 0 1 2 5) (mixedL LN 0 1 2 4 5) = 0 ∧
+      nullQuarter (gram3L LN 0 1 2 5) (gram3L LN 0 1 2 3) (mixedL LN 0 1 2 5 3) = 1 := by
+  obtain ⟨-, g3, g4, g5, m1, m2, m3⟩ := values_N
+  rw [g3, g4, g5, m1, m2, m3]
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num [nullQuarter]
+
+/-- A **wrong model**: every null edge contributes `−iπ/2` to each wedge it bounds (twice Sorkin's
+`−iπ/4`). -/
+noncomputable def lorDihedral4Doubled (L : Finset (Fin 6) → ℝ) (p q r s u : Fin 6) : ℂ :=
+  lorDihedral4 L p q r s u -
+    ((π / 4 * nullQuarter (gram3L L p q r s) (gram3L L p q r u) (mixedL L p q r s u) : ℝ) : ℂ) *
+      Complex.I
+
+/-- A **wrong model**: null edges contribute nothing to the angles. -/
+noncomputable def lorDihedral4NoNull (L : Finset (Fin 6) → ℝ) (p q r s u : Fin 6) : ℂ :=
+  lorDihedral4 L p q r s u +
+    ((π / 4 * nullQuarter (gram3L L p q r s) (gram3L L p q r u) (mixedL L p q r s u) : ℝ) : ℂ) *
+      Complex.I
+
+/-- **Wrong model, doubled null term**: with `−iπ/2` per null edge and wedge, the flat ring in
+`frameN` gets the deficit `iπ/2`, not `0`. -/
+theorem wrong_doubledNull_N :
+    2 * π * causalZ LN {0, 1, 2} - (lorDihedral4Doubled LN 0 1 2 3 4 +
+      lorDihedral4Doubled LN 0 1 2 4 5 + lorDihedral4Doubled LN 0 1 2 5 3) = π / 2 * Complex.I := by
+  have h := flatRing_lorDeficit_N (t := {0, 1, 2}) (by rw [flatRing_intTris]; exact mem_singleton_self _)
+  rw [lorDeficit, flatRing_lorAngleSum] at h
+  obtain ⟨q1, q2, q3⟩ := nullQuarter_N
+  simp only [lorDihedral4Doubled, q1, q2, q3]
+  push_cast
+  linear_combination h
+
+/-- **Wrong model, no null term**: without the `−iπ/4` per null edge and wedge, the flat ring in
+`frameN` gets the deficit `−iπ/2`, not `0`. -/
+theorem wrong_noNullTerm_N :
+    2 * π * causalZ LN {0, 1, 2} - (lorDihedral4NoNull LN 0 1 2 3 4 +
+      lorDihedral4NoNull LN 0 1 2 4 5 + lorDihedral4NoNull LN 0 1 2 5 3) =
+        -(π / 2 * Complex.I) := by
+  have h := flatRing_lorDeficit_N (t := {0, 1, 2}) (by rw [flatRing_intTris]; exact mem_singleton_self _)
+  rw [lorDeficit, flatRing_lorAngleSum] at h
+  obtain ⟨q1, q2, q3⟩ := nullQuarter_N
+  simp only [lorDihedral4NoNull, q1, q2, q3]
+  push_cast
+  linear_combination h
 
 /-! ## Flat Minkowski space solves the Lorentzian Regge equations: a subdivided 4-simplex
 
@@ -434,7 +547,8 @@ theorem cone5_causal :
 them spacelike and five timelike, have Lorentzian deficit `0`. -/
 theorem cone5_lorDeficit {t : Finset (Fin 6)} (ht : t ∈ intTris4 cone5) :
     lorDeficit cone5 LC t = 0 :=
-  IsGeometric4.lorDeficit_eq_zero frameC cone5_geometric cone5_isTriManifold nonNull_C ht
+  IsGeometric4.lorDeficit_eq_zero frameC cone5_geometric cone5_isTriManifold ht
+    (nonNull_C.tri _ (mem_filter.mp ht).1)
 
 /-- **Flat Minkowski space solves the Lorentzian Regge equations (example).** Varying the signed
 squared length of the timelike interior edge `{1, 5}` alone leaves the complex Lorentzian Regge

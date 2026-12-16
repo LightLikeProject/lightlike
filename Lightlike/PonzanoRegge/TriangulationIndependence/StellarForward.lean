@@ -19,6 +19,14 @@ An edge is different: forward moves only add edges (`ForwardMoves.edges_subset`)
 subdivision at an edge deletes it, so no edge subdivision is a forward descendant
 (`not_forwardMoves_starAt_edge`). An edge subdivision is reached only as a common forward
 descendant (`CommonForward`).
+
+For a closed combinatorial 3-manifold every triangle lies in exactly two tetrahedra, so the triangle
+case holds there with no further hypothesis (ForwardMoves.exists_starAt_triangle_of_isCombManifold,
+in StellarManifold.lean, which builds on this file).
+In every dimension, and for manifolds with boundary, the bistellar equivalence of a combinatorial manifold with
+its stellar subdivision at any interior face (Lickorish 1999, Corollary 5.8, without the shellability hypothesis) is
+`Lightlike.PL.SComplex.bistellarEquivIn_starAt_of_notMem_bd` in `Lightlike/PL/PachnerBoundary.lean`; the forward
+moves of this file are a finer, three-dimensional statement.
 -/
 
 open Finset Lightlike.PR

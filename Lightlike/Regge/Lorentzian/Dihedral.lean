@@ -202,9 +202,10 @@ section Bilin
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] (g : LinearMap.BilinForm ℝ E)
 
 /-- Sorkin's angle is unchanged when its three arguments are multiplied by `c > 0`. -/
-theorem sorkinAngle_mul {c : ℝ} (hc : 0 < c) (aa bb ab : ℝ) :
+theorem sorkinAngle_mul {c : ℝ} (hc : 0 < c) {aa bb : ℝ} (hn0 : aa * bb ≠ 0) (ab : ℝ) :
     sorkinAngle (c * aa) (c * bb) (c * ab) = sorkinAngle aa bb ab := by
-  have h := sorkinAngle_div (aa := c * aa) (bb := c * bb) (ab := c * ab) hc
+  have h := sorkinAngle_div (aa := c * aa) (bb := c * bb) hc
+    (by rw [show c * aa * (c * bb) = c ^ 2 * (aa * bb) by ring]; positivity) (c * ab)
   rw [mul_div_cancel_left₀ _ hc.ne', mul_div_cancel_left₀ _ hc.ne',
     mul_div_cancel_left₀ _ hc.ne'] at h
   exact h.symm
@@ -306,10 +307,31 @@ theorem mixedL_eq_g (hL : ∀ a b, a ≠ b → L {a, b} = g (x b - x a) (x b - x
   rw [g_perpL_perpL hg hG, gram2L_eq_g hg x hL, mul_div_cancel₀ _ hG]
   simp only [mixedL, ipL_eq_g hg x hL]
 
-/-- **At a spacelike triangle the length formula is Sorkin's angle** of the wedge spanned by the
-components `P_s`, `P_u` of `s - p` and `u - p` orthogonal to the triangle. -/
+/-- **At a spacelike triangle the length formula is Sorkin's angle** of the wedge spanned by
+`√G P_s`, `√G P_u`, where `P_s`, `P_u` are the components of `s - p` and `u - p` orthogonal to the
+triangle and `G = gram2L L p q r > 0`. Away from null tetrahedra the factor `G` drops out
+(`lorDihedral4_eq_of_pos_of_ne`); with a null edge it shifts the boost by `± ½ log G`, the same at
+every wedge of the hinge. -/
 theorem lorDihedral4_eq_of_pos (hL : ∀ a b, a ≠ b → L {a, b} = g (x b - x a) (x b - x a))
     {p q r : V} (h : 0 < gram2L L p q r) (s u : V) :
+    lorDihedral4 L p q r s u =
+      sorkinAngle
+        (gram2L L p q r * g (perpL g (x q - x p) (x r - x p) (x s - x p))
+          (perpL g (x q - x p) (x r - x p) (x s - x p)))
+        (gram2L L p q r * g (perpL g (x q - x p) (x r - x p) (x u - x p))
+          (perpL g (x q - x p) (x r - x p) (x u - x p)))
+        (gram2L L p q r * g (perpL g (x q - x p) (x r - x p) (x s - x p))
+          (perpL g (x q - x p) (x r - x p) (x u - x p))) := by
+  rw [lorDihedral4, ite_eq_left h, gram3L_eq_g hg x hL h.ne', gram3L_eq_g hg x hL h.ne',
+    mixedL_eq_g hg x hL h.ne']
+
+/-- `lorDihedral4_eq_of_pos` for non-null tetrahedra `pqrs`, `pqru`: the factor `gram2L` drops out. -/
+theorem lorDihedral4_eq_of_pos_of_ne (hL : ∀ a b, a ≠ b → L {a, b} = g (x b - x a) (x b - x a))
+    {p q r : V} (h : 0 < gram2L L p q r) {s u : V}
+    (hn0 : g (perpL g (x q - x p) (x r - x p) (x s - x p))
+          (perpL g (x q - x p) (x r - x p) (x s - x p)) *
+        g (perpL g (x q - x p) (x r - x p) (x u - x p))
+          (perpL g (x q - x p) (x r - x p) (x u - x p)) ≠ 0) :
     lorDihedral4 L p q r s u =
       sorkinAngle
         (g (perpL g (x q - x p) (x r - x p) (x s - x p))
@@ -318,8 +340,7 @@ theorem lorDihedral4_eq_of_pos (hL : ∀ a b, a ≠ b → L {a, b} = g (x b - x 
           (perpL g (x q - x p) (x r - x p) (x u - x p)))
         (g (perpL g (x q - x p) (x r - x p) (x s - x p))
           (perpL g (x q - x p) (x r - x p) (x u - x p))) := by
-  rw [lorDihedral4, ite_eq_left h, gram3L_eq_g hg x hL h.ne', gram3L_eq_g hg x hL h.ne',
-    mixedL_eq_g hg x hL h.ne', sorkinAngle_mul h]
+  rw [lorDihedral4_eq_of_pos hg x hL h, sorkinAngle_mul h hn0]
 
 /-- **At a timelike triangle the length formula is the Euclidean angle** between the components
 `P_s`, `P_u` of `s - p` and `u - p` orthogonal to the triangle: `arccos(g(P_s, P_u) /
