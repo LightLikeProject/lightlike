@@ -130,6 +130,7 @@ def l1235 : Lab := {1, 2, 3, 5}
 
 /-! ### The words -/
 
+/-- Piece 1 of 4 of the glued band word of the star of `45` (`word45c`). -/
 def word45c_0 : BWord Lab :=
   [
   .cap 0, .cap 2, .cap 1, .cap 2, .jw 5,
@@ -145,6 +146,7 @@ def word45c_0 : BWord Lab :=
   .X 8 false, .X 7 false, .X 6 false, .cup 11 l245, .cup 10 l025,
   .cup 9 l025, .cup 8 l245, .cup 7 l345, .jw 5, .jw 6]
 
+/-- Piece 2 of 4 of the glued band word of the star of `45` (`word45c`). -/
 def word45c_1 : BWord Lab :=
   [
   .jw 1, .jw 2, .cap 3, .cap 4, .cap 5,
@@ -160,6 +162,7 @@ def word45c_1 : BWord Lab :=
   .cup 6 l015, .cup 5 l015, .cup 4 l145, .cup 3 l245, .jw 1,
   .jw 2, .cup 4 l245, .X 3 false, .X 2 false, .cap 0]
 
+/-- Piece 3 of 4 of the glued band word of the star of `45` (`word45c`). -/
 def word45c_2 : BWord Lab :=
   [
   .V 6 l125 l235, .W 6 l1235, .V 4 l234 l124, .W 4 l1234, .jw 1,
@@ -175,6 +178,7 @@ def word45c_2 : BWord Lab :=
   .X 5 false, .X 4 false, .X 3 false, .X 2 false, .cup 7 l145,
   .cup 6 l015, .cup 5 l015, .cup 4 l145, .cup 3 l345, .X 1 true]
 
+/-- Piece 4 of 4 of the glued band word of the star of `45` (`word45c`). -/
 def word45c_3 : BWord Lab :=
   [
   .jw 1, .jw 2, .cup 2 l145, .cup 3 l123, .cup 1 l134,
@@ -183,6 +187,7 @@ def word45c_3 : BWord Lab :=
 /-- The glued band word of the star of `45`: `glueBand` of the table tree `tab45`, the data of `tree45.toGlue` at `o33 (-1)` (186 generators, in pieces `word45c_0`, ...). -/
 def word45c : BWord Lab := word45c_0 ++ word45c_1 ++ word45c_2 ++ word45c_3
 
+/-- Piece 1 of 2 of the glued band word of the before side (`wordBeforeC`). -/
 def wordBeforeC_0 : BWord Lab :=
   [
   .cap 0, .cap 2, .cap 1, .cap 2, .V 5 l234 l124,
@@ -198,6 +203,7 @@ def wordBeforeC_0 : BWord Lab :=
   .cup 11 l025, .cup 10 l012, .X 7 false, .X 6 false, .X 5 false,
   .X 4 false, .X 8 false, .X 7 false, .X 6 false, .X 5 false]
 
+/-- Piece 2 of 2 of the glued band word of the before side (`wordBeforeC`). -/
 def wordBeforeC_1 : BWord Lab :=
   [
   .cup 9 l035, .cup 8 l235, .cup 7 l025, .cup 6 l025, .jw 4,
@@ -207,6 +213,7 @@ def wordBeforeC_1 : BWord Lab :=
 /-- The glued band word of the before side (the star of `0123`): `glueBand` of the table tree `tabBefore` (72 generators, in pieces `wordBeforeC_0`, ...). -/
 def wordBeforeC : BWord Lab := wordBeforeC_0 ++ wordBeforeC_1
 
+/-- Piece 1 of 3 of the walked word of step `J1a` before its stop (`stepJ1a_T`). -/
 def stepJ1a_T_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 4, .cap 2, .cap 3,
@@ -222,6 +229,7 @@ def stepJ1a_T_0 : BWord Lab :=
   .V 8 l045 l024, .W 8 l0245, .cup 14 l235, .X 11 false, .X 10 false,
   .X 9 false, .X 8 false, .X 7 false, .X 6 false, .X 12 false]
 
+/-- Piece 2 of 3 of the walked word of step `J1a` before its stop (`stepJ1a_T`). -/
 def stepJ1a_T_1 : BWord Lab :=
   [
   .X 11 false, .X 10 false, .X 9 false, .X 8 false, .X 7 false,
@@ -237,6 +245,7 @@ def stepJ1a_T_1 : BWord Lab :=
   .W 3 l0145, .cup 9 l125, .X 6 false, .X 5 false, .X 4 false,
   .X 3 false, .X 2 false, .X 7 false, .X 6 false, .X 5 false]
 
+/-- Piece 3 of 3 of the walked word of step `J1a` before its stop (`stepJ1a_T`). -/
 def stepJ1a_T_2 : BWord Lab :=
   [
   .X 4 false, .X 3 false, .cup 8 l145, .cup 7 l015, .cup 6 l015,
@@ -267,6 +276,7 @@ def stepJ1a_B : BWord Lab :=
   .jw 1, .jw 2, .cup 2 l145, .cup 3 l123, .cup 1 l134,
   .cup 0 l135]
 
+/-- Piece 1 of 4 of the walked word of step `J1b` before its stop (`stepJ1b_T`). -/
 def stepJ1b_T_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 2, .cap 6, .cap 3,
@@ -282,6 +292,7 @@ def stepJ1b_T_0 : BWord Lab :=
   .cap 8, .cap 10, .cap 9, .cap 8, .V 13 l034 l023,
   .W 13 l0234, .V 15 l023 l035, .W 15 l0235, .cup 7 l035, .X 11 true]
 
+/-- Piece 2 of 4 of the walked word of step `J1b` before its stop (`stepJ1b_T`). -/
 def stepJ1b_T_1 : BWord Lab :=
   [
   .X 12 true, .cap 13, .V 10 l045 l024, .W 10 l0245, .cup 16 l235,
@@ -297,6 +308,7 @@ def stepJ1b_T_1 : BWord Lab :=
   .cap 3, .cap 4, .cap 6, .cap 5, .V 4 l024 l045,
   .W 4 l0245, .V 7 l024 l012, .W 7 l0124, .V 9 l012 l025, .W 9 l0125]
 
+/-- Piece 3 of 4 of the walked word of step `J1b` before its stop (`stepJ1b_T`). -/
 def stepJ1b_T_2 : BWord Lab :=
   [
   .cup 3 l025, .X 5 true, .X 6 true, .cap 7, .V 4 l045 l014,
@@ -312,6 +324,7 @@ def stepJ1b_T_2 : BWord Lab :=
   .X 3 true, .X 4 true, .X 2 true, .X 3 true, .X 5 true,
   .X 4 true, .X 1 true, .X 2 true, .X 3 true, .X 6 true]
 
+/-- Piece 4 of 4 of the walked word of step `J1b` before its stop (`stepJ1b_T`). -/
 def stepJ1b_T_3 : BWord Lab :=
   [
   .X 5 true, .X 4 true, .X 7 true, .X 6 true, .X 5 true,
@@ -336,6 +349,7 @@ def stepJ1b_B : BWord Lab :=
   .cup 3 l045, .X 1 true, .jw 1, .jw 2, .cup 2 l145,
   .cup 3 l123, .cup 1 l134, .cup 0 l135]
 
+/-- Piece 1 of 3 of the walked word of step `J2a` before its stop (`stepJ2a_T`). -/
 def stepJ2a_T_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 2, .cap 6, .cap 3,
@@ -351,6 +365,7 @@ def stepJ2a_T_0 : BWord Lab :=
   .X 18 true, .X 16 true, .X 17 true, .cap 22, .cup 14 l025,
   .cup 13 l025, .cup 12 l0245, .cup 15 l235, .cup 11 l045, .cup 10 l034]
 
+/-- Piece 2 of 3 of the walked word of step `J2a` before its stop (`stepJ2a_T`). -/
 def stepJ2a_T_1 : BWord Lab :=
   [
   .cup 9 l035, .cap 9, .cap 10, .cap 12, .cap 11,
@@ -366,6 +381,7 @@ def stepJ2a_T_1 : BWord Lab :=
   .cup 15 l0245, .cup 14 l045, .cup 13 l034, .cup 12 l035, .jw 11,
   .jw 5, .cap 6, .cap 7, .cap 8, .cap 9]
 
+/-- Piece 3 of 3 of the walked word of step `J2a` before its stop (`stepJ2a_T`). -/
 def stepJ2a_T_2 : BWord Lab :=
   [
   .cap 10, .cap 11, .X 5 true, .X 6 true, .X 7 true,
@@ -379,6 +395,7 @@ def stepJ2a_T_2 : BWord Lab :=
 /-- The cut `T` of the stop of `J2.1` (the part of the walked word above the stop) (152 generators, in pieces `stepJ2a_T_0`, ...). -/
 def stepJ2a_T : BWord Lab := stepJ2a_T_0 ++ stepJ2a_T_1 ++ stepJ2a_T_2
 
+/-- Piece 1 of 3 of the walked word of step `J2a` after its stop (`stepJ2a_B`). -/
 def stepJ2a_B_0 : BWord Lab :=
   [
   .V 8 l024 l012, .W 8 l0124, .V 10 l012 l025, .W 10 l0125, .cup 3 l025,
@@ -394,6 +411,7 @@ def stepJ2a_B_0 : BWord Lab :=
   .cap 11, .X 4 true, .X 5 true, .X 6 true, .X 7 true,
   .X 8 true, .X 9 true, .X 10 true, .X 3 true, .X 4 true]
 
+/-- Piece 2 of 3 of the walked word of step `J2a` after its stop (`stepJ2a_B`). -/
 def stepJ2a_B_1 : BWord Lab :=
   [
   .X 2 true, .X 3 true, .X 5 true, .X 4 true, .X 1 true,
@@ -409,6 +427,7 @@ def stepJ2a_B_1 : BWord Lab :=
   .X 5 false, .X 4 false, .X 3 false, .X 2 false, .X 1 false,
   .X 8 false, .X 7 false, .X 6 false, .X 5 false, .X 4 false]
 
+/-- Piece 3 of 3 of the walked word of step `J2a` after its stop (`stepJ2a_B`). -/
 def stepJ2a_B_2 : BWord Lab :=
   [
   .X 3 false, .X 2 false, .cup 9 l145, .cup 8 l015, .cup 7 l015,
@@ -419,6 +438,7 @@ def stepJ2a_B_2 : BWord Lab :=
 /-- The cut `B` of the stop of `J2.1` (the part of the walked word below the stop) (136 generators, in pieces `stepJ2a_B_0`, ...). -/
 def stepJ2a_B : BWord Lab := stepJ2a_B_0 ++ stepJ2a_B_1 ++ stepJ2a_B_2
 
+/-- Piece 1 of 4 of the walked word of step `J2b` before its stop (`stepJ2b_T`). -/
 def stepJ2b_T_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 2, .cap 6, .cap 3,
@@ -434,6 +454,7 @@ def stepJ2b_T_0 : BWord Lab :=
   .X 18 true, .X 17 true, .X 20 true, .X 19 true, .X 18 true,
   .X 21 true, .X 22 true, .X 23 true, .X 20 true, .X 21 true]
 
+/-- Piece 2 of 4 of the walked word of step `J2b` before its stop (`stepJ2b_T`). -/
 def stepJ2b_T_1 : BWord Lab :=
   [
   .X 22 true, .X 19 true, .X 20 true, .X 21 true, .cap 26,
@@ -449,6 +470,7 @@ def stepJ2b_T_1 : BWord Lab :=
   .X 14 false, .X 15 false, .X 17 false, .X 16 false, .X 13 false,
   .X 14 false, .X 15 false, .X 12 false, .X 13 false, .X 14 false]
 
+/-- Piece 3 of 4 of the walked word of step `J2b` before its stop (`stepJ2b_T`). -/
 def stepJ2b_T_2 : BWord Lab :=
   [
   .X 11 false, .X 12 false, .X 13 false, .X 24 false, .X 23 false,
@@ -464,6 +486,7 @@ def stepJ2b_T_2 : BWord Lab :=
   .X 8 true, .X 7 true, .X 6 true, .X 9 true, .X 8 true,
   .X 7 true, .X 10 true, .X 9 true, .X 8 true, .X 11 true]
 
+/-- Piece 4 of 4 of the walked word of step `J2b` before its stop (`stepJ2b_T`). -/
 def stepJ2b_T_3 : BWord Lab :=
   [
   .X 10 true, .X 9 true, .cap 14, .cup 7 l015, .cup 6 l145,
@@ -473,6 +496,7 @@ def stepJ2b_T_3 : BWord Lab :=
 /-- The cut `T` of the stop of `J2.2` (the part of the walked word above the stop) (193 generators, in pieces `stepJ2b_T_0`, ...). -/
 def stepJ2b_T : BWord Lab := stepJ2b_T_0 ++ stepJ2b_T_1 ++ stepJ2b_T_2 ++ stepJ2b_T_3
 
+/-- Piece 1 of 3 of the walked word of step `J2b` after its stop (`stepJ2b_B`). -/
 def stepJ2b_B_0 : BWord Lab :=
   [
   .cap 4, .jw 5, .V 9 l024 l012, .W 9 l0124, .V 11 l012 l025,
@@ -488,6 +512,7 @@ def stepJ2b_B_0 : BWord Lab :=
   .cap 5, .cap 6, .cap 7, .cap 8, .cap 9,
   .cap 10, .cap 11, .X 4 true, .X 5 true, .X 6 true]
 
+/-- Piece 2 of 3 of the walked word of step `J2b` after its stop (`stepJ2b_B`). -/
 def stepJ2b_B_1 : BWord Lab :=
   [
   .X 7 true, .X 8 true, .X 9 true, .X 10 true, .X 3 true,
@@ -503,6 +528,7 @@ def stepJ2b_B_1 : BWord Lab :=
   .cap 7, .V 4 l045 l014, .W 4 l0145, .cup 10 l135, .X 7 false,
   .X 6 false, .X 5 false, .X 4 false, .X 3 false, .X 2 false]
 
+/-- Piece 3 of 3 of the walked word of step `J2b` after its stop (`stepJ2b_B`). -/
 def stepJ2b_B_2 : BWord Lab :=
   [
   .X 1 false, .X 8 false, .X 7 false, .X 6 false, .X 5 false,
@@ -514,6 +540,7 @@ def stepJ2b_B_2 : BWord Lab :=
 /-- The cut `B` of the stop of `J2.2` (the part of the walked word below the stop) (142 generators, in pieces `stepJ2b_B_0`, ...). -/
 def stepJ2b_B : BWord Lab := stepJ2b_B_0 ++ stepJ2b_B_1 ++ stepJ2b_B_2
 
+/-- Piece 1 of 6 of the walked word of step `J3a` before its stop (`stepJ3a_T`). -/
 def stepJ3a_T_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 2, .cap 6, .cap 3,
@@ -529,6 +556,7 @@ def stepJ3a_T_0 : BWord Lab :=
   .X 18 true, .X 17 true, .X 20 true, .X 19 true, .X 18 true,
   .X 21 true, .X 22 true, .X 23 true, .X 20 true, .X 21 true]
 
+/-- Piece 2 of 6 of the walked word of step `J3a` before its stop (`stepJ3a_T`). -/
 def stepJ3a_T_1 : BWord Lab :=
   [
   .X 22 true, .X 19 true, .X 20 true, .X 21 true, .cap 26,
@@ -544,6 +572,7 @@ def stepJ3a_T_1 : BWord Lab :=
   .X 14 false, .X 15 false, .X 17 false, .X 16 false, .X 13 false,
   .X 14 false, .X 15 false, .X 12 false, .X 13 false, .X 14 false]
 
+/-- Piece 3 of 6 of the walked word of step `J3a` before its stop (`stepJ3a_T`). -/
 def stepJ3a_T_2 : BWord Lab :=
   [
   .X 11 false, .X 12 false, .X 13 false, .X 24 false, .X 23 false,
@@ -559,6 +588,7 @@ def stepJ3a_T_2 : BWord Lab :=
   .X 5 true, .X 6 true, .X 4 true, .X 5 true, .X 8 true,
   .X 9 true, .X 7 true, .X 8 true, .X 6 true, .X 7 true]
 
+/-- Piece 4 of 6 of the walked word of step `J3a` before its stop (`stepJ3a_T`). -/
 def stepJ3a_T_3 : BWord Lab :=
   [
   .X 10 true, .X 9 true, .X 8 true, .X 11 true, .X 10 true,
@@ -574,6 +604,7 @@ def stepJ3a_T_3 : BWord Lab :=
   .X 6 false, .X 7 false, .X 5 false, .X 6 false, .X 4 false,
   .X 5 false, .X 3 false, .X 4 false, .X 13 false, .X 12 false]
 
+/-- Piece 5 of 6 of the walked word of step `J3a` before its stop (`stepJ3a_T`). -/
 def stepJ3a_T_4 : BWord Lab :=
   [
   .X 11 false, .X 10 false, .X 9 false, .X 8 false, .X 7 false,
@@ -589,6 +620,7 @@ def stepJ3a_T_4 : BWord Lab :=
   .X 4 true, .X 2 true, .X 3 true, .X 5 true, .X 4 true,
   .X 1 true, .X 2 true, .X 3 true, .X 6 true, .X 7 true]
 
+/-- Piece 6 of 6 of the walked word of step `J3a` before its stop (`stepJ3a_T`). -/
 def stepJ3a_T_5 : BWord Lab :=
   [
   .X 5 true, .X 6 true, .X 4 true, .X 5 true, .X 8 true,
@@ -618,6 +650,7 @@ def stepJ3a_B : BWord Lab :=
   .cup 5 l034, .cup 4 l045, .X 2 true, .X 1 true, .jw 1,
   .cup 3 l0145, .cup 2 l015, .cup 3 l123, .cup 1 l134, .cup 0 l135]
 
+/-- Piece 1 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 2, .cap 6, .cap 3,
@@ -633,6 +666,7 @@ def stepJ3b_T_0 : BWord Lab :=
   .X 18 true, .X 17 true, .X 20 true, .X 19 true, .X 18 true,
   .X 21 true, .X 22 true, .X 23 true, .X 20 true, .X 21 true]
 
+/-- Piece 2 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_1 : BWord Lab :=
   [
   .X 22 true, .X 19 true, .X 20 true, .X 21 true, .cap 26,
@@ -648,6 +682,7 @@ def stepJ3b_T_1 : BWord Lab :=
   .X 14 false, .X 15 false, .X 17 false, .X 16 false, .X 13 false,
   .X 14 false, .X 15 false, .X 12 false, .X 13 false, .X 14 false]
 
+/-- Piece 3 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_2 : BWord Lab :=
   [
   .X 11 false, .X 12 false, .X 13 false, .X 24 false, .X 23 false,
@@ -663,6 +698,7 @@ def stepJ3b_T_2 : BWord Lab :=
   .X 6 true, .X 7 true, .X 4 true, .X 3 true, .X 5 true,
   .X 6 true, .X 4 true, .X 5 true, .X 8 true, .X 9 true]
 
+/-- Piece 4 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_3 : BWord Lab :=
   [
   .X 10 true, .X 7 true, .X 8 true, .X 9 true, .X 6 true,
@@ -678,6 +714,7 @@ def stepJ3b_T_3 : BWord Lab :=
   .cup 18 l125, .X 13 false, .X 14 false, .X 12 false, .X 13 false,
   .X 15 false, .X 14 false, .X 11 false, .X 12 false, .X 13 false]
 
+/-- Piece 5 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_4 : BWord Lab :=
   [
   .X 10 false, .X 11 false, .X 12 false, .X 9 false, .X 10 false,
@@ -693,6 +730,7 @@ def stepJ3b_T_4 : BWord Lab :=
   .X 7 false, .X 6 false, .cap 0, .V 10 l125 l235, .W 10 l1235,
   .V 8 l234 l124, .W 8 l1234, .jw 1, .X 1 false, .X 2 false]
 
+/-- Piece 6 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_5 : BWord Lab :=
   [
   .X 3 false, .cap 5, .cap 6, .cap 7, .cap 8,
@@ -708,6 +746,7 @@ def stepJ3b_T_5 : BWord Lab :=
   .X 10 true, .X 11 true, .X 12 true, .X 9 true, .X 10 true,
   .X 11 true, .cap 16, .cup 7 l015, .cup 6 l045, .cup 5 l014]
 
+/-- Piece 7 of 7 of the walked word of step `J3b` before its stop (`stepJ3b_T`). -/
 def stepJ3b_T_6 : BWord Lab :=
   [
   .cup 4 l015, .cup 7 l135, .cup 3 l035, .cup 2 l034, .cup 1 l045,
@@ -720,6 +759,7 @@ def stepJ3b_T_6 : BWord Lab :=
 /-- The cut `T` of the stop of `J3.2` (the part of the walked word above the stop) (386 generators, in pieces `stepJ3b_T_0`, ...). -/
 def stepJ3b_T : BWord Lab := stepJ3b_T_0 ++ stepJ3b_T_1 ++ stepJ3b_T_2 ++ stepJ3b_T_3 ++ stepJ3b_T_4 ++ stepJ3b_T_5 ++ stepJ3b_T_6
 
+/-- Piece 1 of 2 of the walked word of step `J3b` after its stop (`stepJ3b_B`). -/
 def stepJ3b_B_0 : BWord Lab :=
   [
   .cap 6, .jw 6, .X 5 true, .X 4 true, .cup 16 l135,
@@ -735,6 +775,7 @@ def stepJ3b_B_0 : BWord Lab :=
   .cup 14 l014, .cup 13 l045, .cup 12 l015, .cup 11 l015, .cup 10 l045,
   .cup 9 l014, .cup 8 l015, .cup 7 l035, .cup 6 l034, .cup 5 l045]
 
+/-- Piece 2 of 2 of the walked word of step `J3b` after its stop (`stepJ3b_B`). -/
 def stepJ3b_B_1 : BWord Lab :=
   [
   .X 3 true, .X 2 true, .X 1 true, .jw 1, .cup 4 l045,
@@ -743,6 +784,7 @@ def stepJ3b_B_1 : BWord Lab :=
 /-- The cut `B` of the stop of `J3.2` (the part of the walked word below the stop) (70 generators, in pieces `stepJ3b_B_0`, ...). -/
 def stepJ3b_B : BWord Lab := stepJ3b_B_0 ++ stepJ3b_B_1
 
+/-- Piece 1 of 5 of the word `J3` leaves without the loop of `045` (`finalWord`). -/
 def finalWord_0 : BWord Lab :=
   [
   .cap 0, .cap 1, .cap 4, .cap 2, .cap 3,
@@ -758,6 +800,7 @@ def finalWord_0 : BWord Lab :=
   .V 12 l034 l023, .W 12 l0234, .V 14 l023 l035, .W 14 l0235, .cup 8 l035,
   .X 10 true, .X 11 true, .cap 12, .cap 13, .cap 11]
 
+/-- Piece 2 of 5 of the word `J3` leaves without the loop of `045` (`finalWord`). -/
 def finalWord_1 : BWord Lab :=
   [
   .cup 19 l235, .X 15 false, .X 16 false, .X 14 false, .X 15 false,
@@ -773,6 +816,7 @@ def finalWord_1 : BWord Lab :=
   .X 11 true, .X 3 true, .X 4 true, .X 2 true, .X 3 true,
   .X 5 true, .X 6 true, .X 4 true, .X 5 true, .X 7 true]
 
+/-- Piece 3 of 5 of the word `J3` leaves without the loop of `045` (`finalWord`). -/
 def finalWord_2 : BWord Lab :=
   [
   .X 6 true, .X 8 true, .X 7 true, .X 9 true, .X 10 true,
@@ -788,6 +832,7 @@ def finalWord_2 : BWord Lab :=
   .X 8 false, .X 7 false, .X 6 false, .X 5 false, .X 4 false,
   .cup 12 l014, .cup 11 l015, .cup 10 l015, .cup 9 l015, .cup 8 l015]
 
+/-- Piece 4 of 5 of the word `J3` leaves without the loop of `045` (`finalWord`). -/
 def finalWord_3 : BWord Lab :=
   [
   .cup 7 l014, .cup 6 l024, .cup 5 l025, .jw 4, .cup 7 l024,
@@ -803,6 +848,7 @@ def finalWord_3 : BWord Lab :=
   .cup 4 l014, .cup 3 l015, .cup 5 l135, .cup 2 l035, .cup 1 l034,
   .cap 1, .cap 2, .cap 4, .jw 2, .cap 2]
 
+/-- Piece 5 of 5 of the word `J3` leaves without the loop of `045` (`finalWord`). -/
 def finalWord_4 : BWord Lab :=
   [
   .jw 3, .X 3 false, .V 5 l034 l013, .W 5 l0134, .V 7 l013 l035,
@@ -828,12 +874,19 @@ def finalWord : BWord Lab := finalWord_0 ++ finalWord_1 ++ finalWord_2 ++ finalW
 the sense of the crossing of the joined word (`none`: matched stop, no crossing; `some d`: reversed stop, `X p d`), the
 position `p` and the cut `T`, `B` of the walked word at the stop. -/
 structure StepData where
+  /-- The run of the input word that the stop joins. -/
   e₀ : Lab
+  /-- The first leg of the stop `V p x y`. -/
   x : Lab
+  /-- The second leg of the stop `V p x y`. -/
   y : Lab
+  /-- The sense of the crossing of the joined word: `none` for a matched stop, `some d` for a reversed one. -/
   tw : Option Bool
+  /-- The position of the stop. -/
   p : ℕ
+  /-- The walked word before the stop. -/
   T : BWord Lab
+  /-- The walked word after the stop. -/
   B : BWord Lab
 
 /-- The stop word of a step: the walked word. -/
