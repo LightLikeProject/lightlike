@@ -1,5 +1,6 @@
 import Mathlib
 import Lightlike.Diagram.BandBoxRewrite
+import Lightlike.Diagram.BandFarComm
 import Lightlike.TemperleyLieb.CrossingRotate
 import Lightlike.TemperleyLieb.ReflectionQ
 import Lightlike.TemperleyLieb.CrossingInverse
@@ -338,17 +339,6 @@ theorem BWord.bandsFrom_append_right {l₁ l₁' : List L} (l₂ : List L) (w : 
     obtain ⟨bs, h1, h2⟩ := Option.bind_eq_some_iff.mp h
     rw [ih h1, Option.bind_some, BGenB.bands_append_right l₂ g h2]
 
-/-- **A word that runs on the bands `l₁` has the same operator on `l₁ ++ l₂`.** -/
-theorem BWord.evalFrom_append_right (a : kˣ) (ν : L → ℕ) {l₁ l₁' : List L} (l₂ : List L) (w : BWord L)
-    (h : BWord.bandsFrom l₁ w = some l₁') : BWord.evalFrom a ν (l₁ ++ l₂) w = BWord.evalFrom a ν l₁ w := by
-  induction w generalizing l₁' with
-  | nil => rfl
-  | cons g w ih =>
-    simp only [BWord.bandsFrom] at h
-    obtain ⟨bs, h1, h2⟩ := Option.bind_eq_some_iff.mp h
-    simp only [BWord.evalFrom, BWord.bandsFrom_append_right l₂ w h1, h1, Option.map_some, Option.getD_some,
-      BGenB.op_append_right a ν l₂ g h2, ih h1]
-
 /-- **Words on disjoint bands commute**: a word `p` running on the bands `l₁` (to `l₁'`, satisfying its conditions)
 and a word `r` on the bands `l₂` after them can be applied in either order:
 `[r moved past l₁'] ++ [p] = [p] ++ [r moved past l₁]` from the bands `l₁ ++ l₂` (Lean list order, head last). -/
@@ -360,8 +350,8 @@ theorem BWord.evalFrom_interchange (a : kˣ) (ν : L → ℕ) {l₁ l₁' l₂ l
   have hr' : BWord.bandsFrom (l₁ ++ l₂) (r.shiftIdx l₁.length) = some (l₁ ++ l₂') := by
     rw [BWord.bandsFrom_shiftIdx, hr]; rfl
   rw [BWord.evalFrom_append a ν _ hp', BWord.evalFrom_append a ν _ hr', BWord.evalFrom_shiftIdx,
-    BWord.evalFrom_shiftIdx, BWord.evalFrom_append_right a ν l₂ p hp,
-    BWord.evalFrom_append_right a ν l₂' p hp]
+    BWord.evalFrom_shiftIdx, BWord.evalFrom_append_right a ν l₂ hp,
+    BWord.evalFrom_append_right a ν l₂' hp]
   exact ((BWord.isTLWord_evalFrom a ν l₁ p hp hadm).passesAt _).symm
 
 /-- The bands after the two orders agree. -/
