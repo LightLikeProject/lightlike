@@ -9,7 +9,7 @@ import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TuraevViro.Hexagon
 import Lightlike.TuraevViro.FreeLoop
 import Lightlike.TuraevViro.Star24AfterChan
-import Lightlike.TuraevViro.Star24AfterChanQAdm
+import Lightlike.TuraevViro.Star24AfterCot
 
 /-!
 # The 2-4 move at `0123`: the three joins, the free loop and the case identity (statements; QU2 case 0123, steps 3 to 6)

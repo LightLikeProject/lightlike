@@ -1,4 +1,5 @@
 import Lightlike.TuraevViro.Star24AfterQAdm
+import Lightlike.TuraevViro.Star24AfterCot
 
 /-!
 # Every channel of a join is admissible where the star of `45` is admissible
@@ -138,23 +139,6 @@ lemma outTris_qAdm {r : ℕ} {ν : Lab → ℕ} (hout : star45OutAdm r ν) :
   · exact hp 2 (by decide) t ht
   · exact hp 3 (by decide) t ht
 
-/-- The cotree triads still pending at the step `k` of the joins: the triads of the tetrahedron weights of `0145`,
-`0245`, `0345` (two each, `cyTetWeight`) that neither an earlier step nor the step `k` itself sums. The step `k` sums its
-own channel triad `(e₀, x, y)`, which is therefore not listed. -/
-def cotTriads : Fin 6 → List (Lab × Lab × Lab) :=
-  ![[({0, 1, 5}, {1, 4, 5}, {0, 1, 4, 5}), ({0, 4, 5}, {0, 1, 4}, {0, 1, 4, 5}), ({0, 2, 5}, {2, 4, 5}, {0, 2, 4, 5}),
-      ({0, 4, 5}, {0, 2, 4}, {0, 2, 4, 5}), ({0, 4, 5}, {0, 3, 4}, {0, 3, 4, 5})],
-    [({0, 1, 5}, {1, 4, 5}, {0, 1, 4, 5}), ({0, 4, 5}, {0, 1, 4}, {0, 1, 4, 5}), ({0, 2, 5}, {2, 4, 5}, {0, 2, 4, 5}),
-      ({0, 4, 5}, {0, 2, 4}, {0, 2, 4, 5})],
-    [({0, 1, 5}, {1, 4, 5}, {0, 1, 4, 5}), ({0, 4, 5}, {0, 1, 4}, {0, 1, 4, 5}), ({0, 4, 5}, {0, 2, 4}, {0, 2, 4, 5})],
-    [({0, 1, 5}, {1, 4, 5}, {0, 1, 4, 5}), ({0, 4, 5}, {0, 1, 4}, {0, 1, 4, 5})],
-    [({0, 4, 5}, {0, 1, 4}, {0, 1, 4, 5})],
-    []]
-
-/-- **The pending cotree triads of the step `k` are admissible** within the level `r` at `ν`. -/
-def CotOK (r : ℕ) (k : Fin 6) (ν : Lab → ℕ) : Prop :=
-  ∀ t ∈ cotTriads k, qAdm r (ν t.1) (ν t.2.1) (ν t.2.2)
-
 /-- The check of the step `k` against a list `hyps` of hypothesis triads, for the kernel: every cap of the input word
 joins two bands of one face; every triple it reads is the channel triad `(e₀, x, y)` up to order, or a triad of `hyps`
 up to order that does not name the run `e₀`; and the run differs from both legs. -/
@@ -248,6 +232,10 @@ theorem chanOK_of_cotOK {r : ℕ} (k : Fin 6) (ν : Lab → ℕ) (hlev : ∀ F, 
       omega
     · rw [Function.update_of_ne h]
       exact hlev ℓ
+
+/-- **The hypothesis `ChanOKOfCotOK` of the joins holds** at every level: it is `chanOK_of_cotOK`. -/
+theorem chanOKOfCotOK_holds (r : ℕ) : ChanOKOfCotOK r :=
+  fun k ν hlev hout hcot => chanOK_of_cotOK k ν hlev hout hcot
 
 /-- **Wrong-input control: the cotree triads are needed.** Without the pending cotree triads, the check of the first
 step fails: some triple of its input word is then matched by no hypothesis. -/
