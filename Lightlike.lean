@@ -2779,6 +2779,7 @@ import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TuraevViro.HopfLinkRoot
 import Lightlike.TuraevViro.BandGlueRoot
 import Lightlike.TuraevViro.CraneYetterVertex
+import Lightlike.TuraevViro.CraneYetterPillow
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
 import Lightlike.TuraevViro.QSixJRegular
