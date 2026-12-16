@@ -12,7 +12,7 @@ labels of the complex (`Lab = Finset (Fin 6)`: triangles and tetrahedra).
 * `word45c` is `GlueTree.glueBand` of the table tree `tab45` (`word45c_eq_tab`, by `decide`): the table tree is the
   kind and kid data of `StarTree.toGlue` for `tree45` at the orientation `o33 (-1)` (the 4-simplex omitting `v` has
   `inv = (o33 (-1) ≠ 1)`, reflected at odd depth), the labels `faceLab`, `slotTet` of the sorted vertices. That
-  `toGlue` has this data is the statement `word45_eq_word45c` (in `Star24AfterJoins`).
+  `toGlue` has this data is a statement of the joins, not in this module.
 * The crossing senses of the templates are those of the kinds of the nodes (`d = !(kind n).inv`): the root `12345` and the
   child `01345` have orientation `-1` at `o33 (-1)`, so their `net15j` crossings are inverse (`X _ false`); the other two
   children have direct ones. (A transcription with every template crossing direct differs from `word45c` in exactly the

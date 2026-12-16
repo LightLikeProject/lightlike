@@ -4,7 +4,7 @@ import Lightlike.TuraevViro.Star24AfterWords
 /-!
 # The colouring of the star of `45`, the channels of a join and the admissibility of a word
 
-The definitions shared by the joins of the 2-4 move at `0123` (`Star24AfterJoins`) and the admissibility lemmas of the glued
+The definitions shared by the joins of the 2-4 move at `0123` and the admissibility lemmas of the glued
 word (`Star24AfterQAdm`): the colouring `sc45` of the star of `45` with the tree tetrahedra at `0`, the channels `joinChans`
 of two legs, and `ChanOK`, a word admissible and within the level at a colouring.
 -/

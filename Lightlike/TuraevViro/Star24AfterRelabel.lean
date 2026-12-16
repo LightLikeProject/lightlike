@@ -10,7 +10,7 @@ nodes (`GlueTree.glueBand_relabel`): it reads the kinds, the labels and the glue
 `tree45.toGlue` is the word of the table tree once the kinds (`kind45`: the orientation and the depth parity) and the glued
 children (`kid45`: the three children of the root, through the slots `4, 3, 2`, opened at the slot `4`, crossed for the slots
 of odd parity difference) of the two trees agree up to the numbering (`glueBand_tree45_eq_tab`). The generic part (`glueBand_relabel`,
-`starNum` and the label and child lemmas) is also used for the star of `0123` (`wordBefore_eq_tab`, `Star24AfterJoins`).
+`starNum` and the label and child lemmas) is also used for the star of `0123` (`wordBefore_eq_tab`).
 -/
 
 open Finset Lightlike.TemperleyLieb
