@@ -3,6 +3,7 @@ import Lightlike.TuraevViro.FusionRing
 import Lightlike.TuraevViro.Reflect.OrthFull
 import Lightlike.FourD.Tests
 import Lightlike.TuraevViro.CraneYetterDims
+import Lightlike.TuraevViro.CraneYetterThreeWeight
 
 /-!
 # The pillow identity of the Crane–Yetter vertex
@@ -109,9 +110,9 @@ def admI (r p q x : ℕ) : ℝ := if qAdm r p q x then 1 else 0
 lemma admI_cases (r p q x : ℕ) : admI r p q x = 0 ∨ admI r p q x = 1 := by
   unfold admI; split_ifs <;> simp
 
-lemma qAdm_perm {r p q x : ℕ} : qAdm r q p x ↔ qAdm r p q x := by
+private lemma qAdm_perm {r p q x : ℕ} : qAdm r q p x ↔ qAdm r p q x := by
   unfold qAdm Lightlike.Pentagon.Tri; omega
-lemma qAdm_perm' {r p q x : ℕ} : qAdm r q x p ↔ qAdm r p q x := by
+private lemma qAdm_perm' {r p q x : ℕ} : qAdm r q x p ↔ qAdm r p q x := by
   unfold qAdm Lightlike.Pentagon.Tri; omega
 
 lemma tlDelta_sq (r n : ℕ) : tlDelta r n ^ 2 = qnum r (n + 1) ^ 2 := by
@@ -344,13 +345,6 @@ lemma cyVertexAt_univ5_chan {r : ℕ} (hr : 2 ≤ r) (col : Finset (Fin 5) → �
   · exact absurd h1 h2
   · exact absurd h2 h1
   · simp
-
-lemma conj_qHalf (r : ℕ) : (starRingEnd ℂ) (qHalf r) = (qHalf r)⁻¹ := by
-  unfold qHalf
-  rw [← Complex.exp_conj, ← Complex.exp_neg]
-  congr 1
-  simp [map_div₀, map_ofNat]
-  ring
 
 lemma vPhase_mul_conj (r : ℕ) (col : Finset (Fin 5) → ℕ) : vPhase r col * (starRingEnd ℂ) (vPhase r col) = 1 := by
   have key : ∀ s P : ℤ, ((-1 : ℂ) ^ s * qHalf r ^ P) * (starRingEnd ℂ) ((-1 : ℂ) ^ s * qHalf r ^ P) = 1 := by
