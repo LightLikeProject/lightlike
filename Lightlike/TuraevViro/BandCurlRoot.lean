@@ -127,7 +127,7 @@ lemma entryCont_sh_Wop_self {s m n : ℕ} (θ₀ : ℝ) (h : s ≤ n) (hd : ∀ 
   have j3 := entryCont_jwAt (n := n + 2 * m) (s := m + s) θ₀ m (by omega) (fun j hj => hd j (by omega))
   exact (j1.mul c).mul (j2.mul j3)
 
-lemma entryCont_cross_inv {N j : ℕ} (hj : j + 2 ≤ N) (θ₀ : ℝ) :
+private lemma entryCont_cross_inv {N j : ℕ} (hj : j + 2 ≤ N) (θ₀ : ℝ) :
     EntryCont N N (fun θ => cross ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) j) θ₀ := by
   have e : (fun θ => cross ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) j) = fun θ =>
       ((aHalf θ : ℂˣ) : ℂ)⁻¹ • (1 : Module.End ℂ (ModelSpace ℂ)) + ((aHalf θ : ℂˣ) : ℂ) • modelE (qE θ) j := by
@@ -136,7 +136,7 @@ lemma entryCont_cross_inv {N j : ℕ} (hj : j + 2 ≤ N) (θ₀ : ℝ) :
   exact ((EntryCont.one N θ₀).smul continuous_coe_aHalf_inv.continuousAt).add
     ((entryCont_modelE hj θ₀).smul continuous_coe_aHalf.continuousAt)
 
-lemma entryCont_strandT_inv {N : ℕ} (θ₀ : ℝ) (s : ℕ) : ∀ n, s + n + 1 ≤ N →
+private lemma entryCont_strandT_inv {N : ℕ} (θ₀ : ℝ) (s : ℕ) : ∀ n, s + n + 1 ≤ N →
     EntryCont N N (fun θ => strandT ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) s n) θ₀ := by
   intro n
   induction n with
@@ -148,7 +148,7 @@ lemma entryCont_strandT_inv {N : ℕ} (θ₀ : ℝ) (s : ℕ) : ∀ n, s + n + 1
     rw [e]; exact (ih (by omega)).mul (entryCont_cross_inv (by omega) θ₀)
 
 /-- The inverse bundle crossing `X⁻(s; m, n)` has continuous entries in `θ` at the crossing parameter `aHalf θ`. -/
-lemma entryCont_bundleX_inv {N : ℕ} (θ₀ : ℝ) (s m : ℕ) : ∀ n, s + m + n ≤ N →
+private lemma entryCont_bundleX_inv {N : ℕ} (θ₀ : ℝ) (s m : ℕ) : ∀ n, s + m + n ≤ N →
     EntryCont N N (fun θ => bundleX ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) s m n) θ₀ := by
   intro n
   induction n with
