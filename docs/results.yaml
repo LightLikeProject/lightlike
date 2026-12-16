@@ -546,7 +546,8 @@
   area: Spin4
   file: Lightlike/Spin4/CoherentSuppression.lean
   decls: [Lightlike.Spin4.normSq_cohInt_le_exp, Lightlike.Spin4.cohInt_suppressed]
-  status: proven
+  status: partial
+  gap: "Livine–Speziale (30) is the leading-order rate, not a bound: the limit −(1/n) ln‖ι_{nK}‖² and its expansion NᵀH⁻¹N/2 + O(|N|³) are not proven; nor is the vanishing for unequal bivalent spins in (19)."
   tier: frontier
   source:
     refs:
@@ -673,7 +674,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/Move33.lean
   decls: [Lightlike.SpinFoam.amplitudeGF_move33, Lightlike.SpinFoam.amplitudeGF_move33_gauge]
-  status: proven
+  status: partial
+  gap: "Ooguri states the invariance of the unregularised partition function under the Alexander moves, up to multiplicative factors (p. 7); the Lean proves a finite-cutoff identity with explicit cutoff inequalities for the library's gauge-fixed sum; the removal of the cutoff and the gauge independence are not proved."
   tier: frontier
   source:
     refs:
@@ -687,7 +689,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/Move24Global.lean
   decls: [Lightlike.SpinFoam.amplitudeGF_move24, Lightlike.SpinFoam.IsGauge.move24, Lightlike.SpinFoam.amplitudeGF_move24_gauge, Lightlike.SpinFoam.amplitudeGF_move42_gauge]
-  status: proven
+  status: partial
+  gap: "Ooguri states the invariance of the unregularised partition function under all Alexander moves, the 2-4 move included (p. 7); the Lean proves a finite-cutoff identity under nine cutoff inequalities for the library's gauge-fixed sum; the removal of the cutoff and the gauge independence are not proved."
   tier: frontier
   source:
     refs:
@@ -701,7 +704,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/Move15Global.lean
   decls: [Lightlike.SpinFoam.Move15.amplitudeGF_move15, Lightlike.SpinFoam.Move15.isGauge_move15, Lightlike.SpinFoam.Move15.amplitudeGF_move15_gauge, Lightlike.SpinFoam.Move15.amplitudeGF_move51_gauge]
-  status: proven
+  status: partial
+  gap: "Ooguri states the invariance of the unregularised sum under the 1-5 move, whose divergent factor is regularised by a cutoff (p. 7); the Lean proves a finite-cutoff identity under the cutoff hypothesis Cut15 for the library's gauge-fixed sum; the removal of the cutoff and the gauge independence are not proved."
   tier: frontier
   source:
     refs:
@@ -715,7 +719,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/BarrettCrane.lean
   decls: [Lightlike.SpinFoam.BC.bcVertex_eq_sum, Lightlike.SpinFoam.BC.bcVertex_im, Lightlike.SpinFoam.BC.bcVertex_nonneg, Lightlike.SpinFoam.BC.abs_bcVertexBC, Lightlike.SpinFoam.BC.bcVertexBC_nonneg_of_even, Lightlike.SpinFoam.BC.bcVertexBC_nonpos_of_odd]
-  status: proven
+  status: partial
+  gap: "Baez–Christensen Lemma 4 is not proved: the sign (−1)^{2J} as a consequence of their signed node, and bcVertexBC equal to their signed contraction. The weights Π(2k_i + 1) of their eq. (1) follow from bcVertex_eq_sum with fifteenJSimplex_eq, up to the identification of the Lean fifteenJ with their θ = 1 graphical 15j symbol."
   tier: frontier
   source:
     refs:
@@ -3242,7 +3247,8 @@
   area: Spacetime
   file: Lightlike/Spacetime/EHManifold/GHYManifold.lean
   decls: [Lightlike.eh_ghy_variation_manifold]
-  status: proven
+  status: partial
+  gap: "The source's variation (4.4) uses the canonical boundary term 2∮K√|h|; the Lean's boundary term is given through an existentially chosen graph-chart atlas, with no partition-of-unity condition and no proof of atlas independence, so it is not shown to be the canonical term."
   tier: established
   source:
     refs:
@@ -7940,7 +7946,8 @@
   area: SpinFoam
   file: Lightlike/SpinFoam/BarrettCraneUnique.lean
   decls: [Lightlike.SpinFoam.BC.bcNode_unique, Lightlike.SpinFoam.BC.bcNode_hyp, Lightlike.SpinFoam.BC.sixJSym_extreme_ne_zero]
-  status: proven
+  status: partial
+  gap: "The source's uniqueness up to normalization holds for relativistic spin network vertices of every valence; the Lean covers valence four, and the general statement is not in the library. scalar_of_commute_chain (SpinFoam/ReisenbergerCore.lean) is the step (8)-(9) of the general argument, with the non-vanishing (13) as a hypothesis; tree bases for higher valence and the composite-leg step are missing."
   tier: frontier
   source:
     refs:
@@ -8889,7 +8896,8 @@
   area: Asymptotics
   file: Lightlike/Asymptotics/EPRL/Suppression15j.lean
   decls: [Lightlike.Asymptotics.EPRL.coh15j_suppression, Lightlike.Asymptotics.EPRL.coh15j_smul_eq_integral, Lightlike.Asymptotics.EPRL.contDiff_gaugeF_chartMap]
-  status: proven
+  status: partial
+  gap: "The source states the decay faster than any power of λ for boundary data with no solutions of the critical point equations (Section 2.3.2); the Lean assumes that the maxima form a finite set K with noncritical phase, and this hypothesis is not shown to follow from the absence of solutions."
   tier: frontier
   source: pending
   review: kernel-checked
