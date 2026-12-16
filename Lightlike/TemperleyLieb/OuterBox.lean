@@ -1076,4 +1076,86 @@ theorem OInv.box {w : List BGen} {N : ℕ} {P : Fin N → Prop} {st : GState} {o
     rw [show L + (boxW σ b).length = Y + 2 * m by rw [hK]; omega] at h3
     omega
 
+/-- With no edges, the components without a marked vertex are the unmarked vertices. -/
+lemma unmarked_noEdge {N : ℕ} (P : Fin N → Prop) : unmarked (oRel N [] P) P = upc N P 0 := by
+  have hiso : ∀ a b : Fin N, Relation.EqvGen (oRel N [] P) a b → b = a := fun a b h =>
+    eqvGen_eq_of_noEdge (fun z => ⟨fun h => by simp [oRel] at h, fun h => by simp [oRel] at h⟩) h
+  unfold unmarked upc
+  refine Nat.card_congr (Equiv.ofBijective (fun x => ⟨Quot.mk _ x.1,
+    fun y hy h => x.2.2 (hiso y x.1 (Quot.eqvGen_exact h) ▸ hy)⟩) ⟨?_, ?_⟩).symm
+  · intro a c h
+    exact Subtype.ext (hiso _ _ (Quot.eqvGen_exact (congrArg Subtype.val h))).symm
+  · rintro ⟨c, hc⟩
+    obtain ⟨x, rfl⟩ := Quot.exists_rep c
+    exact ⟨⟨x, Nat.zero_le _, fun hp => hc x hp rfl⟩, rfl⟩
+
+/-- **The wiring run computes the invariant**: for a word with boxes whose strand graph is `st` and whose wiring run
+is `o`, there are keys of the watched vertices for which `OInv` holds, for any marking `P` agreeing with the tags. -/
+theorem oRun_inv (hσ : σ.Valid) {N : ℕ} (P : Fin N → Prop) : ∀ (w : List BGen) (st : GState) (o : ORun),
+    (boxesW w).Nodup → (substW σ w).length ≤ N →
+    (∀ x : Fin N, x.1 < (substW σ w).length → (P x ↔ (tagAt σ w x.1).isSome)) →
+    gRun (substW σ w) = some st → oRun σ w = some o → ∃ k, OInv σ w N P st o k
+  | [], st, o, _, _, _, hst, ho => by
+    simp only [substW, gRun, Option.some.injEq] at hst
+    simp only [oRun, Option.some.injEq] at ho
+    subst hst ho
+    have h0 : ∀ x : ℕ, ¬ x < (substW σ []).length := fun x h => by simp [substW] at h
+    refine ⟨fun _ => .inr 0, rfl, fun s h => absurd h (Nat.not_lt_zero _), fun s h => absurd h (Nat.not_lt_zero _),
+      fun e he => by simp at he, fun e he => by simp at he, fun u v hu _ => absurd hu.1 (h0 _),
+      fun s h => absurd h (Nat.not_lt_zero _), fun x _ hx => absurd hx (h0 _), fun x hx => absurd hx.1 (h0 _),
+      fun x _ hx => absurd hx (h0 _), fun x hx => absurd hx.1 (h0 _), fun x hx => absurd hx.1 (h0 _),
+      fun c => Or.inl (by simp), ?_⟩
+    simp only [substW, List.length_nil, List.countP_nil, mul_zero, add_zero, zero_add]
+    rw [unmarked_noEdge]
+  | g :: w, st, o, hnd, hN, hP, hst, ho => by
+    rw [substW, gRun_append] at hst
+    obtain ⟨st0, hst0, hst⟩ := Option.bind_eq_some_iff.1 hst
+    simp only [oRun] at ho
+    obtain ⟨o0, ho0, ho⟩ := Option.bind_eq_some_iff.1 ho
+    have hlen : (substW σ (g :: w)).length = (substW σ w).length + (piece σ g).length := by
+      simp only [substW, List.length_append]; omega
+    have hnd0 : (boxesW w).Nodup := by
+      cases g with
+      | box b s => exact (List.nodup_cons.1 hnd).2
+      | _ => exact hnd
+    have hP0 : ∀ x : Fin N, x.1 < (substW σ w).length → (P x ↔ (tagAt σ w x.1).isSome) := fun x hx => by
+      rw [hP x (by omega), tagAt_cons_lt σ g w hx]
+    obtain ⟨k0, I⟩ := oRun_inv hσ P w st0 o0 hnd0 (by omega) hP0 hst0 ho0
+    cases g with
+    | cup i =>
+      simp only [oStep] at ho
+      split_ifs at ho with hi
+      · cases ho
+        simp only [piece, gRunFrom, List.length_nil, Nat.add_zero, Option.bind_some, gStep] at hst
+        split_ifs at hst with hi'
+        · cases hst
+          simp only [piece, List.length_singleton] at hlen
+          exact ⟨_, I.cup hi' (by omega) fun x hx => hP x (by omega)⟩
+    | cap p =>
+      simp only [oStep] at ho
+      split_ifs at ho with hp
+      · cases ho
+        simp only [piece, gRunFrom, List.length_nil, Nat.add_zero, Option.bind_some, gStep] at hst
+        split_ifs at hst with hp'
+        · cases hst
+          simp only [piece, List.length_singleton] at hlen
+          exact I.cap hp' (by omega) fun x hx => hP x (by omega)
+    | box b s =>
+      simp only [oStep] at ho
+      split_ifs at ho with hfit
+      · cases ho
+        obtain ⟨st', k', hrun, I'⟩ := I.box hσ (I.len ▸ hfit) (List.nodup_cons.1 hnd).1 hN hP
+        rw [hrun, Option.some.injEq] at hst
+        subst hst
+        exact ⟨k', I'⟩
+
+/-- Non-vacuity: a cup closed by a box that caps two strands satisfies the hypotheses of `oRun_inv`, which gives its
+invariant. -/
+example : ∃ st o k, OInv capBox [.box 0 0, .cup 0] (substW capBox [.box 0 0, .cup 0]).length
+    (fun x => (tagAt capBox [.box 0 0, .cup 0] x.1).isSome) st o k := by
+  have hv : capBox.Valid := fun _ => ⟨_, rfl, rfl⟩
+  obtain ⟨st, hst⟩ : ∃ st, gRun (substW capBox [.box 0 0, .cup 0]) = some st := ⟨_, rfl⟩
+  obtain ⟨o, ho⟩ : ∃ o, oRun capBox [.box 0 0, .cup 0] = some o := ⟨_, rfl⟩
+  exact ⟨st, o, oRun_inv hv _ _ st o (by decide) le_rfl (fun _ _ => Iff.rfl) hst ho⟩
+
 end Lightlike.TemperleyLieb

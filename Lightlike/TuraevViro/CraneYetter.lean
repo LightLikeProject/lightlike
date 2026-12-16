@@ -91,7 +91,14 @@ variable {V : Type*} [LinearOrder V]
 /-- **The vertex of a 4-simplex `s`** of a coloured complex (`col` colours the triangles and the tetrahedra): the closed
 form `cyVertexLoc` on the sorted vertices of `s`, complex conjugated if the orientation `o` of `s` is not `1`
 (Crane–Kauffman–Yetter, p. 20: the mirror image of the diagram on a 4-simplex whose vertex order induces the other
-orientation). It is `0` unless `s` has five vertices. -/
+orientation). It is `0` unless `s` has five vertices.
+
+Convention: `cyVertexLoc` agrees numerically with the network of Fig. 23 evaluated at `A⁻¹`
+(`a = e^{-iπ/(2r)}`, where Crane–Kauffman–Yetter take `A = e^{iπ/(2r)}`; `CraneYetterNet15j.lean`,
+the proof of that equality is separate work), so a simplex of orientation `1` receives the mirror
+network, the opposite of p. 20 read literally. This is the choice for which the state sum of the
+9-vertex `CP²` with the orientation `oCP2` is the closed formula of Crane–Kauffman–Yetter with
+`κ^{+1}` (`craneYetter_three_cp2`, `CraneYetterCP2Sum.lean`). -/
 noncomputable def cyVertexAt (r : ℕ) (col : Finset V → ℕ) (s : Finset V) (o : ℤ) : ℂ :=
   if h : #s = 5 then
     let v := s.orderEmbOfFin h
