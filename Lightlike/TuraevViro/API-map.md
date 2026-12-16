@@ -196,6 +196,8 @@ colours F of the blocks b, c with both new triads within the level of the F-move
 
 At each of the six steps of the joins of the star of `45`, the input word `chainIn k` is admissible and within the level at every channel of the run, whenever the four vertices of the star are admissible at a colouring `μ` that agrees with the colouring of the step away from the summed labels, the run and the tree tetrahedra (`TV.chainIn_chanOK_of_qAdm`, by a kernel check `TV.chanCheck_ok` against the vertex triads `srcTris`) [121].
 
+The same holds for any colouring of a step within the level, with no label assumed zero, whenever the sixteen outer triads of the star of `45` (`TV.star45OutAdm`, as the list `TV.outTris`) and the cotree triads still pending at that step (`TV.CotOK`, the list `TV.cotTriads`) are admissible (`TV.chanOK_of_cotOK`, by the kernel checks `TV.cotCheck_ok`; dropping either hypothesis list fails the check) [121].
+
 ## Lean References
 
 1. Lightlike/TuraevViro/QNumber.lean - `TV.qnum`, `TV.qnum_pos`
@@ -380,7 +382,7 @@ At each of the six steps of the joins of the star of `45`, the input word `chain
 119. Lightlike/TuraevViro/Star33BeforeGateVanish.lean - `TV.star33JoinWord_eq_zero`
 120. Lightlike/TuraevViro/Verlinde.lean - `TV.verlinde`, `TV.fusion_assoc`, `TV.sum_hopf_mul_hopf`, `TV.fusion_chi`
 121. Lightlike/TuraevViro/Star24AfterChanQAdm.lean - `TV.chainIn_chanOK_of_qAdm`, `TV.chanCheck_ok`, `TV.zeroed`,
-   `TV.chanEx_hyps`
+   `TV.chanEx_hyps`, `TV.chanOK_of_cotOK`, `TV.cotCheck_ok`, `TV.CotOK`, `TV.cotTriads`, `TV.outTris`, `TV.outTris_qAdm`
 
 ## References
 
