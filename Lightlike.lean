@@ -3049,6 +3049,7 @@ import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
 import Lightlike.Diagram.BandBlockPass
 import Lightlike.Diagram.BandCurl
+import Lightlike.TuraevViro.BandCurlRoot
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandJwAbsorb
 import Lightlike.Diagram.BandVertexTurn
