@@ -266,8 +266,8 @@ theorem hasDerivAt_sorkinAngle (ha : HasDerivAt a a' 0) (hb : HasDerivAt b b' 0)
   have hL := eventually_lightRays ha.continuousAt hb.continuousAt hm.continuousAt hP hm0
   refine ((hasDerivAt_boostPart ha hb hm hP hgap).ofReal_comp.sub_const
     (((π / 2 * (lightRays (a 0) (b 0) (m 0) : ℝ) : ℝ) : ℂ) * Complex.I)).congr_of_eventuallyEq ?_
-  filter_upwards [hL] with τ hτ
-  simp only [sorkinAngle, hτ]
+  filter_upwards [hL, (ha.continuousAt.mul hb.continuousAt).eventually_ne hP] with τ hτ hτ0
+  simp only [sorkinAngle_of_ne hτ0, hτ]
 
 end Calculus
 

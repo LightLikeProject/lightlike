@@ -30,7 +30,7 @@ Future-inextendible causal curves with a limit point have a future-inextendible 
 10. Lightlike/Spacetime/Causal/SmoothOrientation.lean - `Causal.exists_smooth_field`
 11. Lightlike/Spacetime/Causal/ConeConvex.lean - `IsLorentzianForm.convex_futureTimelike`
 12. Lightlike/Spacetime/Causal/CurveMargin.lean - `Causal.isFutureTimelikeCurve_of_contMDiffOn`, `Causal.isLocallyLipschitzOn_of_contMDiffOn`
-13. Lightlike/Spacetime/Causal/MinkowskiCauchy.lean - `Causal.minkowski_slice_isCauchySurface`
+13. Lightlike/Spacetime/Causal/MinkowskiCauchy.lean - `Causal.minkowski_timeSlice_isCauchySurface`, `Causal.minkowski_slice_isCauchySurface`
 14. Lightlike/Spacetime/Causal/CauchyDomain.lean - `Causal.isCauchySurface_of_domainDep_eq_univ`
 15. Lightlike/Spacetime/Causal/IntegralCurves.lean - `Causal.curveMax_not_hasFutureEndpoint`, `Causal.isFutureTimelikeCurve_of_integralCurve`
 16. Lightlike/Spacetime/Causal/Extension.lean - `Causal.exists_inextendible_of_timelike`, `Causal.IsCauchySurface.isAchronal_of_boundaryless`

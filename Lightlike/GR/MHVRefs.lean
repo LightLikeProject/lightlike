@@ -9,6 +9,15 @@ Changing the reference spinor of the polarization of one gluon shifts it by a mu
 (`bgAmplitude_update_add_mom`: multilinearity and the Ward identity). Doing this leg by leg shows that the amplitude
 with the polarizations `ε_±(p_t; q_t)` is independent of the references (`bgAmplitude_refs`), for conserved null
 momenta, nonvanishing channel propagators and nonvanishing reference brackets.
+
+The three-gluon amplitudes with general references are `bgAmplitude_three_mmp_gen` and `bgAmplitude_three_ppm_gen`
+(`MHVThreeGen.lean`).
+
+The vanishing for any references, `bgAmplitude_allPlus_refs` and `bgAmplitude_oneMinus_refs`, reduces to the
+common-reference forms `Lightlike.SpinorHelicity.bgAmplitude_eq_zero_of_angle`,
+`Lightlike.SpinorHelicity.bgAmplitude_allPlus` and `Lightlike.SpinorHelicity.bgAmplitude_oneMinus` in
+Lightlike/GR/MHVVanishing.lean (imported here), with the shift invariance
+`Lightlike.SpinorHelicity.bgAmplitude_update_add_mom` in Lightlike/GR/FeynmanWard.lean (imported by MHVVanishing.lean).
 -/
 
 open Matrix
@@ -171,5 +180,64 @@ theorem bgAmplitude_three_mpm_refs (l lt qS qA : ℕ → Fin 2 → ℂ)
       subst this; exact ⟨hqa, hqa⟩)]
   exact bgAmplitude_three_mpm (fun i : Fin 3 => l i) (fun i : Fin 3 => lt i) h (qS 0) (qA 1) p _
     (hp 0) (hp 1) (hp 2) (by simp [polRef]) (by simp [polRef]) (by simp [polRef]) hq02 hq0 hqa a01 a12
+
+/-! ### The vanishing amplitudes for any reference spinors -/
+
+/-- A reference spinor with nonvanishing angle brackets against finitely many nonzero angle spinors: `(1, c)` for `c`
+off the finitely many ratios `lt₁/lt₀`. -/
+lemma exists_angleBr_ne_zero (lt : ℕ → Fin 2 → ℂ) (N : ℕ) (h : ∀ t ≤ N, lt t ≠ 0) :
+    ∃ qa : Fin 2 → ℂ, ∀ t ≤ N, angleBr qa (lt t) ≠ 0 := by
+  classical
+  obtain ⟨c, hc⟩ := Infinite.exists_notMem_finset ((Finset.range (N + 1)).image fun t => lt t 1 / lt t 0)
+  refine ⟨![1, c], fun t ht => ?_⟩
+  rw [angleBr_eq]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, one_mul]
+  intro h0
+  by_cases h00 : lt t 0 = 0
+  · apply h t ht
+    funext i
+    fin_cases i
+    · exact h00
+    · simpa [h00] using h0
+  · apply hc
+    refine Finset.mem_image.2 ⟨t, Finset.mem_range.2 (by omega), ?_⟩
+    field_simp
+    linear_combination h0
+
+/-- **The all-plus amplitude vanishes for any reference spinors** (Dixon (38), Elvang-Huang (2.108)): with the
+polarizations `ε₊(p_t; q_t)` and references `⟨q_t|` chosen independently for each gluon, for conserved null momenta and
+nonvanishing channel propagators. -/
+theorem bgAmplitude_allPlus_refs (m : ℕ) (l lt qA : ℕ → Fin 2 → ℂ) (p : ℕ → Fin 4 → ℂ)
+    (hp : ∀ t, p t = nullMom (l t) (lt t)) (hcons : momRange p 0 (m + 2) = 0)
+    (hprop : ∀ c d, c < d → d ≤ m + 1 → ¬ (c = 0 ∧ d = m + 1) →
+      mdot (momRange p c d) (momRange p c d) ≠ 0)
+    (hA : ∀ t ≤ m + 2, angleBr (qA t) (lt t) ≠ 0) :
+    bgAmplitude m p (fun t => epsPlus (l t) (lt t) (qA t)) = 0 := by
+  classical
+  obtain ⟨qa, hqa⟩ := exists_angleBr_ne_zero lt (m + 2) fun t ht h0 => hA t ht (by rw [h0, angleBr_eq]; simp)
+  have hpol : ∀ q : ℕ → Fin 2 → ℂ,
+      polRef (fun _ => False) l lt q q = fun t => epsPlus (l t) (lt t) (q t) := fun q => by
+    funext t; simp [polRef]
+  rw [← hpol qA, bgAmplitude_refs m (fun _ => False) l lt qA qA (fun _ => qa) (fun _ => qa) p hp hcons hprop
+    (fun t _ hn => hn.elim) (fun t ht _ => ⟨hA t ht, hqa t ht⟩), hpol]
+  exact bgAmplitude_eq_zero_of_angle m p _ qa fun t _ => inV_epsPlus _ _ _
+
+/-- **The single-minus amplitude vanishes for any reference spinors** (Dixon (38), Elvang-Huang (2.108)): negative
+gluon `k` with reference `|q_k]`, positive gluons with references `⟨q_t|`, all chosen independently, for conserved null
+momenta, nonvanishing channel propagators and `⟨k t⟩ ≠ 0`. -/
+theorem bgAmplitude_oneMinus_refs (m k : ℕ) (l lt qS qA : ℕ → Fin 2 → ℂ) (p : ℕ → Fin 4 → ℂ)
+    (hp : ∀ t, p t = nullMom (l t) (lt t)) (hcons : momRange p 0 (m + 2) = 0)
+    (hprop : ∀ c d, c < d → d ≤ m + 1 → ¬ (c = 0 ∧ d = m + 1) →
+      mdot (momRange p c d) (momRange p c d) ≠ 0)
+    (hS : squareBr (qS k) (l k) ≠ 0) (hA : ∀ t ≤ m + 2, t ≠ k → angleBr (qA t) (lt t) ≠ 0)
+    (hkt : ∀ t ≤ m + 2, t ≠ k → angleBr (lt k) (lt t) ≠ 0) :
+    bgAmplitude m p (polRef (· = k) l lt qS qA) = 0 := by
+  classical
+  rw [bgAmplitude_refs m (· = k) l lt qS qA qS (fun _ => lt k) p hp hcons hprop
+    (fun t _ hn => by subst hn; exact ⟨hS, hS⟩) (fun t ht hn => ⟨hA t ht hn, hkt t ht hn⟩)]
+  refine bgAmplitude_eq_zero_of_angle m p _ (lt k) fun t _ => ?_
+  by_cases htk : t = k
+  · dsimp only [polRef]; rw [if_pos htk]; subst htk; exact inV_epsMinus _ _ _
+  · dsimp only [polRef]; rw [if_neg htk]; exact inV_epsPlus _ _ _
 
 end Lightlike.SpinorHelicity

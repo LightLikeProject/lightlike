@@ -26,7 +26,8 @@ def areaSqMap (s : Fin 10 → ℝ) : Fin 10 → ℝ := fun t => areaSq s t
 def sReg : Fin 10 → ℝ := fun _ => 1
 
 theorem areaSqMap_local_inj :
-    ∃ U ∈ 𝓝 sReg, Set.InjOn areaSqMap U ∧ areaSqMap '' U ∈ 𝓝 (areaSqMap sReg)
+    ∃ U ∈ 𝓝 sReg, IsOpen U ∧ Set.InjOn areaSqMap U ∧ IsOpen (areaSqMap '' U) ∧
+      areaSqMap '' U ∈ 𝓝 (areaSqMap sReg)
 theorem area_local_inj : ∃ U ∈ 𝓝 sReg, Set.InjOn area U
 ```
 

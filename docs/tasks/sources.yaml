@@ -186,6 +186,10 @@ references:
     cite: "E.-A. Kontou and K. Sanders, Energy conditions in general relativity and quantum field theory, Class. Quantum Grav. 37 (2020) 193001"
     title: "Energy conditions in general relativity and quantum field theory"
     arxiv: "2003.01815"
+  minguzzi-sanchez-2008:
+    cite: "E. Minguzzi and M. Sánchez, The causal hierarchy of spacetimes, in Recent developments in pseudo-Riemannian geometry, ESI Lect. Math. Phys., EMS (2008) 299-358"
+    title: "The causal hierarchy of spacetimes"
+    arxiv: gr-qc/0609119
   cky-1997:
     cite: "L. Crane, L. H. Kauffman and D. N. Yetter, State-sum invariants of 4-manifolds, J. Knot Theory Ramifications 6 (1997) 177-234"
     title: "State-Sum Invariants of 4-Manifolds I"
@@ -222,10 +226,37 @@ references:
     cite: "J. McCleary, A First Course in Topology: Continuity and Dimension, Student Mathematical Library 31, American Mathematical Society (2006)"
     title: "A First Course in Topology"
     doi: 10.1090/stml/031
+    fulltext: https://pages.vassar.edu/mccleary/files/2011/04/FinalChapter9.pdf
+    edition: "the author's lecture-notes version of Chapter 9 only (Vassar College, 2011); its numbering and page numbers are not checked against the printed book"
+    sha256: a0c85a66099f70229963cce47e5ea08ed5f8e97bda71119361d3c17337beb956
   thomassen-1992:
     cite: "C. Thomassen, The Jordan-Schönflies theorem and the classification of surfaces, Amer. Math. Monthly 99 (1992) 116-130"
     title: "The Jordan-Schönflies Theorem and the Classification of Surfaces"
     doi: 10.1080/00029890.1992.11995820
+  kupitz-martini-perles-2010:
+    cite: "Y. S. Kupitz, H. Martini and M. A. Perles, On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane, arXiv:1012.3541 (2010)"
+    title: "On the polygonal diameter of the interior, resp. exterior, of a simple closed polygon in the plane"
+    arxiv: "1012.3541"
+  radchenko-2010:
+    cite: "D. Radchenko, On two-dimensional shape-preserving approximation, arXiv:1010.5448 (2010)"
+    title: "On two-dimensional shape-preserving approximation"
+    arxiv: "1010.5448"
+  bouchitte-2006:
+    cite: "G. Bouchitté, Convex analysis and duality, Encyclopedia of Mathematical Physics (2006) 642-652, arXiv:2004.09330"
+    title: "Convex analysis and duality"
+    arxiv: "2004.09330"
+  jackson-kempf-morales-2017:
+    cite: "D. M. Jackson, A. Kempf and A. H. Morales, A robust generalization of the Legendre transform for QFT, arXiv:1612.00462"
+    title: "A robust generalization of the Legendre transform for QFT"
+    arxiv: "1612.00462"
+  lalwani-2014:
+    cite: "K. Lalwani, Triangulation and classification of 2-manifolds, M.Phil. dissertation, University of Delhi (2014), arXiv:1407.8478"
+    title: "Triangulation and classification of 2-manifolds"
+    arxiv: "1407.8478"
+  cunningham-zach-friedl-2026:
+    cite: "G. Cunningham, D. Zach and S. Friedl, Formalizing abstract simplicial complexes and stellar subdivisions in Lean, arXiv:2607.10216 (2026)"
+    title: "Formalizing Abstract Simplicial Complexes & Stellar Subdivisions in Lean"
+    arxiv: "2607.10216"
   klazar-2026:
     cite: "M. Klazar, Thomassen's proof and Filippov's proof of the Weak Jordan Theorem, arXiv:2604.04296 (2026)"
     title: "Thomassen's proof and Filippov's proof of the Weak Jordan Theorem"
@@ -405,6 +436,14 @@ references:
     cite: "A. Cannas da Silva, Lectures on Symplectic Geometry, Lecture Notes in Math. 1764, Springer (2001)"
     title: "Lectures on Symplectic Geometry"
     doi: 10.1007/978-3-540-45330-7
+  robbin-salamon-2013:
+    cite: "J. W. Robbin and D. A. Salamon, Introduction to Differential Geometry, lecture notes, ETH Zürich (version of 18 March 2013); published as Springer Studium Mathematik (2022)"
+    title: "Introduction to Differential Geometry"
+    isbn: "9783662643396"
+    fulltext: https://people.math.wisc.edu/~jwrobbin/Do_Carmo/diffgeo.pdf
+    edition: "the authors' lecture notes of 18 March 2013, posted by the first author; its theorem and page numbers are not those of the 2022 book"
+    sha256: 64e617617ff79776f3cc5d7f15f16f7c041b6ceef3de4772eab0bee9ca09660c
+    page_offset: 8
   holst-1996:
     cite: "S. Holst, Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action, Phys. Rev. D 53 (1996) 5966"
     title: "Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action"
@@ -537,6 +576,10 @@ references:
     cite: "S. Johnston, Feynman propagator for a free scalar field on a causal set, Phys. Rev. Lett. 103 (2009) 180401"
     title: "Feynman Propagator for a Free Scalar Field on a Causal Set"
     arxiv: "0909.0944"
+  fewster-2018:
+    cite: "C. J. Fewster, The art of the state, Int. J. Mod. Phys. D 27 (2018) 1843007"
+    title: "The art of the state"
+    arxiv: "1803.06836"
   aas-2012:
     cite: "N. Afshordi, S. Aslanbeigi and R. D. Sorkin, A distinguished vacuum state for a quantum field in a curved spacetime, JHEP 08 (2012) 137"
     title: "A Distinguished Vacuum State for a Quantum Field in a Curved Spacetime: Formalism, Features, and Cosmology"
@@ -1148,6 +1191,20 @@ references:
     fulltext: https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf
     edition: "the author's preliminary online version of GSM 140 (AMS 2012); its page numbers are not the printed ones"
     sha256: 362433156525216abf596c17ce843204510e96d57afa4284a37c7aa5a9ffc36e
+  hatcher-2002:
+    cite: "A. Hatcher, Algebraic Topology, Cambridge University Press (2002)"
+    title: "Algebraic Topology"
+    isbn: "9780521795401"
+    fulltext: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+    edition: "the author's online version, posted with the publisher's permission; its printed page numbers are those of the 2002 book"
+    sha256: bebb3032bf9021b956da3bd070eb6c67dc662cf849be9cdf6679f677560e5618
+  gotay-nester-1980:
+    cite: "M. J. Gotay and J. M. Nester, Generalized constraint algorithm and special presymplectic manifolds, in: Geometric Methods in Mathematical Physics, Lecture Notes in Mathematics 775, Springer (1980), 78-104"
+    title: "Generalized constraint algorithm and special presymplectic manifolds"
+    doi: "10.1007/BFb0092022"
+    fulltext: https://pims.math.ca/~gotay/Lowell.pdf
+    edition: "the authors' typescript copy of LNM 775 (1980) 78-104; printed page numbers"
+    sha256: 4d5f39ddc6611d134e49b99962ed46017b639ef8abdd51df8ece706640476739
   berglund-2001:
     cite: "N. Berglund, Geometrical Theory of Dynamical Systems, lecture notes, ETH Zürich (2001), arXiv:math/0111177"
     title: "Geometrical Theory of Dynamical Systems"
@@ -1192,6 +1249,10 @@ references:
     cite: "P. Martinetti, From Monge to Higgs: a survey of distance computations in noncommutative geometry (2016)"
     title: "From Monge to Higgs: a survey of distance computations in noncommutative geometry"
     arxiv: "1604.00499"
+  gentle-2004:
+    cite: "Adrian P. Gentle, Regge calculus: a unique tool for numerical relativity, arXiv:gr-qc/0408006 (2004)"
+    title: "Regge calculus: a unique tool for numerical relativity"
+    arxiv: "gr-qc/0408006"
   gerard-2019:
     cite: "C. Gérard, Microlocal analysis of quantum fields on curved spacetimes, ESI Lectures in Mathematics and Physics, EMS (2019)"
     title: "Microlocal analysis of quantum fields on curved spacetimes"
@@ -1208,6 +1269,10 @@ references:
     cite: "Y. U. Taylor and C. T. Woodward, 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra (2005)"
     title: "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra"
     arxiv: math/0305113
+  barrett-garcia-islas-martins-2007:
+    cite: "J. W. Barrett, J. M. García-Islas and J. Faria Martins, Observables in the Turaev-Viro and Crane-Yetter models (2007)"
+    title: "Observables in the Turaev-Viro and Crane-Yetter models"
+    arxiv: math/0411281
   crane-yetter-1993:
     cite: "L. Crane and D. Yetter, A categorical construction of 4D topological quantum field theories (1993)"
     title: "A categorical construction of 4D TQFTs"
@@ -1309,6 +1374,7 @@ milestones:
     refs:
       - {ref: carroll-1997, location: "eq. (4.72)", check: "Weak Energy Condition"}
       - {ref: hawking-ellis-1973, location: "Chapter: The physical significance of curvature|10.1017/CBO9780511524646.005"}
+      - {ref: curiel-2014, location: "§2.1"}
   GE15:
     class: sourced
     refs:
@@ -1610,6 +1676,8 @@ milestones:
     refs:
       - {ref: henneaux-teitelboim-1992, location: "Chapter: CHAPTER ONE. CONSTRAINED HAMILTONIAN SYSTEMS|10.1515/9780691213866-004"}
       - {ref: cannas-da-silva-2001, location: "Chapter: The Marsden-Weinstein-Meyer Theorem|10.1007/978-3-540-45330-7_23"}
+      - {ref: robbin-salamon-2013, location: "Theorem 1.36, p. 18"}
+      - {ref: robbin-salamon-2013, location: "Theorem 1.40, p. 20"}
   GC5:
     class: sourced
     refs:
@@ -2032,6 +2100,8 @@ milestones:
     class: sourced
     refs:
       - {ref: dms-1997, location: "Chapter: The Operator Formalism|10.1007/978-1-4612-2256-9_6"}
+      - {ref: ginsparg-1988, location: "Section 3.1", check: "central charge"}
+      - {ref: ginsparg-1988, location: "Section 3.3", check: "Virasoro algebra"}
   CF3:
     class: sourced
     refs:
@@ -2350,6 +2420,7 @@ milestones:
     class: sourced
     refs:
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (1)", check: "deficit angles"}
+      - {ref: dittrich-freidel-speziale-2007, location: "eq. (33)", check: "zero deficit angles"}
       - {ref: dittrich-freidel-speziale-2007, location: "eq. (7)", check: "dihedral angles"}
       - {ref: brw-1999, location: "eq. (6)", check: "Jacobian"}
   SF3:

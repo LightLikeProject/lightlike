@@ -23,6 +23,10 @@ the complexes with vertices in `V ⊕ ℕ`.
   one of its 2-3, 3-2, 1-4 and 4-1 moves.
 * `pachner3`: **stellar-equivalent closed combinatorial 3-manifolds are related by chains of 2-3,
   3-2, 1-4 and 4-1 moves on `Complex3`**, and conversely.
+
+The statement in every dimension, with PL homeomorphism (Lickorish 1999, Theorem 5.9), is
+`Lightlike.PL.SComplex.pachner_plHomeomorphic` in `Lightlike/PL/PachnerPL.lean`; `pachner3` and `pachner4`
+are its cases `n = 3` and `n = 4` in the move language of the Ponzano-Regge and 4D files.
 -/
 
 open Finset Lightlike.FourD

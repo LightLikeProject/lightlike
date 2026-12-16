@@ -178,9 +178,21 @@ theorem isEuclid_smul_iff (l : Fin 6 → ℝ) {c : ℝ} (hc : 0 < c) :
 
 /-! ## The lengths of the Ponzano–Regge limit -/
 
+/-- The direction `m_λ = l + 1/(2λ)` of the lengths `λl + ½`, for real lengths `l`. -/
+noncomputable def lengthsDirR (l : Fin 6 → ℝ) (lam : ℕ) : Fin 6 → ℝ :=
+  fun e => l e + 1 / (2 * lam)
+
 /-- The direction `m_λ = j + 1/(2λ)` of the lengths `ℓ = λj + ½`. -/
 noncomputable def lengthsDir (j : Fin 6 → ℕ) (lam : ℕ) : Fin 6 → ℝ :=
   fun e => (j e : ℝ) + 1 / (2 * lam)
+
+/-- The lengths `λ l + ½` are `λ • m_λ` with `m_λ = l + 1/(2λ)`, for `λ ≠ 0`. -/
+theorem lengths_eq_smulR (l : Fin 6 → ℝ) {lam : ℕ} (hlam : lam ≠ 0) :
+    (fun e => (lam : ℝ) * l e + 1 / 2) = (lam : ℝ) • lengthsDirR l lam := by
+  have h : (lam : ℝ) ≠ 0 := by exact_mod_cast hlam
+  funext e
+  simp only [lengthsDirR, Pi.smul_apply, smul_eq_mul]
+  field_simp
 
 /-- `PR.lengths j λ = λ • m_λ` for `λ ≠ 0`. -/
 theorem lengths_eq_smul (j : Fin 6 → ℕ) {lam : ℕ} (hlam : lam ≠ 0) :
@@ -190,15 +202,19 @@ theorem lengths_eq_smul (j : Fin 6 → ℕ) {lam : ℕ} (hlam : lam ≠ 0) :
   simp only [PR.lengths, lengthsDir, Pi.smul_apply, smul_eq_mul]
   field_simp
 
-/-- `m_λ = j + 1/(2λ) → j` as `λ → ∞`. -/
-theorem tendsto_lengthsDir (j : Fin 6 → ℕ) :
-    Tendsto (lengthsDir j) atTop (𝓝 fun e => (j e : ℝ)) := by
+/-- `m_λ = l + 1/(2λ) → l` as `λ → ∞`. -/
+theorem tendsto_lengthsDirR (l : Fin 6 → ℝ) : Tendsto (lengthsDirR l) atTop (𝓝 l) := by
   rw [tendsto_pi_nhds]
   intro e
   have h : Tendsto (fun lam : ℕ => 1 / (2 * (lam : ℝ))) atTop (𝓝 0) := by
     simp only [one_div, mul_inv]
     simpa using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (2⁻¹ : ℝ)
-  simpa [lengthsDir] using h.const_add (j e : ℝ)
+  simpa [lengthsDirR] using h.const_add (l e)
+
+/-- `m_λ = j + 1/(2λ) → j` as `λ → ∞`. -/
+theorem tendsto_lengthsDir (j : Fin 6 → ℕ) :
+    Tendsto (lengthsDir j) atTop (𝓝 fun e => (j e : ℝ)) :=
+  tendsto_lengthsDirR fun e => (j e : ℝ)
 
 /-- The face sums are continuous in the edge lengths. -/
 lemma continuous_faceSum (i : Fin 4) : Continuous fun l : Fin 6 → ℝ => faceSum l i := by

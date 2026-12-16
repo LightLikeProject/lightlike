@@ -125,6 +125,36 @@ theorem no_invariant_form_smooth_boundary
   rw [h3] at h2
   simp at h2
 
+/-- **On all smooth functions, no positive definite form has `F = d/dx` skew**, for every
+parameter: with `u = x` and `w = 1`, `F u = 1` and `F w = 0`, so skewness gives `B(1, 1) = 0`.
+Hence `no_invariant_form_smooth` and `no_invariant_form_smooth_boundary` hold for every `τ`,
+including the complementary series `|τ| < 1`: on the space of all smooth functions they do not
+separate unitary from non-unitary parameters. A test of unitarity needs the smooth vectors of the
+representation (functions with the prescribed behaviour `|x|^{-τ-1} g(-1/x)` at infinity), which
+contain neither `1` nor `x` in general. -/
+theorem no_positive_form_opF_skew (B : smoothFns →ₛₗ[starRingEnd ℂ] smoothFns →ₗ[ℂ] ℂ)
+    (hBF : ∀ u w, B (opF u) w + B u (opF w) = 0) :
+    ¬ ∀ u, u ≠ 0 → 0 < (B u u).re := by
+  intro hpos
+  let one : smoothFns := ⟨fun _ => 1, mem_smoothFns.2 contDiff_const⟩
+  let X : smoothFns := ⟨fun x => (x : ℂ), mem_smoothFns.2 contDiff_ofReal_id⟩
+  have hF1 : opF one = 0 := by
+    refine Subtype.ext (funext fun x => ?_)
+    simp [opF, smoothOp_apply, one]
+  have hFX : opF X = one := by
+    refine Subtype.ext (funext fun x => ?_)
+    have hd : deriv (fun y : ℝ => (y : ℂ)) x = 1 := (Complex.ofRealCLM.hasDerivAt).deriv
+    simp [opF, smoothOp_apply, X, one, hd]
+  have h := hBF X one
+  rw [hF1, hFX, map_zero, add_zero] at h
+  have hne : one ≠ 0 := by
+    intro h0
+    have := congrFun (congrArg Subtype.val h0) 0
+    simp [one] at this
+  have := hpos one hne
+  rw [h] at this
+  simp at this
+
 end Concrete
 
 end Lightlike.Lorentz.SL2RPlancherel

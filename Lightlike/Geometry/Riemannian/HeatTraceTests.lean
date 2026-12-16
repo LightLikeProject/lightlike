@@ -1,5 +1,6 @@
 import Mathlib
 import Lightlike.Geometry.Riemannian.HeatTrace
+import Lightlike.Geometry.Riemannian.HeatTraceGeneral
 import Lightlike.Geometry.FlatTorusRiemannian
 import Lightlike.Geometry.HeatKernel.PartialJets
 
@@ -53,6 +54,30 @@ example : ∃ (ev : ℕ → ℝ) (a : ℕ → ℝ), ev 0 = 0 ∧ Monotone ev ∧
   obtain ⟨ev, -, -, h0, hm, ht, -, -, -, a, -, ha1, -, hK⟩ :=
     heatTrace_hasHeatExpansion (M := FlatTorus 2) (by norm_num) (flatRiemannian 2)
   refine ⟨ev, a, h0, hm, ht, ?_, hK⟩
+  rw [ha1]
+  simp [scalarCurvatureAt_flat]
+
+/-- **The flat torus has no `t⁰` term in its heat trace.** On the flat torus `(ℝ/ℤ)²` with its flat Riemannian metric
+`flatRiemannian 2`, the Laplace–Beltrami operator has an orthonormal eigenbasis of `L²(T², vol_g)` with eigenvalues `ev`,
+the heat trace `Σ e^{-t ev k}` converges, and in its small-time expansion `Σ a k t^{k-1}` the coefficient of `t⁰`, `a 1`, is
+`0`: the general expansion (`heatTrace_hasHeatExpansion_general`) gives `a 1 = (4π)⁻¹ ∫ R/6`, and the scalar curvature
+of the flat torus vanishes (`scalarCurvatureAt_flat`). -/
+theorem flatTorus_heatTrace_no_t0 :
+    ∃ (ι : Type) (_ : Countable ι) (ev : ι → ℝ)
+      (b : HilbertBasis ι ℂ (Lp ℂ 2 (NondegMetric.ofRiemannian (flatRiemannian 2)).volumeMeasure))
+      (φ : ι → C(FlatTorus 2, ℂ)),
+      (∀ k, (b k : FlatTorus 2 → ℂ) =ᵐ[(NondegMetric.ofRiemannian (flatRiemannian 2)).volumeMeasure] φ k ∧
+        ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ) ∞ (fun x => (φ k x).re) ∧
+        ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ) ∞ (fun x => (φ k x).im) ∧
+        ∀ x, (NondegMetric.ofRiemannian (flatRiemannian 2)).laplaceBeltrami (fun x => (φ k x).re) x =
+            ev k * (φ k x).re ∧
+          (NondegMetric.ofRiemannian (flatRiemannian 2)).laplaceBeltrami (fun x => (φ k x).im) x =
+            ev k * (φ k x).im) ∧
+      (∀ t > 0, Summable fun k => Real.exp (-t * ev k)) ∧
+      ∃ a : ℕ → ℝ, a 1 = 0 ∧ ∀ K, HasHeatExpansion (heatTrace ev fun _ => 1) 2 a K := by
+  obtain ⟨ι, hι, ev, b, φ, hφ, hs, a, -, ha1, hK⟩ :=
+    heatTrace_hasHeatExpansion_general (M := FlatTorus 2) (flatRiemannian 2)
+  refine ⟨ι, hι, ev, b, φ, hφ, hs, a, ?_, hK⟩
   rw [ha1]
   simp [scalarCurvatureAt_flat]
 

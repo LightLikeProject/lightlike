@@ -525,4 +525,36 @@ theorem eq_sum_fourJ {j₁ j₂ j₃ j₄ : ℕ} {X : (Fin 4 → ℤ) → ℝ}
   · rw [ite_eq_left ht]
   · rw [ite_eq_right ht, fourJT, fourJ_eq_zero_of_not_adm ht]; ring
 
+/-! ## Parseval on the invariant tensors, for any spanning family -/
+
+/-- **Parseval for a spanning family**: if `u` is the sum of its components along a family `ψ`,
+`u = Σ_k ⟨ψ_k, u⟩ ψ_k` on `s`, then `Σ_k ⟨ψ_k, u⟩ ⟨ψ_k, v⟩ = ⟨u, v⟩` for every `v`. -/
+theorem sum_inner_mul_inner_of_span {α κ : Type*} (s : Finset α) (I : Finset κ) (ψ : κ → α → ℝ)
+    (u v : α → ℝ) (hu : ∀ a ∈ s, u a = ∑ k ∈ I, (∑ b ∈ s, ψ k b * u b) * ψ k a) :
+    ∑ k ∈ I, (∑ a ∈ s, ψ k a * u a) * (∑ a ∈ s, ψ k a * v a) = ∑ a ∈ s, u a * v a := by
+  symm
+  calc ∑ a ∈ s, u a * v a
+      = ∑ a ∈ s, (∑ k ∈ I, (∑ b ∈ s, ψ k b * u b) * ψ k a) * v a :=
+        sum_congr rfl fun a ha => by rw [← hu a ha]
+    _ = ∑ a ∈ s, ∑ k ∈ I, (∑ b ∈ s, ψ k b * u b) * (ψ k a * v a) :=
+        sum_congr rfl fun a _ => by
+          rw [Finset.sum_mul]; exact sum_congr rfl fun _ _ => by ring
+    _ = ∑ k ∈ I, ∑ a ∈ s, (∑ b ∈ s, ψ k b * u b) * (ψ k a * v a) := sum_comm
+    _ = ∑ k ∈ I, (∑ b ∈ s, ψ k b * u b) * ∑ a ∈ s, ψ k a * v a :=
+        sum_congr rfl fun k _ => by rw [Finset.mul_sum]
+
+/-- **The kernel of the intertwiners is basis-free**: for an invariant `u` with four incoming legs,
+any family `ψ` along which `u` expands gives the same kernel `Σ_k ⟨ψ_k, u⟩ ⟨ψ_k, v⟩` as the
+intertwiners `fourJT`, namely `⟨u, v⟩`. -/
+theorem sum_inner_fourJT_eq_of_span {j₁ j₂ j₃ j₄ : ℕ} {κ : Type*} (I : Finset κ)
+    (ψ : κ → (Fin 4 → ℤ) → ℝ) {u : (Fin 4 → ℤ) → ℝ}
+    (hu : IsInv ![j₁, j₂, j₃, j₄] ![false, false, false, false] u)
+    (hψ : ∀ a ∈ box4 j₁ j₂ j₃ j₄,
+      u a = ∑ k ∈ I, (∑ b ∈ box4 j₁ j₂ j₃ j₄, ψ k b * u b) * ψ k a) (v : (Fin 4 → ℤ) → ℝ) :
+    ∑ k ∈ I, (∑ a ∈ box4 j₁ j₂ j₃ j₄, ψ k a * u a) * (∑ a ∈ box4 j₁ j₂ j₃ j₄, ψ k a * v a) =
+      ∑ k ∈ range (j₁ + j₂ + 1), (∑ a ∈ box4 j₁ j₂ j₃ j₄, fourJT j₁ j₂ j₃ j₄ k a * u a) *
+        (∑ a ∈ box4 j₁ j₂ j₃ j₄, fourJT j₁ j₂ j₃ j₄ k a * v a) := by
+  rw [sum_inner_mul_inner_of_span _ I ψ u v hψ,
+    sum_inner_mul_inner_of_span _ _ (fourJT j₁ j₂ j₃ j₄) u v fun a _ => eq_sum_fourJ hu a]
+
 end Lightlike.Recoupling

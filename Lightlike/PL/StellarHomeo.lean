@@ -1,4 +1,5 @@
 import Lightlike.PL.Image
+import Lightlike.PL.Euler
 
 /-!
 # Stellar equivalence implies PL homeomorphism
@@ -432,6 +433,14 @@ theorem StellarEquiv.of_plHomeomorphic_of_subdivision
   have h₁ := key _ _ (hP.trans hK') h0P h0Kr
   have h₂ := key _ _ hN₂ h0N h0Lr
   exact (StellarEquiv.map_iff (vertexEmb V)).1 ((h₁.symm.trans hiso).trans h₂)
+
+/-- **Stellar subdivisions are PL homeomorphisms, and the Euler characteristic is an invariant of stellar
+equivalence**, in one statement (`PLHomeomorphic.starAt` and `StellarEquiv.euler_eq`). -/
+theorem plHomeomorphic_starAt_and_euler_eq :
+    (∀ {K : SComplex V} {A : Finset V} {a : V}, A ∈ K → A.Nonempty → a ∉ K.verts →
+      PLHomeomorphic K (K.starAt A a)) ∧
+    (∀ {K L : SComplex V}, StellarEquiv K L → K.euler = L.euler) :=
+  ⟨fun hA hne ha => PLHomeomorphic.starAt hA hne ha, fun h => h.euler_eq⟩
 
 end SComplex
 

@@ -258,4 +258,126 @@ theorem integral_optimal_eq_sSup (h : C(X × X, ℝ)) :
   rw [Real.norm_eq_abs] at this
   linarith [neg_abs_le (h p)]
 
+/-! ### Dual attainment for the finite transport problem
+
+The finite transport problem of Huang, Wang, Wu and Meng (Section 8.1, (8.1)): for masses `μ i ≥ 0`, `ν j ≥ 0` of
+equal total and a cost `c i j`, the maximum of `Σᵢ μᵢ aᵢ + Σⱼ νⱼ bⱼ` over the potentials with `aᵢ + bⱼ ≤ c i j` is
+attained (`exists_dual_max`). Replacing `b` by its `c`-transform, shifting one `b'` to `0` and replacing `a` by the
+`c`-transform of `b'` does not lower the dual value and puts the potentials in `[−3C, 3C]`, `C = Σ |c i j|`
+(`exists_improve`); there the feasible pairs form a compact set. -/
+
+section Finite
+
+open Finset Set
+
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+/-- The dual value `Σᵢ μᵢ aᵢ + Σⱼ νⱼ bⱼ` of a pair of potentials. -/
+def dualObj (μ : ι → ℝ) (ν : κ → ℝ) (p : (ι → ℝ) × (κ → ℝ)) : ℝ :=
+  ∑ i, μ i * p.1 i + ∑ j, ν j * p.2 j
+
+/-- The dual constraint `aᵢ + bⱼ ≤ c i j`. -/
+def DualFeasible (c : ι → κ → ℝ) (p : (ι → ℝ) × (κ → ℝ)) : Prop :=
+  ∀ i j, p.1 i + p.2 j ≤ c i j
+
+lemma abs_le_costBound (c : ι → κ → ℝ) (i : ι) (j : κ) : |c i j| ≤ ∑ i, ∑ j, |c i j| :=
+  (single_le_sum (f := fun j => |c i j|) (fun _ _ => abs_nonneg _) (mem_univ j)).trans
+    (single_le_sum (f := fun i => ∑ j, |c i j|) (fun _ _ => sum_nonneg fun _ _ => abs_nonneg _) (mem_univ i))
+
+variable [Nonempty ι] [Nonempty κ]
+
+/-- **Improving a feasible pair into a box.** For equal masses, every feasible pair is dominated, in dual value, by a
+feasible pair with all potentials in `[−3C, 3C]`, `C = Σ |c i j|`. -/
+lemma exists_improve (c : ι → κ → ℝ) {μ : ι → ℝ} {ν : κ → ℝ} (hμ : ∀ i, 0 ≤ μ i) (hν : ∀ j, 0 ≤ ν j)
+    (hm : ∑ i, μ i = ∑ j, ν j) {q : (ι → ℝ) × (κ → ℝ)} (hq : DualFeasible c q) :
+    ∃ p, DualFeasible c p ∧ (∀ i, |p.1 i| ≤ 3 * ∑ i, ∑ j, |c i j|) ∧ (∀ j, |p.2 j| ≤ 3 * ∑ i, ∑ j, |c i j|) ∧
+      dualObj μ ν q ≤ dualObj μ ν p := by
+  set C := ∑ i, ∑ j, |c i j| with hC
+  have hc : ∀ i j, |c i j| ≤ C := abs_le_costBound c
+  obtain ⟨j₀⟩ := ‹Nonempty κ›
+  let b1 : κ → ℝ := fun j => univ.inf' univ_nonempty fun i => c i j - q.1 i
+  let t := b1 j₀
+  let b2 : κ → ℝ := fun j => b1 j - t
+  let a2 : ι → ℝ := fun i => univ.inf' univ_nonempty fun j => c i j - b2 j
+  have hb1 : ∀ j, q.2 j ≤ b1 j := fun j =>
+    le_inf' _ _ fun i _ => by have := hq i j; linarith
+  have ha2 : ∀ i, q.1 i + t ≤ a2 i := fun i =>
+    le_inf' _ _ fun j _ => by
+      have : b1 j ≤ c i j - q.1 i := inf'_le _ (mem_univ i)
+      simp only [b2]; linarith
+  -- `|b1 j - b1 j₀| ≤ 2C`
+  have hb1le : ∀ j j', b1 j ≤ b1 j' + 2 * C := by
+    intro j j'
+    obtain ⟨i, -, hi⟩ := exists_mem_eq_inf' univ_nonempty fun i => c i j' - q.1 i
+    have h1 : b1 j ≤ c i j - q.1 i := inf'_le _ (mem_univ i)
+    have h2 : b1 j' = c i j' - q.1 i := hi
+    have := (abs_le.1 (hc i j)).2
+    have := (abs_le.1 (hc i j')).1
+    linarith
+  have hb2 : ∀ j, |b2 j| ≤ 2 * C := fun j => by
+    simp only [b2, t]
+    rw [abs_le]; constructor <;> linarith [hb1le j j₀, hb1le j₀ j]
+  have hC0 : 0 ≤ C := sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _
+  refine ⟨(a2, b2), fun i j => ?_, fun i => ?_, fun j => (hb2 j).trans (by linarith), ?_⟩
+  · have : a2 i ≤ c i j - b2 j := inf'_le _ (mem_univ j)
+    simp only; linarith
+  · simp only
+    rw [abs_le]; constructor
+    · refine le_inf' _ _ fun j _ => ?_
+      have := (abs_le.1 (hc i j)).1
+      have := (abs_le.1 (hb2 j)).2
+      linarith
+    · have h1 : a2 i ≤ c i j₀ - b2 j₀ := inf'_le _ (mem_univ j₀)
+      have h2 : b2 j₀ = 0 := sub_self _
+      have := (abs_le.1 (hc i j₀)).2
+      linarith
+  · simp only [dualObj]
+    have e1 : ∑ i, μ i * q.1 i + t * ∑ j, ν j ≤ ∑ i, μ i * a2 i := by
+      rw [← hm, mul_sum, ← sum_add_distrib]
+      exact sum_le_sum fun i _ => by nlinarith [ha2 i, hμ i]
+    have e2 : ∑ j, ν j * q.2 j ≤ ∑ j, ν j * b2 j + t * ∑ j, ν j := by
+      rw [mul_sum, ← sum_add_distrib]
+      exact sum_le_sum fun j _ => by
+        simp only [b2]; nlinarith [hb1 j, hν j]
+    linarith
+
+/-- **Dual attainment for the finite transport problem** (Huang–Wang–Wu–Meng, (8.1)): for masses `μ, ν ≥ 0` of equal
+total and any cost `c`, the dual value `Σᵢ μᵢ aᵢ + Σⱼ νⱼ bⱼ` has a maximum over the potentials with `aᵢ + bⱼ ≤ c i j`. -/
+theorem exists_dual_max (c : ι → κ → ℝ) {μ : ι → ℝ} {ν : κ → ℝ} (hμ : ∀ i, 0 ≤ μ i) (hν : ∀ j, 0 ≤ ν j)
+    (hm : ∑ i, μ i = ∑ j, ν j) :
+    ∃ p, DualFeasible c p ∧ ∀ q, DualFeasible c q → dualObj μ ν q ≤ dualObj μ ν p := by
+  set C := ∑ i, ∑ j, |c i j| with hC
+  have hC0 : 0 ≤ C := sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _
+  set B : Set ((ι → ℝ) × (κ → ℝ)) :=
+    (Set.pi univ fun _ => Icc (-(3 * C)) (3 * C)) ×ˢ (Set.pi univ fun _ => Icc (-(3 * C)) (3 * C)) with hB
+  set F : Set ((ι → ℝ) × (κ → ℝ)) := {p | DualFeasible c p} with hF
+  have hFc : IsClosed F := by
+    have : F = ⋂ i, ⋂ j, {p : (ι → ℝ) × (κ → ℝ) | p.1 i + p.2 j ≤ c i j} := by
+      ext p; simp [hF, DualFeasible]
+    rw [this]
+    exact isClosed_iInter fun i => isClosed_iInter fun j => isClosed_le (by fun_prop) continuous_const
+  have hK : IsCompact (B ∩ F) :=
+    ((isCompact_univ_pi fun _ => isCompact_Icc).prod (isCompact_univ_pi fun _ => isCompact_Icc)).inter_right hFc
+  have hne : (B ∩ F).Nonempty := by
+    refine ⟨(fun _ => -C, fun _ => 0), ⟨⟨fun i _ => ⟨by linarith, by linarith⟩, fun j _ => ⟨by linarith, by linarith⟩⟩,
+      fun i j => ?_⟩⟩
+    have := (abs_le.1 (abs_le_costBound c i j)).1
+    simp only; linarith
+  have hcont : Continuous (dualObj μ ν) := by unfold dualObj; fun_prop
+  obtain ⟨p, ⟨-, hpF⟩, hmax⟩ := hK.exists_isMaxOn hne hcont.continuousOn
+  refine ⟨p, hpF, fun q hq => ?_⟩
+  obtain ⟨p', hp'F, ha, hb, hle⟩ := exists_improve c hμ hν hm hq
+  have hp'K : p' ∈ B ∩ F := ⟨⟨fun i _ => abs_le.1 (ha i), fun j _ => abs_le.1 (hb j)⟩, hp'F⟩
+  exact hle.trans (hmax hp'K)
+
+/-- Non-vacuity: two points at distance `1`, masses `(1, 0)` and `(0, 1)`; the potentials `a = (1, 0)`, `b = (-1, 0)` are
+feasible with dual value `1`, the cost of moving the unit mass. -/
+theorem dualObj_two_points : DualFeasible (fun i j : Fin 2 => if i = j then (0 : ℝ) else 1) (![1, 0], ![-1, 0]) ∧
+    dualObj ![1, 0] ![0, 1] (![1, 0], ![-1, 0]) = 1 := by
+  refine ⟨fun i j => ?_, ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp
+  · simp [dualObj, Fin.sum_univ_two]
+
+end Finite
+
 end Lightlike.OperatorAlgebras.Transport

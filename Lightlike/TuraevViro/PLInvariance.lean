@@ -25,8 +25,8 @@ theorem), this gives **`turaevViro3_plHomeomorphic`**: PL homeomorphic closed co
 
 ## What is not claimed
 
-Only `r = 3`. For `r ≥ 4` the same argument needs q-Biedenharn–Elliott (`qBiedenharnElliott`,
-open). Nothing here concerns the Ponzano–Regge amplitude: its regularised values are only
+Only `r = 3`. The statement for `r ≥ 4` is not made here; its q-Biedenharn–Elliott input is proven at
+every level `r ≥ 2` (`qBiedenharnElliott_all`). Nothing here concerns the Ponzano–Regge amplitude: its regularised values are only
 included in one another along forward moves (`TriangulationIndependence/`).
 
 ## References

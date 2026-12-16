@@ -18,25 +18,18 @@ noncomputable section
 
 namespace Lightlike
 
-section
-variable (g : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ) (hg : ∀ a b, ContDiff ℝ ∞ (fun y => g y a b))
-    (hgs : ∀ y a b, g y a b = g y b a) (hdet : ∀ x, (g x).det ≠ 0)
-include hg hgs hdet
-
-/-- **In two dimensions the Ricci tensor is `½ R g`** for a smooth nondegenerate metric. -/
-theorem ricci_two_dim (x : Fin 2 → ℝ) (σ ν : Fin 2) :
+/-- **In two dimensions the Ricci tensor is `½ R g`**, at every point of the domain of a coordinate metric. -/
+theorem ricci_two_dim_of_isCoordMetric {g : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ} {U : Set (Fin 2 → ℝ)}
+    (hcm : IsCoordMetric g U) {x : Fin 2 → ℝ} (hx : x ∈ U) (σ ν : Fin 2) :
     ricci g σ ν x = (1 / 2) * scalarCurvature g x * g x σ ν := by
-  have hcm : IsCoordMetric g Set.univ :=
-    ⟨isOpen_univ, fun y _ => by ext i j; exact hgs y j i, fun y _ => isUnit_iff_ne_zero.2 (hdet y),
-      fun i j => (hg i j).contDiffOn⟩
   set R4 : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℝ := fun ρ σ μ ν => riemannLower g ρ σ μ ν x with hR4
-  have a1 : ∀ ρ σ μ ν, R4 ρ σ μ ν = -R4 σ ρ μ ν := fun ρ σ μ ν => hcm.riemannLower_antisymm_first (Set.mem_univ x) ρ σ μ ν
+  have a1 : ∀ ρ σ μ ν, R4 ρ σ μ ν = -R4 σ ρ μ ν := fun ρ σ μ ν => hcm.riemannLower_antisymm_first hx ρ σ μ ν
   have a2 : ∀ ρ σ μ ν, R4 ρ σ μ ν = -R4 ρ σ ν μ := fun ρ σ μ ν => riemannLower_antisymm_last g ρ σ μ ν x
   -- the upper Riemann tensor from the lowered one
-  have hG : (g x)⁻¹ * g x = 1 := Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 (hdet x))
-  have hg1 : g x * (g x)⁻¹ = 1 := Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (hdet x))
+  have hG : (g x)⁻¹ * g x = 1 := Matrix.nonsing_inv_mul _ (hcm.isUnit_det x hx)
+  have hg1 : g x * (g x)⁻¹ = 1 := Matrix.mul_nonsing_inv _ (hcm.isUnit_det x hx)
   have hT : ((g x)⁻¹)ᵀ = (g x)⁻¹ := by
-    have : (g x)ᵀ = g x := by ext i j; exact hgs x j i
+    have : (g x)ᵀ = g x := hcm.symm x hx
     rw [Matrix.transpose_nonsing_inv, this]
   have hGs : ∀ a b, (g x)⁻¹ a b = (g x)⁻¹ b a := by
     intro a b
@@ -91,7 +84,8 @@ theorem ricci_two_dim (x : Fin 2 → ℝ) (σ ν : Fin 2) :
   have e10 := hGg 1 0
   have e11 := hGg 1 1
   simp only [Fin.sum_univ_two, if_true, one_ne_zero, zero_ne_one, if_false] at e00 e01 e10 e11
-  have s01 : g x 0 1 = g x 1 0 := hgs x 0 1
+  have s01 : g x 0 1 = g x 1 0 := by
+    simpa [Matrix.transpose_apply] using congrFun (congrFun (hcm.symm x hx) 1) 0
   rw [hGs 1 0] at e10 e11
   rw [hGs 1 0] at r10
   fin_cases σ <;> fin_cases ν <;> simp only [Fin.zero_eta, Fin.mk_one, r00, r11, r01, r10]
@@ -100,6 +94,41 @@ theorem ricci_two_dim (x : Fin 2 → ℝ) (σ ν : Fin 2) :
   · rw [← s01]
     linear_combination (-D * (g x)⁻¹ 1 1) * e01 + (D * (g x)⁻¹ 0 1) * e11
   · linear_combination (-D * (g x)⁻¹ 0 0) * e11 + (D * (g x)⁻¹ 0 1) * e01
+
+
+
+/-- In two dimensions `R^{αβ} = ½ R g^{αβ}`, at every point of the domain of a coordinate metric. -/
+theorem ricciUp_two_dim_of_isCoordMetric {g : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ} {U : Set (Fin 2 → ℝ)}
+    (hcm : IsCoordMetric g U) {x : Fin 2 → ℝ} (hx : x ∈ U) (α β : Fin 2) :
+    ricciUp g x α β = (1 / 2) * scalarCurvature g x * (g x)⁻¹ α β := by
+  have hG : (g x)⁻¹ * g x = 1 := Matrix.nonsing_inv_mul _ (hcm.isUnit_det x hx)
+  have hGg : ∀ a b, ∑ k, (g x)⁻¹ a k * g x k b = if a = b then 1 else 0 := by
+    intro a b
+    have := congrFun (congrFun hG a) b
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
+  unfold ricciUp
+  simp only [ricci_two_dim_of_isCoordMetric hcm hx]
+  have : ∀ a b, (g x)⁻¹ α a * ((1 / 2) * scalarCurvature g x * g x a b) * (g x)⁻¹ b β =
+      ((1 / 2) * scalarCurvature g x) * ((g x)⁻¹ α a * g x a b * (g x)⁻¹ b β) := fun a b => by ring
+  simp only [this, ← Finset.mul_sum]
+  congr 1
+  rw [Finset.sum_comm]
+  have h2 : ∀ b, ∑ a, (g x)⁻¹ α a * g x a b * (g x)⁻¹ b β = (if α = b then 1 else 0) * (g x)⁻¹ b β := by
+    intro b
+    rw [← hGg α b, Finset.sum_mul]
+  simp [h2]
+
+section
+variable (g : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ) (hg : ∀ a b, ContDiff ℝ ∞ (fun y => g y a b))
+    (hgs : ∀ y a b, g y a b = g y b a) (hdet : ∀ x, (g x).det ≠ 0)
+include hg hgs hdet
+
+/-- **In two dimensions the Ricci tensor is `½ R g`** for a smooth nondegenerate metric. -/
+theorem ricci_two_dim (x : Fin 2 → ℝ) (σ ν : Fin 2) :
+    ricci g σ ν x = (1 / 2) * scalarCurvature g x * g x σ ν :=
+  ricci_two_dim_of_isCoordMetric
+    ⟨isOpen_univ, fun y _ => by ext i j; exact hgs y j i, fun y _ => isUnit_iff_ne_zero.2 (hdet y),
+      fun i j => (hg i j).contDiffOn⟩ (Set.mem_univ x) σ ν
 
 
 /-- In two dimensions `E^{αβ} = Λ g^{αβ}`: the Einstein tensor vanishes identically. -/

@@ -187,7 +187,7 @@ theorem ricci_kerr_00 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -204,7 +204,7 @@ theorem ricci_kerr_01 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -221,7 +221,7 @@ theorem ricci_kerr_02 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -238,7 +238,7 @@ theorem ricci_kerr_03 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -255,7 +255,7 @@ theorem ricci_kerr_10 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -272,7 +272,7 @@ theorem ricci_kerr_11 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -289,7 +289,7 @@ theorem ricci_kerr_12 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -306,7 +306,7 @@ theorem ricci_kerr_13 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -323,7 +323,7 @@ theorem ricci_kerr_20 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -340,7 +340,7 @@ theorem ricci_kerr_21 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -357,7 +357,7 @@ theorem ricci_kerr_22 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -374,7 +374,7 @@ theorem ricci_kerr_23 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -391,7 +391,7 @@ theorem ricci_kerr_30 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -408,7 +408,7 @@ theorem ricci_kerr_31 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -425,7 +425,7 @@ theorem ricci_kerr_32 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -442,7 +442,7 @@ theorem ricci_kerr_33 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   have hg := isCoordMetric_kerr M a
   have hinv := kerrMetric_inv M a hy
   have hD : y 1 ^ 2 - 2 * M * y 1 + a ^ 2 ≠ 0 := hy.2.1
-  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := (kerrS_pos a hy.1).ne'
+  have hS : y 1 ^ 2 + a ^ 2 * cos (y 2) ^ 2 ≠ 0 := hy.1
   have hsn : sin (y 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hy.2.2.1 hy.2.2.2).ne'
   have hc := sin_sq_add_cos_sq (y 2)
   have hD' : y 1 * (y 1 - 2 * M) + a ^ 2 ≠ 0 := by intro h; apply hD; linarith
@@ -452,7 +452,7 @@ theorem ricci_kerr_33 (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) :
   try field_simp
   try (rw [show cos (y 2) ^ 2 = 1 - sin (y 2) ^ 2 by linarith]; ring)
 
-/-- **The Ricci tensor of the Kerr metric vanishes** on `r > 0`, `Δ ≠ 0`, `0 < θ < π`: Kerr in
+/-- **The Ricci tensor of the Kerr metric vanishes** on `Σ ≠ 0` (`r > 0`, and `r ≤ 0` off the ring `r = 0, θ = π/2`), `Δ ≠ 0`, `0 < θ < π`: Kerr in
 Boyer–Lindquist coordinates is Ricci-flat. Each of the 16 components is a rational identity in
 `r, cos θ, sin θ, M, a` obtained from `riemann_jet` and the jet of the metric. -/
 theorem ricci_kerr (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (σ ν : Fin 4) :
@@ -476,7 +476,7 @@ theorem ricci_kerr (M a : ℝ) {y : Fin 4 → ℝ} (hy : y ∈ kerrU M a) (σ ν
   · exact ricci_kerr_33 M a hy
 
 /-- **Kerr is a vacuum solution.** The Kerr metric in Boyer–Lindquist coordinates solves the vacuum
-Einstein equations `G = 0` (cosmological constant `0`) on `r > 0`, `Δ ≠ 0`, `0 < θ < π`. -/
+Einstein equations `G = 0` (cosmological constant `0`) on `Σ ≠ 0` (`r > 0`, and `r ≤ 0` off the ring `r = 0, θ = π/2`), `Δ ≠ 0`, `0 < θ < π`. -/
 theorem kerr_isVacuumSolution (M a : ℝ) : IsVacuumSolution 0 (kerrMetric M a) (kerrU M a) :=
   ⟨isCoordMetric_kerr M a, fun y hy μ ν => by
     simp [einsteinTensor, scalarCurvature, ricci_kerr M a hy]⟩

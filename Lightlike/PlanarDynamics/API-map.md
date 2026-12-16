@@ -25,7 +25,7 @@ line through it at most once, always in one direction [3]. A closed loop injecti
 continuous injective map of the circle [4], the form of the Jordan curve theorem of `Lightlike/PL/JordanCurve.lean`.
 The orbit arc between two successive crossings of a set is simple [5]. For a C¹ planar field the orbit arc between
 two successive crossings of a transversal and the segment back form a Jordan curve, and the successive crossings of
-every orbit with a transversal are all one point (a closed orbit) or strictly monotone along the transversal [6]
+every orbit with a transversal are all one point (a closed orbit) or strictly monotone along the transversal [6], and they are constant exactly when the orbit is closed, the crossing times having no finite accumulation point while they move [14]
 {1}.
 
 A linear centre (tr A = 0, det A > 0) has only periodic solutions and no limit cycle [7] {1}.
@@ -74,6 +74,9 @@ for ẋ = −x a bounded orbit has the equilibrium as ω-limit set, and the conc
 13. Lightlike/PlanarDynamics/VanDerPol.lean - `PlanarDynamics.vanDerPol_limit_cycle`,
    `PlanarDynamics.exists_vdpW_deriv_neg`, `PlanarDynamics.exists_norm_le_of_vdpW_le`,
    `PlanarDynamics.poincare_bendixson_fails_with_equilibrium`
+14. Lightlike/PlanarDynamics/CrossingClosed.lean - `PlanarDynamics.crossings_const_iff_closed`,
+   `PlanarDynamics.crossings_const_iff_periodic`, `PlanarDynamics.crossings_const_of_periodic`,
+   `PlanarDynamics.false_of_bounded_crossing_times`
 
 ## References
 
