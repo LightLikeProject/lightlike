@@ -76,27 +76,29 @@ lemma oStep_cap_split (σ : BoxSpec) (j : ℕ) (P Q : List OKey) (a b : OKey) (M
 
 /-- `n` nested caps at `l` joining distinct keys `α t` and `β (n - 1 - t)`: one renaming of the rest. -/
 lemma oRunFrom_nestCap (σ : BoxSpec) (J : ℕ) (lam : Bool) : ∀ (n : ℕ) (α β : ℕ → OKey) (P Q : List OKey)
-    (M : List ((ℕ × ℕ) × OKey)) (k : ℕ), (∀ t t', t < n → t' < n → α t = α t' → t = t') →
+    (k : ℕ), (∀ t t', t < n → t' < n → α t = α t' → t = t') →
     (∀ t t', t < n → t' < n → β t = β t' → t = t') → (∀ t t', t < n → t' < n → α t ≠ β t') →
     (∀ t < n, (α t).isLeft = lam) →
-    ∃ R M', oRunFrom σ J ((nestCapW P.length n).map SGen.toBGen)
-        ⟨P ++ (List.range n).map α ++ (List.range n).map β ++ Q, M, k⟩ = some ⟨(P ++ Q).map R, M', k⟩ ∧
+    ∃ R, (∀ M : List ((ℕ × ℕ) × OKey), oRunFrom σ J ((nestCapW P.length n).map SGen.toBGen)
+        ⟨P ++ (List.range n).map α ++ (List.range n).map β ++ Q, M, k⟩ =
+          some ⟨(P ++ Q).map R, M.map fun d => (d.1, R d.2), k⟩) ∧
       (∀ z, (∀ t < n, z ≠ α t ∧ z ≠ β t) → R z = z) ∧
       ∀ t < n, R (α t) = (if lam then α t else β (n - 1 - t)) ∧ R (β (n - 1 - t)) = (if lam then α t else β (n - 1 - t))
-  | 0, α, β, P, Q, M, k, _, _, _, _ => ⟨id, M, by simp [nestCapW, oRunFrom], fun _ _ => rfl, fun t ht => by omega⟩
-  | n + 1, α, β, P, Q, M, k, hα, hβ, hαβ, hl => by
+  | 0, α, β, P, Q, k, _, _, _, _ => ⟨id, fun M => by simp [nestCapW, oRunFrom], fun _ _ => rfl, fun t ht => by omega⟩
+  | n + 1, α, β, P, Q, k, hα, hβ, hαβ, hl => by
     set m := mergeRen (α n) (β 0) with hmdef
     have hfa : ∀ t < n, m (α t) = α t := fun t ht =>
       mergeRen_fix (fun h => by have := hα t n (by omega) (by omega) h; omega) (hαβ t 0 (by omega) (by omega))
     have hfb : ∀ t < n, m (β (t + 1)) = β (t + 1) := fun t ht =>
       mergeRen_fix (fun h => hαβ n (t + 1) (by omega) (by omega) h.symm)
         (fun h => by have := hβ (t + 1) 0 (by omega) (by omega) h; omega)
-    obtain ⟨R', M', hrun, hR1, hR2⟩ := oRunFrom_nestCap σ (J + 1) lam n α (fun t => β (t + 1)) (P.map m) (Q.map m)
-      (M.map fun d => (d.1, m d.2)) k (fun t t' ht ht' => hα t t' (by omega) (by omega))
+    obtain ⟨R', hrun', hR1, hR2⟩ := oRunFrom_nestCap σ (J + 1) lam n α (fun t => β (t + 1)) (P.map m) (Q.map m)
+      k (fun t t' ht ht' => hα t t' (by omega) (by omega))
       (fun t t' ht ht' h => by have := hβ _ _ (by omega) (by omega) h; omega)
       (fun t t' ht ht' => hαβ t _ (by omega) (by omega)) (fun t ht => hl t (by omega))
-    refine ⟨R' ∘ m, M', ?_, fun z hz => ?_, fun t ht => ?_⟩
-    · have hne : α n ≠ β 0 := hαβ n 0 (by omega) (by omega)
+    refine ⟨R' ∘ m, fun M => ?_, fun z hz => ?_, fun t ht => ?_⟩
+    · have hrun := hrun' (M.map fun d => (d.1, m d.2))
+      have hne : α n ≠ β 0 := hαβ n 0 (by omega) (by omega)
       have hX : (List.range (n + 1)).map α = (List.range n).map α ++ [α n] := by
         rw [List.range_succ, List.map_append]; rfl
       have hY : (List.range (n + 1)).map β = β 0 :: (List.range n).map (fun t => β (t + 1)) := by
@@ -141,15 +143,14 @@ lemma oRunFrom_nestCap (σ : BoxSpec) (J : ℕ) (lam : Bool) : ∀ (n : ℕ) (α
 /-- `n` nested caps at `l` joining equal keys `α t = β (n - 1 - t)`: `n` loops when the keys are of bends. -/
 lemma oRunFrom_nestCap_eq (σ : BoxSpec) (J : ℕ) (rt : Bool) : ∀ (n : ℕ) (α β : ℕ → OKey) (P Q : List OKey)
     (M : List ((ℕ × ℕ) × OKey)) (k : ℕ), (∀ t < n, α t = β (n - 1 - t)) → (∀ t < n, (α t).isRight = rt) →
-    ∃ M', oRunFrom σ J ((nestCapW P.length n).map SGen.toBGen)
-        ⟨P ++ (List.range n).map α ++ (List.range n).map β ++ Q, M, k⟩ = some ⟨P ++ Q, M', k + if rt then n else 0⟩
-  | 0, α, β, P, Q, M, k, _, _ => ⟨M, by simp [nestCapW, oRunFrom]⟩
+    oRunFrom σ J ((nestCapW P.length n).map SGen.toBGen)
+        ⟨P ++ (List.range n).map α ++ (List.range n).map β ++ Q, M, k⟩ = some ⟨P ++ Q, M, k + if rt then n else 0⟩
+  | 0, α, β, P, Q, M, k, _, _ => by simp [nestCapW, oRunFrom]
   | n + 1, α, β, P, Q, M, k, heq, hr => by
     have hab : α n = β 0 := by simpa using heq n (by omega)
-    obtain ⟨M', hrun⟩ := oRunFrom_nestCap_eq σ (J + 1) rt n α (fun t => β (t + 1)) P Q
+    have hrun := oRunFrom_nestCap_eq σ (J + 1) rt n α (fun t => β (t + 1)) P Q
       M (k + if rt then 1 else 0)
       (fun t ht => by rw [heq t (by omega)]; congr 1; omega) (fun t ht => hr t (by omega))
-    refine ⟨M', ?_⟩
     have hX : (List.range (n + 1)).map α = (List.range n).map α ++ [α n] := by
       rw [List.range_succ, List.map_append]; rfl
     have hY : (List.range (n + 1)).map β = β 0 :: (List.range n).map (fun t => β (t + 1)) := by
@@ -280,22 +281,62 @@ lemma flatten_blk_take (F : OKey → ℕ → OKey) (ds : List (OKey × Bool × �
   rw [← flatten_blk_length F, List.take_sum_flatten, List.drop_sum_flatten, List.map_take, List.map_drop]
   exact ⟨rfl, rfl⟩
 
-/-- **A band cup** is `n` nested strand cups. -/
-lemma Cab.cup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ E : List OKey} {m J : ℕ}
-    (h : Cab pws nm ws E₁ E m J) {i : ℕ} (hi : i ≤ ws.length) (n : ℕ) :
-    Cab pws nm (ws.take i ++ [n, n] ++ ws.drop i) (E₁.take i ++ [.inr m, .inr m] ++ E₁.drop i)
-      (E.take (ws.take i).sum ++ (List.range n).map (fun t => .inr (J + t)) ++
-        ((List.range n).map (fun t => .inr (J + t))).reverse ++ E.drop (ws.take i).sum) (m + 1) (J + n) := by
+/-- The strand marks of a marked band port `(P, K, φ, w)`: port `P`, key `K` of its class, direction `φ` and width `w`.
+They are the strands of the port, keyed by the cabling of the class; an output port (`isOut`) reads its strands the
+other way. -/
+def pblk (pws : ℕ → List ℕ) (isOut : ℕ × ℕ → Bool) (F : OKey → ℕ → OKey) (e : (ℕ × ℕ) × OKey × Bool × ℕ) :
+    List ((ℕ × ℕ) × OKey) :=
+  ((List.range e.2.2.2).map fun s => (e.1.1, ((pws e.1.1).take e.1.2).sum + s)).zip
+    (blk F (e.2.1, e.2.2.1 ^^ isOut e.1, e.2.2.2))
+
+/-- **The cabling invariant with marks**: `Cab` together with the marked band ports `pm`. The band marks are their
+ports with their keys, and the strand marks are their cabling. A marked port enters the orientation and the key
+conditions like an open band, so the two endpoints of one class (open bands or ports) have opposite directions. -/
+def CabM (pws : ℕ → List ℕ) (nm : ℕ → ℕ) (isOut : ℕ × ℕ → Bool) (ws : List ℕ) (E₁ E : List OKey)
+    (M₁ M : List ((ℕ × ℕ) × OKey)) (m J : ℕ) : Prop :=
+  ∃ (Fr : ℕ → ℕ → ℕ) (ds : List (OKey × Bool × ℕ)) (pm : List ((ℕ × ℕ) × OKey × Bool × ℕ)),
+    ds.map (·.1) = E₁ ∧ ds.map (·.2.2) = ws ∧ E = (ds.map (blk (cabF pws Fr))).flatten ∧
+    M₁ = pm.map (fun e => (e.1, e.2.1)) ∧ M = (pm.map (pblk pws isOut (cabF pws Fr))).flatten ∧
+    ((ds ++ pm.map (·.2)).map fun e => (e.1, e.2.1)).Nodup ∧ KeyOK pws nm Fr m J (ds ++ pm.map (·.2)) ∧
+    (pm.map (·.1)).Nodup ∧ ∀ e ∈ pm, e.2.2.2 = (pws e.1.1).getD e.1.2 0 ∧ ∃ j < m, nm j = e.1.1
+
+lemma Cab.cabM {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ E : List OKey} {m J : ℕ}
+    (h : Cab pws nm ws E₁ E m J) (isOut : ℕ × ℕ → Bool) : CabM pws nm isOut ws E₁ E [] [] m J := by
   obtain ⟨Fr, ds, h1, h2, h3, h4, h5⟩ := h
-  have hold : ∀ e ∈ ds, ∀ j, e.1 = .inr j → j < m := fun e he j hj => (h5.2.2.1 e he j hj).1
+  exact ⟨Fr, ds, [], h1, h2, h3, rfl, rfl, by simpa using h4, by simpa using h5, List.nodup_nil, by simp⟩
+
+lemma CabM.cab {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : ℕ × ℕ → Bool} {ws : List ℕ} {E₁ E : List OKey}
+    {M₁ M : List ((ℕ × ℕ) × OKey)} {m J : ℕ} (h : CabM pws nm isOut ws E₁ E M₁ M m J) : Cab pws nm ws E₁ E m J := by
+  obtain ⟨Fr, ds, pm, h1, h2, h3, -, -, h4, h5, -⟩ := h
+  exact ⟨Fr, ds, h1, h2, h3, List.Nodup.sublist (by rw [List.map_append]; exact List.sublist_append_left _ _) h4,
+    h5.rep le_rfl le_rfl fun e he => ⟨e, List.mem_append_left _ he, rfl, rfl⟩⟩
+
+lemma nodup_ins2 {β : Type*} {L R : List β} {a b : β} (hab : a ≠ b) (ha : a ∉ L ++ R) (hb : b ∉ L ++ R)
+    (h : (L ++ R).Nodup) : (L ++ a :: b :: R).Nodup := by
+  rw [List.nodup_middle, List.nodup_cons, List.nodup_middle, List.nodup_cons]
+  refine ⟨?_, hb, h⟩
+  simp only [List.mem_append, List.mem_cons, not_or] at ha ⊢; exact ⟨ha.1, hab, ha.2⟩
+
+/-- **A band cup** is `n` nested strand cups; the marks stay. -/
+lemma CabM.cup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : ℕ × ℕ → Bool} {ws : List ℕ} {E₁ E : List OKey}
+    {M₁ M : List ((ℕ × ℕ) × OKey)} {m J : ℕ} (h : CabM pws nm isOut ws E₁ E M₁ M m J) {i : ℕ} (hi : i ≤ ws.length)
+    (n : ℕ) :
+    CabM pws nm isOut (ws.take i ++ [n, n] ++ ws.drop i) (E₁.take i ++ [.inr m, .inr m] ++ E₁.drop i)
+      (E.take (ws.take i).sum ++ (List.range n).map (fun t => .inr (J + t)) ++
+        ((List.range n).map (fun t => .inr (J + t))).reverse ++ E.drop (ws.take i).sum) M₁ M (m + 1) (J + n) := by
+  obtain ⟨Fr, ds, pm, h1, h2, h3, h6, h7, h4, h5, h8, h9⟩ := h
+  set X := pm.map (·.2)
+  have hold : ∀ e ∈ ds ++ X, ∀ j, e.1 = .inr j → j < m := fun e he j hj => (h5.2.2.1 e he j hj).1
   let Fr' : ℕ → ℕ → ℕ := fun j s => if j = m then J + s else Fr j s
-  have hF : ∀ e ∈ ds, blk (cabF pws Fr') e = blk (cabF pws Fr) e := by
+  have hK : ∀ e ∈ ds ++ X, cabF pws Fr' e.1 = cabF pws Fr e.1 := by
     rintro ⟨⟨b, p⟩ | j, d, n'⟩ he
     · rfl
-    · have := hold _ he j rfl
-      simp only [blk, cabF, Fr', ite_neg' (show j ≠ m by omega)]
-  have hn : ∀ e ∈ ds, e.1 ≠ .inr m := fun e he hk => by have := hold e he m hk; omega
-  refine ⟨Fr', ds.take i ++ [(.inr m, false, n), (.inr m, true, n)] ++ ds.drop i, ?_, ?_, ?_, ?_, ?_⟩
+    · have := hold _ he j rfl; funext s; simp only [cabF, Fr', ite_neg' (show j ≠ m by omega)]
+  have hF : ∀ e ∈ ds, blk (cabF pws Fr') e = blk (cabF pws Fr) e := fun e he => by
+    simp only [blk]; rw [hK e (List.mem_append_left _ he)]
+  have hn : ∀ e ∈ ds ++ X, e.1 ≠ .inr m := fun e he hk => by have := hold e he m hk; omega
+  refine ⟨Fr', ds.take i ++ [(.inr m, false, n), (.inr m, true, n)] ++ ds.drop i, pm, ?_, ?_, ?_, h6, ?_, ?_, ?_, h8,
+    fun e he => ⟨(h9 e he).1, let ⟨j, hj, hb⟩ := (h9 e he).2; ⟨j, by omega, hb⟩⟩⟩
   · simp [← h1, List.map_take, List.map_drop]
   · simp [← h2, List.map_take, List.map_drop]
   · have hl : i ≤ ds.length := by rw [← List.length_map (f := (·.2.2)), h2]; exact hi
@@ -313,19 +354,27 @@ lemma Cab.cup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ 
       simp only [blk, cabF, Fr', fl, List.getElem_map, List.getElem_range, List.getElem_reverse, List.length_map,
         List.length_range, ite_true]
     rw [hb1, hb2]
-  · rw [List.map_append, List.map_append, List.map_take, List.map_drop]
-    have hp := (List.perm_append_comm (l₁ := (ds.map fun e => (e.1, e.2.1)).take i)
-      (l₂ := [((.inr m : OKey), false), (.inr m, true)])).append_right ((ds.map fun e => (e.1, e.2.1)).drop i)
-    rw [List.append_assoc [((.inr m : OKey), false), (.inr m, true)], List.take_append_drop] at hp
-    simp only [List.map_cons, List.map_nil]
-    refine hp.nodup_iff.2 (List.nodup_append.2 ⟨by simp, h4, ?_⟩)
-    simp only [List.mem_cons, List.not_mem_nil, or_false, List.mem_map]
-    rintro x (rfl | rfl) y ⟨e, he, rfl⟩ hxy <;> exact hn e he (congrArg Prod.fst hxy).symm
+  · rw [h7]; congr 1; apply List.map_congr_left; intro e he
+    simp only [pblk, blk]; rw [hK e.2 (List.mem_append_right _ (List.mem_map_of_mem he))]
+  · have e : ((ds.take i ++ [((.inr m : OKey), false, n), (.inr m, true, n)] ++ ds.drop i) ++ X).map
+        (fun e => (e.1, e.2.1)) = (ds.take i).map (fun e => (e.1, e.2.1)) ++ ((.inr m : OKey), false) ::
+          ((.inr m : OKey), true) :: ((ds.drop i).map (fun e => (e.1, e.2.1)) ++ X.map fun e => (e.1, e.2.1)) := by
+      simp
+    have e' : (ds.take i).map (fun e => (e.1, e.2.1)) ++ ((ds.drop i).map (fun e => (e.1, e.2.1)) ++
+        X.map fun e => (e.1, e.2.1)) = (ds ++ X).map fun e => (e.1, e.2.1) := by
+      rw [← List.append_assoc, ← List.map_append, List.take_append_drop, List.map_append]
+    rw [e]
+    have hm : ∀ b : Bool, ((.inr m : OKey), b) ∉ (ds ++ X).map fun e => (e.1, e.2.1) := fun b hb => by
+      obtain ⟨e, he, hb⟩ := List.mem_map.1 hb; exact hn e he (congrArg Prod.fst hb)
+    exact nodup_ins2 (by simp) (e' ▸ hm false) (e' ▸ hm true) (e' ▸ h4)
   · obtain ⟨k1, k2, k3, k4⟩ := h5
-    have hnew : ∀ e ∈ ds.take i ++ [(.inr m, false, n), (.inr m, true, n)] ++ ds.drop i,
-        e ∈ ds ∨ (e.1 = .inr m ∧ e.2.2 = n) := fun e he => (mem_window he).imp_right fun h => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with rfl | rfl <;> simp
-    have hFr : ∀ e ∈ ds, ∀ j, e.1 = .inr j → Fr' j = Fr j := fun e he j hj => by
+    have hnew : ∀ e ∈ (ds.take i ++ [(.inr m, false, n), (.inr m, true, n)] ++ ds.drop i) ++ X,
+        e ∈ ds ++ X ∨ (e.1 = .inr m ∧ e.2.2 = n) := fun e he => by
+      rcases List.mem_append.1 he with he | he
+      · exact ((mem_window he).imp_left (List.mem_append_left _)).imp_right fun h => by
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with rfl | rfl <;> simp
+      · exact Or.inl (List.mem_append_right _ he)
+    have hFr : ∀ e ∈ ds ++ X, ∀ j, e.1 = .inr j → Fr' j = Fr j := fun e he j hj => by
       have := hold e he j hj; funext s; simp only [Fr', ite_neg' (show j ≠ m by omega)]
     refine ⟨fun e₁ m₁ e₂ m₂ hk => ?_, fun e m₁ b p hk => ?_, fun e m₁ j hk => ?_,
       fun e₁ m₁ e₂ m₂ j j' hk hk' s hs s' hs' hf => ?_⟩
@@ -353,6 +402,13 @@ lemma Cab.cup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ 
       · rw [q₁] at hk; rw [q₂] at hk'; cases hk; cases hk'
         simp only [Fr', ite_true] at hf; exact ⟨rfl, by omega⟩
 
+lemma Cab.cup {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ E : List OKey} {m J : ℕ}
+    (h : Cab pws nm ws E₁ E m J) {i : ℕ} (hi : i ≤ ws.length) (n : ℕ) :
+    Cab pws nm (ws.take i ++ [n, n] ++ ws.drop i) (E₁.take i ++ [.inr m, .inr m] ++ E₁.drop i)
+      (E.take (ws.take i).sum ++ (List.range n).map (fun t => .inr (J + t)) ++
+        ((List.range n).map (fun t => .inr (J + t))).reverse ++ E.drop (ws.take i).sum) (m + 1) (J + n) :=
+  ((h.cabM fun _ => false).cup hi n).cab
+
 /-- Merging two classes of open bands keeps the directions of one class distinct when the renamed class turns. -/
 lemma nodup_merge {L : List (OKey × Bool)} {A B : OKey} {ρA ρB : Bool} (hAB : A ≠ B) (hL : L.Nodup)
     (nA : (A, ρA) ∉ L) (nB : (B, ρB) ∉ L) (lam : Bool) :
@@ -375,25 +431,29 @@ lemma nodup_merge {L : List (OKey × Bool)} {A B : OKey} {ρA ρB : Bool} (hAB :
     | (cases lam <;> simp_all)
 
 /-- **A band cap** is `n` nested strand caps: a band loop is `n` loops of strands; two classes merge, the bands of
-the renamed class turning their direction when needed. -/
-lemma Cab.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ E : List OKey} {m J : ℕ}
-    (h : Cab pws nm ws E₁ E m J) {p : ℕ} (hp : p + 1 < ws.length) (hw : ws.getD p 0 = ws.getD (p + 1) 0)
-    (σ : BoxSpec) (M : List ((ℕ × ℕ) × OKey)) (k : ℕ) :
-    ∃ E' M', oRunFrom σ J ((nestCapW (ws.take p).sum (ws.getD p 0)).map SGen.toBGen) ⟨E, M, k⟩ =
-      some ⟨E', M', k + if E₁.getD p (.inr 0) = E₁.getD (p + 1) (.inr 0) ∧ (E₁.getD p (.inr 0)).isRight
-        then ws.getD p 0 else 0⟩ ∧
-      Cab pws nm (ws.take p ++ ws.drop (p + 2))
+the renamed class turning their direction when needed; the marks of both levels are renamed alike, the strand marks
+by one renaming `R` of the strand keys. -/
+lemma CabM.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {isOut : ℕ × ℕ → Bool} {ws : List ℕ} {E₁ E : List OKey}
+    {M₁ M : List ((ℕ × ℕ) × OKey)} {m J : ℕ} (h : CabM pws nm isOut ws E₁ E M₁ M m J) {p : ℕ}
+    (hp : p + 1 < ws.length) (hw : ws.getD p 0 = ws.getD (p + 1) 0) (σ : BoxSpec) (k : ℕ) :
+    ∃ (E' : List OKey) (R : OKey → OKey), (∀ M₀ : List ((ℕ × ℕ) × OKey),
+      oRunFrom σ J ((nestCapW (ws.take p).sum (ws.getD p 0)).map SGen.toBGen) ⟨E, M₀, k⟩ =
+      some ⟨E', M₀.map (fun d => (d.1, R d.2)), k + if E₁.getD p (.inr 0) = E₁.getD (p + 1) (.inr 0) ∧
+        (E₁.getD p (.inr 0)).isRight then ws.getD p 0 else 0⟩) ∧
+      CabM pws nm isOut (ws.take p ++ ws.drop (p + 2))
         ((E₁.take p ++ E₁.drop (p + 2)).map (mergeRen (E₁.getD p (.inr 0)) (E₁.getD (p + 1) (.inr 0)))) E'
-        (m + 1) (J + ws.getD p 0) := by
-  obtain ⟨Fr, ds, h1, h2, h3, h4, h5⟩ := h
+        (M₁.map fun d => (d.1, mergeRen (E₁.getD p (.inr 0)) (E₁.getD (p + 1) (.inr 0)) d.2))
+        (M.map fun d => (d.1, R d.2)) (m + 1) (J + ws.getD p 0) := by
+  obtain ⟨Fr, ds, pm, h1, h2, h3, h6, h7, h4, h5, h8, h9⟩ := h
+  set X := pm.map (·.2)
   have hl : p + 1 < ds.length := by rw [← List.length_map (f := (·.2.2)), h2]; exact hp
   obtain ⟨dP, ⟨A, ρA, n⟩, ⟨B, ρB, n'⟩, dQ, rfl, hP⟩ : ∃ dP eA eB dQ, ds = dP ++ eA :: eB :: dQ ∧ dP.length = p :=
     ⟨_, _, _, _, split2 ds hl, by simp; omega⟩
-  subst h1 h2 hP
+  subst h1 h2 hP h6 h7
   set F := cabF pws Fr
-  have mA : (A, ρA, n) ∈ dP ++ (A, ρA, n) :: (B, ρB, n') :: dQ := by simp
-  have mB : (B, ρB, n') ∈ dP ++ (A, ρA, n) :: (B, ρB, n') :: dQ := by simp
-  have mPQ : ∀ e ∈ dP ++ dQ, e ∈ dP ++ (A, ρA, n) :: (B, ρB, n') :: dQ := fun e he => by
+  have mA : (A, ρA, n) ∈ (dP ++ (A, ρA, n) :: (B, ρB, n') :: dQ) ++ X := by simp
+  have mB : (B, ρB, n') ∈ (dP ++ (A, ρA, n) :: (B, ρB, n') :: dQ) ++ X := by simp
+  have mPQ : ∀ e ∈ (dP ++ dQ) ++ X, e ∈ (dP ++ (A, ρA, n) :: (B, ρB, n') :: dQ) ++ X := fun e he => by
     simp only [List.mem_append, List.mem_cons] at he ⊢; tauto
   have g0 : ∀ (l : List (OKey × Bool × ℕ)) (x y : OKey × Bool × ℕ) (r : List (OKey × Bool × ℕ)) {β : Type}
       (f : OKey × Bool × ℕ → β) (d : β), ((l ++ x :: y :: r).map f).getD l.length d = f x ∧
@@ -420,26 +480,29 @@ lemma Cab.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ 
     simp [P, Q, blk]
   rw [hsum, h3, hE, hPl]
   have nd := h4
-  simp only [List.map_append, List.map_cons] at nd
+  simp only [List.map_append, List.map_cons, List.append_assoc, List.cons_append] at nd
   obtain ⟨nA, nd⟩ := List.nodup_cons.1 (List.nodup_middle.1 nd)
   obtain ⟨nB, nPQ⟩ := List.nodup_cons.1 (List.nodup_middle.1 nd)
   have hAB : ((A, ρA) : OKey × Bool) ≠ (B, ρB) := fun e => nA (by simp [e])
-  replace nA : (A, ρA) ∉ (dP ++ dQ).map (fun e => (e.1, e.2.1)) := fun h => nA (by simp at h ⊢; tauto)
-  rw [← List.map_append] at nPQ
+  replace nA : (A, ρA) ∉ ((dP ++ dQ) ++ X).map (fun e => (e.1, e.2.1)) := fun h => nA (by simp at h ⊢; tauto)
+  replace nB : (B, ρB) ∉ ((dP ++ dQ) ++ X).map (fun e => (e.1, e.2.1)) := fun h => nB (by simp at h ⊢; tauto)
+  rw [← List.map_append, ← List.map_append, ← List.append_assoc] at nPQ
   have hk := h5
   obtain ⟨k1, -, -, -⟩ := hk
   by_cases hAB' : A = B
   · subst hAB'
     have hρ : ρB = !ρA := by cases ρA <;> cases ρB <;> simp at hAB ⊢
     subst hρ
-    obtain ⟨M', hrun⟩ := oRunFrom_nestCap_eq σ J A.isRight n (fun t => F A (fl ρA n t)) (fun t => F A (fl (!ρA) n t))
-      P Q M k (fun t ht => by congr 1; cases ρA <;> simp [fl]; omega) (fun t _ => cabF_isRight _ _ _ _)
-    refine ⟨P ++ Q, M', by rw [hrun]; simp, Fr, dP ++ dQ, ?_, by simp, by simp [P, Q, F], nPQ,
-      h5.rep (by omega) (by omega) fun e he => ⟨e, mPQ e he, rfl, rfl⟩⟩
+    have hrun := fun M₀ => oRunFrom_nestCap_eq σ J A.isRight n (fun t => F A (fl ρA n t))
+      (fun t => F A (fl (!ρA) n t)) P Q M₀ k (fun t ht => by congr 1; cases ρA <;> simp [fl]; omega)
+      (fun t _ => cabF_isRight _ _ _ _)
     have : mergeRen A A = id := by unfold mergeRen; simp
+    refine ⟨P ++ Q, id, fun M₀ => by rw [hrun]; simp, Fr, dP ++ dQ, pm, ?_, by simp, by simp [P, Q, F], by simp [this],
+      by simp [F], nPQ, h5.rep (by omega) (by omega) fun e he => ⟨e, mPQ e he, rfl, rfl⟩, h8,
+      fun e he => ⟨(h9 e he).1, let ⟨j, hj, hb⟩ := (h9 e he).2; ⟨j, by omega, hb⟩⟩⟩
     simp [this]
-  · obtain ⟨R, M', hrun, hR1, hR2⟩ := oRunFrom_nestCap σ J A.isLeft n (fun t => F A (fl ρA n t))
-      (fun t => F B (fl ρB n t)) P Q M k
+  · obtain ⟨R, hrun, hR1, hR2⟩ := oRunFrom_nestCap σ J A.isLeft n (fun t => F A (fl ρA n t))
+      (fun t => F B (fl ρB n t)) P Q k
       (fun t t' ht ht' e => fl_inj ht ht' (h5.cabF_inj mA mA (fl_lt ht) (fl_lt ht') e).2)
       (fun t t' ht ht' e => fl_inj ht ht' (h5.cabF_inj mB mB (fl_lt ht) (fl_lt ht') e).2)
       (fun t t' ht ht' e => hAB' (h5.cabF_inj mA mB (fl_lt ht) (fl_lt ht') e).1) (fun t _ => cabF_isLeft _ _ _ _)
@@ -447,13 +510,15 @@ lemma Cab.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ 
     set c := !(ρA ^^ ρB)
     let f : OKey × Bool × ℕ → OKey × Bool × ℕ := fun e => if e.1 = A then (dst, e.2.1 ^^ (if A.isLeft then false else c),
       e.2.2) else if e.1 = B then (dst, e.2.1 ^^ (if A.isLeft then c else false), e.2.2) else e
-    have wd : ∀ e ∈ dP ++ dQ, (e.1 = A ∨ e.1 = B) → e.2.2 = n := fun e he hk => by
+    have wd : ∀ e ∈ (dP ++ dQ) ++ X, (e.1 = A ∨ e.1 = B) → e.2.2 = n := fun e he hk => by
       rcases hk with hk | hk
       · exact k1 e (mPQ e he) _ mA hk
       · exact k1 e (mPQ e he) _ mB hk
     have flt : ∀ (a : Bool) {x : ℕ}, x < n → n - 1 - fl a n x = fl true n (fl a n x) := fun _ _ _ => rfl
-    have hblk : ∀ e ∈ dP ++ dQ, (blk F e).map R = blk F (f e) := by
-      rintro ⟨K, d, w⟩ he
+    have hblk : ∀ e : OKey × Bool × ℕ, (∃ d', (e.1, d', e.2.2) ∈ (dP ++ dQ) ++ X) →
+        (blk F e).map R = blk F (f e) := by
+      rintro ⟨K, d, w⟩ ⟨d', he⟩
+      dsimp only at he
       by_cases hKA : K = A
       · subst hKA
         have hw : w = n := wd _ he (Or.inl rfl)
@@ -502,25 +567,40 @@ lemma Cab.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ 
         refine hR1 _ fun t ht => ⟨fun e => hKA ?_, fun e => hKB ?_⟩
         · exact (h5.cabF_inj (mPQ _ he) mA (fl_lt hs) (fl_lt ht) e).1
         · exact (h5.cabF_inj (mPQ _ he) mB (fl_lt hs) (fl_lt ht) e).1
-    refine ⟨((dP ++ dQ).map (blk F)).flatten.map R, M', ?_, Fr, (dP ++ dQ).map f, ?_, ?_, ?_, ?_, ?_⟩
-    · rw [hrun]; simp [hAB', P, Q, List.map_flatten, List.map_map]
-    · rw [List.map_map, List.map_map]; apply List.map_congr_left
-      rintro ⟨K, d, w⟩ he
-      simp only [Function.comp, f]
+    have hkey : ∀ e : OKey × Bool × ℕ, mergeRen A B e.1 = (f e).1 := by
+      rintro ⟨K, d, w⟩
+      simp only [f]
       by_cases hKA : K = A
       · subst hKA; simp [mergeRen_self _ _ hAB', dst]
       by_cases hKB : K = B
       · subst hKB; simp only [hKA, ite_false, ite_true, mergeRen_right, mergeRen_self _ _ hAB', dst]
       · simp [hKA, hKB, mergeRen_fix hKA hKB]
-    · rw [List.map_map]; apply List.map_congr_left; intro e he; simp only [Function.comp, f]; split_ifs <;> rfl
+    have hwd : ∀ e : OKey × Bool × ℕ, (f e).2.2 = e.2.2 := fun e => by simp only [f]; split_ifs <;> rfl
+    have hfo : ∀ (K : OKey) (φ o : Bool) (w : ℕ), f (K, φ ^^ o, w) = ((f (K, φ, w)).1, (f (K, φ, w)).2.1 ^^ o, w) := by
+      intro K φ o w; simp only [f]; split_ifs <;> simp only [Prod.mk.injEq, true_and] <;> cases φ <;> cases o <;> simp
+    have hpb : ∀ e ∈ pm, (pblk pws isOut F e).map (fun d => (d.1, R d.2)) = pblk pws isOut F (e.1, f e.2) := by
+      rintro ⟨P', K, φ, w⟩ he
+      have hb := hblk (K, φ ^^ isOut P', w) ⟨φ, List.mem_append_right _ (List.mem_map_of_mem (f := (·.2)) he)⟩
+      simp only [pblk, hwd]
+      rw [show (fun d : (ℕ × ℕ) × OKey => (d.1, R d.2)) = Prod.map id R from rfl, ← List.zip_map_right, hb, hfo]
+    refine ⟨((dP ++ dQ).map (blk F)).flatten.map R, R, fun M₀ => ?_, Fr, (dP ++ dQ).map f,
+      pm.map fun e => (e.1, f e.2), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun e he => ?_⟩
+    · rw [hrun]; simp [hAB', P, Q, List.map_flatten, List.map_map]
+    · rw [List.map_map, List.map_map]; exact List.map_congr_left fun e _ => (hkey e).symm
+    · rw [List.map_map]; exact List.map_congr_left fun e _ => hwd e
     · rw [List.map_flatten, List.map_map]; congr 1; rw [List.map_map]
-      exact List.map_congr_left fun e he => by simpa [Function.comp] using hblk e he
-    · have hB' : (B, ρB) ∉ (dP ++ dQ).map (fun e => (e.1, e.2.1)) := by
-        rw [List.map_append]; exact nB
-      convert nodup_merge hAB' nPQ nA hB' A.isLeft using 1
+      exact List.map_congr_left fun e he => by simpa [Function.comp] using hblk e ⟨e.2.1, by simpa using List.mem_append_left X he⟩
+    · simp only [List.map_map]; exact List.map_congr_left fun e _ => by simp [Function.comp, hkey]
+    · rw [List.map_flatten, List.map_map, List.map_map]; congr 1
+      exact List.map_congr_left fun e he => hpb e he
+    · have hX : (pm.map fun e => (e.1, f e.2)).map (·.2) = X.map f := by simp [X, Function.comp_def]
+      rw [hX, ← List.map_append]
+      convert nodup_merge hAB' nPQ nA nB A.isLeft using 1
       rw [List.map_map, List.map_map]; apply List.map_congr_left; intro e _
       simp only [Function.comp, f, dst, c]; split_ifs <;> rfl
-    · refine h5.rep (by omega) (by omega) fun e' he' => ?_
+    · have hX : (pm.map fun e => (e.1, f e.2)).map (·.2) = X.map f := by simp [X, Function.comp_def]
+      rw [hX, ← List.map_append]
+      refine h5.rep (by omega) (by omega) fun e' he' => ?_
       obtain ⟨e, he, rfl⟩ := List.mem_map.1 he'
       simp only [f]
       by_cases hKA : e.1 = A
@@ -530,6 +610,29 @@ lemma Cab.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ 
       · refine ⟨if A.isLeft then (A, ρA, n) else (B, ρB, n), by split_ifs <;> assumption, ?_⟩
         rw [ite_neg' hKA, ite_pos' hKB]; simp only [dst, wd e he (Or.inr hKB)]; split_ifs <;> exact ⟨rfl, rfl⟩
       · exact ⟨e, mPQ e he, by rw [ite_neg' hKA, ite_neg' hKB]; exact ⟨rfl, rfl⟩⟩
+    · simpa [Function.comp_def] using h8
+    · obtain ⟨e, he', rfl⟩ := List.mem_map.1 he
+      obtain ⟨h9a, j, hj, hb⟩ := h9 e he'
+      exact ⟨by rw [hwd]; exact h9a, j, by omega, hb⟩
+
+lemma Cab.cap {pws : ℕ → List ℕ} {nm : ℕ → ℕ} {ws : List ℕ} {E₁ E : List OKey} {m J : ℕ}
+    (h : Cab pws nm ws E₁ E m J) {p : ℕ} (hp : p + 1 < ws.length) (hw : ws.getD p 0 = ws.getD (p + 1) 0)
+    (σ : BoxSpec) (M : List ((ℕ × ℕ) × OKey)) (k : ℕ) :
+    ∃ E' M', oRunFrom σ J ((nestCapW (ws.take p).sum (ws.getD p 0)).map SGen.toBGen) ⟨E, M, k⟩ =
+      some ⟨E', M', k + if E₁.getD p (.inr 0) = E₁.getD (p + 1) (.inr 0) ∧ (E₁.getD p (.inr 0)).isRight
+        then ws.getD p 0 else 0⟩ ∧
+      Cab pws nm (ws.take p ++ ws.drop (p + 2))
+        ((E₁.take p ++ E₁.drop (p + 2)).map (mergeRen (E₁.getD p (.inr 0)) (E₁.getD (p + 1) (.inr 0)))) E'
+        (m + 1) (J + ws.getD p 0) := by
+  obtain ⟨E', R, hrun, hc⟩ := (h.cabM fun _ => false).cap hp hw σ k
+  exact ⟨E', _, hrun M, hc.cab⟩
+
+/-- Non-vacuity of the marks: an open band of width two whose class is a marked input port; its strands meet the port's
+strands the other way round. -/
+example : CabM (fun _ => [2]) id (fun _ => false) [2] [.inl (0, 0)] [.inl (0, 0), .inl (0, 1)] [((0, 0), .inl (0, 0))]
+    [((0, 0), .inl (0, 1)), ((0, 1), .inl (0, 0))] 1 0 :=
+  ⟨fun _ _ => 0, [(.inl (0, 0), false, 2)], [((0, 0), .inl (0, 0), true, 2)], by
+    simp [KeyOK, pblk, blk, cabF, fl, List.range_succ]⟩
 
 /-- Non-vacuity: a band of width two closed on itself (two nested cups, then two nested caps) is two loops. -/
 example : (oRunFrom capBox 0 ((nestCapW 0 2).map SGen.toBGen ++ (nestCupW 0 2).map SGen.toBGen) ⟨[], [], 0⟩).map
