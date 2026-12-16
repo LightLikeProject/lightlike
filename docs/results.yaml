@@ -3665,7 +3665,6 @@
   file: Lightlike/GR/ParkeTaylorAll.lean
   decls: [Lightlike.SpinorHelicity.IsBCFWFamilyMHV, Lightlike.SpinorHelicity.parkeTaylor_bcfw_far, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_mhv', Lightlike.SpinorHelicity.ptCounterFamily, Lightlike.SpinorHelicity.not_isBCFWFamilyMHV_ptCounterFamily, Lightlike.SpinorHelicity.FamilyLargeZFalloff, Lightlike.SpinorHelicity.ptCounterFamily_falloff_ne_parkeTaylor]
   status: conditional
-  gap: "conditional on the family's single-diagram recursions; the source's derivation via (3.11) and factorization is proven for the Feynman amplitude (LL-0398, trueAmp_eq_ptN_generic); for an abstract family it fails (counter-family)"
   hypotheses: [Lightlike.SpinorHelicity.IsBCFWFamilyMHV]
   tier: established
   source:
