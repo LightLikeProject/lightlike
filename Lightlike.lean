@@ -3038,6 +3038,7 @@ import Lightlike.TemperleyLieb.ClassKeys
 import Lightlike.TemperleyLieb.OuterRun
 import Lightlike.TemperleyLieb.OuterBox
 import Lightlike.TemperleyLieb.OuterClose
+import Lightlike.TemperleyLieb.OuterCable
 import Lightlike.TemperleyLieb.DartMap
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.BandMap
