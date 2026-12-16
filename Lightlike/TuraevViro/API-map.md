@@ -117,8 +117,10 @@ within the level [59]; the opened network is the ladder of five rungs [60] [61] 
 channel up to a recoupling coefficient [65] [66], the closure is the inverse crossing [67], a closed channel is the
 product of the coefficients, an inverse twist and a theta value at generic q [68], and that identity passes to the
 root of unity when every vertex triad and every rail-pair triad is within the level [69]. The admissibility and level
-conditions are hypotheses of these theorems. Still open: the closed value of the network equals the closed form of
-the vertex (checked numerically at r = 3, …, 6), and the local identities of the moves. [TODO]
+conditions are hypotheses of these theorems. For every colouring within the level, the closed form of the vertex is
+the closed value of the network of the reversed vertex order at q = e^{-iπ/r} when the ten triads are admissible, and 0
+otherwise; its complex conjugate is that network with all crossings inverted [122]. Still open: the local identities
+of the moves. [TODO]
 
 The value on the boundary of the 5-simplex at r = 3 [44] rests on four steps, all for colours 0 and 1 only (r = 3,
 level 1). The vertex on every such local colouring is an integer times a power of q^{1/2}, with the values -1 and i on
@@ -383,6 +385,7 @@ The same holds for any colouring of a step within the level, with no label assum
 120. Lightlike/TuraevViro/Verlinde.lean - `TV.verlinde`, `TV.fusion_assoc`, `TV.sum_hopf_mul_hopf`, `TV.fusion_chi`
 121. Lightlike/TuraevViro/Star24AfterChanQAdm.lean - `TV.chainIn_chanOK_of_qAdm`, `TV.chanCheck_ok`, `TV.zeroed`,
    `TV.chanEx_hyps`, `TV.chanOK_of_cotOK`, `TV.cotCheck_ok`, `TV.CotOK`, `TV.cotTriads`, `TV.outTris`, `TV.outTris_qAdm`
+122. Lightlike/TuraevViro/Star33AfterCYVertex.lean - `TV.cyVertexLoc_eq_ite`, `TV.conj_cyVertexLoc_eq_ite`
 
 ## References
 
