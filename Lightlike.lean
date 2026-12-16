@@ -3068,6 +3068,7 @@ import Lightlike.TuraevViro.Star24AfterGlue
 import Lightlike.TuraevViro.Star24BeforeOut
 import Lightlike.TuraevViro.Star24AfterChan
 import Lightlike.TuraevViro.Star24AfterQAdm
+import Lightlike.TuraevViro.Star24AfterChanQAdm
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
