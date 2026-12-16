@@ -1096,7 +1096,22 @@ theorem join_loop {r : ℕ} (hr : 2 ≤ r) (c : Finset (Fin 6) → ℕ) (w w' : 
     ∑ a ∈ range (r - 1), afterJ3 r c w a =
       (cyN r : ℂ) * (phaseK3 (-(Real.pi / r)) c)⁻¹ *
         closedVal (BWord.eval (aHalf (-(Real.pi / r))) (sc45 c 0 0 0 0 0 0 0) w') := by
-  sorry
+  have hsc : ∀ a, sc45 c a 0 0 0 0 0 0 = Function.update (sc45 c 0 0 0 0 0 0 0) {0, 4, 5} a := by
+    intro a
+    simp only [sc45, star24Col, Function.update_idem]
+  have hN : ∑ a ∈ range (r - 1), ((tlDelta r a : ℂ) * (tlDelta r a : ℂ)) = (cyN r : ℂ) := by
+    rw [← sum_tlDelta_sq hr]
+    push_cast
+    exact Finset.sum_congr rfl fun a _ => (sq _).symm
+  calc ∑ a ∈ range (r - 1), afterJ3 r c w a
+      = ∑ a ∈ range (r - 1), ((tlDelta r a : ℂ) * (tlDelta r a : ℂ)) * ((phaseK3 (-(Real.pi / r)) c)⁻¹ *
+          closedVal (BWord.eval (aHalf (-(Real.pi / r))) (sc45 c 0 0 0 0 0 0 0) w')) := by
+        refine Finset.sum_congr rfl fun a ha => ?_
+        rw [afterJ3, hsc, hloop a ha]
+        ring
+    _ = (cyN r : ℂ) * (phaseK3 (-(Real.pi / r)) c)⁻¹ *
+          closedVal (BWord.eval (aHalf (-(Real.pi / r))) (sc45 c 0 0 0 0 0 0 0) w') := by
+        rw [← Finset.sum_mul, hN, mul_assoc]
 
 /-- **The loop of `045` in the word `J3` leaves is free** (the hypothesis `hloop` of `join_loop` at the concrete words):
 the closed component of the cups of `045` in `loopWord` (3 projectors, 37 non-crossing generators) crosses the rest of the
