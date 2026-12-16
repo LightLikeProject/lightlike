@@ -268,7 +268,7 @@ tasks:
     title: "A logarithmic Tauberian theorem of Ingham type: if β log L(β) → a > 0 then log ρ[0, X] / (2 √(a X)) → 1"
     file: Tasks/SP/T_SP3_P1.lean
     decl: Lightlike.Tauberian.ingham_logarithmic
-    duplicate_of: Lightlike.Tauberian.ingham_log
+    duplicate_of: LL-0613
     size: M
     difficulty: intermediate
     routes:
