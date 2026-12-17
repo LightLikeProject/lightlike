@@ -123,7 +123,7 @@ theorem BGenB.mem_bands {g : BGenB L} {bs bs' : List L} (h : g.bands bs = some b
     simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hℓ
     rcases hℓ with (hℓ | hℓ | hℓ) | hℓ
     · exact .inl (List.mem_of_mem_take hℓ)
-    · subst hℓ; exact .inl (hd hi)
+    · subst hℓ; rw [List.getD_eq_getElem _ _ hi]; exact .inl (List.getElem_mem hi)
     · subst hℓ; exact .inl (hd (by omega))
     · exact .inl (List.mem_of_mem_drop hℓ)
 
@@ -134,14 +134,10 @@ theorem BWord.boundFrom_of_labels (ν : L → ℕ) (N : ℕ) {bs : List L} (hbs 
     ∀ {w : BWord L}, (∀ g ∈ w, ∀ ℓ ∈ g.labels, ν ℓ ≤ N) → BWord.BoundFrom ν N bs w
   | [], _ => hbs
   | g :: w, hw => by
-    refine ⟨BWord.boundFrom_of_labels ν N hbs (fun g' hg' => hw g' (List.mem_cons_of_mem _ hg')),
-      fun bs' bs'' h1 h2 ℓ hℓ => ?_⟩
-    have hbound : ∀ m : List L, ∀ u : BWord L, (∀ g ∈ u, ∀ ℓ ∈ g.labels, ν ℓ ≤ N) →
-        BWord.bandsFrom bs u = some m → ∀ ℓ ∈ m, ν ℓ ≤ N := by
-      intro m u hu hm
-      exact (BWord.boundFrom_of_labels ν N hbs hu).finish hm
+    have ih := BWord.boundFrom_of_labels ν N hbs (w := w) (fun g' hg' => hw g' (List.mem_cons_of_mem _ hg'))
+    refine ⟨ih, fun bs' bs'' h1 h2 ℓ hℓ => ?_⟩
     rcases BGenB.mem_bands h2 hℓ with hℓ | hℓ
-    · exact hbound bs' w (fun g' hg' => hw g' (List.mem_cons_of_mem _ hg')) h1 ℓ hℓ
+    · exact ih.finish h1 ℓ hℓ
     · exact hw g List.mem_cons_self ℓ hℓ
 
 /-! ### Steps from their windows -/
@@ -222,6 +218,7 @@ omit [Inhabited L] [DecidableEq L] in
 theorem triOK_of_turn {ν : L → ℕ} {x y e : L} (h : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y) :
     TriOK ν (x, y, e) := by
   obtain ⟨f, h1, h2, h3⟩ := h
+  show Even (ν x + ν y + ν e) ∧ ν e ≤ ν x + ν y ∧ ν x ≤ ν y + ν e ∧ ν y ≤ ν x + ν e
   exact ⟨⟨ν e + f, by omega⟩, by omega, by omega, by omega⟩
 
 omit [Inhabited L] [DecidableEq L] in
