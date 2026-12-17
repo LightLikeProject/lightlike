@@ -1868,3 +1868,11 @@ reason, and what would have to change to reopen them.
 - **Key declarations:** `TemperleyLieb.BWord.evalFrom_freeLoop`, `TemperleyLieb.BWord.eval_rewrite_smul`, `TemperleyLieb.ScaledRule`, `TemperleyLieb.ScaledStep`, `TemperleyLieb.WalkK`, `TemperleyLieb.WalkK.closedVal_eq`, `TemperleyLieb.CurlRule`, `TemperleyLieb.CurlStep.closedVal_eq`, `TemperleyLieb.curlFac`, `TemperleyLieb.HTRule`, `TemperleyLieb.HTStep.closedVal_eq`, `TemperleyLieb.htFac`
 - **Used in:** 0 files (new)
 - **Notes:** The curl is proved at generic angles (`Diagram/BandCurl.lean`, bound `2m + 2`, met near every angle) and carried to the root on closed words by continuity in the angle (`BWord.entryCont_evalFrom`), so its hypotheses are only the admissibility of the two words; the half-twist is proved the same way (generic `twist_Vop'`, `twist_Wop'`, bound `x + y + 2`). A pending module, `TuraevViro/BandCurlRoot.lean`, proves the same factor at the root on windows of basis states.
+
+### Checked chains with band passes and curls
+- **Area:** Diagram
+- **Does:** Extends the computed chain check of `WalkCheck` with band passes (a band crossing a whole block of generators, the third Reidemeister move for a block of one crossing) and curls (removed or created), and gives the closed value of the first word as the product of the recorded curl factors times that of the last word, at every root angle, under the admissibility of the first word alone.
+- **Files:** `Diagram/WalkCheckPass.lean`
+- **Key declarations:** `TemperleyLieb.MoveP`, `TemperleyLieb.runP`, `TemperleyLieb.chainCheckP`, `TemperleyLieb.closedVal_eq_of_checkP`, `TemperleyLieb.runP_closedVal`, `TemperleyLieb.curlProd`, `TemperleyLieb.passData`, `TemperleyLieb.curlData`, `TemperleyLieb.applyWin`
+- **Used in:** 0 files (new)
+- **Notes:** The moves of `WalkCheck` enter unchanged (`MoveP.std`) and are made steps by `MoveX.apply_sound`; a curl move is checked only on a closed word, as `CurlStep.closedVal_eq` needs. Lean lists act head-last, so a move's list index counts from the last generator applied.

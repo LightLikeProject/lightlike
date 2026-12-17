@@ -232,9 +232,43 @@ theorem MoveX.apply_sound {m : MoveX L} {w w' : TWord L} (h : m.apply w = some w
   rw [← hw] at key
   exact key
 
-/-- The check of one word: the admissibility check against the triples `T`, every label in `S`. -/
+/-- The check of a word in one pass from the bottom, carrying the bands: every generator passes `BGenB.admCheck T` on
+the bands below it and has its labels in `S`; the bands at the top, or `none` when a generator fails or does not fit.
+(`BWord.admCheck` computes the bands below each generator afresh, quadratic in the length of the word.) -/
+def BWord.admRun (T : List (L × L × L)) (S : List L) (bs : List L) : BWord L → Option (List L)
+  | [] => some bs
+  | g :: w => match BWord.admRun T S bs w with
+    | none => none
+    | some bs' => if (g.admCheck T bs' && g.labels.all fun ℓ => decide (ℓ ∈ S)) = true then g.bands bs' else none
+
+/-- **The one-pass check is the admissibility check**: a word passing it passes `BWord.admCheck` from the same bands,
+ends on the bands it returns, and has all its labels in `S`. -/
+theorem BWord.admRun_sound (T : List (L × L × L)) (S : List L) (bs : List L) :
+    ∀ (w : BWord L) {bs'' : List L}, BWord.admRun T S bs w = some bs'' →
+      BWord.bandsFrom bs w = some bs'' ∧ BWord.admCheck T bs w = true ∧ ∀ g ∈ w, ∀ ℓ ∈ g.labels, ℓ ∈ S
+  | [], bs'', h => by
+    simp only [BWord.admRun, Option.some.injEq] at h
+    subst h
+    exact ⟨rfl, rfl, by simp⟩
+  | g :: w, bs'', h => by
+    simp only [BWord.admRun] at h
+    split at h
+    · exact absurd h (by simp)
+    rename_i bs' hw
+    split_ifs at h with hc
+    obtain ⟨h1, h2, h3⟩ := BWord.admRun_sound T S bs w hw
+    simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at hc
+    refine ⟨by simp only [BWord.bandsFrom, h1, Option.bind_some, h], ?_, ?_⟩
+    · simp only [BWord.admCheck, h2, h1, hc.1, Bool.and_self]
+    · intro g' hg' ℓ hℓ
+      rcases List.mem_cons.mp hg' with rfl | hg'
+      · exact hc.2 ℓ hℓ
+      · exact h3 g' hg' ℓ hℓ
+
+/-- The check of one word: the admissibility check against the triples `T`, every label in `S` (in one pass,
+`BWord.admRun`). -/
 def okW (T : List (L × L × L)) (S : List L) (v : BWord L) : Bool :=
-  BWord.admCheck T [] v && v.all fun g => g.labels.all fun ℓ => decide (ℓ ∈ S)
+  (BWord.admRun T S [] v).isSome
 
 /-- **A chain of moves**, every word reached passing `okW T S`; `none` when a move does not apply or a word fails
 the check. -/
@@ -264,8 +298,10 @@ omit [DecidableEq L] in
 theorem adm_bound_of_okW [DecidableEq L] (ν : L → ℕ) (N : ℕ) {T : List (L × L × L)} (hT : ∀ v ∈ T, TriOK ν v)
     {S : List L} (hS : ∀ ℓ ∈ S, ν ℓ ≤ N) {v : BWord L} (h : okW T S v = true) :
     BWord.AdmFrom ν [] v ∧ BWord.BoundFrom ν N [] v := by
-  simp only [okW, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
-  exact BWord.adm_bound_of_check ν N T hT S hS h.1 h.2
+  simp only [okW, Option.isSome_iff_exists] at h
+  obtain ⟨bs'', h⟩ := h
+  obtain ⟨-, h1, h2⟩ := BWord.admRun_sound T S [] v h
+  exact BWord.adm_bound_of_check ν N T hT S hS h1 h2
 
 /-- **A checked chain keeps the closed value** at a root angle, for every colouring under which the triples `T`
 satisfy the parity and triangle conditions and the labels `S` have colours at most `r - 2`. -/
@@ -282,6 +318,73 @@ theorem runX_closedVal {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (h
     split_ifs at h with hw₁
     exact (StepX.closedVal_eq (MoveX.apply_sound h₁) hθ₀ hr ν (adm_bound_of_okW ν _ hT hS hw)
       (adm_bound_of_okW ν _ hT hS hw₁)).trans (runX_closedVal hθ₀ hr ν hT hS ms h hw₁)
+
+/-- **Consecutive steps from `w` to `w'`**: each word of the list is one step from the one before it, starting from
+`w`, and the last word (or `w` itself, for no steps) is `w'`. -/
+def StepPath : TWord L → TWord L → List (TWord L) → Prop
+  | w, w', [] => w = w'
+  | w, w', v :: vs => StepX w v ∧ StepPath v w' vs
+
+/-- Every word of the list passes the check `okW T S`. -/
+def OkAll (T : List (L × L × L)) (S : List L) : List (TWord L) → Prop
+  | [] => True
+  | v :: vs => okW T S v.erase = true ∧ OkAll T S vs
+
+/-- No steps: the path from a word to itself. -/
+theorem StepPath.nil (w : TWord L) : StepPath w w [] := by
+  show w = w
+  rfl
+
+/-- One step in front of a path. -/
+theorem StepPath.cons {w v w' : TWord L} {vs : List (TWord L)} (h : StepX w v) (t : StepPath v w' vs) :
+    StepPath w w' (v :: vs) := by
+  show StepX w v ∧ StepPath v w' vs
+  exact ⟨h, t⟩
+
+/-- Two paths joined at a shared word. -/
+theorem StepPath.append : ∀ {ws ws' : List (TWord L)} {w u w' : TWord L}, StepPath w u ws → StepPath u w' ws' →
+    StepPath w w' (ws ++ ws')
+  | [], _, w, u, _, h, h' => by
+    have hu : w = u := h
+    subst hu
+    exact h'
+  | v :: vs, _, _, _, _, h, h' => by
+    obtain ⟨h1, h2⟩ := h
+    exact StepPath.cons h1 (StepPath.append h2 h')
+
+/-- No words to check. -/
+theorem OkAll.nil (T : List (L × L × L)) (S : List L) : OkAll T S [] := trivial
+
+/-- One checked word in front of a list of checked words. -/
+theorem OkAll.cons {T : List (L × L × L)} {S : List L} {v : TWord L} {vs : List (TWord L)}
+    (h : okW T S v.erase = true) (t : OkAll T S vs) : OkAll T S (v :: vs) := by
+  show okW T S v.erase = true ∧ OkAll T S vs
+  exact ⟨h, t⟩
+
+/-- Two lists of checked words. -/
+theorem OkAll.append {T : List (L × L × L)} {S : List L} : ∀ {ws ws' : List (TWord L)}, OkAll T S ws →
+    OkAll T S ws' → OkAll T S (ws ++ ws')
+  | [], _, _, h' => h'
+  | _ :: _, _, h, h' => by
+    obtain ⟨h1, h2⟩ := h
+    exact OkAll.cons h1 (OkAll.append h2 h')
+
+/-- **A path of checked steps keeps the closed value** at a root angle, from its first word to its last, for every
+colouring under which the triples `T` satisfy the parity and triangle conditions and the labels `S` have colours at
+most `r - 2`: the form used when each step and each word is proved on its own. -/
+theorem closedVal_eq_of_stepPath {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (ν : L → ℕ)
+    {T : List (L × L × L)} (hT : ∀ v ∈ T, TriOK ν v) {S : List L} (hS : ∀ ℓ ∈ S, ν ℓ ≤ r - 2) :
+    ∀ (ws : List (TWord L)) (w w' : TWord L), StepPath w w' ws → okW T S w.erase = true → OkAll T S ws →
+      closedVal (BWord.eval (aHalf θ₀) ν w.erase) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase)
+  | [], w, w', h, _, _ => by
+    have h' : w = w' := h
+    subst h'
+    rfl
+  | v :: vs, w, w', h, hw, hok => by
+    obtain ⟨hst, hch⟩ := h
+    obtain ⟨hv, hok⟩ := hok
+    rw [StepX.closedVal_eq hst hθ₀ hr ν (adm_bound_of_okW ν _ hT hS hw) (adm_bound_of_okW ν _ hT hS hv)]
+    exact closedVal_eq_of_stepPath hθ₀ hr ν hT hS vs v w' hch hv hok
 
 /-- The word with every crossing tagged (the tags the crossing rules of the walk need). -/
 def BWord.tagX (w : BWord L) : TWord L :=
