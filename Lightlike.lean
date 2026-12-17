@@ -3079,6 +3079,7 @@ import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
 import Lightlike.Diagram.BandCrossQuarter
 import Lightlike.Diagram.TurnChain
+import Lightlike.Diagram.TurnChainRoot
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
 import Lightlike.TemperleyLieb.VertexBendCup
@@ -3145,6 +3146,7 @@ import Lightlike.TuraevViro.Star33Cut01Colours
 import Lightlike.TuraevViro.Star33BeforeCYLabels
 import Lightlike.TuraevViro.Star33BeforeCYTerms
 import Lightlike.TuraevViro.Star33BeforeCY
+import Lightlike.TuraevViro.Star15Feed
 import Lightlike.TuraevViro.Star33H33Feed
 import Lightlike.TuraevViro.Star24BeforeUnfold
 import Lightlike.TuraevViro.Star24AfterUnfold
@@ -3756,6 +3758,7 @@ import Lightlike.Diagram.WalkCheck
 import Lightlike.Diagram.WalkCheckPass
 import Lightlike.Diagram.WalkCheckHT
 import Lightlike.Diagram.Clasp0145Twist
+import Lightlike.Diagram.Clasp0145M1a
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TuraevViro.Star33JBCert
