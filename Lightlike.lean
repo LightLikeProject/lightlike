@@ -2686,6 +2686,9 @@ import Lightlike.TuraevViro.CraneYetterNet15jTwistRoot
 import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 import Lightlike.TuraevViro.CraneYetterLadderRev
 import Lightlike.TuraevViro.BandSlotRoot
+import Lightlike.TuraevViro.BentVertexSlide
+import Lightlike.TuraevViro.Net15jFarEnds
+import Lightlike.TuraevViro.GlueTreeBWord
 import Lightlike.TuraevViro.Star33Cut1Root
 import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.Star33GlueRoot
@@ -3040,6 +3043,7 @@ import Lightlike.TemperleyLieb.OuterRun
 import Lightlike.TemperleyLieb.OuterBox
 import Lightlike.TemperleyLieb.OuterClose
 import Lightlike.TemperleyLieb.OuterCable
+import Lightlike.TemperleyLieb.BandRunCert
 import Lightlike.TemperleyLieb.DartMap
 import Lightlike.TemperleyLieb.BandWord
 import Lightlike.TemperleyLieb.BandMap
@@ -3055,6 +3059,10 @@ import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandJwAbsorb
 import Lightlike.Diagram.BandVertexTurn
+import Lightlike.Diagram.BandCert
+import Lightlike.Diagram.BandCertJb1
+import Lightlike.Diagram.BandCertJb2
+import Lightlike.Diagram.BandCertJbDefs
 import Lightlike.Diagram.BandFarComm
 import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
