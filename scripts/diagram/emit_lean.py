@@ -78,7 +78,7 @@ def main():
             w = best[1]
             m = BW.band_map(w, CODE)
             data[key] = dict(steps=steps, word=w, bands=best[0], map=dict(rot=m['rot'], alpha=m['alpha'], lab=m['lab']),
-                             free_loops=BW.free_loops(w))
+                             free_loops=BW.free_loops(w), free_loop_labels=BW.free_loop_labels(w, CODE))
             name = 'w%s%s' % (sig, which.capitalize())
             body = ', '.join(lean_gen(g) for g in BW.to_lean_order(w))
             lean.append('/-- The %s side at `σ = %s`: %s. -/' % (which, sig, '; '.join(s for s in steps if not s.startswith('15j'))))
@@ -92,6 +92,10 @@ def main():
             lean.append('    ⟨%s,' % L(m['rot']))
             lean.append('     %s,' % L(m['alpha']))
             lean.append('     %s⟩ := by decide +kernel' % L(m['lab']))
+            lean.append('')
+            lean.append('/-- The labels of the free loops of `%s`. -/' % name)
+            lean.append('theorem %s_freeLoopLabels : BWord.freeLoopLabels id %s = %s := by decide +kernel'
+                        % (name, name, L(BW.free_loop_labels(w, CODE))))
             lean.append('')
     lean.append('end Lightlike.Diagram.PachnerWords')
     open(out_lean, 'w').write('\n'.join(lean) + '\n')

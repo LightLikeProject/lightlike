@@ -114,6 +114,7 @@ CHECKS = [
     ("scripts/diagram/pachner_cases.py", False), ("scripts/diagram/case_numbers.py", False),
     ("scripts/diagram/crossing_moves.py", False), ("scripts/diagram/block_pass.py", False),
     ("scripts/diagram/softblock_cases.py", True),
+    ("scripts/diagram/align.py", False),
 ]
 # Scripts that are not cross-checks (tools, the gate itself)
 NOT_CHECKS = {"scripts/ci_check.py", "scripts/prune_docs.py", "scripts/gate.py", "scripts/sixj_support.py", "scripts/tooling_selftest.py",

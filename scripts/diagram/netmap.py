@@ -391,8 +391,11 @@ def same_graph_rotation(A, B):
     return True, None
 
 
-def isomorphic(A, B):
-    """a dart bijection carrying rotation, mate, names, node kinds and over strands (search from one dart)"""
+def isomorphic(A, B, strict=True):
+    """a dart bijection carrying rotation, mate, names, crossings and over strands (search from one dart); strict (the
+    default, as BWord.map): also the node kind (V, W, X) and the port index of every dart in its node. The loose
+    check (isomorphic_loose) ignores V vs W and the port order: two sweeps of one network are loosely isomorphic
+    whichever way their vertices face. Projectors are contracted here (BWord.map keeps them as boxes)."""
     kx = lambda M: sum(1 for v in M.nodes.values() if v['kind'] == 'X')
     if len(A.mate) != len(B.mate) or len(A.nodes) != len(B.nodes) or kx(A) != kx(B):
         return None
@@ -401,6 +404,8 @@ def isomorphic(A, B):
     d0 = da[0]
     for c in sorted(B.mate):
         if B.name[c] != A.name[d0] or isx(B, c) != isx(A, d0):
+            continue
+        if strict and not same_box(A, d0, B, c):
             continue
         phi, stack, ok = {d0: c}, [d0], True
         while stack and ok:
@@ -415,6 +420,9 @@ def isomorphic(A, B):
                 if A.name[xa] != B.name[ya] or isx(A, xa) != isx(B, ya):
                     ok = False
                     break
+                if strict and not same_box(A, xa, B, ya):
+                    ok = False
+                    break
                 if isx(A, xa):
                     if (A.over[A.node[xa]] == A.port(xa) % 2) != (B.over[B.node[ya]] == B.port(ya) % 2):
                         ok = False
@@ -424,6 +432,16 @@ def isomorphic(A, B):
         if ok and len(phi) == len(da) and len(set(phi.values())) == len(da):
             return phi
     return None
+
+
+def same_box(A, x, B, y):
+    """the darts x of A and y of B sit at the same port of nodes of the same kind"""
+    return A.nodes[A.node[x]]['kind'] == B.nodes[B.node[y]]['kind'] and A.port(x) == B.port(y)
+
+
+def isomorphic_loose(A, B):
+    """isomorphic without node kinds V/W and port order (an isomorphism of the drawn networks, not of the band words)"""
+    return isomorphic(A, B, strict=False)
 
 
 def remove_rii(M, n1, n2):
@@ -644,7 +662,7 @@ def draw(M, seed, tries=200):
             trace, _ = BW.bands_trace(w)
             width = max(len(b) for b in trace)
             if best is None or width < best[0]:
-                if isomorphic(NetMap.from_word(w), M) is not None:
+                if isomorphic_loose(NetMap.from_word(w), M) is not None:
                     best = (width, w)
             break
     return best
@@ -749,7 +767,17 @@ def self_test():
     M = NetMap.from_word(net15j_word((0, 1, 2, 3, 4), True))
     assert M.euler() == 2
     best = draw(M, seed=1)
-    assert best is not None and isomorphic(NetMap.from_word(best[1]), M) is not None
+    assert best is not None and isomorphic_loose(NetMap.from_word(best[1]), M) is not None
+    # strict vs loose: one dual vertex W turned into a vertex V with a cap (the box turn of a vertex) is the same
+    # network (loosely isomorphic) but not the same band word map (not strictly isomorphic)
+    w = best[1]
+    trace, _ = BW.bands_trace(w)
+    j = next(j for j, g in enumerate(w) if g[0] == 'W')
+    i, out, bs = w[j][1], w[j][2], trace[j]
+    wt = w[:j] + [('V', i + 1, bs[i], out), ('cap', i)] + w[j + 1:]
+    A, T = NetMap.from_word(w), NetMap.from_word(wt)
+    assert isomorphic(A, NetMap.from_word(w)) is not None
+    assert isomorphic_loose(A, T) is not None and isomorphic(A, T) is None
     assert isomorphic(M.copy().behind().behind(), M) is not None
     x = [n for n, v in M.nodes.items() if v['kind'] == 'X'][0]
     M2 = M.copy()
