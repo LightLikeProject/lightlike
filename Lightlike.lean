@@ -2686,6 +2686,7 @@ import Lightlike.TuraevViro.CraneYetterNet15jTwistRoot
 import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 import Lightlike.TuraevViro.CraneYetterLadderRev
 import Lightlike.TuraevViro.BandSlotRoot
+import Lightlike.TuraevViro.BandInnerRoot
 import Lightlike.TuraevViro.Star33Cut1Root
 import Lightlike.TuraevViro.Star33Cut3Root
 import Lightlike.TuraevViro.Star33GlueRoot
