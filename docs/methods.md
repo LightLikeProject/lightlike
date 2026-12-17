@@ -1847,12 +1847,12 @@ reason, and what would have to change to reopen them.
 - **Files:** `Diagram/WalkExtra.lean`
 - **Key declarations:** `TemperleyLieb.ExtraRule`, `TemperleyLieb.ExtraStep`, `TemperleyLieb.WalkX`, `TemperleyLieb.WalkX.closedVal_eq`, `TemperleyLieb.Walk.walkX`
 - **Used in:** 0 files (new)
-- **Notes:** A curl on a projected band and the removal of a free projected loop change the value by a scalar and are not steps; the engine of `Engine/` has both (`Rule.curl`, `Rule.loop`) for its projected evaluation, whose bridge to `BWord.eval` between projectors is not proved.
+- **Notes:** A curl on a projected band and the removal of a free projected loop change the value by a scalar and are not steps of `WalkX`; they are the scaled steps of `WalkK` (`Diagram/WalkScaled.lean`).
 
 ### Scaled walks: moves that multiply the closed value by a factor
 - **Area:** Diagram
-- **Does:** Chains extended walks with window moves that change the value by a scalar, and multiplies the closed value by the product of their factors (a backward step divides by a nonzero factor). The move here is the removal of a free projected loop, factor `Δ` of its colour, for every colour whose lower quantum integers do not vanish.
+- **Does:** Chains extended walks with window moves that change the value by a scalar, and multiplies the closed value by the product of their factors (a backward step divides by a nonzero factor). The moves are the removal of a free projected loop (factor `Δ` of its colour) and the curl on a projected cup or cap (factor `θ(m)^{±1}`), at a root of unity for every colour `m ≤ r - 2`.
 - **Files:** `Diagram/WalkScaled.lean`
-- **Key declarations:** `TemperleyLieb.BWord.evalFrom_freeLoop`, `TemperleyLieb.BWord.eval_rewrite_smul`, `TemperleyLieb.ScaledRule`, `TemperleyLieb.ScaledStep`, `TemperleyLieb.WalkK`, `TemperleyLieb.WalkK.closedVal_eq`
+- **Key declarations:** `TemperleyLieb.BWord.evalFrom_freeLoop`, `TemperleyLieb.BWord.eval_rewrite_smul`, `TemperleyLieb.ScaledRule`, `TemperleyLieb.ScaledStep`, `TemperleyLieb.WalkK`, `TemperleyLieb.WalkK.closedVal_eq`, `TemperleyLieb.CurlRule`, `TemperleyLieb.CurlStep.closedVal_eq`, `TemperleyLieb.curlFac`
 - **Used in:** 0 files (new)
-- **Notes:** The curl on a projected band is not a rule here: at a root of unity its operator identity is known on windows of basis states only (`TuraevViro/BandCurlRoot.lean`, the same factor `twistEig`), so it enters by a limit on the closed word.
+- **Notes:** The curl is proved at generic angles (`Diagram/BandCurl.lean`, bound `2m + 2`, met near every angle) and carried to the root on closed words by continuity in the angle (`BWord.entryCont_evalFrom`), so its hypotheses are only the admissibility of the two words. A pending module, `TuraevViro/BandCurlRoot.lean`, proves the same factor at the root on windows of basis states.

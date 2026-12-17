@@ -1,22 +1,33 @@
 import Mathlib
 import Lightlike.Diagram.WalkExtra
 import Lightlike.TuraevViro.FreeLoop
+import Lightlike.Diagram.BandCurl
+import Lightlike.Diagram.LongCompletenessTwisted
+import Lightlike.TuraevViro.FusionRootLimit
 
 /-!
-# Walks with scalar steps: the free projected loop
+# Walks with scalar steps: the free projected loop and the curl
 
 An extended walk (`WalkX`, `Lightlike.Diagram.WalkExtra`) keeps the closed value of a band word. Some moves change it
 by a scalar instead. Here such a move is a window rule with its factor (`ScaledRule`), and a chain of extended walks
 and scaled steps (`WalkK`) multiplies the closed value by the product of the factors (`WalkK.closedVal_eq`).
 
-The scaled rule here is the removal of a free projected loop: a cup of the band `ℓ`, the projector on one of its legs
+The first scaled move is the removal of a free projected loop: a cup of the band `ℓ`, the projector on one of its legs
 and the cap closing it, `[cap i, jw i, cup i ℓ]`, is `Δ_{ν ℓ}` times the empty word on any bands
 (`BWord.evalFrom_freeLoop`, from `loop_eq_smul`). Its only hypothesis is that the quantum integers `Δ_j` below the
 colour of the loop do not vanish, which holds at a root angle for every colour at most `r - 2`.
 
-The curl on a projected band (the first Reidemeister move, factor `θ(m)^{±1}`) is the other scaled move of the
-joins; at a root of unity its operator identity is known only on windows of basis states, so it enters by a limit
-argument on the closed word and is not a rule of this file.
+The other scaled move is the curl on a projected band (the first Reidemeister move): a crossing on the two legs of a
+cup, or of a cap, of the band `ℓ` with the projector on each leg, `[X i d, jw i, jw (i+1), cup i ℓ]` or
+`[cap i, jw i, jw (i+1), X i d]`, is `θ(ν ℓ)^{±1}` times the same word without the crossing (`CurlRule`; `θ(m)` is
+`twistEig a m m m`, the exponent `+1` for the direct crossing). The projectors are part of the window: the curl is a
+scalar only on a projected band. At a generic angle this is `bundleX_curl_cup`/`bundleX_curl_cap` (and their inverse
+forms), which ask the quantum integers below `2m + 2` not to vanish; that bound is met in a punctured neighbourhood of
+every angle (`eventually_generic` at `2m + 2`), so it costs nothing at the root. At a root angle the curl step holds on
+closed words by continuity in the angle (`CurlStep.closedVal_eq`), for every colouring under which both words are
+admissible with colours at most `r - 2`, the hypothesis of `WalkX.closedVal_eq`: every colour `m ≤ r - 2`, with no
+other bound. The same factor at the root, on windows of basis states rather than on closed words, is the subject of a
+separate module (`bundleX_curl_cup_root` and its three companions); the two forms are meant to be reconciled.
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -112,6 +123,131 @@ theorem ScaledStep.eval_eq {k : Type*} [Field k] {a : kˣ} {ν : L → ℕ} {w w
   simp only [TWord.erase_append]
   exact BWord.eval_rewrite_smul a ν h1' h2' (hρ.evalFrom_eq l r) A.erase hB
 
+/-! ### The curl on a projected band -/
+
+/-- The factor of a curl on a band of colour `m`: `θ(m) = twistEig a m m m` for the direct crossing (`d = true`) and
+`θ(m)⁻¹` for the inverse crossing. -/
+noncomputable def curlFac {k : Type*} [Field k] (a : kˣ) (m : ℕ) (d : Bool) : k :=
+  if d then twistEig a m m m else (twistEig a m m m)⁻¹
+
+/-- The curl factor does not vanish. -/
+theorem curlFac_ne_zero {k : Type*} [Field k] (a : kˣ) (m : ℕ) (d : Bool) : curlFac a m d ≠ 0 := by
+  cases d <;> simp [curlFac, twistEig_ne_zero]
+
+/-- **The curl windows** of the band `ℓ` with crossing sense `d`, at band position `0`, with the bands entering them
+from below: a crossing on the two projected legs of a cup, or of a cap, and the same word without the crossing. -/
+inductive CurlRule (ℓ : L) (d : Bool) : List L → TWord L → TWord L → Prop
+  /-- A crossing on the two projected legs of a cup of `ℓ`. -/
+  | cup (t : Bool) : CurlRule ℓ d [] [(.X 0 d, t), (.jw 0, false), (.jw 1, false), (.cup 0 ℓ, false)]
+      [(.jw 0, false), (.jw 1, false), (.cup 0 ℓ, false)]
+  /-- A crossing on the two legs of a cap of `ℓ`, projected before the cap. -/
+  | cap (t : Bool) : CurlRule ℓ d [ℓ, ℓ] [(.cap 0, false), (.jw 0, false), (.jw 1, false), (.X 0 d, t)]
+      [(.cap 0, false), (.jw 0, false), (.jw 1, false)]
+
+omit [DecidableEq L] in
+/-- A curl window and its rewrite run from the same bands to the same bands. -/
+theorem CurlRule.bands_spec {ℓ : L} {d : Bool} {bs : List L} {u u' : TWord L} (h : CurlRule ℓ d bs u u') :
+    ∃ out, BWord.bandsFrom bs u.erase = some out ∧ BWord.bandsFrom bs u'.erase = some out := by
+  cases h <;> exact ⟨_, rfl, rfl⟩
+
+omit [DecidableEq L] in
+/-- **The curl window at a generic parameter**: when the quantum integers below `2 ν ℓ + 2` do not vanish, the curl
+window is `θ(ν ℓ)^{±1}` times the window without the crossing. -/
+theorem CurlRule.evalFrom_window {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {ℓ : L} {d : Bool} {bs : List L}
+    {u u' : TWord L} (h : CurlRule ℓ d bs u u') (hd : ∀ j, j < ν ℓ + ν ℓ + 2 → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν bs u.erase = curlFac a (ν ℓ) d • BWord.evalFrom a ν bs u'.erase := by
+  have j0 : (jwAt (a ^ 2) 0 0 : Module.End k (ModelSpace k)) = 1 := rfl
+  have hV : Vop (a ^ 2) (ν ℓ) (ν ℓ) (ν ℓ) = jwAt (a ^ 2) 0 (ν ℓ) * jwAt (a ^ 2) (ν ℓ) (ν ℓ) * nestCup (a ^ 2) 0 (ν ℓ) := by
+    simp only [Vop, Qab, Nat.sub_self, show ν ℓ + ν ℓ - 2 * ν ℓ = 0 by omega, j0, mul_one]
+  have hW : Wop (a ^ 2) (ν ℓ) (ν ℓ) (ν ℓ) = nestCap (a ^ 2) 0 (ν ℓ) * (jwAt (a ^ 2) 0 (ν ℓ) * jwAt (a ^ 2) (ν ℓ) (ν ℓ)) := by
+    simp only [Wop, Qab, Nat.sub_self, show ν ℓ + ν ℓ - 2 * ν ℓ = 0 by omega, j0, one_mul]
+  cases h with
+  | cup t =>
+    cases d
+    · have e := bundleX_curl_cup_inv a 0 (ν ℓ) hd le_rfl
+      simp only [Lightlike.TemperleyLieb.sh_zero_left, hV] at e
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, curlFac, mul_assoc]
+        using e
+    · have e := bundleX_curl_cup a 0 (ν ℓ) hd le_rfl
+      simp only [Lightlike.TemperleyLieb.sh_zero_left, hV] at e
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, curlFac, mul_assoc]
+        using e
+  | cap t =>
+    cases d
+    · have e := bundleX_curl_cap_inv a 0 (ν ℓ) hd le_rfl
+      simp only [Lightlike.TemperleyLieb.sh_zero_left, hW] at e
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, curlFac, mul_assoc]
+        using e
+    · have e := bundleX_curl_cap a 0 (ν ℓ) hd le_rfl
+      simp only [Lightlike.TemperleyLieb.sh_zero_left, hW] at e
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, curlFac, mul_assoc]
+        using e
+
+/-- **One curl step**: a curl window of `w` at band position `|l|`, on the bands `l ++ bs ++ r`, is removed in `w'`. -/
+def CurlStep (ℓ : L) (d : Bool) (w w' : TWord L) : Prop :=
+  ∃ (A B u u' : TWord L) (l bs r : List L), CurlRule ℓ d bs u u' ∧
+    BWord.bands B.erase = some (l ++ bs ++ r) ∧
+    w = A ++ u.shiftPos l.length ++ B ∧ w' = A ++ u'.shiftPos l.length ++ B
+
+omit [DecidableEq L] in
+/-- **A curl step at a generic parameter** scales the value by the curl factor. -/
+theorem CurlStep.eval_eq {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {ℓ : L} {d : Bool} {w w' : TWord L}
+    (h : CurlStep ℓ d w w') (hd : ∀ j, j < ν ℓ + ν ℓ + 2 → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.eval a ν w.erase = curlFac a (ν ℓ) d • BWord.eval a ν w'.erase := by
+  obtain ⟨A, B, u, u', l, bs, r, hρ, hB, rfl, rfl⟩ := h
+  obtain ⟨out, h1, h2⟩ := hρ.bands_spec
+  have h1' := BWord.bandsFrom_shiftPos l r h1
+  have h2' := BWord.bandsFrom_shiftPos l r h2
+  rw [← TWord.erase_shiftPos] at h1' h2'
+  have he : BWord.evalFrom a ν (l ++ bs ++ r) (u.shiftPos l.length).erase =
+      curlFac a (ν ℓ) d • BWord.evalFrom a ν (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
+    rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.evalFrom_shiftPos _ ν l r h1,
+      BWord.evalFrom_shiftPos _ ν l r h2, hρ.evalFrom_window a ν hd, sh_smul]
+  simp only [TWord.erase_append]
+  exact BWord.eval_rewrite_smul a ν h1' h2' he A.erase hB
+
+omit [DecidableEq L] in
+/-- A curl step keeps a closed word closed. -/
+theorem CurlStep.bands_eq {ℓ : L} {d : Bool} {w w' : TWord L} (h : CurlStep ℓ d w w') :
+    BWord.bands w.erase = BWord.bands w'.erase := by
+  obtain ⟨A, B, u, u', l, bs, r, hρ, hB, rfl, rfl⟩ := h
+  obtain ⟨out, h1, h2⟩ := hρ.bands_spec
+  have h1' := BWord.bandsFrom_shiftPos l r h1
+  have h2' := BWord.bandsFrom_shiftPos l r h2
+  rw [← TWord.erase_shiftPos] at h1' h2'
+  simp only [TWord.erase_append]
+  exact BWord.bands_rewrite (h1'.trans h2'.symm) A.erase hB
+
+/-- **A curl step at a root of unity**: at a root angle `θ₀` of level `r`, the closed value of a closed word `w` is
+`θ(ν ℓ)^{±1}` times that of `w'`, the word with the curl removed, for every colouring under which both words are
+admissible with colours at most `r - 2` (so every colour `ν ℓ ≤ r - 2` of the curled band). Proved at generic angles
+from `CurlStep.eval_eq` (whose bound `2 ν ℓ + 2` holds near every angle, `eventually_generic`) and carried to `θ₀` by
+continuity in the angle (`BWord.entryCont_evalFrom`). -/
+theorem CurlStep.closedVal_eq {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {ν : L → ℕ} {ℓ : L} {d : Bool}
+    {w w' : TWord L} (h : CurlStep ℓ d w w') (hcl : BWord.bands w.erase = some [])
+    (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
+    (hw' : BWord.AdmFrom ν [] w'.erase ∧ BWord.BoundFrom ν (r - 2) [] w'.erase) :
+    closedVal (BWord.eval (aHalf θ₀) ν w.erase) = curlFac (aHalf θ₀) (ν ℓ) d *
+      closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
+  have hd : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  have hcont : ∀ v : TWord L, BWord.bands v.erase = some [] →
+      BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase →
+      ContinuousAt (fun θ => closedVal (BWord.eval (aHalf θ) ν v.erase)) θ₀ := by
+    intro v hv ⟨ha, hb⟩
+    have hc := BWord.entryCont_evalFrom θ₀ hd ν [] 0 v.erase (by rwa [← BWord.bands_eq_bandsFrom]) ha
+      (hb.mono (by omega))
+    exact ((hc.cast_counts (by simp [bandStrands]) (by simp [bandStrands])).congr fun θ => by
+      rw [BWord.eval_eq_evalFrom]).continuousAt_closedVal
+  have hfac : ContinuousAt (fun θ => curlFac (aHalf θ) (ν ℓ) d) θ₀ := by
+    cases d
+    · exact ((continuous_twistEig_aHalf _ _ _).continuousAt.inv₀ (twistEig_ne_zero _ _ _ _))
+    · exact (continuous_twistEig_aHalf _ _ _).continuousAt
+  refine eq_of_continuousAt_of_eventually_ne (f := fun θ => closedVal (BWord.eval (aHalf θ) ν w.erase))
+    (g := fun θ => curlFac (aHalf θ) (ν ℓ) d * closedVal (BWord.eval (aHalf θ) ν w'.erase))
+    (hcont w hcl hw) (hfac.mul (hcont w' (h.bands_eq ▸ hcl) hw')) ?_
+  filter_upwards [eventually_generic θ₀ (ν ℓ + ν ℓ + 2)] with θ hθ
+  rw [h.eval_eq (aHalf θ) ν (fun j hj => by rw [aHalf_sq]; exact hθ.1 j hj.le), closedVal_smul]
+
 /-! ### Chains of walks and scaled steps -/
 
 /-- **A scaled walk** from `w` to `w'` with factor `c`, at the root angle `θ₀` of level `r` and the colouring `ν`:
@@ -130,8 +266,18 @@ inductive WalkK (r : ℕ) (θ₀ : ℝ) (ν : L → ℕ) : TWord L → TWord L �
   /-- A scaled step backward, with a nonzero factor, then a chain. -/
   | scaledRev {w v w' : TWord L} {c c' : ℂ} (h : ScaledStep (aHalf θ₀) ν v w c) (hc : c ≠ 0)
       (t : WalkK r θ₀ ν v w' c') : WalkK r θ₀ ν w w' (c⁻¹ * c')
+  /-- A curl removed from a closed word, both words admissible with colours at most `r - 2`, then a chain. -/
+  | curl {w v w' : TWord L} {c' : ℂ} {ℓ : L} {d : Bool} (h : CurlStep ℓ d w v) (hcl : BWord.bands w.erase = some [])
+      (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
+      (hv : BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase)
+      (t : WalkK r θ₀ ν v w' c') : WalkK r θ₀ ν w w' (curlFac (aHalf θ₀) (ν ℓ) d * c')
+  /-- A curl created in a closed word, both words admissible with colours at most `r - 2`, then a chain. -/
+  | curlRev {w v w' : TWord L} {c' : ℂ} {ℓ : L} {d : Bool} (h : CurlStep ℓ d v w)
+      (hcl : BWord.bands v.erase = some [])
+      (hv : BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase)
+      (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
+      (t : WalkK r θ₀ ν v w' c') : WalkK r θ₀ ν w w' ((curlFac (aHalf θ₀) (ν ℓ) d)⁻¹ * c')
 
-omit [DecidableEq L] in
 /-- **A scaled walk multiplies the closed value by its factor** at a root angle: the closed value of `w` is `c` times
 that of `w'`. -/
 theorem WalkK.closedVal_eq {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {ν : L → ℕ} {w w' : TWord L}
@@ -145,6 +291,10 @@ theorem WalkK.closedVal_eq {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀
     have e := congrArg closedVal h.eval_eq
     rw [closedVal_smul] at e
     rw [mul_assoc, ← ih, e, ← mul_assoc, inv_mul_cancel₀ hc, one_mul]
+  | curl h hcl hw hv _ ih => rw [h.closedVal_eq hθ₀ hr hcl hw hv, ih, mul_assoc]
+  | @curlRev w v w' c' ℓ d h hcl hv hw _ ih =>
+    rw [mul_assoc, ← ih, h.closedVal_eq hθ₀ hr hcl hv hw, ← mul_assoc, inv_mul_cancel₀ (curlFac_ne_zero _ _ _),
+      one_mul]
 
 /-! ### Trust checks -/
 
@@ -162,5 +312,19 @@ example {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) (ℓ : L) {bs : List L}
     (h : ScaledRule a ν bs [(.cap 0, false), (.jw 0, false), (.cup 0 ℓ, false)] [] c) :
     c = chebD (loopVal (a ^ 2)) (ν ℓ) := by
   cases h; rfl
+
+omit [DecidableEq L] in
+/-- Non-vacuity: a projected cup closed by a cap, with a direct crossing on its legs, is one curl step away from the
+same loop without the crossing. -/
+example (ℓ : L) : CurlStep ℓ true [(.cap 0, false), (.X 0 true, false), (.jw 0, false), (.jw 1, false), (.cup 0 ℓ, false)]
+    [(.cap 0, false), (.jw 0, false), (.jw 1, false), (.cup 0 ℓ, false)] :=
+  ⟨[(.cap 0, false)], [], _, _, [], [], [], CurlRule.cup false, rfl, rfl, rfl⟩
+
+omit [DecidableEq L] in
+/-- Control: a crossing on the legs of a cup with no projectors is no curl window (on an unprojected band the curl is
+not a scalar). -/
+example (ℓ : L) (d : Bool) {bs : List L} :
+    ¬ CurlRule ℓ d bs [(.X 0 d, false), (.cup 0 ℓ, false)] [(.cup 0 ℓ, false)] := by
+  intro h; cases h
 
 end Lightlike.TemperleyLieb

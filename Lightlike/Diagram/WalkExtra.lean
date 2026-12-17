@@ -18,12 +18,9 @@ and extra steps. `WalkX.closedVal_eq`: along such a chain the closed value is un
 colouring under which every word of the chain is admissible with colours at most `r - 2` (the hypothesis of
 `Walk.closedVal_eq`).
 
-Two moves are named slots, not proved here:
-* K, a curl on a projected band (the first Reidemeister move, with its twist factor);
-* L, the removal of a free projected loop (with its factor `Δ`).
-Both change the value by a scalar, so they do not fit a value-preserving chain. The rewriting engine of
-`Lightlike/Engine` has both as sound rules of its projected evaluation (`Rule.curl`, `Rule.loop`), but the bridge from
-that evaluation to `BWord.eval` between projectors is not proved, so neither is a step of `WalkX`.
+Two moves of the joins change the value by a scalar, so they are not steps of `WalkX`: the curl on a projected band
+(the first Reidemeister move, factor `θ(m)^{±1}`) and the removal of a free projected loop (factor `Δ`). They are the
+scaled steps of `WalkK` (`Lightlike.Diagram.WalkScaled`).
 -/
 
 namespace Lightlike.TemperleyLieb
