@@ -3754,6 +3754,15 @@ import Lightlike.Diagram.WalkScaled
 import Lightlike.Diagram.WalkStepAdm
 import Lightlike.Diagram.WalkCheck
 import Lightlike.Diagram.WalkCheckPass
+import Lightlike.Diagram.Chain01235Pilot.X1.Words
+import Lightlike.Diagram.Chain01235Pilot.X1.C0
+import Lightlike.Diagram.Chain01235Pilot.X1.Main
+import Lightlike.Diagram.Chain01235Pilot.X4.Words
+import Lightlike.Diagram.Chain01235Pilot.X4.C0
+import Lightlike.Diagram.Chain01235Pilot.X4.Main
+import Lightlike.Diagram.Chain01235Pilot.X8.Words
+import Lightlike.Diagram.Chain01235Pilot.X8.C0
+import Lightlike.Diagram.Chain01235Pilot.X8.Main
 import Lightlike.Diagram.WalkCheckHT
 import Lightlike.Diagram.Clasp0145Twist
 import Lightlike.TuraevViro.Star33JoinBand
