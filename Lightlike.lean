@@ -3056,6 +3056,10 @@ import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandJwAbsorb
 import Lightlike.Diagram.BandVertexTurn
+import Lightlike.Diagram.BandCert
+import Lightlike.Diagram.BandCertJb1
+import Lightlike.Diagram.BandCertJb2
+import Lightlike.Diagram.BandCertJbDefs
 import Lightlike.Diagram.BandFarComm
 import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
