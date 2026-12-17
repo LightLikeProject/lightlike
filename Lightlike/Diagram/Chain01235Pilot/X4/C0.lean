@@ -9,15 +9,15 @@ open Lightlike.TV
 namespace Chain01235PilotX4
 
 /-- Part 0: the moves take the word 0 to the word 1. -/
-theorem c0 : chainCheckP m0 w0 (BWord.tagX w1) cs0 = true := by
+theorem x4_c0 : chainCheckP x4_m0 x4_w0 (BWord.tagX x4_w1) x4_cs0 = true := by
   decide +kernel
 
 /-- The word 1 passes the check of the word 0. -/
-theorem o0 : okW (BWord.triPerm w0) (BWord.labelList w0) w1 = true := by
+theorem x4_o0 : okW (BWord.triPerm x4_w0) (BWord.labelList x4_w0) x4_w1 = true := by
   decide +kernel
 
 /-- The bands of the word 0. -/
-theorem b0 : (BWord.bandsFrom [] w0).isSome = true := by
+theorem x4_b0 : (BWord.bandsFrom [] x4_w0).isSome = true := by
   decide +kernel
 
 end Chain01235PilotX4
