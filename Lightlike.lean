@@ -3723,6 +3723,7 @@ import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.Diagram.WalkExtra
 import Lightlike.Diagram.WalkScaled
 import Lightlike.Diagram.WalkStepAdm
+import Lightlike.Diagram.WalkCheck
 import Lightlike.Diagram.Clasp0145Twist
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
