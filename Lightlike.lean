@@ -3732,6 +3732,7 @@ import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TuraevViro.Star33JBCert
+import Lightlike.TuraevViro.Star33JBEnds
 import Lightlike.TemperleyLieb.LegSlide
 import Lightlike.TuraevViro.Net15jLegSlide
 import Lightlike.TuraevViro.Net15jNormalForm
