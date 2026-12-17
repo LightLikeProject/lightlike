@@ -2658,6 +2658,7 @@ import Lightlike.TuraevViro.CraneYetterBd7Three
 import Lightlike.TuraevViro.CraneYetterBd7ThreeCheck
 import Lightlike.TuraevViro.CraneYetterBd7ThreeSum
 import Lightlike.TuraevViro.CraneYetterCKY
+import Lightlike.TuraevViro.CraneYetterGaussK0
 import Lightlike.TuraevViro.CraneYetterGaugeLocal
 import Lightlike.TuraevViro.CraneYetterGaugeThree
 import Lightlike.TuraevViro.CraneYetterCP2
@@ -2780,9 +2781,12 @@ import Lightlike.TuraevViro.FusionRootLimit
 import Lightlike.TuraevViro.FreeLoop
 import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TuraevViro.HopfLinkRoot
+import Lightlike.TuraevViro.GaussSumQuadratic
+import Lightlike.TuraevViro.CraneYetterK0Value
 import Lightlike.TuraevViro.BandGlueRoot
 import Lightlike.TuraevViro.CraneYetterVertex
 import Lightlike.TuraevViro.CraneYetterPillow
+import Lightlike.TuraevViro.CraneYetterSphereSplit
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
 import Lightlike.TuraevViro.QSixJRegular
@@ -3140,6 +3144,10 @@ import Lightlike.TuraevViro.Star24AfterUnfold
 import Lightlike.TuraevViro.StarTreeGlueQ
 import Lightlike.TuraevViro.Star24AfterGlue
 import Lightlike.TuraevViro.Star24BeforeOut
+import Lightlike.TuraevViro.Star24AfterChan
+import Lightlike.TuraevViro.Star24AfterQAdm
+import Lightlike.TuraevViro.Star24AfterChanQAdm
+import Lightlike.TuraevViro.Star24AfterCot
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
