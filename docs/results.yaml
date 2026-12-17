@@ -10621,3 +10621,20 @@
   review: kernel-checked
   note: "Roberts' eq. (2) with the unshifted tetrahedron, derived from the Ponzano–Regge form (SaddleAssembly.lean: ponzanoReggeFormula) as in his Section 6.1: the Regge action S(ℓ) = Σ_e ℓ_e θ_e(ℓ) is homogeneous of degree one (the angles are scale invariant), and by Schläfli's identity its gradient is θ (Regge/Schlaefli.lean: hasDerivAt_reggeAction_tet), so S(λ j + ½) − Σ_e (λ j_e + ½) θ_e(j) → 0 (tendsto_reggeAction_lengths_sub); the volume of λ j + ½ is λ³ V (1 + o(1)). Positive edges and non-degenerate faces follow from the triangle inequalities and vol2 > 0 (tetNondeg_of_triad), so the hypotheses are those of the Ponzano–Regge form."
   since: unreleased
+- id: LL-0802
+  title: The Parke–Taylor formula ⟨ij⟩⁴/(⟨12⟩⋯⟨n1⟩) for any positions i ≠ j of the two negative-helicity gluons from the full BCFW recursion (the sum over all channels and both internal helicities), with the three-point amplitudes and the vanishing of the amplitudes with at most one negative helicity taken as hypotheses
+  area: GR
+  file: Lightlike/GR/BCFWFullRecursion.lean
+  decls: [Lightlike.SpinorHelicity.IsFullBCFWFamily, Lightlike.SpinorHelicity.chanTerm_dead, Lightlike.SpinorHelicity.chanTerm_kept, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_full, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_full']
+  status: conditional
+  hypotheses: [Lightlike.SpinorHelicity.IsFullBCFWFamily, Lightlike.SpinorHelicity.BCFWGood]
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "background field"}
+      - {ref: elvang-huang-2013, location: "eq. (2.82)", check: "Cyclic"}
+      - {ref: elvang-huang-2013, location: "eq. (3.7)", check: "helicity"}
+      - {ref: elvang-huang-2013, location: "eq. (3.12)", check: "recursion relation"}
+  review: kernel-checked
+  note: "The recursion is the full sum (3.7) for the adjacent [1, 2⟩ shift, every term at its pole and for every choice of the spinors of the on-shell internal momentum; every diagram but one is shown to vanish (chanTerm_dead) and the survivor is the Parke–Taylor recursion (chanTerm_kept). BCFWGood is the nondegeneracy of the channel invariants and poles at every level of the recursion."
+  since: unreleased

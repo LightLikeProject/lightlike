@@ -79,7 +79,8 @@ vanishing at infinity has Â(0) = −Σ Res Â(z)/z, and with factorized residue
 recursion; for the shifted Parke–Taylor amplitude the single residue factorizes into lower-point
 amplitudes [31]. The Parke–Taylor formula ⟨ij⟩⁴/(⟨12⟩⋯⟨n1⟩) for any positions i ≠ j of the two
 negative-helicity gluons by BCFW recursion, conditional on the BCFW large-z falloff (3.11), taken as a
-hypothesis (conditional) [32]; a family satisfying these recursions exists, the one they define from the three-point
+hypothesis (conditional) [32], and from the full recursion, the sum over all channels and both internal
+helicities, in which every diagram but one is shown to vanish (conditional) [93]; a family satisfying these recursions exists, the one they define from the three-point
 seeds [87]. For the colour-ordered Feynman-rule amplitude itself, the Parke–Taylor formula holds
 for every class of generic spinor kinematics closed under the reduction of the BCFW channel and under cyclic
 relabelling, by induction on the number of gluons [77], directly at four points [78], and the class of generic
@@ -333,6 +334,8 @@ points `(2, R e₁)` for every `|R| < 1`, which is not compact [92].
     `AdSGen.bdyMetric_conformal`, `AdSGen.factor_mul`
 92. Lightlike/GR/AdSBall.lean - `adsBall_not_globallyHyperbolic`, `adsBallMetric`, `adsBallOrientation`,
     `adsBall_isLorentzian`
+93. Lightlike/GR/BCFWFullRecursion.lean - `SpinorHelicity.IsFullBCFWFamily`, `SpinorHelicity.chanTerm_dead`,
+    `SpinorHelicity.chanTerm_kept`, `SpinorHelicity.eq_parkeTaylor_of_bcfw_full`, `SpinorHelicity.eq_parkeTaylor_of_bcfw_full'`
 
 ## References
 

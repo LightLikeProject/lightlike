@@ -2752,11 +2752,16 @@
   "citations_via": "Semantic Scholar"
  },
  "elvang-huang-2013": {
-  "checked": "2026-11-24",
+  "checked": "2026-12-14",
   "exists": true,
   "via": "arXiv API",
   "fetched_title": "Scattering Amplitudes",
   "locations": {
+   "eq. (2.108), p. 32": {
+    "verified": true,
+    "snippet": "(2.108) At loop-level, these amplitudes are actually non-vanishing in pure Yang-Mills theory (and can have a quite interesting structure). Can you see how the argument above is changed at 1-loop level? Let’s move on and",
+    "why": null
+   },
    "eq. (2.16)": {
     "verified": true,
     "snippet": "(2.16) The relations (2.16) may look new but they should not shock you. After all, it is taught in some algebra classes that if a 2 × 2 matrix has vanishing determinant, it can be written as a product of two 2-component",
@@ -2770,6 +2775,11 @@
    "eq. (2.48)": {
     "verified": true,
     "snippet": "(2.48) A similar Schouten identity holds for the square spinors: [ri][jk] + [rj][ki] + [rk][ij] = 0. I Exercise 2.9 [12][34] 2 Show that A5 (f − f¯− φφφ) = g 3 [13][14][23][24] + (3 ↔ 5) + (4 ↔ 5) in Yukawa theory (2.18)",
+    "why": null
+   },
+   "eq. (2.50), text below it, p. 17": {
+    "verified": true,
+    "snippet": "(2.50) [qp] hqpi The arbitrariness in the choice of reference spinor reflects gauge invariance, namely that one is free to shift the polarization vector with any constant times the momentum vector: \u000fµ± (p) → \u000fµ± (p) + C",
     "why": null
    },
    "eq. (2.56)": {
@@ -2790,6 +2800,11 @@
    "eq. (2.68)": {
     "verified": true,
     "snippet": "(2.68) N For example, for the 4-gluon s-channel diagram we have f˜a1 a2 b f˜b a3 a4 (2.69) ∝ Tr T a1 T a2 T a3 T a4 − Tr T a1 T a2 T a4 T a3 − Tr T a1 T a3 T a4 T a2 + Tr T a1 T a4 T a3 T a2 . \u0001 \u0001 \u0001 \u0001 Here we have also u",
+    "why": null
+   },
+   "eq. (2.76), p. 23": {
+    "verified": true,
+    "snippet": "(2.76) [q1 1][q2 2]hq3 3i [q1 1][q2 2] So we got rid of q3 . To eliminate q1 and q2 , use momentum conservation [q1 3]h23i = −[q1 1]h21i and [q2 3]h13i = −[q1 1]h12i. The result is remarkably simple: h12i3 A3 [1− 2− 3+ ]",
     "why": null
    },
    "eq. (2.77)": {
@@ -2827,6 +2842,11 @@
     "snippet": "(3.11) Ân (z) ∼ z3 z z z If i and j are non-adjacent, one gains an extra power 1/z in each case. Thus any one of the three types of shifts [−, −i, [−, +i, [+, +i give valid recursion relations for gluon tree amplitudes.",
     "why": null
    },
+   "eq. (3.12)": {
+    "verified": true,
+    "snippet": "(3.12) k=4 k+ + k−1 n X \u0003 1 Âk−1 − P̂I−hI , 2̂− , 3+ . . . , (k − 1)+ . X Ân−k+3 1̂− , P̂IhI , k + . . . , n+ \u0002 \u0002 \u0003 = 2 PI k=4 hI =± 14 Of course, we cannot use the large-z behavior of the formula (3.9) itself to justi",
+    "why": null
+   },
    "eq. (3.3)": {
     "verified": true,
     "snippet": "(3.3) zI 2PI · RI As a result of (A) and (B), we can consider our amplitude An in terms of the shifted momenta p̂µi instead of the original momenta pµi . In particular, it is useful to study the shifted amplitude as a fu",
@@ -2842,28 +2862,18 @@
     "snippet": "(3.4) zI z where Bn is the residue of the pole at z = ∞. By taking z → 1/w it is easily seen that Bn is the O(z 0 ) term in the z → ∞ expansion of An . Now, then, so what? Well, at a zI -pole the propagator 1/P̂I2 goes o",
     "why": null
    },
+   "eq. (3.7)": {
+    "verified": true,
+    "snippet": "(3.7) PI diagrams I diagrams I ^ ^ The sum is over all possible factorization channels I. There is also implicitly a sum over all possible on-shell particle states that can be exchanged on the internal line: for example,",
+    "why": null
+   },
    "eq. (3.8)": {
     "verified": true,
     "snippet": "(3.8) No other spinors are shifted. We call this a [i, ji-shift. Note that [îk] and hĵki are linear in z for k 6= i, j while hîĵi = hiji, [îĵ] = [ij], hîki = hiki, and [ĵk] = [jk] remain unshifted. I Exercise 3.1",
     "why": null
-   },
-   "eq. (2.108), p. 32": {
-    "verified": true,
-    "snippet": "(2.108) At loop-level, these amplitudes are actually non-vanishing in pure Yang-Mills theory (and can have a quite interesting structure). Can you see how the argument above is changed at 1-loop level? Let’s move on and",
-    "why": null
-   },
-   "eq. (2.50), text below it, p. 17": {
-    "verified": true,
-    "snippet": "(2.50) [qp] hqpi The arbitrariness in the choice of reference spinor reflects gauge invariance, namely that one is free to shift the polarization vector with any constant times the momentum vector: \u000fµ± (p) → \u000fµ± (p) + C",
-    "why": null
-   },
-   "eq. (2.76), p. 23": {
-    "verified": true,
-    "snippet": "(2.76) [q1 1][q2 2]hq3 3i [q1 1][q2 2] So we got rid of q3 . To eliminate q1 and q2 , use momentum conservation [q1 3]h23i = −[q1 1]h21i and [q2 3]h13i = −[q1 1]h12i. The result is remarkably simple: h12i3 A3 [1− 2− 3+ ]",
-    "why": null
    }
   },
-  "citations": 743,
+  "citations": 738,
   "citations_via": "OpenAlex"
  },
  "engle-pereira-2009": {
