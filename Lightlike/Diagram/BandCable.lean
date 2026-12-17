@@ -42,6 +42,7 @@ def BGenB.sbands : BGenB L → List (L × Bool) → Option (List (L × Bool))
   | .X i _, st => if i + 1 < st.length then
       some (st.take i ++ [st.getD (i + 1) default, st.getD i default] ++ st.drop (i + 2)) else none
 
+/-- The sided bands at the top of a word read from the sided bands `st` at its bottom (the head acting last). -/
 def BWord.sbandsFrom (st : List (L × Bool)) : BWord L → Option (List (L × Bool))
   | [] => some st
   | g :: w => (BWord.sbandsFrom st w).bind g.sbands
@@ -66,14 +67,17 @@ def GenOK (K B : L) (st : List (L × Bool)) : BGenB L → Prop
   | .W i e => (st.getD i default).1 ≠ K ∧ (st.getD (i + 1) default).1 ≠ K ∧ e ≠ K
   | _ => True
 
+/-- The cable of a concatenation is the concatenation of the cables. -/
 lemma cableFlat_append (K B : L) (s t : List (L × Bool)) :
     cableFlat K B (s ++ t) = cableFlat K B s ++ cableFlat K B t := by
   simp [cableFlat]
 
+/-- The cable of the sided bands split at position `i`. -/
 lemma cableFlat_split (K B : L) (st : List (L × Bool)) (i : ℕ) :
     cableFlat K B st = cableFlat K B (st.take i) ++ cableFlat K B (st.drop i) := by
   rw [← cableFlat_append, List.take_append_drop]
 
+/-- A band other than `K` is its own run. -/
 lemma cableRun_ne (K B : L) {x : L × Bool} (h : x.1 ≠ K) : cableRun K B x = [x.1] := by
   simp [cableRun, h]
 
@@ -85,35 +89,43 @@ lemma cable_split_pair {α : Type*} [Inhabited α] {st : List α} {i : ℕ} (hi 
   conv_lhs => rw [← List.take_append_drop i st, List.drop_eq_getElem_cons h1, List.drop_eq_getElem_cons hi]
   simp
 
+/-- A list split at one position `i`. -/
 lemma cable_split_one {α : Type*} [Inhabited α] {st : List α} {i : ℕ} (hi : i < st.length) :
     st = st.take i ++ st.getD i default :: st.drop (i + 1) := by
   rw [List.getD_eq_getElem _ _ hi]
   conv_lhs => rw [← List.take_append_drop i st, List.drop_eq_getElem_cons hi]
 
+/-- The three shapes of a run: the band itself, `[B, K]` or `[K, B]`. -/
 lemma cableRun_cases (K B : L) (x : L × Bool) :
     cableRun K B x = [x.1] ∨ cableRun K B x = [B, K] ∨ cableRun K B x = [K, B] := by
   unfold cableRun; split_ifs <;> simp
 
+/-- A cup at position `F0.length` inserts its two ends there. -/
 lemma BGenB.bands_cup_at (F0 F1 : List L) (ℓ : L) :
     (BGenB.cup F0.length ℓ).bands (F0 ++ F1) = some (F0 ++ [ℓ, ℓ] ++ F1) := by
   simp [BGenB.bands]
 
+/-- A cap at position `F0.length` closes the two bands there. -/
 lemma BGenB.bands_cap_at (F0 F1 : List L) (u v : L) :
     (BGenB.cap F0.length).bands (F0 ++ u :: v :: F1) = some (F0 ++ F1) := by
   simp [BGenB.bands]
 
+/-- A projector at position `F0.length` keeps the bands. -/
 lemma BGenB.bands_jw_at (F0 F1 : List L) (u : L) :
     (BGenB.jw F0.length).bands (F0 ++ u :: F1) = some (F0 ++ u :: F1) := by
   simp [BGenB.bands]
 
+/-- A vertex `V` at position `F0.length` replaces the band there by its two legs. -/
 lemma BGenB.bands_V_at (F0 F1 : List L) (u x y : L) :
     (BGenB.V F0.length x y).bands (F0 ++ u :: F1) = some (F0 ++ [x, y] ++ F1) := by
   simp [BGenB.bands]
 
+/-- A vertex `W` at position `F0.length` replaces the two bands there by its leg. -/
 lemma BGenB.bands_W_at (F0 F1 : List L) (u v e : L) :
     (BGenB.W F0.length e).bands (F0 ++ u :: v :: F1) = some (F0 ++ [e] ++ F1) := by
   simp [BGenB.bands]
 
+/-- Two nested cups at `F0.length` insert the runs `u v` and `v u`. -/
 lemma BWord.bandsFrom_cups_nested (F0 F1 : List L) (u v : L) :
     BWord.bandsFrom (F0 ++ F1) [.cup (F0.length + 1) v, .cup F0.length u] = some (F0 ++ u :: v :: v :: u :: F1) := by
   simp only [BWord.bandsFrom, Option.bind_some, BGenB.bands_cup_at]
@@ -121,6 +133,7 @@ lemma BWord.bandsFrom_cups_nested (F0 F1 : List L) (u v : L) :
     show F0.length + 1 = (F0 ++ [u]).length by simp, BGenB.bands_cup_at]
   simp
 
+/-- Two nested caps at `F0.length` close the mirrored runs `u v` and `v u`. -/
 lemma BWord.bandsFrom_caps_nested (F0 F2 : List L) (u v : L) :
     BWord.bandsFrom (F0 ++ u :: v :: v :: u :: F2) [.cap F0.length, .cap (F0.length + 1)] = some (F0 ++ F2) := by
   simp only [BWord.bandsFrom, Option.bind_some]
@@ -128,6 +141,7 @@ lemma BWord.bandsFrom_caps_nested (F0 F2 : List L) (u v : L) :
     show F0.length + 1 = (F0 ++ [u]).length by simp, BGenB.bands_cap_at, Option.bind_some,
     show F0 ++ [u] ++ u :: F2 = F0 ++ u :: u :: F2 by simp, BGenB.bands_cap_at]
 
+/-- A projector on each of two adjacent bands keeps the bands. -/
 lemma BWord.bandsFrom_jw_pair (F0 F2 : List L) (u v : L) :
     BWord.bandsFrom (F0 ++ u :: v :: F2) [.jw F0.length, .jw (F0.length + 1)] = some (F0 ++ u :: v :: F2) := by
   simp only [BWord.bandsFrom, Option.bind_some]
@@ -135,6 +149,7 @@ lemma BWord.bandsFrom_jw_pair (F0 F2 : List L) (u v : L) :
     show F0.length + 1 = (F0 ++ [u]).length by simp, BGenB.bands_jw_at, Option.bind_some,
     show F0 ++ [u] ++ v :: F2 = F0 ++ u :: v :: F2 by simp, BGenB.bands_jw_at]
 
+/-- Mapping over `List.range 2`. -/
 lemma cable_range_map_two {β : Type*} (f : ℕ → β) : (List.range 2).map f = [f 0, f 1] := by
   simp [List.range_succ]
 
