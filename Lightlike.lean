@@ -2688,6 +2688,7 @@ import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 import Lightlike.TuraevViro.CraneYetterLadderRev
 import Lightlike.TuraevViro.BandSlotRoot
 import Lightlike.TuraevViro.BandInnerRoot
+import Lightlike.TuraevViro.FourStrandRoot
 import Lightlike.TuraevViro.BentVertexSlide
 import Lightlike.TuraevViro.Net15jFarEnds
 import Lightlike.TuraevViro.GlueTreeBWord
