@@ -3767,3 +3767,15 @@ import Lightlike.Geometry.Submanifold.RegularValue
 import Lightlike.Gauge.Reduction.LevelSet
 import Lightlike.Gauge.Reduction.Circle
 import Lightlike.Gauge.Reduction.FreeAction
+import Lightlike.Diagram.WalkRelabel
+import Lightlike.TuraevViro.JoinWalk.Basic
+import Lightlike.TuraevViro.JoinWalk.J1aData
+import Lightlike.TuraevViro.JoinWalk.J1aPart06
+import Lightlike.TuraevViro.JoinWalk.J1aPart07
+import Lightlike.TuraevViro.JoinWalk.J1aPart08
+import Lightlike.TuraevViro.JoinWalk.J1aPart09
+import Lightlike.TuraevViro.JoinWalk.J1aPart01
+import Lightlike.TuraevViro.JoinWalk.J1aPart02
+import Lightlike.TuraevViro.JoinWalk.J1aPart03
+import Lightlike.TuraevViro.JoinWalk.J1aPart04
+import Lightlike.TuraevViro.JoinWalk.J1aPart05
