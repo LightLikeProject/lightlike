@@ -1848,3 +1848,11 @@ reason, and what would have to change to reopen them.
 - **Key declarations:** `TemperleyLieb.ExtraRule`, `TemperleyLieb.ExtraStep`, `TemperleyLieb.WalkX`, `TemperleyLieb.WalkX.closedVal_eq`, `TemperleyLieb.Walk.walkX`
 - **Used in:** 0 files (new)
 - **Notes:** A curl on a projected band and the removal of a free projected loop change the value by a scalar and are not steps; the engine of `Engine/` has both (`Rule.curl`, `Rule.loop`) for its projected evaluation, whose bridge to `BWord.eval` between projectors is not proved.
+
+### Scaled walks: moves that multiply the closed value by a factor
+- **Area:** Diagram
+- **Does:** Chains extended walks with window moves that change the value by a scalar, and multiplies the closed value by the product of their factors (a backward step divides by a nonzero factor). The move here is the removal of a free projected loop, factor `Δ` of its colour, for every colour whose lower quantum integers do not vanish.
+- **Files:** `Diagram/WalkScaled.lean`
+- **Key declarations:** `TemperleyLieb.BWord.evalFrom_freeLoop`, `TemperleyLieb.BWord.eval_rewrite_smul`, `TemperleyLieb.ScaledRule`, `TemperleyLieb.ScaledStep`, `TemperleyLieb.WalkK`, `TemperleyLieb.WalkK.closedVal_eq`
+- **Used in:** 0 files (new)
+- **Notes:** The curl on a projected band is not a rule here: at a root of unity its operator identity is known on windows of basis states only (`TuraevViro/BandCurlRoot.lean`, the same factor `twistEig`), so it enters by a limit on the closed word.
