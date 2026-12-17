@@ -17,13 +17,22 @@ by computation:
 * `runX_closedVal`: a checked chain keeps the closed value under the conditions of the triples `T` and labels `S`;
 * `closedVal_eq_of_check`: the form used on concrete words: the triples and labels are those of the first word,
   so its admissibility with colours at most `r - 2` is the only hypothesis.
+
+`Lightlike.Diagram.BandCert` checks chains of rewrites with natural-number labels and gives equal operators under
+triangle conditions on a list of triads. The chains checked here use the rules of the walk (turns, crossings past
+vertices, interchanges) with labels of any type, and give equal closed values at a root angle under the
+admissibility of the first word alone, through `StepX.closedVal_eq`.
 -/
 
 namespace Lightlike.TemperleyLieb
 
 open Lightlike.TV
 
+/-! The equality test of generators, derived in a namespace of its own: `Lightlike.Diagram.BandCert` derives the same
+test, and the two must not clash in name when both modules are imported. -/
+namespace WalkCheckDec
 deriving instance DecidableEq for BGenB
+end WalkCheckDec
 
 variable {L : Type*} [Inhabited L] [DecidableEq L]
 
