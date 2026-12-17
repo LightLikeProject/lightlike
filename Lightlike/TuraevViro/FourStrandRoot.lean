@@ -12,7 +12,8 @@ within the level (`closedVal_inner_band_Qab_root`). The loop then slides onto th
 
 The cut (`closedVal_omega_four_root`):
 `⟨T · Ω(a+b+c+d) Q(a,b) sh_{a+b} Q(c,d) · B⟩ = Σ_{j,i} κ_j⁻¹ κ_i⁻¹ [e = f] (Σ_c Δ_c²) κ⁻¹ ⟨T · V_i sh_e V_j · V W · sh_e W_j W_i · B⟩`
-with `e = a + b - 2i`, `f = c + d - 2j`, `V W = V(e, e; e) W(e, e; e)` the cut of the channel pair.
+with `e = a + b - 2i`, `f = c + d - 2j`, `V W = V(e, e; e) W(e, e; e)` the cut of the channel pair. The same cut holds
+at any position `sh_s` of a closed word (`closedVal_omega_four_sh_root`).
 
 `closedVal_omega_front_all_root` is the two-band encirclement for all `0 ≤ a, b ≤ r - 2`; an empty band is the
 projector case (`omegaLoop_jwAt_root`, `omegaLoop_zero_root`).
@@ -324,5 +325,97 @@ theorem closedVal_omega_four_root {r t a b c d : ℕ} (hr : 2 ≤ r) (ha : 1 ≤
         Qab (qE (Real.pi / r)) (a + b - 2 * i) (c + d - 2 * j)) * B3 (Real.pi / r) by
     simp only [T3, B3, mul_assoc]]
   exact congrArg ((kapRec (qE (Real.pi / r)) a b i)⁻¹ * ·) key
+
+
+/-- **The four-strand cut anywhere in a closed word**, at `q = e^{iπ/r}`: `closedVal_omega_four_root` with `s` strands
+before the four bands. -/
+theorem closedVal_omega_four_sh_root {r s t a b c d : ℕ} (hr : 2 ≤ r) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c)
+    (hd : 1 ≤ d) (ha' : a ≤ r - 2) (hb' : b ≤ r - 2) (hc' : c ≤ r - 2) (hd' : d ≤ r - 2)
+    {T B : ℝ → Module.End ℂ (ModelSpace ℂ)}
+    (hT : ∀ θ, IsTLWord (qE θ) (s + (a + b + (c + d)) + t) 0 (T θ))
+    (hB : ∀ θ, IsTLWord (qE θ) 0 (s + (a + b + (c + d)) + t) (B θ))
+    (hTc : ∀ w, EntryCont (s + (a + b + (c + d)) + t + w) w T (Real.pi / r))
+    (hBc : ∀ w, EntryCont w (s + (a + b + (c + d)) + t + w) B (Real.pi / r)) :
+    closedVal (T (Real.pi / r) * sh s (omegaLoop r (a + b + (c + d)) (Real.pi / r) *
+        (Qab (qE (Real.pi / r)) a b * sh (a + b) (Qab (qE (Real.pi / r)) c d))) * B (Real.pi / r)) =
+      ∑ j ∈ (Finset.range (min c d + 1)).filter (fun j => c + d - j ≤ r - 2),
+        (kapRec (qE (Real.pi / r)) c d j)⁻¹ *
+        ∑ i ∈ (Finset.range (min a b + 1)).filter (fun i => a + b - i ≤ r - 2),
+          (kapRec (qE (Real.pi / r)) a b i)⁻¹ *
+          if a + b - 2 * i = c + d - 2 * j then (∑ l ∈ Finset.range (r - 1),
+            chebD (loopVal (qE (Real.pi / r))) l * chebD (loopVal (qE (Real.pi / r))) l) *
+              (kapRec (qE (Real.pi / r)) (a + b - 2 * i) (c + d - 2 * j) (a + b - 2 * i))⁻¹ *
+              closedVal (T (Real.pi / r) * sh s (
+                (Vop (qE (Real.pi / r)) a b i * sh (a + b - 2 * i) (Vop (qE (Real.pi / r)) c d j)) *
+                (Vop (qE (Real.pi / r)) (a + b - 2 * i) (c + d - 2 * j) (a + b - 2 * i) *
+                  Wop (qE (Real.pi / r)) (a + b - 2 * i) (c + d - 2 * j) (a + b - 2 * i)) *
+                (sh (a + b - 2 * i) (Wop (qE (Real.pi / r)) c d j) * Wop (qE (Real.pi / r)) a b i)) *
+                B (Real.pi / r))
+          else 0 := by
+  have hNe : a + b + (c + d) + (s + t) = s + (a + b + (c + d)) + t := by omega
+  let T' : ℝ → Module.End ℂ (ModelSpace ℂ) := fun θ =>
+    T θ * bundleX ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) 0 (a + b + (c + d)) s
+  let B' : ℝ → Module.End ℂ (ModelSpace ℂ) := fun θ =>
+    bundleX ((aHalf θ : ℂˣ) : ℂ) (eA (aHalf θ)) 0 s (a + b + (c + d)) * B θ
+  have hT' : ∀ θ, IsTLWord (qE θ) (a + b + (c + d) + (s + t)) 0 (T' θ) := fun θ => by
+    rw [hNe]; exact (hT θ).mul (isTLWord_bundleX_inv_aHalf θ (by omega) (by omega))
+  have hB' : ∀ θ, IsTLWord (qE θ) 0 (a + b + (c + d) + (s + t)) (B' θ) := fun θ => by
+    have hX := isTLWord_bundleX (aHalf θ) (s := 0) (m' := s) (n' := a + b + (c + d))
+      (m := s + (a + b + (c + d)) + t) (by omega)
+    rw [aHalf_sq] at hX
+    rw [hNe]; exact hX.mul (hB θ)
+  have hT'c : ∀ w, EntryCont (a + b + (c + d) + (s + t) + w) w T' (Real.pi / r) := fun w => by
+    rw [hNe]; exact (hTc w).mul (entryCont_bundleX_aHalf_inv _ 0 _ s (by omega))
+  have hB'c : ∀ w, EntryCont w (a + b + (c + d) + (s + t) + w) B' (Real.pi / r) := fun w => by
+    rw [hNe]
+    exact (entryCont_bundleX (N := s + (a + b + (c + d)) + t + w) _ 0 s (a + b + (c + d)) (by omega)).mul (hBc w)
+  have key := closedVal_omega_four_root (t := s + t) hr ha hb hc hd ha' hb' hc' hd' hT' hB' hT'c hB'c
+  have conj : ∀ {Z : Module.End ℂ (ModelSpace ℂ)}, IsTLWord (qE (Real.pi / r)) (a + b + (c + d)) (a + b + (c + d)) Z →
+      T (Real.pi / r) * sh s Z * B (Real.pi / r) = T' (Real.pi / r) * Z * B' (Real.pi / r) := fun {Z} hZ => by
+    have hZ' : IsTLWord (aHalf (Real.pi / r) ^ 2) (a + b + (c + d)) (a + b + (c + d)) Z := by rwa [aHalf_sq]
+    rw [sh_eq_conj_front (aHalf (Real.pi / r)) s hZ']
+    simp only [T', B', mul_assoc]
+  have hZ0 : IsTLWord (qE (Real.pi / r)) (a + b + (c + d)) (a + b + (c + d))
+      (omegaLoop r (a + b + (c + d)) (Real.pi / r) *
+        (Qab (qE (Real.pi / r)) a b * sh (a + b) (Qab (qE (Real.pi / r)) c d))) := by
+    have hcd := (isTLWord_Qab' (qE (Real.pi / r)) (a := c) (b := d) (N := c + d) le_rfl).sh (a + b)
+    rw [show c + d + (a + b) = a + b + (c + d) by omega] at hcd
+    exact (isTLWord_of_mem (omegaLoop_mem r (a + b + (c + d)) (Real.pi / r))).mul
+      ((isTLWord_Qab' (qE (Real.pi / r)) (by omega)).mul hcd)
+  rw [conj hZ0, key]
+  refine Finset.sum_congr rfl fun j hj => congrArg ((kapRec (qE (Real.pi / r)) c d j)⁻¹ * ·)
+    (Finset.sum_congr rfl fun i hi => congrArg ((kapRec (qE (Real.pi / r)) a b i)⁻¹ * ·) ?_)
+  simp only [Finset.mem_filter, Finset.mem_range] at hi hj
+  have hia : i ≤ a := by omega
+  have hib : i ≤ b := by omega
+  have hjc : j ≤ c := by omega
+  have hjd : j ≤ d := by omega
+  split_ifs with hef
+  · have hA : IsTLWord (qE (Real.pi / r)) (a + b - 2 * i + (c + d - 2 * j)) (a + b + (c + d))
+        (Vop (qE (Real.pi / r)) a b i * sh (a + b - 2 * i) (Vop (qE (Real.pi / r)) c d j)) := by
+      have hVi := isTLWord_sh_Vop (qE (Real.pi / r)) (p := 0) (m := a + b - 2 * i + (c + d - 2 * j) + 2 * j)
+        hia hib (by omega)
+      rw [sh_zero_left, show a + b - 2 * i + (c + d - 2 * j) + 2 * j + 2 * i = a + b + (c + d) by omega] at hVi
+      exact hVi.mul (isTLWord_sh_Vop (qE (Real.pi / r)) (p := a + b - 2 * i)
+        (m := a + b - 2 * i + (c + d - 2 * j)) hjc hjd le_rfl)
+    have hC : IsTLWord (qE (Real.pi / r)) (a + b - 2 * i + (c + d - 2 * j)) (a + b - 2 * i + (c + d - 2 * j))
+        (Vop (qE (Real.pi / r)) (a + b - 2 * i) (c + d - 2 * j) (a + b - 2 * i) *
+          Wop (qE (Real.pi / r)) (a + b - 2 * i) (c + d - 2 * j) (a + b - 2 * i)) := by
+      have hV := isTLWord_sh_Vop (qE (Real.pi / r)) (p := 0) (m := 0) (x := a + b - 2 * i) (y := c + d - 2 * j)
+        (f := a + b - 2 * i) le_rfl (by omega) (by omega)
+      have hW := isTLWord_sh_Wop (qE (Real.pi / r)) (p := 0) (m := 0) (x := a + b - 2 * i) (y := c + d - 2 * j)
+        (f := a + b - 2 * i) le_rfl (by omega) (by omega)
+      rw [sh_zero_left, show 0 + 2 * (a + b - 2 * i) = a + b - 2 * i + (c + d - 2 * j) by omega] at hV hW
+      exact hV.mul hW
+    have hD : IsTLWord (qE (Real.pi / r)) (a + b + (c + d)) (a + b - 2 * i + (c + d - 2 * j))
+        (sh (a + b - 2 * i) (Wop (qE (Real.pi / r)) c d j) * Wop (qE (Real.pi / r)) a b i) := by
+      have hWi := isTLWord_sh_Wop (qE (Real.pi / r)) (p := 0) (m := a + b - 2 * i + (c + d - 2 * j) + 2 * j)
+        hia hib (by omega)
+      rw [sh_zero_left, show a + b - 2 * i + (c + d - 2 * j) + 2 * j + 2 * i = a + b + (c + d) by omega] at hWi
+      exact (isTLWord_sh_Wop (qE (Real.pi / r)) (p := a + b - 2 * i) (m := a + b - 2 * i + (c + d - 2 * j))
+        hjc hjd (by omega)).mul hWi
+    rw [conj ((hA.mul hC).mul hD)]
+    simp only [mul_assoc]
+  all_goals rfl
 
 end Lightlike.TV
