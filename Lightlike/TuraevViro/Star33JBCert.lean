@@ -52,11 +52,41 @@ def jbDecode : ℕ → Finset (Fin 6)
   | 27 => {1, 2, 4, 5}
   | _ => ∅
 
-theorem star33JBWord_eq : star33JBWord = jbWord.relabel jbDecode := by
-  decide +kernel
+/-- Two generators with the same constructor, the same indices and equal labels, as a boolean; the labels are compared
+by `decide`, so equal faces given by different lists of vertices compare equal. -/
+def genSameB {L : Type*} [DecidableEq L] : BGenB L → BGenB L → Bool
+  | .cup i a, .cup j b => i == j && decide (a = b)
+  | .cap i, .cap j => i == j
+  | .jw i, .jw j => i == j
+  | .V i x y, .V j x' y' => i == j && decide (x = x') && decide (y = y')
+  | .W i e, .W j e' => i == j && decide (e = e')
+  | .X i d, .X j d' => i == j && d == d'
+  | _, _ => false
 
-theorem star33JBWordMirror_eq : star33JBWordMirror = jbWord'.relabel jbDecode := by
-  decide +kernel
+lemma eq_of_genSameB {L : Type*} [DecidableEq L] {g h : BGenB L} (hb : genSameB g h = true) : g = h := by
+  cases g <;> cases h <;> simp_all [genSameB]
+
+/-- Two band words of the same length agreeing generator by generator (`genSameB`), as a boolean. -/
+def wordSameB {L : Type*} [DecidableEq L] : BWord L → BWord L → Bool
+  | [], [] => true
+  | g :: w, h :: v => genSameB g h && wordSameB w v
+  | _, _ => false
+
+lemma eq_of_wordSameB {L : Type*} [DecidableEq L] {w v : BWord L} (hb : wordSameB w v = true) : w = v := by
+  induction w generalizing v with
+  | nil => cases v <;> simp_all [wordSameB]
+  | cons g w ih =>
+    cases v with
+    | nil => simp [wordSameB] at hb
+    | cons h v =>
+      simp only [wordSameB, Bool.and_eq_true] at hb
+      rw [eq_of_genSameB hb.1, ih hb.2]
+
+theorem star33JBWord_eq : star33JBWord = jbWord.relabel jbDecode :=
+  eq_of_wordSameB (by decide +kernel)
+
+theorem star33JBWordMirror_eq : star33JBWordMirror = jbWord'.relabel jbDecode :=
+  eq_of_wordSameB (by decide +kernel)
 
 lemma BandTriangle.swap12 {x y c : ℕ} (h : BandTriangle x y c) : BandTriangle y x c := by
   obtain ⟨hp, h1, h2, h3⟩ := h
@@ -77,7 +107,7 @@ lemma BandTriangle.perms {x y c : ℕ} (h : BandTriangle x y c) :
 the boundary triads of the star satisfies `CertHyp` for the labels read as faces. -/
 theorem certHyp_jb {r : ℕ} (hr : 2 ≤ r) (c : Finset (Fin 6) → ℕ) (hc : ∀ F, c F ≤ r - 2)
     (hB : star33BeforeBdry r c) : CertHyp (aHalf (-(Real.pi / r))) (c ∘ jbDecode) jbCertT jbCertLs := by
-  refine ⟨?_, fun ℓ _ => (aHalf_sq _) ▸ jwOk_root (Or.inr rfl) hr (by have := hc (jbDecode ℓ); omega)⟩
+  refine ⟨?_, fun ℓ _ => (aHalf_sq _) ▸ jwOk_root (Or.inr rfl) hr (by have := hc (jbDecode ℓ); simp only [Function.comp_apply]; omega)⟩
   rw [star33BeforeBdry_iff] at hB
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18⟩ := hB
   obtain ⟨a1, a2, a3, a4, a5, a6⟩ := BandTriangle.perms (BandTriangle.of_qAdm h1).1
@@ -114,7 +144,8 @@ theorem star33JBWordsAgree_of_ends {r : ℕ} (hr : 2 ≤ r) (c : Finset (Fin 6) 
     Star33JBWordsAgree r c := by
   have hH := certHyp_jb hr c hc hB
   unfold Star33JBWordsAgree
-  rw [star33JBWord_eq, star33JBWordMirror_eq, BWord.eval_relabel _ _ rfl, BWord.eval_relabel _ _ rfl,
+  rw [star33JBWord_eq, star33JBWordMirror_eq, BWord.eval_relabel (f := jbDecode) _ _ rfl,
+    BWord.eval_relabel (f := jbDecode) _ _ rfl,
     eval_jbWord _ _ hH, eval_jbWord' _ _ hH, hends]
 
 /-- **The mirror symmetry of the joined word before the 3-3 move, from the ends of the certified chains**: if, at
