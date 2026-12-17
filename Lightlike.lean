@@ -3071,6 +3071,7 @@ import Lightlike.Diagram.BandVertexTurn
 import Lightlike.Diagram.BandCert
 import Lightlike.Diagram.BandCertJb1
 import Lightlike.Diagram.BandCertJb2
+import Lightlike.Diagram.BandCertJbIso
 import Lightlike.Diagram.BandCertJbDefs
 import Lightlike.Diagram.BandFarComm
 import Lightlike.Diagram.BandCrossRotate
@@ -3748,6 +3749,7 @@ import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.Diagram.WalkExtra
 import Lightlike.Diagram.WalkScaled
 import Lightlike.Diagram.WalkStepAdm
+import Lightlike.Diagram.WalkCheck
 import Lightlike.Diagram.Clasp0145Twist
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
