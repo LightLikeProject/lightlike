@@ -95,12 +95,15 @@ theorem oRun_closed (hσ : σ.Valid) {w : List BGen} (hf : fitsW σ w = some 0) 
     rw [I.marks u d u.2 hd hu, I.marks v e v.2 he hv, Option.some.injEq]
     exact I.rep u v ⟨u.2, Or.inr ⟨d, hd, hu⟩⟩ ⟨v.2, Or.inr ⟨e, he, hv⟩⟩
 
-/-- **Equal wiring runs give the hypotheses `ho` and `hu`** of `closedVal_substW_eq`, for two words with boxes that
-fit and close and use each box once. -/
-theorem ho_hu_of_oRun (hσ : σ.Valid) {w₁ w₂ : List BGen} (h₁ : fitsW σ w₁ = some 0) (h₂ : fitsW σ w₂ = some 0)
+/-- **Wiring runs with the same port classes and loops give the hypotheses `ho` and `hu`** of
+`closedVal_substW_eq`, for two words with boxes that fit and close and use each box once: the runs may list their
+marks in different orders, only which ports of the boxes of the first word share a class matters. -/
+theorem ho_hu_of_lookup (hσ : σ.Valid) {w₁ w₂ : List BGen} (h₁ : fitsW σ w₁ = some 0) (h₂ : fitsW σ w₂ = some 0)
     (hnd₁ : (boxesW w₁).Nodup) (hnd₂ : (boxesW w₂).Nodup) {st₁ st₂ : GState}
-    (hst₁ : gRun (substW σ w₁) = some st₁) (hst₂ : gRun (substW σ w₂) = some st₂) {o : ORun}
-    (ho₁ : oRun σ w₁ = some o) (ho₂ : oRun σ w₂ = some o) :
+    (hst₁ : gRun (substW σ w₁) = some st₁) (hst₂ : gRun (substW σ w₂) = some st₂) {o₁ o₂ : ORun}
+    (ho₁ : oRun σ w₁ = some o₁) (ho₂ : oRun σ w₂ = some o₂) (hl : o₁.loops = o₂.loops)
+    (hm : ∀ d e, IsPort σ d → IsPort σ e → d.1 ∈ boxesW w₁ → e.1 ∈ boxesW w₁ →
+      (o₁.marks.lookup d = o₁.marks.lookup e ↔ o₂.marks.lookup d = o₂.marks.lookup e)) :
     (∀ (u₁ v₁ : Fin (substW σ w₁).length) (u₂ v₂ : Fin (substW σ w₂).length),
       MarkedV σ w₁ u₁ → MarkedV σ w₁ v₁ → tagAt σ w₁ u₁ = tagAt σ w₂ u₂ → tagAt σ w₁ v₁ = tagAt σ w₂ v₂ →
         (EqvGen (outerEdge (edgeRel _ st₁.edges) (MarkedV σ w₁)) u₁ v₁ ↔
@@ -109,7 +112,7 @@ theorem ho_hu_of_oRun (hσ : σ.Valid) {w₁ w₂ : List BGen} (h₁ : fitsW σ 
       Nat.card {c : Quot (edgeRel _ st₂.edges) // ∀ x, MarkedV σ w₂ x → Quot.mk _ x ≠ c} := by
   obtain ⟨u1, i1, p1⟩ := oRun_closed hσ h₁ hnd₁ hst₁ ho₁
   obtain ⟨u2, i2, p2⟩ := oRun_closed hσ h₂ hnd₂ hst₂ ho₂
-  refine ⟨fun a₁ b₁ a₂ b₂ ma mb ta tb => ?_, u1.trans u2.symm⟩
+  refine ⟨fun a₁ b₁ a₂ b₂ ma mb ta tb => ?_, u1.trans (hl.trans u2.symm)⟩
   have tagEq : ∀ {w : List BGen}, (boxesW w).Nodup → ∀ x y : Fin (substW σ w).length, MarkedV σ w x →
       (x = y ↔ tagAt σ w x.1 = tagAt σ w y.1) := fun hnd x y hx => ⟨fun h => h ▸ rfl, fun h => by
     obtain ⟨t, ht⟩ := Option.isSome_iff_exists.1 hx
@@ -121,7 +124,10 @@ theorem ho_hu_of_oRun (hσ : σ.Valid) {w₁ w₂ : List BGen} (h₁ : fitsW σ 
   · by_cases pb : ∃ e, IsPort σ e ∧ tagAt σ w₁ b₁.1 = some (portTag σ e)
     · obtain ⟨d, hd, hta⟩ := pa
       obtain ⟨e, he, htb⟩ := pb
+      have bx : ∀ {x : Fin (substW σ w₁).length} {d}, tagAt σ w₁ x.1 = some (portTag σ d) → d.1 ∈ boxesW w₁ :=
+        fun h => by have := (tagAt_some σ w₁ h).1; unfold portTag at this; split_ifs at this <;> exact this
       rw [p1 a₁ b₁ d e hd he hta htb, p2 a₂ b₂ d e hd he (ta.symm.trans hta) (tb.symm.trans htb)]
+      exact hm d e hd he (bx hta) (bx htb)
     · have pb2 : ¬ ∃ e, IsPort σ e ∧ tagAt σ w₂ b₂.1 = some (portTag σ e) := by rwa [← tb]
       constructor
       · intro h
@@ -133,6 +139,20 @@ theorem ho_hu_of_oRun (hσ : σ.Valid) {w₁ w₂ : List BGen} (h₁ : fitsW σ 
   · have pa2 : ¬ ∃ d, IsPort σ d ∧ tagAt σ w₂ a₂.1 = some (portTag σ d) := by rwa [← ta]
     rw [i1 a₁ b₁ ma pa, i2 a₂ b₂ ma2 pa2]
     exact eq1
+
+/-- **Equal wiring runs give the hypotheses `ho` and `hu`** of `closedVal_substW_eq`, for two words with boxes that
+fit and close and use each box once. -/
+theorem ho_hu_of_oRun (hσ : σ.Valid) {w₁ w₂ : List BGen} (h₁ : fitsW σ w₁ = some 0) (h₂ : fitsW σ w₂ = some 0)
+    (hnd₁ : (boxesW w₁).Nodup) (hnd₂ : (boxesW w₂).Nodup) {st₁ st₂ : GState}
+    (hst₁ : gRun (substW σ w₁) = some st₁) (hst₂ : gRun (substW σ w₂) = some st₂) {o : ORun}
+    (ho₁ : oRun σ w₁ = some o) (ho₂ : oRun σ w₂ = some o) :
+    (∀ (u₁ v₁ : Fin (substW σ w₁).length) (u₂ v₂ : Fin (substW σ w₂).length),
+      MarkedV σ w₁ u₁ → MarkedV σ w₁ v₁ → tagAt σ w₁ u₁ = tagAt σ w₂ u₂ → tagAt σ w₁ v₁ = tagAt σ w₂ v₂ →
+        (EqvGen (outerEdge (edgeRel _ st₁.edges) (MarkedV σ w₁)) u₁ v₁ ↔
+          EqvGen (outerEdge (edgeRel _ st₂.edges) (MarkedV σ w₂)) u₂ v₂)) ∧
+    Nat.card {c : Quot (edgeRel _ st₁.edges) // ∀ x, MarkedV σ w₁ x → Quot.mk _ x ≠ c} =
+      Nat.card {c : Quot (edgeRel _ st₂.edges) // ∀ x, MarkedV σ w₂ x → Quot.mk _ x ≠ c} :=
+  ho_hu_of_lookup hσ h₁ h₂ hnd₁ hnd₂ hst₁ hst₂ ho₁ ho₂ rfl fun _ _ _ _ _ _ => Iff.rfl
 
 /-- Non-vacuity: a cup closed by a box that caps two strands, drawn without and with a zigzag bend, fits, closes, and
 has one wiring run on both drawings, so `ho_hu_of_oRun` applies to the pair. -/
