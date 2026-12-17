@@ -3079,6 +3079,7 @@ import Lightlike.Diagram.BandCrossRotate
 import Lightlike.Diagram.BandZigzag
 import Lightlike.Diagram.BandCrossQuarter
 import Lightlike.Diagram.TurnChain
+import Lightlike.Diagram.TurnChainRoot
 import Lightlike.TemperleyLieb.CrossingCapMoving
 import Lightlike.TemperleyLieb.VertexBend
 import Lightlike.TemperleyLieb.VertexBendCup
