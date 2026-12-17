@@ -96,6 +96,18 @@ private lemma entryCont_bundleX_inv' {N : ℕ} (θ₀ : ℝ) (s m : ℕ) : ∀ n
     · subst hm; exact (EntryCont.one N θ₀).mul (ih (by omega))
     · exact (entryCont_strandT_inv' θ₀ (s + n) m (by omega)).mul (ih (by omega))
 
+/-- The inverse bundle crossing at `q = qE θ` is a word on any window containing it. -/
+theorem isTLWord_bundleX_inv_aHalf (θ : ℝ) {s m n N : ℕ} (h : s + m + n ≤ N) (hm : 0 < m) :
+    IsTLWord (qE θ) N N (bundleX ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) s m n) := by
+  have := bundleX_inv_mem (aHalf θ) s m (N := N - 1) n (by omega) hm
+  rw [aHalf_sq] at this
+  exact isTLWord_of_mem this
+
+/-- The inverse bundle crossing is a continuous family of words. -/
+theorem entryCont_bundleX_aHalf_inv {N : ℕ} (θ₀ : ℝ) (s m n : ℕ) (h : s + m + n ≤ N) :
+    EntryCont N N (fun θ => bundleX ((aHalf θ : ℂˣ) : ℂ)⁻¹ (eA (aHalf θ)) s m n) θ₀ :=
+  entryCont_bundleX_inv' θ₀ s m n h
+
 /-- **The fusion identity at an inner band, at the root of unity**: for `q = e^{±iπ/r}`, `1 ≤ a, b ≤ r - 2`, a state
 `B` and a costate `T` on `s + (a + b) + t` strands (continuous families of words), `t ≥ 1`,
 `⟨T · sh_s Q(a, b) · B⟩ = Σ_i κ_i⁻¹ ⟨T · sh_s (V_i W_i) · B⟩` over the channels `i` with `a + b - i ≤ r - 2`. -/

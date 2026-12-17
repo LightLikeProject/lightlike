@@ -2688,6 +2688,7 @@ import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 import Lightlike.TuraevViro.CraneYetterLadderRev
 import Lightlike.TuraevViro.BandSlotRoot
 import Lightlike.TuraevViro.BandInnerRoot
+import Lightlike.TuraevViro.FourStrandRoot
 import Lightlike.TuraevViro.BentVertexSlide
 import Lightlike.TuraevViro.Net15jFarEnds
 import Lightlike.TuraevViro.GlueTreeBWord
@@ -3746,8 +3747,12 @@ import Lightlike.Diagram.LongCompleteness
 import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.Diagram.WalkExtra
 import Lightlike.Diagram.WalkScaled
+import Lightlike.Diagram.WalkStepAdm
+import Lightlike.Diagram.Clasp0145Twist
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
+import Lightlike.TuraevViro.Star33JBCert
+import Lightlike.TuraevViro.Star33JBEnds
 import Lightlike.TemperleyLieb.LegSlide
 import Lightlike.TuraevViro.Net15jLegSlide
 import Lightlike.TuraevViro.Net15jNormalForm
