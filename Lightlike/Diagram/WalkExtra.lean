@@ -27,8 +27,11 @@ The projectors move by the window rules `JwRule`, each an identity of the Temper
   `nestCap_mul_jwAt_slide`; the cap's two colours are equal by admissibility);
 * `crossL`, `crossR`: a projector passes a crossing of either sense (`bundleX_jw_left`, `bundleX_jw_right`).
 They need the colours of their window at most `r - 2` at a root angle, like `WalkRule`.
-`ExtraStep` and `JwStep` apply a rule at any band position of a word, in either direction, and `WalkX` is a chain of
-walk steps, extra steps and projector steps. `WalkX.closedVal_eq`: along such a chain the closed value is unchanged at a root angle, for every
+A band crossing every band of a block of the word, all crossings of one sense, passes the block (`PassRule`, from
+`BWord.evalFrom_passUp`/`BWord.evalFrom_passDown`): the third Reidemeister move is the pass over one crossing, and the
+pass over a vertex is a turn of the vertex past the band. Its only hypothesis is the admissibility of the block.
+`ExtraStep`, `JwStep` and `PassStep` apply a rule at any band position of a word, in either direction, and `WalkX` is a
+chain of walk steps, extra steps, projector steps and pass steps. `WalkX.closedVal_eq`: along such a chain the closed value is unchanged at a root angle, for every
 colouring under which every word of the chain is admissible with colours at most `r - 2` (the hypothesis of
 `Walk.closedVal_eq`).
 
@@ -258,9 +261,104 @@ def JwStep (w w' : TWord L) : Prop :=
     BWord.bands B.erase = some (l ++ bs ++ r) ∧
     w = A ++ u.shiftPos l.length ++ B ∧ w' = A ++ u'.shiftPos l.length ++ B
 
-/-- **An extended walk**: finitely many walk steps, extra steps and projector steps. -/
+/-- A band word with every generator carrying the tag `t`. -/
+def BWord.tagAll (w : BWord L) (t : Bool) : TWord L := w.map (·, t)
+
+omit [Inhabited L] [DecidableEq L] in
+/-- Erasing the tags of a word tagged throughout gives the word back. -/
+@[simp] theorem BWord.erase_tagAll (w : BWord L) (t : Bool) : (w.tagAll t).erase = w := by
+  simp [BWord.tagAll, TWord.erase, Function.comp_def]
+
+/-- **The pass windows**: a band `P` crossing every band of a block `u`, all crossings of one sense, crosses before
+the block acts or after it. -/
+inductive PassRule : List L → TWord L → TWord L → Prop
+  /-- The band `P` below the block passes it upward. -/
+  | up (P : L) (d t : Bool) (mid mid' : List L) (u : TWord L) (hu : BWord.bandsFrom mid u.erase = some mid') :
+      PassRule (P :: mid) ((BWord.crossUp 0 mid'.length d).tagAll t ++ u.shiftPos 1)
+        (u ++ (BWord.crossUp 0 mid.length d).tagAll t)
+  /-- The band `P` above the block passes it downward. -/
+  | down (P : L) (d t : Bool) (mid mid' : List L) (u : TWord L) (hu : BWord.bandsFrom mid u.erase = some mid') :
+      PassRule (mid ++ [P]) ((BWord.crossDown 0 mid'.length d).tagAll t ++ u)
+        (u.shiftPos 1 ++ (BWord.crossDown 0 mid.length d).tagAll t)
+
+omit [DecidableEq L] in
+/-- A pass window and its rewrite run from the same bands to the same bands. -/
+theorem PassRule.bands_spec {bs : List L} {u u' : TWord L} (h : PassRule bs u u') :
+    ∃ out, BWord.bandsFrom bs u.erase = some out ∧ BWord.bandsFrom bs u'.erase = some out := by
+  cases h with
+  | up P d t mid mid' u hu =>
+    have h1 := BWord.bandsFrom_shiftPos [P] [] hu
+    have h2 := BWord.bandsFrom_crossUp ([] : List L) P d mid' []
+    have h3 := BWord.bandsFrom_crossUp ([] : List L) P d mid []
+    have h4 := BWord.bandsFrom_shiftPos [] [P] hu
+    simp only [List.nil_append, List.append_nil, List.singleton_append, List.length_nil, List.length_singleton,
+      BWord.shiftPos_zero] at h1 h2 h3 h4
+    refine ⟨mid' ++ [P], ?_, ?_⟩
+    · simp only [TWord.erase_append, BWord.erase_tagAll, TWord.erase_shiftPos, BWord.bandsFrom_append, h1,
+        Option.bind_some, h2]
+    · simp only [TWord.erase_append, BWord.erase_tagAll, BWord.bandsFrom_append, h3, Option.bind_some, h4]
+  | down P d t mid mid' u hu =>
+    have h1 := BWord.bandsFrom_shiftPos [] [P] hu
+    have h2 := BWord.bandsFrom_crossDown ([] : List L) P d mid' []
+    have h3 := BWord.bandsFrom_crossDown ([] : List L) P d mid []
+    have h4 := BWord.bandsFrom_shiftPos [P] [] hu
+    simp only [List.nil_append, List.append_nil, List.singleton_append, List.length_nil, List.length_singleton,
+      BWord.shiftPos_zero] at h1 h2 h3 h4
+    refine ⟨P :: mid', ?_, ?_⟩
+    · simp only [TWord.erase_append, BWord.erase_tagAll, BWord.bandsFrom_append, h1, Option.bind_some, h2]
+    · simp only [TWord.erase_append, BWord.erase_tagAll, TWord.erase_shiftPos, BWord.bandsFrom_append, h3,
+        Option.bind_some, h4]
+
+omit [DecidableEq L] in
+/-- **A pass keeps the operator of its window**, for every colouring under which the block is admissible; no colour
+bound and no condition at the root. -/
+theorem PassRule.evalFrom_window {k : Type*} [Field k] {bs : List L} {u u' : TWord L} (h : PassRule bs u u')
+    (a : kˣ) (ν : L → ℕ) (hadm : BWord.AdmFrom ν bs u.erase) :
+    BWord.evalFrom a ν bs u.erase = BWord.evalFrom a ν bs u'.erase := by
+  cases h with
+  | up P d t mid mid' u hu =>
+    simp only [TWord.erase_append, BWord.erase_tagAll, TWord.erase_shiftPos] at hadm ⊢
+    have hA : BWord.AdmFrom ν mid u.erase := by
+      have := (BWord.admFrom_shiftPos ν [P] [] hu).1
+      simp only [List.singleton_append, List.append_nil, List.length_singleton] at this
+      exact this hadm.of_append
+    simpa using BWord.evalFrom_passUp a ν d [] [] P hu hA
+  | down P d t mid mid' u hu =>
+    simp only [TWord.erase_append, BWord.erase_tagAll, TWord.erase_shiftPos] at hadm ⊢
+    have hA : BWord.AdmFrom ν mid u.erase := by
+      have := (BWord.admFrom_shiftPos ν [] [P] hu).1
+      simp only [List.nil_append, List.length_nil, BWord.shiftPos_zero] at this
+      exact this hadm.of_append
+    simpa using BWord.evalFrom_passDown a ν d [] [] P hu hA
+
+omit [DecidableEq L] in
+/-- **A pass keeps the bands**, at any band position. -/
+theorem PassRule.bandsFrom_eq {bs : List L} {u u' : TWord L} (h : PassRule bs u u') (l r : List L) :
+    BWord.bandsFrom (l ++ bs ++ r) (u.shiftPos l.length).erase =
+      BWord.bandsFrom (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
+  obtain ⟨out, h1, h2⟩ := h.bands_spec
+  rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.bandsFrom_shiftPos l r h1, BWord.bandsFrom_shiftPos l r h2]
+
+omit [DecidableEq L] in
+/-- **A pass keeps the value**, at any band position, for every colouring under which the window is admissible. -/
+theorem PassRule.evalFrom_eq {k : Type*} [Field k] {bs : List L} {u u' : TWord L} (h : PassRule bs u u') (a : kˣ)
+    (ν : L → ℕ) (l rr : List L) (hadm : BWord.AdmFrom ν (l ++ bs ++ rr) (u.shiftPos l.length).erase) :
+    BWord.evalFrom a ν (l ++ bs ++ rr) (u.shiftPos l.length).erase =
+      BWord.evalFrom a ν (l ++ bs ++ rr) (u'.shiftPos l.length).erase := by
+  obtain ⟨out, h1, h2⟩ := h.bands_spec
+  rw [TWord.erase_shiftPos] at hadm
+  rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.evalFrom_shiftPos _ ν l rr h1,
+    BWord.evalFrom_shiftPos _ ν l rr h2, h.evalFrom_window a ν ((BWord.admFrom_shiftPos ν l rr h1).1 hadm)]
+
+/-- **One pass step**: a pass window of `w` at band position `|l|`, rewritten in either direction. -/
+def PassStep (w w' : TWord L) : Prop :=
+  ∃ (A B u u' : TWord L) (l bs r : List L), (PassRule bs u u' ∨ PassRule bs u' u) ∧
+    BWord.bands B.erase = some (l ++ bs ++ r) ∧
+    w = A ++ u.shiftPos l.length ++ B ∧ w' = A ++ u'.shiftPos l.length ++ B
+
+/-- **An extended walk**: finitely many walk steps, extra steps, projector steps and pass steps. -/
 def WalkX : TWord L → TWord L → Prop :=
-  Relation.ReflTransGen fun w w' => (∃ κ, WalkStep κ w w') ∨ ExtraStep w w' ∨ JwStep w w'
+  Relation.ReflTransGen fun w w' => (∃ κ, WalkStep κ w w') ∨ ExtraStep w w' ∨ JwStep w w' ∨ PassStep w w'
 
 omit [DecidableEq L] in
 /-- A walk is an extended walk. -/
@@ -270,7 +368,7 @@ theorem Walk.walkX {w w' : TWord L} (h : Walk w w') : WalkX w w' :=
 omit [DecidableEq L] in
 /-- **An extended walk keeps the closed value** at a root angle, for every colouring under which every word reachable
 from `w` by the chain is admissible with colours at most `r - 2`. The extra steps need no hypothesis of their own; the
-projector steps use the same one as the walk steps. -/
+projector steps use the same one as the walk steps, and the pass steps only the admissibility of their block. -/
 theorem WalkX.closedVal_eq {w w' : TWord L} (h : WalkX w w') {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r)
     (ν : L → ℕ) (hadm : ∀ v, WalkX w v → BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase) :
     closedVal (BWord.eval (aHalf θ₀) ν w.erase) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
@@ -280,7 +378,7 @@ theorem WalkX.closedVal_eq {w w' : TWord L} (h : WalkX w w') {r : ℕ} {θ₀ : 
     have hwc : WalkX w c := hab.tail hbc
     refine ih.trans (congrArg closedVal ?_)
     rcases hbc with ⟨κ, A, B, u, u', l, bs, r', hρ, hB, rfl, rfl⟩ | ⟨A, B, u, u', l, bs, r', hρ, hB, rfl, rfl⟩ |
-      ⟨A, B, u, u', l, bs, r', hρ, hB, rfl, rfl⟩
+      ⟨A, B, u, u', l, bs, r', hρ, hB, rfl, rfl⟩ | ⟨A, B, u, u', l, bs, r', hρ, hB, rfl, rfl⟩
     · have hB' : BWord.bandsFrom [] B.erase = some (l ++ bs ++ r') := by rwa [← BWord.bands_eq_bandsFrom]
       have win : ∀ v : TWord L, WalkX w (A ++ v ++ B) →
           BWord.AdmFrom ν (l ++ bs ++ r') v.erase ∧ BWord.BoundFrom ν (r - 2) (l ++ bs ++ r') v.erase := by
@@ -311,6 +409,16 @@ theorem WalkX.closedVal_eq {w w' : TWord L} (h : WalkX w w') {r : ℕ} {θ₀ : 
           (hρ.evalFrom_eq hθ₀ hr ν l r' (win _ hab).1 (win _ hab).2) A.erase hB
       · exact (BWord.eval_rewrite _ ν (hρ.bandsFrom_eq l r')
           (hρ.evalFrom_eq hθ₀ hr ν l r' (win _ hwc).1 (win _ hwc).2) A.erase hB).symm
+    · have hB' : BWord.bandsFrom [] B.erase = some (l ++ bs ++ r') := by rwa [← BWord.bands_eq_bandsFrom]
+      have win : ∀ v : TWord L, WalkX w (A ++ v ++ B) → BWord.AdmFrom ν (l ++ bs ++ r') v.erase := by
+        intro v hv
+        have h1 := (hadm _ hv).1
+        simp only [TWord.erase_append] at h1
+        exact (h1.append_left hB').of_append
+      simp only [TWord.erase_append]
+      rcases hρ with hρ | hρ
+      · exact BWord.eval_rewrite _ ν (hρ.bandsFrom_eq l r') (hρ.evalFrom_eq _ ν l r' (win _ hab)) A.erase hB
+      · exact (BWord.eval_rewrite _ ν (hρ.bandsFrom_eq l r') (hρ.evalFrom_eq _ ν l r' (win _ hwc)) A.erase hB).symm
 
 /-! ### Trust checks -/
 
@@ -340,8 +448,8 @@ omit [DecidableEq L] in
 projector on the left leg. -/
 example (ℓ : L) : WalkX ([(.cap 0, false), (.jw 1, false), (.cup 0 ℓ, false)] : TWord L)
     [(.cap 0, false), (.jw 0, false), (.cup 0 ℓ, false)] :=
-  Relation.ReflTransGen.single (Or.inr (Or.inr ⟨[(.cap 0, false)], [], _, _, [], [], [],
-    Or.inl (JwRule.cupSlide ℓ), rfl, rfl, rfl⟩))
+  Relation.ReflTransGen.single (Or.inr (Or.inr (Or.inl ⟨[(.cap 0, false)], [], _, _, [], [], [],
+    Or.inl (JwRule.cupSlide ℓ), rfl, rfl, rfl⟩)))
 
 omit [DecidableEq L] in
 /-- Control: a projector is removed only into a vertex that absorbs it or into another projector; a lone projector
@@ -354,5 +462,21 @@ omit [DecidableEq L] in
 the band `c` next to `V 0 x y` is no absorption window. -/
 example (x y e c : L) : ¬ JwRule [e, c] [(.V 0 x y, false), (.jw 1, false)] [(.V 0 x y, false)] := by
   intro h; cases h
+
+omit [DecidableEq L] in
+/-- Non-vacuity: the third Reidemeister move is a pass of a band over a block of one crossing. -/
+example (x b c : L) (d d' : Bool) :
+    PassRule [x, b, c] ((BWord.crossUp 0 2 d).tagAll false ++ TWord.shiftPos 1 [(.X 0 d', false)])
+      ([(.X 0 d', false)] ++ (BWord.crossUp 0 2 d).tagAll false) :=
+  PassRule.up x d false [b, c] [c, b] [(.X 0 d', false)] rfl
+
+omit [DecidableEq L] in
+/-- Control: a pass needs a band to pass; on no bands there is no pass window. -/
+example (u u' : TWord L) : ¬ PassRule [] u u' := by
+  intro h
+  generalize hb : ([] : List L) = bs at h
+  cases h with
+  | up => exact List.cons_ne_nil _ _ hb.symm
+  | down => simp at hb
 
 end Lightlike.TemperleyLieb
