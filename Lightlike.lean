@@ -3063,6 +3063,7 @@ import Lightlike.TemperleyLieb.CrossingCap
 import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
 import Lightlike.Diagram.BandBlockPass
+import Lightlike.Diagram.BandCable
 import Lightlike.Diagram.BandCurl
 import Lightlike.TuraevViro.BandCurlRoot
 import Lightlike.Diagram.BandBoxRewrite
