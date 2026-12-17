@@ -3757,6 +3757,7 @@ import Lightlike.Diagram.WalkCheck
 import Lightlike.Diagram.WalkCheckPass
 import Lightlike.Diagram.WalkCheckHT
 import Lightlike.Diagram.Clasp0145Twist
+import Lightlike.Diagram.Clasp0145M1a
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TuraevViro.Star33JBCert
