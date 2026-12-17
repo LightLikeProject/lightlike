@@ -59,7 +59,7 @@ determinant at higher levels and tensor products of modules are not covered yet.
    `Lightlike.CFT.triv_highestWeight_contravariant`
 3. Lightlike/CFT/Verma.lean - `Lightlike.CFT.verma`, `Lightlike.CFT.rel_single`, `Lightlike.CFT.vL_comm`,
    `Lightlike.CFT.rho`, `Lightlike.CFT.vermaVac_isHighestWeight`, `Lightlike.CFT.shap_contra_single`,
-   `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
+   `Lightlike.CFT.vermaShap`, `Lightlike.CFT.vermaShap_isContravariant`, `Lightlike.CFT.vermaShap_vac`,
    `Lightlike.CFT.verma_level_two_linearIndependent`, `Lightlike.CFT.verma_det_gram_level_two`,
    `Lightlike.CFT.verma_gram_level_one`, `Lightlike.CFT.verma_det_gram_level_two_ising`
 4. Lightlike/CFT/WittCohomology.lean - `Lightlike.CFT.witt_twoCocycle_eq`, `Lightlike.CFT.witt_twoCocycle_unique`,

@@ -8702,7 +8702,7 @@
   title: "The theta functions θ₂, θ₃, θ₄ under τ ↦ τ + 1 and τ ↦ −1/τ: θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂; θ₃ ↦ √(−iτ)θ₃, and θ₂ ↔ θ₄ with the same factor"
   area: SU2
   file: Lightlike/HarmonicAnalysis/ThetaFunctions.lean
-  decls: [Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
+  decls: [Lightlike.HarmonicAnalysis.theta2, Lightlike.HarmonicAnalysis.theta3, Lightlike.HarmonicAnalysis.theta4, Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
   status: proven
   tier: established
   source:
@@ -9094,7 +9094,7 @@
   title: "The Verma module M(c, h) of the Virasoro algebra with its Shapovalov form: the Virasoro relations hold on the basis of ordered products L_{-s₁}⋯L_{-s_k}v, the form is contravariant with B(v,v) = 1, L₋₂v and L₋₁²v are linearly independent, the level-1 Gram entry is 2h and the level-2 Gram determinant is 2(16h³ − 10h² + 2h²c + hc) for every c, h; at c = 1/2 it vanishes exactly at h ∈ {0, 1/16, 1/2}"
   area: CFT
   file: Lightlike/CFT/Verma.lean
-  decls: [Lightlike.CFT.verma, Lightlike.CFT.rel_single, Lightlike.CFT.vL_comm, Lightlike.CFT.rho, Lightlike.CFT.vermaVac_isHighestWeight, Lightlike.CFT.vermaShap_isContravariant, Lightlike.CFT.vermaShap_vac, Lightlike.CFT.verma_level_two_linearIndependent, Lightlike.CFT.verma_det_gram_level_two, Lightlike.CFT.verma_gram_level_one, Lightlike.CFT.verma_det_gram_level_two_ising]
+  decls: [Lightlike.CFT.verma, Lightlike.CFT.vermaShap, Lightlike.CFT.rel_single, Lightlike.CFT.vL_comm, Lightlike.CFT.rho, Lightlike.CFT.vermaVac_isHighestWeight, Lightlike.CFT.vermaShap_isContravariant, Lightlike.CFT.vermaShap_vac, Lightlike.CFT.verma_level_two_linearIndependent, Lightlike.CFT.verma_det_gram_level_two, Lightlike.CFT.verma_gram_level_one, Lightlike.CFT.verma_det_gram_level_two_ising]
   status: proven
   tier: established
   source:
