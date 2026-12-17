@@ -29,7 +29,7 @@ noncomputable def loopOp (a : kˣ) (m c : ℕ) : Module.End k (ModelSpace k) :=
     nestCup (a ^ 2) m c
 
 /-- A word carries an operator translated beyond its strands. -/
-private lemma isTLWord_comm_sh' {q : kˣ} {n m : ℕ} {X : Module.End k (ModelSpace k)}
+theorem isTLWord_comm_sh' {q : kˣ} {n m : ℕ} {X : Module.End k (ModelSpace k)}
     (hX : IsTLWord q n m X) (Y : Module.End k (ModelSpace k)) : X * sh n Y = sh m Y * X := by
   induction hX with
   | one => rw [one_mul, mul_one]
@@ -37,7 +37,7 @@ private lemma isTLWord_comm_sh' {q : kˣ} {n m : ℕ} {X : Module.End k (ModelSp
   | @cup m X j _ hj ih => rw [mul_assoc, ih, ← mul_assoc, cupOp_comm_sh q hj, mul_assoc]
   | @cap m X j _ hj ih => rw [mul_assoc, ih, ← mul_assoc, capOp_comm_sh q hj, mul_assoc]
 
-private lemma bundleX_mul_of_mem_crossed' (a : kˣ) (s : ℕ) {m : ℕ} {Z : Module.End k (ModelSpace k)}
+theorem bundleX_mul_of_mem_crossed' (a : kˣ) (s : ℕ) {m : ℕ} {Z : Module.End k (ModelSpace k)}
     (hZ : Z ∈ CSub (a ^ 2) (m - 1)) :
     bundleX (a : k) (eA a) 0 m s * Z = sh s Z * bundleX (a : k) (eA a) 0 m s := by
   unfold CSub tlSub at hZ
@@ -53,7 +53,7 @@ private lemma bundleX_mul_of_mem_crossed' (a : kˣ) (s : ℕ) {m : ℕ} {Z : Mod
   | mul x y _ _ hx hy => rw [sh_mul, ← mul_assoc, hx, mul_assoc, hy, ← mul_assoc]
 
 /-- The right pass of a word: `X(0; m, s) · Z = sh_s Z · X(0; n, s)`. -/
-private lemma bundleX_mul_word_crossed' (a : kˣ) (s : ℕ) {n m : ℕ} {Z : Module.End k (ModelSpace k)}
+theorem bundleX_mul_word_crossed' (a : kˣ) (s : ℕ) {n m : ℕ} {Z : Module.End k (ModelSpace k)}
     (hZ : IsTLWord (a ^ 2) n m Z) :
     bundleX (a : k) (eA a) 0 m s * Z = sh s Z * bundleX (a : k) (eA a) 0 n s := by
   induction hZ with
@@ -69,7 +69,7 @@ private lemma bundleX_mul_word_crossed' (a : kˣ) (s : ℕ) {n m : ℕ} {Z : Mod
     rw [zero_add, zero_add] at e
     rw [sh_mul, sh_capOp, ← mul_assoc, e, show s + j = j + s by omega, mul_assoc, ih, ← mul_assoc]
 
-private lemma bundleX_mul_sh_of_mem' (a : kˣ) (s : ℕ) {n : ℕ} {Z : Module.End k (ModelSpace k)}
+theorem bundleX_mul_sh_of_mem' (a : kˣ) (s : ℕ) {n : ℕ} {Z : Module.End k (ModelSpace k)}
     (hZ : Z ∈ CSub (a ^ 2) (n - 1)) :
     bundleX (a : k) (eA a) 0 s n * sh s Z = Z * bundleX (a : k) (eA a) 0 s n := by
   unfold CSub tlSub at hZ
@@ -85,7 +85,7 @@ private lemma bundleX_mul_sh_of_mem' (a : kˣ) (s : ℕ) {n : ℕ} {Z : Module.E
   | add x y _ _ hx hy => rw [sh_add, mul_add, add_mul, hx, hy]
   | mul x y _ _ hx hy => rw [sh_mul, ← mul_assoc, hx, mul_assoc, hy, ← mul_assoc]
 
-private lemma cap_mul_bundleX_moving' (a : kˣ) (s : ℕ) {m j : ℕ} (hj : j ≤ m) :
+theorem cap_mul_bundleX_moving' (a : kˣ) (s : ℕ) {m j : ℕ} (hj : j ≤ m) :
     capOp (a ^ 2) j * bundleX (a : k) (eA a) 0 s (m + 2) =
       bundleX (a : k) (eA a) 0 s m * capOp (a ^ 2) (s + j) := by
   obtain ⟨u, rfl⟩ : ∃ u, m = j + u := ⟨m - j, by omega⟩
@@ -106,7 +106,7 @@ private lemma cap_mul_bundleX_moving' (a : kˣ) (s : ℕ) {m j : ℕ} (hj : j �
     cap_bundleX_near (k := k) a (s := 0) (m := s) (p := j + s) j (by omega), ← mul_assoc, ← e2, add_comm j s]
 
 /-- The left pass of a word: `X(0; s, m) · sh_s Z = Z · X(0; s, n)`. -/
-private lemma bundleX_mul_sh_of_word' (a : kˣ) (s : ℕ) {n m : ℕ} {Z : Module.End k (ModelSpace k)}
+theorem bundleX_mul_sh_of_word' (a : kˣ) (s : ℕ) {n m : ℕ} {Z : Module.End k (ModelSpace k)}
     (hZ : IsTLWord (a ^ 2) n m Z) :
     bundleX (a : k) (eA a) 0 s m * sh s Z = Z * bundleX (a : k) (eA a) 0 s n := by
   induction hZ with
