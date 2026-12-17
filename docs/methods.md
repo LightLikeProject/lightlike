@@ -1840,3 +1840,11 @@ reason, and what would have to change to reopen them.
 - **Key declarations:** `TemperleyLieb.BWord.closedVal_stop_completeness`, `TemperleyLieb.BWord.closedVal_longCompleteness_core`, `TemperleyLieb.BWord.closedVal_longCompleteness_walk`, `TemperleyLieb.BWord.closedVal_longCompleteness_core_twisted`, `TemperleyLieb.BWord.closedVal_longCompleteness_core_twisted_inv`, `TV.closedVal_twist_channel_root`, `TV.closedVal_twist_channel_root_inv`
 - **Used in:** 2 files in 1 area, 2 outside Diagram; e.g. `TuraevViro/CraneYetterGlueLabels.lean`, `TuraevViro/CraneYetterGlueBand.lean`
 - **Notes:** Two hypotheses stay named in both forms: `hwalk`, the value of each channel unchanged along the walk, and the stop form (`hMM` matched, `hMMtw` reversed). `closedVal_twist_channel_root` moves one fusion channel through a crossing inside a closed network at the root; it uses `twist_Wop'` at generic angles (`eventually_generic`) and passes to the root by continuity in the angle, and it applies to any continuous families of costate and state.
+
+### Extended walks: cancelling crossings, zigzags and rotations as value-preserving steps
+- **Area:** Diagram
+- **Does:** Adds to the walk of `LongCompleteness` the band-word moves that keep the value with no hypothesis on the colouring: two crossings of opposite senses cancelling, a zigzag straightening, and a crossing turned around a cup or a cap. An extended walk (`WalkX`, walk steps and these steps in either direction, at any band position) keeps the closed value under the admissibility hypothesis of `Walk.closedVal_eq`.
+- **Files:** `Diagram/WalkExtra.lean`
+- **Key declarations:** `TemperleyLieb.ExtraRule`, `TemperleyLieb.ExtraStep`, `TemperleyLieb.WalkX`, `TemperleyLieb.WalkX.closedVal_eq`, `TemperleyLieb.Walk.walkX`
+- **Used in:** 0 files (new)
+- **Notes:** A curl on a projected band and the removal of a free projected loop change the value by a scalar and are not steps; the engine of `Engine/` has both (`Rule.curl`, `Rule.loop`) for its projected evaluation, whose bridge to `BWord.eval` between projectors is not proved.
