@@ -246,6 +246,20 @@ def runX (T : List (L × L × L)) (S : List L) : List (MoveX L) → TWord L → 
     | some w' => if okW T S w'.erase then runX T S ms w' else none
 
 omit [DecidableEq L] in
+/-- A chain of moves run in two pieces: the second piece from the word the first one reaches. -/
+theorem runX_append [DecidableEq L] (T : List (L × L × L)) (S : List L) (ms₁ ms₂ : List (MoveX L)) (w : TWord L) :
+    runX T S (ms₁ ++ ms₂) w = (runX T S ms₁ w).bind (runX T S ms₂) := by
+  induction ms₁ generalizing w with
+  | nil => rfl
+  | cons m ms ih =>
+    simp only [List.cons_append, runX]
+    split
+    · rfl
+    · split_ifs
+      · exact ih _
+      · rfl
+
+omit [DecidableEq L] in
 /-- A word passing `okW T S` is admissible with colours at most `N`, under the conditions of `T` and `S`. -/
 theorem adm_bound_of_okW [DecidableEq L] (ν : L → ℕ) (N : ℕ) {T : List (L × L × L)} (hT : ∀ v ∈ T, TriOK ν v)
     {S : List L} (hS : ∀ ℓ ∈ S, ν ℓ ≤ N) {v : BWord L} (h : okW T S v = true) :
@@ -277,9 +291,18 @@ omit [Inhabited L] [DecidableEq L] in
 @[simp] theorem BWord.erase_tagX (w : BWord L) : (BWord.tagX w).erase = w := by
   simp [BWord.tagX, TWord.erase, List.map_map, Function.comp_def]
 
-/-- The triples a chain from `w` may meet: the vertices of `w` with both orders of the legs. -/
-def BWord.triSwap (w : BWord L) : List (L × L × L) :=
-  BWord.vtriples [] w ++ (BWord.vtriples [] w).map fun v => (v.2.1, v.1, v.2.2)
+omit [Inhabited L] [DecidableEq L] in
+/-- The parity and triangle conditions do not see a cyclic turn of the three bands. -/
+theorem TriOK.rot {ν : L → ℕ} {x y e : L} (h : TriOK ν (x, y, e)) : TriOK ν (y, e, x) := by
+  obtain ⟨⟨k, hk⟩, h1, h2, h3⟩ := h
+  refine ⟨⟨k, ?_⟩, ?_, ?_, ?_⟩ <;> simp only at hk h1 h2 h3 ⊢ <;> omega
+
+/-- The triples a chain from `w` may meet: the vertices of `w`, the three bands of each in all six orders (a turn of a
+vertex in the walk lists its bands in another order). -/
+def BWord.triPerm (w : BWord L) : List (L × L × L) :=
+  (BWord.vtriples [] w).flatMap fun v =>
+    [(v.1, v.2.1, v.2.2), (v.2.1, v.1, v.2.2), (v.2.1, v.2.2, v.1), (v.2.2, v.2.1, v.1), (v.2.2, v.1, v.2.1),
+      (v.1, v.2.2, v.2.1)]
 
 /-- The labels of `w`. -/
 def BWord.labelList (w : BWord L) : List L := w.flatMap BGenB.labels
@@ -287,8 +310,8 @@ def BWord.labelList (w : BWord L) : List L := w.flatMap BGenB.labels
 /-- **The check of a chain between two concrete words**: the first word passes its own check, and the moves lead
 from it (crossings tagged) to the second word with the tags the moves leave. -/
 def chainCheck (ms : List (MoveX L)) (w : BWord L) (w' : TWord L) : Bool :=
-  okW (BWord.triSwap w) (BWord.labelList w) w && (BWord.bandsFrom [] w).isSome &&
-    decide (runX (BWord.triSwap w) (BWord.labelList w) ms (BWord.tagX w) = some w')
+  okW (BWord.triPerm w) (BWord.labelList w) w && (BWord.bandsFrom [] w).isSome &&
+    decide (runX (BWord.triPerm w) (BWord.labelList w) ms (BWord.tagX w) = some w')
 
 /-- **A checked chain between two concrete words keeps the closed value**, for every colouring under which the first
 word is admissible with colours at most `r - 2`. -/
@@ -298,12 +321,18 @@ theorem closedVal_eq_of_check {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ
     closedVal (BWord.eval (aHalf θ₀) ν w) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
   simp only [chainCheck, Bool.and_eq_true, decide_eq_true_eq, Option.isSome_iff_exists] at hc
   obtain ⟨⟨hc0, m, hm⟩, hc2⟩ := hc
-  have hT : ∀ v ∈ BWord.triSwap w, TriOK ν v := by
+  have hT : ∀ v ∈ BWord.triPerm w, TriOK ν v := by
     intro v hv
-    simp only [BWord.triSwap, List.mem_append, List.mem_map] at hv
-    rcases hv with hv | ⟨v', hv', rfl⟩
-    · exact BWord.triOK_of_admFrom ν hadm.1 v hv
-    · exact (BWord.triOK_of_admFrom ν hadm.1 v' hv').swap
+    simp only [BWord.triPerm, List.mem_flatMap, List.mem_cons, List.not_mem_nil, or_false] at hv
+    obtain ⟨⟨a, b, c⟩, hv', hv⟩ := hv
+    have h := BWord.triOK_of_admFrom ν hadm.1 _ hv'
+    rcases hv with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact h
+    · exact h.swap
+    · exact h.rot
+    · exact h.rot.swap
+    · exact h.rot.rot
+    · exact h.rot.rot.swap
   have hS : ∀ ℓ ∈ BWord.labelList w, ν ℓ ≤ r - 2 := by
     intro ℓ hℓ
     simp only [BWord.labelList, List.mem_flatMap] at hℓ
