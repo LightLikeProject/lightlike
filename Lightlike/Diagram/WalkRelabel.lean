@@ -1,5 +1,6 @@
 import Mathlib
 import Lightlike.Diagram.WalkCheck
+import Lightlike.Diagram.BandRelabel
 
 /-!
 # Relabelling the bands of a word
@@ -44,11 +45,6 @@ omit [Inhabited L] [Inhabited M] in
 omit [Inhabited L] [Inhabited M] in
 @[simp] theorem BWord.mapLab_cons (f : L → M) (g : BGenB L) (w : BWord L) :
     BWord.mapLab f (g :: w) = g.mapLab f :: BWord.mapLab f w := rfl
-
-/-- Reading a band of a relabelled list, the default sent to the default. -/
-theorem getD_map_default {f : L → M} (hf : f default = default) (bs : List L) (i : ℕ) :
-    (bs.map f).getD i default = f (bs.getD i default) := by
-  rw [← hf, List.getD_map]
 
 /-- The bands after a relabelled generator are the relabelled bands. -/
 theorem BGenB.bands_mapLab {f : L → M} (hf : f default = default) (g : BGenB L) (bs : List L) :
