@@ -3894,10 +3894,10 @@
 - id: LL-0284
   title: "Peter–Weyl (Hilbert sum form): L²(G) of a compact group with a Haar measure is the Hilbert direct sum of the isotypic components of the irreducible unitary representation classes"
   area: SU2
-  file: Lightlike/HarmonicAnalysis/PeterWeylIsotypic.lean
-  decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
+  file: Lightlike/HarmonicAnalysis/PeterWeylAnyHaar.lean
+  decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_anyHaar, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
   status: partial
-  gap: "the Hilbert sum is proved for the normalised Haar measure (IsProbabilityMeasure μ); the title says a Haar measure"
+  gap: "source unread"
   tier: established
   source:
     refs:
