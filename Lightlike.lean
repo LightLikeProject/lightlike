@@ -3770,3 +3770,8 @@ import Lightlike.Gauge.Reduction.FreeAction
 import Lightlike.Diagram.WalkRelabel
 import Lightlike.TuraevViro.JoinWalk.Basic
 import Lightlike.TuraevViro.JoinWalk.J1aData
+import Lightlike.TuraevViro.JoinWalk.J1aPart01
+import Lightlike.TuraevViro.JoinWalk.J1aPart02
+import Lightlike.TuraevViro.JoinWalk.J1aPart03
+import Lightlike.TuraevViro.JoinWalk.J1aPart04
+import Lightlike.TuraevViro.JoinWalk.J1aPart05
