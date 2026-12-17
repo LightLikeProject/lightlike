@@ -89,6 +89,9 @@ formula `√(12π √V²(ℓ)) {λj} − cos(S_R(ℓ) + π/4) → 0` without hyp
 The same formula holds at half-integer base spins: for base spins `k/2` given in doubled units with admissible
 faces, the 6j symbol at the doubled spins `λk` and the lengths `λk/2 + ½` [66]; its non-vacuity at a half-integer
 base and its agreement with the integer form are checked in [67].
+Roberts' unshifted form, with the volume `V` and exterior angles `θ` of the tetrahedron `j` itself,
+`√(12π λ³ V) {λj} − cos(Σ_e (λ j_e + ½) θ_e + π/4) → 0`, follows from the integer form by the homogeneity of the Regge action and
+Schläfli's identity [71].
 Trust checks are in [6], [7], [9], [11], [13], [15], [17], [19], [21], [23], [25], [27], [29],
 [31], [33], [35] and [37].
 
@@ -114,7 +117,7 @@ finite critical set K, the integral of (ψ − χ) A e^{λS} decays faster than 
 no nonzero real vector lies in the common kernel of the real and imaginary parts of its negative; the
 real part is positive semidefinite and the matrix is symmetric [57]. Racah's sum with a zero spin has a single nonzero term, whose closed value agrees with the 6j symbol [59]. As a trust check of the method on a sum with independently known asymptotics, Kummer's sum Σ_t (−1)^t C(m,t)² is run through the same chain (contour identity, complex Stirling, Laplace's method at the complex saddle α₀ = (1+i)/2 of its own phase, ψ''(α₀) = −4): its leading term 2^{2n+1}(−1)^n √(π/(2(2n+1)))/π at m = 2n agrees with the asymptotics (−1)^n 4^n/√(πn) of the closed form (−1)^n C(2n,n) obtained from the real Stirling formula [61].
 
-The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64].
+The coherent 15j integral with SU(2) boundary data decays faster than every power of the spin scale when its finitely many maxima are noncritical [64]. With the edge constants of Barrett, Dowdall, Fairbairn, Hellmann and Pereira, whose c_ab carries the unit-modulus phase √(k²+p²)/(k − i p), the coherent Lorentzian vertex differs from the library's normalisation by the product of the ten phases [70].
 
 For γ > 1, the Euclidean EPRL vertex with SU(2) coherent boundary data is o(λ^{-M}) for every M when the data admit no SU(2) gluing solution for the spins k = n − m. There is also an explicit bound C (λ+1)^20 q^λ with q < 1 [68].
 
@@ -331,6 +334,8 @@ For 0 < γ < 1 and boundary data that form a vector geometry, |f4| = (2π/λ)^12
 69. Lightlike/Asymptotics/EPRL/VectorGeometry.lean - `Asymptotics.EPRL.eprlCoh_vectorGeometry`,
     `Asymptotics.EPRL.eprlCoh_vectorGeometry_det`, `Asymptotics.EPRL.IsVectorGeometry`,
     `Asymptotics.EPRL.OneSolutionClass`, `Asymptotics.EPRL.coh15j_oneClass`, `Asymptotics.EPRL.vg_hyps`
+70. Lightlike/Asymptotics/Lorentzian/CoherentVertexPhase.lean - `Asymptotics.Lorentzian.eprlVertex_eq_lorVertex_bdfhp`, `Asymptotics.Lorentzian.lorVertex_const_change`, `Asymptotics.Lorentzian.bdfhpConst`
+71. Lightlike/Asymptotics/PonzanoReggeUnshifted.lean - `Asymptotics.ponzanoReggeFormulaUnshifted`, `Asymptotics.ponzanoReggeFormulaUnshifted_of`, `Asymptotics.PonzanoReggeFormulaUnshifted`, `Asymptotics.tendsto_reggeAction_lengths_sub`, `Asymptotics.tetNondeg_of_triad`
 
 ## References
 

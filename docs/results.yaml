@@ -418,7 +418,7 @@
   file: Lightlike/Asymptotics/SaddleAssembly.lean
   decls: [Lightlike.Asymptotics.ponzanoReggeFormula]
   status: partial
-  gap: "Roberts' Theorem 1 in the form (2), with the unshifted lengths and the phase (ka+1)θ_a/2, and its Minkowskian case, the exponential decay of the 6j symbol when the squared volume is negative; the library proves the shifted Euclidean form, for integer and half-integer base spins"
+  gap: "Roberts' Theorem 1 in its Minkowskian case, the exponential decay of the 6j symbol when the squared volume is negative, and the form (2) with the unshifted lengths at half-integer base spins; the library proves the shifted Euclidean form for integer and half-integer base spins and the unshifted form (2) for integer base spins"
   tier: established
   main: true
   source:
@@ -426,7 +426,7 @@
       - {ref: roberts-1999, location: "Theorem 1", check: "Asymptotic formula"}
       - {ref: roberts-1999, location: "Section 6.1", check: "Ponzano"}
   review: kernel-checked
-  note: "The statement `PR.PonzanoReggeFormula` (PonzanoRegge/Asymptotics.lean) is proved without hypotheses by `ponzanoReggeFormula`, through the large-spin asymptotics of the Racah sum (`racahSumAsymptotics`), and checked numerically. It is the Ponzano–Regge form, with edge lengths j + 1/2 in the volume and the angles. Roberts' Theorem 1 uses the unshifted tetrahedron; the two forms agree by his Section 6.1 (the Schläfli identity), but that equivalence is not proven here, so Roberts' unshifted form is not stated. Limits: only the Euclidean case (positive squared volume) is stated, not Roberts' Minkowskian case. Half-integer base spins: `PR.PonzanoReggeFormulaD` (Asymptotics/PonzanoReggeHalf.lean) states the formula for base spins k/2 given in doubled units k with admissible faces (Adm6: triangle inequalities and even perimeters), the 6j symbol at the doubled spins λk and the lengths λk/2 + 1/2, and is proved by `ponzanoReggeFormulaD`; with Roberts' labels a = k and his scale k = λ this covers every admissible labelling along every scale. Its non-vacuity test at the base (1, 1, 1, 3/2, 3/2, 3/2) is `ponzanoReggeFormulaD_half` (PonzanoReggeHalfTests.lean), and `ponzanoReggeFormulaD_regular` checks it against the integer form at k = (2, …, 2)."
+  note: "The statement `PR.PonzanoReggeFormula` (PonzanoRegge/Asymptotics.lean) is proved without hypotheses by `ponzanoReggeFormula`, through the large-spin asymptotics of the Racah sum (`racahSumAsymptotics`), and checked numerically. It is the Ponzano–Regge form, with edge lengths j + 1/2 in the volume and the angles. Roberts' Theorem 1 uses the unshifted tetrahedron; the two forms agree by his Section 6.1 (the Schläfli identity), and for integer base spins the unshifted form is proven from the shifted one in PonzanoReggeUnshifted.lean (ponzanoReggeFormulaUnshifted). Limits: only the Euclidean case (positive squared volume) is stated, not Roberts' Minkowskian case. Half-integer base spins: `PR.PonzanoReggeFormulaD` (Asymptotics/PonzanoReggeHalf.lean) states the formula for base spins k/2 given in doubled units k with admissible faces (Adm6: triangle inequalities and even perimeters), the 6j symbol at the doubled spins λk and the lengths λk/2 + 1/2, and is proved by `ponzanoReggeFormulaD`; with Roberts' labels a = k and his scale k = λ this covers every admissible labelling along every scale. Its non-vacuity test at the base (1, 1, 1, 3/2, 3/2, 3/2) is `ponzanoReggeFormulaD_half` (PonzanoReggeHalfTests.lean), and `ponzanoReggeFormulaD_regular` checks it against the integer form at k = (2, …, 2)."
   since: 0.1.0
 - id: LL-0031
   title: Turaev–Viro invariance under the 2-3 and 1-4 moves at level r
@@ -1207,7 +1207,7 @@
       - {ref: engle-pereira-2009, location: "eq. (23)", check: "regularize"}
       - {ref: engle-pereira-2009, location: "eq. (30)", check: "contraction"}
   review: kernel-checked
-  note: "For every Immirzi parameter gamma, every family of doubled spins J and SU(2) data G, eprlVertex gamma J (iotaProd (uCoh J G)) = (haarScalarFactor haarC SL2C.haar)^4 * lorVertex (n_e/2) (rho_e) ((n_e+1)/pi) (bdry G). The factor appears because LL-0046's haar4 is the product of four copies of the chart measure haarC, which is haarScalarFactor haarC SL2C.haar times SL2C.haar; it is not claimed to be 1. Limits: only the lowest SU(2) level of each representation (EPRL k = j); boundary arrays are products of coherent states (not the SU(2)-invariant Livine-Speziale intertwiner, and no epsilon twist); SU(2) boundary data, with the boundary spinors of lorVertex the conjugate of G at the source end and w G at the target end of each edge; rho_e = gamma (n_e/2 + 1) and p_e are one free parameter (no claim about which labels are EPRL); the constants c_ab dk_ab and the sign (-1)^chi of BDFHP are not compared. Consequence: the outer integral of lorVertex is finite (integrable_lorOuter), because LL-0046 is; the integrability of the inner integral over C^10 is in the entry LL-0088; the asymptotics is not part of this entry. Non-vacuity: link_value_spin_zero (the spin-zero link at the identity has the value pi). lorVertex is an iterated integral, so no joint bound on SL(2,C)^4 x C^10 is needed."
+  note: "For every Immirzi parameter gamma, every family of doubled spins J and SU(2) data G, eprlVertex gamma J (iotaProd (uCoh J G)) = (haarScalarFactor haarC SL2C.haar)^4 * lorVertex (n_e/2) (rho_e) ((n_e+1)/pi) (bdry G). The factor appears because LL-0046's haar4 is the product of four copies of the chart measure haarC, which is haarScalarFactor haarC SL2C.haar times SL2C.haar; it is not claimed to be 1. Limits: only the lowest SU(2) level of each representation (EPRL k = j); boundary arrays are products of coherent states (not the SU(2)-invariant Livine-Speziale intertwiner, and no epsilon twist); SU(2) boundary data, with the boundary spinors of lorVertex the conjugate of G at the source end and w G at the target end of each edge; rho_e = gamma (n_e/2 + 1) and p_e are one free parameter (no claim about which labels are EPRL); the constants c_ab dk_ab and the sign (-1)^chi of BDFHP are not compared. Consequence: the outer integral of lorVertex is finite (integrable_lorOuter), because LL-0046 is; the integrability of the inner integral over C^10 is in the entry LL-0088; the asymptotics is not part of this entry. Non-vacuity: link_value_spin_zero (the spin-zero link at the identity has the value pi). lorVertex is an iterated integral, so no joint bound on SL(2,C)^4 x C^10 is needed. With the BDFHP edge constants d_k c_ab, whose c_ab carries the unit-modulus phase √(k²+p²)/(k − i p), the same vertex is written in CoherentVertexPhase.lean (eprlVertex_eq_lorVertex_bdfhp): the two normalisations differ by the product of the ten phases."
   since: 0.3.0
 - id: LL-0088
   title: The integrand of the coherent Lorentzian vertex is integrable on C^10 at every point of SL(2,C)^5, so the vertex is a genuine integral
@@ -3894,10 +3894,10 @@
 - id: LL-0284
   title: "Peter–Weyl (Hilbert sum form): L²(G) of a compact group with a Haar measure is the Hilbert direct sum of the isotypic components of the irreducible unitary representation classes"
   area: SU2
-  file: Lightlike/HarmonicAnalysis/PeterWeylIsotypic.lean
-  decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
+  file: Lightlike/HarmonicAnalysis/PeterWeylAnyHaar.lean
+  decls: [Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_anyHaar, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum, Lightlike.HarmonicAnalysis.peterWeyl_isHilbertSum_end, Lightlike.HarmonicAnalysis.endIsotypicEquiv, Lightlike.HarmonicAnalysis.norm_matrixIsotypicEquiv]
   status: partial
-  gap: "the Hilbert sum is proved for the normalised Haar measure (IsProbabilityMeasure μ); the title says a Haar measure"
+  gap: "source unread"
   tier: established
   source:
     refs:
@@ -8702,7 +8702,7 @@
   title: "The theta functions θ₂, θ₃, θ₄ under τ ↦ τ + 1 and τ ↦ −1/τ: θ₃ ↔ θ₄ and θ₂ ↦ e^{iπ/4}θ₂; θ₃ ↦ √(−iτ)θ₃, and θ₂ ↔ θ₄ with the same factor"
   area: SU2
   file: Lightlike/HarmonicAnalysis/ThetaFunctions.lean
-  decls: [Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
+  decls: [Lightlike.HarmonicAnalysis.theta2, Lightlike.HarmonicAnalysis.theta3, Lightlike.HarmonicAnalysis.theta4, Lightlike.HarmonicAnalysis.theta3_add_one, Lightlike.HarmonicAnalysis.theta4_add_one, Lightlike.HarmonicAnalysis.theta2_add_one, Lightlike.HarmonicAnalysis.theta3_S, Lightlike.HarmonicAnalysis.theta4_S, Lightlike.HarmonicAnalysis.theta2_S]
   status: proven
   tier: established
   source:
@@ -9094,7 +9094,7 @@
   title: "The Verma module M(c, h) of the Virasoro algebra with its Shapovalov form: the Virasoro relations hold on the basis of ordered products L_{-s₁}⋯L_{-s_k}v, the form is contravariant with B(v,v) = 1, L₋₂v and L₋₁²v are linearly independent, the level-1 Gram entry is 2h and the level-2 Gram determinant is 2(16h³ − 10h² + 2h²c + hc) for every c, h; at c = 1/2 it vanishes exactly at h ∈ {0, 1/16, 1/2}"
   area: CFT
   file: Lightlike/CFT/Verma.lean
-  decls: [Lightlike.CFT.verma, Lightlike.CFT.rel_single, Lightlike.CFT.vL_comm, Lightlike.CFT.rho, Lightlike.CFT.vermaVac_isHighestWeight, Lightlike.CFT.vermaShap_isContravariant, Lightlike.CFT.vermaShap_vac, Lightlike.CFT.verma_level_two_linearIndependent, Lightlike.CFT.verma_det_gram_level_two, Lightlike.CFT.verma_gram_level_one, Lightlike.CFT.verma_det_gram_level_two_ising]
+  decls: [Lightlike.CFT.verma, Lightlike.CFT.vermaShap, Lightlike.CFT.rel_single, Lightlike.CFT.vL_comm, Lightlike.CFT.rho, Lightlike.CFT.vermaVac_isHighestWeight, Lightlike.CFT.vermaShap_isContravariant, Lightlike.CFT.vermaShap_vac, Lightlike.CFT.verma_level_two_linearIndependent, Lightlike.CFT.verma_det_gram_level_two, Lightlike.CFT.verma_gram_level_one, Lightlike.CFT.verma_det_gram_level_two_ising]
   status: proven
   tier: established
   source:
@@ -10592,4 +10592,49 @@
       - {ref: bdfgh-2009, location: "Section 4", check: "Asymptotic formula"}
   review: kernel-checked
   note: "Case 2 of Theorem 1 of Barrett, Dowdall, Fairbairn, Gomes and Hellmann for 0 < γ < 1. IsVectorGeometry is the source's definition of a vector geometry; a vector geometry solves (45) (IsVectorGeometry.exists_solution, through the lift of SO(3) to SU(2)), and its data close. With the EPRL spins n, m positive multiples of the vector-geometry spins k, even node sums, one solution class c of (45) in the gauge c₄ = 1 and det(−H) ≠ 0 for both factors, | |f4(λ)| − (2π/λ)^12 N | = O(λ^{-13}) (eprlCoh_vectorGeometry), with N = 2^8 / ((4π)^16 √|det(−H_n) det(−H_m)|) (eprlCoh_vectorGeometry_det). N has the form of their eq. (69) with H in the chart of hessAmp; its equality with the source's N (the normalisation of H({X,X})) is not compared. Route: one solution class gives sixteen sign points as the maximum set of the gauge-fixed integrand, each a critical point by closure, and stationary phase over a finite maximum set (coh15j_oneClass). Differences from the source: (1) the uniqueness hypothesis above (narrower); (2) det H ≠ 0 is a hypothesis, which the source assumes for its stationary phase (section 5.1); (3) as in the source, only the modulus is stated. Non-vacuity: a concrete vector geometry with integer edge vectors and n = 4k, m = 2k (vg_hyps, with non-degenerate tetrahedra, vg_nondegenerate); its uniqueness and det H ≠ 0 are numerical evidence (scripts/asymptotics/vector_geometry_check.py, with a 4-simplex control that has two solution classes)."
+  since: unreleased
+- id: LL-0800
+  title: "The coherent principal-series Lorentzian vertex with the edge constants of BDFHP: for positive spins it equals the Haar factor, times the inverse product of the ten phases √(k²+p²)/(k − i p), times the vertex integral with the edge constants d_k c_ab, d_k = 2k+1 and c_ab = (1/π)√(k²+p²)/(k − i p)"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/Lorentzian/CoherentVertexPhase.lean
+  decls: [Lightlike.Asymptotics.Lorentzian.eprlVertex_eq_lorVertex_bdfhp, Lightlike.Asymptotics.Lorentzian.lorVertex_const_change, Lightlike.Asymptotics.Lorentzian.bdfhpConst]
+  status: proven
+  tier: frontier
+  source:
+    refs:
+      - {ref: bdfhp-2010, location: "Section 4, eq. (17)", check: "action"}
+  review: kernel-checked
+  note: "For every Immirzi parameter γ, spins J with every edge spin positive and SU(2) data G, eprlVertex γ J (iotaProd (uCoh J G)) = (haar factor)^4 · (∏_e √(k_e²+p_e²)/(k_e − i p_e))⁻¹ · lorVertex k p (d_k c_ab) (bdry G), with k_e = n_e/2 and p_e = eprlRho γ n_e. The edge constants d_k c_ab are those of BDFHP's f4 in eq. (17), with c_ab defined in their Section 3.3 after eq. (11) (at p = γk it is (1/π)√((1+iγ)/(1−iγ)), the form used in Section 6, eq. (57)). lorVertex is linear in the product of its edge constants (lorVertex_const_change), so this is the library's normalisation (CoherentVertex.lean: eprlVertex_eq_lorVertex) with the phases made explicit. The sign (−1)^χ of the source's f4, determined by its graphical calculus, is not compared; the boundary arrays are product coherent states."
+  since: unreleased
+- id: LL-0801
+  title: "The Ponzano–Regge asymptotic formula in Roberts' unshifted form: for integer spins j forming a non-degenerate Euclidean tetrahedron with the four triangle inequalities, √(12π λ³ V) {6j}(λ j) − cos(Σ_e (λ j_e + ½) θ_e + π/4) → 0, with V and θ_e the volume and the exterior dihedral angles of the tetrahedron with edge lengths j"
+  area: Asymptotics
+  file: Lightlike/Asymptotics/PonzanoReggeUnshifted.lean
+  decls: [Lightlike.Asymptotics.ponzanoReggeFormulaUnshifted, Lightlike.Asymptotics.PonzanoReggeFormulaUnshifted, Lightlike.Asymptotics.ponzanoReggeFormulaUnshifted_of, Lightlike.Asymptotics.tendsto_reggeAction_lengths_sub, Lightlike.Asymptotics.tetNondeg_of_triad]
+  status: partial
+  gap: "Roberts' Theorem 1 also covers half-integer spins and the Minkowskian case (vol2 < 0, exponential decay); here integer spins and the Euclidean case"
+  tier: established
+  source:
+    refs:
+      - {ref: roberts-1999, location: "Theorem 1", check: "Asymptotic formula"}
+      - {ref: roberts-1999, location: "Section 6.1", check: "Ponzano"}
+  review: kernel-checked
+  note: "Roberts' eq. (2) with the unshifted tetrahedron, derived from the Ponzano–Regge form (SaddleAssembly.lean: ponzanoReggeFormula) as in his Section 6.1: the Regge action S(ℓ) = Σ_e ℓ_e θ_e(ℓ) is homogeneous of degree one (the angles are scale invariant), and by Schläfli's identity its gradient is θ (Regge/Schlaefli.lean: hasDerivAt_reggeAction_tet), so S(λ j + ½) − Σ_e (λ j_e + ½) θ_e(j) → 0 (tendsto_reggeAction_lengths_sub); the volume of λ j + ½ is λ³ V (1 + o(1)). Positive edges and non-degenerate faces follow from the triangle inequalities and vol2 > 0 (tetNondeg_of_triad), so the hypotheses are those of the Ponzano–Regge form."
+  since: unreleased
+- id: LL-0802
+  title: The Parke–Taylor formula ⟨ij⟩⁴/(⟨12⟩⋯⟨n1⟩) for any positions i ≠ j of the two negative-helicity gluons from the full BCFW recursion (the sum over all channels and both internal helicities), with the three-point amplitudes and the vanishing of the amplitudes with at most one negative helicity taken as hypotheses
+  area: GR
+  file: Lightlike/GR/BCFWFullRecursion.lean
+  decls: [Lightlike.SpinorHelicity.IsFullBCFWFamily, Lightlike.SpinorHelicity.chanTerm_dead, Lightlike.SpinorHelicity.chanTerm_kept, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_full, Lightlike.SpinorHelicity.eq_parkeTaylor_of_bcfw_full']
+  status: conditional
+  hypotheses: [Lightlike.SpinorHelicity.IsFullBCFWFamily, Lightlike.SpinorHelicity.BCFWGood]
+  tier: established
+  source:
+    refs:
+      - {ref: elvang-huang-2013, location: "eq. (3.11)", check: "background field"}
+      - {ref: elvang-huang-2013, location: "eq. (2.82)", check: "Cyclic"}
+      - {ref: elvang-huang-2013, location: "eq. (3.7)", check: "helicity"}
+      - {ref: elvang-huang-2013, location: "eq. (3.12)", check: "recursion relation"}
+  review: kernel-checked
+  note: "The recursion is the full sum (3.7) for the adjacent [1, 2⟩ shift, every term at its pole and for every choice of the spinors of the on-shell internal momentum; every diagram but one is shown to vanish (chanTerm_dead) and the survivor is the Parke–Taylor recursion (chanTerm_kept). BCFWGood is the nondegeneracy of the channel invariants and poles at every level of the recursion."
   since: unreleased
