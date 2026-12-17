@@ -319,6 +319,73 @@ theorem runX_closedVal {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (h
     exact (StepX.closedVal_eq (MoveX.apply_sound h₁) hθ₀ hr ν (adm_bound_of_okW ν _ hT hS hw)
       (adm_bound_of_okW ν _ hT hS hw₁)).trans (runX_closedVal hθ₀ hr ν hT hS ms h hw₁)
 
+/-- **Consecutive steps from `w` to `w'`**: each word of the list is one step from the one before it, starting from
+`w`, and the last word (or `w` itself, for no steps) is `w'`. -/
+def StepPath : TWord L → TWord L → List (TWord L) → Prop
+  | w, w', [] => w = w'
+  | w, w', v :: vs => StepX w v ∧ StepPath v w' vs
+
+/-- Every word of the list passes the check `okW T S`. -/
+def OkAll (T : List (L × L × L)) (S : List L) : List (TWord L) → Prop
+  | [] => True
+  | v :: vs => okW T S v.erase = true ∧ OkAll T S vs
+
+/-- No steps: the path from a word to itself. -/
+theorem StepPath.nil (w : TWord L) : StepPath w w [] := by
+  show w = w
+  rfl
+
+/-- One step in front of a path. -/
+theorem StepPath.cons {w v w' : TWord L} {vs : List (TWord L)} (h : StepX w v) (t : StepPath v w' vs) :
+    StepPath w w' (v :: vs) := by
+  show StepX w v ∧ StepPath v w' vs
+  exact ⟨h, t⟩
+
+/-- Two paths joined at a shared word. -/
+theorem StepPath.append : ∀ {ws ws' : List (TWord L)} {w u w' : TWord L}, StepPath w u ws → StepPath u w' ws' →
+    StepPath w w' (ws ++ ws')
+  | [], _, w, u, _, h, h' => by
+    have hu : w = u := h
+    subst hu
+    exact h'
+  | v :: vs, _, _, _, _, h, h' => by
+    obtain ⟨h1, h2⟩ := h
+    exact StepPath.cons h1 (StepPath.append h2 h')
+
+/-- No words to check. -/
+theorem OkAll.nil (T : List (L × L × L)) (S : List L) : OkAll T S [] := trivial
+
+/-- One checked word in front of a list of checked words. -/
+theorem OkAll.cons {T : List (L × L × L)} {S : List L} {v : TWord L} {vs : List (TWord L)}
+    (h : okW T S v.erase = true) (t : OkAll T S vs) : OkAll T S (v :: vs) := by
+  show okW T S v.erase = true ∧ OkAll T S vs
+  exact ⟨h, t⟩
+
+/-- Two lists of checked words. -/
+theorem OkAll.append {T : List (L × L × L)} {S : List L} : ∀ {ws ws' : List (TWord L)}, OkAll T S ws →
+    OkAll T S ws' → OkAll T S (ws ++ ws')
+  | [], _, _, h' => h'
+  | _ :: _, _, h, h' => by
+    obtain ⟨h1, h2⟩ := h
+    exact OkAll.cons h1 (OkAll.append h2 h')
+
+/-- **A path of checked steps keeps the closed value** at a root angle, from its first word to its last, for every
+colouring under which the triples `T` satisfy the parity and triangle conditions and the labels `S` have colours at
+most `r - 2`: the form used when each step and each word is proved on its own. -/
+theorem closedVal_eq_of_stepPath {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) (ν : L → ℕ)
+    {T : List (L × L × L)} (hT : ∀ v ∈ T, TriOK ν v) {S : List L} (hS : ∀ ℓ ∈ S, ν ℓ ≤ r - 2) :
+    ∀ (ws : List (TWord L)) (w w' : TWord L), StepPath w w' ws → okW T S w.erase = true → OkAll T S ws →
+      closedVal (BWord.eval (aHalf θ₀) ν w.erase) = closedVal (BWord.eval (aHalf θ₀) ν w'.erase)
+  | [], w, w', h, _, _ => by
+    have h' : w = w' := h
+    subst h'
+    rfl
+  | v :: vs, w, w', h, hw, hok => by
+    obtain ⟨hst, hch⟩ := h
+    obtain ⟨hv, hok⟩ := hok
+    rw [StepX.closedVal_eq hst hθ₀ hr ν (adm_bound_of_okW ν _ hT hS hw) (adm_bound_of_okW ν _ hT hS hv)]
+    exact closedVal_eq_of_stepPath hθ₀ hr ν hT hS vs v w' hch hv hok
+
 /-- The word with every crossing tagged (the tags the crossing rules of the walk need). -/
 def BWord.tagX (w : BWord L) : TWord L :=
   w.map fun g => (g, match g with | .X _ _ => true | _ => false)
