@@ -2687,6 +2687,7 @@ import Lightlike.TuraevViro.CraneYetterNet15jTwistRoot
 import Lightlike.TuraevViro.CraneYetterPrefactorTwist
 import Lightlike.TuraevViro.CraneYetterLadderRev
 import Lightlike.TuraevViro.BandSlotRoot
+import Lightlike.TuraevViro.BandInnerRoot
 import Lightlike.TuraevViro.BentVertexSlide
 import Lightlike.TuraevViro.Net15jFarEnds
 import Lightlike.TuraevViro.GlueTreeBWord
@@ -3020,6 +3021,8 @@ import Lightlike.TemperleyLieb.JunctionCyclic
 import Lightlike.TemperleyLieb.WeightedTrace
 import Lightlike.TemperleyLieb.BandSum
 import Lightlike.TemperleyLieb.HopfLink
+import Lightlike.Diagram.LoopNatural
+import Lightlike.TuraevViro.LoopEncircleRoot
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
@@ -3060,6 +3063,7 @@ import Lightlike.Diagram.WopSlideLeft
 import Lightlike.Diagram.BlockPass
 import Lightlike.Diagram.BandBlockPass
 import Lightlike.Diagram.BandCurl
+import Lightlike.TuraevViro.BandCurlRoot
 import Lightlike.Diagram.BandBoxRewrite
 import Lightlike.Diagram.BandJwAbsorb
 import Lightlike.Diagram.BandVertexTurn
@@ -3740,6 +3744,8 @@ import Lightlike.TuraevViro.CraneYetterReversal
 import Lightlike.Diagram.BandRelabel
 import Lightlike.Diagram.LongCompleteness
 import Lightlike.Diagram.LongCompletenessTwisted
+import Lightlike.Diagram.WalkExtra
+import Lightlike.Diagram.WalkScaled
 import Lightlike.TuraevViro.Star33JoinBand
 import Lightlike.TuraevViro.Star33JoinMirrorMap
 import Lightlike.TemperleyLieb.LegSlide
