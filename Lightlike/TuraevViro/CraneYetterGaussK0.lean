@@ -5,7 +5,8 @@ import Lightlike.TuraevViro.Hexagon
 # The twisted dimension sum `Σ Δ_n² θ_n` as a quadratic Gauss sum
 
 With `A = qHalf r = e^{iπ/(2r)}`, the twist of the colour `n` is `θ_n = (-1)^n A^{n(n+2)}` (Kauffman–Lins). The sum
-`Σ_{n ≤ r-2} Δ_n² θ_n` is the value of the `±1`-framed unknot coloured by the Kirby colour; Crane–Kauffman–Yetter's
+`Σ_{n ≤ r-2} Δ_n² θ_n` is the value of the `+1`-framed unknot coloured by the Kirby colour (the kink of colour `1`
+is `-A³ = θ₁`; the `-1` framing gives `θ_n⁻¹`); Crane–Kauffman–Yetter's
 `κ` is its phase. This file reduces it, at every level `r ≥ 2`, to the quadratic Gauss sum
 `H(r) = Σ_{m < 2r} A^{m²} = Σ_{m < 2r} e^{iπm²/(2r)}` (`sum_tlDelta_sq_twist_eq_gauss`):
 
