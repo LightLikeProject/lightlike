@@ -9,7 +9,8 @@ On a complex on `Fin 6`, the 1-5 move with core `{4}` (`craneYetter_move15_of_lo
 `{0, 1, 2, 3, 5}`. The faces of the star of `{4}` are the triangles and tetrahedra containing `4` (`starCol_4`); the star
 of `{0, 1, 2, 3, 5}` has none (`starCol_01235`). So both local sums read the outer colouring exactly on the triangles and
 tetrahedra of `univ.erase 4` (`star15_relevant_iff`, `star15_relevant_four`, `star15_relevant_01235`), and two outer
-colourings that agree there give the same local sums on both sides (`star15Sum_congr`).
+colourings that agree there give the same local sums on both sides (`star15Sum_congr`). The local sum around
+`{0, 1, 2, 3, 5}` is the vertex of `univ.erase 4` (`star15Sum_01235_unfold`).
 
 The admissibility of the outer colouring (`star4OutAdm`) is the condition on the triads with no face containing `4`: the
 two triads of each tetrahedron `{0, 1, 2, 3, 5}.erase v` (`tetQAdm`), the pairs of its faces opposite its sorted vertices
@@ -64,6 +65,17 @@ theorem star15Sum_congr (ε : ℤˣ) {c c' : Finset (Fin 6) → ℕ}
       star33Sum r {0, 1, 2, 3, 5} ε c = star33Sum r {0, 1, 2, 3, 5} ε c' :=
   ⟨star33Sum_congr34 _ ε fun F h34 hv hnot => h F (star15_relevant_four F h34 hv hnot) h34,
     star33Sum_congr34 _ ε fun F h34 hv hnot => h F (star15_relevant_01235 F h34 hv hnot) h34⟩
+
+/-- **The local sum around `{0, 1, 2, 3, 5}` is the vertex of the single 4-simplex `univ.erase 4`**: its star has no
+triangle or tetrahedron to sum over (`starCol_01235`), and its one 4-simplex is oriented by `o33 ε`. -/
+theorem star15Sum_01235_unfold (ε : ℤˣ) (c : Finset (Fin 6) → ℕ) :
+    star33Sum r {0, 1, 2, 3, 5} ε c = cyVertexAt r c (univ.erase 4) (o33 ε (univ.erase 4)) := by
+  have h3 : starFaces ({0, 1, 2, 3, 5} : Finset (Fin 6)) {0, 1, 2, 3, 5}ᶜ 3 = ∅ := by decide
+  have h4 : starFaces ({0, 1, 2, 3, 5} : Finset (Fin 6)) {0, 1, 2, 3, 5}ᶜ 4 = ∅ := by decide
+  have hc : ({0, 1, 2, 3, 5} : Finset (Fin 6))ᶜ = {4} := by decide
+  have hg : ∀ d, glueCol ∅ ∅ c d = c := fun d => by funext F; simp [glueCol]
+  rw [star33Sum, cyStarLocal, starCol_01235, pi_empty, sum_singleton, cyStarW, h3, h4, prod_empty, prod_empty,
+    one_mul, one_mul, union_compl, hc, prod_singleton, hg]
 
 /-- **The two triads of a coloured tetrahedron** `T = {t₀ < t₁ < t₂ < t₃}`: the faces opposite `t₀` and `t₂` with `T`,
 and the faces opposite `t₁` and `t₃` with `T`, admissible within the level. This is the pairing of the triads of
