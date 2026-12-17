@@ -3012,6 +3012,8 @@ import Lightlike.TemperleyLieb.JunctionCyclic
 import Lightlike.TemperleyLieb.WeightedTrace
 import Lightlike.TemperleyLieb.BandSum
 import Lightlike.TemperleyLieb.HopfLink
+import Lightlike.Diagram.LoopNatural
+import Lightlike.TuraevViro.LoopEncircleRoot
 import Lightlike.TemperleyLieb.Complete
 import Lightlike.TemperleyLieb.Window
 import Lightlike.TemperleyLieb.Rank
