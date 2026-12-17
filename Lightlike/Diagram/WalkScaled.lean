@@ -4,6 +4,7 @@ import Lightlike.TuraevViro.FreeLoop
 import Lightlike.Diagram.BandCurl
 import Lightlike.Diagram.LongCompletenessTwisted
 import Lightlike.TuraevViro.FusionRootLimit
+import Lightlike.TemperleyLieb.TwistDual
 
 /-!
 # Walks with scalar steps: the free projected loop and the curl
@@ -28,6 +29,15 @@ closed words by continuity in the angle (`CurlStep.closedVal_eq`), for every col
 admissible with colours at most `r - 2`, the hypothesis of `WalkX.closedVal_eq`: every colour `m ≤ r - 2`, with no
 other bound. The same factor at the root, on windows of basis states rather than on closed words, is the subject of a
 separate module (`bundleX_curl_cup_root` and its three companions); the two forms are meant to be reconciled.
+
+The third scaled move is the half-twist at a vertex: a crossing of the two legs of a vertex `V x y` splitting `e`,
+`[X i d, V i x y]`, is `λ(ν x, ν y; i)^{±1}` times the vertex with its legs exchanged, `[V i y x]`, and a crossing of
+the two bands entering a dual vertex, `[W i e, X i d]`, is the same factor times `[W i e]` (`HTRule`; `λ` is
+`twistEig`, the channel `i = (ν x + ν y - ν e) / 2`, the exponent `+1` for the direct crossing). At a generic angle this
+is `twist_Vop'`, `twist_inv_Vop_sh` and `twist_Wop'` (the inverse at the dual vertex follows from cancelling
+crossings), which ask the quantum integers below `ν x + ν y + 2` not to vanish; the bound is met near every angle, and
+`HTStep.closedVal_eq` carries the step to a root angle on closed words by continuity, as for the curl, for every
+colouring under which both words are admissible with colours at most `r - 2`.
 -/
 
 namespace Lightlike.TemperleyLieb
@@ -248,6 +258,145 @@ theorem CurlStep.closedVal_eq {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ
   filter_upwards [eventually_generic θ₀ (ν ℓ + ν ℓ + 2)] with θ hθ
   rw [h.eval_eq (aHalf θ) ν (fun j hj => by rw [aHalf_sq]; exact hθ.1 j hj.le), closedVal_smul]
 
+/-- The factor of a half-twist at a vertex with legs of colours `m`, `b` and channel `i`: `λ(m, b; i)` for the direct
+crossing (`d = true`) and `λ(m, b; i)⁻¹` for the inverse crossing. -/
+noncomputable def htFac {k : Type*} [Field k] (a : kˣ) (m b i : ℕ) (d : Bool) : k :=
+  if d then twistEig a m b i else (twistEig a m b i)⁻¹
+
+/-- The half-twist factor does not vanish. -/
+theorem htFac_ne_zero {k : Type*} [Field k] (a : kˣ) (m b i : ℕ) (d : Bool) : htFac a m b i d ≠ 0 := by
+  cases d <;> simp [htFac, twistEig_ne_zero]
+
+/-- **The half-twist windows** at a vertex with legs `x`, `y` and merged band `e`, crossing sense `d`, at band
+position `0`: a crossing of the two legs of a vertex, or of the two bands entering a dual vertex, and the vertex with
+its legs exchanged (respectively the dual vertex alone). -/
+inductive HTRule (x y e : L) (d : Bool) : List L → TWord L → TWord L → Prop
+  /-- The two legs of the vertex `V 0 x y` cross. -/
+  | V (t : Bool) : HTRule x y e d [e] [(.X 0 d, t), (.V 0 x y, false)] [(.V 0 y x, false)]
+  /-- The two bands `x`, `y` cross before the dual vertex `W 0 e` joins them. -/
+  | W (t : Bool) : HTRule x y e d [x, y] [(.W 0 e, false), (.X 0 d, t)] [(.W 0 e, false)]
+
+omit [DecidableEq L] in
+/-- A half-twist window and its rewrite run from the same bands to the same bands. -/
+theorem HTRule.bands_spec {x y e : L} {d : Bool} {bs : List L} {u u' : TWord L} (h : HTRule x y e d bs u u') :
+    ∃ out, BWord.bandsFrom bs u.erase = some out ∧ BWord.bandsFrom bs u'.erase = some out := by
+  cases h <;> exact ⟨_, rfl, rfl⟩
+
+omit [DecidableEq L] in
+/-- **The half-twist window at a generic parameter**: when the quantum integers below `ν x + ν y + 2` do not vanish,
+an admissible half-twist window is `λ(ν x, ν y; i)^{±1}` times the window without the crossing,
+`i = (ν x + ν y - ν e) / 2`. -/
+theorem HTRule.evalFrom_window {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {x y e : L} {d : Bool} {bs : List L}
+    {u u' : TWord L} (h : HTRule x y e d bs u u') (hadm : BWord.AdmFrom ν bs u.erase)
+    (hd : ∀ j, j < ν x + ν y + 2 → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.evalFrom a ν bs u.erase = htFac a (ν x) (ν y) ((ν x + ν y - ν e) / 2) d • BWord.evalFrom a ν bs u'.erase := by
+  cases h with
+  | V t =>
+    obtain ⟨f, h1, h2, h3⟩ : ∃ f, f ≤ ν x ∧ f ≤ ν y ∧ ν e + 2 * f = ν x + ν y := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have hi : (ν x + ν y - ν e) / 2 = f := by omega
+    have hi' : (ν y + ν x - ν e) / 2 = f := by omega
+    cases d
+    · have e' := twist_inv_Vop_sh a 0 (m := ν y) (b := ν x) h2 h1 hd (by omega)
+      rw [twistEig_comm a h2 h1] at e'
+      simp only [Lightlike.TemperleyLieb.sh_zero_left] at e'
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, htFac, hi, hi', Lightlike.TemperleyLieb.sh_zero_left]
+        using e'
+    · have e' := twist_Vop' a (m := ν x) (b := ν y) h1 h2 hd le_rfl
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, htFac, hi, hi', Lightlike.TemperleyLieb.sh_zero_left]
+        using e'
+  | W t =>
+    obtain ⟨f, h2, h1, h3⟩ : ∃ f, f ≤ ν y ∧ f ≤ ν x ∧ ν e + 2 * f = ν y + ν x := by
+      simpa [TWord.erase, BWord.AdmFrom, BWord.bandsFrom, BGenB.bands, BGenB.Adm] using hadm
+    have hi : (ν x + ν y - ν e) / 2 = f := by omega
+    have hi' : (ν y + ν x - ν e) / 2 = f := by omega
+    cases d
+    · have e1 := twist_Wop' a (m := ν x) (b := ν y) h1 h2 hd le_rfl
+      have hc : bundleX (a : k) (eA a) 0 (ν y) (ν x) * bundleX ((a : k)⁻¹) (eA a) 0 (ν x) (ν y) = 1 := by
+        simpa [crossCoef] using bundleX_crossCoef_cancel a true 0 (ν y) (ν x)
+      have e' : Wop (a ^ 2) (ν y) (ν x) f * bundleX ((a : k)⁻¹) (eA a) 0 (ν x) (ν y) =
+          (twistEig a (ν x) (ν y) f)⁻¹ • Wop (a ^ 2) (ν x) (ν y) f := by
+        rw [eq_inv_smul_iff₀ (twistEig_ne_zero' a _ _ _), ← smul_mul_assoc, ← e1, mul_assoc, hc, mul_one]
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, htFac, hi, hi', Lightlike.TemperleyLieb.sh_zero_left]
+        using e'
+    · have e' := twist_Wop' a (m := ν y) (b := ν x) h2 h1 hd (by omega)
+      rw [twistEig_comm a h2 h1] at e'
+      simpa [TWord.erase, BWord.evalFrom, BWord.bandsFrom, BGenB.bands, BGenB.op, strandsBelow, htFac, hi, hi', Lightlike.TemperleyLieb.sh_zero_left]
+        using e'
+
+/-- **One half-twist step**: a half-twist window of `w` at band position `|l|`, on the bands `l ++ bs ++ r`, is
+untwisted in `w'`. -/
+def HTStep (x y e : L) (d : Bool) (w w' : TWord L) : Prop :=
+  ∃ (A B u u' : TWord L) (l bs r : List L), HTRule x y e d bs u u' ∧
+    BWord.bands B.erase = some (l ++ bs ++ r) ∧
+    w = A ++ u.shiftPos l.length ++ B ∧ w' = A ++ u'.shiftPos l.length ++ B
+
+omit [DecidableEq L] in
+/-- **A half-twist step at a generic parameter** scales the value of an admissible word by the half-twist factor. -/
+theorem HTStep.eval_eq {k : Type*} [Field k] (a : kˣ) (ν : L → ℕ) {x y e : L} {d : Bool} {w w' : TWord L}
+    (h : HTStep x y e d w w') (hadm : BWord.AdmFrom ν [] w.erase)
+    (hd : ∀ j, j < ν x + ν y + 2 → chebD (loopVal (a ^ 2)) j ≠ 0) :
+    BWord.eval a ν w.erase = htFac a (ν x) (ν y) ((ν x + ν y - ν e) / 2) d • BWord.eval a ν w'.erase := by
+  obtain ⟨A, B, u, u', l, bs, r, hρ, hB, rfl, rfl⟩ := h
+  obtain ⟨out, h1, h2⟩ := hρ.bands_spec
+  have hB' : BWord.bandsFrom [] B.erase = some (l ++ bs ++ r) := by rwa [← BWord.bands_eq_bandsFrom]
+  have hwin : BWord.AdmFrom ν bs u.erase := by
+    simp only [TWord.erase_append] at hadm
+    have := (hadm.append_left hB').of_append
+    rw [TWord.erase_shiftPos] at this
+    exact (BWord.admFrom_shiftPos ν l r h1).1 this
+  have h1' := BWord.bandsFrom_shiftPos l r h1
+  have h2' := BWord.bandsFrom_shiftPos l r h2
+  rw [← TWord.erase_shiftPos] at h1' h2'
+  have he : BWord.evalFrom a ν (l ++ bs ++ r) (u.shiftPos l.length).erase =
+      htFac a (ν x) (ν y) ((ν x + ν y - ν e) / 2) d • BWord.evalFrom a ν (l ++ bs ++ r) (u'.shiftPos l.length).erase := by
+    rw [TWord.erase_shiftPos, TWord.erase_shiftPos, BWord.evalFrom_shiftPos _ ν l r h1,
+      BWord.evalFrom_shiftPos _ ν l r h2, hρ.evalFrom_window a ν hwin hd, sh_smul]
+  simp only [TWord.erase_append]
+  exact BWord.eval_rewrite_smul a ν h1' h2' he A.erase hB
+
+omit [DecidableEq L] in
+/-- A half-twist step keeps a closed word closed. -/
+theorem HTStep.bands_eq {x y e : L} {d : Bool} {w w' : TWord L} (h : HTStep x y e d w w') :
+    BWord.bands w.erase = BWord.bands w'.erase := by
+  obtain ⟨A, B, u, u', l, bs, r, hρ, hB, rfl, rfl⟩ := h
+  obtain ⟨out, h1, h2⟩ := hρ.bands_spec
+  have h1' := BWord.bandsFrom_shiftPos l r h1
+  have h2' := BWord.bandsFrom_shiftPos l r h2
+  rw [← TWord.erase_shiftPos] at h1' h2'
+  simp only [TWord.erase_append]
+  exact BWord.bands_rewrite (h1'.trans h2'.symm) A.erase hB
+
+/-- **A half-twist step at a root of unity**: at a root angle `θ₀` of level `r`, the closed value of a closed word `w`
+is `λ(ν x, ν y; i)^{±1}` times that of `w'`, the word with the half-twist undone, `i = (ν x + ν y - ν e) / 2`, for
+every colouring under which both words are admissible with colours at most `r - 2`. Proved at generic angles from
+`HTStep.eval_eq`, whose bound `ν x + ν y + 2` holds near every angle (`eventually_generic`), and carried to `θ₀` by
+continuity in the angle (`BWord.entryCont_evalFrom`), as for the curl. -/
+theorem HTStep.closedVal_eq {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀) (hr : 2 ≤ r) {ν : L → ℕ} {x y e : L}
+    {d : Bool} {w w' : TWord L} (h : HTStep x y e d w w') (hcl : BWord.bands w.erase = some [])
+    (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
+    (hw' : BWord.AdmFrom ν [] w'.erase ∧ BWord.BoundFrom ν (r - 2) [] w'.erase) :
+    closedVal (BWord.eval (aHalf θ₀) ν w.erase) = htFac (aHalf θ₀) (ν x) (ν y) ((ν x + ν y - ν e) / 2) d *
+      closedVal (BWord.eval (aHalf θ₀) ν w'.erase) := by
+  have hd : ∀ j, j < r - 1 → chebD (loopVal (qE θ₀)) j ≠ 0 := fun j hj => hθ₀.chebD_ne hr (by omega)
+  have hcont : ∀ v : TWord L, BWord.bands v.erase = some [] →
+      BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase →
+      ContinuousAt (fun θ => closedVal (BWord.eval (aHalf θ) ν v.erase)) θ₀ := by
+    intro v hv ⟨ha, hb⟩
+    have hc := BWord.entryCont_evalFrom θ₀ hd ν [] 0 v.erase (by rwa [← BWord.bands_eq_bandsFrom]) ha
+      (hb.mono (by omega))
+    exact ((hc.cast_counts (by simp [bandStrands]) (by simp [bandStrands])).congr fun θ => by
+      rw [BWord.eval_eq_evalFrom]).continuousAt_closedVal
+  have hfac : ContinuousAt (fun θ => htFac (aHalf θ) (ν x) (ν y) ((ν x + ν y - ν e) / 2) d) θ₀ := by
+    cases d
+    · exact ((continuous_twistEig_aHalf _ _ _).continuousAt.inv₀ (twistEig_ne_zero _ _ _ _))
+    · exact (continuous_twistEig_aHalf _ _ _).continuousAt
+  refine eq_of_continuousAt_of_eventually_ne (f := fun θ => closedVal (BWord.eval (aHalf θ) ν w.erase))
+    (g := fun θ => htFac (aHalf θ) (ν x) (ν y) ((ν x + ν y - ν e) / 2) d * closedVal (BWord.eval (aHalf θ) ν w'.erase))
+    (hcont w hcl hw) (hfac.mul (hcont w' (h.bands_eq ▸ hcl) hw')) ?_
+  filter_upwards [eventually_generic θ₀ (ν x + ν y + 2)] with θ hθ
+  rw [h.eval_eq (aHalf θ) ν hw.1 (fun j hj => by rw [aHalf_sq]; exact hθ.1 j hj.le), closedVal_smul]
+
 /-! ### Chains of walks and scaled steps -/
 
 /-- **A scaled walk** from `w` to `w'` with factor `c`, at the root angle `θ₀` of level `r` and the colouring `ν`:
@@ -277,6 +426,19 @@ inductive WalkK (r : ℕ) (θ₀ : ℝ) (ν : L → ℕ) : TWord L → TWord L �
       (hv : BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase)
       (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
       (t : WalkK r θ₀ ν v w' c') : WalkK r θ₀ ν w w' ((curlFac (aHalf θ₀) (ν ℓ) d)⁻¹ * c')
+  /-- A half-twist undone in a closed word, both words admissible with colours at most `r - 2`, then a chain. -/
+  | ht {w v w' : TWord L} {c' : ℂ} {x y e : L} {d : Bool} (h : HTStep x y e d w v)
+      (hcl : BWord.bands w.erase = some [])
+      (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
+      (hv : BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase)
+      (t : WalkK r θ₀ ν v w' c') : WalkK r θ₀ ν w w' (htFac (aHalf θ₀) (ν x) (ν y) ((ν x + ν y - ν e) / 2) d * c')
+  /-- A half-twist made in a closed word, both words admissible with colours at most `r - 2`, then a chain. -/
+  | htRev {w v w' : TWord L} {c' : ℂ} {x y e : L} {d : Bool} (h : HTStep x y e d v w)
+      (hcl : BWord.bands v.erase = some [])
+      (hv : BWord.AdmFrom ν [] v.erase ∧ BWord.BoundFrom ν (r - 2) [] v.erase)
+      (hw : BWord.AdmFrom ν [] w.erase ∧ BWord.BoundFrom ν (r - 2) [] w.erase)
+      (t : WalkK r θ₀ ν v w' c') :
+      WalkK r θ₀ ν w w' ((htFac (aHalf θ₀) (ν x) (ν y) ((ν x + ν y - ν e) / 2) d)⁻¹ * c')
 
 /-- **A scaled walk multiplies the closed value by its factor** at a root angle: the closed value of `w` is `c` times
 that of `w'`. -/
@@ -294,6 +456,10 @@ theorem WalkK.closedVal_eq {r : ℕ} {θ₀ : ℝ} (hθ₀ : IsRootAngle r θ₀
   | curl h hcl hw hv _ ih => rw [h.closedVal_eq hθ₀ hr hcl hw hv, ih, mul_assoc]
   | @curlRev w v w' c' ℓ d h hcl hv hw _ ih =>
     rw [mul_assoc, ← ih, h.closedVal_eq hθ₀ hr hcl hv hw, ← mul_assoc, inv_mul_cancel₀ (curlFac_ne_zero _ _ _),
+      one_mul]
+  | ht h hcl hw hv _ ih => rw [h.closedVal_eq hθ₀ hr hcl hw hv, ih, mul_assoc]
+  | @htRev w v w' c' x y e d h hcl hv hw _ ih =>
+    rw [mul_assoc, ← ih, h.closedVal_eq hθ₀ hr hcl hv hw, ← mul_assoc, inv_mul_cancel₀ (htFac_ne_zero _ _ _ _ _),
       one_mul]
 
 /-! ### Trust checks -/
@@ -325,6 +491,26 @@ omit [DecidableEq L] in
 not a scalar). -/
 example (ℓ : L) (d : Bool) {bs : List L} :
     ¬ CurlRule ℓ d bs [(.X 0 d, false), (.cup 0 ℓ, false)] [(.cup 0 ℓ, false)] := by
+  intro h; cases h
+
+omit [DecidableEq L] in
+/-- Non-vacuity: a theta graph drawn with a direct crossing of two legs of its lower vertex is one half-twist step
+away from the drawing with those legs exchanged. -/
+example (x y e : L) : HTStep x y e true
+    [(.cap 0, false), (.W 0 e, false), (.X 0 true, false), (.V 0 x y, false), (.cup 0 e, false)]
+    [(.cap 0, false), (.W 0 e, false), (.V 0 y x, false), (.cup 0 e, false)] :=
+  ⟨[(.cap 0, false), (.W 0 e, false)], [(.cup 0 e, false)], _, _, [], [e], [e], HTRule.V false, rfl, rfl, rfl⟩
+
+omit [DecidableEq L] in
+/-- Control: the half-twist factor is not `1` in general: at the vertex of legs `1`, `1` and channel `0` it is
+`λ(1, 1; 0) = a`, not `1` unless `a = 1`. -/
+example {k : Type*} [Field k] (a : kˣ) : htFac a 1 1 0 true = (a : k) := by
+  simp [htFac, twistEig]
+
+omit [DecidableEq L] in
+/-- Control: a crossing of a vertex's leg with a band beside it is no half-twist window. -/
+example (x y e c : L) (d : Bool) :
+    ¬ HTRule x y e d [e, c] [(.X 1 d, false), (.V 0 x y, false)] [(.V 0 y x, false)] := by
   intro h; cases h
 
 end Lightlike.TemperleyLieb
