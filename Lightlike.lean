@@ -3167,6 +3167,7 @@ import Lightlike.TemperleyLieb.TopEntry
 import Lightlike.TemperleyLieb.ThirdBlock
 import Lightlike.TemperleyLieb.OneStrand
 import Lightlike.TemperleyLieb.KLThetaSymm
+import Lightlike.TuraevViro.SlideCoefRoot
 import Lightlike.TemperleyLieb.KLThirdBlock
 import Lightlike.TemperleyLieb.KLCertificate
 import Lightlike.TemperleyLieb.KLTelescoping
