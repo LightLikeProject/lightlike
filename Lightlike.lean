@@ -2779,6 +2779,7 @@ import Lightlike.TuraevViro.FusionRootGlue
 import Lightlike.TuraevViro.HopfLinkRoot
 import Lightlike.TuraevViro.BandGlueRoot
 import Lightlike.TuraevViro.CraneYetterVertex
+import Lightlike.TuraevViro.CraneYetterPillow
 import Lightlike.TuraevViro.QSixJGenericPositive
 import Lightlike.TuraevViro.QSixJLimit
 import Lightlike.TuraevViro.QSixJRegular
@@ -3128,6 +3129,9 @@ import Lightlike.TuraevViro.Star33BeforeCY
 import Lightlike.TuraevViro.Star33H33Feed
 import Lightlike.TuraevViro.Star24BeforeUnfold
 import Lightlike.TuraevViro.Star24AfterUnfold
+import Lightlike.TuraevViro.StarTreeGlueQ
+import Lightlike.TuraevViro.Star24AfterGlue
+import Lightlike.TuraevViro.Star24BeforeOut
 import Lightlike.TemperleyLieb.TwistDual
 import Lightlike.TemperleyLieb.CrossingPush
 import Lightlike.TemperleyLieb.CrossingPushPlanar
