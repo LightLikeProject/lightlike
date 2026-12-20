@@ -57,7 +57,29 @@ theorem circle_firstClass_wrongCount (p q : Plane) (h : (p, q) ∈ constraintSet
     Module.finrank ℝ (tangentSub circleConstraints p q) - Module.finrank ℝ (hamSpan circleConstraints p q)
       = reducedDimAllFirstClass 2 2 ∧
     reducedDimAllFirstClass 2 2 ≠ 2 := by
-  sorry
+  have hker : LinearMap.ker (bracketMatrix circleConstraints p q).mulVecLin = ⊥ :=
+    LinearMap.ker_eq_bot.mpr
+      (Matrix.mulVec_injective_of_det_ne_zero (circle_isSecondClass (p, q) h))
+  -- A vanishing combination is tangent, so its coefficients lie in the bracket kernel.
+  have hind : LinearIndependent ℝ (fun a => phaseGrad (circleConstraints a) p q) := by
+    apply LinearIndependent.of_comp quarterTurn
+    rw [linearIndependent_iff_injective_fintypeLinearCombination]
+    change Function.Injective (hamComb circleConstraints p q)
+    apply LinearMap.ker_eq_bot.mp
+    rw [LinearMap.ker_eq_bot']
+    intro c hc
+    have hc' : c ∈ LinearMap.ker (bracketMatrix circleConstraints p q).mulVecLin :=
+      (hamComb_mem_tangentSub_iff circleConstraints p q c).mp (by rw [hc]; exact Submodule.zero_mem _)
+    simpa [hker] using hc'
+  have ht : Module.finrank ℝ (tangentSub circleConstraints p q) = 2 := by
+    have hd := finrank_tangentSub circleConstraints p q hind
+    rw [finrank_euclideanSpace_fin] at hd
+    omega
+  have hh := finrank_hamSpan circleConstraints p q hind
+  refine ⟨ht, hh, ?_, ?_, by decide⟩
+  · rw [inf_comm, tangentSub_inf_hamSpan, hker, Submodule.map_bot]
+  · rw [ht, hh]
+    decide
 
 end
 
