@@ -208,8 +208,8 @@ def toy(steps: str):
     return r, g
 
 
-def gate(r):
-    return subprocess.run([sys.executable, "-I", str(HERE / "gate.py"), "--root", str(r)],
+def gate(r, *args):
+    return subprocess.run([sys.executable, "-I", str(HERE / "gate.py"), "--root", str(r), *args],
                           capture_output=True, text=True)
 
 
@@ -224,6 +224,18 @@ expect("gate control: gate passes, runs steps in order, records the commit",
        res.returncode == 0 and rec.get("commit") == head and rec.get("ok") is True
        and [x["result"] for x in rec["steps"]] == ["ci-only", "ok", "ci-only", "ok"])
 expect("gate control: a [ci-only] step is not executed", not (r / "skipped.txt").exists())
+r, g = toy("      - name: base\n        run: echo \"$LL_GATE_BASE\" > selected.txt\n")
+g("tag", "before")
+before = g("rev-parse", "before").stdout.decode().strip()
+g("commit", "--allow-empty", "-qm", "after")
+res = gate(r, "--base", "before")
+expect("gate control: the step sees the merge base recorded for Python checks",
+       res.returncode == 0 and (r / "selected.txt").read_text().strip() == before)
+(r / "selected.txt").unlink(missing_ok=True)
+res = gate(r, "--full")
+expect("gate control: --full leaves the step without a Python check base",
+       res.returncode == 0 and not (r / "selected.txt").read_text().strip())
+
 r, g = toy("      - name: good\n        run: echo a\n      - name: bad\n        run: exit 3\n"
            "      - name: after\n        run: echo b > after.txt\n")
 res = gate(r)
@@ -295,6 +307,16 @@ expect("context-pack control: a proof in a dependency is replaced by sorry",
 
 # Proof tasks: only the proof body of the task's declaration may change
 import proof_task_check as ptc  # noqa: E402
+import gate as local_gate  # noqa: E402
+from unittest.mock import patch  # noqa: E402
+
+# Exercise the fast-mode subprocess wrapper without starting a Lean build.
+with patch.object(ptc, "lookup", return_value={"kind": "proof", "file": "Tasks/Four.lean", "decl": "four"}):
+    fast_steps = local_gate.task_steps(HERE.parent, "T-X-P1", "before")
+with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 1)) as run_step:
+    expect("gate planted: fast mode forwards the checker failure without a Python check base",
+           fast_steps[1][1]() == 1 and "LL_GATE_BASE" not in run_step.call_args.kwargs["env"])
+
 _task = ("import Lightlike\n\n/-!\nStructural: a fixture for the task checks.\n-/\n\nnamespace Lightlike.Tasks\n\n"
          "/-- Two plus two. -/\n"
          "theorem four : 2 + 2 = 4 := by\n  sorry\n\nend Lightlike.Tasks\n")

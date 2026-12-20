@@ -150,7 +150,7 @@ def task_steps(root, tid, base):
         return 0
 
     def run(cmd):
-        return subprocess.run(cmd, cwd=root, env=env(py_base)).returncode
+        return subprocess.run(cmd, cwd=root, env=env()).returncode
 
     def check():
         return run([sys.executable, "-I", "scripts/proof_task_check.py", "--base", base, "--head", "HEAD",
@@ -289,7 +289,7 @@ def main() -> int:
         if "planted" in s["name"]:
             print(EXPECTED_NOTE, flush=True)
         t = time.time()
-        rc = subprocess.run(["bash", "-eo", "pipefail", "-c", s["run"]], cwd=root, env=env()).returncode
+        rc = subprocess.run(["bash", "-eo", "pipefail", "-c", s["run"]], cwd=root, env=env(py_base)).returncode
         rec["steps"].append({"n": i, "name": s["name"], "rc": rc, "seconds": round(time.time() - t),
                              "result": "ok" if rc == 0 else "WARN" if s["advisory"] else "FAIL"})
         if rc != 0 and not s["advisory"]:
